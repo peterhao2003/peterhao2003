@@ -199,6 +199,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="tab-admin" role="tabpanel" aria-labelledby="tb-admin" hidden><div id="ad-lock"><h3>Admin panel</h3><p class="info">Type the admin password to open it. It is asked for again every time the page is loaded.</p><div class="bt"><input id="ad-pw" type="password" autocomplete="off" maxlength="40" placeholder="Admin password" aria-label="Admin password"><button data-adm="unlock">Unlock</button></div></div><p class="info" id="ad-msg" role="status"></p><div id="adl"></div></div>
 <div id="tab-save" role="tabpanel" aria-labelledby="tb-save" hidden><h3>Your run</h3><p class="info" id="sv-run"></p><div class="bt" id="sv-btn"></div>
 <h3>This save and its password</h3><p class="info" id="sl-i"></p><div class="bt"><input id="sl-old" type="password" autocomplete="off" maxlength="40" placeholder="Current password" aria-label="Current password"><input id="sl-new" type="password" autocomplete="new-password" maxlength="40" placeholder="New password" aria-label="New password"><button data-sv="pwset">Set password</button><button data-sv="pwoff" id="sl-off">Remove password</button></div><p class="info" id="sl-msg" role="status"></p>
+<div id="ws-box" hidden><h3>Online save <span class="nt">Open it on any computer</span></h3><p class="info" id="ws-i"></p><div class="bt"><input id="ws-name" type="text" maxlength="18" autocomplete="off" placeholder="Name for this save" aria-label="Name for this save"><input id="ws-pw" type="password" autocomplete="off" maxlength="40" placeholder="Password of this save" aria-label="Password of this save"><button data-ws="put" id="ws-put">Put this save online</button><button data-ws="sync" id="ws-sync">Sync now</button><button data-ws="off" id="ws-off">Take it offline</button></div><p class="info" id="ws-msg" role="status"></p></div>
 <h3>Speed and sharpness <span class="nt">This device only</span></h3><p class="info" id="dv-i"></p><div class="bt" id="dv-b"></div>
 <h3 id="sv-h">Sync between your devices</h3><p class="info" id="sv-cl"></p><div class="bt"><button id="sv-sync">Sync now</button></div>
 <h3>Save code <span class="nt">A backup you carry by hand</span></h3><p class="info">Make a code on one device, paste it into this box on another and load it. Loading a code adds its unlocks to that device and never removes anything.</p>
@@ -209,7 +210,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
 /* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers */
-const VERSION='1.6.2';
+const VERSION='1.7.0';
 /* the highest difficulty (0 Easy, 1 Normal, 2 Hard, 3 God). Up here because saves are cleaned while the page loads, before the difficulty tables further down */
 const DMAX=3;
 /* ---------- hooks shared by features (1.5.0) ----------
@@ -856,7 +857,7 @@ try{const s=JSON.parse(localStorage.getItem(sKey(n)));if(s&&typeof s==='object')
 readSave(SLOT);
 function saveRaw(){if(SLEEP)return;try{localStorage.setItem(sKey(SLOT),JSON.stringify(SAVE))}catch(e){}}
 let SLOTSOK=false;
-function save(){SAVE.t=Date.now();saveRaw();if(SLOTSOK)touchSlot();cloudPush()}
+function save(){SAVE.t=Date.now();saveRaw();if(SLOTSOK)touchSlot();cloudPush();wsPush()}
 
 /* ---------- data ---------- */
 const BASE=[
@@ -8829,6 +8830,9 @@ function goalLine(){
 /* RUN is the saved run (null = none); RT is when it last changed, so the newest one wins between devices */
 let RUN=null,RT=0,CKA=null,svT=0,svAsk=0,lastRunJson='',lastMode='title',heldTip=0;
 const CL={state:'wait',ref:null,busy:false,again:false,last:0,tm:0};
+/* online saves (the code is further down, under "online saves"): the store's address (empty = switched off), the rounds of the key derivation,
+   the shortest password of an online save, and the state. WS.k[n] = address and key of save n, in memory only */
+const WSURL='',WSIT=300000,WSMIN=6,WS={k:{},state:'',note:'',busy:false,again:false,ui:0,mv:0,last:0,tm:0};
 const NAMES=new Set([].concat(...Object.values(TNAMES),Object.values(MNM),["Carmine's Castle"]));
 const okItem=id=>typeof id==='string'&&(!!PK[id]||!!RL[id]||(id.startsWith('sh:')&&!!SH[id.slice(3)]));
 function okRun(r){return!!r&&typeof r==='object'&&r.v===1&&Number.isFinite(r.s)&&r.s>=0&&r.s<500&&!!r.cur&&typeof r.cur==='object'&&!!GOALS[r.cur.goal]&&!!TH[r.cur.th]&&(r.cur.goal!=='mini'||!!MB[r.cur.mini])&&!!r.p&&typeof r.p==='object'&&!!r.p.sk&&typeof r.p.sk==='object'}
@@ -8839,7 +8843,7 @@ const clone=v=>JSON.parse(JSON.stringify(v));
 
 /* ---------- the run checkpoint ---------- */
 function runSnap(st){return{v:1,t:Date.now(),s:wv-1,st,tier:TIER,cur:clone(CUR),p:{hp:Math.round(P.hp),sp:P.sp,spf:P.spf||0,bd:Math.round((P.bd||0)*1000)/1000,bdOn:P.bdOn?1:0,w:P.w,sk:Object.assign({},P.sk),bo:Object.assign({},P.bo),en:Object.assign({},P.en||{})},ST:Object.assign({},ST),co:0,fu:gs&&gs.fu?1:0}}
-function writeRun(){if(SLEEP)return;try{localStorage.setItem(rKey(SLOT),JSON.stringify({rt:RT,run:RUN}))}catch(e){}cloudPush()}
+function writeRun(){if(SLEEP)return;try{localStorage.setItem(rKey(SLOT),JSON.stringify({rt:RT,run:RUN}))}catch(e){}cloudPush();wsPush()}
 /* an island in progress is saved as it was when you arrived; a cleared island is saved as it is now */
 function saveRun(manual){
  if(mode!=='play'||cut)return false;
@@ -9065,10 +9069,10 @@ function pwHash(pw,salt){
  return(h2>>>0).toString(16).padStart(8,'0')+(h1>>>0).toString(16).padStart(8,'0')}
 const pwOk=(n,pw)=>!slotLocked(n)||pwHash(String(pw||''),String(SLOTS.s[n].salt||''))===SLOTS.s[n].ph;
 function setPw(n,oldPw,newPw){
- if(!pwOk(n,oldPw))return false;const m=slotOf(n);newPw=String(newPw||'');
+ if(!pwOk(n,oldPw)||wsLinked(n)&&!WS.mv)return false;const m=slotOf(n);newPw=String(newPw||'');   /* an online save's password changes through wsMove */
  if(newPw){m.salt=Math.random().toString(36).slice(2,10);m.ph=pwHash(newPw,m.salt)}else{delete m.ph;delete m.salt}
  m.ask=1;m.t=Date.now();saveSlots();return true}
-function renameSlot(n,pw,name){if(!pwOk(n,pw))return false;const m=slotOf(n);m.n=String(name||'').replace(/[<>&"']/g,'').replace(/\s+/g,' ').trim().slice(0,18).trim();m.t=Date.now();saveSlots();return true}
+function renameSlot(n,pw,name){if(!pwOk(n,pw)||wsLinked(n)&&!WS.mv)return false;const m=slotOf(n);m.n=String(name||'').replace(/[<>&"']/g,'').replace(/\s+/g,' ').trim().slice(0,18).trim();m.t=Date.now();saveSlots();return true}
 /* one line about a slot for the save menu, read from this device's storage; a slot that only exists in the cloud shows the line it was last saved with */
 function slotSum(n){
  let s=null,r=null;
@@ -9089,12 +9093,12 @@ function loadSlot(n){SLOT=n;readSave(n);cleanSave();readRun(n);init();mode='titl
 function openSlot(n,pw){
  if(mode==='play'||n<1||n>4||!pwOk(n,pw))return false;
  if(n!==SLOT){if(CL.ref&&CL.dirty&&CL.state!=='bad'&&(!CL.file||CL.merged===SLOT)){try{const p=CL.ref.set(localDoc());if(p&&p.catch)p.catch(()=>{})}catch(e){}}clearTimeout(CL.tm);touchSlot();loadSlot(n);CL.merged=0;if(CL.db){CL.ref=CL.db.doc(slotPath(n));CL.dirty=false;cloudSync()}}
- LOCKED=false;saveSlots();return true}
+ LOCKED=false;saveSlots();wsArm(n,pw);return true}
 function deleteSlot(n,pw){
  if(mode==='play'||n<1||n>4||!pwOk(n,pw))return false;
  const keep=CL.file?localSlotDoc(n):null,open=n===SLOT;if(CL.note&&CL.note.n===n)CL.note=null;
  try{localStorage.removeItem(sKey(n));localStorage.removeItem(rKey(n))}catch(e){}
- const now=Date.now();SLOTS.s[n]={n:'',t:now,del:now};
+ const now=Date.now();SLOTS.s[n]={n:'',t:now,del:now};delete WS.k[n];
  if(CL.file){
   /* the save is written to its file first, so the helper can move it into the "old" folder; the open slot's new empty file follows */
   const ref=fileDB.doc(slotPath(n));CL.hold=(CL.hold|0)+1;
@@ -9103,6 +9107,155 @@ function deleteSlot(n,pw){
  if(open){clearTimeout(CL.tm);CL.dirty=false;loadSlot(n);LOCKED=false}
  saveSlots();return true}
 LOCKED=slotLocked(SLOT);SLOTSOK=true;
+
+/* ---------- online saves: a save with a name and a password can be opened on any computer ----------
+   Every computer keeps its own saves. A save that is put online is also kept in a small online store, where it is found again
+   by its name and password alone. The store never gets either of them: the record's address and its key are both worked out
+   from name + password (PBKDF2-SHA-256, WSIT rounds), and the save is encrypted (AES-GCM) before it leaves this computer.
+   So the store holds only scrambled records under scrambled addresses, and does not need to know who is asking.
+   The store answers GET, PUT and DELETE on WSURL/s/<address>.json (a missing record reads as null). */
+const wsOn=()=>!!WSURL&&typeof fetch==='function'&&typeof crypto==='object'&&!!crypto&&!!crypto.subtle&&!(window.claude&&typeof window.claude.use==='function');
+const wsLinked=n=>!!(WSURL&&SLOTS.s[n]&&SLOTS.s[n].ol);   /* with online saves switched off, no save counts as online */
+/* a name as renameSlot keeps it, and the form of it the address is made from (capital letters and extra spaces do not matter) */
+const wsName=s=>String(s||'').replace(/[<>&"']/g,'').replace(/\s+/g,' ').trim().slice(0,18).trim(),wsNorm=s=>wsName(s).toLowerCase();
+const wsB64=u=>{let s='';for(let i=0;i<u.length;i++)s+=String.fromCharCode(u[i]);return btoa(s)},wsU8=s=>{const b=atob(String(s||'')),u=new Uint8Array(b.length);for(let i=0;i<b.length;i++)u[i]=b.charCodeAt(i);return u};
+/* a save with nothing in it and no password (one that was looked at and left again carries the line 'Empty') */
+const wsFree=n=>{const s=slotSum(n);return(s.empty||s.text==='Empty')&&!slotLocked(n)};
+const wsDocN=d=>({v:1,save:(d&&d.save)||{},run:(d&&d.run)||null,rt:(d&&+d.rt)||0});
+/* name + password -> the record's address (43 letters) and the key that opens it */
+async function wsDerive(name,pw){
+ const e=new TextEncoder(),km=await crypto.subtle.importKey('raw',e.encode(String(pw)),'PBKDF2',false,['deriveBits']),
+  b=new Uint8Array(await crypto.subtle.deriveBits({name:'PBKDF2',hash:'SHA-256',salt:e.encode('count-carmine online save 1|'+wsNorm(name)),iterations:WSIT},km,512));
+ return{id:wsB64(b.subarray(0,32)).replace(/\+/g,'-').replace(/\//g,'_').replace(/=+$/,''),key:await crypto.subtle.importKey('raw',b.slice(32),'AES-GCM',false,['encrypt','decrypt'])}}
+async function wsSeal(k,name,doc){
+ const iv=crypto.getRandomValues(new Uint8Array(12)),ct=new Uint8Array(await crypto.subtle.encrypt({name:'AES-GCM',iv},k.key,new TextEncoder().encode(JSON.stringify({v:1,n:name,doc}))));
+ return{v:1,t:Date.now(),iv:wsB64(iv),d:wsB64(ct)}}
+async function wsOpen(k,rec){
+ try{const o=JSON.parse(new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:wsU8(rec.iv)},k.key,wsU8(rec.d))));if(o&&o.v===1&&o.doc&&typeof o.doc==='object')return o}catch(e){}
+ throw{code:'bad'}}
+async function wsReq(method,id,body){
+ let r;try{r=await withTO(fetch(WSURL+'/s/'+id+'.json',{method,cache:'no-store',headers:body?{'Content-Type':'application/json'}:{},body:body?JSON.stringify(body):undefined}),12000)}catch(e){throw{code:'net'}}
+ if(!r.ok)throw{code:'net',status:r.status};
+ try{return await r.json()}catch(e){throw{code:'net'}}}
+/* bring the open save and its online copy together: what another computer unlocked is added here, then this copy goes up.
+   over = this copy replaces an online copy that cannot be read */
+async function wsSync(over){
+ const n=SLOT,k=WS.k[n];if(!wsOn()||!wsLinked(n)||!k||SLEEP)return;if(WS.busy){WS.again=true;return}
+ WS.busy=true;WS.state='sync';if(menuOpen)render();
+ const same=()=>n===SLOT&&wsLinked(n)&&WS.k[n]===k&&!SLEEP;
+ try{
+  const rec=await wsReq('GET',k.id);let o=null;
+  if(rec){try{o=await wsOpen(k,rec)}catch(e){if(over!==true)throw e}}
+  if(same()){
+   if(!rec){const m=slotOf(n);delete m.ol;m.t=Date.now();delete WS.k[n];saveSlots();WS.state='';WS.note='gone'}   /* taken offline on another computer: it stays here, on this computer only */
+   else{let ch=false;
+    if(o&&stable(wsDocN(o.doc))!==stable(localDoc())){const d=o.doc,was=stable(localDoc());
+     /* in the middle of a run the run on this computer stays: only the unlocks are taken in */
+     if(mode==='play'){if((+d.rt||0)>RT)RT=Date.now();mergeDoc({save:d.save,rt:0})}else mergeDoc(d);
+     ch=stable(localDoc())!==was}
+    const doc=localDoc();
+    if(!o||o.n!==slotName(n)||stable(wsDocN(o.doc))!==stable(doc))await wsReq('PUT',k.id,await wsSeal(k,slotName(n),doc));
+    if(same()){WS.state='ok';WS.last=Date.now();WS.note=''}
+    if(ch&&n===SLOT){touchSlot();cloudPush()}}}
+ }catch(e){if(same())WS.state=e&&e.code==='bad'?'bad':'err'}
+ WS.busy=false;if(WS.state==='sync')WS.state='';   /* the save was changed or closed meanwhile */
+ if(WS.again){WS.again=false;wsPush()}
+ TSIG='';if(menuOpen)render()}
+function wsPush(){if(!WSURL||SLEEP||!wsLinked(SLOT)||!WS.k[SLOT])return;clearTimeout(WS.tm);WS.tm=setTimeout(wsSync,1500)}
+/* the password of an online save was just typed: work out its address and key (kept in memory only), then sync */
+async function wsArm(n,pw){
+ if(!wsOn()||!wsLinked(n))return;
+ try{if(!WS.k[n]){const k=await wsDerive(slotName(n),pw);if(wsLinked(n)&&!WS.k[n])WS.k[n]=k}if(n===SLOT)wsSync()}catch(e){}
+ TSIG='';if(menuOpen)render()}
+/* put the open save online under a name and a password. The answer is a short word for the menu */
+async function wsPut(name,pw){
+ const n=SLOT,lk=slotLocked(n);name=wsName(name);pw=String(pw||'');
+ if(!wsOn())return'off';if(wsLinked(n))return'ok';
+ if(wsNorm(name).length<3)return'name';if(lk&&!pwOk(n,pw))return'pw';if(pw.length<WSMIN)return'short';
+ const k=await wsDerive(name,pw);if(await wsReq('GET',k.id))return'taken';
+ if(n!==SLOT||SLEEP)return'err';
+ await wsReq('PUT',k.id,await wsSeal(k,name,localDoc()));
+ const m=slotOf(n);WS.mv=1;if(m.n!==name)renameSlot(n,pw,name);if(!lk)setPw(n,'',pw);WS.mv=0;
+ m.ol=1;m.t=Date.now();saveSlots();WS.k[n]=k;WS.state='ok';WS.last=Date.now();WS.note='';return'ok'}
+/* open an online save in an empty save of this computer. The copy is taken as it is (nothing is mixed), and stamped as new here */
+async function wsFetch(n,name,pw){
+ name=wsName(name);pw=String(pw||'');
+ const free=()=>mode==='title'&&!menuOpen&&!SLEEP&&n>=1&&n<=4&&wsFree(n);
+ if(!wsOn())return'off';if(!free())return'used';
+ for(let q=1;q<=4;q++)if(wsLinked(q)&&wsNorm(slotName(q))===wsNorm(name)&&pwOk(q,pw))return'here';
+ if(wsNorm(name).length<3||pw.length<WSMIN)return'none';
+ const k=await wsDerive(name,pw),rec=await wsReq('GET',k.id);if(!rec)return'none';
+ const o=await wsOpen(k,rec),now=Date.now(),sv=o.doc.save&&typeof o.doc.save==='object'?o.doc.save:{};if(!free())return'used';
+ sv.t=now;
+ try{localStorage.setItem(sKey(n),JSON.stringify(sv));localStorage.setItem(rKey(n),JSON.stringify({rt:now,run:o.doc.run||null}))}catch(e){return'err'}
+ SLOTS.s[n]={n:wsNorm(o.n)===wsNorm(name)?wsName(o.n):name,t:now,ask:1,ol:1};
+ WS.mv=1;setPw(n,'',pw);WS.mv=0;WS.k[n]=k;WS.state='ok';WS.last=now;WS.note='';
+ if(n!==SLOT)openSlot(n,pw);else{loadSlot(n);LOCKED=false;if(CL.ref)cloudPush();wsSync()}
+ touchSlot();return'ok'}
+/* an online save's address comes from its name and password: changing either moves the online copy first, and only then changes it here.
+   name or newPw is null when it stays as it is */
+async function wsMove(n,oldPw,name,newPw){
+ if(!wsOn())return'off';if(!wsLinked(n))return'err';if(!pwOk(n,oldPw))return'pw';
+ name=name===null?slotName(n):wsName(name);const pw=newPw===null?String(oldPw||''):String(newPw||'');
+ if(wsNorm(name).length<3)return'name';if(pw.length<WSMIN)return'short';
+ const k0=WS.k[n]||await wsDerive(slotName(n),oldPw),k1=await wsDerive(name,pw);
+ if(k1.id!==k0.id){
+  if(await wsReq('GET',k1.id))return'taken';
+  let doc=localSlotDoc(n);if(!doc){const rec=await wsReq('GET',k0.id);doc=rec?(await wsOpen(k0,rec)).doc:null}
+  if(!doc||!wsLinked(n))return'err';
+  await wsReq('PUT',k1.id,await wsSeal(k1,name,doc));
+  try{await wsReq('DELETE',k0.id)}catch(e){}}   /* a copy left under the old name and password does no harm */
+ WS.mv=1;if(slotName(n)!==name)renameSlot(n,oldPw,name);if(newPw!==null)setPw(n,oldPw,pw);WS.mv=0;
+ WS.k[n]=k1;if(n===SLOT)wsPush();return'ok'}
+/* take a save offline: its online copy is deleted, the save stays on this computer */
+async function wsOff(n,pw){
+ if(!wsOn())return'off';if(!wsLinked(n))return'ok';if(!pwOk(n,pw)||!slotLocked(n))return'pw';
+ const k=WS.k[n]||await wsDerive(slotName(n),pw);await wsReq('DELETE',k.id);
+ const m=slotOf(n);delete m.ol;m.t=Date.now();delete WS.k[n];saveSlots();WS.state='';WS.note='';return'ok'}
+/* one online request for a menu: no second one starts meanwhile, and its answer goes to cb */
+function wsUi(p,cb){
+ WS.ui=1;TSIG='';if(menuOpen)render();
+ p.then(r=>r,e=>e&&e.code==='bad'?'bad':'err').then(r=>{WS.ui=0;try{cb(r)}catch(e){}TSIG='';if(menuOpen)render();sched()})}
+const WSERR='The online store could not be reached just now. Nothing was changed. Try again in a moment.',
+ WSTX={off:'Online saves are not available here.',pw:'That password is not right.',name:'An online save needs a name of its own, 3 characters or more.',short:'An online save needs a password of '+WSMIN+' characters or more.',
+  taken:'An online save with this name and password already exists. Pick another name or password.',bad:'The online copy was found, but it cannot be read.',err:WSERR};
+/* the main menu's forms: true when the action was an online one and is taken care of here */
+function wsTitleAct(n,a,pw,name,p2){
+ const linked=wsLinked(n);if(a!=='web'&&!((a==='rename'||a==='pw')&&linked))return false;
+ if(WS.ui)return true;
+ const end=(r,okTx)=>{if(r==='ok'){sfx('ui_click');TS.act='';TS.msg=okTx}else{sfx('ui_deny');TS.msg=WSTX[r]||WSERR;TS.foc=1}};
+ if(a==='web'){TS.msg='Looking for the save…';
+  wsUi(wsFetch(n,name,pw),r=>{if(r==='ok'){sfx('ui_pick');TS.act='';TS.view='menu';TS.msg=''}
+   else{sfx('ui_deny');TS.foc=1;TS.msg={none:'No online save has that name and password. Check both. In the password, capital and small letters are different.',used:'That save is not empty any more. Pick an empty one.',here:'That online save is already on this computer. Open it from this list.'}[r]||WSTX[r]||WSERR}})}
+ else if(!wsOn()){sfx('ui_deny');TS.msg='This save is online, and the online store cannot be used here. Its name and password cannot be changed here.'}
+ else if(a==='rename'){TS.msg='Moving the online copy…';wsUi(wsMove(n,pw,name,null),r=>end(r,'Renamed, online too. On other computers, open it with the new name.'))}
+ else if(!p2){sfx('ui_deny');TS.foc=1;TS.msg='An online save needs its password: it is how other computers find it. To remove the password, take the save offline first (camp, Save tab).'}
+ else{TS.msg='Moving the online copy…';wsUi(wsMove(n,pw,null,p2),r=>end(r,'Password changed, online too. On other computers, open it with the new password.'))}
+ return true}
+function wsMsg(t){$('ws-msg').textContent=t}
+/* the camp's Save tab: put online, sync now, take offline, and the password buttons of a save that is online */
+function wsCampAct(a,o,nw){
+ if(WS.ui||!WSURL)return;const n=SLOT,pw=String($('ws-pw').value||''),clr=()=>{$('ws-pw').value='';$('ws-name').value=''};
+ if(a==='sync'){if(WS.k[n])wsSync(WS.state==='bad');return}
+ if(a==='put'){wsMsg('Putting it online…');wsUi(wsPut(SLOTS.s[n]&&SLOTS.s[n].n?SLOTS.s[n].n:$('ws-name').value,pw),r=>{if(r==='ok'){sfx('ui_click');clr();wsMsg('Done. This save is now online.')}
+  else{sfx('ui_deny');wsMsg(r==='short'&&slotLocked(n)?WSTX.short+' Give this save a longer password first, above.':r==='taken'?'An online save with this name and password already exists. If it is yours, open it in an empty save from the main menu instead. Otherwise give this save another name or password first.':WSTX[r]||WSERR)}})}
+ else if(a==='off'){wsMsg('Taking it offline…');wsUi(wsOff(n,pw),r=>{if(r==='ok'){sfx('ui_click');clr();wsMsg('The online copy was deleted. This save is now kept on this computer only.')}else{sfx('ui_deny');wsMsg(r==='pw'?'Type this save\'s password first.':WSTX[r]||WSERR)}})}
+ else if(a==='pwoff'){sfx('ui_deny');slMsg('An online save needs its password: it is how other computers find it. Take the save offline first, below.')}
+ else if(a==='pwset'){if(!nw){sfx('ui_deny');slMsg('Type the new password first.');return}
+  slMsg('Moving the online copy…');wsUi(wsMove(n,o,null,nw),r=>{if(r==='ok'){sfx('ui_click');$('sl-old').value='';$('sl-new').value='';slMsg('Password changed, online too. On other computers, open this save with the new password.')}else{sfx('ui_deny');slMsg(r==='pw'?'The current password is not right.':WSTX[r]||WSERR)}})}}
+function wsRender(){
+ const box=$('ws-box');box.hidden=!WSURL;if(!WSURL)return;
+ const n=SLOT,on=wsOn(),lk=wsLinked(n),named=!!(SLOTS.s[n]&&SLOTS.s[n].n),has=slotLocked(n),show=(id,v)=>{$(id).hidden=!v};
+ $('ws-i').textContent=!on?'Online saves cannot be used in this view. Each save stays on the computer it is played on; the save code below works everywhere.'
+  :lk?'This save is online as "'+slotName(n)+'". To open it on another computer: main menu, Saves, an empty save, "Open an online save", then this name and its password. '
+   +(!WS.k[n]?'Getting ready…':{sync:'Sending…',ok:'The online copy was up to date at '+clock(WS.last)+'.',err:'The online store could not be reached just now. Your progress is safe on this computer, and the game tries again at the next save.',bad:'The online copy cannot be read. Your progress is safe on this computer. "Sync now" replaces the online copy with this one.'}[WS.state]||'')
+   +' Every computer also keeps its own copy. The two are brought together whenever the game saves, and nothing unlocked is ever removed.'
+  :(WS.note==='gone'?'This save was taken offline on another computer, so it is now kept on this computer only. ':'This save is kept on this computer only. ')
+   +'Put it online and you can open it on any computer by typing its name and its password. It needs a name of its own (3 characters or more) and a password of '+WSMIN+' characters or more. The online store never gets the name or the password, and what it keeps is scrambled with them, so nobody can read it without both.';
+ show('ws-name',on&&!lk&&!named);show('ws-pw',on);show('ws-put',on&&!lk);show('ws-sync',on&&lk);show('ws-off',on&&lk);
+ $('ws-pw').placeholder=lk||has?'Password of this save':'New password ('+WSMIN+' characters or more)';$('ws-pw').setAttribute('aria-label',$('ws-pw').placeholder);
+ for(const id of ['ws-put','ws-sync','ws-off'])$(id).disabled=!!WS.ui||(id==='ws-sync'&&(WS.busy||!WS.k[n]))}
+if(typeof document==='object'&&document.addEventListener)document.addEventListener('visibilitychange',()=>{if(!WSURL)return;if(document.hidden){clearTimeout(WS.tm);wsSync()}else if(mode!=='play')wsPush()});
 
 /* ---------- save codes: the same save as text, to carry by hand ---------- */
 function makeCode(){try{return'CC1:'+btoa(unescape(encodeURIComponent(JSON.stringify(localDoc()))))}catch(e){return''}}
@@ -9125,7 +9278,7 @@ function renderSave(){
  const lk=slotLocked(SLOT);
  $('sl-i').textContent='You are playing "'+slotName(SLOT)+'" (save '+SLOT+' of 4). '+(lk?'It has a password, which is asked for to open, change or delete this save.':'It has no password. Set one and it will be asked for to open, change or delete this save.')+' Use a password you do not use anywhere else: this is a simple game lock, not real security, and a forgotten password cannot be recovered. Other saves are opened from the main menu.';
  $('sl-old').hidden=!lk;$('sl-off').hidden=!lk;
- $('sv-sync').disabled=!CL.ref||CL.busy}
+ $('sv-sync').disabled=!CL.ref||CL.busy;wsRender()}
 function slMsg(t){$('sl-msg').textContent=t}
 /* ================= forging: materials dropped by foes, the forge, and the hammering minigame ================= */
 let FG=null,mats=[];
@@ -9771,7 +9924,9 @@ function menuAct(d,id){
  if(d.sv==='now'){svMsg(saveRun(true)?(cleared?'Saved.':'Saved. You will come back at the start of this island.'):(sfx('ui_deny'),'Nothing to save yet.'));render();return}
  if(d.sv==='cont'){sfx('ui_start');closeMenu();resumeRun();return}
  if(d.sv==='quit'){toTitle();return}
+ if(d.ws!==undefined){wsCampAct(String(d.ws));render();return}
  if(d.sv==='pwset'||d.sv==='pwoff'){const o=String($('sl-old').value||''),n=d.sv==='pwoff'?'':String($('sl-new').value||'');
+  if(wsLinked(SLOT)){wsCampAct(d.sv,o,n);render();return}
   if(d.sv==='pwset'&&!n){sfx('ui_deny');slMsg('Type the new password first.')}
   else if(d.sv==='pwoff'&&!slotLocked(SLOT)){sfx('ui_deny');slMsg('This save has no password.')}
   else if(!setPw(SLOT,o,n)){sfx('ui_deny');slMsg('The current password is not right.')}
@@ -10074,14 +10229,15 @@ function drawTitle(){
 let TS={view:'menu',act:'',n:0,msg:'',ask:0,foc:0},fsOn=false,fsNo=false;
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const HOWTX=$('helptx').innerHTML||'',PWNOTE='Use a password you do not use anywhere else. It is a simple game lock, not real security, and a forgotten password cannot be recovered: that save then stays locked.';
-const titleSig=()=>[mode,menuOpen,LOCKED,SLOT,TS.view,TS.act,TS.n,TS.msg,TS.ask,RUN?RUN.t:0,fsOn,fsNo,CL.state,SAVE.tier|0,TIER,DIFF,SAVE.t].join('|');
+const titleSig=()=>[mode,menuOpen,LOCKED,SLOT,TS.view,TS.act,TS.n,TS.msg,TS.ask,RUN?RUN.t:0,fsOn,fsNo,CL.state,SAVE.tier|0,TIER,DIFF,SAVE.t,WS.ui].join('|');
 const tBtn=(a,label,sub,cls)=>'<button data-t="'+a+'"'+(cls?' class="'+cls+'"':'')+'>'+label+(sub?'<small>'+sub+'</small>':'')+'</button>';
 const pwIn=(id,ph,nw)=>'<input id="'+id+'" type="password" autocomplete="'+(nw?'new-password':'off')+'" maxlength="40" placeholder="'+ph+'" aria-label="'+ph+'">';
 function slotForm(n,lk){const a=TS.act,pw=lk?pwIn('t-pw','Password of this save'):'',no='<button data-sgo="0">Cancel</button>';
+ if(a==='web')return'<div class="bt"><input id="t-name" type="text" maxlength="18" autocomplete="off" placeholder="Name of your online save" aria-label="Name of your online save">'+pwIn('t-pw','Its password')+'<button data-sgo="1" class="go"'+(WS.ui?' disabled':'')+'>Open</button>'+no+'</div>';
  if(a==='open')return'<div class="bt">'+pw+'<button data-sgo="1" class="go">Open</button>'+no+'</div>';
  if(a==='rename')return'<div class="bt">'+pw+'<input id="t-name" type="text" maxlength="18" autocomplete="off" placeholder="New name" aria-label="New name"><button data-sgo="1" class="go">Rename</button>'+no+'</div>';
  if(a==='pw')return'<div class="bt">'+pw+pwIn('t-pw2',lk?'New password (leave empty to remove it)':'New password',1)+'<button data-sgo="1" class="go">'+(lk?'Change':'Set password')+'</button>'+no+'</div>';
- return'<p class="twarn">Delete this save for good? Its unlocks, equipment and run are lost'+(CL.file?' (a copy of its save file is kept in the "old" folder)':CL.db?', on every device you play on':'')+'.</p><div class="bt">'+pw+'<button data-sgo="1" class="danger">Yes, delete it</button>'+no+'</div>'}
+ return'<p class="twarn">'+(wsLinked(n)?'Delete this save from this computer? Its online copy is kept, so you can open it again with its name and password. To delete that too, take the save offline first (in the camp, on the Save tab). On this computer its unlocks, equipment and run are lost':'Delete this save for good? Its unlocks, equipment and run are lost')+(CL.file?' (a copy of its save file is kept in the "old" folder)':CL.db?', on every device you play on':'')+'.</p><div class="bt">'+pw+'<button data-sgo="1" class="danger">Yes, delete it</button>'+no+'</div>'}
 function renderTitle(){
  const el=$('title'),qs=s=>el.querySelector?el.querySelector(s):null,keep={},ids=['t-pw','t-pw2','t-name'];
  if(LOCKED&&TS.view!=='saves'){TS.view='saves';TS.act=''}
@@ -10096,11 +10252,11 @@ function renderTitle(){
    +tBtn('how','How to play','Controls and tips')+(fsNo?'':tBtn('fs',fsOn?'Leave full screen':'Full screen',''))+'</div>'
    +'<div id="tfoot">'+nm+': '+esc(slotSum(SLOT).text)+' · playing on '+DIFN[DIFF]+(TIER?', Peril '+TIER:'')+'</div>'}
  else if(TS.view==='saves'){
-  h='<div class="tpanel"><h2>Saves</h2><p>'+(LOCKED?'<b>"'+esc(slotName(SLOT))+'" is locked.</b> Type its password to open it, or pick another save. ':'')+'There are four saves. Each is a whole game of its own, with its own unlocks, equipment and run. A save can have a password, which is then needed to open, change or delete it.</p><div class="sgrid">';
+  h='<div class="tpanel"><h2>Saves</h2><p>'+(LOCKED?'<b>"'+esc(slotName(SLOT))+'" is locked.</b> Type its password to open it, or pick another save. ':'')+'There are four saves. Each is a whole game of its own, with its own unlocks, equipment and run. A save can have a password, which is then needed to open, change or delete it.'+(wsOn()?' A save with a name and a password can also be put online (in the camp, on the Save tab) and then opened on any computer.':'')+'</p><div class="sgrid">';
   for(let n=1;n<=4;n++){const s=slotSum(n),lk=slotLocked(n),cur=n===SLOT&&!LOCKED,named=!!(SLOTS.s[n]&&SLOTS.s[n].n);
-   h+='<div class="scard'+(cur?' cur':'')+'"><span class="tg">Save '+n+(cur?' · in use':'')+(lk?' · password':'')+'</span><b>'+esc(slotName(n))+'</b><small>'+esc(s.text)+'</small>';
+   h+='<div class="scard'+(cur?' cur':'')+'"><span class="tg">Save '+n+(cur?' · in use':'')+(lk?' · password':'')+(wsLinked(n)?' · online':'')+'</span><b>'+esc(slotName(n))+'</b><small>'+esc(s.text)+'</small>';
    if(TS.act&&TS.n===n)h+=slotForm(n,lk);
-   else h+='<div class="bt">'+(cur?'':'<button data-so="'+n+'" class="go">'+(s.empty&&!lk?'Start here':'Open')+'</button>')+'<button data-sr="'+n+'">Rename</button><button data-sp="'+n+'">'+(lk?'Change password':'Set password')+'</button><button data-sd="'+n+'"'+(s.empty&&!lk&&!named?' disabled':'')+'>Delete</button></div>';
+   else h+='<div class="bt">'+(cur?'':'<button data-so="'+n+'" class="go">'+(s.empty&&!lk?'Start here':'Open')+'</button>')+'<button data-sr="'+n+'">Rename</button><button data-sp="'+n+'">'+(lk?'Change password':'Set password')+'</button><button data-sd="'+n+'"'+(s.empty&&!lk&&!named?' disabled':'')+'>Delete</button>'+(wsOn()&&wsFree(n)?'<button data-sw="'+n+'">Open an online save</button>':'')+'</div>';
    h+='</div>'}
   h+='</div><p class="tmsg" role="status">'+esc(TS.msg)+'</p><p class="sm">'+PWNOTE+'</p>'+(LOCKED?'':'<div class="bt"><button data-t="back">Back</button></div>')+'</div>'}
  else if(TS.view==='first')h='<div class="tpanel narrow"><h2>Protect this save?</h2><p>You can give "'+esc(slotName(SLOT))+'" a password. It is then asked for to open, change or delete this save. You can also set it later: here under Saves, or in the camp on the Save tab.</p><div class="bt">'+pwIn('t-pw2','Password (optional)',1)+'<button data-t="first-set" class="go">Set it and begin</button><button data-t="first-skip">Begin without a password</button><button data-t="back">Back</button></div><p class="tmsg" role="status">'+esc(TS.msg)+'</p><p class="sm">'+PWNOTE+'</p></div>';
@@ -10133,12 +10289,14 @@ function titleAct(d){
  else if(d.sr!==undefined){sfx('ui_click');TS.act='rename';TS.n=+d.sr;TS.foc=1}
  else if(d.sp!==undefined){sfx('ui_click');TS.act='pw';TS.n=+d.sp;TS.foc=1}
  else if(d.sd!==undefined){sfx('ui_click');TS.act='del';TS.n=+d.sd;TS.foc=1}
+ else if(d.sw!==undefined){sfx('ui_click');TS.act='web';TS.n=+d.sw;TS.foc=1}
  else if(d.sgo!==undefined&&TS.act){const n=TS.n,a=TS.act,pw=val('t-pw','pw');
   if(String(d.sgo)==='0'){sfx('ui_click');TS.act=''}
+  else if(wsTitleAct(n,a,pw,val('t-name','name'),val('t-pw2','pw2'))){}
   else if(a==='open'){if(openSlot(n,pw)){sfx('ui_pick');TS.act='';TS.view='menu'}else{sfx('ui_deny');TS.msg=bad;TS.foc=1}}
   else if(a==='rename'){if(renameSlot(n,pw,val('t-name','name'))){sfx('ui_click');TS.act='';TS.msg='Renamed.'}else{sfx('ui_deny');TS.msg=bad;TS.foc=1}}
   else if(a==='pw'){const p2=val('t-pw2','pw2');if(!slotLocked(n)&&!p2){sfx('ui_deny');TS.msg='Type the new password first.';TS.foc=1}else if(setPw(n,pw,p2)){sfx('ui_click');TS.act='';TS.msg=p2?'Password set for "'+slotName(n)+'".':'Password removed.'}else{sfx('ui_deny');TS.msg=bad;TS.foc=1}}
-  else if(a==='del'){if(deleteSlot(n,pw)){sfx('ui_click');TS.act='';TS.msg='Save '+n+' was deleted.'}else{sfx('ui_deny');TS.msg=bad;TS.foc=1}}}
+  else if(a==='del'){const ol=wsLinked(n);if(deleteSlot(n,pw)){sfx('ui_click');TS.act='';TS.msg='Save '+n+' was deleted'+(ol?' from this computer. Its online copy is kept.':'.')}else{sfx('ui_deny');TS.msg=bad;TS.foc=1}}}
  TSIG=''}
 $('title').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)titleAct(b.dataset)});
 $('title').addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.tagName==='INPUT'){e.preventDefault();titleAct(TS.view==='first'?{t:'first-set'}:{sgo:'1'})}});

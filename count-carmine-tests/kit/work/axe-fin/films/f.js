@@ -16,7 +16,7 @@ const zx0=(P.x+o.x)/2,zy0=(BT==='count'?G:o.y)-(window.__zup||50);
 while(t<len){if(window.__each)window.__each(t);FILM.play(1/60);t+=1/60;if(hst>0)hs++;
  if(t>=next-1e-9){const L=BT+' '+t.toFixed(2)+' sc='+tl().toFixed(2)+(hst>0?' HST':'')+(shake>3?' sh'+Math.round(shake):'')+(flash>.05?' fl'+flash.toFixed(2):'');
   if(!zw)FILM.grab(L);
-  else{const z=SCN?1+(SCN.zs-1)*clamp((SCN.d-SCN.t)/.4,0,1):1,q=scr(zx0,zy0),w=zw*z;FILM.crop(L,clamp(q[0]-w/2,0,W-w),clamp(q[1]-w*9/32,0,H-w*9/16),w,w*9/16)}
+  else{const z=SCN?1+(SCN.zs-1)*clamp((SCN.d-SCN.t)/.4,0,1):1,q=SCN&&!window.__fixz?scr(SCN.fxs,SCN.fys+(window.__zdy||0)):scr(zx0,zy0),w=zw*z;FILM.crop(L,clamp(q[0]-w/2,0,W-w),clamp(q[1]-w*9/32,0,H-w*9/16),w,w*9/16)}
   next+=ev}}
 if(typeof scErr!=='undefined'&&scErr)window.__errs.push('scErr '+scErr);
 window.__errs.push('info: SCN '+(SCN?'still on':'null')+' PZ '+(PZ?'set':'null')+' hstFrames '+hs);

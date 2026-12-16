@@ -1,0 +1,274 @@
+ok   warlord 1: no scene when scenes are off 
+ok   warlord 1 off: the mini boss is dead and its chest dropped 
+ok   warlord 1 off: nothing left behind, no scene error 
+ok   warlord 1 end: a finishing move starts at 0 health 
+ok   warlord 1: it ends by itself in 3.4 s 
+ok   warlord 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 1 end: the mini boss is dead and its chest dropped 
+ok   warlord 1 end: nothing left behind, no scene error 
+ok   warlord 1 enter: a finishing move starts at 0 health 
+ok   warlord 1 enter: skipped at once 
+ok   warlord 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 1 enter: the mini boss is dead and its chest dropped 
+ok   warlord 1 enter: nothing left behind, no scene error 
+ok   warlord 1 nos: a finishing move starts at 0 health 
+ok   warlord 1 nos: skipped at once 
+ok   warlord 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 1 nos: the mini boss is dead and its chest dropped 
+ok   warlord 1 nos: nothing left behind, no scene error 
+ok   warlord 2: no scene when scenes are off 
+ok   warlord 2 off: the mini boss is dead and its chest dropped 
+ok   warlord 2 off: nothing left behind, no scene error 
+ok   warlord 2 end: a finishing move starts at 0 health 
+FAIL warlord 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   warlord 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 2 end: the mini boss is dead and its chest dropped 
+ok   warlord 2 end: nothing left behind, no scene error 
+ok   warlord 2 enter: a finishing move starts at 0 health 
+ok   warlord 2 enter: skipped at once 
+ok   warlord 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 2 enter: the mini boss is dead and its chest dropped 
+ok   warlord 2 enter: nothing left behind, no scene error 
+ok   warlord 2 nos: a finishing move starts at 0 health 
+ok   warlord 2 nos: skipped at once 
+ok   warlord 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   warlord 2 nos: the mini boss is dead and its chest dropped 
+ok   warlord 2 nos: nothing left behind, no scene error 
+ok   archmage 1: no scene when scenes are off 
+ok   archmage 1 off: the mini boss is dead and its chest dropped 
+ok   archmage 1 off: nothing left behind, no scene error 
+ok   archmage 1 end: a finishing move starts at 0 health 
+ok   archmage 1: it ends by itself in 3.4 s 
+ok   archmage 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 1 end: the mini boss is dead and its chest dropped 
+ok   archmage 1 end: nothing left behind, no scene error 
+ok   archmage 1 enter: a finishing move starts at 0 health 
+ok   archmage 1 enter: skipped at once 
+ok   archmage 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 1 enter: the mini boss is dead and its chest dropped 
+ok   archmage 1 enter: nothing left behind, no scene error 
+ok   archmage 1 nos: a finishing move starts at 0 health 
+ok   archmage 1 nos: skipped at once 
+ok   archmage 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 1 nos: the mini boss is dead and its chest dropped 
+ok   archmage 1 nos: nothing left behind, no scene error 
+ok   archmage 2: no scene when scenes are off 
+ok   archmage 2 off: the mini boss is dead and its chest dropped 
+ok   archmage 2 off: nothing left behind, no scene error 
+ok   archmage 2 end: a finishing move starts at 0 health 
+FAIL archmage 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   archmage 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 2 end: the mini boss is dead and its chest dropped 
+ok   archmage 2 end: nothing left behind, no scene error 
+ok   archmage 2 enter: a finishing move starts at 0 health 
+ok   archmage 2 enter: skipped at once 
+ok   archmage 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 2 enter: the mini boss is dead and its chest dropped 
+ok   archmage 2 enter: nothing left behind, no scene error 
+ok   archmage 2 nos: a finishing move starts at 0 health 
+ok   archmage 2 nos: skipped at once 
+ok   archmage 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   archmage 2 nos: the mini boss is dead and its chest dropped 
+ok   archmage 2 nos: nothing left behind, no scene error 
+ok   golem 1: no scene when scenes are off 
+ok   golem 1 off: the mini boss is dead and its chest dropped 
+ok   golem 1 off: nothing left behind, no scene error 
+ok   golem 1 end: a finishing move starts at 0 health 
+ok   golem 1: it ends by itself in 3.4 s 
+ok   golem 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 1 end: the mini boss is dead and its chest dropped 
+ok   golem 1 end: nothing left behind, no scene error 
+ok   golem 1 enter: a finishing move starts at 0 health 
+ok   golem 1 enter: skipped at once 
+ok   golem 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 1 enter: the mini boss is dead and its chest dropped 
+ok   golem 1 enter: nothing left behind, no scene error 
+ok   golem 1 nos: a finishing move starts at 0 health 
+ok   golem 1 nos: skipped at once 
+ok   golem 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 1 nos: the mini boss is dead and its chest dropped 
+ok   golem 1 nos: nothing left behind, no scene error 
+ok   golem 2: no scene when scenes are off 
+ok   golem 2 off: the mini boss is dead and its chest dropped 
+ok   golem 2 off: nothing left behind, no scene error 
+ok   golem 2 end: a finishing move starts at 0 health 
+FAIL golem 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   golem 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 2 end: the mini boss is dead and its chest dropped 
+ok   golem 2 end: nothing left behind, no scene error 
+ok   golem 2 enter: a finishing move starts at 0 health 
+ok   golem 2 enter: skipped at once 
+ok   golem 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 2 enter: the mini boss is dead and its chest dropped 
+ok   golem 2 enter: nothing left behind, no scene error 
+ok   golem 2 nos: a finishing move starts at 0 health 
+ok   golem 2 nos: skipped at once 
+ok   golem 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   golem 2 nos: the mini boss is dead and its chest dropped 
+ok   golem 2 nos: nothing left behind, no scene error 
+ok   necro 1: no scene when scenes are off 
+ok   necro 1 off: the mini boss is dead and its chest dropped 
+ok   necro 1 off: nothing left behind, no scene error 
+ok   necro 1 end: a finishing move starts at 0 health 
+ok   necro 1: it ends by itself in 3.4 s 
+ok   necro 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 1 end: the mini boss is dead and its chest dropped 
+ok   necro 1 end: nothing left behind, no scene error 
+ok   necro 1 enter: a finishing move starts at 0 health 
+ok   necro 1 enter: skipped at once 
+ok   necro 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 1 enter: the mini boss is dead and its chest dropped 
+ok   necro 1 enter: nothing left behind, no scene error 
+ok   necro 1 nos: a finishing move starts at 0 health 
+ok   necro 1 nos: skipped at once 
+ok   necro 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 1 nos: the mini boss is dead and its chest dropped 
+ok   necro 1 nos: nothing left behind, no scene error 
+ok   necro 2: no scene when scenes are off 
+ok   necro 2 off: the mini boss is dead and its chest dropped 
+ok   necro 2 off: nothing left behind, no scene error 
+ok   necro 2 end: a finishing move starts at 0 health 
+FAIL necro 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   necro 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 2 end: the mini boss is dead and its chest dropped 
+ok   necro 2 end: nothing left behind, no scene error 
+ok   necro 2 enter: a finishing move starts at 0 health 
+ok   necro 2 enter: skipped at once 
+ok   necro 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 2 enter: the mini boss is dead and its chest dropped 
+ok   necro 2 enter: nothing left behind, no scene error 
+ok   necro 2 nos: a finishing move starts at 0 health 
+ok   necro 2 nos: skipped at once 
+ok   necro 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   necro 2 nos: the mini boss is dead and its chest dropped 
+ok   necro 2 nos: nothing left behind, no scene error 
+ok   duelist 1: no scene when scenes are off 
+ok   duelist 1 off: the mini boss is dead and its chest dropped 
+ok   duelist 1 off: nothing left behind, no scene error 
+ok   duelist 1 end: a finishing move starts at 0 health 
+ok   duelist 1: it ends by itself in 3.4 s 
+ok   duelist 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 1 end: the mini boss is dead and its chest dropped 
+ok   duelist 1 end: nothing left behind, no scene error 
+ok   duelist 1 enter: a finishing move starts at 0 health 
+ok   duelist 1 enter: skipped at once 
+ok   duelist 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 1 enter: the mini boss is dead and its chest dropped 
+ok   duelist 1 enter: nothing left behind, no scene error 
+ok   duelist 1 nos: a finishing move starts at 0 health 
+ok   duelist 1 nos: skipped at once 
+ok   duelist 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 1 nos: the mini boss is dead and its chest dropped 
+ok   duelist 1 nos: nothing left behind, no scene error 
+ok   duelist 2: no scene when scenes are off 
+ok   duelist 2 off: the mini boss is dead and its chest dropped 
+ok   duelist 2 off: nothing left behind, no scene error 
+ok   duelist 2 end: a finishing move starts at 0 health 
+FAIL duelist 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   duelist 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 2 end: the mini boss is dead and its chest dropped 
+ok   duelist 2 end: nothing left behind, no scene error 
+ok   duelist 2 enter: a finishing move starts at 0 health 
+ok   duelist 2 enter: skipped at once 
+ok   duelist 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 2 enter: the mini boss is dead and its chest dropped 
+ok   duelist 2 enter: nothing left behind, no scene error 
+ok   duelist 2 nos: a finishing move starts at 0 health 
+ok   duelist 2 nos: skipped at once 
+ok   duelist 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   duelist 2 nos: the mini boss is dead and its chest dropped 
+ok   duelist 2 nos: nothing left behind, no scene error 
+ok   champion 1: no scene when scenes are off 
+ok   champion 1 off: the mini boss is dead and its chest dropped 
+ok   champion 1 off: nothing left behind, no scene error 
+ok   champion 1 end: a finishing move starts at 0 health 
+ok   champion 1: it ends by itself in 3.4 s 
+ok   champion 1 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 1 end: the mini boss is dead and its chest dropped 
+ok   champion 1 end: nothing left behind, no scene error 
+ok   champion 1 enter: a finishing move starts at 0 health 
+ok   champion 1 enter: skipped at once 
+ok   champion 1 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 1 enter: the mini boss is dead and its chest dropped 
+ok   champion 1 enter: nothing left behind, no scene error 
+ok   champion 1 nos: a finishing move starts at 0 health 
+ok   champion 1 nos: skipped at once 
+ok   champion 1 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 1 nos: the mini boss is dead and its chest dropped 
+ok   champion 1 nos: nothing left behind, no scene error 
+ok   champion 2: no scene when scenes are off 
+ok   champion 2 off: the mini boss is dead and its chest dropped 
+ok   champion 2 off: nothing left behind, no scene error 
+ok   champion 2 end: a finishing move starts at 0 health 
+FAIL champion 2: it ends by itself in 4.2 s {"started": true, "ended": 3.408333333333324, "dur": 3.408333333333324}
+ok   champion 2 end: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 2 end: the mini boss is dead and its chest dropped 
+ok   champion 2 end: nothing left behind, no scene error 
+ok   champion 2 enter: a finishing move starts at 0 health 
+ok   champion 2 enter: skipped at once 
+ok   champion 2 enter: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 2 enter: the mini boss is dead and its chest dropped 
+ok   champion 2 enter: nothing left behind, no scene error 
+ok   champion 2 nos: a finishing move starts at 0 health 
+ok   champion 2 nos: skipped at once 
+ok   champion 2 nos: the hero is left on the end mark, on the floor, inside the hall 
+ok   champion 2 nos: the mini boss is dead and its chest dropped 
+ok   champion 2 nos: nothing left behind, no scene error 
+ok   count 1 off: unlocks saved at the moment he falls 
+ok   count 1 off: the win comes 
+ok   count 1 off: nothing left behind, no scene error 
+ok   count 1 end: unlocks saved at the moment he falls 
+ok   count 1 end: the finisher starts 
+ok   count 1: the scene lasts 4 s 
+ok   count 1 end: the scene never moves the Count himself 
+ok   count 1 end: the win comes 
+ok   count 1: the win comes within 7 s 
+ok   count 1 end: nothing left behind, no scene error 
+ok   count 1 enter: unlocks saved at the moment he falls 
+ok   count 1 enter: the finisher starts 
+ok   count 1 enter: skipped at once 
+ok   count 1 enter: the scene never moves the Count himself 
+ok   count 1 enter: the win comes 
+ok   count 1 enter: nothing left behind, no scene error 
+ok   count 1 nos: unlocks saved at the moment he falls 
+ok   count 1 nos: the finisher starts 
+ok   count 1 nos: skipped at once 
+ok   count 1 nos: the scene never moves the Count himself 
+ok   count 1 nos: the win comes 
+ok   count 1 nos: nothing left behind, no scene error 
+ok   count 2 off: unlocks saved at the moment he falls 
+ok   count 2 off: the win comes 
+ok   count 2 off: nothing left behind, no scene error 
+ok   count 2 end: unlocks saved at the moment he falls 
+ok   count 2 end: the finisher starts 
+FAIL count 2: the scene lasts 4.9 s {"dur": 4.008333333333322}
+ok   count 2 end: the scene never moves the Count himself 
+ok   count 2 end: the win comes 
+ok   count 2: the win comes within 7.9 s 
+ok   count 2 end: nothing left behind, no scene error 
+ok   count 2 enter: unlocks saved at the moment he falls 
+ok   count 2 enter: the finisher starts 
+ok   count 2 enter: skipped at once 
+ok   count 2 enter: the scene never moves the Count himself 
+ok   count 2 enter: the win comes 
+ok   count 2 enter: nothing left behind, no scene error 
+ok   count 2 nos: unlocks saved at the moment he falls 
+ok   count 2 nos: the finisher starts 
+ok   count 2 nos: skipped at once 
+ok   count 2 nos: the scene never moves the Count himself 
+ok   count 2 nos: the win comes 
+ok   count 2 nos: nothing left behind, no scene error 
+ok   odd golem 1: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd duelist 1: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd champion 1: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd warlord 1: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd necro 1: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd golem 2: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd duelist 2: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd champion 2: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd warlord 2: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd necro 2: plays to its end, hero inside the hall, chest dropped, no error 
+ok   odd count 1 high up by the wall: plays, the win comes, no error 
+ok   odd count 2 high up by the wall: plays, the win comes, no error 
+ok   every fin_spear/fin_axe/fin_count/fin_boss sound played has a recipe (25 names) 
+data {"draws": 12884, "D": {"warlord/1/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "ox": 500, "oy": 370, "hp": -998}, "warlord/1/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "ox": 500, "oy": 370, "hp": -998}, "warlord/1/enter": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "ox": 500, "oy": 370, "hp": -998}, "warlord/1/nos": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "ox": 500, "oy": 370, "hp": -998}, "warlord/2/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "ox": 500, "oy": 370, "hp": -998}, "warlord/2/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string

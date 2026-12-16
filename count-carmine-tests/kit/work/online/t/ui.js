@@ -1,0 +1,41 @@
+/* the menus: main menu > Saves, and the camp's Save tab */
+(async()=>{try{
+ await store('/wipe');localStorage.clear();loadSlot(1);for(const n of [1,2,3,4])delete SLOTS.s[n];saveSlots();
+ await farSave('Peter Two','newpass99',120,3600000);
+ TS.view='saves';TS.act='';renderTitle();
+ rec('Saves: every empty save offers "Open an online save", and the text explains it',(html().match(/Open an online save/g)||[]).length===4&&html().includes('can also be put online'),{n:(html().match(/Open an online save/g)||[]).length});
+ titleAct({sw:'2'});renderTitle();
+ rec('the form asks for name and password',TS.act==='web'&&TS.n===2&&html().includes('id="t-name"')&&html().includes('id="t-pw"'));
+ titleAct({sgo:'1',name:'Peter Two',pw:'wrongpass'});rec('while it looks, it says so',TS.msg==='Looking for the save…'&&WS.ui===1,{m:TS.msg});
+ await settled();rec('wrong password: a clear message, the form stays',TS.act==='web'&&TS.msg.startsWith('No online save has that name and password')&&SLOT===1,{m:TS.msg});
+ titleAct({sgo:'1',name:'peter two',pw:'newpass99'});await settled();
+ rec('right ones: the save opens and the main menu shows',TS.view==='menu'&&TS.act===''&&SLOT===2&&SAVE.mat.iron===120&&slotName(2)==='Peter Two',{v:TS.view,SLOT,m:TS.msg});
+ TS.view='saves';renderTitle();
+ rec('its card says online, and offers no second "Open an online save"',html().includes('Save 2 · in use · password · online')&&(html().match(/Open an online save/g)||[]).length===3,{n:(html().match(/Open an online save/g)||[]).length,tags:(html().match(/<span class="tg">[^<]*/g)||[])});
+ titleAct({sr:'2'});titleAct({sgo:'1',pw:'newpass99',name:'Peter Three'});rec('rename: it says it is moving the online copy',TS.msg==='Moving the online copy…');
+ await settled();rec('renamed, online too',slotName(2)==='Peter Three'&&TS.msg.startsWith('Renamed, online too')&&TS.act===''&&Object.keys(await store('/dump')).join()===WS.k[2].id,{m:TS.msg});
+ titleAct({sr:'2'});titleAct({sgo:'1',pw:'bad',name:'Nope Nope'});await settled();rec('rename with a wrong password: refused',slotName(2)==='Peter Three'&&TS.msg==='That password is not right.'&&TS.act==='rename',{m:TS.msg});
+ titleAct({sgo:'0'});titleAct({sp:'2'});titleAct({sgo:'1',pw:'newpass99',pw2:''});
+ rec('removing the password of an online save: refused with the reason',TS.msg.startsWith('An online save needs its password')&&pwOk(2,'newpass99')&&slotLocked(2),{m:TS.msg});
+ titleAct({sgo:'1',pw:'newpass99',pw2:'third-pass1'});await settled();
+ rec('new password, online too',pwOk(2,'third-pass1')&&TS.msg.startsWith('Password changed, online too')&&Object.keys(await store('/dump')).join()===WS.k[2].id,{m:TS.msg});
+ titleAct({sd:'2'});renderTitle();rec('the delete form says the online copy is kept',html().includes('Its online copy is kept'));
+ titleAct({sgo:'0'});TS.view='menu';
+ /* the camp */
+ openMenu();mtab='save';render();
+ rec('camp, Save tab: the online section shows this save as online',!$('ws-box').hidden&&$('ws-i').textContent.includes('This save is online as "Peter Three"')&&$('ws-put').hidden&&!$('ws-sync').hidden&&!$('ws-off').hidden&&$('ws-name').hidden,{t:$('ws-i').textContent});
+ menuAct({sv:'pwoff'},'');rec('"Remove password" explains why not',$('sl-msg').textContent.startsWith('An online save needs its password')&&slotLocked(2));
+ $('sl-old').value='third-pass1';$('sl-new').value='fourth-pass1';menuAct({sv:'pwset'},'');await settled();
+ rec('"Set password" changes it online too',pwOk(2,'fourth-pass1')&&$('sl-msg').textContent.startsWith('Password changed, online too')&&$('sl-old').value==='',{m:$('sl-msg').textContent});
+ $('ws-pw').value='oops';menuAct({ws:'off'},'');await settled();rec('take offline with a wrong password: refused',wsLinked(2)&&$('ws-msg').textContent.startsWith('Type this save'),{m:$('ws-msg').textContent});
+ $('ws-pw').value='fourth-pass1';menuAct({ws:'off'},'');await settled();
+ rec('take offline: done, and the section changes',!wsLinked(2)&&$('ws-msg').textContent.startsWith('The online copy was deleted')&&!$('ws-put').hidden&&$('ws-off').hidden&&Object.keys(await store('/dump')).length===0&&$('ws-pw').value==='',{m:$('ws-msg').textContent});
+ $('ws-pw').value='fourth-pass1';menuAct({ws:'put'},'');await settled();
+ rec('put online from the camp',wsLinked(2)&&$('ws-msg').textContent==='Done. This save is now online.'&&Object.keys(await store('/dump')).length===1,{m:$('ws-msg').textContent});
+ closeMenu();openSlot(3,'');openMenu();mtab='save';render();
+ rec('a save with no name and no password: the section asks for both',!$('ws-name').hidden&&$('ws-pw').placeholder==='New password (6 characters or more)'&&$('ws-i').textContent.startsWith('This save is kept on this computer only.'),{p:$('ws-pw').placeholder});
+ $('ws-name').value='Brody Test';$('ws-pw').value='abc';menuAct({ws:'put'},'');await settled();rec('too short a password: says so',!wsLinked(3)&&$('ws-msg').textContent.startsWith('An online save needs a password of 6 characters or more')&&!slotLocked(3),{m:$('ws-msg').textContent});
+ $('ws-pw').value='brodypw1';menuAct({ws:'put'},'');await settled();
+ rec('name and password given there: online, named and locked',wsLinked(3)&&slotName(3)==='Brody Test'&&slotLocked(3)&&pwOk(3,'brodypw1')&&Object.keys(await store('/dump')).length===2,{m:$('ws-msg').textContent});
+ closeMenu();
+}catch(e){fail(e)}finish()})();
