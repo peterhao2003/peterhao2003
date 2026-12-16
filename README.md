@@ -72,7 +72,10 @@ The version number is the `VERSION` line near the top of the script in `index.ht
 
 ## Team rules
 
-<!-- TODO(human): the owner writes the team's own rules here -->
+- Every change goes through a pull request. The owner (`peterhao2003`) approves it before it joins `main`.
+- Before you start, tell the owner what you are going to work on, so two people never edit the same part of `index.html` at once.
+- Play the game and check that your change works before you send it.
+- Only the owner raises the version number and makes a release.
 
 ## Running the tests
 
