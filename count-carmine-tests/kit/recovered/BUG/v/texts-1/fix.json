@@ -1,0 +1,2 @@
+[{"old_text":"if(e.ph===2){e.on-=dt;if(e.on<=0){e.on=0;e.ph=0;e.t=10}}}","new_text":"if(e.ph===2){e.on-=dt;if(e.on<=0){e.on=0;e.ph=0;e.t=10-2.6}}}   /* 10 s from one gust to the next, the gust itself included */"},
+{"old_text":"breakPlat(p,4)}e.ph=0;e.t=13;e.list=null}}}}","new_text":"breakPlat(p,4)}e.ph=0;e.t=13-1.5;e.list=null}}}}   /* 13 s from one crumble to the next, the 1.5 s glow included */"}]

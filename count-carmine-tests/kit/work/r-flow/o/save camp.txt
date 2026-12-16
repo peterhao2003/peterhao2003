@@ -1,0 +1,2 @@
+./rt.sh: line 5: $D/o/$n/test.js: ambiguous redirect
+usage: run.sh test.js work-dir [game.html]

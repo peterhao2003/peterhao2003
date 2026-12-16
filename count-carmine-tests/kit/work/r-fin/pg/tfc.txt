@@ -1,0 +1,248 @@
+ok   warlord 5: no scene when scenes are off 
+ok   warlord 5 off: the mini boss is dead and its chest dropped 
+ok   warlord 5 off: nothing left behind 
+ok   warlord 5 end: a finishing move starts at 0 health 
+ok   warlord 5: it ends by itself in 3 to 4 s 
+ok   warlord 5: its sounds play once each and all have recipes 
+ok   warlord 5 end: the mini boss is dead and its chest dropped 
+ok   warlord 5 end: nothing left behind 
+ok   warlord 5 enter: a finishing move starts at 0 health 
+ok   warlord 5 enter: skipped at once 
+ok   warlord 5 enter: the mini boss is dead and its chest dropped 
+ok   warlord 5 enter: nothing left behind 
+ok   warlord 5 nos: a finishing move starts at 0 health 
+ok   warlord 5 nos: skipped at once 
+ok   warlord 5 nos: the mini boss is dead and its chest dropped 
+ok   warlord 5 nos: nothing left behind 
+ok   warlord 6: no scene when scenes are off 
+ok   warlord 6 off: the mini boss is dead and its chest dropped 
+ok   warlord 6 off: nothing left behind 
+ok   warlord 6 end: a finishing move starts at 0 health 
+ok   warlord 6: it ends by itself in 3 to 4 s 
+ok   warlord 6: its sounds play once each and all have recipes 
+ok   warlord 6 end: the mini boss is dead and its chest dropped 
+ok   warlord 6 end: nothing left behind 
+ok   warlord 6 enter: a finishing move starts at 0 health 
+ok   warlord 6 enter: skipped at once 
+ok   warlord 6 enter: the mini boss is dead and its chest dropped 
+ok   warlord 6 enter: nothing left behind 
+ok   warlord 6 nos: a finishing move starts at 0 health 
+ok   warlord 6 nos: skipped at once 
+ok   warlord 6 nos: the mini boss is dead and its chest dropped 
+ok   warlord 6 nos: nothing left behind 
+ok   archmage 5: no scene when scenes are off 
+ok   archmage 5 off: the mini boss is dead and its chest dropped 
+ok   archmage 5 off: nothing left behind 
+ok   archmage 5 end: a finishing move starts at 0 health 
+ok   archmage 5: it ends by itself in 3 to 4 s 
+ok   archmage 5: its sounds play once each and all have recipes 
+ok   archmage 5 end: the mini boss is dead and its chest dropped 
+ok   archmage 5 end: nothing left behind 
+ok   archmage 5 enter: a finishing move starts at 0 health 
+ok   archmage 5 enter: skipped at once 
+ok   archmage 5 enter: the mini boss is dead and its chest dropped 
+ok   archmage 5 enter: nothing left behind 
+ok   archmage 5 nos: a finishing move starts at 0 health 
+ok   archmage 5 nos: skipped at once 
+ok   archmage 5 nos: the mini boss is dead and its chest dropped 
+ok   archmage 5 nos: nothing left behind 
+ok   archmage 6: no scene when scenes are off 
+ok   archmage 6 off: the mini boss is dead and its chest dropped 
+ok   archmage 6 off: nothing left behind 
+ok   archmage 6 end: a finishing move starts at 0 health 
+ok   archmage 6: it ends by itself in 3 to 4 s 
+ok   archmage 6: its sounds play once each and all have recipes 
+ok   archmage 6 end: the mini boss is dead and its chest dropped 
+ok   archmage 6 end: nothing left behind 
+ok   archmage 6 enter: a finishing move starts at 0 health 
+ok   archmage 6 enter: skipped at once 
+ok   archmage 6 enter: the mini boss is dead and its chest dropped 
+ok   archmage 6 enter: nothing left behind 
+ok   archmage 6 nos: a finishing move starts at 0 health 
+ok   archmage 6 nos: skipped at once 
+ok   archmage 6 nos: the mini boss is dead and its chest dropped 
+ok   archmage 6 nos: nothing left behind 
+ok   golem 5: no scene when scenes are off 
+ok   golem 5 off: the mini boss is dead and its chest dropped 
+ok   golem 5 off: nothing left behind 
+ok   golem 5 end: a finishing move starts at 0 health 
+ok   golem 5: it ends by itself in 3 to 4 s 
+ok   golem 5: its sounds play once each and all have recipes 
+ok   golem 5 end: the mini boss is dead and its chest dropped 
+ok   golem 5 end: nothing left behind 
+ok   golem 5 enter: a finishing move starts at 0 health 
+ok   golem 5 enter: skipped at once 
+ok   golem 5 enter: the mini boss is dead and its chest dropped 
+ok   golem 5 enter: nothing left behind 
+ok   golem 5 nos: a finishing move starts at 0 health 
+ok   golem 5 nos: skipped at once 
+ok   golem 5 nos: the mini boss is dead and its chest dropped 
+ok   golem 5 nos: nothing left behind 
+ok   golem 6: no scene when scenes are off 
+ok   golem 6 off: the mini boss is dead and its chest dropped 
+ok   golem 6 off: nothing left behind 
+ok   golem 6 end: a finishing move starts at 0 health 
+ok   golem 6: it ends by itself in 3 to 4 s 
+ok   golem 6: its sounds play once each and all have recipes 
+ok   golem 6 end: the mini boss is dead and its chest dropped 
+ok   golem 6 end: nothing left behind 
+ok   golem 6 enter: a finishing move starts at 0 health 
+ok   golem 6 enter: skipped at once 
+ok   golem 6 enter: the mini boss is dead and its chest dropped 
+ok   golem 6 enter: nothing left behind 
+ok   golem 6 nos: a finishing move starts at 0 health 
+ok   golem 6 nos: skipped at once 
+ok   golem 6 nos: the mini boss is dead and its chest dropped 
+ok   golem 6 nos: nothing left behind 
+ok   necro 5: no scene when scenes are off 
+ok   necro 5 off: the mini boss is dead and its chest dropped 
+ok   necro 5 off: nothing left behind 
+ok   necro 5 end: a finishing move starts at 0 health 
+ok   necro 5: it ends by itself in 3 to 4 s 
+ok   necro 5: its sounds play once each and all have recipes 
+ok   necro 5 end: the mini boss is dead and its chest dropped 
+ok   necro 5 end: nothing left behind 
+ok   necro 5 enter: a finishing move starts at 0 health 
+ok   necro 5 enter: skipped at once 
+ok   necro 5 enter: the mini boss is dead and its chest dropped 
+ok   necro 5 enter: nothing left behind 
+ok   necro 5 nos: a finishing move starts at 0 health 
+ok   necro 5 nos: skipped at once 
+ok   necro 5 nos: the mini boss is dead and its chest dropped 
+ok   necro 5 nos: nothing left behind 
+ok   necro 6: no scene when scenes are off 
+ok   necro 6 off: the mini boss is dead and its chest dropped 
+ok   necro 6 off: nothing left behind 
+ok   necro 6 end: a finishing move starts at 0 health 
+ok   necro 6: it ends by itself in 3 to 4 s 
+ok   necro 6: its sounds play once each and all have recipes 
+ok   necro 6 end: the mini boss is dead and its chest dropped 
+ok   necro 6 end: nothing left behind 
+ok   necro 6 enter: a finishing move starts at 0 health 
+ok   necro 6 enter: skipped at once 
+ok   necro 6 enter: the mini boss is dead and its chest dropped 
+ok   necro 6 enter: nothing left behind 
+ok   necro 6 nos: a finishing move starts at 0 health 
+ok   necro 6 nos: skipped at once 
+ok   necro 6 nos: the mini boss is dead and its chest dropped 
+ok   necro 6 nos: nothing left behind 
+ok   duelist 5: no scene when scenes are off 
+ok   duelist 5 off: the mini boss is dead and its chest dropped 
+ok   duelist 5 off: nothing left behind 
+ok   duelist 5 end: a finishing move starts at 0 health 
+ok   duelist 5: it ends by itself in 3 to 4 s 
+ok   duelist 5: its sounds play once each and all have recipes 
+ok   duelist 5 end: the mini boss is dead and its chest dropped 
+ok   duelist 5 end: nothing left behind 
+ok   duelist 5 enter: a finishing move starts at 0 health 
+ok   duelist 5 enter: skipped at once 
+ok   duelist 5 enter: the mini boss is dead and its chest dropped 
+ok   duelist 5 enter: nothing left behind 
+ok   duelist 5 nos: a finishing move starts at 0 health 
+ok   duelist 5 nos: skipped at once 
+ok   duelist 5 nos: the mini boss is dead and its chest dropped 
+ok   duelist 5 nos: nothing left behind 
+ok   duelist 6: no scene when scenes are off 
+ok   duelist 6 off: the mini boss is dead and its chest dropped 
+ok   duelist 6 off: nothing left behind 
+ok   duelist 6 end: a finishing move starts at 0 health 
+ok   duelist 6: it ends by itself in 3 to 4 s 
+ok   duelist 6: its sounds play once each and all have recipes 
+ok   duelist 6 end: the mini boss is dead and its chest dropped 
+ok   duelist 6 end: nothing left behind 
+ok   duelist 6 enter: a finishing move starts at 0 health 
+ok   duelist 6 enter: skipped at once 
+ok   duelist 6 enter: the mini boss is dead and its chest dropped 
+ok   duelist 6 enter: nothing left behind 
+ok   duelist 6 nos: a finishing move starts at 0 health 
+ok   duelist 6 nos: skipped at once 
+ok   duelist 6 nos: the mini boss is dead and its chest dropped 
+ok   duelist 6 nos: nothing left behind 
+ok   champion 5: no scene when scenes are off 
+ok   champion 5 off: the mini boss is dead and its chest dropped 
+ok   champion 5 off: nothing left behind 
+ok   champion 5 end: a finishing move starts at 0 health 
+ok   champion 5: it ends by itself in 3 to 4 s 
+ok   champion 5: its sounds play once each and all have recipes 
+ok   champion 5 end: the mini boss is dead and its chest dropped 
+ok   champion 5 end: nothing left behind 
+ok   champion 5 enter: a finishing move starts at 0 health 
+ok   champion 5 enter: skipped at once 
+ok   champion 5 enter: the mini boss is dead and its chest dropped 
+ok   champion 5 enter: nothing left behind 
+ok   champion 5 nos: a finishing move starts at 0 health 
+ok   champion 5 nos: skipped at once 
+ok   champion 5 nos: the mini boss is dead and its chest dropped 
+ok   champion 5 nos: nothing left behind 
+ok   champion 6: no scene when scenes are off 
+ok   champion 6 off: the mini boss is dead and its chest dropped 
+ok   champion 6 off: nothing left behind 
+ok   champion 6 end: a finishing move starts at 0 health 
+ok   champion 6: it ends by itself in 3 to 4 s 
+ok   champion 6: its sounds play once each and all have recipes 
+ok   champion 6 end: the mini boss is dead and its chest dropped 
+ok   champion 6 end: nothing left behind 
+ok   champion 6 enter: a finishing move starts at 0 health 
+ok   champion 6 enter: skipped at once 
+ok   champion 6 enter: the mini boss is dead and its chest dropped 
+ok   champion 6 enter: nothing left behind 
+ok   champion 6 nos: a finishing move starts at 0 health 
+ok   champion 6 nos: skipped at once 
+ok   champion 6 nos: the mini boss is dead and its chest dropped 
+ok   champion 6 nos: nothing left behind 
+ok   count 5 off: the win comes 
+ok   count 5 off: nothing left behind 
+ok   count 5 end: the finisher starts 
+ok   count 5: plays 4 s at most 
+ok   count 5: its sounds play once each and all have recipes 
+ok   count 5: he is gone after a played scene 
+ok   count 5 end: the win comes 
+ok   count 5 end: nothing left behind 
+ok   count 5 enter: the finisher starts 
+ok   count 5 enter: skipped at once 
+ok   count 5 enter: the win comes 
+ok   count 5 enter: nothing left behind 
+ok   count 5 nos: the finisher starts 
+ok   count 5 nos: skipped at once 
+ok   count 5 nos: the win comes 
+ok   count 5 nos: nothing left behind 
+ok   count 6 off: the win comes 
+ok   count 6 off: nothing left behind 
+ok   count 6 end: the finisher starts 
+ok   count 6: plays 4 s at most 
+ok   count 6: its sounds play once each and all have recipes 
+ok   count 6: he is gone after a played scene 
+ok   count 6 end: the win comes 
+ok   count 6 end: nothing left behind 
+ok   count 6 enter: the finisher starts 
+ok   count 6 enter: skipped at once 
+ok   count 6 enter: the win comes 
+ok   count 6 enter: nothing left behind 
+ok   count 6 nos: the finisher starts 
+ok   count 6 nos: skipped at once 
+ok   count 6 nos: the win comes 
+ok   count 6 nos: nothing left behind 
+ok   5 duelist at x 40: the hero stays inside the world 
+ok   5 duelist at x 40: ends with no error 
+ok   5 warlord at x 760: the hero stays inside the world 
+ok   5 warlord at x 760: ends with no error 
+ok   5 golem at x 45: the hero stays inside the world 
+ok   5 golem at x 45: ends with no error 
+ok   5 golem at x 755: the hero stays inside the world 
+ok   5 golem at x 755: ends with no error 
+ok   6 duelist at x 40: the hero stays inside the world 
+ok   6 duelist at x 40: ends with no error 
+ok   6 warlord at x 960: the hero stays inside the world 
+ok   6 warlord at x 960: ends with no error 
+ok   6 golem at x 45: the hero stays inside the world 
+ok   6 golem at x 45: ends with no error 
+ok   6 golem at x 955: the hero stays inside the world 
+ok   6 golem at x 955: ends with no error 
+ok   5: a kill from the air plays and ends cleanly 
+ok   6: a kill from the air plays and ends cleanly 
+ok   trident thrown (end): in hand during the scene, the same flight given back after it 
+ok   trident thrown (enter): in hand during the scene, the same flight given back after it 
+ok   trident thrown (nos): in hand during the scene, the same flight given back after it 
+ok   5: the hero ends facing where the boss fell 
+ok   6: the hero ends facing where the boss fell 
+data {"snd": {"warlord 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "warlord 6": "fin_tri_gather fin_tri_bubble fin_tri_launch fin_tri_thunder fin_tri_dive fin_tri_strike fin_tri_crackle fin_tri_rain fin_tri_land fin_tri_splash", "archmage 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "archmage 6": "fin_tri_gather fin_tri_bubble fin_tri_launch fin_tri_thunder fin_tri_dive fin_tri_strike fin_tri_crackle fin_tri_rain fin_tri_land fin_tri_splash", "golem 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_tink fin_rap_tink fin_rap_tink fin_rap_golem_fall", "golem 6": "fin_tri_gather fin_tri_bubble fin_tri_launch fin_tri_thunder fin_tri_dive fin_tri_strike fin_tri_crackle fin_tri_quench fin_tri_rain fin_tri_land fin_tri_golem_sit", "necro 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "necro 6": "fin_tri_gather fin_tri_bubble fin_tri_launch fin_tri_thunder fin_tri_dive fin_tri_strike fin_tri_crackle fin_tri_rain fin_tri_land fin_tri_splash", "duelist 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "duelist 6": "fin_tri_gather fin_tri_bubble fin_tri_launch fin_tri_thunder f

@@ -1,0 +1,14 @@
+ /* M1: hud with fists + throwing shield */
+ fresh();clearIsle();SAVE.wf[4]=1;SAVE.wl=[0,4];SAVE.shs.thr=1;SAVE.she='thr';P.w=4;P.dg=0;stats();
+ const txt=[];const of=g.fillText;g.fillText=function(t){txt.push(String(t));return of.apply(this,arguments)};hud(0);g.fillText=of;
+ out.data.hudFists=txt;out.data.shK=shK();
+ P.shOut=null;D.x=1;K.x=1;throwShield();out.data.thrown=!!P.shOut;P.shOut=null;
+ /* M2 */
+ openMenu('inv');out.data.slot=$('eqp').textContent;closeMenu();
+ /* M4: mid swing */
+ fresh();clearIsle();SAVE.wf[1]=1;SAVE.wl=[0,1];P.w=0;stats();P.act='L';P.e=0;openMenu('inv');menuAct({w:'1'},'');out.data.midSwing=P.w;closeMenu();
+ /* M5: key 3 after boon */
+ fresh();setupStage(3,routeOpts(3)[0]);cut=null;clearIsle();out.data.routes=routeOpts(wv).length;pending=true;openMenu('next');
+ if(BOFF){pickBoon(BOFF.ids[2]);}press('3');step(DT);rel('3');
+ out.data.afterKey3={menuOpen,NEXT:NEXT&&NEXT.name,cut:cut&&cut.k};
+ rec('ran',true);

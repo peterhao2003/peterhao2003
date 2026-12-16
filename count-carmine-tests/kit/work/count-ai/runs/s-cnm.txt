@@ -1,0 +1,28 @@
+ok   every hit of his is 60% heavier: a base of 10 deals 16, 19.2, 22.4 in his three phases 
+ok   his heavy moves take at least 30%, 35%, 40% of your health; touching him still 20%, 25%, 30% 
+ok   the floor, the bat tide and the jump smash carry the new share 
+ok   the floor: 300/350/400 of 1000 health; 35.2/42.24/49.28 for a hero with 40 
+ok   the help says the Count's heaviest attacks take 30 to 40% and touching him 20 to 30% 
+ok   Blood Brand: one, two, three marks; standing still you are hit, first after 1.65 s, for 30/35/40% (or 32/38.4/44.8 for a frail hero) 
+ok   Blood Brand: stepping out once a mark holds still, you are never hit 
+ok   Blood Brand: the mark follows you, then stays where it stopped 
+ok   Flèche: he blinks to the far end (740) and lunges once behind the Blood Shield, twice in the Eclipse; stood still you are hit for 35%/40%, not before 1 s 
+ok   Flèche: a parry as he arrives dazes him and you take nothing 
+ok   Flèche: behind the Blood Shield the parry breaks the shield, as a parried thrust does 
+ok   Flèche: jumping over him as he comes, or blocking both lunges in the Eclipse, you take nothing 
+ok   Flèche: the line follows a hero up in the air too 
+ok   Flèche: passing through you he hits once and never touches you on top 
+ok   Circle of Blood: walls 180 to either side of you rise after 0.8 s; standing on one costs 40% and throws you back inside 
+ok   Circle of Blood: walking into a wall later also costs 40% 
+ok   Circle of Blood: he steps in and duels you with a flurry and the golden finisher; staying inside and blocking you take nothing 
+ok   Circle of Blood: no wall at the edge of the hall 
+ok   Flèche, game clock running: a hero standing still is hit by every lunge (1 behind the Blood Shield, 2 in the Eclipse), 8 places x 6 clock values 
+ok   Flèche, Eclipse: the second salute starts at the far end (60 or 740) and lasts 1 s 
+ok   Flèche: jumping over him as he comes clears every lunge, phases 2 and 3, 8 places 
+ok   his bats hit for 7 x 1.6 x 1.2 = 13.44 behind the Blood Shield; other bats still 7 
+ok   Circle of Blood: no wall within 70 of the hall's edge; the old trap against the left wall (hero at 222, then at 32) is gone 
+ok   Blood Brand: stepping out the same way each time, towards the open side, once a mark holds still is never hit (3 phases, 8 places, normal and slowest hero, also cornered by the wall with him beside you) 
+ok   the help says a jump does not help against the purple mark 
+ok   a plain thrust in the Duel: 17 x 1.6 = 27.2 
+ok   the new moves draw without errors 
+data {"numbers": [{"bd": 16, "bpc": 0.3, "touch": 0.2}, {"bd": 19.2, "bpc": 0.35, "touch": 0.25}, {"bd": 22.4, "bpc": 0.4, "touch": 0.3}], "floor": [{"ph": 1, "mh": 1000, "loss": 300}, {"ph": 1, "mh": 40, "loss": 35.2}, {"ph": 2, "mh": 1000, "loss": 350}, {"ph": 2, "mh": 40, "loss": 42.24}, {"ph": 3, "mh": 1000, "loss": 400}, {"ph": 3, "mh": 40, "loss": 49.28}], "brandIgnore": {"1": {"n": 1, "hits": 1, "first": {"d": 32, "pc": 0.3, "loss": 300, "t": 1.658}, "left": 0, "bs": "recover", "frail": 32}, "2": {"n": 2, "hits": 1, "first": {"d": 38.4, "pc": 0.35, "loss": 350, "t": 1.658}, "left": 0, "bs": "recover", "frail": 38.4}, "3": {"n": 3, "hits": 2, "first": {"d": 44.8, "pc": 0.4, "loss": 400, "t": 1.658}, "left": 0, "bs": "recover", "frail": 44.8}}, "brandFollow": {"1": {"hits": 0, "walked": 0.24, "x": 235}, "2": {"hits": 0, "walked": 0.5, "x": 165}, "3": {"hits": 0, "walked": 0.79, "x": 86}}, "flecheIgnore": {"2": {"wall": 740, "lunges": 1, "hits": 1, "first": {"d": 42.24, "pc": 0.35, "loss": 350, "t": 1.442}, "x": 80}, "3": {"wall": 740, "lunges": 2, "hits": 2, "first": {"d": 49.28, "pc": 0.4, "loss": 400, "t": 1.433}, "x": 43}}, "flecheParry": {"2": {"hits": 0, "stag": 1, "bs": "stagger"}, "3": {"hits": 0, "stag": 1, "bs": "stagger"}}, "flecheDodge": {"fj": {"hits": 0, "jp": 1, "log": []}, "fb": {"hits": 0, "hp": 1000}}, "duelWall": {"cg": {"l": 220, "r": 580}, "first": {"d": 44.8, "pc": 0.4, "loss": 400, "t": 0.808}, "x": 544}, "duelBlock": {"hits": 0, "saw": ["duel", "wind", 

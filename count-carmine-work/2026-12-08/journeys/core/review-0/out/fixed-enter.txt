@@ -1,0 +1,32 @@
+ok   clear: Enter at leave f1 -> lands on the next island once, sane 
+ok   clear: Enter at leave mid fade -> lands on the next island once, sane 
+ok   clear: Enter at leave last frame -> lands on the next island once, sane 
+ok   clear: Enter at journey f1 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>.05 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>.5 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>3 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>dur-.1 -> lands on the next island once, sane 
+ok   clear: Enter at journey last frame -> lands on the next island once, sane 
+ok   clear: Enter at arrive f1 -> lands on the next island once, sane 
+ok   clear: Enter at arrive mid -> lands on the next island once, sane 
+ok   clear: Enter at arrive last -> lands on the next island once, sane 
+ok   climb: Enter at leave f1 -> lands on the next island once, sane 
+ok   climb: Enter at leave mid fade -> lands on the next island once, sane 
+ok   climb: Enter at leave last frame -> lands on the next island once, sane 
+ok   climb: Enter at journey f1 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>.05 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>.5 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>3 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>dur-.1 -> lands on the next island once, sane 
+ok   climb: Enter at journey last frame -> lands on the next island once, sane 
+ok   climb: Enter at arrive f1 -> lands on the next island once, sane 
+ok   climb: Enter at arrive mid -> lands on the next island once, sane 
+ok   climb: Enter at arrive last -> lands on the next island once, sane 
+FAIL holding Enter: one stage skipped, then the arrival plays out, the next island once {"seq": "arrive", "ok": true, "cut": null, "wv": 7, "w0": 6, "mode": "play", "thOk": true, "x": 70, "y": 370, "on": true, "menuOpen": false}
+ok   mashing Enter: exactly one island further, still playing 
+ok   Tab/Escape/i during a journey open nothing and the journey goes on 
+ok   ... and the arrival is normal, no menu popping up later 
+ok   keys held through a journey do nothing to the hero there 
+ok   win -> E starts endless with the walk-in arrival (no stones) 
+ok   endless isle 1 -> journey labelled Endless isle 2 -> arrives on it 
+ok   no exceptions out of frame() 

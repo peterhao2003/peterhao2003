@@ -1,0 +1,3 @@
+hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,rot:.25*e,
+=====>
+hero(hx-td*3,y1-30,{f:td,ang:cap(.9+Math.sin(T*16)*.5,40,.5*e),rot:.25*e,

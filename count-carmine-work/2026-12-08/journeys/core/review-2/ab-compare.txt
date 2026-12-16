@@ -1,0 +1,89 @@
+errors A [] B []
+steps A [{'name': 'done', 'ok': True}] 
+steps B [{'name': 'done', 'ok': True}]
+DIFF arrive
+  # 0 
+   A {"s": 1, "goal": "clear", "haz": "", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Sunlit Meadow: Defeat every foe"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Sunlit Meadow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":1.3333333333331385,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}", "cka": {"v": 1, "t": 0, "s": 1, "st": "a", "tier": 0, "cur": {"s": 1, "kind": "normal" 
+   B {"s": 1, "goal": "clear", "haz": "", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Sunlit Meadow: Defeat every foe"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Sunlit Meadow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}", "cka": {"v": 1, "t": 0, "s": 1, "st": "a", "tier": 0, "cur": {"s": 1, "kind": "normal"
+  # 1 
+   A {"s": 1, "goal": "clear", "haz": "wind", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Windy Spans: Defeat every foe", "A gust! It pushes you while you are in the air", "Hazard: Wind gusts push your jumps"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"highsky\",\"name\":\"Windy Spans\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":1.3333333333331385,\"chests\":0,\"sp\":0},\"co\":0,\"fu\" 
+   B {"s": 1, "goal": "clear", "haz": "wind", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Windy Spans: Defeat every foe", "A gust! It pushes you while you are in the air", "Hazard: Wind gusts push your jumps"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"highsky\",\"name\":\"Windy Spans\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chests\":0,\"sp\":0},\"co\":0,\"fu\"
+  # 2 
+   A {"s": 3, "goal": "totems", "haz": "wind", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Cloud Steps: Smash the ward totems in time, then the foes", "A gust! It pushes you while you are in the air", "Hazard: Wind gusts push your jumps"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"totems\",\"th\":\"highsky\",\"name\":\"Cloud Steps\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":1.33333333333348,\"chests\ 
+   B {"s": 3, "goal": "totems", "haz": "wind", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Cloud Steps: Smash the ward totems in time, then the foes", "A gust! It pushes you while you are in the air", "Hazard: Wind gusts push your jumps"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"totems\",\"th\":\"highsky\",\"name\":\"Cloud Steps\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chest
+  # 3 
+   A {"s": 3, "goal": "goblin", "haz": "", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Rustleaf Hollow: Catch the treasure goblin before it escapes"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"goblin\",\"th\":\"autumn\",\"name\":\"Rustleaf Hollow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":1.3333333333337198,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}", "cka": {"v": 1, "t": 0, "s": 3, "st": "a", "tier": 0 
+   B {"s": 3, "goal": "goblin", "haz": "", "ev": "", "x": 70, "y": 370, "on": true, "wsw": 0.3, "msgs": ["Rustleaf Hollow: Catch the treasure goblin before it escapes"], "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"goblin\",\"th\":\"autumn\",\"name\":\"Rustleaf Hollow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}", "cka": {"v": 1, "t": 0, "s": 3, "st": "a", "tier": 0
+SAME boss ( 15 )
+SAME bossArrive ( 6 )
+DIFF camp
+  # 0 
+   A [7, "388d5306", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 3, "FG": null, "CAMPA": 0.13}] 
+   B [7, "388d5306", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 0, "FG": null, "CAMPA": 0.13}]
+  # 1 
+   A [15, "de818d54", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 3, "FG": null, "CAMPA": 0.27}] 
+   B [15, "de818d54", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 0, "FG": null, "CAMPA": 0.27}]
+  # 2 
+   A [23, "b05ad297", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 3, "FG": null, "CAMPA": 0.4}] 
+   B [23, "b05ad297", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, -1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 0, "FG": null, "CAMPA": 0.4}]
+  # 3 
+   A [31, "7d754b6f", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 3, "FG": null, "CAMPA": 0.53}] 
+   B [31, "7d754b6f", {"wv": 3, "mode": "play", "cut": "", "th": "highsky", "cam": 0, "camY": 0, "P": [200, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Island cleared and healed. Walk to the right edge", "cleared": true, "stones": 0, "FG": null, "CAMPA": 0.53}]
+DIFF cont
+  # 2 
+   A {"wv": 5, "mode": "play", "cut": "", "th": "volcano", "cam": 200, "camY": 0, "P": [740, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Run loaded. This island is already cleared", "cleared": true, "stones": 3, "FG": null, "CAMPA": null} 
+   B {"wv": 5, "mode": "play", "cut": "", "th": "volcano", "cam": 200, "camY": 0, "P": [740, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Run loaded. This island is already cleared", "cleared": true, "stones": 0, "FG": null, "CAMPA": null}
+SAME fight axe wolfkin armour ( 22 )
+SAME fight bow+spear shield armour ( 22 )
+SAME fight daggers goblin ( 22 )
+SAME fight rapier sylph shield ( 22 )
+SAME fight sword ( 22 )
+DIFF forge string
+  # 1 
+   A [23, "dc20c008", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["string", 0.26, 5], "CAMPA": null}] 
+   B [23, "dc20c008", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["string", 0.26, 5], "CAMPA": null}]
+  # 2 
+   A [47, "99f53197", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["string", 0.52, 10], "CAMPA": null}] 
+   B [47, "99f53197", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["string", 0.52, 10], "CAMPA": null}]
+  # 3 
+   A [71, "d26e37d4", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["string", 0.79, 15], "CAMPA": null}] 
+   B [71, "d26e37d4", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Wax the string and oil the limbs! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["string", 0.79, 15], "CAMPA": null}]
+  # 4 
+   A [95, "a79cc486", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5", "cleared": true, "stones": 3, "FG": ["string", 1, 20], "CAMPA": null}] 
+   B [95, "a79cc486", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1230, 370, 100, 100, 1, true, "", "", 3, 0], "E": [], "B": null, "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5", "cleared": true, "stones": 0, "FG": ["string", 1, 20], "CAMPA": null}]
+DIFF forge temper
+  # 1 
+   A [23, "addb159e", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["temper", 0.26, 5], "CAMPA": null}] 
+   B [23, "addb159e", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["temper", 0.26, 5], "CAMPA": null}]
+  # 2 
+   A [47, "202f55e3", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["temper", 0.52, 10], "CAMPA": null}] 
+   B [47, "202f55e3", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["temper", 0.52, 10], "CAMPA": null}]
+  # 3 
+   A [71, "2d600e28", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 3, "FG": ["temper", 0.79, 15], "CAMPA": null}] 
+   B [71, "2d600e28", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can", "cleared": true, "stones": 0, "FG": ["temper", 0.79, 15], "CAMPA": null}]
+  # 4 
+   A [95, "776eee4", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5", "cleared": true, "stones": 3, "FG": ["temper", 1, 20], "CAMPA": null}] 
+   B [95, "776eee4", {"wv": 4, "mode": "play", "cut": "", "th": "highsky", "cam": 800, "camY": 0, "P": [1214, 370, 100, 100, 1, true, "", "", 0, 0], "E": [], "B": null, "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5", "cleared": true, "stones": 0, "FG": ["temper", 1, 20], "CAMPA": null}]
+SAME lose ( 2 )
+SAME title ( 1 )
+SAME towerArrive ( 5 )
+DIFF trip
+  # 0 
+   A 188 
+   B 466
+  # 1 
+   A {"leave": 108, "arrive": 80} 
+   B {"leave": 36, "journey": 391, "arrive": 39}
+  # 7 
+   A "{\"run\":{\"v\":1,\"t\":0,\"s\":2,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Bouncing Hills\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":2,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":3.1499999999981627,\"chests\":0,\"sp\":2},\"co\":0,\"fu\":0}}" 
+   B "{\"run\":{\"v\":1,\"t\":0,\"s\":2,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Bouncing Hills\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":2,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":7.7833333333287635,\"chests\":0,\"sp\":2},\"co\":0,\"fu\":0}}"
+DIFF tripAfter
+  # 0 
+   A "9bd97833" 
+   B "36156d2e"
+  # 1 
+   A {"wv": 3, "mode": "play", "cut": "", "th": "meadow", "cam": 0, "camY": 0, "P": [70, 370, 100, 100, 1, true, "", "", 0, 0], "E": [["goblin", 1340.68, 370, 34], ["goblin", 1289.22, 370, 34], ["goblin", 1043.91, 370, 34], ["slime", 1327.29, 370, 22]], "B": null, "msg": "Bouncing Hills: Defeat every foe", "cleared": false, "stones": 0, "FG": null, "CAMPA": null} 
+   B {"wv": 3, "mode": "play", "cut": "", "th": "meadow", "cam": 0, "camY": 0, "P": [70, 370, 100, 100, 1, true, "", "", 0, 0], "E": [["goblin", 647.14, 370, 34], ["slime", 1281.1, 370, 22], ["slime", 570.09, 370, 22], ["goblin", 415.55, 370, 34]], "B": null, "msg": "Bouncing Hills: Defeat every foe", "cleared": false, "stones": 0, "FG": null, "CAMPA": null}
+DIFF data clearStones 3 0
+globals only in A []
+globals only in B ['drawJourney', 'jAt', 'jBal', 'jCard', 'jClimb', 'jDust', 'jEnd', 'jErr', 'jHero', 'jKind', 'jLook', 'jMantle', 'jParts', 'jSeg', 'jSegAt', 'jShot', 'jTest', 'startJourney', 'upJourney', 'walk_build']

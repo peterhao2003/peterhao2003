@@ -1,0 +1,16 @@
+ const bad=[];const scan=(tag)=>{const t=$('menu').innerText||$('menu').textContent;for(const w of ['undefined','NaN','Infinity','null','[object'])if(t.includes(w))bad.push(tag+':'+w+':'+t.slice(Math.max(0,t.indexOf(w)-80),t.indexOf(w)+40))};
+ const tabs=['inv','skills','race','run','save','admin','next','shop'];
+ const all=(tag)=>{for(const tb of tabs){mtab=tb;try{render()}catch(e){bad.push(tag+' '+tb+' threw '+e)}scan(tag+' '+tb)}};
+ fresh();clearIsle();openMenu('inv');all('fresh-play');
+ ADM=true;admAct('all');admAct('max');admAct('rc:all');SAVE.race='vampire';SAVE.aw=Object.keys(AR);stats();all('full-vamp');
+ for(let k=0;k<4;k++){P.bo={};for(const b in BOONS)P.bo[b]=BOONS[b].max;}all('allboons');
+ /* rest stop */
+ fresh();setupStage(5,{s:5,kind:'rest',goal:'rest',th:'meadow',name:'Rest',haz:''});cut=null;run(.2);openMenu('shop');all('rest');out.data.shop=JSON.stringify(CUR.shop);
+ /* title */
+ toTitle();openMenu();all('title');
+ /* endless + mini */
+ fresh();setupStage(NS+5,routeOpts(NS+5)[0]);cut=null;openMenu('run');all('endless');
+ out.data.bad=bad;
+ /* draw HUD in many states */
+ fresh();for(const w of [0,1,2,3,4,5]){SAVE.wf[w]=1;P.w=w;stats();draw()}SAVE.race='vampire';stats();P.w=5;draw();SAVE.shs.thr=1;SAVE.she='thr';P.w=4;P.dg=0;draw();
+ rec('no bad text',!bad.length,bad);

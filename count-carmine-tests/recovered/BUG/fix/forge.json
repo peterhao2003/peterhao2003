@@ -1,0 +1,2 @@
+[{"old_text":"\nfunction matIcon(","new_text":"\n/* sailing on from a cleared island: whatever iron and wood has not reached you yet is yours too */\nfunction matTake(){if(!mats.length)return;for(const m of mats)if(m.y<H)SAVE.mat[m.k]=clamp((SAVE.mat[m.k]|0)+1,0,9999);mats=[];save()}\nfunction matIcon("},
+ {"old_text":"if(NEXT){exit=false;startCut('leave')}","new_text":"if(NEXT){exit=false;matTake();startCut('leave')}"}]

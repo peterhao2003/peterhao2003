@@ -1,0 +1,6 @@
+  last(){o.inv=0;o.x=bx;o.y=y1;o.f=-sd;o.s='idle';o.af=0},
+  tick(dt){scTick(c,dt)},
+=====>
+  last(){o.inv=0;o.x=bx;o.y=y1;o.f=-sd;o.s='idle';o.af=0;o.px=bx;o.hx=null},
+  /* the boss's step history as its own AI keeps it (drawE draws its stride and afterimages from it): it rushes in with afterimages, then stands */
+  tick(dt){scTick(c,dt);o.px=px;px=o.x;o.ha=(o.ha||0)+dt;if(o.ha>=1/60){o.ha%=1/60;(o.hx||(o.hx=[])).push(o.x,o.y);if(o.hx.length>8)o.hx.splice(0,2)}},

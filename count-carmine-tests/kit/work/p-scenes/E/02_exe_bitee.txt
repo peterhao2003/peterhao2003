@@ -1,0 +1,3 @@
+  [.95,1.12,u=>{st.lean=.42*ease(u);hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,lean:-.12,
+=====>
+  [.95,1.12,u=>{const e=ease(u);st.lean=.4*e;st.hd=1;hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,rot:.25*e,lean:lerp(-.12,.25,e),

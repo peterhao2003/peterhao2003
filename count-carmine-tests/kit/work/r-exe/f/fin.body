@@ -1,0 +1,11 @@
+FILM.size(400);
+for(const [n,v,t,ts] of [
+ ['goblin axe full armour',{race:'goblin',arm:['helm','chest','legs','boots'],w:2},'necro',[1.8,3.0,4.2]],
+ ['sylph bow',{race:'sylph',w:3},'archmage',[1.5,2.55,4.0]],
+ ['fish daggers helm',{race:'fish',arm:['helm','chest'],w:4},'count',[1.4,3.2,4.6]],
+ ['vampire spear air',{race:'vampire',w:1,air:90},'golem',[1.5,2.6,4.1]],
+ ['wolfkin fists wallL',{race:'wolfkin',arm:['helm','chest','legs','boots'],fists:1,px:45,ox:220},'duelist',[1.0,2.36,3.8]],
+ ['goblin bow ledge',{race:'goblin',w:3,plat:1,px:200},'champion',[1.4,3.3,4.2]],
+ ['human axe wallR',{w:2,px:-45,ox:-220},'warlord',[0.9,2.3,4.0]]]){
+ REgo(Object.assign({t,px:420,ox:600},v));REseq(n+' '+t,ts,300,.75);FILM.play(1.2);REunder(n+' '+t,220)}
+FILM.done(4);

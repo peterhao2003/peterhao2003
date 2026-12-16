@@ -1,0 +1,16 @@
+ok   the new moves are in his weights: Blood Brand in all three phases, the Flèche from phase 2, the Circle of Blood only in phase 3 
+ok   phase 1: every one of his 14 moves came up in 2000 s (thrust 131, cast 61, tp 37, wave 25, floor 24, geyser 36, blades 46, smash 63, lance 63, stars 95, brand 34, cahawk 76, rise 69, sky 79) 
+ok   phase 1: no move from outside the phase 
+ok   phase 1: the new moves came up at least 5 times each 
+ok   phase 1: the game stayed in play 
+ok   phase 2: every one of his 24 moves came up in 2000 s (thrust 64, cast 22, tp 23, wave 21, floor 27, geyser 25, bats 27, dive 30, grab 27, blades 23, waltz 30, vortex 24, swarm 32, smash 33, lance 36, mirror 18, stars 58, cheq 15, brand 12, fleche 53, tide 28, cahawk 58, rise 35, sky 31) 
+ok   phase 2: no move from outside the phase 
+ok   phase 2: the new moves came up at least 5 times each 
+ok   phase 2: the game stayed in play 
+ok   phase 2: every Flèche lunge crossed at least 150 of the hall or was parried (51 crossed, 2 parried, 0 stopped short) 
+ok   phase 3: every one of his 28 moves came up in 2000 s (thrust 52, cast 17, tp 9, wave 10, floor 14, geyser 13, bats 15, dive 23, grab 28, rain 19, orbs 20, tide 37, blades 23, waltz 20, vortex 20, swarm 14, smash 23, lance 32, mirror 21, nova 30, stars 49, cheq 20, brand 20, fleche 50, duel 23, cahawk 45, rise 24, sky 39) 
+ok   phase 3: no move from outside the phase 
+ok   phase 3: the new moves came up at least 5 times each 
+ok   phase 3: the game stayed in play 
+ok   phase 3: every Flèche lunge crossed at least 150 of the hall or was parried (99 crossed, 1 parried, 0 stopped short) 
+data {"expected": {"1": ["thrust", "cast", "tp", "wave", "floor", "geyser", "blades", "smash", "lance", "stars", "brand", "cahawk", "rise", "sky"], "2": ["thrust", "cast", "tp", "wave", "floor", "geyser", "bats", "dive", "grab", "blades", "waltz", "vortex", "swarm", "smash", "lance", "mirror", "stars", "cheq", "brand", "fleche", "tide", "cahawk", "rise", "sky"], "3": ["thrust", "cast", "tp", "wave", "floor", "geyser", "bats", "dive", "grab", "rain", "orbs", "tide", "blades", "waltz", "vortex", "swarm", "smash", "lance", "mirror", "nova", "stars", "cheq", "brand", "fleche", "duel", "cahawk", "rise", "sky"]}, "counts": {"1": {"cahawk": 76, "geyser": 36, "floor": 24, "stars": 95, "thrust": 131, "rise": 69, "sky": 79, "lance": 63, "cast": 61, "tp": 37, "blades": 46, "wave": 25, "smash": 63, "brand": 34}, "2": {"mirror": 18, "vortex": 24, "waltz": 30, "thrust": 64, "blades": 23, "grab": 27, "smash": 33, "cheq": 15, "rise": 35, "stars": 58, "tide": 28, "swarm": 32, "floor": 27, "cahawk": 58, "lance": 36, "wave": 21, "sky": 31, "fleche": 53, "geyser": 25, "tp": 23, "brand": 12, "bats": 27, "dive": 30, "cast": 22}, "3": {"mirror": 21, "orbs": 20, "geyser": 13, "brand": 20, "swarm": 14, "vortex": 20, "thrust": 52, "sky": 39, "cahawk": 45, "waltz": 20, "cast": 17, "stars": 49, "lance": 32, "floor": 14, "nova": 30, "fleche": 50, "cheq": 20, "smash": 23, "duel": 23, "tp": 9, "rise": 24, "blades": 23, "tide": 37, "wave": 10, "grab": 28, "dive": 23, "bats": 15, "rain": 19}}, "hitsTaken": {"1": 

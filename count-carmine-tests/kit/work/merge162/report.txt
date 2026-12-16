@@ -1,0 +1,42 @@
+== smoke
+ok   game steps 5 s without error 
+== real saves
+ok   save1 loads, continues and draws 
+ok   save2 loads, continues and draws 
+== random play
+ok   every configured run was played (16 of 16) 
+ok   no page errors 
+ok   hero, foe, boss, shot and save numbers stay finite (no NaN, no Infinity) 
+ok   the hero never leaves the world 
+ok   a run checkpoint resumes to the same state: hp, max hp, skill points, weapon, skills, island, goal, theme, daggers (41 resumes checked) 
+ok   no other problem: nothing stuck for good, no runaway array, at most 2 daggers, health and stamina in range, foes inside the world, drawing works 
+== suite
+tests with a FAIL or an error: 0 (logs in /Users/grasstouch/Projects/count-carmine-tests/kit/work/merge162/suite)
+== key feature tests on the combined build
+p-admin--pa-test                   ok=18   FAIL=0   
+p-admin--test-admin                ok=49   FAIL=0   
+p-journeys--tests--jn-test         ok=36   FAIL=0   
+p-scenes--t--t_exe                 ok=207  FAIL=0   
+p-scenes--t--t_outcome             ok=759  FAIL=0   
+p-scenes--t--t_ps                  ok=120  FAIL=0   
+p-scenes--t--t_pz                  ok=14   FAIL=0   
+p-water-trident--pw-owner          ok=36   FAIL=0   
+p-water-trident--pw-tri            ok=81   FAIL=0   
+v161--..--v141--shield             ok=7    FAIL=7   
+w2-ai--minis-usage                 ok=49   FAIL=0   
+w2-exe-a--t_xa                     ok=105  FAIL=0   
+w2-exe-b--t_xb                     ok=97   FAIL=0   
+w2-fin-a--t_fa                     ok=273  FAIL=0   
+w2-fin-b--t_fin                    ok=418  FAIL=0   
+w2-jn-a--tests--ja-test            ok=38   FAIL=0   
+w2-jn-c--tests--jc-test            ok=43   FAIL=0   
+w2-sound--tests--sq-names          ok=8    FAIL=1   
+== FAIL lines
+v161--..--v141--shield.log:FAIL mashing X until just before 3 s have passed throws nothing {"n": 62}
+v161--..--v141--shield.log:FAIL 3 s after the first throw it can be thrown again {"shcd": 0.6000000000000085}
+v161--..--v141--shield.log:FAIL on the way out each foe is hit once for the full damage {"dOutA": 25.599999999976717, "dOutB": 25.599999999976717, "totA": 25.599999999976717, "totB": 40.95999999996275, "d": 16,
+v161--..--v141--shield.log:FAIL on the way back a foe in its path is hit once more for 60% {"dOutA": 25.599999999976717, "dOutB": 25.599999999976717, "totA": 25.599999999976717, "totB": 40.95999999996275, "d": 
+v161--..--v141--shield.log:FAIL and never twice on one return {"dOutA": 25.599999999976717, "dOutB": 25.599999999976717, "totA": 25.599999999976717, "totB": 40.95999999996275, "d": 16, "mul": 1}
+v161--..--v141--shield.log:FAIL a foe that walks into the return path is hit for 60% {"lost": 15.35999999998603, "want": 9.6}
+v161--..--v141--shield.log:FAIL the version is 1.4.1 "1.6.2"
+w2-sound--tests--sq-names.log:FAIL the Sound tab shows the new families ["Hero", "Weapons, blows and skills", "Foes", "Progress and rewards", "The world", "Mini boss: any of the six", "Mini boss: Gorrak the War

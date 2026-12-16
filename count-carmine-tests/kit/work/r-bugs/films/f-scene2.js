@@ -1,0 +1,12 @@
+window.__noCamp=1;
+const fresh=d=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;SAVE.wf[6]=1;SAVE.wl=[6,0];SAVE.shs.thr=3;SAVE.she='thr';save();startPlay();cut=null};
+const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+FILM.size(400);
+fresh();keys();setupStage(NS,routeOpts(NS)[0]);cut=null;P.w=6;stats();fade=0;B.s='idle';B.t=99;B.x=650;P.x=250;FILM.play(.3);
+press('q');FILM.play(.1);rel('q');press('x');FILM.play(.05);rel('x');FILM.play(.1);FILM.grab('before: trident + shield fly');window.__noCamp=0;P.hp=1;hurtP(9999);
+FILM.shoot(2.4,.3,'execution');
+window.__noCamp=1;fresh();keys();const s=+Object.keys(MINI).find(k=>MINI[k]==='golem');setupStage(s);cut=null;P.w=6;stats();fade=0;let o=enemies.find(e=>e.mini);o.tm=99;o.s='idle';P.x=300;o.x=372;o.ph=3;FILM.play(.1);
+press('g');FILM.play(.05);rel('g');FILM.play(.35);press('q');FILM.play(.12);rel('q');press('2');FILM.play(.05);rel('2');
+o.hp=1;o.x=P.x+40;window.__noCamp=0;press('e');FILM.play(.1);rel('e');FILM.grab('sword blow');
+FILM.shoot(2.4,.3,'sword finisher');FILM.shoot(1.5,.3,'after');
+FILM.done(4);

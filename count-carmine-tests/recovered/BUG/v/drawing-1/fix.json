@@ -1,0 +1,6 @@
+[
+ {"old_text":"const stowW=(ow,sto)=>{g.save();g.translate(sto.x,sto.y+by);g.scale(sto.s,sto.s);g.rotate(sto.a);weapon2(0,0,0,ow,0,2,sto.sh?0:(P.en&&P.en[ow])|0);",
+  "new_text":"const stowW=(ow,sto)=>{const dn=ow===4?P.dg:2;   /* only the daggers you still have go back in their sheaths */\n  g.save();g.translate(sto.x,sto.y+by);g.scale(sto.s,sto.s);g.rotate(sto.a);weapon2(0,0,0,ow,0,dn,sto.sh?0:(P.en&&P.en[ow])|0);"},
+ {"old_text":"if(sto.sh&&P.en&&P.en[ow]){const st=enhSt(P.en[ow]);",
+  "new_text":"if(sto.sh&&dn&&P.en&&P.en[ow]){const st=enhSt(P.en[ow]);"}
+]

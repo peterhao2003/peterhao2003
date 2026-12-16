@@ -1,0 +1,24 @@
+# macOS system files
+.DS_Store
+._*
+
+# Editor / IDE settings
+.vscode/
+.idea/
+*.swp
+
+# Dependencies (only relevant if the project uses npm/node)
+node_modules/
+
+# Secrets - never commit these
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+.claude/settings.local.json
+
+# Logs and temporary files
+*.log
+tmp/
+temp/

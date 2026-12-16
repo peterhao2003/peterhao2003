@@ -1,0 +1,14 @@
+ /* bare fists (both daggers thrown) use the shield: shK() allows fists(), X throws the Throwing Shield.
+    The HUD still hides the "Shield (X)" row, and the camp's shield slot says it needs a sword or spear */
+ fresh();clearIsle();SAVE.wf[4]=1;SAVE.wl=[0,4];SAVE.shs.thr=1;SAVE.she='thr';P.w=4;P.dg=0;stats();
+ const hudText=()=>{const txt=[];const of=g.fillText;g.fillText=function(t){txt.push(String(t));return of.apply(this,arguments)};try{hud(0)}finally{g.fillText=of}return txt};
+ const t1=hudText();const inUse=shK()==='thr';
+ P.shOut=null;throwShield();const thrown=!!P.shOut;
+ const t2=hudText();P.shOut=null;
+ openMenu('inv');const slotTx=$('eqp').textContent;closeMenu();
+ /* with daggers in hand the shield is not used, and the row stays hidden */
+ P.dg=2;const t3=hudText();openMenu('inv');const slotTx2=$('eqp').textContent;closeMenu();
+ out.data={inUse,thrown,t1,slotTx};
+ rec('bare fists: the HUD shows the Shield (X) row for the Throwing Shield they throw',inUse&&thrown&&t1.includes('Shield (X)')&&t2.includes('Shield (X)'),{inUse,thrown,t1,t2});
+ rec('bare fists: the camp does not say the shield needs a sword or spear',!slotTx.includes('needs sword or spear'),slotTx);
+ rec('daggers in hand: no Shield (X) row, and the camp says it needs a sword or spear',!t3.includes('Shield (X)')&&slotTx2.includes('needs sword or spear'),{t3,slotTx2});

@@ -1,0 +1,51 @@
+ok   an arrow into a zombie: no arrow_hit from this section (hurtFoe has it) 
+ok   an arrow into the floor: one quiet arrow_hit there 
+ok   a rain of 12 arrows into the floor within a second: arrow_hit at most 8 times 
+ok   a light bow shot (two arrows, one angled down): only the one into the floor thuds, quietly 
+ok   two crescents caught together: one crescent_catch 
+ok   a dagger that misses lands once: one dagger_drop 
+ok   a dagger lying on the ground stays silent 
+ok   walking over it picks it up: one dagger_pickup 
+ok   two daggers falling together from a dead foe: one dagger_drop 
+ok   a thief that fell off gives the dagger back: one dagger_pickup 
+ok   acid landing on the floor: one acid_splash, panned there 
+ok   acid hitting the hero: one acid_splash 
+ok   a bolt on a raised guard: one bolt_fizzle (the clank is the hero section's) 
+ok   an arrow on a raised guard: nothing from this section 
+ok   an archer arrow hitting the hero: one arrow_hit 
+ok   a bone on the floor: one bone_clatter 
+ok   a boulder landing: one boulder_land and no generic zone_burst 
+ok   a falling drop lands as one zone_burst 
+ok   a foe arrow into the floor: one quiet arrow_hit 
+ok   two held lances: two lance_fly and two lance_strike 
+ok   three held orbs: three bolt_fly 
+ok   a Blood Brand: one tel_purple when it locks, then one zone_burst when it erupts 
+ok   a warned zone going off: one zone_burst at its x 
+ok   no sound while the warning fills 
+ok   six zones going off together: one zone_burst 
+ok   a floor-wide zone sounds lower and louder than a small one 
+ok   an air burst: one air_burst, no zone_burst 
+ok   a crimson tide: one zone_burst 
+ok   a lightning bolt: nothing from this section (thunder is the world's) 
+ok   a zone made already going off (the Count's dive): silent here 
+ok   a zone marked sw6q: silent here 
+ok   a chest thrown up by a mini boss lands once: one chest_land 
+ok   a chest standing on the ground is silent 
+ok   opening a chest: chest_open at once, item_get not yet 
+ok   the item comes out: one item_get 
+ok   a chest of skill points: chest_open, no item_get 
+ok   pressing E at a chest in play: one chest_open, one item_get 
+ok   a mini boss beaten for real: its chest lands with one chest_land 
+ok   a treasure goblin caught: its chest lands with one chest_land 
+ok   mini archmage: no name of this section fires over 8 times in any second 
+ok   mini golem: no name of this section fires over 8 times in any second 
+ok   mini warlord: no name of this section fires over 8 times in any second 
+ok   mini necro: no name of this section fires over 8 times in any second 
+ok   mini duelist: no name of this section fires over 8 times in any second 
+ok   mini champion: no name of this section fires over 8 times in any second 
+ok   Count: no name of this section fires over 8 times in any second 
+ok   Count phase 3: no name of this section fires over 8 times in any second 
+ok   shooters: no name of this section fires over 8 times in any second 
+ok   bow spam: no name of this section fires over 8 times in any second 
+ok   dagger play: no name of this section fires over 8 times in any second 
+data {"mini archmage": "bolt_fizzle:2(peak 2) zone_burst:3(peak 3)", "mini golem": "boulder_land:1(peak 1) zone_burst:5(peak 3)", "mini warlord": "zone_burst:1(peak 1) air_burst:1(peak 1)", "mini necro": "bolt_fizzle:2(peak 1) zone_burst:3(peak 3)", "mini duelist": "zone_burst:3(peak 3) air_burst:1(peak 1)", "mini champion": "zone_burst:1(peak 1)", "Count": "tel_purple:1(peak 1) zone_burst:1(peak 1) air_burst:3(peak 3)", "Count phase 3": "zone_burst:7(peak 5) air_burst:5(peak 5)", "shooters": "arrow_hit:4(peak 2) acid_splash:2(peak 1) zone_burst:2(peak 1)", "bow spam": "", "bowKnives": 1200, "dagger play": "dagger_drop:4(peak 2) dagger_pickup:16(peak 4)"}

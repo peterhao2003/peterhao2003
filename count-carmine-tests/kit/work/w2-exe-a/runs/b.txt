@@ -1,0 +1,85 @@
+ok   warlord off: no scene when scenes are off 
+ok   warlord off: the hero is defeated (mode lose, 0 health) 
+ok   warlord off: the foe shot in flight is back 
+ok   warlord off: nothing left behind, no error inside the scene or its drawing 
+ok   warlord end: an execution starts when the hero falls 
+ok   warlord end: the run is over at once 
+ok   warlord end: the game still shows play while it runs 
+ok   warlord end: the hero is defeated (mode lose, 0 health) 
+ok   warlord end: the foe shot in flight is back 
+ok   warlord end: nothing left behind, no error inside the scene or its drawing 
+ok   warlord enter: an execution starts when the hero falls 
+ok   warlord enter: the run is over at once 
+ok   warlord enter: the game still shows play while it runs 
+ok   warlord enter: skipped at once 
+ok   warlord enter: the hero is defeated (mode lose, 0 health) 
+ok   warlord enter: the foe shot in flight is back 
+ok   warlord enter: nothing left behind, no error inside the scene or its drawing 
+ok   warlord nos: an execution starts when the hero falls 
+ok   warlord nos: the run is over at once 
+ok   warlord nos: the game still shows play while it runs 
+ok   warlord nos: skipped at once 
+ok   warlord nos: the hero is defeated (mode lose, 0 health) 
+ok   warlord nos: the foe shot in flight is back 
+ok   warlord nos: nothing left behind, no error inside the scene or its drawing 
+ok   golem off: no scene when scenes are off 
+ok   golem off: the hero is defeated (mode lose, 0 health) 
+ok   golem off: the foe shot in flight is back 
+ok   golem off: nothing left behind, no error inside the scene or its drawing 
+ok   golem end: an execution starts when the hero falls 
+ok   golem end: the run is over at once 
+ok   golem end: the game still shows play while it runs 
+ok   golem end: the hero is defeated (mode lose, 0 health) 
+ok   golem end: the foe shot in flight is back 
+ok   golem end: nothing left behind, no error inside the scene or its drawing 
+ok   golem enter: an execution starts when the hero falls 
+ok   golem enter: the run is over at once 
+ok   golem enter: the game still shows play while it runs 
+ok   golem enter: skipped at once 
+ok   golem enter: the hero is defeated (mode lose, 0 health) 
+ok   golem enter: the foe shot in flight is back 
+ok   golem enter: nothing left behind, no error inside the scene or its drawing 
+ok   golem nos: an execution starts when the hero falls 
+ok   golem nos: the run is over at once 
+ok   golem nos: the game still shows play while it runs 
+ok   golem nos: skipped at once 
+ok   golem nos: the hero is defeated (mode lose, 0 health) 
+ok   golem nos: the foe shot in flight is back 
+ok   golem nos: nothing left behind, no error inside the scene or its drawing 
+ok   layout warlord near (40, steps back): plays through and ends cleanly 
+ok   layout warlord far (800, walks in): plays through and ends cleanly 
+ok   layout warlord hero on his left: plays through and ends cleanly 
+ok   layout warlord against the left wall: plays through and ends cleanly 
+ok   layout warlord between hero and wall (mirrors through the hero): plays through and ends cleanly 
+ok   layout golem between hero and wall (mirrors): plays through and ends cleanly 
+ok   layout warlord against the right wall: plays through and ends cleanly 
+ok   layout warlord, hero killed in the air: plays through and ends cleanly 
+ok   layout warlord, fists: plays through and ends cleanly 
+ok   layout warlord, bow: plays through and ends cleanly 
+ok   layout warlord, daggers: plays through and ends cleanly 
+ok   layout warlord, rapier: plays through and ends cleanly 
+ok   layout warlord, trident: plays through and ends cleanly 
+ok   layout warlord, spear: plays through and ends cleanly 
+ok   layout warlord, axe: plays through and ends cleanly 
+ok   layout golem near (40, rolls): plays through and ends cleanly 
+ok   layout golem far (600, rolls): plays through and ends cleanly 
+ok   layout golem hero on his left: plays through and ends cleanly 
+ok   layout golem against the right wall (mirrors): plays through and ends cleanly 
+ok   layout golem against the left wall: plays through and ends cleanly 
+ok   layout golem, hero killed in the air: plays through and ends cleanly 
+ok   layout golem phase 2: plays through and ends cleanly 
+ok   layout golem caught rolling: plays through and ends cleanly 
+ok   layout golem, bow: plays through and ends cleanly 
+ok   warlord sw: the hero is saved, no scene 
+ok   warlord sw: the next killing blow plays the execution 
+ok   warlord sw: and then the hero is defeated 
+ok   warlord helm: the hero is saved, no scene 
+ok   warlord helm: the next killing blow plays the execution 
+ok   warlord helm: and then the hero is defeated 
+ok   golem sw: the hero is saved, no scene 
+ok   golem sw: the next killing blow plays the execution 
+ok   golem sw: and then the hero is defeated 
+ok   golem helm: the hero is saved, no scene 
+ok   golem helm: the next killing blow plays the execution 
+ok   golem helm: and then the hero is defeated 
+data {"draws": 11084, "D": {"warlord/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "golem/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "golem/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "golem/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "golem/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, 

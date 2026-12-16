@@ -1,0 +1,597 @@
+ok   duelist norm off: no scene when scenes are off 
+ok   duelist norm off: the hero is defeated (mode lose, 0 health) 
+ok   duelist norm off: the foe shot in flight is still there 
+ok   duelist norm off: nothing left behind, no scene error 
+ok   duelist norm end: its execution starts when the hero falls 
+ok   duelist norm end: the run is over at once and the game shows play while it runs 
+ok   duelist norm end: it ends by itself after its length (3.9 s) 
+ok   duelist norm end: the hero is defeated (mode lose, 0 health) 
+ok   duelist norm end: the foe shot in flight is still there 
+ok   duelist norm end: nothing left behind, no scene error 
+ok   duelist norm end: drawn under the Defeated panel without error 
+ok   duelist norm end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist norm enter: its execution starts when the hero falls 
+ok   duelist norm enter: the run is over at once and the game shows play while it runs 
+ok   duelist norm enter: skipped at once 
+ok   duelist norm enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist norm enter: the foe shot in flight is still there 
+ok   duelist norm enter: nothing left behind, no scene error 
+ok   duelist norm enter: the same final places as the natural end 
+ok   duelist norm enter: drawn under the Defeated panel without error 
+ok   duelist norm enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist norm nos: its execution starts when the hero falls 
+ok   duelist norm nos: the run is over at once and the game shows play while it runs 
+ok   duelist norm nos: skipped at once 
+ok   duelist norm nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist norm nos: the foe shot in flight is still there 
+ok   duelist norm nos: nothing left behind, no scene error 
+ok   duelist norm nos: the same final places as the natural end 
+ok   duelist norm nos: drawn under the Defeated panel without error 
+ok   duelist norm nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist air end: its execution starts when the hero falls 
+ok   duelist air end: the run is over at once and the game shows play while it runs 
+ok   duelist air end: it ends by itself after its length (3.9 s) 
+ok   duelist air end: the hero is defeated (mode lose, 0 health) 
+ok   duelist air end: the foe shot in flight is still there 
+ok   duelist air end: nothing left behind, no scene error 
+ok   duelist air end: drawn under the Defeated panel without error 
+ok   duelist air end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist air enter: its execution starts when the hero falls 
+ok   duelist air enter: the run is over at once and the game shows play while it runs 
+ok   duelist air enter: skipped at once 
+ok   duelist air enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist air enter: the foe shot in flight is still there 
+ok   duelist air enter: nothing left behind, no scene error 
+ok   duelist air enter: the same final places as the natural end 
+ok   duelist air enter: drawn under the Defeated panel without error 
+ok   duelist air enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist air nos: its execution starts when the hero falls 
+ok   duelist air nos: the run is over at once and the game shows play while it runs 
+ok   duelist air nos: skipped at once 
+ok   duelist air nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist air nos: the foe shot in flight is still there 
+ok   duelist air nos: nothing left behind, no scene error 
+ok   duelist air nos: the same final places as the natural end 
+ok   duelist air nos: drawn under the Defeated panel without error 
+ok   duelist air nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallL end: its execution starts when the hero falls 
+ok   duelist wallL end: the run is over at once and the game shows play while it runs 
+ok   duelist wallL end: it ends by itself after its length (3.9 s) 
+ok   duelist wallL end: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallL end: the foe shot in flight is still there 
+ok   duelist wallL end: nothing left behind, no scene error 
+ok   duelist wallL end: drawn under the Defeated panel without error 
+ok   duelist wallL end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallL enter: its execution starts when the hero falls 
+ok   duelist wallL enter: the run is over at once and the game shows play while it runs 
+ok   duelist wallL enter: skipped at once 
+ok   duelist wallL enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallL enter: the foe shot in flight is still there 
+ok   duelist wallL enter: nothing left behind, no scene error 
+ok   duelist wallL enter: the same final places as the natural end 
+ok   duelist wallL enter: drawn under the Defeated panel without error 
+ok   duelist wallL enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallL nos: its execution starts when the hero falls 
+ok   duelist wallL nos: the run is over at once and the game shows play while it runs 
+ok   duelist wallL nos: skipped at once 
+ok   duelist wallL nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallL nos: the foe shot in flight is still there 
+ok   duelist wallL nos: nothing left behind, no scene error 
+ok   duelist wallL nos: the same final places as the natural end 
+ok   duelist wallL nos: drawn under the Defeated panel without error 
+ok   duelist wallL nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallR end: its execution starts when the hero falls 
+ok   duelist wallR end: the run is over at once and the game shows play while it runs 
+ok   duelist wallR end: it ends by itself after its length (3.9 s) 
+ok   duelist wallR end: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallR end: the foe shot in flight is still there 
+ok   duelist wallR end: nothing left behind, no scene error 
+ok   duelist wallR end: drawn under the Defeated panel without error 
+ok   duelist wallR end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallR enter: its execution starts when the hero falls 
+ok   duelist wallR enter: the run is over at once and the game shows play while it runs 
+ok   duelist wallR enter: skipped at once 
+ok   duelist wallR enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallR enter: the foe shot in flight is still there 
+ok   duelist wallR enter: nothing left behind, no scene error 
+ok   duelist wallR enter: the same final places as the natural end 
+ok   duelist wallR enter: drawn under the Defeated panel without error 
+ok   duelist wallR enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist wallR nos: its execution starts when the hero falls 
+ok   duelist wallR nos: the run is over at once and the game shows play while it runs 
+ok   duelist wallR nos: skipped at once 
+ok   duelist wallR nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist wallR nos: the foe shot in flight is still there 
+ok   duelist wallR nos: nothing left behind, no scene error 
+ok   duelist wallR nos: the same final places as the natural end 
+ok   duelist wallR nos: drawn under the Defeated panel without error 
+ok   duelist wallR nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist far end: its execution starts when the hero falls 
+ok   duelist far end: the run is over at once and the game shows play while it runs 
+ok   duelist far end: it ends by itself after its length (3.9 s) 
+ok   duelist far end: the hero is defeated (mode lose, 0 health) 
+ok   duelist far end: the foe shot in flight is still there 
+ok   duelist far end: nothing left behind, no scene error 
+ok   duelist far end: drawn under the Defeated panel without error 
+ok   duelist far end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist far enter: its execution starts when the hero falls 
+ok   duelist far enter: the run is over at once and the game shows play while it runs 
+ok   duelist far enter: skipped at once 
+ok   duelist far enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist far enter: the foe shot in flight is still there 
+ok   duelist far enter: nothing left behind, no scene error 
+ok   duelist far enter: the same final places as the natural end 
+ok   duelist far enter: drawn under the Defeated panel without error 
+ok   duelist far enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist far nos: its execution starts when the hero falls 
+ok   duelist far nos: the run is over at once and the game shows play while it runs 
+ok   duelist far nos: skipped at once 
+ok   duelist far nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist far nos: the foe shot in flight is still there 
+ok   duelist far nos: nothing left behind, no scene error 
+ok   duelist far nos: the same final places as the natural end 
+ok   duelist far nos: drawn under the Defeated panel without error 
+ok   duelist far nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist near end: its execution starts when the hero falls 
+ok   duelist near end: the run is over at once and the game shows play while it runs 
+ok   duelist near end: it ends by itself after its length (3.9 s) 
+ok   duelist near end: the hero is defeated (mode lose, 0 health) 
+ok   duelist near end: the foe shot in flight is still there 
+ok   duelist near end: nothing left behind, no scene error 
+ok   duelist near end: drawn under the Defeated panel without error 
+ok   duelist near end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist near enter: its execution starts when the hero falls 
+ok   duelist near enter: the run is over at once and the game shows play while it runs 
+ok   duelist near enter: skipped at once 
+ok   duelist near enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist near enter: the foe shot in flight is still there 
+ok   duelist near enter: nothing left behind, no scene error 
+ok   duelist near enter: the same final places as the natural end 
+ok   duelist near enter: drawn under the Defeated panel without error 
+ok   duelist near enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist near nos: its execution starts when the hero falls 
+ok   duelist near nos: the run is over at once and the game shows play while it runs 
+ok   duelist near nos: skipped at once 
+ok   duelist near nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist near nos: the foe shot in flight is still there 
+ok   duelist near nos: nothing left behind, no scene error 
+ok   duelist near nos: the same final places as the natural end 
+ok   duelist near nos: drawn under the Defeated panel without error 
+ok   duelist near nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist left end: its execution starts when the hero falls 
+ok   duelist left end: the run is over at once and the game shows play while it runs 
+ok   duelist left end: it ends by itself after its length (3.9 s) 
+ok   duelist left end: the hero is defeated (mode lose, 0 health) 
+ok   duelist left end: the foe shot in flight is still there 
+ok   duelist left end: nothing left behind, no scene error 
+ok   duelist left end: drawn under the Defeated panel without error 
+ok   duelist left end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist left enter: its execution starts when the hero falls 
+ok   duelist left enter: the run is over at once and the game shows play while it runs 
+ok   duelist left enter: skipped at once 
+ok   duelist left enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist left enter: the foe shot in flight is still there 
+ok   duelist left enter: nothing left behind, no scene error 
+ok   duelist left enter: the same final places as the natural end 
+ok   duelist left enter: drawn under the Defeated panel without error 
+ok   duelist left enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist left nos: its execution starts when the hero falls 
+ok   duelist left nos: the run is over at once and the game shows play while it runs 
+ok   duelist left nos: skipped at once 
+ok   duelist left nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist left nos: the foe shot in flight is still there 
+ok   duelist left nos: nothing left behind, no scene error 
+ok   duelist left nos: the same final places as the natural end 
+ok   duelist left nos: drawn under the Defeated panel without error 
+ok   duelist left nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist fists end: its execution starts when the hero falls 
+ok   duelist fists end: the run is over at once and the game shows play while it runs 
+ok   duelist fists end: it ends by itself after its length (3.9 s) 
+ok   duelist fists end: the hero is defeated (mode lose, 0 health) 
+ok   duelist fists end: the foe shot in flight is still there 
+ok   duelist fists end: nothing left behind, no scene error 
+ok   duelist fists end: drawn under the Defeated panel without error 
+ok   duelist fists end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist fists enter: its execution starts when the hero falls 
+ok   duelist fists enter: the run is over at once and the game shows play while it runs 
+ok   duelist fists enter: skipped at once 
+ok   duelist fists enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist fists enter: the foe shot in flight is still there 
+ok   duelist fists enter: nothing left behind, no scene error 
+ok   duelist fists enter: the same final places as the natural end 
+ok   duelist fists enter: drawn under the Defeated panel without error 
+ok   duelist fists enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist fists nos: its execution starts when the hero falls 
+ok   duelist fists nos: the run is over at once and the game shows play while it runs 
+ok   duelist fists nos: skipped at once 
+ok   duelist fists nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist fists nos: the foe shot in flight is still there 
+ok   duelist fists nos: nothing left behind, no scene error 
+ok   duelist fists nos: the same final places as the natural end 
+ok   duelist fists nos: drawn under the Defeated panel without error 
+ok   duelist fists nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist bow end: its execution starts when the hero falls 
+ok   duelist bow end: the run is over at once and the game shows play while it runs 
+ok   duelist bow end: it ends by itself after its length (3.9 s) 
+ok   duelist bow end: the hero is defeated (mode lose, 0 health) 
+ok   duelist bow end: the foe shot in flight is still there 
+ok   duelist bow end: nothing left behind, no scene error 
+ok   duelist bow end: drawn under the Defeated panel without error 
+ok   duelist bow end: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist bow enter: its execution starts when the hero falls 
+ok   duelist bow enter: the run is over at once and the game shows play while it runs 
+ok   duelist bow enter: skipped at once 
+ok   duelist bow enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist bow enter: the foe shot in flight is still there 
+ok   duelist bow enter: nothing left behind, no scene error 
+ok   duelist bow enter: the same final places as the natural end 
+ok   duelist bow enter: drawn under the Defeated panel without error 
+ok   duelist bow enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist bow nos: its execution starts when the hero falls 
+ok   duelist bow nos: the run is over at once and the game shows play while it runs 
+ok   duelist bow nos: skipped at once 
+ok   duelist bow nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist bow nos: the foe shot in flight is still there 
+ok   duelist bow nos: nothing left behind, no scene error 
+ok   duelist bow nos: the same final places as the natural end 
+ok   duelist bow nos: drawn under the Defeated panel without error 
+ok   duelist bow nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist plat end: its execution starts when the hero falls 
+ok   duelist plat end: the run is over at once and the game shows play while it runs 
+ok   duelist plat end: it ends by itself after its length (3.9 s) 
+ok   duelist plat end: the hero is defeated (mode lose, 0 health) 
+ok   duelist plat end: the foe shot in flight is still there 
+ok   duelist plat end: nothing left behind, no scene error 
+ok   duelist plat end: drawn under the Defeated panel without error 
+FAIL duelist plat end: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":1.25,\"ang\":1.35,\"limp\":1,\"rot\":0.55,\"piv\":8,\"shut\":1}", "py": 210}
+ok   duelist plat enter: its execution starts when the hero falls 
+ok   duelist plat enter: the run is over at once and the game shows play while it runs 
+ok   duelist plat enter: skipped at once 
+ok   duelist plat enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist plat enter: the foe shot in flight is still there 
+ok   duelist plat enter: nothing left behind, no scene error 
+ok   duelist plat enter: the same final places as the natural end 
+ok   duelist plat enter: drawn under the Defeated panel without error 
+FAIL duelist plat enter: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":1.25,\"ang\":1.35,\"limp\":1,\"rot\":0.55,\"piv\":8,\"shut\":1}", "py": 210}
+ok   duelist plat nos: its execution starts when the hero falls 
+ok   duelist plat nos: the run is over at once and the game shows play while it runs 
+ok   duelist plat nos: skipped at once 
+ok   duelist plat nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist plat nos: the foe shot in flight is still there 
+ok   duelist plat nos: nothing left behind, no scene error 
+ok   duelist plat nos: the same final places as the natural end 
+ok   duelist plat nos: drawn under the Defeated panel without error 
+FAIL duelist plat nos: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":1.25,\"ang\":1.35,\"limp\":1,\"rot\":0.55,\"piv\":8,\"shut\":1}", "py": 210}
+ok   champion norm off: no scene when scenes are off 
+ok   champion norm off: the hero is defeated (mode lose, 0 health) 
+ok   champion norm off: the foe shot in flight is still there 
+ok   champion norm off: nothing left behind, no scene error 
+ok   champion norm end: its execution starts when the hero falls 
+ok   champion norm end: the run is over at once and the game shows play while it runs 
+ok   champion norm end: it ends by itself after its length (4.3 s) 
+ok   champion norm end: the hero is defeated (mode lose, 0 health) 
+ok   champion norm end: the foe shot in flight is still there 
+ok   champion norm end: nothing left behind, no scene error 
+ok   champion norm end: drawn under the Defeated panel without error 
+ok   champion norm end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion norm enter: its execution starts when the hero falls 
+ok   champion norm enter: the run is over at once and the game shows play while it runs 
+ok   champion norm enter: skipped at once 
+ok   champion norm enter: the hero is defeated (mode lose, 0 health) 
+ok   champion norm enter: the foe shot in flight is still there 
+ok   champion norm enter: nothing left behind, no scene error 
+ok   champion norm enter: the same final places as the natural end 
+ok   champion norm enter: drawn under the Defeated panel without error 
+ok   champion norm enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion norm nos: its execution starts when the hero falls 
+ok   champion norm nos: the run is over at once and the game shows play while it runs 
+ok   champion norm nos: skipped at once 
+ok   champion norm nos: the hero is defeated (mode lose, 0 health) 
+ok   champion norm nos: the foe shot in flight is still there 
+ok   champion norm nos: nothing left behind, no scene error 
+ok   champion norm nos: the same final places as the natural end 
+ok   champion norm nos: drawn under the Defeated panel without error 
+ok   champion norm nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion air end: its execution starts when the hero falls 
+ok   champion air end: the run is over at once and the game shows play while it runs 
+ok   champion air end: it ends by itself after its length (4.3 s) 
+ok   champion air end: the hero is defeated (mode lose, 0 health) 
+ok   champion air end: the foe shot in flight is still there 
+ok   champion air end: nothing left behind, no scene error 
+ok   champion air end: drawn under the Defeated panel without error 
+ok   champion air end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion air enter: its execution starts when the hero falls 
+ok   champion air enter: the run is over at once and the game shows play while it runs 
+ok   champion air enter: skipped at once 
+ok   champion air enter: the hero is defeated (mode lose, 0 health) 
+ok   champion air enter: the foe shot in flight is still there 
+ok   champion air enter: nothing left behind, no scene error 
+ok   champion air enter: the same final places as the natural end 
+ok   champion air enter: drawn under the Defeated panel without error 
+ok   champion air enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion air nos: its execution starts when the hero falls 
+ok   champion air nos: the run is over at once and the game shows play while it runs 
+ok   champion air nos: skipped at once 
+ok   champion air nos: the hero is defeated (mode lose, 0 health) 
+ok   champion air nos: the foe shot in flight is still there 
+ok   champion air nos: nothing left behind, no scene error 
+ok   champion air nos: the same final places as the natural end 
+ok   champion air nos: drawn under the Defeated panel without error 
+ok   champion air nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallL end: its execution starts when the hero falls 
+ok   champion wallL end: the run is over at once and the game shows play while it runs 
+ok   champion wallL end: it ends by itself after its length (4.3 s) 
+ok   champion wallL end: the hero is defeated (mode lose, 0 health) 
+ok   champion wallL end: the foe shot in flight is still there 
+ok   champion wallL end: nothing left behind, no scene error 
+ok   champion wallL end: drawn under the Defeated panel without error 
+ok   champion wallL end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallL enter: its execution starts when the hero falls 
+ok   champion wallL enter: the run is over at once and the game shows play while it runs 
+ok   champion wallL enter: skipped at once 
+ok   champion wallL enter: the hero is defeated (mode lose, 0 health) 
+ok   champion wallL enter: the foe shot in flight is still there 
+ok   champion wallL enter: nothing left behind, no scene error 
+ok   champion wallL enter: the same final places as the natural end 
+ok   champion wallL enter: drawn under the Defeated panel without error 
+ok   champion wallL enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallL nos: its execution starts when the hero falls 
+ok   champion wallL nos: the run is over at once and the game shows play while it runs 
+ok   champion wallL nos: skipped at once 
+ok   champion wallL nos: the hero is defeated (mode lose, 0 health) 
+ok   champion wallL nos: the foe shot in flight is still there 
+ok   champion wallL nos: nothing left behind, no scene error 
+ok   champion wallL nos: the same final places as the natural end 
+ok   champion wallL nos: drawn under the Defeated panel without error 
+ok   champion wallL nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallR end: its execution starts when the hero falls 
+ok   champion wallR end: the run is over at once and the game shows play while it runs 
+ok   champion wallR end: it ends by itself after its length (4.3 s) 
+ok   champion wallR end: the hero is defeated (mode lose, 0 health) 
+ok   champion wallR end: the foe shot in flight is still there 
+ok   champion wallR end: nothing left behind, no scene error 
+ok   champion wallR end: drawn under the Defeated panel without error 
+ok   champion wallR end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallR enter: its execution starts when the hero falls 
+ok   champion wallR enter: the run is over at once and the game shows play while it runs 
+ok   champion wallR enter: skipped at once 
+ok   champion wallR enter: the hero is defeated (mode lose, 0 health) 
+ok   champion wallR enter: the foe shot in flight is still there 
+ok   champion wallR enter: nothing left behind, no scene error 
+ok   champion wallR enter: the same final places as the natural end 
+ok   champion wallR enter: drawn under the Defeated panel without error 
+ok   champion wallR enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion wallR nos: its execution starts when the hero falls 
+ok   champion wallR nos: the run is over at once and the game shows play while it runs 
+ok   champion wallR nos: skipped at once 
+ok   champion wallR nos: the hero is defeated (mode lose, 0 health) 
+ok   champion wallR nos: the foe shot in flight is still there 
+ok   champion wallR nos: nothing left behind, no scene error 
+ok   champion wallR nos: the same final places as the natural end 
+ok   champion wallR nos: drawn under the Defeated panel without error 
+ok   champion wallR nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion far end: its execution starts when the hero falls 
+ok   champion far end: the run is over at once and the game shows play while it runs 
+ok   champion far end: it ends by itself after its length (4.3 s) 
+ok   champion far end: the hero is defeated (mode lose, 0 health) 
+ok   champion far end: the foe shot in flight is still there 
+ok   champion far end: nothing left behind, no scene error 
+ok   champion far end: drawn under the Defeated panel without error 
+ok   champion far end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion far enter: its execution starts when the hero falls 
+ok   champion far enter: the run is over at once and the game shows play while it runs 
+ok   champion far enter: skipped at once 
+ok   champion far enter: the hero is defeated (mode lose, 0 health) 
+ok   champion far enter: the foe shot in flight is still there 
+ok   champion far enter: nothing left behind, no scene error 
+ok   champion far enter: the same final places as the natural end 
+ok   champion far enter: drawn under the Defeated panel without error 
+ok   champion far enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion far nos: its execution starts when the hero falls 
+ok   champion far nos: the run is over at once and the game shows play while it runs 
+ok   champion far nos: skipped at once 
+ok   champion far nos: the hero is defeated (mode lose, 0 health) 
+ok   champion far nos: the foe shot in flight is still there 
+ok   champion far nos: nothing left behind, no scene error 
+ok   champion far nos: the same final places as the natural end 
+ok   champion far nos: drawn under the Defeated panel without error 
+ok   champion far nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion near end: its execution starts when the hero falls 
+ok   champion near end: the run is over at once and the game shows play while it runs 
+ok   champion near end: it ends by itself after its length (4.3 s) 
+ok   champion near end: the hero is defeated (mode lose, 0 health) 
+ok   champion near end: the foe shot in flight is still there 
+ok   champion near end: nothing left behind, no scene error 
+ok   champion near end: drawn under the Defeated panel without error 
+ok   champion near end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion near enter: its execution starts when the hero falls 
+ok   champion near enter: the run is over at once and the game shows play while it runs 
+ok   champion near enter: skipped at once 
+ok   champion near enter: the hero is defeated (mode lose, 0 health) 
+ok   champion near enter: the foe shot in flight is still there 
+ok   champion near enter: nothing left behind, no scene error 
+ok   champion near enter: the same final places as the natural end 
+ok   champion near enter: drawn under the Defeated panel without error 
+ok   champion near enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion near nos: its execution starts when the hero falls 
+ok   champion near nos: the run is over at once and the game shows play while it runs 
+ok   champion near nos: skipped at once 
+ok   champion near nos: the hero is defeated (mode lose, 0 health) 
+ok   champion near nos: the foe shot in flight is still there 
+ok   champion near nos: nothing left behind, no scene error 
+ok   champion near nos: the same final places as the natural end 
+ok   champion near nos: drawn under the Defeated panel without error 
+ok   champion near nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion left end: its execution starts when the hero falls 
+ok   champion left end: the run is over at once and the game shows play while it runs 
+ok   champion left end: it ends by itself after its length (4.3 s) 
+ok   champion left end: the hero is defeated (mode lose, 0 health) 
+ok   champion left end: the foe shot in flight is still there 
+ok   champion left end: nothing left behind, no scene error 
+ok   champion left end: drawn under the Defeated panel without error 
+ok   champion left end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion left enter: its execution starts when the hero falls 
+ok   champion left enter: the run is over at once and the game shows play while it runs 
+ok   champion left enter: skipped at once 
+ok   champion left enter: the hero is defeated (mode lose, 0 health) 
+ok   champion left enter: the foe shot in flight is still there 
+ok   champion left enter: nothing left behind, no scene error 
+ok   champion left enter: the same final places as the natural end 
+ok   champion left enter: drawn under the Defeated panel without error 
+ok   champion left enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion left nos: its execution starts when the hero falls 
+ok   champion left nos: the run is over at once and the game shows play while it runs 
+ok   champion left nos: skipped at once 
+ok   champion left nos: the hero is defeated (mode lose, 0 health) 
+ok   champion left nos: the foe shot in flight is still there 
+ok   champion left nos: nothing left behind, no scene error 
+ok   champion left nos: the same final places as the natural end 
+ok   champion left nos: drawn under the Defeated panel without error 
+ok   champion left nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion fists end: its execution starts when the hero falls 
+ok   champion fists end: the run is over at once and the game shows play while it runs 
+ok   champion fists end: it ends by itself after its length (4.3 s) 
+ok   champion fists end: the hero is defeated (mode lose, 0 health) 
+ok   champion fists end: the foe shot in flight is still there 
+ok   champion fists end: nothing left behind, no scene error 
+ok   champion fists end: drawn under the Defeated panel without error 
+ok   champion fists end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion fists enter: its execution starts when the hero falls 
+ok   champion fists enter: the run is over at once and the game shows play while it runs 
+ok   champion fists enter: skipped at once 
+ok   champion fists enter: the hero is defeated (mode lose, 0 health) 
+ok   champion fists enter: the foe shot in flight is still there 
+ok   champion fists enter: nothing left behind, no scene error 
+ok   champion fists enter: the same final places as the natural end 
+ok   champion fists enter: drawn under the Defeated panel without error 
+ok   champion fists enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion fists nos: its execution starts when the hero falls 
+ok   champion fists nos: the run is over at once and the game shows play while it runs 
+ok   champion fists nos: skipped at once 
+ok   champion fists nos: the hero is defeated (mode lose, 0 health) 
+ok   champion fists nos: the foe shot in flight is still there 
+ok   champion fists nos: nothing left behind, no scene error 
+ok   champion fists nos: the same final places as the natural end 
+ok   champion fists nos: drawn under the Defeated panel without error 
+ok   champion fists nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion bow end: its execution starts when the hero falls 
+ok   champion bow end: the run is over at once and the game shows play while it runs 
+ok   champion bow end: it ends by itself after its length (4.3 s) 
+ok   champion bow end: the hero is defeated (mode lose, 0 health) 
+ok   champion bow end: the foe shot in flight is still there 
+ok   champion bow end: nothing left behind, no scene error 
+ok   champion bow end: drawn under the Defeated panel without error 
+ok   champion bow end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion bow enter: its execution starts when the hero falls 
+ok   champion bow enter: the run is over at once and the game shows play while it runs 
+ok   champion bow enter: skipped at once 
+ok   champion bow enter: the hero is defeated (mode lose, 0 health) 
+ok   champion bow enter: the foe shot in flight is still there 
+ok   champion bow enter: nothing left behind, no scene error 
+ok   champion bow enter: the same final places as the natural end 
+ok   champion bow enter: drawn under the Defeated panel without error 
+ok   champion bow enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion bow nos: its execution starts when the hero falls 
+ok   champion bow nos: the run is over at once and the game shows play while it runs 
+ok   champion bow nos: skipped at once 
+ok   champion bow nos: the hero is defeated (mode lose, 0 health) 
+ok   champion bow nos: the foe shot in flight is still there 
+ok   champion bow nos: nothing left behind, no scene error 
+ok   champion bow nos: the same final places as the natural end 
+ok   champion bow nos: drawn under the Defeated panel without error 
+ok   champion bow nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion plat end: its execution starts when the hero falls 
+ok   champion plat end: the run is over at once and the game shows play while it runs 
+ok   champion plat end: it ends by itself after its length (4.3 s) 
+ok   champion plat end: the hero is defeated (mode lose, 0 health) 
+ok   champion plat end: the foe shot in flight is still there 
+ok   champion plat end: nothing left behind, no scene error 
+ok   champion plat end: drawn under the Defeated panel without error 
+FAIL champion plat end: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"xcTn\":[\"#2a1418\",0.7],\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":0.42,\"ang\":1,\"limp\":0.6,\"nw\":1}", "py": 210}
+ok   champion plat enter: its execution starts when the hero falls 
+ok   champion plat enter: the run is over at once and the game shows play while it runs 
+ok   champion plat enter: skipped at once 
+ok   champion plat enter: the hero is defeated (mode lose, 0 health) 
+ok   champion plat enter: the foe shot in flight is still there 
+ok   champion plat enter: nothing left behind, no scene error 
+ok   champion plat enter: the same final places as the natural end 
+ok   champion plat enter: drawn under the Defeated panel without error 
+FAIL champion plat enter: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"xcTn\":[\"#2a1418\",0.7],\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":0.42,\"ang\":1,\"limp\":0.6,\"nw\":1}", "py": 210}
+ok   champion plat nos: its execution starts when the hero falls 
+ok   champion plat nos: the run is over at once and the game shows play while it runs 
+ok   champion plat nos: skipped at once 
+ok   champion plat nos: the hero is defeated (mode lose, 0 health) 
+ok   champion plat nos: the foe shot in flight is still there 
+ok   champion plat nos: nothing left behind, no scene error 
+ok   champion plat nos: the same final places as the natural end 
+ok   champion plat nos: drawn under the Defeated panel without error 
+FAIL champion plat nos: the hero lies at the floor rule height and the end drawing is kept {"ko": "{\"nb\":1,\"f\":1,\"y\":160,\"xcTn\":[\"#2a1418\",0.7],\"reFl\":370,\"legs\":[-1.15,1.55,0.45,2.1],\"lean\":0.42,\"ang\":1,\"limp\":0.6,\"nw\":1}", "py": 210}
+ok   champion noguard end: its execution starts when the hero falls 
+ok   champion noguard end: the run is over at once and the game shows play while it runs 
+ok   champion noguard end: it ends by itself after its length (4.3 s) 
+ok   champion noguard end: the hero is defeated (mode lose, 0 health) 
+ok   champion noguard end: the foe shot in flight is still there 
+ok   champion noguard end: nothing left behind, no scene error 
+ok   champion noguard end: drawn under the Defeated panel without error 
+ok   champion noguard end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion noguard enter: its execution starts when the hero falls 
+ok   champion noguard enter: the run is over at once and the game shows play while it runs 
+ok   champion noguard enter: skipped at once 
+ok   champion noguard enter: the hero is defeated (mode lose, 0 health) 
+ok   champion noguard enter: the foe shot in flight is still there 
+ok   champion noguard enter: nothing left behind, no scene error 
+ok   champion noguard enter: the same final places as the natural end 
+ok   champion noguard enter: drawn under the Defeated panel without error 
+ok   champion noguard enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion noguard nos: its execution starts when the hero falls 
+ok   champion noguard nos: the run is over at once and the game shows play while it runs 
+ok   champion noguard nos: skipped at once 
+ok   champion noguard nos: the hero is defeated (mode lose, 0 health) 
+ok   champion noguard nos: the foe shot in flight is still there 
+ok   champion noguard nos: nothing left behind, no scene error 
+ok   champion noguard nos: the same final places as the natural end 
+ok   champion noguard nos: drawn under the Defeated panel without error 
+ok   champion noguard nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion ph3 end: its execution starts when the hero falls 
+ok   champion ph3 end: the run is over at once and the game shows play while it runs 
+ok   champion ph3 end: it ends by itself after its length (4.3 s) 
+ok   champion ph3 end: the hero is defeated (mode lose, 0 health) 
+ok   champion ph3 end: the foe shot in flight is still there 
+ok   champion ph3 end: nothing left behind, no scene error 
+ok   champion ph3 end: drawn under the Defeated panel without error 
+ok   champion ph3 end: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion ph3 enter: its execution starts when the hero falls 
+ok   champion ph3 enter: the run is over at once and the game shows play while it runs 
+ok   champion ph3 enter: skipped at once 
+ok   champion ph3 enter: the hero is defeated (mode lose, 0 health) 
+ok   champion ph3 enter: the foe shot in flight is still there 
+ok   champion ph3 enter: nothing left behind, no scene error 
+ok   champion ph3 enter: the same final places as the natural end 
+ok   champion ph3 enter: drawn under the Defeated panel without error 
+ok   champion ph3 enter: the hero lies at the floor rule height and the end drawing is kept 
+ok   champion ph3 nos: its execution starts when the hero falls 
+ok   champion ph3 nos: the run is over at once and the game shows play while it runs 
+ok   champion ph3 nos: skipped at once 
+ok   champion ph3 nos: the hero is defeated (mode lose, 0 health) 
+ok   champion ph3 nos: the foe shot in flight is still there 
+ok   champion ph3 nos: nothing left behind, no scene error 
+ok   champion ph3 nos: the same final places as the natural end 
+ok   champion ph3 nos: drawn under the Defeated panel without error 
+ok   champion ph3 nos: the hero lies at the floor rule height and the end drawing is kept 
+ok   duelist sw: the hero is saved, no scene 
+ok   duelist sw: the next killing blow plays the execution 
+ok   duelist sw: and then the hero is defeated 
+ok   duelist helm: the hero is saved, no scene 
+ok   duelist helm: the next killing blow plays the execution 
+ok   duelist helm: and then the hero is defeated 
+ok   champion sw: the hero is saved, no scene 
+ok   champion sw: the next killing blow plays the execution 
+ok   champion sw: and then the hero is defeated 
+ok   champion helm: the hero is saved, no scene 
+ok   champion helm: the next killing blow plays the execution 
+ok   champion helm: and then the hero is defeated 
+ok   duelist: his own attack ends it with his execution 
+ok   duelist: then the defeat, no scene error 
+ok   champion: his own attack ends it with his execution 
+ok   champion: then the defeat, no scene error 
+data {"draws": 16933, "D": {"duelist/norm/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/norm/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/norm/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/norm/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/air/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/air/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/air/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "duelist/wallL/end": {"mode

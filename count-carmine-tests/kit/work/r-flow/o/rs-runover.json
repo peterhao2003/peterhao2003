@@ -1,0 +1,1 @@
+[{"old_text": "function runOver(won){sfx(won?'victory':'defeat');", "new_text": "/* rs: no jingle while a scene runs (an execution calls runOver as it starts): the frame loop calls it again when the Defeated screen comes up */\nfunction runOver(won){if(!SCN)sfx(won?'victory':'defeat');"}]

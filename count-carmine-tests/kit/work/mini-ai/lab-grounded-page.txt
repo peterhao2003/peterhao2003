@@ -1,0 +1,13 @@
+{'pol': 'grounded', 'T': 120, 'd': 1, 'low': 0, 'bosses': ['warlord', 'archmage', 'golem', 'necro', 'duelist', 'champion']}
+warlord  ph1 dpm      0 boss      0 hits   0 tch  0 idle  0.57 moves  39 {} {"slam": 8, "upcut": 8, "cleave": 8, "axe": 7, "charge": 8}
+warlord  ph2 dpm    150 boss    150 hits   3 tch  0 idle 0.501 moves  45 {"leap": 3} {"cleave": 6, "upcut": 6, "floor": 6, "slam": 6, "leap": 6, "hook": 5, "charge": 5, "axe": 5}
+archmage ph1 dpm  122.2 boss   92.2 hits   2 tch  4 idle 0.833 moves  50 {"ray": 2} {"blink": 9, "circles": 8, "stars": 8, "bolts": 8, "summon": 9, "ray": 8}
+archmage ph2 dpm   61.9 boss   39.4 hits   1 tch  3 idle 0.583 moves  56 {"rain": 1} {"blink": 7, "well": 6, "ray": 7, "circles": 6, "rain": 6, "summon": 6, "bolts": 6, "floor": 6, "stars": 6}
+golem    ph1 dpm      0 boss      0 hits   0 tch  0 idle 0.832 moves  31 {} {"smash": 8, "floor": 8, "pillars": 8, "boulder": 7}
+golem    ph2 dpm    115 boss    100 hits   2 tch  2 idle 0.652 moves  39 {"pillars": 2} {"flare": 6, "pillars": 5, "spikes": 5, "rocks": 5, "smash": 5, "floor": 5, "roll": 4, "boulder": 4}
+necro    ph1 dpm      0 boss      0 hits   0 tch  0 idle 0.833 moves  49 {} {"blink": 10, "circles": 10, "skulls": 10, "summon": 10, "bolts": 9}
+necro    ph2 dpm      0 boss      0 hits   0 tch  0 idle 0.585 moves  59 {} {"blink": 7, "summon": 6, "spikes": 7, "circles": 6, "cage": 6, "wraiths": 6, "skulls": 6, "bolts": 7, "stars": 8}
+duelist  ph1 dpm      0 boss      0 hits   0 tch  0 idle 0.473 moves  51 {} {"combo": 9, "circles": 9, "feint": 9, "lunge": 8, "upcut": 8, "dash": 8}
+duelist  ph2 dpm  247.1 boss  134.6 hits   5 tch 15 idle 0.364 moves  59 {"fan": 5} {"feint": 7, "lunge": 6, "vanish": 6, "combo": 7, "fan": 7, "circles": 6, "upcut": 7, "riposte": 7, "dash": 6}
+champion ph1 dpm  321.7 boss  276.7 hits   6 tch  6 idle 0.527 moves  36 {"slam": 3, "whirl": 3} {"combo": 9, "slam": 9, "whirl": 9, "bash": 9}
+champion ph3 dpm  157.5 boss    150 hits   3 tch  1 idle 0.468 moves  44 {"beam": 3} {"floor": 5, "upcut": 5, "brand": 5, "combo": 5, "leap": 5, "slam": 5, "whirl": 5, "bash": 4, "beam": 5}

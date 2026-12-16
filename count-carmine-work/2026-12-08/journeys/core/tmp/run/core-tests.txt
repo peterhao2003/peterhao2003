@@ -1,0 +1,31 @@
+ok   every segment kind is played 
+ok   walk follows J.gy, balancing walk holds the arms out, the mantle never puts the feet inside the rock 
+ok   hop arcs about h above the line and lands with a crouch 
+ok   climb: off the ground, hips fixed at x, only going up, weapon stowed 
+ok   climb: the gripping hand stays put on the rock 
+ok   mantle ends standing at x+18 on y1 (where the look stands) 
+ok   look: the front hand is up at the brow 
+ok   wait: standing, no pose, the weapon is drawn again after a stowed pose 
+ok   custom: path and pose are used (stow:false keeps the weapon in hand) 
+ok   walking left faces left 
+ok   leave (island): no stones, the hero walks on the ground to the right edge and the screen fades 
+ok   leave (island) leads into the journey 
+ok   leave (tower summit): the hero walks along the summit ledge, never off it, and the screen fades 
+ok   leave (tower) leads into the journey 
+ok   Enter skips the journey at once (one press, one stage: now arriving) 
+ok   the arrival then plays to the end 
+ok   Enter during the leave walk goes straight to the next island 
+ok   the castle journey is 'stairs' (falls back to walk until that scene exists) 
+ok   after the castle journey the hero is in the castle hall 
+ok   endless isle: label "Endless isle 2" and a kind from its theme 
+ok   endless isle journey arrives on endless isle 2 
+ok   kinds come from the theme table, the same island gives the same kind, never the same kind twice in a row, the castle is stairs 
+ok   frame loop leaves the camera to the journey 
+ok   arrival: the hero walks in from the left edge on the ground 
+ok   arrival: the camera stays at the island's left end 
+ok   after arriving: on the ground, still, no pose left, weapon drawn 
+ok   the hero walks normally after arriving 
+ok   after the last segment the hero holds its end 
+ok   the journey ends at J.dur even if the segments run longer 
+ok   a journey frame costs about as much as a normal frame 
+data {"ms": {"journey": 0.82, "island": 1.15}}

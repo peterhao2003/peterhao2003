@@ -1,0 +1,166 @@
+[
+{
+"old_text": "[.4,.6,u=>{if(u<.05){B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],",
+"new_text": "[.4,()=>{B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}],\n  [.4,.6,u=>{st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],"
+},
+{
+"old_text": "st.aura*=.96;SCN.z=1.12;",
+"new_text": "st.aura=Math.min(st.aura,1-e);SCN.z=1.12;"
+},
+{
+"old_text": "st.lean*=.95;if(SCN.t-gt>.03)",
+"new_text": "if(SCN.t-gt>.03)"
+},
+{
+"old_text": " const lx=clamp(hx+td*270,50,WW-50),kx=clamp(lx+td*46,40,WW-40),ko={rot:-PI/2,y:20,limp:1,shut:1,pal:1,nb:1,f:td};",
+"new_text": " const lx=clamp(hx+td*270,50,WW-50),ly=scFloor(lx,y1-2),k2=clamp(lx+td*46,40,WW-40),kx=scFloor(k2,ly-2)===ly?k2:lx,ko={rot:-PI/2,y:ly+20-P.y,limp:1,shut:1,pal:1,nb:1,f:td};"
+},
+{
+"old_text": "[0,()=>{SCN.z=1.16;SCN.fx=(hx+B.x)/2;",
+"new_text": "[0,()=>{c.y=y1;SCN.z=1.16;SCN.fx=(hx+B.x)/2;"
+},
+{
+"old_text": "hero(hx,hy,{f:f0,",
+"new_text": "hero(hx,lerp(hy,y1,u*u),{f:f0,"
+},
+{
+"old_text": "air:hy<y1-2?1:0})}],",
+"new_text": "air:hy<y1-2&&u<1?1:0})}],"
+},
+{
+"old_text": "hero(hx-td*3*e,lerp(hy,y1-30,e),",
+"new_text": "hero(hx-td*3*e,lerp(y1,y1-30,e),"
+},
+{
+"old_text": "y=lerp(y1-60,y1,u)-110*4*u*(1-u)",
+"new_text": "y=lerp(y1-60,ly,u)-110*4*u*(1-u)"
+},
+{
+"old_text": "debris(lx,y1,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:y1-6,",
+"new_text": "c.y=ly;debris(lx,ly,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:ly-6,"
+},
+{
+"old_text": "scBlood(c,lx,y1-12,6,td*60)}],",
+"new_text": "scBlood(c,lx,ly-12,6,td*60)}],"
+},
+{
+"old_text": "hero(lx,y1+20-10*Math.sin(PI*u),",
+"new_text": "hero(lx,ly+20-10*Math.sin(PI*u),"
+},
+{
+"old_text": "hero(x,y1+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&rnd()<.5)scPart(c,{k:'dust',x:x-td*14,y:y1-4,",
+"new_text": "hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&rnd()<.5)scPart(c,{k:'dust',x:x-td*14,y:ly-4,"
+},
+{
+"old_text": "const ko={rot:-PI/2,y:20,limp:1,shut:1,pal:.35,nb:1,f};",
+"new_text": "const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,nb:1,f};"
+},
+{
+"old_text": "/* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa).",
+"new_text": "/* ===== r-exe: two drawing rules shared by the executions =====\n   reDP: while an execution plays, and under the \"Defeated\" panel after one, the hero is drawn cut at the scene's floor (SCN.reFl, else the reFl of\n   the pose left lying, P.scKO): a weapon held pointing down looks planted in the ground, and a body on its back does not hang its cape or wings\n   through the floor. It wraps the plain drawP, under the xa and xc wrappers below, so their drawings on the floor are never cut.\n   reLie(w,a): a weapon dropped on the floor along angle a (0 or PI) rests on it: [the angle to give weapon2, how much higher to draw it]. The bow lies\n   on its back, the axe and the trident tip up onto the edge of the head (drawn flat they sank 23 and 10 into the floor) */\nconst reDP=drawP;\ndrawP=function(){const s=SCN,fl=PZ&&s&&s.k==='exe'?(s.reFl!==undefined?s.reFl:s.ko&&s.ko.reFl):(!PZ&&!s&&mode==='lose'&&P.scKO?P.scKO.reFl:undefined);\n if(!(fl>0))return reDP();g.save();g.beginPath();g.rect(-1e5,-1e5,2e5,1e5+fl+2);g.clip();try{reDP()}finally{g.restore()}};\nconst reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===2?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};\n/* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa)."
+},
+{
+"old_text": "const ko=Object.assign({},PR,{f,y:yl-P.y,nb:1,nw:nw?1:0});",
+"new_text": "const ko=Object.assign({},PR,{f,y:yl-P.y,nb:1,nw:nw?1:0,reFl:yb});"
+},
+{
+"old_text": "const ko=Object.assign({},SB,{f,y:yl-P.y,nb:1});",
+"new_text": "const ko=Object.assign({},SB,{f,y:yl-P.y,nb:1,reFl:yh});"
+},
+{
+"old_text": "const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,ang:1.4,nb:1,f};",
+"new_text": "const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,ang:1.4,nb:1,f,reFl:y1};"
+},
+{
+"old_text": "const ko={legs:L0,lean:.45,limp:1,pal:1,ang:1.4,xbEg:col,nb:1,f,y:y1-P.y};",
+"new_text": "const ko={legs:L0,lean:.45,limp:1,pal:1,ang:1.4,xbEg:col,nb:1,f,y:y1-P.y,reFl:y1};"
+},
+{
+"old_text": "const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcKd:kd},FOLD);",
+"new_text": "const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcKd:kd,reFl:y1},FOLD);"
+},
+{
+"old_text": "const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcTn:['#2a1418',.7]},SL,fist?{}:{nw:1});",
+"new_text": "const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcTn:['#2a1418',.7],reFl:y1},SL,fist?{}:{nw:1});"
+},
+{
+"old_text": "ko={rot:-PI/2,y:ly+20-P.y,limp:1,shut:1,pal:1,nb:1,f:td};",
+"new_text": "ko={rot:-PI/2,y:ly+20-P.y,limp:1,shut:1,pal:1,nb:1,f:td,reFl:ly};"
+},
+{
+"old_text": "[0,()=>{c.y=y1;SCN.z=1.16;",
+"new_text": "[0,()=>{c.y=y1;SCN.reFl=y1;SCN.z=1.16;"
+},
+{
+"old_text": "[3.0,()=>{sfx('exe_throw',{x:hx});",
+"new_text": "[3.0,()=>{SCN.reFl=ly;sfx('exe_throw',{x:hx});"
+},
+{
+"old_text": "const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,nb:1,f};",
+"new_text": "const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,nb:1,f,reFl:y1};"
+},
+{
+"old_text": "if(st.pr>=0&&nw){const fd=d>0?PI:0;weapon2(st.pr,yb-3,fd+st.pra,P.w,0,0)}",
+"new_text": "if(st.pr>=0&&nw){const q=reLie(P.w,d>0?PI:0);weapon2(st.pr,yb-3-q[1],q[0]+st.pra,P.w,0,P.dg)}"
+},
+{
+"old_text": "g.translate(wx,y1-3);g.scale(-hf,1);weapon2(-28,0,0,w,0,dg,en);g.restore()}};",
+"new_text": "g.translate(wx,y1-3-lq[1]);g.scale(-hf,1);weapon2(-28,0,lq[0],w,0,dg,en);g.restore()}};"
+},
+{
+"old_text": "if(st.wp>=0&&t-st.wp>=.4&&!fist){g.save();g.translate(wx,y1-3);g.scale(-hf,1);weapon2(-28,0,0,w,0,dg,en);g.restore()}}",
+"new_text": "if(st.wp>=0&&t-st.wp>=.4&&!fist){g.save();g.translate(wx,y1-3-lq[1]);g.scale(-hf,1);weapon2(-28,0,lq[0],w,0,dg,en);g.restore()}}"
+},
+{
+"old_text": "y=lerp(y1-34,y1-3,u)-50*4*u*(1-u);g.save();g.translate(x,y);g.rotate(-hf*u*TAU*1.5);g.scale(-hf,1);weapon2(-28,0,0,w,0,dg,en);",
+"new_text": "y=lerp(y1-34,y1-3-lq[1],u)-50*4*u*(1-u);g.save();g.translate(x,y);g.rotate(-hf*u*TAU*2);g.scale(-hf,1);weapon2(-28,0,lq[0]*u,w,0,dg,en);"
+},
+{
+"old_text": "const st={vis:1,dn:undefined,rush:-1,wh:0,skid:0,wp:-1,br:-1,pk:-1,sc:0,tn:null},w=P.w,dg=P.dg,en=(P.en&&P.en[w])|0;",
+"new_text": "const st={vis:1,dn:undefined,rush:-1,wh:0,skid:0,wp:-1,br:-1,pk:-1,sc:0,tn:null},w=P.w,dg=P.dg,en=(P.en&&P.en[w])|0,lq=reLie(w,0);"
+},
+{
+"old_text": "const reLie=(w,a)=>",
+"new_text": "const reFloor=o=>{const h=P.on?P.y:scFloor(P.x,P.y),b=scFloor(o.x,o.y-2);return b>h?scFloor(P.x,b-1):h};   /* the lower floor, under the hero */\nconst reOn=(x,y,x0)=>{for(let i=0;i<60&&scFloor(x,y-2)!==y&&Math.abs(x-x0)>.5;i++)x+=clamp(x0-x,-4,4);return x};   /* x walked towards x0 onto floor y */\nconst reLie=(w,a)=>"
+},
+{
+"old_text": "const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),ox0=o.x,oy0=o.y,air=hy<y1-2;",
+"new_text": "const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=reFloor(o),ox0=o.x,oy0=o.y,air=hy<y1-2;"
+},
+{
+"old_text": "const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),ox0=o.x,oy0=o.y,air=hy<y1-2,sh=o.guard>0,",
+"new_text": "const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=reFloor(o),ox0=o.x,oy0=o.y,air=hy<y1-2,sh=o.guard>0,"
+},
+{
+"old_text": "const kk=clamp(hx+hf*68,24,WW-24),pl=hx+hf*50,ka=",
+"new_text": "const kk=reOn(clamp(hx+hf*68,24,WW-24),y1,hx),pl=reOn(hx+hf*50,y1,hx),ka="
+},
+{
+"old_text": "const h1=hx+d*70*k,h2=h1+d*30*k,",
+"new_text": "const h1=reOn(hx+d*70*k,y1,hx),h2=reOn(h1+d*30*k,y1,h1),"
+},
+{
+"old_text": "ex=clamp(h1-d*(30+30*ps),40,WW-40);",
+"new_text": "ex=clamp(h2-d*(60+30*ps),40,WW-40);"
+},
+{
+"old_text": "wx=clamp(h1+d*50,30,WW-30)",
+"new_text": "wx=reOn(clamp(h1+d*50,30,WW-30),y1,h1)"
+},
+{
+"old_text": "[3.5,3.8,u=>{st.lean=lerp(.3,0,ease(u))}]",
+"new_text": "[3.5,3.8,u=>{st.lean=lerp(.3,0,ease(u));B.y=lerp(by-8,y1-34,ease(u))}]"
+},
+{
+"old_text": "last(){B.x=bx;B.y=by;B.f=td}",
+"new_text": "last(){B.x=bx;B.y=y1-34;B.f=td}"
+},
+{
+"old_text": "fy=x=>scFloor(x,Math.min(y1,oy0)-1)",
+"new_text": "fy=x=>scFloor(x,y1-1)"
+},
+{
+"old_text": "by=scFloor(rx,Math.min(y1,oy0)-1)",
+"new_text": "by=scFloor(rx,y1-1)"
+}
+]

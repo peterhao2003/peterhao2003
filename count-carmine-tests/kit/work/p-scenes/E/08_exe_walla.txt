@@ -1,0 +1,3 @@
+hx=clamp(h0,50,WW-50)
+=====>
+hx=clamp(h0,72,WW-72)

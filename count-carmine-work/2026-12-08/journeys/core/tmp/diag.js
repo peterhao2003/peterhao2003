@@ -1,0 +1,1 @@
+(function(){const out={steps:[],data:{}};out.data.jt=typeof jTest;out.data.errs=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)})();

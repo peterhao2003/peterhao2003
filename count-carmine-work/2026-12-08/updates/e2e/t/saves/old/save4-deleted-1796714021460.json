@@ -1,0 +1,36 @@
+{
+  "v": 1,
+  "save": {
+    "perks": [
+      "glass"
+    ],
+    "relics": [],
+    "eq": [],
+    "pe": [],
+    "pl": {},
+    "shs": {},
+    "she": "",
+    "races": [],
+    "race": "human",
+    "tier": 0,
+    "tsel": 0,
+    "dsel": 0,
+    "best": 0,
+    "t": 1796714620534,
+    "ar": {},
+    "aw": [],
+    "al": {},
+    "tl": 1,
+    "wf": {},
+    "wl": [
+      0
+    ],
+    "mat": {
+      "iron": 404,
+      "wood": 3
+    },
+    "gk": 0
+  },
+  "run": null,
+  "rt": 0
+}

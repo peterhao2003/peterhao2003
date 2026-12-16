@@ -1,0 +1,47 @@
+ok   jcRest: starts after the hop off the old island 
+ok   jcRest: its length is 6.4 s 
+ok   jcRest: ends by itself after its length, then the usual hop-in 
+ok   jcRest: drew every other frame without an error 
+ok   jcRest: its own particles stay at 80 or fewer 
+ok   jcRest: adds nothing to the game's effect lists (fx, rings, bursts, streaks) 
+ok   jcRest: plays its sounds, each with a recipe 
+ok   jcRest: no sound repeats every frame (each fires once per event) 
+ok   jcRest: Enter skips it to the hop-in at any moment 
+ok   jcRest: noScene() never starts it 
+ok   jcRest: the game ends in the same state played out, skipped or with noScene() 
+ok   jcRest: the hero is left as drawn before (PZ null) 
+ok   jcGate: starts after the hop off the old island 
+ok   jcGate: its length is 6 s 
+ok   jcGate: ends by itself after its length, then the usual hop-in 
+ok   jcGate: drew every other frame without an error 
+ok   jcGate: its own particles stay at 80 or fewer 
+ok   jcGate: adds nothing to the game's effect lists (fx, rings, bursts, streaks) 
+ok   jcGate: plays its sounds, each with a recipe 
+ok   jcGate: no sound repeats every frame (each fires once per event) 
+ok   jcGate: Enter skips it to the hop-in at any moment 
+ok   jcGate: noScene() never starts it 
+ok   jcGate: the game ends in the same state played out, skipped or with noScene() 
+ok   jcGate: the hero is left as drawn before (PZ null) 
+ok   jcFerry: starts after the hop off the old island 
+ok   jcFerry: its length is 6.2 s 
+ok   jcFerry: ends by itself after its length, then the usual hop-in 
+ok   jcFerry: drew every other frame without an error 
+ok   jcFerry: its own particles stay at 80 or fewer 
+ok   jcFerry: adds nothing to the game's effect lists (fx, rings, bursts, streaks) 
+ok   jcFerry: plays its sounds, each with a recipe 
+ok   jcFerry: no sound repeats every frame (each fires once per event) 
+FAIL jcFerry: Enter skips it at 1.3 s {"k": null, "b": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370, "hp": 100, "w": 0, "mode": "play", "ne": 8, "foes": [["knight", 75, 737, "idle"], ["wolf", 38, 788, "idle"], ["skeleton", 38, 1081, "idle"], ["skeleton", 48, 880, "idle"], ["skeleton", 38, 1428, "idle"], ["skeleton", 38, 829, "idle"], ["knight", 75, 823, "idle"], ["spitter", 30, 637, "idle"]], "run": "a/1", "pz": null, "on": true, "act": "", "vy": 0, "dash": 0, "hurt": 0, "cut": null, "fx": [48, 0, 0, 0, 0]}, "Bs": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y
+FAIL jcFerry: Enter skips it at 3.2 s {"k": null, "b": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370, "hp": 100, "w": 0, "mode": "play", "ne": 8, "foes": [["knight", 75, 1029, "idle"], ["skeleton", 38, 1058, "idle"], ["shaman", 30, 1367, "idle"], ["knight", 75, 1094, "idle"], ["knight", 75, 1443, "idle"], ["sniper", 14, 1470, "idle"], ["spitter", 38, 882, "idle"], ["wolf", 30, 723, "idle"]], "run": "a/1", "pz": null, "on": true, "act": "", "vy": 0, "dash": 0, "hurt": 0, "cut": null, "fx": [48, 0, 0, 0, 0]}, "Bs": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y":
+FAIL jcFerry: Enter skips it at 5.9 s {"k": null, "b": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370, "hp": 100, "w": 0, "mode": "play", "ne": 8, "foes": [["knight", 75, 981, "idle"], ["shaman", 30, 1386, "idle"], ["shaman", 30, 438, "idle"], ["skeleton", 48, 955, "idle"], ["sniper", 14, 1470, "idle"], ["shaman", 30, 631, "idle"], ["archer", 28, 566, "idle"], ["wolf", 30, 1399, "idle"]], "run": "a/1", "pz": null, "on": true, "act": "", "vy": 0, "dash": 0, "hurt": 0, "cut": null, "fx": [48, 0, 0, 0, 0]}, "Bs": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370
+ok   jcFerry: Enter skips it to the hop-in at any moment 
+ok   jcFerry: noScene() never starts it 
+FAIL jcFerry: the game ends in the same state played out, skipped or with noScene() {"A": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370, "hp": 100, "w": 0, "mode": "play", "ne": 8, "foes": [["knight", 75, 1078, "idle"], ["shaman", 30, 1048, "idle"], ["wolf", 30, 823, "idle"], ["shaman", 30, 881, "idle"], ["shaman", 30, 902, "idle"], ["shaman", 38, 852, "idle"], ["sniper", 14, 1470, "idle"], ["wolf", 30, 1245, "idle"]], "run": "a/1", "pz": null, "on": true, "act": "", "vy": 0, "dash": 0, "hurt": 0, "cut": null, "fx": [48, 0, 0, 0, 0]}, "Bs": {"wv": 2, "name": "Cloud Steps", "th": "highsky", "goal": "clear", "x": 70, "y": 370, "hp": 100, "
+ok   jcFerry: the hero is left as drawn before (PZ null) 
+ok   every journey draws on every theme it gets, with every weapon and race, leaving the hero and the foes untouched (19 trips) 
+ok   rest stops nearly always get the walk down to the fire 
+ok   no other island gets the walk down to the fire 
+ok   mini boss islands often get the gate 
+ok   no other island gets the gate 
+ok   high sky and meadow islands often get the sky ferry, night islands and rest stops never 
+ok   the castle never gets these journeys 
+data {"frames": 7111}

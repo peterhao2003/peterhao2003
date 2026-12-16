@@ -1,0 +1,2 @@
+#!/bin/sh
+echo "(would open $1)"

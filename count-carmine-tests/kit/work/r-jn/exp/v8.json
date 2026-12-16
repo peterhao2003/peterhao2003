@@ -1,0 +1,1 @@
+[{"old_text": "if(DK){cave(DK,1);", "new_text": "if(DK){g.fillStyle=s.bkd;g.fillRect(0,0,W,H);"}]

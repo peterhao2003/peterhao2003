@@ -1,0 +1,30 @@
+ok   every name of this batch has a recipe (26) 
+FAIL every recipe of the batch renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (26 recipes) [{"name": "fin_axe_shatter", "fin": true, "pk": 1.77315092086792, "len": 1.17228125, "att": 0.0309375, "rms": 0.28172954598681127, "db": -11.00335209215106, "dc": 0.00012973835310639925, "cen": 835.7783625365923}, {"name": "fin_axe_timber", "fin": true, "pk": 2.126462459564209, "len": 1.16878125, "att": 0.02684375, "rms": 0.3418668489024922, "db": -9.322860220789648, "dc": 7.498574743516956e-05, "cen": 1849.779613536757}, {"name": "fin_axe_timber_plate", "fin": true, "pk": 2.0910837650299072, "len": 1.17853125, "att": 0.026, "rms": 0.33730168739595384, "db": -9.439629723804558, "dc": 6.2208157
+data {"count": 26, "audioSecs": 49.699999999999996, "waits": 101, "t": 445, "peak": {"min": 0.14148275554180145, "med": 0.7063152194023132, "max": 2.183170795440674}}
+name                      secs   peak  att    rms dB  centroid Hz
+fin_axe_chop              0.13   0.99  0.02    -12.0        720
+fin_axe_coil              0.51   0.57  0.25    -16.4       2076
+fin_axe_core_roll         0.78   0.23  0.01    -25.5        938
+fin_axe_creak             1.17   0.33  0.16    -25.9        533
+fin_axe_fell              0.49   0.72  0.06    -17.0        570
+fin_axe_heft              0.23   0.38  0.16    -28.5        443
+fin_axe_hook              0.17   0.89  0.00    -18.0       2914
+fin_axe_shatter           1.17   1.77  0.03    -11.0        836
+fin_axe_shoulder          0.09   0.76  0.01    -16.9        852
+fin_axe_timber            1.17   2.13  0.03     -9.3       1850
+fin_axe_timber_plate      1.18   2.09  0.03     -9.4       1664
+fin_boss_fall             0.22   0.87  0.01    -11.6        397
+fin_count_earth           1.59   2.18  0.01     -6.6       3617
+fin_count_motes           1.47   0.23  0.37    -29.0       3176
+fin_count_rapier_fly      0.44   0.14  0.18    -33.8       4296
+fin_count_rapier_twang    0.86   0.71  0.01    -21.1       5572
+fin_spear_answer          0.95   0.37  0.03    -24.8       4018
+fin_spear_charge          0.37   0.24  0.21    -20.0       2706
+fin_spear_jab             0.05   0.67  0.01    -17.1       2718
+fin_spear_parried         0.44   0.88  0.01    -20.9       6395
+fin_spear_pierce          0.85   1.14  0.04    -17.7       4462
+fin_spear_plant           0.09   0.91  0.01    -14.9        369
+fin_spear_raise           0.59   0.20  0.09    -26.8        752
+fin_spear_ready           0.41   0.69  0.01    -21.6       5648
+fin_spear_rip             0.17   0.15  0.01    -31.7       1960
+fin_spear_sink            0.93   0.60  0.12    -18.2        605

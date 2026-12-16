@@ -1,0 +1,3 @@
+ok   human: holding W floats steadily at the surface (no splash after arriving) 
+ok   fish: holding W floats steadily at the surface too, head out, no popping out 
+data {"f": {"flips": 0, "spl": 0, "yMin": 339.47265130877264, "yMax": 340.0013700182477, "swim": true, "head": true}, "h": {"flips": 0, "spl": 0, "yMin": 339.47265130877264, "yMax": 340.0013700182477, "swim": true, "head": true}}

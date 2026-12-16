@@ -1,0 +1,12 @@
+FAIL cave to quarry: a journey frame costs no more than 1.3 play frames {"play": 0.102, "journey": 0.201}
+FAIL cave to arcane: a journey frame costs no more than 1.3 play frames {"play": 0.094, "journey": 0.2}
+FAIL cave to volcano: a journey frame costs no more than 1.3 play frames {"play": 0.075, "journey": 0.204}
+ok   jaClimb to highsky: a journey frame costs no more than 1.3 play frames 
+ok   jaSnow to snow: a journey frame costs no more than 1.3 play frames 
+ok   jaStorm to storm: a journey frame costs no more than 1.3 play frames 
+ok   grave to night: a journey frame costs no more than 1.3 play frames 
+FAIL lava to volcano: a journey frame costs no more than 1.3 play frames {"play": 0.082, "journey": 0.123}
+ok   jcFerry to highsky: a journey frame costs no more than 1.3 play frames 
+ok   jcRest to rest: a journey frame costs no more than 1.3 play frames 
+ok   forest to autumn: a journey frame costs no more than 1.3 play frames 
+data {"ms_per_frame": {"cave/quarry": {"play": 0.102, "journey": 0.201}, "cave/arcane": {"play": 0.094, "journey": 0.2}, "cave/volcano": {"play": 0.075, "journey": 0.204}, "jaClimb/highsky": {"play": 0.098, "journey": 0.108}, "jaSnow/snow": {"play": 0.096, "journey": 0.108}, "jaStorm/storm": {"play": 0.086, "journey": 0.093}, "grave/night": {"play": 0.111, "journey": 0.135}, "lava/volcano": {"play": 0.082, "journey": 0.123}, "jcFerry/highsky": {"play": 0.088, "journey": 0.101}, "jcRest/rest": {"play": 0.094, "journey": 0.105}, "forest/autumn": {"play": 0.08, "journey": 0.096}}}

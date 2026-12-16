@@ -1,0 +1,250 @@
+calls 50103 events 32861
+   {'run': 's0.0:clear', 'secs': 25, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's2.0:chase/wind', 'secs': 16.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.1:goblin/ice', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's3.1:goblin', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's5.0:climb', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's6.1:rest', 'secs': 1.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's7.0:goblin', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's9.0:survive/lightning', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's10.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's11.0:clearE/ice', 'secs': 30, 'cleared': False, 'left': 10, 'boss': ''}
+   {'run': 's13.0:totems/ice', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's14.1:clear', 'secs': 30, 'cleared': False, 'left': 9, 'boss': ''}
+   {'run': 's16.0:totems/dark', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's17.1:clear', 'secs': 30, 'cleared': False, 'left': 10, 'boss': ''}
+   {'run': 's19.0:climb', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's20.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 7, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 35.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 45.3, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 54, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 60, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 52.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 60, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1938/2'}
+   {'run': 's0.0:clear', 'secs': 25, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's2.0:chase/wind', 'secs': 14.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.1:chase', 'secs': 15.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's3.1:goblin/flood', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's5.0:surviveE', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's6.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's7.0:climb', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's9.0:climb/lightning', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's10.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's11.0:chase/ice', 'secs': 13.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's13.0:climb/ice', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's14.1:rest', 'secs': 1.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's16.0:survive/dark', 'secs': 30, 'cleared': False, 'left': 9, 'boss': ''}
+   {'run': 's17.1:clear', 'secs': 30, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's19.0:totems', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's20.1:chase/ice', 'secs': 13.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 33.1, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 22.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 42.7, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 60, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 43.3, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 60, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1694/2'}
+   {'run': 's0.0:clear', 'secs': 6.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.0:chase/wind', 'secs': 13.1, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.1:clear/ice', 'secs': 19, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's3.1:chase', 'secs': 10.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's5.0:clearE', 'secs': 12, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's6.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's7.0:clearE', 'secs': 26.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's9.0:chase/lightning', 'secs': 11.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's10.1:totems/flood', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's11.0:totems/ice', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's13.0:surviveE/ice', 'secs': 30, 'cleared': False, 'left': 9, 'boss': ''}
+   {'run': 's14.1:clearE', 'secs': 20.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's16.0:climb/dark', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's17.1:chase', 'secs': 14.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's19.0:climb', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's20.1:goblin/wind', 'secs': 30, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 29.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 19.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 26.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 27.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 24.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 38.7, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1327/2'}
+   {'run': 's0.0:clear', 'secs': 6.7, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.0:survive/wind', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's2.1:clear', 'secs': 6.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's3.1:goblin/flood', 'secs': 9.3, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's5.0:totems', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's6.1:surviveE/ice', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's7.0:chase', 'secs': 11.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's9.0:surviveE/lightning', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's10.1:rest', 'secs': 1.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's11.0:clearE/ice', 'secs': 19.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's13.0:goblin/ice', 'secs': 22.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's14.1:goblin', 'secs': 9.3, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's16.0:clearE/dark', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's17.1:chase/lightning', 'secs': 14.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's19.0:survive', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's20.1:clear/flood', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 16.7, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 12.7, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 24.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 21.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 38.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 41.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1716/2'}
+   {'run': 's0.0:clear', 'secs': 9.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.0:clear/wind', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's2.1:survive/ice', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's3.1:totems/dark', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's5.0:goblin', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's6.1:chase', 'secs': 14.1, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's7.0:goblin', 'secs': 30, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's9.0:survive/lightning', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's10.1:clear', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's11.0:totemsE/ice', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's13.0:survive/ice', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's14.1:totems/lightning', 'secs': 30, 'cleared': False, 'left': 12, 'boss': ''}
+   {'run': 's16.0:totems/dark', 'secs': 30, 'cleared': False, 'left': 11, 'boss': ''}
+   {'run': 's17.1:chase', 'secs': 14.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's19.0:climb', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's20.1:rest', 'secs': 1.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 22.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 47.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 34.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 60, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 26.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 48.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '2088/2'}
+   {'run': 's0.0:clear', 'secs': 8.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.0:goblin/wind', 'secs': 20.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.1:survive', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's3.1:clear/flood', 'secs': 30, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's5.0:clearE', 'secs': 29.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's6.1:goblin/ice', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's7.0:survive', 'secs': 30, 'cleared': False, 'left': 7, 'boss': ''}
+   {'run': 's9.0:clearE/lightning', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's10.1:clearE', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's11.0:clear/ice', 'secs': 28.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's13.0:goblin/ice', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's14.1:goblin/flood', 'secs': 17, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's16.0:goblin/dark', 'secs': 16.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's17.1:surviveE', 'secs': 30, 'cleared': False, 'left': 7, 'boss': ''}
+   {'run': 's19.0:survive', 'secs': 30, 'cleared': False, 'left': 9, 'boss': ''}
+   {'run': 's20.1:rest', 'secs': 1.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 26.1, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 35.8, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 32.9, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 36.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 34.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 43.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1422/2'}
+   {'run': 's0.0:clear', 'secs': 7.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's2.0:totems/wind', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's2.1:survive', 'secs': 30, 'cleared': False, 'left': 2, 'boss': ''}
+   {'run': 's3.1:totemsE/flood', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's5.0:climb', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's6.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's7.0:survive', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's9.0:survive/lightning', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's10.1:climb/ice', 'secs': 30, 'cleared': False, 'left': 0, 'boss': ''}
+   {'run': 's11.0:clear/ice', 'secs': 30, 'cleared': False, 'left': 4, 'boss': ''}
+   {'run': 's13.0:chase/ice', 'secs': 15.6, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's14.1:clearE/dark', 'secs': 30, 'cleared': False, 'left': 5, 'boss': ''}
+   {'run': 's16.0:clear/dark', 'secs': 30, 'cleared': False, 'left': 3, 'boss': ''}
+   {'run': 's17.1:survive/flood', 'secs': 30, 'cleared': False, 'left': 8, 'boss': ''}
+   {'run': 's19.0:chase', 'secs': 17.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's20.1:goblin/flood', 'secs': 30, 'cleared': False, 'left': 6, 'boss': ''}
+   {'run': 's4.0:mini/warlord', 'secs': 22.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's8.0:mini/archmage', 'secs': 23.1, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's12.0:mini/golem', 'secs': 36.4, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's15.0:mini/necro', 'secs': 36.2, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's18.0:mini/duelist', 'secs': 34.5, 'cleared': True, 'left': 0, 'boss': ''}
+   {'run': 's21.0:mini/champion', 'secs': 60, 'cleared': False, 'left': 1, 'boss': ''}
+   {'run': 's22.0:boss', 'secs': 90, 'cleared': False, 'left': 0, 'boss': '1621/2'}
+calls that really play (40 ms rule): 49368
+
+NO RECIPE: []
+
+names over 8 a second:
+
+same-tick pairs (count, share of the rarer name):
+  foe_die                sp_gain                 256  0.70
+  hit_light              tri_pierce               95  0.90
+  hero_heal              island_clear             71  1.00
+  hero_heal              sp_gain                  71  0.93
+  island_clear           sp_gain                  71  1.00
+  hit_light              zombie_die               55  0.72
+  hit_light              skill_shadow_step        51  0.81
+  hero_heal              mini_down                36  1.00
+  island_clear           mini_down                36  1.00
+  mini_down              sp_gain                  36  1.00
+  hit_light              mini_down                25  0.69
+  c_stars                tel_red                  23  1.00
+  c_rise                 tel_red                  23  1.00
+  air_smash              tri_tide                 23  1.00
+  c_laugh                hero_hurt                22  1.00
+  sp_gain                sw3_elite_split          21  0.84
+  hero_hurt              m_land                   20  1.00
+  m_land                 zone_burst               20  1.00
+  foe_die                sw3_elite_split          19  0.76
+  c_stars                count_punish             18  0.78
+  c_smash                tel_red                  18  1.00
+  c_laugh                zone_burst               16  0.73
+  c_lance                tel_red                  16  1.00
+  hero_land              ledge_warn               15  0.88
+  c_rise                 count_punish             15  0.65
+  c_cahawk               count_punish             15  0.62
+  hit_heavy              tri_tide                 15  0.65
+  c_lance                count_punish             13  0.81
+  c_brand                tel_purple               10  1.00
+  c_blades               tel_blue                 10  1.00
+  c_cast                 tel_red                   9  1.00
+  c_tide                 tel_red                   9  1.00
+  foe_spawn              sw5_totem_call            8  0.67
+  run_saved              sp_gain                   7  1.00
+  hero_heal              run_saved                 7  1.00
+  island_clear           run_saved                 7  1.00
+  hit_light              m_riposte                 7  0.88
+  c_wave                 tel_red                   6  1.00
+  c_geyser               tel_red                   6  1.00
+  hero_hurt              mini_drag                 6  1.00
+  c_vortex               tel_purple                5  1.00
+  run_saved              slime_die                 5  0.71
+  c_fleche               tel_blue                  5  1.00
+  hit_heavy              tri_aegis_burst           5  0.62
+  c_floor                tel_red                   4  1.00
+  c_grab                 tel_purple                4  1.00
+  c_fleche               count_punish              4  0.80
+  c_mirror               tel_red                   4  1.00
+
+events with no sound within 0.1 s (missed/total):
+  foe_hurt       duelist                     157 / 1023
+  foe_hurt       totem                        66 / 1502
+  foe_hurt       rogue                        28 /  545
+  foe_hurt       golem                         8 /  791
+  foe_hurt       goblin                        7 /  328
+  count_hurt                                   6 /  931
+  count_state    recover>idle:thrust           5 /  169
+  pop            Earthshaker!                  4 /   11
+  pop            Tidal Burst!                  4 /    8
+  pop            Phased                        3 /  345
+  zone_new       g                             3 /  596
+  foe_dead       goblin                        3 /   80
+  foe_hurt       necro                         3 /  373
+  count_state    cah3>recover:thrust           2 /   24
+  pop            The trident is still fly      2 /  107
+  foe_dead       slime                         1 /   60
+  shot_new       maTall                        1 /   91
+  count_state    sm3>sm2:thrust                1 /   17
+  count_state    stagger>idle:thrust           1 /   23
+  count_state    dive2>dive3:thrust            1 /    4
+  pop            2                             1 /  102
+  pop            3                             1 /  144
+  pop            6                             1 /  619
+  count_state    intro>idle                    1 /    7
+  count_state    sm1>sm2:thrust                1 /   18
+
+most played: [('hero_no_stamina', 4601), ('hit_light', 4003), ('hero_step', 3287), ('hero_guard_up', 2865), ('hero_land', 2044), ('hero_jump', 1762), ('hero_hurt', 1446), ('hero_parry_miss', 1358), ('swing_rapier', 1317), ('swing_spear', 1314), ('swing_sword', 1265), ('bow_draw', 1159), ('foe_windup', 1144), ('swing_dagger', 956), ('bow_shot', 844), ('hero_jump_air', 745), ('arrow_hit', 740), ('hit_guard', 719), ('ui_deny', 699), ('punch', 661), ('zone_burst', 613), ('swing_axe', 610), ('tri_thrust', 577), ('hit_elite_shield', 545), ('knight_swing', 479), ('wraith_phase', 463), ('tel_red', 457), ('knife_throw', 453), ('hit_heavy', 410), ('tri_twirl', 386), ('sp_gain', 381), ('hero_dash', 368), ('foe_die', 366), ('tel_blue', 338), ('platform_break', 317), ('skill_ready', 313), ('air_burst', 279), ('slime_hop', 278), ('guard_break', 260), ('spitter_spit', 247)]
+
+played far off screen (>600 px from centre): [('elite_spawn', 41), ('exit_open', 33), ('arrow_hit', 33), ('zone_burst', 24), ('slime_hop', 22), ('tgob_jingle', 11), ('sw5_ledge_return', 8), ('ledge_crumble', 5), ('archer_shot', 4), ('c_mirror_charge', 4), ('spitter_spit', 3), ('tel_blue', 3), ('hit_elite_shield', 2), ('foe_die', 2), ('hit_light', 2)]
+
+played outside play / in scene / in cut: [(('zone_burst', 'lose', False, False), 1)]

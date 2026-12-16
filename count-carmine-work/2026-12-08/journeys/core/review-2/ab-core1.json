@@ -1,0 +1,11411 @@
+{
+ "steps": [
+  {
+   "name": "done",
+   "ok": true
+  }
+ ],
+ "data": {
+  "log": {
+   "title": [
+    [
+     0,
+     "83efeddb",
+     {
+      "wv": 1,
+      "mode": "title",
+      "cut": "",
+      "th": "TTH",
+      "cam": 140,
+      "camY": 0,
+      "P": [
+       540,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     },
+     187
+    ]
+   ],
+   "fight sword": [
+    [
+     19,
+     "8fc81970",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       340,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        837.67,
+        119.2,
+        8
+       ],
+       [
+        "bat",
+        1409.4,
+        151.85,
+        10
+       ],
+       [
+        "bat",
+        595.72,
+        158.62,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "5d9b7116",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       95,
+       1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        792.94,
+        132.12,
+        8
+       ],
+       [
+        "bat",
+        1360.3,
+        151.19,
+        10
+       ],
+       [
+        "bat",
+        558.07,
+        182.33,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "db0f9580",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       90.37,
+       1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        748.39,
+        164.7,
+        8
+       ],
+       [
+        "bat",
+        1311.21,
+        169.91,
+        10
+       ],
+       [
+        "bat",
+        521.04,
+        226,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "6da9ea0c",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       86.47,
+       1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        703.55,
+        182.57,
+        8
+       ],
+       [
+        "bat",
+        1262.06,
+        176.46,
+        10
+       ],
+       [
+        "bat",
+        483.35,
+        254.06,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "3b617180",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       81.83,
+       1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        659.18,
+        201.62,
+        8
+       ],
+       [
+        "bat",
+        1213,
+        180.55,
+        10
+       ],
+       [
+        "bat",
+        447.2,
+        285.14,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "12af7d49",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       77.93,
+       1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        614.43,
+        233.7,
+        8
+       ],
+       [
+        "bat",
+        1163.89,
+        200.21,
+        10
+       ],
+       [
+        "bat",
+        408.78,
+        326.64,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "91bafc84",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       61.03,
+       1,
+       true,
+       "H",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        568.69,
+        244.36,
+        8
+       ],
+       [
+        "bat",
+        1114.69,
+        200.47,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "9c61571d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       61.03,
+       1,
+       true,
+       "H",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        523.26,
+        268.6,
+        8
+       ],
+       [
+        "bat",
+        1065.57,
+        211.49,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "ea00598e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       61.53,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        477.02,
+        292.49,
+        8
+       ],
+       [
+        "bat",
+        1016.35,
+        226.61,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "fc7c90b3",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       66.03,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        431.57,
+        303.2,
+        8
+       ],
+       [
+        "bat",
+        967.18,
+        225.24,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "fcacdddb",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       301,
+       270.83,
+       93,
+       63.6,
+       1,
+       false,
+       "L",
+       "",
+       0,
+       -60
+      ],
+      "E": [
+       [
+        "bat",
+        385.56,
+        299.04,
+        8
+       ],
+       [
+        "bat",
+        917.39,
+        237.18,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "e6ce0897",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       333.67,
+       338.33,
+       86,
+       47.83,
+       1,
+       false,
+       "",
+       "",
+       0,
+       440
+      ],
+      "E": [
+       [
+        "bat",
+        867.48,
+        238.76,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "3b584357",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       55.17,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        818.37,
+        241.03,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "9c05f9be",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       62.5,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        769.11,
+        260.14,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "ad4e9767",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       66.53,
+       -1,
+       true,
+       "",
+       "whirl",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        722.27,
+        261.18,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     319,
+     "5c42f296",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       66.53,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        678.02,
+        266.88,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     339,
+     "465fd46",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       73.87,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        628.73,
+        284.99,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "58564f72",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       72.9,
+       -1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        579.44,
+        283.76,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     379,
+     "8b519cd",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86,
+       68.27,
+       -1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        530.31,
+        296.6,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     399,
+     "eab6e241",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86.2,
+       63.63,
+       -1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        480.92,
+        309.1,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     419,
+     "c3ffdc4e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86.53,
+       54.37,
+       -1,
+       true,
+       "L",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        431.75,
+        308.08,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     439,
+     "ba4e4739",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       258.67,
+       370,
+       86.87,
+       56.2,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        382.6,
+        326.38,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "fight bow+spear shield armour": [
+    [
+     19,
+     "4fc5e1d9",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       277,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        837.29,
+        118.27,
+        8
+       ],
+       [
+        "bat",
+        1409.36,
+        151.61,
+        10
+       ],
+       [
+        "bat",
+        594.56,
+        156.73,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "b4b69fb0",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       95,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        791.21,
+        128.26,
+        8
+       ],
+       [
+        "bat",
+        1360.12,
+        150.25,
+        10
+       ],
+       [
+        "bat",
+        552.24,
+        174.22,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "b6e9bccb",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       90.37,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        749.78,
+        154.7,
+        8
+       ],
+       [
+        "bat",
+        1315.83,
+        166.2,
+        10
+       ],
+       [
+        "bat",
+        514.24,
+        207.42,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        29
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "8286c9d5",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       85.73,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        708.12,
+        171.06,
+        8
+       ],
+       [
+        "bat",
+        1271.47,
+        174.75,
+        10
+       ],
+       [
+        "bat",
+        475.73,
+        229.5,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        15
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "79c185d9",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       81.1,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        666.73,
+        180.5,
+        8
+       ],
+       [
+        "bat",
+        1227.17,
+        173.62,
+        10
+       ],
+       [
+        "bat",
+        437.94,
+        246.03,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        1
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "4f67af83",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       81.47,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        623,
+        208.52,
+        8
+       ],
+       [
+        "bat",
+        1180.41,
+        190.69,
+        10
+       ],
+       [
+        "bat",
+        397.83,
+        281.14,
+        8
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "33962acb",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       65.3,
+       1,
+       true,
+       "H",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        578.98,
+        223.75,
+        8
+       ],
+       [
+        "bat",
+        1133.58,
+        197.7,
+        10
+       ],
+       [
+        "bat",
+        356.81,
+        301.92,
+        8
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "Tip: keep G held and the skill carries on, for a much longer recharge",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "f6c597fa",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       290.5,
+       370,
+       100,
+       65.3,
+       1,
+       true,
+       "H",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        533.11,
+        237.64,
+        8
+       ],
+       [
+        "bat",
+        1084.37,
+        199.21,
+        10
+       ],
+       [
+        "bat",
+        316.16,
+        325.49,
+        8
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "fc9aac44",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       256.5,
+       370,
+       96.15,
+       66.63,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        486.28,
+        265.5,
+        8
+       ],
+       [
+        "bat",
+        1035.08,
+        218.11,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "bc49f116",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       256.5,
+       370,
+       96.15,
+       71.13,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        439.16,
+        273.85,
+        8
+       ],
+       [
+        "bat",
+        985.74,
+        219.01,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "4679755",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       294,
+       280,
+       96.15,
+       68.7,
+       1,
+       false,
+       "L",
+       "",
+       3,
+       -185
+      ],
+      "E": [
+       [
+        "bat",
+        402.22,
+        274.74,
+        8
+       ],
+       [
+        "bat",
+        948.44,
+        219.75,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "152532d7",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 2.18,
+      "camY": 0,
+      "P": [
+       414.17,
+       285,
+       92.3,
+       50.37,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        898.49,
+        232.33,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "a15fda0e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 2.91,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       57.7,
+       -1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        848.58,
+        227.14,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "f765c1c4",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0.17,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       65.03,
+       -1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        798.72,
+        231.67,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "f7d25cf",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0.01,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       69.07,
+       -1,
+       true,
+       "",
+       "rain",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        748.79,
+        241.41,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     319,
+     "7f839ffc",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       69.07,
+       -1,
+       true,
+       "",
+       "rain",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        698.9,
+        234.12,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     339,
+     "f77a7427",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       76.03,
+       -1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        649.04,
+        245.34,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "948490c0",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       75.07,
+       -1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        599.09,
+        247.69,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     379,
+     "a8cd65f6",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.3,
+       70.43,
+       -1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        549.26,
+        244.1,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     399,
+     "6b7d0930",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.58,
+       65.8,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        499.37,
+        257.58,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     419,
+     "d5a6179c",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       393.92,
+       285,
+       92.92,
+       61.17,
+       1,
+       true,
+       "L",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        449.42,
+        252.54,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     439,
+     "9b412bb3",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       359.92,
+       285,
+       89.3,
+       66.3,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        19
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "fight daggers goblin": [
+    [
+     19,
+     "f7547c95",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       340,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        837.67,
+        119.2,
+        8
+       ],
+       [
+        "bat",
+        1409.4,
+        151.85,
+        10
+       ],
+       [
+        "bat",
+        595.72,
+        158.62,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "70ba07d7",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       97,
+       1,
+       true,
+       "L",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        792.94,
+        132.12,
+        8
+       ],
+       [
+        "bat",
+        1360.3,
+        151.19,
+        10
+       ],
+       [
+        "bat",
+        558.07,
+        182.33,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "bcc14fc5",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       97.3,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        748.39,
+        164.7,
+        8
+       ],
+       [
+        "bat",
+        1311.21,
+        169.91,
+        10
+       ],
+       [
+        "bat",
+        521.04,
+        226,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "7ffab380",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       93.5,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        703.55,
+        182.57,
+        8
+       ],
+       [
+        "bat",
+        1262.06,
+        176.46,
+        10
+       ],
+       [
+        "bat",
+        483.35,
+        254.06,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "3f2505db",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       91.17,
+       1,
+       true,
+       "L",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        659.18,
+        201.62,
+        8
+       ],
+       [
+        "bat",
+        1213,
+        180.55,
+        10
+       ],
+       [
+        "bat",
+        447.2,
+        285.14,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "f0c31b91",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       100,
+       91.47,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        614.43,
+        233.7,
+        8
+       ],
+       [
+        "bat",
+        1163.89,
+        200.21,
+        10
+       ],
+       [
+        "bat",
+        408.78,
+        326.64,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "da46e894",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       83.67,
+       1,
+       true,
+       "H",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        568.69,
+        244.36,
+        8
+       ],
+       [
+        "bat",
+        1114.69,
+        200.47,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "8307aaf8",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       88.07,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        523.26,
+        268.6,
+        8
+       ],
+       [
+        "bat",
+        1065.57,
+        211.49,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "551a89f2",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       89.73,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        477.02,
+        292.49,
+        8
+       ],
+       [
+        "bat",
+        1016.35,
+        226.61,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "ec50ca69",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       93,
+       94.23,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        431.57,
+        303.2,
+        8
+       ],
+       [
+        "bat",
+        967.18,
+        225.24,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "4f4077ef",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0.13,
+      "camY": 0,
+      "P": [
+       401,
+       270.83,
+       93,
+       96,
+       1,
+       false,
+       "",
+       "",
+       4,
+       -60
+      ],
+      "E": [
+       [
+        "bat",
+        400.82,
+        286.07,
+        8
+       ],
+       [
+        "bat",
+        917.41,
+        237.4,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "80f3972a",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 119.59,
+      "camY": 0,
+      "P": [
+       596.67,
+       300,
+       86,
+       81.33,
+       1,
+       false,
+       "",
+       "",
+       4,
+       200
+      ],
+      "E": [
+       [
+        "bat",
+        867.49,
+        238.92,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "65c6b0ce",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 174.54,
+      "camY": 0,
+      "P": [
+       556.67,
+       370,
+       86,
+       88.67,
+       -1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        820.05,
+        247.12,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "ba83ff15",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 157.69,
+      "camY": 0,
+      "P": [
+       556.67,
+       370,
+       86,
+       95.27,
+       -1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        777.58,
+        271.84,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        26.6
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "b290e85d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 84.69,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86,
+       99.3,
+       1,
+       true,
+       "",
+       "step",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        734.28,
+        279.75,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        12.9
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     319,
+     "505ce46f",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 63.3,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86,
+       100,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        685.81,
+        287.07,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        11.57
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     339,
+     "f6ae268",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 62.07,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86,
+       100,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        637.06,
+        308.3,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        10.23
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "e7ff0d2d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 62,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86,
+       100,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        593.13,
+        310.11,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     379,
+     "5dd50555",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 62,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86,
+       95.83,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        544.93,
+        323.36,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     399,
+     "ae7ff09b",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 62,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86.28,
+       92.03,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        495.7,
+        339.47,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     419,
+     "7bacab44",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 62,
+      "camY": 0,
+      "P": [
+       462,
+       370,
+       86.62,
+       88.23,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        462.66,
+        344.81,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     439,
+     "571e581c",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 92.03,
+      "camY": 0,
+      "P": [
+       496,
+       370,
+       79.72,
+       95.57,
+       1,
+       true,
+       "",
+       "",
+       4,
+       0
+      ],
+      "E": [
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "fight rapier sylph shield": [
+    [
+     19,
+     "40f4a623",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       340,
+       370,
+       80,
+       100,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        837.67,
+        119.2,
+        8
+       ],
+       [
+        "bat",
+        1409.4,
+        151.85,
+        10
+       ],
+       [
+        "bat",
+        595.72,
+        158.62,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "db67eb36",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       80,
+       96,
+       1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        792.94,
+        132.12,
+        8
+       ],
+       [
+        "bat",
+        1360.3,
+        151.19,
+        10
+       ],
+       [
+        "bat",
+        558.07,
+        182.33,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "5dcadbe4",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       80,
+       92.37,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        748.39,
+        164.7,
+        8
+       ],
+       [
+        "bat",
+        1311.21,
+        169.91,
+        10
+       ],
+       [
+        "bat",
+        521.04,
+        226,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "bc1d98ea",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       80,
+       85.1,
+       1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        703.55,
+        182.57,
+        8
+       ],
+       [
+        "bat",
+        1262.06,
+        176.46,
+        10
+       ],
+       [
+        "bat",
+        483.35,
+        254.06,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "61bd9643",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       80,
+       77.83,
+       1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        659.18,
+        201.62,
+        8
+       ],
+       [
+        "bat",
+        1213,
+        180.55,
+        10
+       ],
+       [
+        "bat",
+        447.2,
+        285.14,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "11748fe7",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       385,
+       370,
+       80,
+       74.2,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        614.43,
+        233.7,
+        8
+       ],
+       [
+        "bat",
+        1163.89,
+        200.21,
+        10
+       ],
+       [
+        "bat",
+        408.78,
+        326.64,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "8d835d14",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       351,
+       370,
+       73,
+       61.4,
+       1,
+       true,
+       "H",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        568.69,
+        244.36,
+        8
+       ],
+       [
+        "bat",
+        1114.69,
+        200.47,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "f5ba8e85",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       391,
+       370,
+       73,
+       61.4,
+       1,
+       true,
+       "H",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        535.93,
+        262.86,
+        8
+       ],
+       [
+        "bat",
+        1077.92,
+        206.67,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "c182f267",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       391,
+       370,
+       73,
+       62.4,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        491.53,
+        295.05,
+        8
+       ],
+       [
+        "bat",
+        1028.81,
+        226,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "20e215c9",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       391,
+       370,
+       73,
+       66.9,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        447.52,
+        308.67,
+        8
+       ],
+       [
+        "bat",
+        979.7,
+        225.97,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "a4d84d6b",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       341,
+       270.83,
+       73,
+       66.2,
+       1,
+       false,
+       "",
+       "",
+       5,
+       -60
+      ],
+      "E": [
+       [
+        "bat",
+        403.73,
+        295.85,
+        8
+       ],
+       [
+        "bat",
+        929.94,
+        233.24,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "3e469eda",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       398.67,
+       285,
+       66,
+       51.53,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        879.96,
+        239.8,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "d06f23ff",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       58.87,
+       -1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        830.02,
+        232.03,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "108e5d62",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       66.2,
+       -1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        780.08,
+        243.33,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "2dc088d3",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       70.23,
+       -1,
+       true,
+       "",
+       "blades",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        730.1,
+        242.81,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     319,
+     "bc3163ed",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       71.7,
+       -1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        680.17,
+        239.47,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     339,
+     "82a44722",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       79.03,
+       -1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        630.21,
+        251.85,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "b91d4b7a",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       79.07,
+       -1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        580.25,
+        245.16,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     379,
+     "55b093fa",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66,
+       71.8,
+       -1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        530.34,
+        249.44,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     399,
+     "acd1d5b2",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66.27,
+       64.53,
+       1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        480.36,
+        257.25,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     419,
+     "32075a0d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66.6,
+       60.9,
+       1,
+       true,
+       "L",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        430.44,
+        249.32,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     439,
+     "357018b9",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       331.17,
+       285,
+       66.93,
+       67.5,
+       1,
+       true,
+       "",
+       "",
+       5,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        380.58,
+        260.35,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        24
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "fight axe wolfkin armour": [
+    [
+     19,
+     "aa3ae2da",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       281.05,
+       370,
+       85,
+       100,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        837.31,
+        118.33,
+        8
+       ],
+       [
+        "bat",
+        1409.37,
+        151.63,
+        10
+       ],
+       [
+        "bat",
+        594.62,
+        156.84,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "ca48dfb6",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       92,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        791.3,
+        128.48,
+        8
+       ],
+       [
+        "bat",
+        1360.13,
+        150.31,
+        10
+       ],
+       [
+        "bat",
+        552.52,
+        174.67,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "711c9deb",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       93.1,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        745.32,
+        158.02,
+        8
+       ],
+       [
+        "bat",
+        1310.92,
+        168.3,
+        10
+       ],
+       [
+        "bat",
+        510.49,
+        211.82,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "e5ce77d2",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       85.47,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        699.13,
+        172.91,
+        8
+       ],
+       [
+        "bat",
+        1261.64,
+        174.15,
+        10
+       ],
+       [
+        "bat",
+        468,
+        233.38,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "84bce943",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       78.93,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        653.29,
+        188.85,
+        8
+       ],
+       [
+        "bat",
+        1212.44,
+        177.51,
+        10
+       ],
+       [
+        "bat",
+        426.43,
+        257.7,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "77c76776",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       72.4,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        607.17,
+        217.96,
+        8
+       ],
+       [
+        "bat",
+        1163.2,
+        196.45,
+        10
+       ],
+       [
+        "bat",
+        383.88,
+        293.51,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "c42b59dc",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       296.58,
+       370,
+       85,
+       46.77,
+       1,
+       true,
+       "H",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        561.04,
+        227.73,
+        8
+       ],
+       [
+        "bat",
+        1113.93,
+        196.33,
+        10
+       ],
+       [
+        "bat",
+        341.69,
+        310.52,
+        8
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "54b0d9e3",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       262.58,
+       370,
+       81.15,
+       48.97,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        515.03,
+        250.61,
+        8
+       ],
+       [
+        "bat",
+        1064.73,
+        206.89,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "34c2b843",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       262.58,
+       370,
+       81.15,
+       50.63,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        467.87,
+        272.1,
+        8
+       ],
+       [
+        "bat",
+        1015.39,
+        221.36,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "532bf668",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       262.58,
+       370,
+       81.15,
+       55.13,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        421.12,
+        279.71,
+        8
+       ],
+       [
+        "bat",
+        966.1,
+        219.29,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "52c7f96c",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       312.57,
+       270.83,
+       81.15,
+       49.7,
+       1,
+       false,
+       "L",
+       "",
+       2,
+       -60
+      ],
+      "E": [
+       [
+        "bat",
+        373.41,
+        282.96,
+        8
+       ],
+       [
+        "bat",
+        916.31,
+        231.39,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "4e686fa2",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 3.69,
+      "camY": 0,
+      "P": [
+       420.24,
+       285,
+       77.3,
+       32.47,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        866.35,
+        232.5,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "2aab916b",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 5.5,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       39.8,
+       -1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        816.47,
+        228.89,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "f55e50f",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0.31,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       47.13,
+       -1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        766.56,
+        242.35,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "d38430ef",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0.02,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       51.17,
+       -1,
+       true,
+       "",
+       "slam",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        716.62,
+        237.44,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        43
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "A gust! It pushes you while you are in the air",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     319,
+     "9451f254",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       51.17,
+       -1,
+       true,
+       "",
+       "slam",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        684.21,
+        236.61,
+        10
+       ],
+       [
+        "totem",
+        512,
+        370,
+        9
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     339,
+     "5678b323",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       51.17,
+       -1,
+       true,
+       "",
+       "slam",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        646.8,
+        247.26,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "396adb97",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       45.37,
+       -1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        596.84,
+        248.17,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     379,
+     "7876255b",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.3,
+       37.73,
+       -1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        547,
+        245.39,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     399,
+     "ae57da3a",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.43,
+       30.1,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        497.09,
+        258.45,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     419,
+     "1e890220",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       396.95,
+       285,
+       77.77,
+       22.47,
+       1,
+       true,
+       "L",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "bat",
+        447.15,
+        252.58,
+        10
+       ],
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     439,
+     "28471d59",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       362.95,
+       285,
+       74.12,
+       25.4,
+       1,
+       true,
+       "",
+       "",
+       2,
+       0
+      ],
+      "E": [
+       [
+        "totem",
+        896,
+        285,
+        43
+       ],
+       [
+        "totem",
+        1280,
+        370,
+        43
+       ]
+      ],
+      "B": null,
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "camp": [
+    [
+     7,
+     "388d5306",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.13
+     }
+    ],
+    [
+     15,
+     "de818d54",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.27
+     }
+    ],
+    [
+     23,
+     "b05ad297",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       -1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.4
+     }
+    ],
+    [
+     31,
+     "7d754b6f",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.53
+     }
+    ],
+    [
+     39,
+     "aa86ba57",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.67
+     }
+    ],
+    [
+     47,
+     "99bd610e",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.8
+     }
+    ],
+    [
+     55,
+     "1b9b634b",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.93
+     }
+    ],
+    [
+     63,
+     "34940181",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.95
+     }
+    ],
+    [
+     71,
+     "c23eaed2",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.95
+     }
+    ],
+    [
+     79,
+     "f693b63d",
+     {
+      "wv": 3,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       200,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Island cleared and healed. Walk to the right edge",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": 0.95
+     }
+    ]
+   ],
+   "forge temper": [
+    [
+     -1,
+     "temper",
+     1260
+    ],
+    [
+     23,
+     "addb159e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       0.26,
+       5
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     47,
+     "202f55e3",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       0.52,
+       10
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     71,
+     "2d600e28",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Grind a keener edge on the whetstone! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       0.79,
+       15
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     95,
+     "776eee4",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "8fb3a0fa",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     143,
+     "e39b0bb6",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     167,
+     "6cc9fa4d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     191,
+     "8fe5198a",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     215,
+     "6f0501de",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "4632b72e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "temper",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     263,
+     "712f3e73",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       251.33,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       0,
+       -45
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     287,
+     "fbc0c47e",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       221.75,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       0,
+       -320
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     311,
+     "6e01c056",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       218.75,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       0,
+       280
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Honed: the Sword deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     335,
+     "5123f95d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       191.67,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       0,
+       -245
+      ],
+      "E": [],
+      "B": null,
+      "msg": "",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "f0c6d721",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1214,
+       218.67,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       0,
+       355
+      ],
+      "E": [],
+      "B": null,
+      "msg": "",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "forge string": [
+    [
+     -1,
+     "string",
+     1260
+    ],
+    [
+     23,
+     "dc20c008",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Wax the string and oil the limbs! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       0.26,
+       5
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     47,
+     "99f53197",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Wax the string and oil the limbs! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       0.52,
+       10
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     71,
+     "d26e37d4",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Wax the string and oil the limbs! Tap Space as fast as you can",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       0.79,
+       15
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     95,
+     "a79cc486",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "3680ca37",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     143,
+     "16efc3e1",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     167,
+     "604bb744",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     191,
+     "9c5fb5be",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     215,
+     "3545fa6d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "74e6d3b1",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       3,
+       0
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": [
+       "string",
+       1,
+       20
+      ],
+      "CAMPA": null
+     }
+    ],
+    [
+     263,
+     "28842f5b",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       251.33,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       3,
+       -45
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     287,
+     "fe7608ec",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       221.75,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       3,
+       -320
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     311,
+     "58517b3d",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       218.75,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       3,
+       280
+      ],
+      "E": [],
+      "B": null,
+      "msg": "Waxed and strung tight: the Bow deals +10% damage until this run ends. Glow stage 1 of 5",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     335,
+     "84a26111",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       191.67,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       3,
+       -245
+      ],
+      "E": [],
+      "B": null,
+      "msg": "",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     359,
+     "3c5349d8",
+     {
+      "wv": 4,
+      "mode": "play",
+      "cut": "",
+      "th": "highsky",
+      "cam": 800,
+      "camY": 0,
+      "P": [
+       1230,
+       218.67,
+       100,
+       100,
+       1,
+       false,
+       "",
+       "",
+       3,
+       355
+      ],
+      "E": [],
+      "B": null,
+      "msg": "",
+      "cleared": true,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "arrive": [
+    {
+     "s": 1,
+     "goal": "clear",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Sunlit Meadow: Defeat every foe"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Sunlit Meadow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 1,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 1,
+       "kind": "normal",
+       "goal": "clear",
+       "th": "meadow",
+       "name": "Sunlit Meadow",
+       "haz": "",
+       "tall": false,
+       "forge": true,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999999054,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "meadow",
+     "WW": 1600,
+     "PL": 8
+    },
+    {
+     "s": 1,
+     "goal": "clear",
+     "haz": "wind",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Windy Spans: Defeat every foe",
+      "A gust! It pushes you while you are in the air",
+      "Hazard: Wind gusts push your jumps"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":1,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"highsky\",\"name\":\"Windy Spans\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 1,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 1,
+       "kind": "normal",
+       "goal": "clear",
+       "th": "highsky",
+       "name": "Windy Spans",
+       "haz": "wind",
+       "tall": false,
+       "forge": true,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999999054,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "highsky",
+     "WW": 1600,
+     "PL": 8
+    },
+    {
+     "s": 3,
+     "goal": "totems",
+     "haz": "wind",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Cloud Steps: Smash the ward totems in time, then the foes",
+      "A gust! It pushes you while you are in the air",
+      "Hazard: Wind gusts push your jumps"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"totems\",\"th\":\"highsky\",\"name\":\"Cloud Steps\",\"haz\":\"wind\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999999054,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 3,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 3,
+       "kind": "normal",
+       "goal": "totems",
+       "th": "highsky",
+       "name": "Cloud Steps",
+       "haz": "wind",
+       "tall": false,
+       "forge": true,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999999054,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "highsky",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 3,
+     "goal": "goblin",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Rustleaf Hollow: Catch the treasure goblin before it escapes"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":3,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":3,\"kind\":\"normal\",\"goal\":\"goblin\",\"th\":\"autumn\",\"name\":\"Rustleaf Hollow\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 3,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 3,
+       "kind": "normal",
+       "goal": "goblin",
+       "th": "autumn",
+       "name": "Rustleaf Hollow",
+       "haz": "",
+       "tall": false,
+       "forge": true,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "autumn",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 5,
+     "goal": "goblin",
+     "haz": "",
+     "ev": "bolts",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Ashen Span: Catch the treasure goblin before it escapes",
+      "Event: lightning strikes four spots at once every 11 seconds"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":5,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":5,\"kind\":\"normal\",\"goal\":\"goblin\",\"th\":\"sunset\",\"name\":\"Ashen Span\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 5,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 5,
+       "kind": "normal",
+       "goal": "goblin",
+       "th": "sunset",
+       "name": "Ashen Span",
+       "haz": "",
+       "tall": false,
+       "forge": true,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "sunset",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 5,
+     "goal": "survive",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Amber Woods: Survive 45 seconds of waves from both sides",
+      "Touching a foe hurts. Keep your distance, or dash through when your dash makes you untouchable"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":5,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":5,\"kind\":\"normal\",\"goal\":\"survive\",\"th\":\"autumn\",\"name\":\"Amber Woods\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 5,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 5,
+       "kind": "normal",
+       "goal": "survive",
+       "th": "autumn",
+       "name": "Amber Woods",
+       "haz": "",
+       "tall": false,
+       "forge": true,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "autumn",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 7,
+     "goal": "survive",
+     "haz": "",
+     "ev": "gust",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Amber Woods: Survive 45 seconds of waves from both sides",
+      "Event: storm gusts push you sideways every 10 seconds"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":7,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":7,\"kind\":\"normal\",\"goal\":\"survive\",\"th\":\"autumn\",\"name\":\"Amber Woods\",\"haz\":\"\",\"tall\":false,\"forge\":false,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 7,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 7,
+       "kind": "normal",
+       "goal": "survive",
+       "th": "autumn",
+       "name": "Amber Woods",
+       "haz": "",
+       "tall": false,
+       "forge": false,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "autumn",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 7,
+     "goal": "clear",
+     "haz": "ice",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Silent Snow: Defeat every foe",
+      "Hazard: Slippery ice"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":7,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":7,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"snow\",\"name\":\"Silent Snow\",\"haz\":\"ice\",\"tall\":false,\"forge\":true,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 7,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 7,
+       "kind": "normal",
+       "goal": "clear",
+       "th": "snow",
+       "name": "Silent Snow",
+       "haz": "ice",
+       "tall": false,
+       "forge": true,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "snow",
+     "WW": 1600,
+     "PL": 8
+    },
+    {
+     "s": 9,
+     "goal": "climb",
+     "haz": "lightning",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Tempest Shelf: Climb to the beacon at the top",
+      "Hazard: Lightning strikes the marked spots"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":9,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":9,\"kind\":\"normal\",\"goal\":\"climb\",\"th\":\"storm\",\"name\":\"Tempest Shelf\",\"haz\":\"lightning\",\"tall\":true,\"forge\":false,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 9,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 9,
+       "kind": "normal",
+       "goal": "climb",
+       "th": "storm",
+       "name": "Tempest Shelf",
+       "haz": "lightning",
+       "tall": true,
+       "forge": false,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "storm",
+     "WW": 800,
+     "PL": 11
+    },
+    {
+     "s": 9,
+     "goal": "survive",
+     "haz": "wind",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Cloud Steps: Survive 45 seconds of waves from both sides",
+      "A gust! It pushes you while you are in the air",
+      "Hazard: Wind gusts push your jumps"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":9,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":9,\"kind\":\"normal\",\"goal\":\"survive\",\"th\":\"highsky\",\"name\":\"Cloud Steps\",\"haz\":\"wind\",\"tall\":false,\"forge\":false,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 9,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 9,
+       "kind": "normal",
+       "goal": "survive",
+       "th": "highsky",
+       "name": "Cloud Steps",
+       "haz": "wind",
+       "tall": false,
+       "forge": false,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "highsky",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 11,
+     "goal": "totems",
+     "haz": "ice",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Glacier Step: Smash the ward totems in time, then the foes",
+      "Hazard: Slippery ice"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":11,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":11,\"kind\":\"normal\",\"goal\":\"totems\",\"th\":\"snow\",\"name\":\"Glacier Step\",\"haz\":\"ice\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 11,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 11,
+       "kind": "normal",
+       "goal": "totems",
+       "th": "snow",
+       "name": "Glacier Step",
+       "haz": "ice",
+       "tall": false,
+       "forge": true,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "snow",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 11,
+     "goal": "rest",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Cloud Steps: Rest stop: a full heal and a merchant",
+      "Rest stop: you are healed. Talk to the merchant with E"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":11,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":11,\"kind\":\"rest\",\"goal\":\"rest\",\"th\":\"highsky\",\"name\":\"Cloud Steps\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":false,\"shop\":[{\"k\":\"boon\",\"id\":\"greed\",\"cost\":7},{\"k\":\"armor\",\"id\":\"chest\",\"cost\":24},{\"k\":\"gear\",\"id\":\"glass\",\"cost\":13},{\"k\":\"boon\",\"id\":\"skin\",\"cost\":7}]},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 11,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 11,
+       "kind": "rest",
+       "goal": "rest",
+       "th": "highsky",
+       "name": "Cloud Steps",
+       "haz": "",
+       "tall": false,
+       "forge": true,
+       "chest": false,
+       "shop": [
+        {
+         "k": "boon",
+         "id": "greed",
+         "cost": 7
+        },
+        {
+         "k": "armor",
+         "id": "chest",
+         "cost": 24
+        },
+        {
+         "k": "gear",
+         "id": "glass",
+         "cost": 13
+        },
+        {
+         "k": "boon",
+         "id": "skin",
+         "cost": 7
+        }
+       ]
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "highsky",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 13,
+     "goal": "survive",
+     "haz": "ice",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Silent Snow: Survive 45 seconds of waves from both sides",
+      "Hazard: Slippery ice"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":13,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":13,\"kind\":\"normal\",\"goal\":\"survive\",\"th\":\"snow\",\"name\":\"Silent Snow\",\"haz\":\"ice\",\"tall\":false,\"forge\":false,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6500000000001886,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 13,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 13,
+       "kind": "normal",
+       "goal": "survive",
+       "th": "snow",
+       "name": "Silent Snow",
+       "haz": "ice",
+       "tall": false,
+       "forge": false,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6500000000001886,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "snow",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 13,
+     "goal": "climb",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Bouncing Hills: Climb to the beacon at the top"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":13,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":13,\"kind\":\"normal\",\"goal\":\"climb\",\"th\":\"meadow\",\"name\":\"Bouncing Hills\",\"haz\":\"\",\"tall\":true,\"forge\":false,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 13,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 13,
+       "kind": "normal",
+       "goal": "climb",
+       "th": "meadow",
+       "name": "Bouncing Hills",
+       "haz": "",
+       "tall": true,
+       "forge": false,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "meadow",
+     "WW": 800,
+     "PL": 11
+    },
+    {
+     "s": 15,
+     "goal": "mini",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Mortis the Necromancer blocks the way!",
+      "Skulls chase you! Outrun them, block or parry them"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":15,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":15,\"kind\":\"mini\",\"goal\":\"mini\",\"mini\":\"necro\",\"th\":\"grave\",\"name\":\"Necromancer's Marsh\",\"haz\":\"\",\"forge\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 15,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 15,
+       "kind": "mini",
+       "goal": "mini",
+       "mini": "necro",
+       "th": "grave",
+       "name": "Necromancer's Marsh",
+       "haz": "",
+       "forge": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "grave",
+     "WW": 1000,
+     "PL": 3
+    },
+    {
+     "s": 17,
+     "goal": "clear",
+     "haz": "dark",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Starfall Isle: Defeat every foe",
+      "Hazard: Darkness limits what you can see"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":17,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":17,\"kind\":\"elite\",\"goal\":\"clear\",\"th\":\"night\",\"name\":\"Starfall Isle\",\"haz\":\"dark\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 17,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 17,
+       "kind": "elite",
+       "goal": "clear",
+       "th": "night",
+       "name": "Starfall Isle",
+       "haz": "dark",
+       "tall": false,
+       "forge": true,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "night",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 17,
+     "goal": "chase",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Ashen Span: Outrun the crumbling island",
+      "You fell! Keep running"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":17,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":17,\"kind\":\"normal\",\"goal\":\"chase\",\"th\":\"sunset\",\"name\":\"Ashen Span\",\"haz\":\"\",\"tall\":false,\"forge\":false,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 17,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 17,
+       "kind": "normal",
+       "goal": "chase",
+       "th": "sunset",
+       "name": "Ashen Span",
+       "haz": "",
+       "tall": false,
+       "forge": false,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "sunset",
+     "WW": 1600,
+     "PL": 10
+    },
+    {
+     "s": 19,
+     "goal": "clear",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Ember Fields: Defeat every foe"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":19,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":19,\"kind\":\"elite\",\"goal\":\"clear\",\"th\":\"sunset\",\"name\":\"Ember Fields\",\"haz\":\"\",\"tall\":false,\"forge\":false,\"chest\":true},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 19,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 19,
+       "kind": "elite",
+       "goal": "clear",
+       "th": "sunset",
+       "name": "Ember Fields",
+       "haz": "",
+       "tall": false,
+       "forge": false,
+       "chest": true
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "sunset",
+     "WW": 1600,
+     "PL": 8
+    },
+    {
+     "s": 19,
+     "goal": "chase",
+     "haz": "ice",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "Glacier Step: Outrun the crumbling island",
+      "You fell! Keep running",
+      "Hazard: Slippery ice",
+      "You fell! Keep running"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":19,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":19,\"kind\":\"normal\",\"goal\":\"chase\",\"th\":\"snow\",\"name\":\"Glacier Step\",\"haz\":\"ice\",\"tall\":false,\"forge\":false,\"chest\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 19,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 19,
+       "kind": "normal",
+       "goal": "chase",
+       "th": "snow",
+       "name": "Glacier Step",
+       "haz": "ice",
+       "tall": false,
+       "forge": false,
+       "chest": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "snow",
+     "WW": 1600,
+     "PL": 8
+    },
+    {
+     "s": 21,
+     "goal": "mini",
+     "haz": "",
+     "ev": "",
+     "x": 70,
+     "y": 370,
+     "on": true,
+     "wsw": 0.3,
+     "msgs": [
+      "The Crimson Champion blocks the way!"
+     ],
+     "save": "{\"run\":{\"v\":1,\"t\":0,\"s\":21,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":21,\"kind\":\"mini\",\"goal\":\"mini\",\"mini\":\"champion\",\"th\":\"crimson\",\"name\":\"Crimson Gate\",\"haz\":\"\",\"forge\":false},\"p\":{\"hp\":100,\"sp\":0,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":0.6499999999996213,\"chests\":0,\"sp\":0},\"co\":0,\"fu\":0}}",
+     "cka": {
+      "v": 1,
+      "t": 0,
+      "s": 21,
+      "st": "a",
+      "tier": 0,
+      "cur": {
+       "s": 21,
+       "kind": "mini",
+       "goal": "mini",
+       "mini": "champion",
+       "th": "crimson",
+       "name": "Crimson Gate",
+       "haz": "",
+       "forge": false
+      },
+      "p": {
+       "hp": 100,
+       "sp": 0,
+       "spf": 0,
+       "w": 0,
+       "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+       },
+       "bo": {},
+       "en": {}
+      },
+      "ST": {
+       "kills": 0,
+       "dealt": 0,
+       "taken": 0,
+       "time": 0.6499999999996213,
+       "chests": 0,
+       "sp": 0
+      },
+      "co": 0,
+      "fu": 0
+     },
+     "th": "crimson",
+     "WW": 1000,
+     "PL": 3
+    }
+   ],
+   "bossArrive": [
+    "Count Carmine rises from his throne",
+    80,
+    370,
+    "intro",
+    "castle",
+    0
+   ],
+   "boss": [
+    [
+     19,
+     "b3394cb6",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "intro",
+       620,
+       3100
+      ],
+      "msg": "Count Carmine rises from his throne",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     39,
+     "cbb040c6",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "intro",
+       620,
+       3100
+      ],
+      "msg": "Count Carmine rises from his throne",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     59,
+     "21483da2",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "intro",
+       620,
+       3100
+      ],
+      "msg": "Count Carmine rises from his throne",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     79,
+     "1bdd2b3a",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "intro",
+       620,
+       3100
+      ],
+      "msg": "Count Carmine rises from his throne",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     99,
+     "5d7325f6",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "intro",
+       620,
+       3100
+      ],
+      "msg": "Count Carmine rises from his throne",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     119,
+     "9dac0b66",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "idle",
+       592.5,
+       3100
+      ],
+      "msg": "The Duel: parry his thrusts, then strike",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     139,
+     "45962579",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     159,
+     "5ac060b9",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     179,
+     "b263f84a",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     199,
+     "923228ad",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     219,
+     "9c9f5177",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       100,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     239,
+     "879ce067",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       71.2,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "geyser",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     259,
+     "d3831c95",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       71.2,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "recover",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     279,
+     "fe87b93d",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       71.2,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "idle",
+       542.5,
+       3100
+      ],
+      "msg": "Blood geysers! Jump as they pass",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ],
+    [
+     299,
+     "7d77fcb7",
+     {
+      "wv": 23,
+      "mode": "play",
+      "cut": "",
+      "th": "castle",
+      "cam": 0,
+      "camY": 0,
+      "P": [
+       80,
+       370,
+       71.2,
+       100,
+       1,
+       true,
+       "",
+       "",
+       0,
+       0
+      ],
+      "E": [],
+      "B": [
+       "idle",
+       492.5,
+       3100
+      ],
+      "msg": "",
+      "cleared": false,
+      "stones": 0,
+      "FG": null,
+      "CAMPA": null
+     }
+    ]
+   ],
+   "towerArrive": [
+    "Twilight Ridge: Climb to the beacon at the top",
+    70,
+    370,
+    "dusk",
+    true
+   ],
+   "cont": [
+    "b",
+    "1466b152",
+    {
+     "wv": 5,
+     "mode": "play",
+     "cut": "",
+     "th": "volcano",
+     "cam": 200,
+     "camY": 0,
+     "P": [
+      740,
+      370,
+      100,
+      100,
+      1,
+      true,
+      "",
+      "",
+      0,
+      0
+     ],
+     "E": [],
+     "B": null,
+     "msg": "Run loaded. This island is already cleared",
+     "cleared": true,
+     "stones": 0,
+     "FG": null,
+     "CAMPA": null
+    },
+    740,
+    370
+   ],
+   "trip": [
+    466,
+    {
+     "leave": 36,
+     "journey": 391,
+     "arrive": 39
+    },
+    3,
+    "meadow",
+    70,
+    370,
+    "Bouncing Hills: Defeat every foe",
+    "{\"run\":{\"v\":1,\"t\":0,\"s\":2,\"st\":\"a\",\"tier\":0,\"cur\":{\"s\":1,\"kind\":\"normal\",\"goal\":\"clear\",\"th\":\"meadow\",\"name\":\"Bouncing Hills\",\"haz\":\"\",\"tall\":false,\"forge\":true,\"chest\":true},\"p\":{\"hp\":100,\"sp\":2,\"spf\":0,\"w\":0,\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"bo\":{},\"en\":{}},\"ST\":{\"kills\":0,\"dealt\":0,\"taken\":0,\"time\":7.7833333333287635,\"chests\":0,\"sp\":2},\"co\":0,\"fu\":0}}",
+    "Bouncing Hills",
+    1600
+   ],
+   "tripAfter": [
+    "36156d2e",
+    {
+     "wv": 3,
+     "mode": "play",
+     "cut": "",
+     "th": "meadow",
+     "cam": 0,
+     "camY": 0,
+     "P": [
+      70,
+      370,
+      100,
+      100,
+      1,
+      true,
+      "",
+      "",
+      0,
+      0
+     ],
+     "E": [
+      [
+       "goblin",
+       647.14,
+       370,
+       34
+      ],
+      [
+       "slime",
+       1281.1,
+       370,
+       22
+      ],
+      [
+       "slime",
+       570.09,
+       370,
+       22
+      ],
+      [
+       "goblin",
+       415.55,
+       370,
+       34
+      ]
+     ],
+     "B": null,
+     "msg": "Bouncing Hills: Defeat every foe",
+     "cleared": false,
+     "stones": 0,
+     "FG": null,
+     "CAMPA": null
+    }
+   ],
+   "lose": [
+    "lose",
+    "abce9338"
+   ]
+  },
+  "clearMsg": "Island cleared and healed. Walk to the right edge",
+  "clearStones": 0,
+  "sp": 5,
+  "boff": [
+   "reach",
+   "yank",
+   "wall"
+  ],
+  "campMenuShown": true,
+  "globals": [
+   "AbortController",
+   "AbortSignal",
+   "AbsoluteOrientationSensor",
+   "AbstractRange",
+   "Accelerometer",
+   "AggregateError",
+   "AnalyserNode",
+   "Animation",
+   "AnimationEffect",
+   "AnimationEvent",
+   "AnimationPlaybackEvent",
+   "AnimationTimeline",
+   "AnimationTrigger",
+   "Array",
+   "ArrayBuffer",
+   "AsyncDisposableStack",
+   "Atomics",
+   "Attr",
+   "Audio",
+   "AudioBuffer",
+   "AudioBufferSourceNode",
+   "AudioContext",
+   "AudioData",
+   "AudioDecoder",
+   "AudioDestinationNode",
+   "AudioEncoder",
+   "AudioListener",
+   "AudioNode",
+   "AudioParam",
+   "AudioParamMap",
+   "AudioPlaybackStats",
+   "AudioProcessingEvent",
+   "AudioScheduledSourceNode",
+   "AudioSinkInfo",
+   "AudioWorklet",
+   "AudioWorkletNode",
+   "AuthenticatorAssertionResponse",
+   "AuthenticatorAttestationResponse",
+   "AuthenticatorResponse",
+   "BackgroundFetchManager",
+   "BackgroundFetchRecord",
+   "BackgroundFetchRegistration",
+   "BarProp",
+   "BarcodeDetector",
+   "BaseAudioContext",
+   "BatteryManager",
+   "BeforeInstallPromptEvent",
+   "BeforeUnloadEvent",
+   "BigInt",
+   "BigInt64Array",
+   "BigUint64Array",
+   "BiquadFilterNode",
+   "Blob",
+   "BlobEvent",
+   "Bluetooth",
+   "BluetoothCharacteristicProperties",
+   "BluetoothDevice",
+   "BluetoothRemoteGATTCharacteristic",
+   "BluetoothRemoteGATTDescriptor",
+   "BluetoothRemoteGATTServer",
+   "BluetoothRemoteGATTService",
+   "BluetoothUUID",
+   "Boolean",
+   "BroadcastChannel",
+   "BrowserCaptureMediaStreamTrack",
+   "ByteLengthQueuingStrategy",
+   "CDATASection",
+   "CSPViolationReportBody",
+   "CSS",
+   "CSSAnimation",
+   "CSSConditionRule",
+   "CSSContainerRule",
+   "CSSCounterStyleRule",
+   "CSSFontFaceRule",
+   "CSSFontFeatureValuesRule",
+   "CSSFontPaletteValuesRule",
+   "CSSFunctionDeclarations",
+   "CSSFunctionDescriptors",
+   "CSSFunctionRule",
+   "CSSGroupingRule",
+   "CSSImageValue",
+   "CSSImportRule",
+   "CSSKeyframeRule",
+   "CSSKeyframesRule",
+   "CSSKeywordValue",
+   "CSSLayerBlockRule",
+   "CSSLayerStatementRule",
+   "CSSMarginRule",
+   "CSSMathClamp",
+   "CSSMathInvert",
+   "CSSMathMax",
+   "CSSMathMin",
+   "CSSMathNegate",
+   "CSSMathProduct",
+   "CSSMathSum",
+   "CSSMathValue",
+   "CSSMatrixComponent",
+   "CSSMediaRule",
+   "CSSNamespaceRule",
+   "CSSNestedDeclarations",
+   "CSSNumericArray",
+   "CSSNumericValue",
+   "CSSPageRule",
+   "CSSPerspective",
+   "CSSPositionTryDescriptors",
+   "CSSPositionTryRule",
+   "CSSPositionValue",
+   "CSSPropertyRule",
+   "CSSPseudoElement",
+   "CSSRotate",
+   "CSSRule",
+   "CSSRuleList",
+   "CSSScale",
+   "CSSScopeRule",
+   "CSSSkew",
+   "CSSSkewX",
+   "CSSSkewY",
+   "CSSStartingStyleRule",
+   "CSSStyleDeclaration",
+   "CSSStyleRule",
+   "CSSStyleSheet",
+   "CSSStyleValue",
+   "CSSSupportsRule",
+   "CSSTransformComponent",
+   "CSSTransformValue",
+   "CSSTransition",
+   "CSSTranslate",
+   "CSSUnitValue",
+   "CSSUnparsedValue",
+   "CSSVariableReferenceValue",
+   "CSSViewTransitionRule",
+   "Cache",
+   "CacheStorage",
+   "CanvasCaptureMediaStreamTrack",
+   "CanvasGradient",
+   "CanvasPaintEvent",
+   "CanvasPattern",
+   "CanvasRenderingContext2D",
+   "CaptureController",
+   "CaretPosition",
+   "ChannelMergerNode",
+   "ChannelSplitterNode",
+   "ChapterInformation",
+   "CharacterBoundsUpdateEvent",
+   "CharacterData",
+   "Clipboard",
+   "ClipboardChangeEvent",
+   "ClipboardEvent",
+   "ClipboardItem",
+   "CloseEvent",
+   "CloseWatcher",
+   "CommandEvent",
+   "Comment",
+   "CompositionEvent",
+   "CompressionStream",
+   "ConstantSourceNode",
+   "ContentVisibilityAutoStateChangeEvent",
+   "ConvolverNode",
+   "CookieChangeEvent",
+   "CookieStore",
+   "CookieStoreManager",
+   "CountQueuingStrategy",
+   "CrashReportContext",
+   "CreateMonitor",
+   "Credential",
+   "CredentialsContainer",
+   "CropTarget",
+   "Crypto",
+   "CryptoKey",
+   "CustomElementRegistry",
+   "CustomEvent",
+   "CustomStateSet",
+   "DOMError",
+   "DOMException",
+   "DOMImplementation",
+   "DOMMatrix",
+   "DOMMatrixReadOnly",
+   "DOMParser",
+   "DOMPoint",
+   "DOMPointReadOnly",
+   "DOMQuad",
+   "DOMRect",
+   "DOMRectList",
+   "DOMRectReadOnly",
+   "DOMStringList",
+   "DOMStringMap",
+   "DOMTokenList",
+   "DataTransfer",
+   "DataTransferItem",
+   "DataTransferItemList",
+   "DataView",
+   "Date",
+   "DecompressionStream",
+   "DelayNode",
+   "DelegatedInkTrailPresenter",
+   "DeviceMotionEvent",
+   "DeviceMotionEventAcceleration",
+   "DeviceMotionEventRotationRate",
+   "DeviceOrientationEvent",
+   "DevicePosture",
+   "DigitalCredential",
+   "DisposableStack",
+   "Document",
+   "DocumentFragment",
+   "DocumentPictureInPicture",
+   "DocumentPictureInPictureEvent",
+   "DocumentTimeline",
+   "DocumentType",
+   "DragEvent",
+   "DynamicsCompressorNode",
+   "EditContext",
+   "Element",
+   "ElementGeometryUpdateEvent",
+   "ElementImage",
+   "ElementInternals",
+   "EncodedAudioChunk",
+   "EncodedVideoChunk",
+   "Error",
+   "ErrorEvent",
+   "EvalError",
+   "Event",
+   "EventCounts",
+   "EventSource",
+   "EventTarget",
+   "External",
+   "EyeDropper",
+   "FeaturePolicy",
+   "FederatedCredential",
+   "Fence",
+   "FencedFrameConfig",
+   "FetchLaterResult",
+   "File",
+   "FileList",
+   "FileReader",
+   "FileSystemDirectoryHandle",
+   "FileSystemFileHandle",
+   "FileSystemHandle",
+   "FileSystemObserver",
+   "FileSystemWritableFileStream",
+   "FinalizationRegistry",
+   "Float16Array",
+   "Float32Array",
+   "Float64Array",
+   "FocusEvent",
+   "FontData",
+   "FontFace",
+   "FontFaceSet",
+   "FontFaceSetLoadEvent",
+   "FormData",
+   "FormDataEvent",
+   "FragmentDirective",
+   "Function",
+   "GPU",
+   "GPUAdapter",
+   "GPUAdapterInfo",
+   "GPUBindGroup",
+   "GPUBindGroupLayout",
+   "GPUBuffer",
+   "GPUBufferUsage",
+   "GPUCanvasContext",
+   "GPUColorWrite",
+   "GPUCommandBuffer",
+   "GPUCommandEncoder",
+   "GPUCompilationInfo",
+   "GPUCompilationMessage",
+   "GPUComputePassEncoder",
+   "GPUComputePipeline",
+   "GPUDevice",
+   "GPUDeviceLostInfo",
+   "GPUError",
+   "GPUExternalTexture",
+   "GPUInternalError",
+   "GPUMapMode",
+   "GPUOutOfMemoryError",
+   "GPUPipelineError",
+   "GPUPipelineLayout",
+   "GPUQuerySet",
+   "GPUQueue",
+   "GPURenderBundle",
+   "GPURenderBundleEncoder",
+   "GPURenderPassEncoder",
+   "GPURenderPipeline",
+   "GPUSampler",
+   "GPUShaderModule",
+   "GPUShaderStage",
+   "GPUSupportedFeatures",
+   "GPUSupportedLimits",
+   "GPUTexture",
+   "GPUTextureUsage",
+   "GPUTextureView",
+   "GPUUncapturedErrorEvent",
+   "GPUValidationError",
+   "GainNode",
+   "Gamepad",
+   "GamepadButton",
+   "GamepadEvent",
+   "GamepadHapticActuator",
+   "Geolocation",
+   "GeolocationCoordinates",
+   "GeolocationPosition",
+   "GeolocationPositionError",
+   "GravitySensor",
+   "Gyroscope",
+   "HID",
+   "HIDConnectionEvent",
+   "HIDDevice",
+   "HIDInputReportEvent",
+   "HTMLAllCollection",
+   "HTMLAnchorElement",
+   "HTMLAreaElement",
+   "HTMLAudioElement",
+   "HTMLBRElement",
+   "HTMLBaseElement",
+   "HTMLBodyElement",
+   "HTMLButtonElement",
+   "HTMLCameraElement",
+   "HTMLCanvasElement",
+   "HTMLCollection",
+   "HTMLDListElement",
+   "HTMLDataElement",
+   "HTMLDataListElement",
+   "HTMLDetailsElement",
+   "HTMLDialogElement",
+   "HTMLDirectoryElement",
+   "HTMLDivElement",
+   "HTMLDocument",
+   "HTMLElement",
+   "HTMLEmbedElement",
+   "HTMLFencedFrameElement",
+   "HTMLFieldSetElement",
+   "HTMLFontElement",
+   "HTMLFormControlsCollection",
+   "HTMLFormElement",
+   "HTMLFrameElement",
+   "HTMLFrameSetElement",
+   "HTMLGeolocationElement",
+   "HTMLHRElement",
+   "HTMLHeadElement",
+   "HTMLHeadingElement",
+   "HTMLHtmlElement",
+   "HTMLIFrameElement",
+   "HTMLImageElement",
+   "HTMLInputElement",
+   "HTMLInstallElement",
+   "HTMLLIElement",
+   "HTMLLabelElement",
+   "HTMLLegendElement",
+   "HTMLLinkElement",
+   "HTMLMapElement",
+   "HTMLMarqueeElement",
+   "HTMLMediaElement",
+   "HTMLMenuElement",
+   "HTMLMetaElement",
+   "HTMLMeterElement",
+   "HTMLMicrophoneElement",
+   "HTMLModElement",
+   "HTMLOListElement",
+   "HTMLObjectElement",
+   "HTMLOptGroupElement",
+   "HTMLOptionElement",
+   "HTMLOptionsCollection",
+   "HTMLOutputElement",
+   "HTMLParagraphElement",
+   "HTMLParamElement",
+   "HTMLPictureElement",
+   "HTMLPreElement",
+   "HTMLProgressElement",
+   "HTMLQuoteElement",
+   "HTMLScriptElement",
+   "HTMLSelectElement",
+   "HTMLSelectedContentElement",
+   "HTMLSlotElement",
+   "HTMLSourceElement",
+   "HTMLSpanElement",
+   "HTMLStyleElement",
+   "HTMLTableCaptionElement",
+   "HTMLTableCellElement",
+   "HTMLTableColElement",
+   "HTMLTableElement",
+   "HTMLTableRowElement",
+   "HTMLTableSectionElement",
+   "HTMLTemplateElement",
+   "HTMLTextAreaElement",
+   "HTMLTimeElement",
+   "HTMLTitleElement",
+   "HTMLTrackElement",
+   "HTMLUListElement",
+   "HTMLUnknownElement",
+   "HTMLUserMediaElement",
+   "HTMLVideoElement",
+   "HashChangeEvent",
+   "Headers",
+   "Highlight",
+   "HighlightRegistry",
+   "History",
+   "IDBCursor",
+   "IDBCursorWithValue",
+   "IDBDatabase",
+   "IDBFactory",
+   "IDBIndex",
+   "IDBKeyRange",
+   "IDBObjectStore",
+   "IDBOpenDBRequest",
+   "IDBRecord",
+   "IDBRequest",
+   "IDBTransaction",
+   "IDBVersionChangeEvent",
+   "IIRFilterNode",
+   "IdentityCredential",
+   "IdentityCredentialError",
+   "IdentityProvider",
+   "IdleDeadline",
+   "IdleDetector",
+   "Image",
+   "ImageBitmap",
+   "ImageBitmapRenderingContext",
+   "ImageCapture",
+   "ImageData",
+   "ImageDecoder",
+   "ImageTrack",
+   "ImageTrackList",
+   "Infinity",
+   "Ink",
+   "InputDeviceCapabilities",
+   "InputDeviceInfo",
+   "InputEvent",
+   "InstallResultEvent",
+   "Int16Array",
+   "Int32Array",
+   "Int8Array",
+   "IntegrityViolationReportBody",
+   "InteractionContentfulPaint",
+   "InterestEvent",
+   "IntersectionObserver",
+   "IntersectionObserverEntry",
+   "Intl",
+   "Iterator",
+   "JSON",
+   "Keyboard",
+   "KeyboardEvent",
+   "KeyboardLayoutMap",
+   "KeyframeEffect",
+   "LanguageDetector",
+   "LanguageModel",
+   "LargestContentfulPaint",
+   "LaunchParams",
+   "LaunchQueue",
+   "LayoutShift",
+   "LayoutShiftAttribution",
+   "LinearAccelerationSensor",
+   "Location",
+   "Lock",
+   "LockManager",
+   "MIDIAccess",
+   "MIDIConnectionEvent",
+   "MIDIInput",
+   "MIDIInputMap",
+   "MIDIMessageEvent",
+   "MIDIOutput",
+   "MIDIOutputMap",
+   "MIDIPort",
+   "Map",
+   "Math",
+   "MathMLElement",
+   "MediaCapabilities",
+   "MediaDeviceInfo",
+   "MediaDevices",
+   "MediaElementAudioSourceNode",
+   "MediaEncryptedEvent",
+   "MediaError",
+   "MediaKeyMessageEvent",
+   "MediaKeySession",
+   "MediaKeyStatusMap",
+   "MediaKeySystemAccess",
+   "MediaKeys",
+   "MediaList",
+   "MediaMetadata",
+   "MediaQueryList",
+   "MediaQueryListEvent",
+   "MediaRecorder",
+   "MediaSession",
+   "MediaSource",
+   "MediaSourceHandle",
+   "MediaStream",
+   "MediaStreamAudioDestinationNode",
+   "MediaStreamAudioSourceNode",
+   "MediaStreamEvent",
+   "MediaStreamTrack",
+   "MediaStreamTrackAudioStats",
+   "MediaStreamTrackEvent",
+   "MediaStreamTrackGenerator",
+   "MediaStreamTrackProcessor",
+   "MediaStreamTrackVideoStats",
+   "MessageChannel",
+   "MessageEvent",
+   "MessagePort",
+   "MimeType",
+   "MimeTypeArray",
+   "MouseEvent",
+   "MutationObserver",
+   "MutationRecord",
+   "NaN",
+   "NamedNodeMap",
+   "NavigateEvent",
+   "Navigation",
+   "NavigationActivation",
+   "NavigationCurrentEntryChangeEvent",
+   "NavigationDestination",
+   "NavigationHistoryEntry",
+   "NavigationPrecommitController",
+   "NavigationPreloadManager",
+   "NavigationTransition",
+   "Navigator",
+   "NavigatorLogin",
+   "NavigatorManagedData",
+   "NavigatorUAData",
+   "NetworkInformation",
+   "Node",
+   "NodeFilter",
+   "NodeIterator",
+   "NodeList",
+   "NodeRange",
+   "NotRestoredReasonDetails",
+   "NotRestoredReasons",
+   "Notification",
+   "Number",
+   "OTPCredential",
+   "Object",
+   "Observable",
+   "OfflineAudioCompletionEvent",
+   "OfflineAudioContext",
+   "OffscreenCanvas",
+   "OffscreenCanvasRenderingContext2D",
+   "OpaqueRange",
+   "Option",
+   "OrientationSensor",
+   "Origin",
+   "OscillatorNode",
+   "OverconstrainedError",
+   "PageRevealEvent",
+   "PageSwapEvent",
+   "PageTransitionEvent",
+   "PannerNode",
+   "PasswordCredential",
+   "Path2D",
+   "PaymentAddress",
+   "PaymentManager",
+   "PaymentMethodChangeEvent",
+   "PaymentRequest",
+   "PaymentRequestUpdateEvent",
+   "PaymentResponse",
+   "Performance",
+   "PerformanceElementTiming",
+   "PerformanceEntry",
+   "PerformanceEventTiming",
+   "PerformanceLongAnimationFrameTiming",
+   "PerformanceLongTaskTiming",
+   "PerformanceMark",
+   "PerformanceMeasure",
+   "PerformanceNavigation",
+   "PerformanceNavigationTiming",
+   "PerformanceObserver",
+   "PerformanceObserverEntryList",
+   "PerformancePaintTiming",
+   "PerformanceResourceTiming",
+   "PerformanceScriptTiming",
+   "PerformanceServerTiming",
+   "PerformanceSoftNavigation",
+   "PerformanceTiming",
+   "PerformanceTimingConfidence",
+   "PeriodicSyncManager",
+   "PeriodicWave",
+   "PermissionStatus",
+   "Permissions",
+   "PermissionsPolicy",
+   "PictureInPictureEvent",
+   "PictureInPictureWindow",
+   "Plugin",
+   "PluginArray",
+   "PointerEvent",
+   "PopStateEvent",
+   "Presentation",
+   "PresentationAvailability",
+   "PresentationConnection",
+   "PresentationConnectionAvailableEvent",
+   "PresentationConnectionCloseEvent",
+   "PresentationConnectionList",
+   "PresentationReceiver",
+   "PresentationRequest",
+   "PressureObserver",
+   "PressureRecord",
+   "ProcessingInstruction",
+   "Profiler",
+   "ProgressEvent",
+   "Promise",
+   "PromiseRejectionEvent",
+   "ProtectedAudience",
+   "Proxy",
+   "PublicKeyCredential",
+   "PushManager",
+   "PushSubscription",
+   "PushSubscriptionOptions",
+   "QuotaExceededError",
+   "RNG",
+   "RTCCertificate",
+   "RTCDTMFSender",
+   "RTCDTMFToneChangeEvent",
+   "RTCDataChannel",
+   "RTCDataChannelEvent",
+   "RTCDtlsTransport",
+   "RTCEncodedAudioFrame",
+   "RTCEncodedVideoFrame",
+   "RTCError",
+   "RTCErrorEvent",
+   "RTCIceCandidate",
+   "RTCIceTransport",
+   "RTCPeerConnection",
+   "RTCPeerConnectionIceErrorEvent",
+   "RTCPeerConnectionIceEvent",
+   "RTCRtpReceiver",
+   "RTCRtpScriptTransform",
+   "RTCRtpSender",
+   "RTCRtpTransceiver",
+   "RTCSctpTransport",
+   "RTCSessionDescription",
+   "RTCStatsReport",
+   "RTCTrackEvent",
+   "RadioNodeList",
+   "Range",
+   "RangeError",
+   "ReadableByteStreamController",
+   "ReadableStream",
+   "ReadableStreamBYOBReader",
+   "ReadableStreamBYOBRequest",
+   "ReadableStreamDefaultController",
+   "ReadableStreamDefaultReader",
+   "ReferenceError",
+   "Reflect",
+   "RegExp",
+   "RelativeOrientationSensor",
+   "RemotePlayback",
+   "ReportBody",
+   "ReportingObserver",
+   "Request",
+   "ResizeObserver",
+   "ResizeObserverEntry",
+   "ResizeObserverSize",
+   "Response",
+   "RestrictionTarget",
+   "SVGAElement",
+   "SVGAngle",
+   "SVGAnimateElement",
+   "SVGAnimateMotionElement",
+   "SVGAnimateTransformElement",
+   "SVGAnimatedAngle",
+   "SVGAnimatedBoolean",
+   "SVGAnimatedEnumeration",
+   "SVGAnimatedInteger",
+   "SVGAnimatedLength",
+   "SVGAnimatedLengthList",
+   "SVGAnimatedNumber",
+   "SVGAnimatedNumberList",
+   "SVGAnimatedPreserveAspectRatio",
+   "SVGAnimatedRect",
+   "SVGAnimatedString",
+   "SVGAnimatedTransformList",
+   "SVGAnimationElement",
+   "SVGCircleElement",
+   "SVGClipPathElement",
+   "SVGComponentTransferFunctionElement",
+   "SVGDefsElement",
+   "SVGDescElement",
+   "SVGElement",
+   "SVGEllipseElement",
+   "SVGFEBlendElement",
+   "SVGFEColorMatrixElement",
+   "SVGFEComponentTransferElement",
+   "SVGFECompositeElement",
+   "SVGFEConvolveMatrixElement",
+   "SVGFEDiffuseLightingElement",
+   "SVGFEDisplacementMapElement",
+   "SVGFEDistantLightElement",
+   "SVGFEDropShadowElement",
+   "SVGFEFloodElement",
+   "SVGFEFuncAElement",
+   "SVGFEFuncBElement",
+   "SVGFEFuncGElement",
+   "SVGFEFuncRElement",
+   "SVGFEGaussianBlurElement",
+   "SVGFEImageElement",
+   "SVGFEMergeElement",
+   "SVGFEMergeNodeElement",
+   "SVGFEMorphologyElement",
+   "SVGFEOffsetElement",
+   "SVGFEPointLightElement",
+   "SVGFESpecularLightingElement",
+   "SVGFESpotLightElement",
+   "SVGFETileElement",
+   "SVGFETurbulenceElement",
+   "SVGFilterElement",
+   "SVGForeignObjectElement",
+   "SVGGElement",
+   "SVGGeometryElement",
+   "SVGGradientElement",
+   "SVGGraphicsElement",
+   "SVGImageElement",
+   "SVGLength",
+   "SVGLengthList",
+   "SVGLineElement",
+   "SVGLinearGradientElement",
+   "SVGMPathElement",
+   "SVGMarkerElement",
+   "SVGMaskElement",
+   "SVGMatrix",
+   "SVGMetadataElement",
+   "SVGNumber",
+   "SVGNumberList",
+   "SVGPathElement",
+   "SVGPatternElement",
+   "SVGPoint",
+   "SVGPointList",
+   "SVGPolygonElement",
+   "SVGPolylineElement",
+   "SVGPreserveAspectRatio",
+   "SVGRadialGradientElement",
+   "SVGRect",
+   "SVGRectElement",
+   "SVGSVGElement",
+   "SVGScriptElement",
+   "SVGSetElement",
+   "SVGStopElement",
+   "SVGStringList",
+   "SVGStyleElement",
+   "SVGSwitchElement",
+   "SVGSymbolElement",
+   "SVGTSpanElement",
+   "SVGTextContentElement",
+   "SVGTextElement",
+   "SVGTextPathElement",
+   "SVGTextPositioningElement",
+   "SVGTitleElement",
+   "SVGTransform",
+   "SVGTransformList",
+   "SVGUnitTypes",
+   "SVGUseElement",
+   "SVGViewElement",
+   "Sanitizer",
+   "Scheduler",
+   "Scheduling",
+   "Screen",
+   "ScreenDetailed",
+   "ScreenDetails",
+   "ScreenOrientation",
+   "ScriptProcessorNode",
+   "ScrollTimeline",
+   "SecurityPolicyViolationEvent",
+   "Selection",
+   "Sensor",
+   "SensorErrorEvent",
+   "Serial",
+   "SerialPort",
+   "ServiceWorker",
+   "ServiceWorkerContainer",
+   "ServiceWorkerRegistration",
+   "Set",
+   "ShadowRoot",
+   "SharedWorker",
+   "SnapEvent",
+   "SourceBuffer",
+   "SourceBufferList",
+   "SpeechGrammar",
+   "SpeechGrammarList",
+   "SpeechRecognition",
+   "SpeechRecognitionErrorEvent",
+   "SpeechRecognitionEvent",
+   "SpeechRecognitionPhrase",
+   "SpeechSynthesis",
+   "SpeechSynthesisErrorEvent",
+   "SpeechSynthesisEvent",
+   "SpeechSynthesisUtterance",
+   "SpeechSynthesisVoice",
+   "StaticRange",
+   "StereoPannerNode",
+   "Storage",
+   "StorageBucket",
+   "StorageBucketManager",
+   "StorageEvent",
+   "StorageManager",
+   "String",
+   "StylePropertyMap",
+   "StylePropertyMapReadOnly",
+   "StyleSheet",
+   "StyleSheetList",
+   "SubmitEvent",
+   "Subscriber",
+   "SubtleCrypto",
+   "Summarizer",
+   "SuppressedError",
+   "Symbol",
+   "SyncManager",
+   "SyntaxError",
+   "TaskAttributionTiming",
+   "TaskController",
+   "TaskPriorityChangeEvent",
+   "TaskSignal",
+   "Temporal",
+   "Text",
+   "TextDecoder",
+   "TextDecoderStream",
+   "TextEncoder",
+   "TextEncoderStream",
+   "TextEvent",
+   "TextFormat",
+   "TextFormatUpdateEvent",
+   "TextMetrics",
+   "TextTrack",
+   "TextTrackCue",
+   "TextTrackCueList",
+   "TextTrackList",
+   "TextUpdateEvent",
+   "TimeRanges",
+   "TimelineTrigger",
+   "TimelineTriggerRange",
+   "TimelineTriggerRangeList",
+   "ToggleEvent",
+   "Touch",
+   "TouchEvent",
+   "TouchList",
+   "TrackEvent",
+   "TransformStream",
+   "TransformStreamDefaultController",
+   "TransitionEvent",
+   "Translator",
+   "TreeWalker",
+   "TrustedHTML",
+   "TrustedHTMLParserOptions",
+   "TrustedScript",
+   "TrustedScriptURL",
+   "TrustedTypePolicy",
+   "TrustedTypePolicyFactory",
+   "TypeError",
+   "UIEvent",
+   "URIError",
+   "URL",
+   "URLPattern",
+   "URLSearchParams",
+   "USB",
+   "USBAlternateInterface",
+   "USBConfiguration",
+   "USBConnectionEvent",
+   "USBDevice",
+   "USBEndpoint",
+   "USBInTransferResult",
+   "USBInterface",
+   "USBIsochronousInTransferPacket",
+   "USBIsochronousInTransferResult",
+   "USBIsochronousOutTransferPacket",
+   "USBIsochronousOutTransferResult",
+   "USBOutTransferResult",
+   "Uint16Array",
+   "Uint32Array",
+   "Uint8Array",
+   "Uint8ClampedArray",
+   "UserActivation",
+   "VTTCue",
+   "ValidityState",
+   "VideoColorSpace",
+   "VideoDecoder",
+   "VideoEncoder",
+   "VideoFrame",
+   "VideoPlaybackQuality",
+   "ViewTimeline",
+   "ViewTransition",
+   "ViewTransitionTypeSet",
+   "Viewport",
+   "VirtualKeyboard",
+   "VirtualKeyboardGeometryChangeEvent",
+   "VisibilityStateEntry",
+   "VisualViewport",
+   "WGSLLanguageFeatures",
+   "WakeLock",
+   "WakeLockSentinel",
+   "WaveShaperNode",
+   "WeakMap",
+   "WeakRef",
+   "WeakSet",
+   "WebAssembly",
+   "WebGL2RenderingContext",
+   "WebGLActiveInfo",
+   "WebGLBuffer",
+   "WebGLContextEvent",
+   "WebGLFramebuffer",
+   "WebGLObject",
+   "WebGLProgram",
+   "WebGLQuery",
+   "WebGLRenderbuffer",
+   "WebGLRenderingContext",
+   "WebGLSampler",
+   "WebGLShader",
+   "WebGLShaderPrecisionFormat",
+   "WebGLSync",
+   "WebGLTexture",
+   "WebGLTransformFeedback",
+   "WebGLUniformLocation",
+   "WebGLVertexArrayObject",
+   "WebKitCSSMatrix",
+   "WebKitMutationObserver",
+   "WebSocket",
+   "WebSocketError",
+   "WebSocketStream",
+   "WebTransport",
+   "WebTransportBidirectionalStream",
+   "WebTransportDatagramDuplexStream",
+   "WebTransportError",
+   "WheelEvent",
+   "Window",
+   "WindowControlsOverlay",
+   "WindowControlsOverlayGeometryChangeEvent",
+   "Worker",
+   "Worklet",
+   "WritableStream",
+   "WritableStreamDefaultController",
+   "WritableStreamDefaultWriter",
+   "XMLDocument",
+   "XMLHttpRequest",
+   "XMLHttpRequestEventTarget",
+   "XMLHttpRequestUpload",
+   "XMLSerializer",
+   "XPathEvaluator",
+   "XPathExpression",
+   "XPathResult",
+   "XRAnchor",
+   "XRAnchorSet",
+   "XRBoundedReferenceSpace",
+   "XRCPUDepthInformation",
+   "XRCamera",
+   "XRCompositionLayer",
+   "XRCubeLayer",
+   "XRCylinderLayer",
+   "XRDOMOverlayState",
+   "XRDepthInformation",
+   "XREquirectLayer",
+   "XRFrame",
+   "XRHand",
+   "XRHitTestResult",
+   "XRHitTestSource",
+   "XRInputSource",
+   "XRInputSourceArray",
+   "XRInputSourceEvent",
+   "XRInputSourcesChangeEvent",
+   "XRJointPose",
+   "XRJointSpace",
+   "XRLayer",
+   "XRLayerEvent",
+   "XRLightEstimate",
+   "XRLightProbe",
+   "XRPlane",
+   "XRPlaneSet",
+   "XRPose",
+   "XRProjectionLayer",
+   "XRQuadLayer",
+   "XRRay",
+   "XRReferenceSpace",
+   "XRReferenceSpaceEvent",
+   "XRRenderState",
+   "XRRigidTransform",
+   "XRSession",
+   "XRSessionEvent",
+   "XRSpace",
+   "XRSubImage",
+   "XRSystem",
+   "XRTransientInputHitTestResult",
+   "XRTransientInputHitTestSource",
+   "XRView",
+   "XRViewerPose",
+   "XRViewport",
+   "XRVisibilityMaskChangeEvent",
+   "XRWebGLBinding",
+   "XRWebGLDepthInformation",
+   "XRWebGLLayer",
+   "XRWebGLSubImage",
+   "__errs",
+   "__noCamp",
+   "__noFast",
+   "__seed",
+   "admAct",
+   "admGo",
+   "adoptRun",
+   "after",
+   "afterHit",
+   "aimAng",
+   "airBurst",
+   "alert",
+   "applyDeleted",
+   "archPath",
+   "armorDesc",
+   "arrived",
+   "askDiff",
+   "atob",
+   "autoFace",
+   "autoStep",
+   "beginRun",
+   "bladeAura",
+   "blast",
+   "blink",
+   "blit",
+   "blitStrip",
+   "blur",
+   "bone2",
+   "bossPick",
+   "bossStart",
+   "box",
+   "brazier",
+   "breakPlat",
+   "btoa",
+   "buildBg",
+   "buildCaches",
+   "buildCastle",
+   "buildDecor",
+   "buildGround",
+   "buy",
+   "caches",
+   "cancelAnimationFrame",
+   "cancelIdleCallback",
+   "captureEvents",
+   "carried",
+   "castleLive",
+   "castleWin",
+   "check",
+   "chrome",
+   "circ",
+   "cleanArmLv",
+   "cleanDef",
+   "cleanForge",
+   "cleanSave",
+   "clearAll",
+   "clearEnemies",
+   "clearInterval",
+   "clearStage",
+   "clearTimeout",
+   "clientInformation",
+   "close",
+   "closeMenu",
+   "closed",
+   "cloud",
+   "cloudInit",
+   "cloudPush",
+   "cloudSync",
+   "clouds",
+   "colCv",
+   "confirm",
+   "console",
+   "cookieStore",
+   "crashReport",
+   "createImageBitmap",
+   "credentialless",
+   "crescent",
+   "crescents",
+   "crossOriginIsolated",
+   "crumbleEdge",
+   "crypto",
+   "customElements",
+   "dBat",
+   "dGolem",
+   "dHarpy",
+   "dSlime",
+   "dTotem",
+   "dWolf",
+   "dWraith",
+   "darkHole",
+   "debris",
+   "decodeURI",
+   "decodeURIComponent",
+   "defList",
+   "defer",
+   "deflect",
+   "deleteSlot",
+   "devicePixelRatio",
+   "dmg",
+   "document",
+   "documentPictureInPicture",
+   "dotI",
+   "dots",
+   "draw",
+   "drawAmb",
+   "drawB",
+   "drawBg",
+   "drawBlasts",
+   "drawBoltZone",
+   "drawBursts",
+   "drawCamp",
+   "drawChest",
+   "drawE",
+   "drawForgeProp",
+   "drawFront",
+   "drawGrass",
+   "drawJourney",
+   "drawKnife",
+   "drawMats",
+   "drawP",
+   "drawPlat",
+   "drawShield",
+   "drawShot",
+   "drawStreaks",
+   "drawTitle",
+   "drawWin",
+   "drawWorld",
+   "drawZone",
+   "dropDagger",
+   "dropMat",
+   "ducks",
+   "eBody",
+   "eOutline",
+   "eSprite",
+   "eSwing",
+   "edgeWave",
+   "el",
+   "elite",
+   "encodeURI",
+   "encodeURIComponent",
+   "endCut",
+   "enhBack",
+   "enhFront",
+   "escape",
+   "evStep",
+   "eval",
+   "event",
+   "eweap",
+   "exitStep",
+   "external",
+   "fEdit",
+   "fEditSet",
+   "fI",
+   "fLast",
+   "fSeen",
+   "fence",
+   "fetch",
+   "fetchLater",
+   "fileGone",
+   "fileInit",
+   "fileReq",
+   "find",
+   "fit",
+   "focus",
+   "foeHit",
+   "forgeHint",
+   "forgePic",
+   "forgeStep",
+   "frame",
+   "frameElement",
+   "frames",
+   "fsBtn",
+   "fxStep",
+   "gainSP",
+   "gear",
+   "getComputedStyle",
+   "getScreenDetails",
+   "getSelection",
+   "globalThis",
+   "glow",
+   "goalLine",
+   "goalStep",
+   "grassCap",
+   "halo",
+   "haloCv",
+   "hazStep",
+   "hbar",
+   "heal",
+   "heatCol",
+   "heldEnd",
+   "hexA",
+   "hintOnce",
+   "history",
+   "hud",
+   "hudLayer",
+   "human",
+   "hurtFoe",
+   "hurtP",
+   "icon",
+   "impact",
+   "indexedDB",
+   "init",
+   "initAmb",
+   "innerHeight",
+   "innerWidth",
+   "isFinite",
+   "isNaN",
+   "isSecureContext",
+   "isleDesc",
+   "isles",
+   "jAt",
+   "jBal",
+   "jCard",
+   "jClimb",
+   "jDust",
+   "jEnd",
+   "jErr",
+   "jHero",
+   "jKind",
+   "jLook",
+   "jMantle",
+   "jParts",
+   "jSeg",
+   "jSegAt",
+   "jShot",
+   "jTest",
+   "kill",
+   "lI",
+   "land",
+   "lastStand",
+   "launchQueue",
+   "length",
+   "lg",
+   "limb",
+   "loadCode",
+   "loadSlot",
+   "lob",
+   "localSlotDoc",
+   "localStorage",
+   "location",
+   "locationbar",
+   "lootFrom",
+   "lungeRoom",
+   "makeCode",
+   "matIcon",
+   "matStep",
+   "matTake",
+   "matchMedia",
+   "menuAct",
+   "menubar",
+   "mergeDoc",
+   "mergeSave",
+   "mergeSlots",
+   "metaPush",
+   "metaSync",
+   "miniAI",
+   "miniDown",
+   "miniExtra",
+   "miniPhase",
+   "minions",
+   "mix",
+   "mk",
+   "mkAir",
+   "mkCv",
+   "mkDef",
+   "mkGrass",
+   "mkShop",
+   "mkZone",
+   "motes",
+   "moveBy",
+   "moveTo",
+   "name",
+   "navigation",
+   "navigator",
+   "noGlow",
+   "offscreenBuffering",
+   "okRun",
+   "oldGear",
+   "onabort",
+   "onafterprint",
+   "onanimationcancel",
+   "onanimationend",
+   "onanimationiteration",
+   "onanimationstart",
+   "onappinstalled",
+   "onauxclick",
+   "onbeforeinput",
+   "onbeforeinstallprompt",
+   "onbeforematch",
+   "onbeforeprint",
+   "onbeforetoggle",
+   "onbeforeunload",
+   "onbeforexrselect",
+   "onblur",
+   "oncancel",
+   "oncanplay",
+   "oncanplaythrough",
+   "onchange",
+   "onclick",
+   "onclose",
+   "oncommand",
+   "oncontentvisibilityautostatechange",
+   "oncontextlost",
+   "oncontextmenu",
+   "oncontextrestored",
+   "oncuechange",
+   "ondblclick",
+   "ondevicemotion",
+   "ondeviceorientation",
+   "ondeviceorientationabsolute",
+   "ondrag",
+   "ondragend",
+   "ondragenter",
+   "ondragleave",
+   "ondragover",
+   "ondragstart",
+   "ondrop",
+   "ondurationchange",
+   "onemptied",
+   "onended",
+   "onerror",
+   "onfocus",
+   "onformdata",
+   "ongamepadconnected",
+   "ongamepaddisconnected",
+   "ongotpointercapture",
+   "onhashchange",
+   "oninput",
+   "oninstallresult",
+   "oninvalid",
+   "onkeydown",
+   "onkeypress",
+   "onkeyup",
+   "onlanguagechange",
+   "onload",
+   "onloadeddata",
+   "onloadedmetadata",
+   "onloadstart",
+   "onlostpointercapture",
+   "onmessage",
+   "onmessageerror",
+   "onmousedown",
+   "onmouseenter",
+   "onmouseleave",
+   "onmousemove",
+   "onmouseout",
+   "onmouseover",
+   "onmouseup",
+   "onmousewheel",
+   "onoffline",
+   "ononline",
+   "onpagehide",
+   "onpagereveal",
+   "onpageshow",
+   "onpageswap",
+   "onpause",
+   "onplay",
+   "onplaying",
+   "onpointercancel",
+   "onpointerdown",
+   "onpointerenter",
+   "onpointerleave",
+   "onpointermove",
+   "onpointerout",
+   "onpointerover",
+   "onpointerrawupdate",
+   "onpointerup",
+   "onpopstate",
+   "onprogress",
+   "onratechange",
+   "onrejectionhandled",
+   "onreset",
+   "onresize",
+   "onscroll",
+   "onscrollend",
+   "onscrollsnapchange",
+   "onscrollsnapchanging",
+   "onsearch",
+   "onsecuritypolicyviolation",
+   "onseeked",
+   "onseeking",
+   "onselect",
+   "onselectionchange",
+   "onselectstart",
+   "onslotchange",
+   "onstalled",
+   "onstorage",
+   "onsubmit",
+   "onsuspend",
+   "ontimeupdate",
+   "onto",
+   "ontoggle",
+   "ontransitioncancel",
+   "ontransitionend",
+   "ontransitionrun",
+   "ontransitionstart",
+   "onunhandledrejection",
+   "onunload",
+   "onvolumechange",
+   "onwaiting",
+   "onwebkitanimationend",
+   "onwebkitanimationiteration",
+   "onwebkitanimationstart",
+   "onwebkittransitionend",
+   "onwheel",
+   "open",
+   "openChest",
+   "openMenu",
+   "openSlot",
+   "opener",
+   "origin",
+   "originAgentCluster",
+   "outerHeight",
+   "outerWidth",
+   "pageXOffset",
+   "pageYOffset",
+   "panel",
+   "parent",
+   "parryFx",
+   "parryPull",
+   "parseFloat",
+   "parseInt",
+   "performance",
+   "personalbar",
+   "pg",
+   "phase",
+   "pickBoon",
+   "pickItem",
+   "pickMove",
+   "pickRoute",
+   "pillar",
+   "placeSnipers",
+   "platDeco",
+   "platStep",
+   "plungeCut",
+   "plungeLand",
+   "poofAll",
+   "postMessage",
+   "press",
+   "preview",
+   "print",
+   "prompt",
+   "pull",
+   "pwHash",
+   "quake",
+   "queryLocalFonts",
+   "queueMicrotask",
+   "radg",
+   "rafTick",
+   "readRun",
+   "readSave",
+   "recall",
+   "rel",
+   "releaseEvents",
+   "renameSlot",
+   "render",
+   "renderAdm",
+   "renderDev",
+   "renderForge",
+   "renderSave",
+   "renderTitle",
+   "reportError",
+   "requestAnimationFrame",
+   "requestIdleCallback",
+   "requestResize",
+   "resizeBy",
+   "resizeTo",
+   "resumeRun",
+   "rgbOf",
+   "ridgeU",
+   "rightStones",
+   "ring",
+   "rockCv",
+   "rockTex",
+   "rollBoons",
+   "routeOpts",
+   "rr",
+   "ruins",
+   "runAfterLand",
+   "runEnemyFx",
+   "runFront",
+   "runOver",
+   "runProps",
+   "runSnap",
+   "rush",
+   "save",
+   "saveDev",
+   "saveRaw",
+   "saveRun",
+   "saveSlots",
+   "say",
+   "sched",
+   "scheduler",
+   "screen",
+   "screenLeft",
+   "screenTop",
+   "screenX",
+   "screenY",
+   "scroll",
+   "scrollBy",
+   "scrollTo",
+   "scrollX",
+   "scrollY",
+   "scrollbars",
+   "self",
+   "sessionStorage",
+   "setInterval",
+   "setPw",
+   "setTimeout",
+   "setupStage",
+   "shInfo",
+   "shoot",
+   "showDirectoryPicker",
+   "showMenu",
+   "showOpenFilePicker",
+   "showSaveFilePicker",
+   "skEnd",
+   "skyBurst",
+   "skyShot",
+   "slMsg",
+   "slabCap",
+   "sleepTab",
+   "slotForm",
+   "slotSum",
+   "smashJump",
+   "smashLand",
+   "spaced",
+   "spark",
+   "spawnChest",
+   "specialPlats",
+   "speechSynthesis",
+   "stageList",
+   "star4",
+   "startCut",
+   "startEndless",
+   "startForge",
+   "startJourney",
+   "startPlay",
+   "stats",
+   "status",
+   "statusbar",
+   "steal",
+   "steel",
+   "step",
+   "stop",
+   "streak",
+   "strike",
+   "strip",
+   "structuredClone",
+   "stun",
+   "styleMedia",
+   "svMsg",
+   "swingPose",
+   "swingStart",
+   "takeBoon",
+   "takeFile",
+   "tap",
+   "throwQ",
+   "throwShield",
+   "thrustFx",
+   "titleAct",
+   "titleCount",
+   "titleSky",
+   "tk60",
+   "toTitle",
+   "toggleFs",
+   "toggleMenu",
+   "toolbar",
+   "top",
+   "totemClock",
+   "touchBox",
+   "touchFoes",
+   "touchPc",
+   "touchSlot",
+   "towerPlats",
+   "tree",
+   "trustedTypes",
+   "undefined",
+   "unescape",
+   "unlockRace",
+   "upB",
+   "upBat",
+   "upCut",
+   "upE",
+   "upHarpy",
+   "upJourney",
+   "upP",
+   "upSniper",
+   "upWraith",
+   "updLock",
+   "viewport",
+   "vignette",
+   "visualViewport",
+   "vortexBurst",
+   "walk_build",
+   "wave",
+   "weapon2",
+   "webkitCancelAnimationFrame",
+   "webkitMediaStream",
+   "webkitRTCPeerConnection",
+   "webkitRequestAnimationFrame",
+   "webkitRequestFileSystem",
+   "webkitResolveLocalFileSystemURL",
+   "webkitSpeechGrammar",
+   "webkitSpeechGrammarList",
+   "webkitSpeechRecognition",
+   "webkitSpeechRecognitionError",
+   "webkitSpeechRecognitionEvent",
+   "webkitURL",
+   "wind",
+   "window",
+   "writeRun",
+   "zap"
+  ]
+ },
+ "errors": []
+}

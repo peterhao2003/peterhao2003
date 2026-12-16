@@ -1,0 +1,3 @@
+const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null}
+=====>
+const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null,rv:1}

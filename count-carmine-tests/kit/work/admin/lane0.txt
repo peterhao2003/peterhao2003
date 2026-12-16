@@ -1,0 +1,5 @@
+bug-camp-1 ok=1 FAIL=0 
+bug-camp-3 ok=3 FAIL=0 
+bug-count-1 ok=6 FAIL=0 
+bug-enemies-1 ok=5 FAIL=0 
+bug-forge-1 ok=6 FAIL=0 

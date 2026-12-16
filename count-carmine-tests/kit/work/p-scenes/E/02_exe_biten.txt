@@ -1,0 +1,3 @@
+[3.5,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,16);debris(lx,y1,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:y1-6,
+=====>
+[3.5,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,16);debris(lx,ly,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:ly-6,

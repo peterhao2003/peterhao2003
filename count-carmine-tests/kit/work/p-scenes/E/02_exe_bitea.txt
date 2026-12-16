@@ -1,0 +1,8 @@
+EXE.count=c=>{
+ const hx=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=hx<WW/2?1:-1,bx=clamp(hx-td*15,24,WW-24),by=y1-46,f0=P.f;
+ const lx=clamp(hx+td*270,50,WW-50),kx=clamp(lx+td*46,40,WW-40),ko={rot:-PI/2,y:20,limp:1,shut:1,pal:1,nb:1,f:td};
+=====>
+EXE.count=c=>{
+ /* h0: where the hero fell; hx: where he holds them (off the walls), bx: he stands 24 behind them (his face at the nape of their neck, his head drawn over it); ly: the floor where the body lands */
+ const h0=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=h0<WW/2?1:-1,hx=clamp(h0,50,WW-50),bx=hx-td*24,by=y1-34,f0=P.f;
+ const lx=clamp(hx+td*270,50,WW-50),ly=scFloor(lx,y1),kx0=clamp(lx+td*46,40,WW-40),kx=scFloor(kx0,ly)===ly?kx0:lx,ko={rot:-PI/2,y:20+ly-hy,limp:1,shut:1,pal:1,nb:1,f:td};

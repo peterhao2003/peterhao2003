@@ -1,0 +1,6 @@
+FILM.size(400);
+REgo({t:'count',px:420,ox:600,w:0});REat('count before',B.x,G-40,300);let t0=0;
+for(const x of [.3,.5,.7,2.0,2.85,3.3,3.9,4.3,4.7]){FILM.play(x-t0);t0=x;REat('count '+x,B.x,G-40,240)}
+FILM.play(.6);const p0=panel;panel=()=>{};FILM.play(.2);REat('count under panel',B.x,G-40,240);panel=p0;
+REgo({t:'count',px:-40,ox:500,w:0});t0=0;for(const x of [.7,2.0,4.3]){FILM.play(x-t0);t0=x;REat('wallR '+x,B.x,G-40,240)}
+FILM.done(4);

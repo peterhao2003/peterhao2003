@@ -1,0 +1,10 @@
+[
+{
+"old_text": "swing_spear:{w:'spear thrust: short and piercing',L:[{noise:'white',bp:[1800,3600],q:3,a:.01,d:.09,c:2,v:.6},{noise:'white',hp:5000,d:.04,v:.18}]},",
+"new_text": "swing_spear:{w:'spear thrust: short and piercing, with a knock of the wooden shaft',L:[{noise:'white',bp:[1500,3200],q:3,a:.008,d:.09,c:2,v:.55},{noise:'white',hp:5000,d:.04,v:.15},{ring:'wood',f:340,d:.07,v:.18}]},"
+},
+{
+"old_text": "wraith_phase:{w:'a wraith fades through: eerie',rv:.4,L:[{tone:'sine',f:[600,300],vib:[7,1],u:20,a:.1,d:.6,c:1.5,v:.2},{noise:'white',bp:[2000,800],q:4,a:.1,d:.5,v:.2}]},",
+"new_text": "wraith_phase:{w:'a wraith fades through: eerie',rv:.3,L:[{tone:'sine',f:[600,300],vib:[7,1],u:20,a:.08,d:.42,c:1.5,v:.2},{noise:'white',bp:[2000,800],q:4,a:.08,d:.35,v:.2}]},"
+}
+]

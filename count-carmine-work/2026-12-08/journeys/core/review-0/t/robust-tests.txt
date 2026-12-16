@@ -1,0 +1,8 @@
+ok   a scene whose init throws falls back to the walk 
+ok   ... and keeps running 
+ok   a scene that throws while drawing ends the journey, the game goes on 
+ok   a scene that throws in step ends the journey too 
+ok   a missing kind uses the walk fallback 
+ok   the skeleton scene from JOURNEY-API.md runs to the next island 
+ok   a new screen scale empties J.cv and the scene rebuilds its pictures 
+ok   every theme with every kind runs and draws (also after a resize marks the caches dirty) 

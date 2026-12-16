@@ -1,0 +1,5 @@
+   if(st.arm>0&&st.ba>0){const a=td*st.lean,sx=B.x+td*7*Math.cos(a)-(-30+20)*Math.sin(a)*0,sy=B.y-30,
+=====>
+   /* while he bites, his head again over the hero's neck (the rest of him stays behind them) */
+   if(st.hd&&st.ba>0){g.save();g.globalAlpha*=st.ba;lean();g.beginPath();g.arc(B.x+B.f*2,B.y-44,12,0,TAU);g.clip();drawB();g.restore()}
+   if(st.arm>0&&st.ba>0){const L=st.lean,sx=B.x+td*(7*Math.cos(L)+10*Math.sin(L)),sy=B.y-20+7*Math.sin(L)-10*Math.cos(L),

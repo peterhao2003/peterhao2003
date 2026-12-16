@@ -1,0 +1,3 @@
+beats.push([t0,t0+TS,u=>dash(p.x0,p.y0,p.x1,p.y1,u,p.f,lerp(-2.4,1.25,eOut(Math.min(1,u*1.25))))],
+=====>
+beats.push([t0,t0+TS,u=>dash(p.x0,p.y0,p.x1,p.y1,u,p.f,lerp(-2.4,p.ae,eOut(Math.min(1,u*1.25))))],

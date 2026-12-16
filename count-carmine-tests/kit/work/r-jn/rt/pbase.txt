@@ -1,0 +1,5 @@
+FAIL cave to quarry: a journey frame costs no more than 1.3 play frames {"play": 0.093, "journey": 0.225}
+FAIL forest to autumn: a journey frame costs no more than 1.3 play frames {"play": 0.073, "journey": 0.101}
+FAIL cave to arcane: a journey frame costs no more than 1.3 play frames {"play": 0.128, "journey": 0.209}
+FAIL cave to volcano: a journey frame costs no more than 1.3 play frames {"play": 0.104, "journey": 0.199}
+data {"ms_per_frame": {"cave/quarry": {"play": 0.093, "journey": 0.225}, "forest/autumn": {"play": 0.073, "journey": 0.101}, "cave/arcane": {"play": 0.128, "journey": 0.209}, "cave/volcano": {"play": 0.104, "journey": 0.199}}}

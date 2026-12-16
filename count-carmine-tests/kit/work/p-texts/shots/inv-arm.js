@@ -1,0 +1,1 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.ar={helm:1,legs:1};SAVE.aw=['helm','legs'];SAVE.race='vampire';SAVE.races=['vampire'];save();startPlay();cut=null;setupStage(5);cut=null;enemies=[];clearStage();openMenu('inv');setTimeout(()=>{const e=[...document.querySelectorAll('#tab-inv h3')].find(d=>/Armor/.test(d.textContent));if(e)e.scrollIntoView()},50);

@@ -1,0 +1,13 @@
+ fresh();clearIsle();out.data.cleared=cleared;
+ /* title-camp weapon */
+ SAVE.wf[1]=1;SAVE.wl=[0,1];save();
+ toTitle();openMenu('inv');menuAct({w:'1'},'');const inHand=P.w;closeMenu();
+ startPlay();cut=null;out.data.titleUse={inHand,after:P.w};
+ /* legs relic */
+ fresh();clearIsle();SAVE.ar.legs=1;SAVE.relics=['iron','chrono','lens'];openMenu('inv');menuAct({arw:'legs'},'');menuAct({r:'iron'},'');menuAct({r:'chrono'},'');menuAct({r:'lens'},'');out.data.eq3=P.eq.slice();menuAct({arw:'legs'},'');out.data.eqAfterOff=P.eq.slice();out.data.saveEq=SAVE.eq.slice();closeMenu();
+ /* admin funcs */
+ fresh();ADM=true;openMenu('admin');admAct('all');admAct('max');out.data.adm={pls:JSON.stringify(P.pls),spl:JSON.stringify(SAVE.pl),shs:JSON.stringify(SAVE.shs),al:JSON.stringify(SAVE.al),wf:JSON.stringify(SAVE.wf)};
+ admAct('sp:50');out.data.sp=P.sp;out.data.cksp=CKA&&CKA.p.sp;
+ const r=admAct('tp:5');out.data.tp={r,wv,mode,menuOpen,cut:!!cut};
+ render();
+ rec('ran',true);

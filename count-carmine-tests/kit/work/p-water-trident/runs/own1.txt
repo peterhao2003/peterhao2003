@@ -1,0 +1,35 @@
+ok   S1 the trident's first light blow hits a little harder than the spear's (1x to 1.25x) 
+ok   S1 its first heavy blow too 
+ok   S2 G raises a bubble all round: foes touching it in front and behind are hurt 
+ok   S2 a foe that does not touch it is not 
+ok   S3 a tap of G: the bubble lasts 2 s 
+ok   S3 the cast's own untouchable moment is over after 0.5 s and the bubble is still up 
+ok   S3 a red (unparriable) heavy blow with a share-of-health floor is blocked: no damage, no stun 
+ok   S3 a zone or shot (hurtP) is blocked too 
+ok   S3 golem (hard): no damage gets through while the bubble is up 
+ok   S3 warlord (hard): no damage gets through while the bubble is up 
+ok   S3 champion (hard): no damage gets through while the bubble is up 
+ok   S3 a parry still works inside the bubble 
+ok   S4 held G: the bubble swells first 
+ok   S4 then bursts on both sides and upwards 
+ok   S4 heavy damage: more than twice the trident's heavy blow at full swell 
+ok   S4 it pushes foes out 
+ok   S5 Q throws the trident, not a knife 
+ok   S5 it pierces every foe on its line 
+ok   S5 at the foes' body height (within 12 of their middle) 
+ok   S5 and hurts them again as it comes back 
+ok   S5 back in hand 
+ok   S6 on the sea floor of a flooded island: 25% more 
+ok   S6 swimming at the surface with the head out (still in the water): 25% more too 
+ok   S6 in the rain: 25% more 
+ok   S6 in a thunderstorm: 25% more 
+ok   S6 in a gale: 25% more 
+ok   S6 the spear gets nothing in the water 
+ok   S8 facing right: the tide hurts the foe on that side and knocks it back, not the one behind 
+ok   S8 facing left: the tide hurts the foe on that side and knocks it back, not the one behind 
+ok   S8 under water the Air Smash lands and its tide hurts 
+ok   S9 no glow when not enhanced, gold at every stage after 
+ok   S10 in the water, armor makes the hero 15% slower than its own slowdown on land 
+ok   S11 the first drowning hit comes after 12 s of air and 1 s without 
+ok   S11 about 8% of max health a second 
+data {"S1": {"sL": 5, "tL": 6, "sH": 16, "tH": 18}, "S4": [49.33333333333394, 49.33333333333394, 54.33333333333394], "S5": {"ys": 351.03839561873053, "ch": [352, 352, 352], "feet": 370}, "S6": {"dry": 6, "sea": 7.5, "surf": 7.5, "inw": true, "head": false, "py": 350.68282869033396}, "S10": {"w0": 204.1875, "w1": 121.49156249999697, "l0": 272.25, "l1": 190.57499999999862}}

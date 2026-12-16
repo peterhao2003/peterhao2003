@@ -1,0 +1,14 @@
+ok   the fake store got the gifts through the normal sync 
+ok   control: without the admin road, a removed relic comes back from the synced copy 
+ok   a perk removed in the panel stays removed locally and in the synced copy 
+ok   and after one more ordinary sync 
+ok   a removal made while a sync is under way still sticks 
+ok   a level lowered from 5 to 2 stays 2 here and there 
+ok   raised again to 3, it is 3 (an old cap does not hold it down) 
+ok   another device's new relic is merged in, the removed perk stays out 
+ok   removed then given back: owned here and there 
+ok   the goblin race removed stays removed, the count is set to 49 in both 
+ok   pa: the fish race removed stays removed, its flood count is set to 2 in both 
+ok   nothing is left waiting, and the sync is not stuck 
+ok   with the store unreachable the removal holds here and the retries stop 
+data {"control": true, "store": {"gets": 23, "sets": 12}}

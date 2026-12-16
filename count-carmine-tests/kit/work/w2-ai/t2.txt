@@ -1,0 +1,10 @@
+ok   ph1: the grounded answer to each of his 14 moves takes no damage (70 trials, 0 hits) 
+ok   ph1: each answer to jump-camping (first and follow-up), started while the hero is in mid-jump, is avoided by coming down and playing it on the floor (50 trials, 0 hits) 
+ok   ph1: a hero who keeps hopping is first hit no sooner than 0.7 s after a first answer starts (0.45 s after a follow-up) (100 trials, 63 hit) 
+ok   ph2: the grounded answer to each of his 24 moves takes no damage (120 trials, 0 hits) 
+ok   ph2: each answer to jump-camping (first and follow-up), started while the hero is in mid-jump, is avoided by coming down and playing it on the floor (70 trials, 0 hits) 
+ok   ph2: a hero who keeps hopping is first hit no sooner than 0.7 s after a first answer starts (0.45 s after a follow-up) (140 trials, 96 hit) 
+ok   ph3: the grounded answer to each of his 28 moves takes no damage (140 trials, 0 hits) 
+ok   ph3: each answer to jump-camping (first and follow-up), started while the hero is in mid-jump, is avoided by coming down and playing it on the floor (70 trials, 0 hits) 
+ok   ph3: a hero who keeps hopping is first hit no sooner than 0.7 s after a first answer starts (0.45 s after a follow-up) (140 trials, 104 hit) 
+data {"skipped": ["ph2 grab 700/520: recover touch,recover touch", "ph2 smash 250/600: recover touch", "ph2 smash 600/250: recover touch", "ph2 smash 90/300: recover touch", "ph2 smash 700/520: recover touch", "ph2 smash 400/470: recover touch", "ph2 brand 400/470: recover touch", "ph3 grab 90/300: recover touch", "ph3 grab 700/520: recover touch,recover touch", "ph3 smash 250/600: sm2,recover touch", "ph3 smash 600/250: sm2,recover touch", "ph3 smash 90/300: sm2,recover touch", "ph3 smash 700/520: recover touch", "ph3 smash 400/470: sm2,recover touch", "ph3 brand 700/520: recover touch"]}

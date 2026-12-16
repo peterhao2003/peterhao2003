@@ -1,0 +1,4 @@
+ok   from the sea floor at every x of every layout, holding W gets the head out within 2 s 
+ok   and swimming to the nearest low ledge and leaping out always lands on it 
+ok   without ever running out of air on the way 
+data {"tries": 258, "worstUp": 0.7166666666666672, "worstOut": 1.7666666666666653, "minAir": 11.399999999999965, "fails": [], "nf": 0}

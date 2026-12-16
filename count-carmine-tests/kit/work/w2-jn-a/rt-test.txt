@@ -1,0 +1,39 @@
+ok   jaClimb: starts after the hop off the old island 
+ok   jaClimb: its length is 6.4 s 
+ok   jaClimb: ends by itself after its length, then the usual hop-in 
+ok   jaClimb: drew every other frame without an error 
+ok   jaClimb: its own particles stay under 90 
+ok   jaClimb: plays its sounds, each with a recipe 
+ok   jaClimb: no sound repeats every frame (each fires once per event) 
+ok   jaClimb: Enter skips it to the hop-in 
+ok   jaClimb: noScene() never starts it 
+ok   jaClimb: the game ends in the same state played out, skipped or with noScene() 
+ok   jaClimb: the hero is left as drawn before (PZ null, no lean, no jump stretch) 
+ok   jaSnow: starts after the hop off the old island 
+ok   jaSnow: its length is 6.2 s 
+ok   jaSnow: ends by itself after its length, then the usual hop-in 
+ok   jaSnow: drew every other frame without an error 
+ok   jaSnow: its own particles stay under 90 
+ok   jaSnow: plays its sounds, each with a recipe 
+ok   jaSnow: no sound repeats every frame (each fires once per event) 
+ok   jaSnow: Enter skips it to the hop-in 
+ok   jaSnow: noScene() never starts it 
+ok   jaSnow: the game ends in the same state played out, skipped or with noScene() 
+ok   jaSnow: the hero is left as drawn before (PZ null, no lean, no jump stretch) 
+ok   jaStorm: starts after the hop off the old island 
+ok   jaStorm: its length is 5.8 s 
+ok   jaStorm: ends by itself after its length, then the usual hop-in 
+ok   jaStorm: drew every other frame without an error 
+ok   jaStorm: its own particles stay under 90 
+ok   jaStorm: plays its sounds, each with a recipe 
+ok   jaStorm: no sound repeats every frame (each fires once per event) 
+ok   jaStorm: Enter skips it to the hop-in 
+ok   jaStorm: noScene() never starts it 
+ok   jaStorm: the game ends in the same state played out, skipped or with noScene() 
+ok   jaStorm: the hero is left as drawn before (PZ null, no lean, no jump stretch) 
+ok   every journey draws on every theme with every weapon and race, leaving the hero untouched 
+ok   climb islands nearly always get the mountain climb 
+ok   snow islands mostly get the snow pass 
+ok   storm islands mostly get the storm crossing 
+ok   rest stops, meadows and the castle never get these three 
+data {"frames": 15498, "picks": {"pc": {"jaClimb": 386, "forest": 11, "bridge": 3}, "ps": {"jaSnow": 328, "bridge": 72}, "pt": {"jaStorm": 324, "bridge": 76}}}

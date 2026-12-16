@@ -1,0 +1,13 @@
+FAIL bridge to snow (raster): a journey frame costs at most 1.3 play frames (median ratio 1.532) {"play": 0.799, "journey": 1.196, "median_ratio": 1.532}
+ok   bridge to snow (calls): a journey frame costs at most 1.3 play frames (median ratio 1.15) 
+FAIL bridge to highsky (raster): a journey frame costs at most 1.3 play frames (median ratio 1.881) {"play": 0.587, "journey": 1.098, "median_ratio": 1.881}
+FAIL bridge to highsky (calls): a journey frame costs at most 1.3 play frames (median ratio 1.778) {"play": 0.102, "journey": 0.177, "median_ratio": 1.778}
+FAIL bridge to grave (raster): a journey frame costs at most 1.3 play frames (median ratio 2.213) {"play": 0.518, "journey": 1.086, "median_ratio": 2.213}
+ok   bridge to grave (calls): a journey frame costs at most 1.3 play frames (median ratio 1.125) 
+FAIL forest to autumn (raster): a journey frame costs at most 1.3 play frames (median ratio 2.056) {"play": 0.554, "journey": 1.119, "median_ratio": 2.056}
+ok   forest to autumn (calls): a journey frame costs at most 1.3 play frames (median ratio 1) 
+FAIL forest to night (raster): a journey frame costs at most 1.3 play frames (median ratio 1.983) {"play": 0.596, "journey": 1.15, "median_ratio": 1.983}
+ok   forest to night (calls): a journey frame costs at most 1.3 play frames (median ratio 1.105) 
+FAIL castle to castle (raster): a journey frame costs at most 1.3 play frames (median ratio 1.765) {"play": 0.786, "journey": 1.435, "median_ratio": 1.765}
+ok   castle to castle (calls): a journey frame costs at most 1.3 play frames (median ratio 1.107) 
+data {"bridge/snow raster": {"play": 0.799, "journey": 1.196, "median_ratio": 1.532}, "bridge/snow calls": {"play": 0.191, "journey": 0.21, "median_ratio": 1.15}, "bridge/highsky raster": {"play": 0.587, "journey": 1.098, "median_ratio": 1.881}, "bridge/highsky calls": {"play": 0.102, "journey": 0.177, "median_ratio": 1.778}, "bridge/grave raster": {"play": 0.518, "journey": 1.086, "median_ratio": 2.213}, "bridge/grave calls": {"play": 0.17, "journey": 0.185, "median_ratio": 1.125}, "forest/autumn raster": {"play": 0.554, "journey": 1.119, "median_ratio": 2.056}, "forest/autumn calls": {"play": 0.148, "journey": 0.154, "median_ratio": 1}, "forest/night raster": {"play": 0.596, "journey": 1.15, "median_ratio": 1.983}, "forest/night calls": {"play": 0.179, "journey": 0.188, "median_ratio": 1.105}, "castle/castle raster": {"play": 0.786, "journey": 1.435, "median_ratio": 1.765}, "castle/castle calls": {"play": 0.199, "journey": 0.228, "median_ratio": 1.107}}

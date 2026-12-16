@@ -1,0 +1,5 @@
+scBlood(c,lx,y1-12,6,td*60)}],
+  [3.5,3.68,u=>hero(lx,y1+20-10*Math.sin(PI*u),
+=====>
+scBlood(c,lx,ly-12,6,td*60)}],
+  [3.5,3.68,u=>hero(lx,ly+20-10*Math.sin(PI*u),

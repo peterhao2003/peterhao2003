@@ -1,0 +1,3 @@
+ex=Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd)
+=====>
+ex=psLand(Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd),X,sd,nd,c.top+c.h-2,Yb)

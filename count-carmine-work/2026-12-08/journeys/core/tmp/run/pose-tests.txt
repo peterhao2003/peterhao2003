@@ -1,0 +1,11 @@
+ok   every hand stays within reach (16.41) in every pose of the test scene, all weapons and races 
+ok   hands never jump more than 6 px in a frame on the wall, also from the climb into the mantle 
+ok   legs turn less than .35 rad in a frame on the wall (no snap into the mantle: before the fix the knees jumped 1.1 rad there; the quickest move now is the knee coming up in the mantle) 
+ok   the weapon is away in the last 60 px before the wall (no blade through the rock) 
+ok   a goblin on the wall folds its front ear (P.ear goes to 1) and it is back to 0 after the journey 
+ok   sheathing on the walk to the wall goes from 0 to 1 and never back 
+ok   a custom pose with a hand far out of reach is pulled back to 16.4 from the shoulder 
+ok   a scene whose ground line gives NaN falls back to the walk and the hero arrives 
+ok   a scene whose x1 is not a number falls back to the walk and the hero arrives 
+ok   ... and each of those errors went to __jerr 
+ok   a custom path that turns NaN ends the journey and the hero arrives 

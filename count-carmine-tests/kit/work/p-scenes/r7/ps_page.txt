@@ -1,0 +1,121 @@
+ok   60 fps, hero at 470: the Count's execution plays and he blinks behind the hero 
+ok   60 fps, hero at 300: the Count's execution plays and he blinks behind the hero 
+ok   120 fps, hero at 470: the Count's execution plays and he blinks behind the hero 
+ok   120 fps, hero at 300: the Count's execution plays and he blinks behind the hero 
+ok   240 fps, hero at 470: the Count's execution plays and he blinks behind the hero 
+ok   240 fps, hero at 300: the Count's execution plays and he blinks behind the hero 
+ok   60 fps ground end: the Count ends standing on the floor under the hero 
+ok   60 fps ground end: the body lies on a floor 
+ok   60 fps ground end: nothing left behind 
+ok   60 fps ground enter: the Count ends standing on the floor under the hero 
+ok   60 fps ground enter: the body lies on a floor 
+ok   60 fps ground enter: nothing left behind 
+ok   60 fps air end: the Count ends standing on the floor under the hero 
+ok   60 fps air end: the body lies on a floor 
+ok   60 fps air end: nothing left behind 
+ok   60 fps air enter: the Count ends standing on the floor under the hero 
+ok   60 fps air enter: the body lies on a floor 
+ok   60 fps air enter: nothing left behind 
+ok   60 fps plat end: the Count ends standing on the floor under the hero 
+ok   60 fps plat end: the body lies on a floor 
+ok   60 fps plat end: nothing left behind 
+ok   60 fps plat enter: the Count ends standing on the floor under the hero 
+ok   60 fps plat enter: the body lies on a floor 
+ok   60 fps plat enter: nothing left behind 
+ok   60 fps wallL end: the Count ends standing on the floor under the hero 
+ok   60 fps wallL end: the body lies on a floor 
+ok   60 fps wallL end: nothing left behind 
+ok   60 fps wallL enter: the Count ends standing on the floor under the hero 
+ok   60 fps wallL enter: the body lies on a floor 
+ok   60 fps wallL enter: nothing left behind 
+ok   60 fps wallR end: the Count ends standing on the floor under the hero 
+ok   60 fps wallR end: the body lies on a floor 
+ok   60 fps wallR end: nothing left behind 
+ok   60 fps wallR enter: the Count ends standing on the floor under the hero 
+ok   60 fps wallR enter: the body lies on a floor 
+ok   60 fps wallR enter: nothing left behind 
+ok   240 fps ground end: the Count ends standing on the floor under the hero 
+ok   240 fps ground end: the body lies on a floor 
+ok   240 fps ground end: nothing left behind 
+ok   240 fps ground enter: the Count ends standing on the floor under the hero 
+ok   240 fps ground enter: the body lies on a floor 
+ok   240 fps ground enter: nothing left behind 
+ok   240 fps air end: the Count ends standing on the floor under the hero 
+ok   240 fps air end: the body lies on a floor 
+ok   240 fps air end: nothing left behind 
+ok   240 fps air enter: the Count ends standing on the floor under the hero 
+ok   240 fps air enter: the body lies on a floor 
+ok   240 fps air enter: nothing left behind 
+ok   240 fps plat end: the Count ends standing on the floor under the hero 
+ok   240 fps plat end: the body lies on a floor 
+ok   240 fps plat end: nothing left behind 
+ok   240 fps plat enter: the Count ends standing on the floor under the hero 
+ok   240 fps plat enter: the body lies on a floor 
+ok   240 fps plat enter: nothing left behind 
+ok   240 fps wallL end: the Count ends standing on the floor under the hero 
+ok   240 fps wallL end: the body lies on a floor 
+ok   240 fps wallL end: nothing left behind 
+ok   240 fps wallL enter: the Count ends standing on the floor under the hero 
+ok   240 fps wallL enter: the body lies on a floor 
+ok   240 fps wallL enter: nothing left behind 
+ok   240 fps wallR end: the Count ends standing on the floor under the hero 
+ok   240 fps wallR end: the body lies on a floor 
+ok   240 fps wallR end: nothing left behind 
+ok   240 fps wallR enter: the Count ends standing on the floor under the hero 
+ok   240 fps wallR enter: the body lies on a floor 
+ok   240 fps wallR enter: nothing left behind 
+ok   60 fps golem ground end: the execution plays and the body lies on a floor 
+ok   60 fps golem ground end: the boss stands still on the floor (no afterimages) 
+ok   60 fps golem ground enter: the execution plays and the body lies on a floor 
+ok   60 fps golem ground enter: the boss stands still on the floor (no afterimages) 
+ok   60 fps golem air end: the execution plays and the body lies on a floor 
+ok   60 fps golem air end: the boss stands still on the floor (no afterimages) 
+ok   60 fps golem air enter: the execution plays and the body lies on a floor 
+ok   60 fps golem air enter: the boss stands still on the floor (no afterimages) 
+ok   60 fps golem wallL end: the execution plays and the body lies on a floor 
+ok   60 fps golem wallL end: the boss stands still on the floor (no afterimages) 
+ok   60 fps golem wallL enter: the execution plays and the body lies on a floor 
+ok   60 fps golem wallL enter: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem ground end: the execution plays and the body lies on a floor 
+ok   240 fps golem ground end: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem ground enter: the execution plays and the body lies on a floor 
+ok   240 fps golem ground enter: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem air end: the execution plays and the body lies on a floor 
+ok   240 fps golem air end: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem air enter: the execution plays and the body lies on a floor 
+ok   240 fps golem air enter: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem wallL end: the execution plays and the body lies on a floor 
+ok   240 fps golem wallL end: the boss stands still on the floor (no afterimages) 
+ok   240 fps golem wallL enter: the execution plays and the body lies on a floor 
+ok   240 fps golem wallL enter: the boss stands still on the floor (no afterimages) 
+ok   60 fps sword finisher air end: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher air: the hero kneels on a floor in the still beat 
+ok   60 fps sword finisher air end: the hero ends on a floor and the boss is down 
+ok   60 fps sword finisher air enter: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher air enter: the hero ends on a floor and the boss is down 
+ok   60 fps sword finisher plat end: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher plat: the hero kneels on a floor in the still beat 
+ok   60 fps sword finisher plat end: the hero ends on a floor and the boss is down 
+ok   60 fps sword finisher plat enter: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher plat enter: the hero ends on a floor and the boss is down 
+ok   60 fps sword finisher ground end: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher ground: the hero kneels on a floor in the still beat 
+ok   60 fps sword finisher ground end: the hero ends on a floor and the boss is down 
+ok   60 fps sword finisher ground enter: it plays, its floor is the one under the boss 
+ok   60 fps sword finisher ground enter: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher air end: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher air: the hero kneels on a floor in the still beat 
+ok   240 fps sword finisher air end: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher air enter: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher air enter: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher plat end: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher plat: the hero kneels on a floor in the still beat 
+ok   240 fps sword finisher plat end: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher plat enter: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher plat enter: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher ground end: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher ground: the hero kneels on a floor in the still beat 
+ok   240 fps sword finisher ground end: the hero ends on a floor and the boss is down 
+ok   240 fps sword finisher ground enter: it plays, its floor is the one under the boss 
+ok   240 fps sword finisher ground enter: the hero ends on a floor and the boss is down 
+data {"ok": 1}

@@ -1,0 +1,19 @@
+ok   warlord: no stun lock and no idle boss (longest run of hits 2/1, longest wait for a move 3.24/3.88 s, idle 17.61/19.36%) 
+ok   warlord: the ledge jumper takes 1471.67%/min, at least twice the 182%/min of 1.4.1 
+ok   warlord: the grounded hero (parry, block, dash) takes 71.67%/min, under a third of the jumper's 
+ok   archmage: no stun lock and no idle boss (longest run of hits 1/1, longest wait for a move 3.22/3.17 s, idle 20.94/31.75%) 
+ok   archmage: the ledge jumper takes 1120.44%/min, at least twice the 186%/min of 1.4.1 
+ok   archmage: the grounded hero (parry, block, dash) takes 159.39%/min, under a third of the jumper's 
+ok   golem: no stun lock and no idle boss (longest run of hits 2/1, longest wait for a move 4.54/4.49 s, idle 16.91/22.44%) 
+ok   golem: the ledge jumper takes 770%/min, at least twice the 287%/min of 1.4.1 
+ok   golem: the grounded hero (parry, block, dash) takes 43.33%/min, under a third of the jumper's 
+ok   necro: no stun lock and no idle boss (longest run of hits 2/1, longest wait for a move 3.02/3.05 s, idle 21.26/32.47%) 
+ok   necro: the ledge jumper takes 1127.73%/min, at least twice the 288%/min of 1.4.1 
+ok   necro: the grounded hero (parry, block, dash) takes 36.68%/min, under a third of the jumper's 
+ok   duelist: no stun lock and no idle boss (longest run of hits 2/1, longest wait for a move 3.46/3.68 s, idle 11.9/17.16%) 
+ok   duelist: the ledge jumper takes 1175.73%/min, at least twice the 240%/min of 1.4.1 
+ok   duelist: the grounded hero (parry, block, dash) takes 85.9%/min, under a third of the jumper's 
+ok   champion: no stun lock and no idle boss (longest run of hits 2/1, longest wait for a move 3.77/3.9 s, idle 14.02/16.9%) 
+ok   champion: the ledge jumper takes 1030%/min, at least twice the 158%/min of 1.4.1 
+ok   champion: the grounded hero (parry, block, dash) takes 163.16%/min, under a third of the jumper's 
+data {"res": {"warlord": {"jumper": {"dpm": 1471.67, "idle": 17.61, "gap": 3.24, "run": 2}, "grounded": {"dpm": 71.67, "idle": 19.36, "gap": 3.88, "run": 1}, "live": 182, "ratio": 8.09}, "archmage": {"jumper": {"dpm": 1120.44, "idle": 20.94, "gap": 3.22, "run": 1}, "grounded": {"dpm": 159.39, "idle": 31.75, "gap": 3.17, "run": 1}, "live": 186, "ratio": 6.02}, "golem": {"jumper": {"dpm": 770, "idle": 16.91, "gap": 4.54, "run": 2}, "grounded": {"dpm": 43.33, "idle": 22.44, "gap": 4.49, "run": 1}, "live": 287, "ratio": 2.68}, "necro": {"jumper": {"dpm": 1127.73, "idle": 21.26, "gap": 3.02, "run": 2}, "grounded": {"dpm": 36.68, "idle": 32.47, "gap": 3.05, "run": 1}, "live": 288, "ratio": 3.92}, "duelist": {"jumper": {"dpm": 1175.73, "idle": 11.9, "gap": 3.46, "run": 2}, "grounded": {"dpm": 85.9, "idle": 17.16, "gap": 3.68, "run": 1}, "live": 240, "ratio": 4.9}, "champion": {"jumper": {"dpm": 1030, "idle": 14.02, "gap": 3.77, "run": 2}, "grounded": {"dpm": 163.16, "idle": 16.9, "gap": 3.9, "run": 1}, "live": 158, "ratio": 6.52}}}

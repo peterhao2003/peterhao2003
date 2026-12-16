@@ -1,0 +1,2 @@
+(function(){const out={steps:[],data:{}};function finish(){const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;for(const t of ['warlord','archmage','golem','necro','duelist','champion']){localStorage.clear();readSave(1);cleanSave();startPlay();cut=null;const s=+Object.keys(MINI).find(k=>MINI[k]===t);setupStage(s);const o=enemies.find(e=>e.mini);const c=scCtx(o);out.data[t]={sc:o.sc,h:c.h,hw:c.hw}}}catch(e){out.data.err=String(e)}finish()})();

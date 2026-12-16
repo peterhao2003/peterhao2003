@@ -1,0 +1,3 @@
+[0,.4,u=>{st.ba=1-ease(u);hero(h0,hy,{
+=====>
+[0,.4,u=>{st.ba=1-ease(u);hero(lerp(h0,hx,ease(u)),hy,{

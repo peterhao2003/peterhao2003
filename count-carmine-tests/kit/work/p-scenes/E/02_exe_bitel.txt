@@ -1,0 +1,3 @@
+[3.0,()=>{sfx('exe_throw',{x:hx});st.lean=.3;
+=====>
+[3.0,()=>{sfx('exe_throw',{x:hx});st.lean=.3;B.y=by;

@@ -1,0 +1,306 @@
+[
+ {
+  "old_text": "  [.4,.6,u=>{if(u<.05){B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],",
+  "new_text": "  [.4,()=>{B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}],   /* he blinks behind the hero (once, whatever the frame rate) */\n  [.4,.6,u=>{st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],"
+ },
+ {
+  "old_text": "EXE.count=c=>{\n const hx=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=hx<WW/2?1:-1,bx=clamp(hx-td*15,24,WW-24),by=y1-46,f0=P.f;\n const lx=clamp(hx+td*270,50,WW-50),kx=clamp(lx+td*46,40,WW-40),ko={rot:-PI/2,y:20,limp:1,shut:1,pal:1,nb:1,f:td};",
+  "new_text": "EXE.count=c=>{\n /* h0: where the hero fell; hx: where he holds them (off the walls), bx: he stands 24 behind them (his face at the nape of their neck, his head drawn over it); ly: the floor where the body lands */\n const h0=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=h0<WW/2?1:-1,hx=clamp(h0,50,WW-50),bx=hx-td*24,by=y1-34,f0=P.f;\n const lx=clamp(hx+td*270,50,WW-50),ly=scFloor(lx,y1),kx0=clamp(lx+td*46,40,WW-40),kx=scFloor(kx0,ly)===ly?kx0:lx,ko={rot:-PI/2,y:20+ly-hy,limp:1,shut:1,pal:1,nb:1,f:td};"
+ },
+ {
+  "old_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0};let hp={x:hx,y:hy},tp=0,gt=0,rt=0;\n const neck=()=>({x:hp.x+td*1.6,y:hp.y-42}),",
+  "new_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0};let hp={x:h0,y:hy},tp=0,gt=0,rt=0;\n const neck=()=>({x:hp.x-td*3,y:hp.y-44}),"
+ },
+ {
+  "old_text": "  [0,.4,u=>{st.ba=1-ease(u);hero(hx,hy,{f:f0,",
+  "new_text": "  [0,.4,u=>{st.ba=1-ease(u);hero(h0,hy,{f:f0,"
+ },
+ {
+  "old_text": "  [.6,.95,u=>{const e=eOut(u);B.y=by-8*e;hero(hx-td*3*e,lerp(hy,y1-30,e),",
+  "new_text": "  [.6,.95,u=>{const e=eOut(u);B.y=by-2*e;hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),"
+ },
+ {
+  "old_text": "  [.95,1.12,u=>{st.lean=.42*ease(u);hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,lean:-.12,",
+  "new_text": "  [.95,1.12,u=>{const e=ease(u);st.lean=.4*e;st.hd=1;hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,rot:.25*e,lean:lerp(-.12,.25,e),"
+ },
+ {
+  "old_text": "const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-8+Math.sin(T*3)*1.5;",
+  "new_text": "const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;"
+ },
+ {
+  "old_text": "lean:-.12+.1*pa,limp:lerp(.3,1,clamp(u*1.7,0,1))",
+  "new_text": "rot:.25,lean:.25+.1*pa,limp:lerp(.3,1,clamp(u*1.7,0,1))"
+ },
+ {
+  "old_text": "if(SCN.t-rt>.45){rt=SCN.t;ring(B.x,B.y-20,70+50*u,'#ff2846');halo(B.x,B.y-20,40,'#ff2846',.8)}",
+  "new_text": "if(SCN.t-rt>.45){rt=SCN.t;ring(B.x-td*6,B.y-22,40+24*u,'#ff2846')}"
+ },
+ {
+  "old_text": "sy=hp.y-8-rnd()*40,side=",
+  "new_text": "sy=hp.y-18-rnd()*28,side="
+ },
+ {
+  "old_text": "st.lean=lerp(.42,-.3,e);st.aura*=.96;",
+  "new_text": "st.lean=lerp(.4,-.3,e);st.aura=Math.min(st.aura,1-e);st.hd=u<.35?1:0;"
+ },
+ {
+  "old_text": "   hero(hx-td*(3+14*e),y1-30-30*e,{f:td,rot:-.7*e,",
+  "new_text": "   hero(hx-td*(3+14*e),y1-30-30*e,{f:td,rot:lerp(.25,-.7,e),"
+ },
+ {
+  "old_text": "[3.0,()=>{sfx('exe_throw',{x:hx});st.lean=.3;",
+  "new_text": "[3.0,()=>{sfx('exe_throw',{x:hx});st.lean=.3;B.y=by;"
+ },
+ {
+  "old_text": "  [3.0,3.5,u=>{const x=lerp(hx-td*17,lx,u),y=lerp(y1-60,y1,u)-110*4*u*(1-u),r=lerp(-.7,-PI/2-TAU,u);\n   hero(x,y+20*clamp((u-.75)/.25,0,1),{f:td,rot:r,limp:1,pal:1,shut:1,ang:1.45,air:1});st.lean*=.95;",
+  "new_text": "  [3.0,3.5,u=>{const x=lerp(hx-td*17,lx,u),y=lerp(y1-60,ly,u)-110*4*u*(1-u),r=lerp(-.7,-PI/2-TAU,u);\n   hero(x,y+20*clamp((u-.75)/.25,0,1),{f:td,rot:r,limp:1,pal:1,shut:1,ang:1.45,air:1});"
+ },
+ {
+  "old_text": "[3.5,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,16);debris(lx,y1,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:y1-6,",
+  "new_text": "[3.5,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,16);debris(lx,ly,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:ly-6,"
+ },
+ {
+  "old_text": "scBlood(c,lx,y1-12,6,td*60)}],\n  [3.5,3.68,u=>hero(lx,y1+20-10*Math.sin(PI*u),",
+  "new_text": "scBlood(c,lx,ly-12,6,td*60)}],\n  [3.5,3.68,u=>hero(lx,ly+20-10*Math.sin(PI*u),"
+ },
+ {
+  "old_text": "const x=lerp(lx,kx,eOut(u));hero(x,y1+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&rnd()<.5)scPart(c,{k:'dust',x:x-td*14,y:y1-4,",
+  "new_text": "const x=lerp(lx,kx,eOut(u));hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&SCN.t-gt>.03){gt=SCN.t;scPart(c,{k:'dust',x:x-td*14,y:ly-4,"
+ },
+ {
+  "old_text": "vx:-td*30,vy:-15,s:8,c:'#b8ae9c',l:.7})}],",
+  "new_text": "vx:-td*30,vy:-15,s:8,c:'#b8ae9c',l:.7})}}],"
+ },
+ {
+  "old_text": "    g.translate(B.x,B.y+34);g.rotate(B.f*st.bow);g.translate(-B.x,-(B.y+34));g.translate(B.x,B.y-20);g.rotate(B.f*st.lean);g.translate(-B.x,-(B.y-20));\n    drawB();g.restore()}",
+  "new_text": "    lean();drawB();g.restore()}"
+ },
+ {
+  "old_text": " return{d:4.8,beats,ko,kx,",
+  "new_text": " /* his bow about his feet and his lean towards the neck about his chest */\n const lean=()=>{g.translate(B.x,B.y+34);g.rotate(B.f*st.bow);g.translate(-B.x,-(B.y+34));g.translate(B.x,B.y-20);g.rotate(B.f*st.lean);g.translate(-B.x,-(B.y-20))};\n return{d:4.8,beats,ko,kx,"
+ },
+ {
+  "old_text": "   if(st.arm>0&&st.ba>0){const a=td*st.lean,sx=B.x+td*7*Math.cos(a)-(-30+20)*Math.sin(a)*0,sy=B.y-30,",
+  "new_text": "   /* while he bites, his head again over the hero's neck (the rest of him stays behind them) */\n   if(st.hd&&st.ba>0){g.save();g.globalAlpha*=st.ba;lean();g.beginPath();g.arc(B.x+B.f*2,B.y-44,12,0,TAU);g.clip();drawB();g.restore()}\n   if(st.arm>0&&st.ba>0){const L=st.lean,sx=B.x+td*(7*Math.cos(L)+10*Math.sin(L)),sy=B.y-20+7*Math.sin(L)-10*Math.cos(L),"
+ },
+ {
+  "old_text": "ko={rot:-PI/2,y:20+ly-hy,limp:1,shut:1,pal:1,nb:1,f:td};",
+  "new_text": "ko={rot:-PI/2,y:20+ly-hy,limp:1,shut:1,pal:1,nb:1,f:td,nw:1};"
+ },
+ {
+  "old_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0};",
+  "new_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null};"
+ },
+ {
+  "old_text": " const kick=(k)=>",
+  "new_text": " /* the weapon's angle, kept so that its tip stays above the floor when the hand is h above it and the body turns it x further (rot and lean); h measured from the films (wl: the weapon's length, as drawP draws it) */\n const wl=c.w===1||c.w===6?100:c.w===4?30:c.w===5?64:c.w===3||c.w==='fists'?0:55,cap=(a,h,x)=>wl?Math.min(a,Math.asin(clamp((h-4)/wl,0,1))-(x||0)):a;\n const kick=(k)=>"
+ },
+ {
+  "old_text": "hero(h0,hy,{f:f0,ang:lerp(-.3,1.1,ease(u)),",
+  "new_text": "hero(h0,hy,{f:f0,ang:cap(lerp(-.3,1.1,ease(u)),y1-hy+18),"
+ },
+ {
+  "old_text": "hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),{f:td,ang:.9+Math.sin(T*16)*.5,",
+  "new_text": "hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),{f:td,ang:cap(.9+Math.sin(T*16)*.5,y1-lerp(hy,y1-30,e)+12),"
+ },
+ {
+  "old_text": "hero(hx-td*3,y1-30,{f:td,ang:.9+Math.sin(T*16)*.5,rot:.25*e,",
+  "new_text": "hero(hx-td*3,y1-30,{f:td,ang:cap(.9+Math.sin(T*16)*.5,40,.5*e),rot:.25*e,"
+ },
+ {
+  "old_text": "const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;\n   hero(hx-td*3,y1-30,{f:td,ang:lerp(.9+Math.sin(T*16)*.5*k,1.45,clamp(u*1.6,0,1)),",
+  "new_text": "const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;\n   /* the limp hand lets the weapon go: it falls and clatters on the floor */\n   if(u>.3&&!st.wd&&c.w!=='fists'&&PZ){const a=PZ.ang;st.wd={x:hp.x+td*9,y:hp.y-19,y0:hp.y-19,a0:a,a,vy:0,on:0}}\n   hero(hx-td*3,y1-30,{f:td,ang:cap(lerp(.9+Math.sin(T*16)*.5*k,1.45,clamp(u*1.6,0,1)),40,.55),"
+ },
+ {
+  "old_text": "legs:kick(k),back:u<.55?[-1,-44]:undefined,pal:pa,shut:u>.72?1:0});",
+  "new_text": "legs:kick(k),back:u<.55?[-1,-44]:undefined,pal:pa,shut:u>.72?1:0,nw:st.wd?1:0});"
+ },
+ {
+  "old_text": "rot:lerp(.25,-.7,e),limp:1,pal:1,shut:1,ang:1.45})",
+  "new_text": "rot:lerp(.25,-.7,e),limp:1,pal:1,shut:1,ang:1.45,nw:1})"
+ },
+ {
+  "old_text": "{f:td,rot:r,limp:1,pal:1,shut:1,ang:1.45,air:1}",
+  "new_text": "{f:td,rot:r,limp:1,pal:1,shut:1,ang:1.45,air:1,nw:1}"
+ },
+ {
+  "old_text": "rot:-PI/2-.18*Math.sin(PI*u),limp:1,pal:1,shut:1,ang:1.45}",
+  "new_text": "rot:-PI/2-.18*Math.sin(PI*u),limp:1,pal:1,shut:1,ang:1.45,nw:1}"
+ },
+ {
+  "old_text": "hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});",
+  "new_text": "hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45,nw:1});"
+ },
+ {
+  "old_text": "  last(){B.x=bx;B.y=by;B.f=td},\n  tick(dt){scTick(c,dt)},\n  bk(){\n   if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(hx-td*2,y1+1,4+16*st.pool,1.5+2.5*st.pool,0,0,TAU);g.fill()}",
+  "new_text": "  last(){B.x=bx;B.y=by;B.f=td},\n  tick(dt){scTick(c,dt);const w=st.wd;   /* the dropped weapon falls, tips over flat and bounces once or twice (a bow lies on its side) */\n   if(w&&!w.on){w.vy+=900*dt;w.y+=w.vy*dt;const fl=y1-(c.w===3?6:3),lie=c.w===3?PI/2:0;w.a=lerp(w.a0,lie,clamp((w.y-w.y0)/(fl-w.y0),0,1));\n    if(w.y>=fl){w.y=fl;w.a=lie;if(!w.hit){w.hit=1;sfx('ps_exe_drop',{x:w.x})}if(w.vy>140)w.vy*=-.28;else w.on=1}}},\n  bk(){\n   if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(hx-td*2,y1+1,4+16*st.pool,1.5+2.5*st.pool,0,0,TAU);g.fill()}\n   if(st.wd){const w=st.wd;g.save();g.translate(w.x,w.y);g.scale(td,1);weapon2(0,0,w.a,c.w,0,P.dg,(P.en&&P.en[c.w])|0);g.restore()}"
+ },
+ {
+  "old_text": "return{x0:X+sk*R*ca,y0:fy(l.y+sk*R*sa),x1:X-sk*R*ca,y1:fy(l.y-sk*R*sa),f:-sk}});",
+  "new_text": "const y1=fy(l.y-sk*R*sa);return{x0:X+sk*R*ca,y0:fy(l.y+sk*R*sa),x1:X-sk*R*ca,y1,f:-sk,ae:lerp(.15,1.25,clamp((Yb-y1)/40,0,1))}});   /* ae: the blade's angle at the end of the cut, low enough that it never goes through the floor */"
+ },
+ {
+  "old_text": "beats.push([t0,t0+TS,u=>dash(p.x0,p.y0,p.x1,p.y1,u,p.f,lerp(-2.4,1.25,eOut(Math.min(1,u*1.25))))],",
+  "new_text": "beats.push([t0,t0+TS,u=>dash(p.x0,p.y0,p.x1,p.y1,u,p.f,lerp(-2.4,p.ae,eOut(Math.min(1,u*1.25))))],"
+ },
+ {
+  "old_text": "scHero(p.x1,p.y1,{f:p.f,ang:1.25-.1*u,lean:.3,",
+  "new_text": "scHero(p.x1,p.y1,{f:p.f,ang:p.ae-.1*u,lean:.3,"
+ },
+ {
+  "old_text": "beats.push([t1,t1+.2,u=>scHero(ex,lerp(PT[3].y1,Yb,ease(u)),{f:PT[3].f,ang:1.05,lean:.36,legs:[-1.05,1.45,.95,1.55]})],",
+  "new_text": "beats.push([t1,t1+.2,u=>scHero(ex,lerp(PT[3].y1,Yb,ease(u)),{f:PT[3].f,ang:lerp(PT[3].ae-.1,.12,ease(u)),lean:.36,legs:[-1.05,1.45,.95,1.55]})],"
+ },
+ {
+  "old_text": "[t1+.2,2.05,u=>{scHero(ex,Yb,{f:PT[3].f,ang:1.05+.03*u,lean:.36,",
+  "new_text": "[t1+.2,2.05,u=>{scHero(ex,Yb,{f:PT[3].f,ang:.12+.03*u,lean:.36,"
+ },
+ {
+  "old_text": "[2.1,2.3,u=>scHero(ex,Yb,{f:PT[3].f,ang:lerp(1.08,.25,eOut(u)),",
+  "new_text": "[2.1,2.3,u=>scHero(ex,Yb,{f:PT[3].f,ang:lerp(.15,.25,eOut(u)),"
+ },
+ {
+  "old_text": " const ex=clamp(PT[3].x1,30,WW-30),T0=.32,",
+  "new_text": " /* ex: where the hero lands after the last cut, back to the boss (fe: facing away from it). Against a wall the cuts are short: the hero then lands\n    clear of the boss, on the side with room, instead of on top of it */\n const e0=clamp(PT[3].x1,30,WW-30),nd=c.hw+26,sd=e0>=X?1:-1,ex=Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd),fe=ex>=X?1:-1,T0=.32,"
+ },
+ {
+  "old_text": "beats.push([t1,t1+.2,u=>scHero(ex,lerp(PT[3].y1,Yb,ease(u)),{f:PT[3].f,",
+  "new_text": "beats.push([t1,t1+.2,u=>scHero(lerp(PT[3].x1,ex,ease(u)),lerp(PT[3].y1,Yb,ease(u)),{f:fe,"
+ },
+ {
+  "old_text": "[t1+.2,2.05,u=>{scHero(ex,Yb,{f:PT[3].f,",
+  "new_text": "[t1+.2,2.05,u=>{scHero(ex,Yb,{f:fe,"
+ },
+ {
+  "old_text": "[2.1,2.3,u=>scHero(ex,Yb,{f:PT[3].f,",
+  "new_text": "[2.1,2.3,u=>scHero(ex,Yb,{f:fe,"
+ },
+ {
+  "old_text": "[2.4,2.85,u=>{const e=ease(u);scHero(ex,Yb,{f:PT[3].f,",
+  "new_text": "[2.4,2.85,u=>{const e=ease(u);scHero(ex,Yb,{f:fe,"
+ },
+ {
+  "old_text": "[2.85,3.15,u=>scHero(ex,Yb,{f:PT[3].f,",
+  "new_text": "[2.85,3.15,u=>scHero(ex,Yb,{f:fe,"
+ },
+ {
+  "old_text": "sd=o.x>=hx?1:-1,bx=clamp(hx+sd*(c.hw+22),30,WW-30),kd=-sd,kx=clamp(hx+kd*48,24,WW-24),f=sd,ox=o.x;\n const ko={rot:-PI/2,y:20,limp:1,shut:1,pal:.35,nb:1,f};let hit=-1,tp={x:hx,y:hy};\n const kneel=(u,o2)=>Object.assign({f,ang:lerp(-.3,1.35,ease(u)),",
+  "new_text": "sd=o.x>=hx?1:-1,bx=clamp(hx+sd*(c.hw+22),30,WW-30),kd=-sd,kx0=clamp(hx+kd*48,24,WW-24),kx=scFloor(kx0,y1)===y1?kx0:hx,f=sd,ox=o.x;\n /* ko.y: the body lies on the floor y1 even when the hero died in the air (P.y stays where they fell); kx: thrown back only along the same floor */\n const ko={rot:-PI/2,y:20+y1-hy,limp:1,shut:1,pal:.35,nb:1,f};let hit=-1,tp={x:hx,y:hy},px=ox;\n /* kneeling, the weapon is held low enough that its tip stays above the floor (lengths as drawP draws them) */\n const wl=c.w===1||c.w===6?100:c.w===4?30:c.w===5?64:c.w===3||c.w==='fists'?0:55,amax=wl?Math.asin(18/wl)-.28:9;\n const kneel=(u,o2)=>Object.assign({f,ang:Math.min(lerp(-.3,1.35,ease(u)),amax),"
+ },
+ {
+  "old_text": "  last(){o.inv=0;o.x=bx;o.y=y1;o.f=-sd;o.s='idle';o.af=0},\n  tick(dt){scTick(c,dt)},",
+  "new_text": "  last(){o.inv=0;o.x=bx;o.y=y1;o.f=-sd;o.s='idle';o.af=0;o.px=bx;o.hx=null},\n  /* the boss's step history as its own AI keeps it (drawE draws its stride and afterimages from it): it rushes in with afterimages, then stands */\n  tick(dt){scTick(c,dt);o.px=px;px=o.x;o.ha=(o.ha||0)+dt;if(o.ha>=1/60){o.ha%=1/60;(o.hx||(o.hx=[])).push(o.x,o.y);if(o.hx.length>8)o.hx.splice(0,2)}},"
+ },
+ {
+  "old_text": "{f,rot:-PI/2*ease(Math.min(1,u*1.2)),limp:1,pal:.2,ang:1.4,air:u<.9?1:0}",
+  "new_text": "{f,rot:-PI/2*ease(Math.min(1,u*1.2)),limp:1,pal:.2,ang:lerp(Math.min(1.4,amax+.28),1.4,ease(Math.min(1,u*1.2))),air:u<.9?1:0}"
+ },
+ {
+  "old_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null}",
+  "new_text": "const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null,rv:1}"
+ },
+ {
+  "old_text": "B.x=bx;B.y=by;B.f=td;spark(bx",
+  "new_text": "B.x=bx;B.y=by;B.f=td;st.rv=0;spark(bx"
+ },
+ {
+  "old_text": "[2.7,3.0,u=>{const e=ease(u);st.lean=lerp(.4,-.3,e);",
+  "new_text": "[2.7,3.0,u=>{const e=ease(u);st.rv=eOut(Math.min(1,u*1.5));st.lean=lerp(.4,-.3,e);"
+ },
+ {
+  "old_text": "lean();drawB();g.restore()}",
+  "new_text": "lean();\n    /* while he holds the hero in front of him his blade (held level, 60 long) is hidden behind their body: drawn, it came out through their far side. Only the hilt shows; it slides back out as he swings them up */\n    if(st.rv<1){const x0=18+64*st.rv;g.beginPath();g.rect(B.x-300,B.y-300,600,600);g.rect(B.f>0?B.x+x0:B.x-82,B.y-24,82-x0,12);g.clip('evenodd')}\n    drawB();g.restore()}"
+ },
+ {
+  "old_text": "hx=clamp(h0,50,WW-50)",
+  "new_text": "hx=clamp(h0,72,WW-72)"
+ },
+ {
+  "old_text": "/* h0: where the hero fell; hx: where he holds them (off the walls),",
+  "new_text": "/* h0: where the hero fell; hx: where he holds them (off the walls: 72, so that his cape, 48 behind him, stays on the screen),"
+ },
+ {
+  "old_text": "FIN[0]=c=>{",
+  "new_text": "/* ps: the first moment of FIN[0]'s coming apart: each piece slips down along the nearest cut under it. (Summing every cut above a piece, as\n   scPcsSlide does, cancels out on these crossed cuts and the boss barely moved: now the layers visibly shear apart in turn) */\nfunction psSlide(c,pcs,v){pcs.hold=1;\n for(const p of pcs){let b=null,bd=1e9;for(const l of pcs.L){const s=l.dx*(p.cy-l.y)-l.dy*(p.cx-l.x);if(s<0&&-s<bd){bd=-s;b=l}}\n  if(!b)continue;const k=b.dy>.05?1:b.dy<-.05?-1:(b.dx*c.pf>0?1:-1);p.vx+=b.dx*k*v;p.vy+=b.dy*k*v+2}}\nFIN[0]=c=>{"
+ },
+ {
+  "old_text": "pcs=scCut(c,LN);scPcsSlide(c,pcs,50/c.ps)",
+  "new_text": "pcs=scCut(c,LN);psSlide(c,pcs,80/c.ps)"
+ },
+ {
+  "old_text": "FIN[0]=c=>{",
+  "new_text": "/* ps: how far the boss's picture reaches out on side s (x of its farthest opaque pixel: a held-out blade, an axe), so that FIN[0]'s hero lands clear of it */\nfunction psReach(c,s){let r=c.hw;\n try{const p=scSnap(c),w=p.cv.width,h=p.cv.height,k=w/p.w,d=p.cv.getContext('2d').getImageData(0,0,w,h).data;let lo=w,hi=-1;\n  for(let y=0;y<h;y+=2)for(let x=0;x<w;x++)if(d[(y*w+x)*4+3]>60){if(x<lo)lo=x;if(x>hi)hi=x}\n  if(hi>=0)r=Math.max(r,(s*c.pf>0?p.ox+hi/k:-(p.ox+lo/k))*c.ps)}catch(e){}\n return r}\nFIN[0]=c=>{"
+ },
+ {
+  "old_text": "nd=c.hw+26,",
+  "new_text": "nd=Math.max(c.hw+26,psReach(c,e0>=X?1:-1)+24),"
+ },
+ {
+  "old_text": "EXE.count=c=>{",
+  "new_text": "/* ps: how each weapon the hero lets fall comes to rest on the floor: [height of the grip above the floor, angle], measured from weapon2's drawing\n   (t/m_weap.js): the sword and the rapier lie on guard and tip, the axe on its lower bit and butt, the trident on a prong and its butt spike, the bow on its string side (belly up), the daggers side by side */\nconst psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};\nEXE.count=c=>{"
+ },
+ {
+  "old_text": "const fl=y1-(c.w===3?6:3),lie=c.w===3?PI/2:0;",
+  "new_text": "const rs=psRest[c.w]||[3,0],fl=y1-rs[0],lie=rs[1];"
+ },
+ {
+  "old_text": "g.scale(td,1);weapon2(0,0,w.a,c.w,0,P.dg,(P.en&&P.en[c.w])|0);g.restore()}",
+  "new_text": "g.scale(td,1);if(c.w===4)for(let i=0;i<(P.dg===undefined?2:P.dg);i++)weapon2(i*38,0,w.a,4,0,1,(P.en&&P.en[4])|0);   /* daggers: each lies on the floor, one after the other (weapon2 stacks a pair one above the other) */\n    else weapon2(0,0,w.a,c.w,0,P.dg,(P.en&&P.en[c.w])|0);g.restore()}"
+ },
+ {
+  "old_text": "[0,.4,u=>{st.ba=1-ease(u);hero(h0,hy,{",
+  "new_text": "[0,.4,u=>{st.ba=1-ease(u);hero(lerp(h0,hx,ease(u)),hy,{"
+ },
+ {
+  "old_text": "hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e)",
+  "new_text": "hero(lerp(hx,hx-td*3,e),lerp(hy,y1-30,e)"
+ },
+ {
+  "old_text": " const s0=c.hx<c.x?-1:1,X=c.x,Yb=c.y,top=c.top,hb=c.h;",
+  "new_text": " const s0=c.hx<c.x?-1:1,X=c.x,Yb=c.y=scFloor(c.x,c.top+c.h-2),top=c.top,hb=c.h;   /* Yb: the floor under the boss (a boss cut down in mid-leap: its pieces fall to it) */"
+ },
+ {
+  "old_text": "fe=ex>=X?1:-1,T0=.32",
+  "new_text": "fe=ex>=X?1:-1,Ye=scFloor(ex,c.top+c.h-2),T0=.32"
+ },
+ {
+  "old_text": "lerp(PT[3].y1,Yb,ease(u))",
+  "new_text": "lerp(PT[3].y1,Ye,ease(u))"
+ },
+ {
+  "old_text": "[t1+.2,2.05,u=>{scHero(ex,Yb,",
+  "new_text": "[t1+.2,2.05,u=>{scHero(ex,Ye,"
+ },
+ {
+  "old_text": "[2.1,2.3,u=>scHero(ex,Yb,",
+  "new_text": "[2.1,2.3,u=>scHero(ex,Ye,"
+ },
+ {
+  "old_text": "[2.4,2.85,u=>{const e=ease(u);scHero(ex,Yb,",
+  "new_text": "[2.4,2.85,u=>{const e=ease(u);scHero(ex,Ye,"
+ },
+ {
+  "old_text": "[2.85,3.15,u=>scHero(ex,Yb,",
+  "new_text": "[2.85,3.15,u=>scHero(ex,Ye,"
+ },
+ {
+  "old_text": "go(){P.x=ex;P.y=Yb;",
+  "new_text": "go(){P.x=ex;P.y=Ye;"
+ },
+ {
+  "old_text": "FIN[0]=c=>{",
+  "new_text": "/* ps: FIN[0]'s landing x: kept on the boss's own floor yb (a boss on a platform: the hero kneels beside it, not down on the ground below) when x\n   or the other side at distance nd is on it; otherwise x as it is (the hero drops to the floor there, and the camera follows them down) */\nfunction psLand(x,X,sd,nd,y0,yb){if(scFloor(x,y0)===yb)return x;\n for(const q of [X+sd*nd,X-sd*nd])if(q>=30&&q<=WW-30&&scFloor(q,y0)===yb)return q;\n return x}\nFIN[0]=c=>{"
+ },
+ {
+  "old_text": "ex=Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd)",
+  "new_text": "ex=psLand(Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd),X,sd,nd,c.top+c.h-2,Yb)"
+ },
+ {
+  "old_text": "lerp(PT[3].y1,Ye,ease(u)),{f:fe,ang:lerp(PT[3].ae-.1,.12,ease(u)),lean:.36,",
+  "new_text": "lerp(PT[3].y1,Ye,ease(u)),{f:fe,air:u<.8&&Ye-PT[3].y1>30?1:0,ang:lerp(PT[3].ae-.1,.12,ease(u)),lean:.36,"
+ },
+ {
+  "old_text": "  [t1+.05,()=>sfx('fin_still',{x:X})],",
+  "new_text": "  [t1+.05,()=>sfx('fin_still',{x:X})],[t1,()=>{SCN.fy=Math.max(SCN.fy,Ye-110)}],   /* a hero who dropped far below the boss stays in the picture */"
+ }
+]

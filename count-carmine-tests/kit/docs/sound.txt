@@ -1,0 +1,98 @@
+SOUND: the recipe format, the first recipes as examples, and sfxDef
+(lines copied from base.html, version 1.6.0; the number before each line is its line number there)
+
+----- lines 322 to 406 -----
+322: /* ---------- SFX: the recipe of every sound. Change a number, reload the page, and press its play button in Camp > Sound to hear it.
+323:    A recipe:  name:{w:'where the game plays it', v:volume, rv:echo, vr:[pitch, volume], L:[layer, layer, ...]}
+324:      w   a few words on where the game uses it (shown in the sound list)
+325:      v   loudness of the whole sound, 1 = as written (try 0.5 for half, 1.5 for more). Optional
+326:      rv  how much of it rings on in a hall (an echo), 0 = none, 1 = a lot. Optional
+327:      vr  how much each play may differ from the last, so a sound heard often does not repeat like a machine:
+328:          [pitch in semitones, volume in percent]. Optional, [0.6, 12] when left out
+329:      L   the layers, played together. Each layer is ONE of these three kinds:
+330:          tone:'sine' (soft, pure)  'tri' (soft, a little hollow)  'square' (buzzy, old game)  'saw' (bright, brassy, growly)
+331:          noise:'white' (hiss, all pitches)  'pink' (fuller, like wind or a thud)  'brown' (deep rumble)
+332:          ring:'metal' 'bell' 'glass' 'wood' 'gong'  (a struck object: several pitches above f that fade, higher ones first)
+333:    A layer's settings (all optional):
+334:      f    pitch in Hz (cycles a second) for tone and ring. 440 is the A above middle C, 110 is deep, 2000 is shrill.
+335:           A list glides through its values evenly over the sound: f:[800,200] falls, f:[200,900,300] rises then falls
+336:      lp   low-pass: lets through only what is below this many Hz (darker, softer). A list glides, like f
+337:      hp   high-pass: lets through only what is above this many Hz (thinner, airier)
+338:      bp   band-pass: lets through only a band around this many Hz. On noise this sets what it sounds like: 300 a thud, 1500 a swish, 5000 a hiss
+339:      q    how sharp those filters are: 0.7 gentle, 2 clear, 8 whistling
+340:      a    attack: seconds to rise to full volume (0.002 a hard click, 0.1 a soft swell)
+341:      h    hold: seconds to stay at full volume before fading
+342:      d    length in seconds, from start to silence
+343:      c    fade curve: 1 fades evenly, 2.5 (when left out) falls fast then trails, 5 is a short knock
+344:      v    volume of this layer, 0 to 1 (0.5 when left out)
+345:      t    start this many seconds after the sound begins
+346:      n    play the layer this many times, s seconds apart (a rattle, an echo, a little tune)
+347:      fa   each repeat's volume x this (0.5 = every repeat half as loud, an echo)
+348:      ps   each repeat's pitch step in semitones (12 = an octave), or a list of steps for a tune: ps:[0,4,7,12] = a major chord, note by note
+349:      vib  vibrato [times a second, semitones]: the pitch wavers
+350:      trem tremolo [times a second, depth 0..1]: the volume flutters (wings, engines, crackle)
+351:      wob  [changes a second, semitones]: the pitch wanders at random (growls, moans)
+352:      fm   [ratio, amount, fade seconds]: a second tone bends this one's pitch very fast, adding metal or magic. Fade seconds make it start bright and mellow out
+353:      u    thickness: two copies of the tone, this many cents apart (10 to 30 makes a chorus)
+354:      x    grit, 0 to 1: drives the layer into distortion
+355:    Example 1, a sword swing:  swing_sword:{w:'sword swing',L:[{noise:'white',bp:[700,2600,900],q:1.6,a:.03,d:.13,c:1.5,v:.55}]}
+356:      a hiss whose band rises from 700 to 2600 Hz and falls back to 900 within 0.13 s: the whoosh of a blade passing your ear.
+357:      For a slower, heavier swing make d bigger (.25) and the band lower (bp:[400,1600,500]).
+358:    Example 2, a parry:  hero_parry:{w:'a perfect parry',rv:.25,L:[{ring:'metal',f:1240,a:.001,d:.7,v:.45},{noise:'white',hp:4000,d:.04,v:.35}]}
+359:      a bright metal ring at 1240 Hz that sounds for 0.7 s, on top of a 0.04 s spark of hiss above 4000 Hz, with a little echo.
+360:      Lower f (800) for a duller clang; a shorter d (.3) for a quick tick.
+361:    Variants: sfx('mini_roar',{k:'golem'}) plays mini_roar_golem when it exists, else mini_roar. Other code adds recipes with sfxDef({...}) */
+362: const SFX={
+363:  /* the hero */
+364:  hero_step:{w:'each footstep while running',vr:[1.5,25],L:[{noise:'pink',lp:[600,250],a:.002,d:.06,v:.45},{tone:'sine',f:[110,60],d:.045,c:3,v:.3}]},
+365:  hero_jump:{w:'a jump from the ground',L:[{noise:'pink',bp:[500,1600],q:1,a:.01,d:.13,v:.4},{tone:'tri',f:[220,360],d:.09,v:.14}]},
+366:  hero_jump_air:{w:'the double jump in the air: an airy lift',L:[{noise:'white',bp:[900,2800],q:1.5,a:.02,d:.15,c:2,v:.35},{tone:'sine',f:[420,880],d:.12,v:.12}]},
+367:  hero_land:{w:'landing from a jump or a fall',L:[{tone:'sine',f:[120,45],d:.12,c:3,v:.6},{noise:'brown',lp:[900,200],d:.1,v:.55}]},
+368:  hero_dash:{w:'the dash (C): a quick whoosh',L:[{noise:'white',bp:[400,2600,900],q:1.2,a:.02,d:.2,c:1.8,v:.55}]},
+369:  hero_dash_bat:{w:'the vampire\'s dash, as a cloud of bats',L:[{noise:'white',bp:1900,q:2,trem:[38,.9],a:.02,d:.26,c:1.5,v:.55},{tone:'sine',f:[2600,3400],vib:[25,1],t:.03,d:.12,v:.06}]},
+370:  hero_hurt:{w:'the hero is hit and loses health',L:[{tone:'sine',f:[150,55],d:.12,c:3,v:.55},{tone:'saw',f:[200,120],lp:1000,d:.14,v:.22,x:.3},{noise:'pink',lp:1400,d:.08,v:.45}]},
+371:  hero_death:{w:'the hero falls (run lost)',rv:.4,L:[{tone:'saw',f:[220,55],lp:[1400,200],u:12,a:.01,d:1.3,c:1.6,v:.45},{noise:'brown',lp:400,d:.7,v:.45},{ring:'bell',f:220,t:.1,d:1.8,v:.25}]},
+372:  hero_heal:{w:'health comes back (a heal, a potion, a boon)',rv:.3,L:[{tone:'sine',f:523,n:3,s:.07,ps:[0,4,7],a:.01,d:.4,v:.28},{noise:'white',hp:5500,a:.05,d:.45,c:1.5,v:.06}]},
+373:  hero_low_health:{w:'a heartbeat when health is low',vr:[0,5],L:[{tone:'sine',f:[75,48],lp:220,d:.13,c:2,n:2,s:.22,fa:.7,v:.8}]},
+374:  hero_no_stamina:{w:'out of stamina: a block or dash that cannot happen',L:[{tone:'square',f:[130,110],lp:600,trem:[30,.6],d:.16,c:1.5,v:.22},{noise:'pink',bp:700,q:2,a:.03,d:.18,v:.25}]},
+375:  hero_switch_weapon:{w:'swapping weapons (1 and 2)',L:[{noise:'white',hp:[3000,6500],d:.1,a:.01,v:.22},{ring:'metal',f:1800,t:.05,d:.14,v:.16}]},
+376:  hero_block:{w:'a blow blocked with F',L:[{ring:'metal',f:420,d:.16,c:3,v:.4},{noise:'pink',bp:1200,q:1,d:.05,v:.45},{tone:'sine',f:[180,120],d:.06,v:.25}]},
+377:  hero_parry:{v:.67,w:'a perfect parry: a bright ring',rv:.25,L:[{ring:'metal',f:1240,a:.001,d:.7,v:.45},{noise:'white',hp:4000,d:.04,v:.35},{ring:'glass',f:2480,t:.01,d:.5,v:.12}]},
+378:  hero_parry_miss:{w:'a parry tapped too early or late',L:[{noise:'pink',bp:[1500,600],q:1.5,d:.13,v:.38},{tone:'square',f:[300,180],lp:800,d:.1,v:.1}]},
+379:  hero_second_wind:{w:'Second Wind / Last Stand: back from the brink',rv:.4,L:[{noise:'white',bp:[300,3000],q:1,a:.15,d:.6,c:1.5,v:.35},{tone:'saw',f:[110,220],u:15,lp:[400,2500],a:.1,d:.8,v:.25},{ring:'bell',f:440,t:.3,d:1.2,v:.2}]},
+380:  /* weapons, blows and skills */
+381:  swing_sword:{w:'sword swing',vr:[1,10],L:[{noise:'white',bp:[700,2600,900],q:1.6,a:.03,d:.13,c:1.5,v:.55}]},
+382:  swing_sword_heavy:{w:'sword heavy attack (R)',L:[{noise:'white',bp:[400,1800,500],q:1.4,a:.06,d:.26,c:1.5,v:.65},{tone:'sine',f:[150,90],d:.2,v:.15}]},
+383:  swing_spear:{w:'spear thrust: short and piercing',L:[{noise:'white',bp:[1800,3600],q:3,a:.01,d:.09,c:2,v:.6},{noise:'white',hp:5000,d:.04,v:.18}]},
+384:  swing_spear_heavy:{w:'spear heavy thrust',L:[{noise:'white',bp:[1200,4000],q:2.5,a:.03,d:.18,c:1.6,v:.6},{tone:'sine',f:[300,620],d:.12,v:.1}]},
+385:  swing_axe:{w:'axe swing: low and heavy',L:[{noise:'pink',bp:[350,1100,400],q:1.3,a:.05,d:.2,c:1.5,v:.75},{tone:'sine',f:[90,60],d:.15,v:.22}]},
+386:  swing_axe_heavy:{w:'axe heavy attack',L:[{noise:'pink',bp:[250,900,300],q:1.2,a:.1,d:.35,c:1.5,v:.8},{tone:'saw',f:[80,55],lp:300,d:.3,v:.22}]},
+387:  bow_draw:{w:'pulling the bow string back',L:[{tone:'saw',f:[90,115],lp:1200,trem:[40,.5],a:.08,d:.3,c:1,v:.18},{noise:'white',bp:2000,q:6,a:.2,d:.3,c:1,v:.2}]},
+388:  bow_shot:{w:'an arrow leaves the bow: a twang',L:[{tone:'tri',f:[440,400],d:.22,c:3,v:.38},{noise:'white',bp:[3000,1500],q:2,d:.1,v:.35},{noise:'pink',lp:1000,d:.02,v:.3}]},
+389:  bow_shot_heavy:{w:'the bow\'s heavy shot',L:[{tone:'tri',f:[330,300],vib:[18,.3],d:.35,c:2.5,v:.4},{noise:'white',bp:[2500,900],q:2,d:.2,v:.45},{tone:'sine',f:[100,60],d:.1,v:.3}]},
+390:  swing_dagger:{w:'dagger slash: a quick high flick',vr:[1.2,10],L:[{noise:'white',bp:[2500,4600],q:2,a:.01,d:.07,c:1.8,v:.5}]},
+391:  swing_dagger_heavy:{w:'daggers heavy attack: two flicks',L:[{noise:'white',bp:[2200,4300],q:2,a:.01,d:.07,c:1.8,n:2,s:.07,ps:3,v:.5}]},
+392:  swing_rapier:{w:'rapier thrust: thin and whistling',L:[{noise:'white',bp:[3000,6000,3500],q:5,a:.01,d:.1,c:1.6,v:.6},{tone:'sine',f:[2400,3200],d:.06,v:.06}]},
+393:  swing_rapier_heavy:{w:'rapier heavy lunge',L:[{noise:'white',bp:[2000,6000],q:4,a:.02,d:.18,c:1.6,v:.6},{ring:'glass',f:2600,t:.1,d:.25,v:.1}]},
+394:  punch:{w:'a punch with bare fists',L:[{tone:'sine',f:[140,60],d:.08,c:3,v:.6},{noise:'pink',lp:1500,d:.04,v:.45}]},
+395:  hit_light:{w:'a light blow lands on a foe',vr:[1,12],L:[{tone:'sine',f:[170,70],d:.07,c:3,v:.55},{noise:'white',bp:2500,q:.8,d:.04,c:3,v:.5}]},
+396:  hit_heavy:{v:.63,w:'a heavy blow lands on a foe',L:[{tone:'sine',f:[120,40],d:.18,c:3,v:.75,x:.3},{noise:'pink',lp:[3000,400],d:.14,v:.6},{noise:'white',hp:3000,d:.03,v:.3}]},
+397:  hit_crit:{v:.78,w:'a critical hit: a heavy blow with a bright ring',L:[{tone:'sine',f:[140,50],d:.15,c:3,v:.65},{noise:'white',bp:3000,q:.7,d:.06,v:.55},{ring:'glass',f:1800,t:.01,d:.32,v:.22}]},
+398:  hit_guard:{w:'a blow on a foe\'s guard (blocked)',L:[{ring:'metal',f:640,d:.18,c:3,v:.38},{noise:'white',bp:2000,q:1,d:.04,v:.3},{tone:'sine',f:[200,150],d:.05,v:.2}]},
+399:  guard_break:{v:.61,w:'a foe\'s guard breaks',L:[{noise:'white',bp:[1500,500],q:.9,d:.3,x:.4,v:.55},{ring:'metal',f:300,d:.4,v:.28},{tone:'saw',f:[200,60],lp:900,d:.25,v:.28}]},
+400:  hit_elite_shield:{w:'a blow on an elite foe\'s magic shield',L:[{ring:'glass',f:900,d:.35,v:.32},{tone:'sine',f:[1200,900],trem:[25,.5],d:.25,v:.15},{noise:'white',hp:3000,d:.05,v:.25}]},
+401:  knife_throw:{w:'throwing knives (Q)',L:[{noise:'white',bp:[2000,5000],q:3,d:.08,c:1.6,v:.45},{tone:'sine',f:[1800,2600],d:.06,v:.06}]},
+402:  dagger_throw:{w:'throwing a dagger (Q with daggers): it spins',L:[{noise:'white',bp:[1500,4000],q:2,trem:[35,.6],a:.01,d:.13,c:1.5,v:.5}]},
+403:  dagger_stick:{w:'a thrown dagger sticks in the ground',L:[{tone:'sine',f:[420,180],d:.06,c:3,v:.4},{noise:'pink',bp:1500,d:.03,v:.4},{ring:'wood',f:620,d:.1,v:.18}]},
+404:  dagger_pull:{w:'pulling a dagger back out (E)',L:[{noise:'white',hp:[3000,6000],a:.03,d:.15,v:.25},{ring:'metal',f:2200,t:.05,d:.2,v:.12}]},
+405:  dagger_pickup:{w:'picking a dagger back up from the ground',L:[{ring:'metal',f:1900,d:.16,v:.22},{noise:'white',hp:4500,d:.04,v:.18}]},
+406:  orb_cast:{w:'casting a magic orb',L:[{tone:'sine',f:[300,900],fm:[2,3],d:.3,c:2,v:.3},{noise:'white',hp:4000,trem:[20,.5],d:.2,v:.08}]},
+----- lines 217 to 224 -----
+217: function sfx(name,o){try{if(!SN.live)return;snPlay(name,o,false)}catch(e){}}
+218: /* other blocks add their own recipes with sfxDef({name:{...}, ...}); a recipe with the name of an old one replaces it */
+219: function sfxDef(obj){try{for(const k in obj)if(obj[k]&&Array.isArray(obj[k].L))SFX[k]=obj[k]}catch(e){}}
+220: function snLoad(){try{const s=JSON.parse(localStorage.getItem('cc_sound')||'{}')||{};if(typeof s.on==='boolean')SN.on=s.on;if(typeof s.vol==='number'&&isFinite(s.vol))SN.vol=Math.min(1,Math.max(0,s.vol))}catch(e){}}
+221: snLoad();
+222: function snSave(){try{localStorage.setItem('cc_sound',JSON.stringify({on:SN.on,vol:SN.vol}))}catch(e){}}
+223: const snGain=()=>SN.vol*SN.vol;   /* the slider is a loudness feel: half way is a quarter of the power */
+224: function snLive(){const c=SN.ctx;SN.live=!!(c&&SN.bus&&SN.on&&c.state==='running'&&!document.hidden&&!(typeof SLEEP!=='undefined'&&SLEEP))}

@@ -1,0 +1,117 @@
+== smoke
+ok   game steps 5 s without error 
+== sound names
+FAIL every sound name the game calls has a recipe ["fin_fist_", "swing_"]
+data {"recipes": 604, "used": 314}
+== real saves
+ok   save1 loads, continues and draws 
+ok   save2 loads, continues and draws 
+== random play
+ok   every configured run was played (16 of 16) 
+ok   no page errors 
+ok   hero, foe, boss, shot and save numbers stay finite (no NaN, no Infinity) 
+ok   the hero never leaves the world 
+ok   a run checkpoint resumes to the same state: hp, max hp, skill points, weapon, skills, island, goal, theme, daggers (34 resumes checked) 
+ok   no other problem: nothing stuck for good, no runaway array, at most 2 daggers, health and stamina in range, foes inside the world, drawing works 
+== suite
+tests with a FAIL or an error: 0 (logs in /Users/grasstouch/Projects/count-carmine-tests/kit/work/merge160/suite)
+== each helper's own tests on the combined build (198 files)
+p-race-blood-sound--diag-bar                   ok=0    FAIL=0   
+p-race-blood-sound--diag2                      ok=0    FAIL=0   
+p-race-blood-sound--p-0                        ok=1    FAIL=0   
+p-race-blood-sound--p-14                       ok=1    FAIL=0   
+p-race-blood-sound--p-28                       ok=1    FAIL=0   
+p-race-blood-sound--p-42                       ok=0    FAIL=1   
+p-race-blood-sound--pr-blood                   ok=3    FAIL=0   
+p-race-blood-sound--pr-fish                    ok=18   FAIL=0   
+p-race-blood-sound--pr-float                   ok=2    FAIL=0   
+p-race-blood-sound--r-0                        ok=1    FAIL=0   
+p-race-blood-sound--r-100                      ok=1    FAIL=0   
+p-race-blood-sound--r-150                      ok=1    FAIL=0   
+p-race-blood-sound--r-200                      ok=1    FAIL=0   
+p-race-blood-sound--r-50                       ok=1    FAIL=0   
+p-race-blood-sound--render.src                 ok=0    FAIL=1   
+p-water-trident--play-tr                       ok=22   FAIL=1   
+p-water-trident--pw-owner                      ok=36   FAIL=0   
+p-water-trident--pw-play                       ok=29   FAIL=0   
+p-water-trident--pw-touch                      ok=0    FAIL=4   
+p-water-trident--pw-tri                        ok=81   FAIL=0   
+w2-ai--ai2-count-fair                          ok=9    FAIL=0   
+w2-ai--ai2-goal-count                          ok=9    FAIL=0   
+w2-ai--ai2-goal-minis                          ok=18   FAIL=0   
+w2-ai--ai2-minis-fair                          ok=2    FAIL=0   
+w2-ai--ai2-rules                               ok=8    FAIL=0   
+w2-ai--clib                                    ok=0    FAIL=0   NO RESULT (the test never called finish(), or the page crash
+w2-ai--minis-usage                             ok=49   FAIL=0   
+w2-ai--mlib                                    ok=0    FAIL=0   NO RESULT (the test never called finish(), or the page crash
+w2-ai--test                                    ok=1    FAIL=0   
+w2-exe-a--t_snd                                ok=2    FAIL=0   
+w2-exe-a--t_xa                                 ok=105  FAIL=0   
+w2-exe-b--t_snd                                ok=2    FAIL=0   
+w2-exe-b--t_xb_a                               ok=49   FAIL=0   
+w2-exe-b--t_xb                                 ok=97   FAIL=0   
+w2-exe-c--t_exe                                ok=596  FAIL=0   
+w2-exe-c--t_sound                              ok=2    FAIL=0   
+w2-fin-a--t_fa                                 ok=273  FAIL=0   
+w2-fin-a--t_snd                                ok=2    FAIL=0   
+w2-fin-b--t_fin                                ok=418  FAIL=0   
+w2-fin-b--t_snd                                ok=1    FAIL=1   
+w2-fin-c--q6                                   ok=0    FAIL=0   
+w2-fin-c--t_fc                                 ok=247  FAIL=0   
+w2-fin-c--t_snd                                ok=1    FAIL=1   
+w2-fin-c--t5                                   ok=120  FAIL=1   
+w2-fin-c--t6                                   ok=122  FAIL=0   
+w2-jn-a--ja-sound                              ok=2    FAIL=0   
+w2-jn-a--ja-test                               ok=38   FAIL=0   
+w2-jn-a--q                                     ok=37   FAIL=1   
+w2-jn-b--jb-count                              ok=0    FAIL=0   
+w2-jn-b--jb-sound                              ok=2    FAIL=0   
+w2-jn-b--jb-test                               ok=37   FAIL=0   
+w2-jn-b--p-all                                 ok=1    FAIL=4   
+w2-jn-b--p-cas                                 ok=0    FAIL=4   
+w2-jn-b--p-cave                                ok=0    FAIL=3   
+w2-jn-b--p-grave                               ok=0    FAIL=3   
+w2-jn-b--p-nz                                  ok=0    FAIL=2   
+w2-jn-b--t-all                                 ok=37   FAIL=0   
+w2-jn-b--t-cave                                ok=13   FAIL=0   
+w2-jn-b--t-grave                               ok=13   FAIL=0   
+w2-jn-c--jc-sound                              ok=2    FAIL=0   
+w2-jn-c--jc-test                               ok=43   FAIL=0   
+w2-jn-c--t-ferry                               ok=19   FAIL=0   
+w2-jn-c--t-gate                                ok=19   FAIL=0   
+w2-jn-c--t-rest                                ok=19   FAIL=0   
+w2-sound--render.src                           ok=0    FAIL=0   NO RESULT (the test never called finish(), or the page crash
+w2-sound--sq-names                             ok=9    FAIL=0   
+w2-sound--sq-names.src                         ok=0    FAIL=0   NO RESULT (the test never called finish(), or the page crash
+w2-sound--sq-render-1                          ok=2    FAIL=0   
+w2-sound--sq-render-2                          ok=2    FAIL=0   
+w2-sound--sq-render-3                          ok=2    FAIL=0   
+== first FAIL lines
+p-race-blood-sound--p-42.log:FAIL probe: finite, peak 0.05..1, length 0.03..3 s, no DC offset (60 recipes) [{"name": "thunder_strike", "fin": true, "pk": 1.0095815658569336, "len": 1.56521875, "att": 0.05465625, "rms": 0.161041166
+o-p-race-blood-sound--render.src/page.html:10292:84"
+p-water-trident--play-tr.log:FAIL trident vs the Count d2: no NaN, no page error, full time {"nan": null, "errs": []}
+p-water-trident--pw-touch.log:FAIL weapon 1, foe behind at -75: no touch during 3 light blows {"lost": 8.333333333333329, "log": [{"i": 0, "j": 34, "dx": 30, "d0": -39.58333333333333, "d1": -39.58333333333333}], "dx": 30}
+p-water-trident--pw-touch.log:FAIL weapon 1, foe behind at -200: no touch during 3 light blows {"lost": 8.333333333333329, "log": [{"i": 0, "j": 34, "dx": 30, "d0": -39.58333333333333, "d1": -39.58333333333333}], "dx": 30}
+p-water-trident--pw-touch.log:FAIL weapon 6, foe behind at -75: no touch during 3 light blows {"lost": 8.333333333333329, "log": [{"i": 0, "j": 34, "dx": 30, "d0": -39.58333333333333, "d1": -39.58333333333333}], "dx": 30}
+p-water-trident--pw-touch.log:FAIL weapon 6, foe behind at -200: no touch during 3 light blows {"lost": 8.333333333333329, "log": [{"i": 0, "j": 34, "dx": 30, "d0": -39.58333333333333, "d1": -39.58333333333333}], "dx": 30}
+w2-fin-b--t_snd.log:FAIL every recipe renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (36 recipes) [{"name": "fin_bow_deflect", "fin": true, "pk": 1.0104113817214966, "len": 0.29340625, "att": 0.0061875, "rms": 0.130
+w2-fin-c--t_snd.log:FAIL every recipe renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (37 recipes) [{"name": "fin_rap_click", "fin": true, "pk": 1.0390925407409668, "len": 0.20125, "att": 0.003, "rms": 0.085071510460
+w2-fin-c--t5.log:FAIL golem 5: its sounds play once each and all have recipes {"o": ["fin_rap_salute", "fin_rap_guard", "fin_rap_dash", "fin_rap_flick", "fin_rap_sheathe", "fin_rap_click", "fin_rap_glint", "fin_rap_hole", "fin_rap
+w2-jn-a--q.log:FAIL every journey draws on every theme with every weapon and race, leaving the hero untouched {"bad": ["jaClimb meadow changed P [70,370,1,0,9,0,null,0,100,0] [-375,300,1,0,9,0,null,0,100,0]", "jaClimb highsky chan
+w2-jn-b--p-all.log:FAIL cave to quarry: a journey frame costs no more than a play frame {"play": 0.098, "journey": 0.225}
+w2-jn-b--p-all.log:FAIL cave to arcane: a journey frame costs no more than a play frame {"play": 0.098, "journey": 0.215}
+w2-jn-b--p-all.log:FAIL grave to dusk: a journey frame costs no more than a play frame {"play": 0.11, "journey": 0.135}
+w2-jn-b--p-all.log:FAIL lava to sunset: a journey frame costs no more than a play frame {"play": 0.083, "journey": 0.123}
+w2-jn-b--p-cas.log:FAIL castle to castle: a journey frame costs no more than a play frame {"play": 0.113, "journey": 0.166}
+w2-jn-b--p-cas.log:FAIL bridge to snow: a journey frame costs no more than a play frame {"play": 0.103, "journey": 0.14}
+w2-jn-b--p-cas.log:FAIL forest to autumn: a journey frame costs no more than a play frame {"play": 0.095, "journey": 0.102}
+w2-jn-b--p-cas.log:FAIL cave to volcano: a journey frame costs no more than a play frame {"play": 0.079, "journey": 0.209}
+w2-jn-b--p-cave.log:FAIL cave to quarry: a journey frame costs no more than a play frame {"play": 0.113, "journey": 0.211}
+w2-jn-b--p-cave.log:FAIL cave to volcano: a journey frame costs no more than a play frame {"play": 0.081, "journey": 0.209}
+w2-jn-b--p-cave.log:FAIL forest to night: a journey frame costs no more than a play frame {"play": 0.098, "journey": 0.107}
+w2-jn-b--p-grave.log:FAIL grave to night: a journey frame costs no more than a play frame {"play": 0.116, "journey": 0.15}
+w2-jn-b--p-grave.log:FAIL grave to grave: a journey frame costs no more than a play frame {"play": 0.094, "journey": 0.136}
+w2-jn-b--p-grave.log:FAIL forest to night: a journey frame costs no more than a play frame {"play": 0.093, "journey": 0.116}
+w2-jn-b--p-nz.log:FAIL cave to volcano: a journey frame costs no more than a play frame {"play": 0.092, "journey": 0.237}
+w2-jn-b--p-nz.log:FAIL forest to autumn: a journey frame costs no more than a play frame {"play": 0.099, "journey": 0.108}
+== done 10:32

@@ -1,0 +1,360 @@
+ok   0 count off: no scene with scenes off 
+ok   0 count enter@3.6: scene started and ended 
+ok   0 count enter@3.6: same outcome as scenes off 
+ok   0 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@3.6: hero inside the world, on a floor 
+ok   0 count enter@3.6: hero pose stayed inside the world 
+ok   0 count enter@3.6: skipped: the Count is shown for his dying 
+ok   0 count enter@3.6: no E prompt during the scene 
+ok   0 count enter@3.8: scene started and ended 
+ok   0 count enter@3.8: same outcome as scenes off 
+ok   0 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@3.8: hero inside the world, on a floor 
+ok   0 count enter@3.8: hero pose stayed inside the world 
+ok   0 count enter@3.8: skipped: the Count is shown for his dying 
+ok   0 count enter@3.8: no E prompt during the scene 
+ok   0 count enter@3.95: scene started and ended 
+ok   0 count enter@3.95: same outcome as scenes off 
+ok   0 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@3.95: hero inside the world, on a floor 
+ok   0 count enter@3.95: hero pose stayed inside the world 
+ok   0 count enter@3.95: skipped: the Count is shown for his dying 
+ok   0 count enter@3.95: no E prompt during the scene 
+ok   0 count enter@4.05: scene started and ended 
+ok   0 count enter@4.05: same outcome as scenes off 
+ok   0 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@4.05: hero inside the world, on a floor 
+ok   0 count enter@4.05: hero pose stayed inside the world 
+ok   0 count enter@4.05: skipped: the Count is shown for his dying 
+ok   0 count enter@4.05: no E prompt during the scene 
+ok   0 count enter@4.15: scene started and ended 
+ok   0 count enter@4.15: same outcome as scenes off 
+ok   0 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@4.15: hero inside the world, on a floor 
+ok   0 count enter@4.15: hero pose stayed inside the world 
+ok   0 count enter@4.15: skipped: the Count is shown for his dying 
+ok   0 count enter@4.15: no E prompt during the scene 
+ok   0 count enter@4.3: scene started and ended 
+ok   0 count enter@4.3: same outcome as scenes off 
+ok   0 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   0 count enter@4.3: hero inside the world, on a floor 
+ok   0 count enter@4.3: hero pose stayed inside the world 
+ok   0 count enter@4.3: skipped: the Count is shown for his dying 
+ok   0 count enter@4.3: no E prompt during the scene 
+ok   1 count off: no scene with scenes off 
+ok   1 count enter@3.6: scene started and ended 
+ok   1 count enter@3.6: same outcome as scenes off 
+ok   1 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@3.6: hero inside the world, on a floor 
+ok   1 count enter@3.6: hero pose stayed inside the world 
+ok   1 count enter@3.6: skipped: the Count is shown for his dying 
+ok   1 count enter@3.6: no E prompt during the scene 
+ok   1 count enter@3.8: scene started and ended 
+ok   1 count enter@3.8: same outcome as scenes off 
+ok   1 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@3.8: hero inside the world, on a floor 
+ok   1 count enter@3.8: hero pose stayed inside the world 
+ok   1 count enter@3.8: skipped: the Count is shown for his dying 
+ok   1 count enter@3.8: no E prompt during the scene 
+ok   1 count enter@3.95: scene started and ended 
+ok   1 count enter@3.95: same outcome as scenes off 
+ok   1 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@3.95: hero inside the world, on a floor 
+ok   1 count enter@3.95: hero pose stayed inside the world 
+ok   1 count enter@3.95: skipped: the Count is shown for his dying 
+ok   1 count enter@3.95: no E prompt during the scene 
+ok   1 count enter@4.05: scene started and ended 
+ok   1 count enter@4.05: same outcome as scenes off 
+ok   1 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@4.05: hero inside the world, on a floor 
+ok   1 count enter@4.05: hero pose stayed inside the world 
+ok   1 count enter@4.05: skipped: the Count is shown for his dying 
+ok   1 count enter@4.05: no E prompt during the scene 
+ok   1 count enter@4.15: scene started and ended 
+ok   1 count enter@4.15: same outcome as scenes off 
+ok   1 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@4.15: hero inside the world, on a floor 
+ok   1 count enter@4.15: hero pose stayed inside the world 
+ok   1 count enter@4.15: skipped: the Count is shown for his dying 
+ok   1 count enter@4.15: no E prompt during the scene 
+ok   1 count enter@4.3: scene started and ended 
+ok   1 count enter@4.3: same outcome as scenes off 
+ok   1 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   1 count enter@4.3: hero inside the world, on a floor 
+ok   1 count enter@4.3: hero pose stayed inside the world 
+ok   1 count enter@4.3: skipped: the Count is shown for his dying 
+ok   1 count enter@4.3: no E prompt during the scene 
+ok   2 count off: no scene with scenes off 
+ok   2 count enter@3.6: scene started and ended 
+ok   2 count enter@3.6: same outcome as scenes off 
+ok   2 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@3.6: hero inside the world, on a floor 
+ok   2 count enter@3.6: hero pose stayed inside the world 
+ok   2 count enter@3.6: skipped: the Count is shown for his dying 
+ok   2 count enter@3.6: no E prompt during the scene 
+ok   2 count enter@3.8: scene started and ended 
+ok   2 count enter@3.8: same outcome as scenes off 
+ok   2 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@3.8: hero inside the world, on a floor 
+ok   2 count enter@3.8: hero pose stayed inside the world 
+ok   2 count enter@3.8: skipped: the Count is shown for his dying 
+ok   2 count enter@3.8: no E prompt during the scene 
+ok   2 count enter@3.95: scene started and ended 
+ok   2 count enter@3.95: same outcome as scenes off 
+ok   2 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@3.95: hero inside the world, on a floor 
+ok   2 count enter@3.95: hero pose stayed inside the world 
+ok   2 count enter@3.95: skipped: the Count is shown for his dying 
+ok   2 count enter@3.95: no E prompt during the scene 
+ok   2 count enter@4.05: scene started and ended 
+ok   2 count enter@4.05: same outcome as scenes off 
+ok   2 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@4.05: hero inside the world, on a floor 
+ok   2 count enter@4.05: hero pose stayed inside the world 
+ok   2 count enter@4.05: skipped: the Count is shown for his dying 
+ok   2 count enter@4.05: no E prompt during the scene 
+ok   2 count enter@4.15: scene started and ended 
+ok   2 count enter@4.15: same outcome as scenes off 
+ok   2 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@4.15: hero inside the world, on a floor 
+ok   2 count enter@4.15: hero pose stayed inside the world 
+ok   2 count enter@4.15: skipped: the Count is shown for his dying 
+ok   2 count enter@4.15: no E prompt during the scene 
+ok   2 count enter@4.3: scene started and ended 
+ok   2 count enter@4.3: same outcome as scenes off 
+ok   2 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   2 count enter@4.3: hero inside the world, on a floor 
+ok   2 count enter@4.3: hero pose stayed inside the world 
+ok   2 count enter@4.3: skipped: the Count is shown for his dying 
+ok   2 count enter@4.3: no E prompt during the scene 
+ok   3 count off: no scene with scenes off 
+ok   3 count enter@3.6: scene started and ended 
+ok   3 count enter@3.6: same outcome as scenes off 
+ok   3 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@3.6: hero inside the world, on a floor 
+ok   3 count enter@3.6: hero pose stayed inside the world 
+ok   3 count enter@3.6: skipped: the Count is shown for his dying 
+ok   3 count enter@3.6: no E prompt during the scene 
+ok   3 count enter@3.8: scene started and ended 
+ok   3 count enter@3.8: same outcome as scenes off 
+ok   3 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@3.8: hero inside the world, on a floor 
+ok   3 count enter@3.8: hero pose stayed inside the world 
+ok   3 count enter@3.8: skipped: the Count is shown for his dying 
+ok   3 count enter@3.8: no E prompt during the scene 
+ok   3 count enter@3.95: scene started and ended 
+ok   3 count enter@3.95: same outcome as scenes off 
+ok   3 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@3.95: hero inside the world, on a floor 
+ok   3 count enter@3.95: hero pose stayed inside the world 
+ok   3 count enter@3.95: skipped: the Count is shown for his dying 
+ok   3 count enter@3.95: no E prompt during the scene 
+ok   3 count enter@4.05: scene started and ended 
+ok   3 count enter@4.05: same outcome as scenes off 
+ok   3 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@4.05: hero inside the world, on a floor 
+ok   3 count enter@4.05: hero pose stayed inside the world 
+ok   3 count enter@4.05: skipped: the Count is shown for his dying 
+ok   3 count enter@4.05: no E prompt during the scene 
+ok   3 count enter@4.15: scene started and ended 
+ok   3 count enter@4.15: same outcome as scenes off 
+ok   3 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@4.15: hero inside the world, on a floor 
+ok   3 count enter@4.15: hero pose stayed inside the world 
+ok   3 count enter@4.15: skipped: the Count is shown for his dying 
+ok   3 count enter@4.15: no E prompt during the scene 
+ok   3 count enter@4.3: scene started and ended 
+ok   3 count enter@4.3: same outcome as scenes off 
+ok   3 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   3 count enter@4.3: hero inside the world, on a floor 
+ok   3 count enter@4.3: hero pose stayed inside the world 
+ok   3 count enter@4.3: skipped: the Count is shown for his dying 
+ok   3 count enter@4.3: no E prompt during the scene 
+ok   4 count off: no scene with scenes off 
+ok   4 count enter@3.6: scene started and ended 
+ok   4 count enter@3.6: same outcome as scenes off 
+ok   4 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@3.6: hero inside the world, on a floor 
+ok   4 count enter@3.6: hero pose stayed inside the world 
+ok   4 count enter@3.6: skipped: the Count is shown for his dying 
+ok   4 count enter@3.6: no E prompt during the scene 
+ok   4 count enter@3.8: scene started and ended 
+ok   4 count enter@3.8: same outcome as scenes off 
+ok   4 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@3.8: hero inside the world, on a floor 
+ok   4 count enter@3.8: hero pose stayed inside the world 
+ok   4 count enter@3.8: skipped: the Count is shown for his dying 
+ok   4 count enter@3.8: no E prompt during the scene 
+ok   4 count enter@3.95: scene started and ended 
+ok   4 count enter@3.95: same outcome as scenes off 
+ok   4 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@3.95: hero inside the world, on a floor 
+ok   4 count enter@3.95: hero pose stayed inside the world 
+ok   4 count enter@3.95: skipped: the Count is shown for his dying 
+ok   4 count enter@3.95: no E prompt during the scene 
+ok   4 count enter@4.05: scene started and ended 
+ok   4 count enter@4.05: same outcome as scenes off 
+ok   4 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@4.05: hero inside the world, on a floor 
+ok   4 count enter@4.05: hero pose stayed inside the world 
+ok   4 count enter@4.05: skipped: the Count is shown for his dying 
+ok   4 count enter@4.05: no E prompt during the scene 
+ok   4 count enter@4.15: scene started and ended 
+ok   4 count enter@4.15: same outcome as scenes off 
+ok   4 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@4.15: hero inside the world, on a floor 
+ok   4 count enter@4.15: hero pose stayed inside the world 
+ok   4 count enter@4.15: skipped: the Count is shown for his dying 
+ok   4 count enter@4.15: no E prompt during the scene 
+ok   4 count enter@4.3: scene started and ended 
+ok   4 count enter@4.3: same outcome as scenes off 
+ok   4 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@4.3: hero inside the world, on a floor 
+ok   4 count enter@4.3: hero pose stayed inside the world 
+ok   4 count enter@4.3: skipped: the Count is shown for his dying 
+ok   4 count enter@4.3: no E prompt during the scene 
+ok   5 count off: no scene with scenes off 
+ok   5 count enter@3.6: scene started and ended 
+ok   5 count enter@3.6: same outcome as scenes off 
+ok   5 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@3.6: hero inside the world, on a floor 
+ok   5 count enter@3.6: hero pose stayed inside the world 
+ok   5 count enter@3.6: skipped: the Count is shown for his dying 
+ok   5 count enter@3.6: no E prompt during the scene 
+ok   5 count enter@3.8: scene started and ended 
+ok   5 count enter@3.8: same outcome as scenes off 
+ok   5 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@3.8: hero inside the world, on a floor 
+ok   5 count enter@3.8: hero pose stayed inside the world 
+ok   5 count enter@3.8: skipped: the Count is shown for his dying 
+ok   5 count enter@3.8: no E prompt during the scene 
+ok   5 count enter@3.95: scene started and ended 
+ok   5 count enter@3.95: same outcome as scenes off 
+ok   5 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@3.95: hero inside the world, on a floor 
+ok   5 count enter@3.95: hero pose stayed inside the world 
+ok   5 count enter@3.95: skipped: the Count is shown for his dying 
+ok   5 count enter@3.95: no E prompt during the scene 
+ok   5 count enter@4.05: scene started and ended 
+ok   5 count enter@4.05: same outcome as scenes off 
+ok   5 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@4.05: hero inside the world, on a floor 
+ok   5 count enter@4.05: hero pose stayed inside the world 
+ok   5 count enter@4.05: skipped: the Count is shown for his dying 
+ok   5 count enter@4.05: no E prompt during the scene 
+ok   5 count enter@4.15: scene started and ended 
+ok   5 count enter@4.15: same outcome as scenes off 
+ok   5 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@4.15: hero inside the world, on a floor 
+ok   5 count enter@4.15: hero pose stayed inside the world 
+ok   5 count enter@4.15: skipped: the Count is shown for his dying 
+ok   5 count enter@4.15: no E prompt during the scene 
+ok   5 count enter@4.3: scene started and ended 
+ok   5 count enter@4.3: same outcome as scenes off 
+ok   5 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@4.3: hero inside the world, on a floor 
+ok   5 count enter@4.3: hero pose stayed inside the world 
+ok   5 count enter@4.3: skipped: the Count is shown for his dying 
+ok   5 count enter@4.3: no E prompt during the scene 
+ok   6 count off: no scene with scenes off 
+ok   6 count enter@3.6: scene started and ended 
+ok   6 count enter@3.6: same outcome as scenes off 
+ok   6 count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@3.6: hero inside the world, on a floor 
+ok   6 count enter@3.6: hero pose stayed inside the world 
+ok   6 count enter@3.6: skipped: the Count is shown for his dying 
+ok   6 count enter@3.6: no thrown trident left 
+ok   6 count enter@3.6: no E prompt during the scene 
+ok   6 count enter@3.8: scene started and ended 
+ok   6 count enter@3.8: same outcome as scenes off 
+ok   6 count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@3.8: hero inside the world, on a floor 
+ok   6 count enter@3.8: hero pose stayed inside the world 
+ok   6 count enter@3.8: skipped: the Count is shown for his dying 
+ok   6 count enter@3.8: no thrown trident left 
+ok   6 count enter@3.8: no E prompt during the scene 
+ok   6 count enter@3.95: scene started and ended 
+ok   6 count enter@3.95: same outcome as scenes off 
+ok   6 count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@3.95: hero inside the world, on a floor 
+ok   6 count enter@3.95: hero pose stayed inside the world 
+ok   6 count enter@3.95: skipped: the Count is shown for his dying 
+ok   6 count enter@3.95: no thrown trident left 
+ok   6 count enter@3.95: no E prompt during the scene 
+ok   6 count enter@4.05: scene started and ended 
+ok   6 count enter@4.05: same outcome as scenes off 
+ok   6 count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@4.05: hero inside the world, on a floor 
+ok   6 count enter@4.05: hero pose stayed inside the world 
+ok   6 count enter@4.05: skipped: the Count is shown for his dying 
+ok   6 count enter@4.05: no thrown trident left 
+ok   6 count enter@4.05: no E prompt during the scene 
+ok   6 count enter@4.15: scene started and ended 
+ok   6 count enter@4.15: same outcome as scenes off 
+ok   6 count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@4.15: hero inside the world, on a floor 
+ok   6 count enter@4.15: hero pose stayed inside the world 
+ok   6 count enter@4.15: skipped: the Count is shown for his dying 
+ok   6 count enter@4.15: no thrown trident left 
+ok   6 count enter@4.15: no E prompt during the scene 
+ok   6 count enter@4.3: scene started and ended 
+ok   6 count enter@4.3: same outcome as scenes off 
+ok   6 count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@4.3: hero inside the world, on a floor 
+ok   6 count enter@4.3: hero pose stayed inside the world 
+ok   6 count enter@4.3: skipped: the Count is shown for his dying 
+ok   6 count enter@4.3: no thrown trident left 
+ok   6 count enter@4.3: no E prompt during the scene 
+ok   fists count off: no scene with scenes off 
+ok   fists count enter@3.6: scene started and ended 
+ok   fists count enter@3.6: same outcome as scenes off 
+ok   fists count enter@3.6: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@3.6: hero inside the world, on a floor 
+ok   fists count enter@3.6: hero pose stayed inside the world 
+ok   fists count enter@3.6: skipped: the Count is shown for his dying 
+ok   fists count enter@3.6: both daggers back 
+ok   fists count enter@3.6: no E prompt during the scene 
+ok   fists count enter@3.8: scene started and ended 
+ok   fists count enter@3.8: same outcome as scenes off 
+ok   fists count enter@3.8: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@3.8: hero inside the world, on a floor 
+ok   fists count enter@3.8: hero pose stayed inside the world 
+ok   fists count enter@3.8: skipped: the Count is shown for his dying 
+ok   fists count enter@3.8: both daggers back 
+ok   fists count enter@3.8: no E prompt during the scene 
+ok   fists count enter@3.95: scene started and ended 
+ok   fists count enter@3.95: same outcome as scenes off 
+ok   fists count enter@3.95: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@3.95: hero inside the world, on a floor 
+ok   fists count enter@3.95: hero pose stayed inside the world 
+ok   fists count enter@3.95: skipped: the Count is shown for his dying 
+ok   fists count enter@3.95: both daggers back 
+ok   fists count enter@3.95: no E prompt during the scene 
+ok   fists count enter@4.05: scene started and ended 
+ok   fists count enter@4.05: same outcome as scenes off 
+ok   fists count enter@4.05: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@4.05: hero inside the world, on a floor 
+ok   fists count enter@4.05: hero pose stayed inside the world 
+ok   fists count enter@4.05: skipped: the Count is shown for his dying 
+ok   fists count enter@4.05: both daggers back 
+ok   fists count enter@4.05: no E prompt during the scene 
+ok   fists count enter@4.15: scene started and ended 
+ok   fists count enter@4.15: same outcome as scenes off 
+ok   fists count enter@4.15: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@4.15: hero inside the world, on a floor 
+ok   fists count enter@4.15: hero pose stayed inside the world 
+ok   fists count enter@4.15: skipped: the Count is shown for his dying 
+ok   fists count enter@4.15: both daggers back 
+ok   fists count enter@4.15: no E prompt during the scene 
+ok   fists count enter@4.3: scene started and ended 
+ok   fists count enter@4.3: same outcome as scenes off 
+ok   fists count enter@4.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@4.3: hero inside the world, on a floor 
+ok   fists count enter@4.3: hero pose stayed inside the world 
+ok   fists count enter@4.3: skipped: the Count is shown for his dying 
+ok   fists count enter@4.3: both daggers back 
+ok   fists count enter@4.3: no E prompt during the scene 
+ok   after a finisher, "E open" shows at the chest 
+ok   "E pull dagger" shows next to a boss with a dagger in it (no scene) 
+ok   "E pull dagger" never shows during the daggers finisher, even with the hero right next to the boss 
+data {"draws": 22098}

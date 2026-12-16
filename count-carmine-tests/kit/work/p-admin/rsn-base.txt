@@ -1,0 +1,10 @@
+ok   snipers appear from isle 7 on, on the highest steady ledge, never elite 
+ok   at most one sniper per island (two from isle 16) 
+ok   it aims for 1.1 s before it looses 
+ok   it never leaves its ledge 
+ok   an arrow that lands takes at least a quarter of your health (Easy) 
+ok   holding block stops it and costs about 35 stamina 
+ok   a parry just before it lands sends it back and kills the sniper 
+ok   the crumbling-ledges event never drops it 
+ok   drawing the aim line, its arrow and a deflected arrow works 
+data {"normalHit": {"taken": 96, "mh": 100}, "reach": {"top": false, "ply": 215, "y": 285}}

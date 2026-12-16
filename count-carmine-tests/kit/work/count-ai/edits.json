@@ -1,0 +1,118 @@
+[
+{
+"old_text": " {thrust:5,cast:1.5,tp:1.2,wave:1.2,floor:1,geyser:1,blades:1.2,smash:1.5,lance:1.1,stars:1.1,brand:1.2},",
+"new_text": " {thrust:5,cast:1.5,tp:1.2,wave:1.2,floor:1,geyser:1,blades:1.2,smash:1.5,lance:1.1,stars:1.1,brand:1.2,cahawk:.8},"
+},
+{
+"old_text": "mirror:1.2,stars:1.1,cheq:1.1,brand:1.1,fleche:1.2,tide:.9},",
+"new_text": "mirror:1.2,stars:1.1,cheq:1.1,brand:1.1,fleche:1.2,tide:.9,cahawk:.8},"
+},
+{
+"old_text": "nova:1.3,stars:1.2,cheq:1.2,brand:1.1,fleche:1.2,duel:1.3}];",
+"new_text": "nova:1.3,stars:1.2,cheq:1.2,brand:1.1,fleche:1.2,duel:1.3,cahawk:.8}];"
+},
+{
+"old_text": "function bossPick(){\n const nb=enemies.filter(e=>e.t==='bat'&&!e.dead).length;",
+"new_text": "function bossPick(){\n {const q=caPick();if(q)return q}   /* you keep jumping: an answer that reaches the air and the ledges (see caPick) */\n const nb=enemies.filter(e=>e.t==='bat'&&!e.dead).length;"
+},
+{
+"old_text": "if(B.last&&B.last!=='thrust')delete tb[B.last];",
+"new_text": "if(B.last&&B.last!=='thrust')delete tb[B.last];\n caWeigh(tb);"
+},
+{
+"old_text": "function bossStart(a,dx){\n B.last=a;",
+"new_text": "function bossStart(a,dx){\n B.last=a;caBegin(a);"
+},
+{
+"old_text": "B.s='tp';B.t=a==='sky'?.45:.5;",
+"new_text": "B.s='tp';B.t=a==='sky'?(B.caP?Math.max(B.caF?.3:.48,B.caW-(B.ph===3?.24:.5)):.45):.5;"
+},
+{
+"old_text": "B.s='tide';B.t=1.2;zones.push({tide:1,x:WW/2,r:WW,t:1.2,m:1.2,",
+"new_text": "B.s='tide';B.t=B.caP?Math.max(B.caF?.6:.9,B.caW):1.2;zones.push({tide:1,x:WW/2,r:WW,t:B.t,m:B.t,"
+},
+{
+"old_text": "dl:.6+i*.2,ox:k*26",
+"new_text": "dl:(B.caP?B.caW:.6)+i*.2,caL:B.caP,ox:k*26"
+},
+{
+"old_text": "{B.last=a;B.combo=B.ph===3?3:",
+"new_text": "{B.last=a;caBegin(a);B.combo=B.ph===3?3:"
+},
+{
+"old_text": "for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*116,50,WW-50),br(56),1+i*.12,bd(15),BRED);",
+"new_text": "if(B.caP)caStars(n);else for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*116,50,WW-50),br(56),1+i*.12,bd(15),BRED);"
+},
+{
+"old_text": "  mkAir(clamp(B.x+B.f*56,60,WW-60)",
+"new_text": "  if(B.caP)caRise();mkAir(clamp(B.x+B.f*56,60,WW-60)"
+},
+{
+"old_text": "B.s='fl1';B.t=1;B.fn=",
+"new_text": "B.s='fl1';B.t=B.caF?.8:1;B.fn="
+},
+{
+"old_text": " /* Circle of Blood (the Eclipse only)",
+"new_text": " /* Crimson Heron (1.5.0): he blinks beneath where you will land and crouches under a blue column as high as the top ledge, then springs straight up\n    through it, rapier first. On the floor a parry dazes him, and a dash or a few steps take you out of it; up in the air or on a ledge only leaving the column helps */\n else if(a==='cahawk')caHawk();\n /* Circle of Blood (the Eclipse only)"
+},
+{
+"old_text": " const s0=B.s;\n",
+"new_text": " const s0=B.s;\n caTrack(dt);\n"
+},
+{
+"old_text": "if(s0==='idle'){",
+"new_text": "if(s0==='idle'){\n  if(caIdleAct(dt,ad,dx))return;"
+},
+{
+"old_text": "else if(!P.on&&B.last!=='rise'&&rnd()<.5)bossStart('rise',dx);else B.t=.2}}",
+"new_text": "else if(!P.on&&B.last!=='rise'&&rnd()<.5)bossStart('rise',dx);else B.t=.2}else if(caTr().far>.4)bossStart('tp',dx)}   /* you keep away: he blinks to you instead of drifting over */"
+},
+{
+"old_text": "B.t=(fin?2.2:1.4)+frz()",
+"new_text": "B.t=(fin?2.2:B.ph===1?1.8:B.ph===3?1.6:1.4)+frz()"
+},
+{
+"old_text": "if(B.sky){B.x=clamp(P.x-P.f*90,40,WW-40);B.base=Math.min(G-34,P.y-34)}",
+"new_text": "if(B.sky){B.x=clamp(P.x-P.f*90,40,WW-40);B.base=Math.min(G-34,P.y-34);if(B.caP)caSky()}"
+},
+{
+"old_text": "zones.push({x:B.x,r:br(110),t:0,m:1,d:bd(24),c:BRED,pc:bpc()})",
+"new_text": "zones.push({x:B.x,r:br(110),t:0,m:1,d:bd(24),c:BRED,pc:bpc(),cah:CAH})"
+},
+{
+"old_text": "if(B.t>.45){B.ax=P.x;B.ay=P.y-34}",
+"new_text": "if(B.t>.45){B.ax=P.x;B.ay=P.y-34;if(B.caP)caAim()}"
+},
+{
+"old_text": "else if(s0==='recover'){B.t-=dt;if(B.t<=0){B.s='idle';B.t=[0,.72,.5,.3][B.ph]}}",
+"new_text": "else if(s0==='cah1'||s0==='cah2'||s0==='cah3')caHawkUp(dt);\n else if(s0==='recover'){if(caChain())return;B.t-=dt;if(B.t<=0){B.s='idle';B.t=[0,.72,.5,.3][B.ph]*caIdle()}}"
+},
+{
+"old_text": "else if(s0==='bats'){B.t-=dt;if(B.t<=0){B.s='idle';B.t=1.4}}",
+"new_text": "else if(s0==='bats'){B.t-=dt;if(B.t<=0){B.s='idle';B.t=1.4*caIdle()}}"
+},
+{
+"old_text": "function upB(dt){",
+"new_text": "/* ---------- a smarter, faster Count (1.5.0): he watches how you fight him ----------\n   B.caT keeps the last 4 s in 40 slices of 0.1 s: the time you spent in the air or on a ledge, and your jumps. Air time and jumps that one of his own\n   moves asks for (the floor, geysers, the swarm, his phantoms, waves, crescents, the chequer, a lunge, a jump smash, a dive, the purple lunge, or any\n   red circle on the floor near you) do not count: jumping those is right. It also keeps how long ago you last parried, blocked, dashed and attacked.\n   Jump-camping: more than 55% of the last 4 s off the floor, or 4 jumps in 4 s (40% or 3 jumps while you are under 40% health). Then nearly every move\n   he picks reaches the air and the ledges at once and is aimed at where you will be; if you jump again, the next answer follows at once.\n   Every answer gives you the time to come down to the floor and 0.15 s more, and never less than 0.7 s (0.45 s for a follow-up).\n   On the floor every one of them is parried, dashed or walked out of, or simply stood under */\nconst CAJ={floor:1,geyser:1,swarm1:1,swarm2:1,mirror:1,wave:1,blades:1,cheq:1,fl1:1,fl2:1,sm1:1,sm2:1,sm3:1,cast:1,grab1:1,grab2:1,dive1:1,dive2:1,dive3:1};\nconst CAH=125,CATOP=70;   /* CAH: how high above the floor the landing of his dive reaches (a jump on the spot rises 104); CATOP: the top of the Crimson Heron */\nfunction caTr(){return B.caT||(B.caT={a:new Array(40).fill(0),j:new Array(40).fill(0),i:0,u:0,clk:0,pjt:P.jt,nj:0,nj0:0,pok:0,far:0,wcd:0,wh:0,hon:0,hh:0,son:0,sh:0,\n beat:{},ban:{},mv:'',mt:0,par:99,blk:99,dsh:99,atk:99,air:0,jmp:0,low:false,lst:false,busy:''})}\n/* is the hero off the floor because one of his moves asks for it? */\nfunction caFree(){\n if(CAJ[B.s])return true;\n for(const z of zones)if(!z.done&&!z.air&&!z.tide&&Math.abs(P.x-z.x)<z.r+40)return true;\n for(const a of eshots)if((a.kind==='wave'||a.kind==='clone'||a.kind==='cres'||a.kind==='brand')&&Math.abs(a.x-P.x)<260)return true;\n return false}\n/* every step: the tracker, lances that lead you, and the full height of his tall red circles */\nfunction caTrack(dt){const c=caTr();\n c.clk+=dt;c.u+=dt;while(c.u>=.1){c.u-=.1;c.i=(c.i+1)%40;c.a[c.i]=0;c.j[c.i]=0}\n const ok=!caFree(),jmp=P.jt<c.pjt;c.pjt=P.jt;   /* P.jt goes back to 0 on every jump */\n if(ok&&jmp)c.nj++;   /* jumps he did not ask for: a follow-up answer needs one of these */\n if(ok&&(!P.on||P.y<G-40))c.a[c.i]+=dt;if(ok&&jmp)c.j[c.i]++;\n let a=0,j=0;for(let i=0;i<40;i++){a+=c.a[i];j+=c.j[i]}c.air=a/4;c.jmp=j;\n c.par+=dt;c.blk+=dt;c.dsh+=dt;c.atk+=dt;if(P.pok&&!c.pok)c.par=0;c.pok=P.pok;if(P.blk)c.blk=0;if(P.dash>0)c.dsh=0;if(P.act||P.sk0)c.atk=0;\n c.low=P.hp<P.mh*.4;c.lst=P.st<P.ms*.3;c.busy=P.act?'swing':P.sk0?'skill':'';\n /* a heavy attack that has struck without hurting him, or a skill that ends without hurting him: he may answer it for 0.45 s */\n if(c.wh>0)c.wh-=dt;\n if(P.act==='H'){if(!c.hon){c.hon=1;c.hh=B.hp}if(P.did&&B.hp>=c.hh&&c.hon===1){c.hon=2;c.wh=.45}}else c.hon=0;\n if(P.sk0){if(!c.son){c.son=1;c.sh=B.hp}}else if(c.son){c.son=0;if(B.hp>=c.sh)c.wh=.45}\n for(const a of eshots)if(a.caL&&!a.caD&&!(a.dl>0)){a.caD=1;let q=caPred(0);   /* a lance just loosed at you flies at where you will be when it arrives */\n  for(let k=0;k<3;k++)q=caPred(Math.hypot(q.x-a.x,q.y-26-a.y)/620);const an=Math.atan2(q.y-26-a.y,q.x-a.x);a.vx=Math.cos(an)*620;a.vy=Math.sin(an)*620;a.aim=an}\n /* a tall red circle (z.cah) also hits a hero whose feet are less than z.cah above the floor: a jump on the spot does not clear it, a dash out does */\n for(const z of zones)if(z.cah&&!z.caC&&(z.done||z.t<=dt)){z.caC=1;\n  if(Math.abs(P.x-z.x)<z.r&&P.y<=G-36&&P.y>G-z.cah&&P.hurt<=0&&!cut&&mode==='play'){if(P.blk&&P.bt<=pwin()&&smax())parryFx(P.x,P.y-30);else hurtP(z.d,z.pc)}}}\nfunction caCamp(){const c=caTr();return c.air>(c.low?.4:.55)||c.jmp>=(c.low?3:4)}\n/* where the hero will be tau seconds from now if he keeps his course (gravity as in land()); he stops on the floor, or on a ledge that will be standing */\nfunction caPred(tau){let x=P.x,y=P.y,vy=P.on?0:P.vy,t=0;if(P.on)return{x,y,t:0};\n const vx=P.dash>0?P.dd*P.dsp:(P.ivx||0),h=1/60;\n while(t<tau){const py=y;vy+=1500*h;y+=vy*h;x=clamp(x+vx*(P.dash>0&&t>P.dash?0:1)*h,30,WW-30);t+=h;\n  if(vy>=0){if(y>=G)return{x,y:G,t};for(const p of PL)if(!(p.dead>t)&&x>p.x-6&&x<p.x+p.w+6&&py<=p.y+1&&y>=p.y)return{x,y:p.y,t}}}\n return{x,y,t}}\n/* how long the hero needs to reach the floor if he stops jumping now (he drops through a ledge, or it breaks under him) */\nfunction caFall(){if(P.on&&P.y>=G-2)return 0;const v=P.on?0:P.vy,h=Math.max(0,G-P.y);return(v+Math.sqrt(v*v+3000*h))/1500}\n/* his answers to jump-camping, per phase. Each reaches the air and the ledges; on the floor each is parried, dashed out of, or simply stood under */\nconst CAP=[null,{cahawk:2.4,stars:2,sky:1.6,rise:1.2,lance:1.2},{cahawk:2.2,stars:1.8,sky:1.4,rise:1,lance:1.2,fleche:1.4,tide:1.6},{cahawk:2.2,stars:1.8,sky:1.4,rise:1,lance:1.2,fleche:1.4,tide:1.6}];\nconst CAHN={stars:'air',rise:'air',cahawk:'cahawk',lance:'lance',fleche:'fleche',sky:''};\n/* no red circle on the floor, no purple mark still to go off and no Circle of Blood: an answer on top of one could leave no way out */\nfunction caSafe(){for(const z of zones)if(!z.done&&!z.air&&!z.tide)return false;for(const a of eshots)if(a.kind==='brand')return false;return!B.cg}\nfunction caPun(chain){const tb=Object.assign({},CAP[B.ph]);if(B.last&&tb[B.last])tb[B.last]*=.25;if(chain&&tb.tide)tb.tide*=.5;\n let sum=0;for(const k in tb)sum+=tb[k];let r=rnd()*sum;for(const k in tb){r-=tb[k];if(r<=0)return k}return'cahawk'}\nfunction caPick(){if(!caCamp()||!caSafe()||rnd()>(caTr().low?.96:.88))return'';const k=caPun(0);B.caQ=k;B.caN=0;\n if(k!=='tide'&&(!CAHN[k]||hint[CAHN[k]]))hintOnce('cajump','He reads your jumps! Off the floor you are his: keep your feet down, parry and dash');\n return k}\n/* a move begins: was the one before it beaten (no hit on you since it began)? Beaten twice running, it is left out of his next two picks.\n   Is this one an answer to your jumping? Then it warns for B.caW: the time to come down, and at least 0.7 s (0.45 s for a follow-up) */\nfunction caBegin(a){const c=caTr();\n if(c.mv){if(P.lh>=c.clk-c.mt-1e-6){c.beat[c.mv]=(c.beat[c.mv]|0)+1;if(c.beat[c.mv]>=2){c.ban[c.mv]=2;c.beat[c.mv]=0}}else c.beat[c.mv]=0}\n c.mv=a;c.mt=c.clk;\n B.caP=B.caQ===a?1:0;B.caQ='';if(!B.caP)B.caN=0;B.caF=B.caP&&B.caN>0?1:0;B.caW=B.caP?Math.max(B.caF?.45:.7,caFall()+.15):0;\n if(B.caP){c.nj0=c.nj;sfx('count_punish')}}\n/* an answer ends and you have jumped again since it began: the next one follows at once (two follow-ups at most) */\nfunction caChain(){const c=caTr();if(!B.caP||!CAP[B.ph][B.last]||(B.caN|0)>=2||c.nj===c.nj0||!caSafe()||mode!=='play')return false;\n B.caN=(B.caN|0)+1;const k=caPun(1);B.caQ=k;bossStart(k,P.x-B.x);return true}\n/* the other picks are weighed by how you fight */\nfunction caWeigh(tb){const c=caTr();\n for(const k in c.ban)if(c.ban[k]>0){c.ban[k]--;if(Object.keys(tb).length>2)delete tb[k]}   /* a pattern you have just beaten twice: not now */\n if(c.blk<1&&c.par>6&&tb.grab)tb.grab*=1.8;   /* you hold your guard but do not parry: the purple lunge, which no guard stops */\n if(c.dsh<1.5)for(const k of ['brand','lance'])if(tb[k])tb[k]*=1.3;   /* you dash a lot: marks and lances that follow you */\n if(c.lst)for(const k of ['waltz','smash','dive','grab'])if(tb[k])tb[k]*=1.4;   /* out of breath: little guard and no dash */\n if(c.low)for(const k of ['thrust','waltz','tp','smash','cahawk'])if(tb[k])tb[k]*=1.3}   /* you are low: he presses */\n/* he idles less between moves: 15% less on Easy, 25% on Normal, 30% on Hard and God, and 30% less again while you are under 40% health */\nconst CAI=[.85,.75,.7,.7],caIdle=()=>(CAI[DIFF]===undefined?.75:CAI[DIFF])*(caTr().low?.7:1);\n/* in idle: a heavy attack or a skill of yours that does not hurt him is answered at once by a quick thrust (0.34 s to strike), blinking in if he must */\nfunction caIdleAct(dt,ad,dx){const c=caTr();c.far=ad>230?c.far+dt:0;if(c.wcd>0)c.wcd-=dt;\n if(c.wcd<=0&&c.wh>0&&!(B.hf>0)&&Math.abs(P.y-G)<50&&ad<300){c.wcd=3;c.wh=0;sfx('count_punish');B.wz=0;B.combo=0;caBegin('thrust');\n  if(ad<150){B.last='thrust';wind();B.t=Math.max(Math.min(B.t,.34),.24)}else{B.last='tp';B.s='tp';B.t=.26;B.sky=0;spark(B.x,B.y-20,'#ff3b5c',16)}return true}\n return false}\n/* Crimson Stars aimed at you: the first burst where you will be when it goes off, the second over where you will land (a ledge, or head height\n   over the floor), the others beside it at head height. Air bursts never reach a hero standing on the floor */\nfunction caStars(n){const t0=B.caW,r=br(56),L=caPred(1.6),sd=(P.ivx||0)<0?-1:1;if(B.caF)n=Math.min(n,3);\n for(let i=0;i<n;i++){const t=t0+i*.12;let x,y;\n  if(i===0){const q=caPred(t);x=q.x;y=Math.min(q.y-30,G-AIRB-r)}\n  else if(i===1){x=L.x;y=Math.min(L.y-30,G-AIRB-r)}\n  else{x=L.x+(i%2?-sd:sd)*Math.ceil((i-1)/2)*116;y=G-AIRB-r}\n  x=clamp(x,50,WW-50);mkAir(x,r,t,bd(15),BRED);zones[zones.length-1].y=y}\n B.t=t0+n*.12}\n/* Rising Crescent: he steps beside where you will be when it cuts, so the cut goes up right there */\nfunction caRise(){B.t=B.caW;const L=caPred(B.t);let s=B.x<L.x?1:-1;if(L.x-s*56<40||L.x-s*56>WW-40)s=-s;spark(B.x,B.y-20,'#ff3b5c',14);B.x=clamp(L.x-s*56,40,WW-40);B.f=s;spark(B.x,B.y-20,'#ff3b5c',14)}\n/* Sky Blink: he appears behind where you will be when his thrust lands, at that height */\nfunction caSky(){const L=caPred(B.ph===3?.28:.5),s=-(Math.sign(P.ivx||0)||P.f);let x=L.x+s*90;if(x<40||x>WW-40)x=L.x-s*90;B.x=clamp(x,40,WW-40);B.base=Math.min(G-34,L.y-34)}\n/* Flèche: the line follows where you will be when he arrives */\nfunction caAim(){const L=caPred(Math.min(1.2,B.t+Math.abs(P.x-B.x)/900));B.ax=L.x;B.ay=L.y-34}\n/* Crimson Heron (1.5.0): he blinks beneath you (beneath where you will be, when he answers your jumping) and crouches under a blue column as high as the\n   top ledge, then springs straight up through it, rapier first */\nfunction caHawk(){const t=B.caP?B.caW:.75,L=B.caP?caPred(t):{x:P.x};spark(B.x,B.y-20,'#ff3b5c',16);\n B.cahx=clamp(L.x,40,WW-40);B.x=B.cahx;B.base=G-34;B.y=B.base;B.f=P.x>=B.x?1:-1;B.s='cah1';B.t=t;B.cahm=t;B.hitd=0;spark(B.x,B.y-20,TELC.w,16);\n hintOnce('cahawk','Crimson Heron! He springs up the blue column as high as the ledges: from the floor parry him, or dash out of it')}\nfunction caHawkUp(dt){const s=B.s;B.ng=.4;B.x=B.cahx;   /* touching him does not hurt while he does this: the spring is the hit */\n if(s==='cah1'){B.t-=dt;B.f=P.x>=B.x?1:-1;B.y=B.base;if(B.t<=0){B.s='cah2';B.hitd=0;sfx('count_heron');spark(B.x,G-4,TELC.w,18);shake=Math.max(shake,6)}return}\n if(s==='cah2'){B.base-=1250*dt;B.y=B.base;\n  if(!B.hitd&&Math.abs(P.x-B.x)<br(40)){B.f=sgn(P.x-B.x)||B.f;const r=foeHit(B,bd(18),26,br(40)+12);if(r)B.hitd=1;\n   if(r===2){B.s='stagger';B.t=1.8+frz();B.base=G-34;B.combo=0;if(B.guard){B.guard=0;B.sb=6}spark(B.x,B.y-10,'#ffffff',20);return}}   /* parried: dazed, and the Blood Shield breaks as for a parried thrust */\n  if(B.base<=CATOP){B.base=CATOP;B.y=B.base;B.s='cah3';B.t=.25}return}\n B.t-=dt;if(B.t<=0){B.base=Math.min(G-34,B.base+620*dt);if(B.base>=G-34){B.s='recover';B.t=.8;B.ng=.6}}B.y=B.base}   /* he hangs a moment at the top, then glides back down */\nfunction upB(dt){"
+},
+{
+"old_text": "function drawB(){\n const s=B.s;",
+"new_text": "function drawB(){\n const s=B.s;\n if(!drawB.gh)caDrawB(s);"
+},
+{
+"old_text": "cr=s==='sm1'||s==='sm3'",
+"new_text": "cr=s==='sm1'||s==='sm3'||s==='cah1'"
+},
+{
+"old_text": "const ra=s==='fl1'?-1.45:",
+"new_text": "const ra=s==='fl1'||s==='cah1'||s==='cah2'||s==='cah3'?-1.45:"
+},
+{
+"old_text": "if(w||rd||pm||sw1||s==='blades'||s==='fl1')",
+"new_text": "if(w||rd||pm||sw1||s==='blades'||s==='fl1'||s==='cah1')"
+},
+{
+"old_text": "/* ---------- Count Carmine: a floating duellist",
+"new_text": "/* ---------- the smarter Count's warnings (1.5.0), drawn behind him ----------\n   The Crimson Heron: a blue column exactly as wide as the spring hits and as high as it goes, filling up as he crouches, then a streak as he rises.\n   The landing of his dive reaches CAH above the floor, higher than a jump: a red band that tall stands over its circle */\nfunction caTall(x,r,a){g.fillStyle=hexA(BRED,.08+.14*a);g.fillRect(x-r,G-CAH,r*2,CAH);g.strokeStyle=hexA(BRED,.35+.45*a);g.lineWidth=2;g.setLineDash([8,6]);g.lineDashOffset=-T*30;\n g.beginPath();g.moveTo(x-r,G);g.lineTo(x-r,G-CAH);g.lineTo(x+r,G-CAH);g.lineTo(x+r,G);g.stroke();g.setLineDash([]);g.lineDashOffset=0}\nfunction caDrawB(s){\n if(s==='cah1'||s==='cah2'){const x=B.cahx,w=br(40),p=s==='cah1'?clamp(1-B.t/(B.cahm||.75),0,1):1,pu=.5+.5*Math.sin(T*24),top=CATOP-24;\n  g.fillStyle=hexA(TELC.w,.08+.1*p);g.fillRect(x-w,top,w*2,G-top);g.fillStyle=hexA(TELC.w,.12+.2*p);g.fillRect(x-w,G-(G-top)*p,w*2,(G-top)*p);\n  g.strokeStyle=hexA(TELC.w,.45+.45*pu);g.lineWidth=2.4;g.setLineDash([9,7]);g.lineDashOffset=T*40;g.beginPath();g.moveTo(x-w,G);g.lineTo(x-w,top);g.moveTo(x+w,G);g.lineTo(x+w,top);g.stroke();g.setLineDash([]);g.lineDashOffset=0;\n  g.fillStyle=hexA(TELC.w,.5+.4*pu);for(const dy of [0,1,2]){const ay=G-60-dy*90-((T*90)%90);if(ay<top+10)continue;g.beginPath();g.moveTo(x,ay-9);g.lineTo(x+8,ay+3);g.lineTo(x-8,ay+3);g.closePath();g.fill()}   /* arrows up the column */\n  if(s==='cah2'){pillar(x,G+2,34,G-B.y+10,TELC.w,.75);pillar(x,G+2,10,G-B.y+10,'#ffffff',.5)}}\n if(s==='dive2'&&B.dx!==undefined)caTall(B.dx,br(110),.5+.5*Math.sin(T*18));\n for(const z of zones)if(z.cah&&!z.done)caTall(z.x,z.r,1)}\n/* ---------- Count Carmine: a floating duellist"
+}
+]

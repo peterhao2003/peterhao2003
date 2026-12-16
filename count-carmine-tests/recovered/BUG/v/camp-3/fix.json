@@ -1,0 +1,2 @@
+[{"old_text":"const thr=SAVE.she==='thr'&&shOwn('thr')&&P.w<2,rows=thr?7:6;","new_text":"const thr=SAVE.she==='thr'&&shOwn('thr')&&(P.w<2||fists()),rows=thr?7:6;"},
+{"old_text":"she?SH[she].n+(P.w>1?' (needs sword or spear)':''):''","new_text":"she?SH[she].n+(P.w>1&&!fists()?' (needs sword or spear)':''):''"}]

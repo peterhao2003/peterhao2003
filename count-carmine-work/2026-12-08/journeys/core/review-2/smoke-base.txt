@@ -1,0 +1,3 @@
+ok   a run starts and the game steps 5 s without error 
+ok   sailing on reaches island 2 within 20 s 
+data {"cutscenes": ["leave", "arrive"]}

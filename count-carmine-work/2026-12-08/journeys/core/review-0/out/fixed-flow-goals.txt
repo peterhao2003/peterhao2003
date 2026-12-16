@@ -1,0 +1,106 @@
+ok   clear: walk to exit opens the camp and 1/1 closes it 
+ok   clear: leave > journey > arrive in order, ends on the next island 
+ok   clear: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   clear: journey length ~ J.dur 
+ok   clear: after arrival th/WW/BGC are the island's 
+ok   clear: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   clear: the arrival checkpoint is saved for the new island 
+ok   clear: the title card names the island we arrive on 
+ok   climb: walk to exit opens the camp and 1/1 closes it 
+ok   climb: leave > journey > arrive in order, ends on the next island 
+ok   climb: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   climb: journey length ~ J.dur 
+ok   climb: after arrival th/WW/BGC are the island's 
+ok   climb: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   climb: the arrival checkpoint is saved for the new island 
+ok   climb: the title card names the island we arrive on 
+ok   chase: walk to exit opens the camp and 1/1 closes it 
+ok   chase: leave > journey > arrive in order, ends on the next island 
+ok   chase: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   chase: journey length ~ J.dur 
+ok   chase: after arrival th/WW/BGC are the island's 
+ok   chase: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   chase: the arrival checkpoint is saved for the new island 
+ok   chase: the title card names the island we arrive on 
+ok   survive: walk to exit opens the camp and 1/1 closes it 
+ok   survive: leave > journey > arrive in order, ends on the next island 
+ok   survive: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   survive: journey length ~ J.dur 
+ok   survive: after arrival th/WW/BGC are the island's 
+ok   survive: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   survive: the arrival checkpoint is saved for the new island 
+ok   survive: the title card names the island we arrive on 
+ok   totems: walk to exit opens the camp and 1/1 closes it 
+ok   totems: leave > journey > arrive in order, ends on the next island 
+ok   totems: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   totems: journey length ~ J.dur 
+ok   totems: after arrival th/WW/BGC are the island's 
+ok   totems: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   totems: the arrival checkpoint is saved for the new island 
+ok   totems: the title card names the island we arrive on 
+ok   goblin: walk to exit opens the camp and 1/1 closes it 
+ok   goblin: leave > journey > arrive in order, ends on the next island 
+ok   goblin: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   goblin: journey length ~ J.dur 
+ok   goblin: after arrival th/WW/BGC are the island's 
+ok   goblin: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   goblin: the arrival checkpoint is saved for the new island 
+ok   goblin: the title card names the island we arrive on 
+ok   rest: walk to exit opens the camp and 1/1 closes it 
+ok   rest: leave > journey > arrive in order, ends on the next island 
+ok   rest: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   rest: journey length ~ J.dur 
+ok   rest: after arrival th/WW/BGC are the island's 
+ok   rest: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   rest: the arrival checkpoint is saved for the new island 
+ok   rest: the title card names the island we arrive on 
+ok   mini: walk to exit opens the camp and 1/1 closes it 
+ok   mini: leave > journey > arrive in order, ends on the next island 
+ok   mini: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   mini: journey length ~ J.dur 
+ok   mini: after arrival th/WW/BGC are the island's 
+ok   mini: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   mini: the arrival checkpoint is saved for the new island 
+ok   mini: the title card names the island we arrive on 
+ok   castle-next: walk to exit opens the camp and 1/1 closes it 
+ok   castle-next: leave > journey > arrive in order, ends on the next island 
+ok   castle-next: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   castle-next: journey length ~ J.dur 
+ok   castle-next: after arrival th/WW/BGC are the island's 
+ok   castle-next: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   castle-next: the arrival checkpoint is saved for the new island 
+ok   castle-next: the title card names the island we arrive on 
+ok   endless: walk to exit opens the camp and 1/1 closes it 
+ok   endless: leave > journey > arrive in order, ends on the next island 
+ok   endless: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   endless: journey length ~ J.dur 
+ok   endless: after arrival th/WW/BGC are the island's 
+ok   endless: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   endless: the arrival checkpoint is saved for the new island 
+ok   endless: the title card names the island we arrive on 
+ok   endless-mini-next: walk to exit opens the camp and 1/1 closes it 
+ok   endless-mini-next: leave > journey > arrive in order, ends on the next island 
+ok   endless-mini-next: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   endless-mini-next: journey length ~ J.dur 
+ok   endless-mini-next: after arrival th/WW/BGC are the island's 
+ok   endless-mini-next: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   endless-mini-next: the arrival checkpoint is saved for the new island 
+ok   endless-mini-next: the title card names the island we arrive on 
+ok   elite: walk to exit opens the camp and 1/1 closes it 
+ok   elite: leave > journey > arrive in order, ends on the next island 
+ok   elite: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   elite: journey length ~ J.dur 
+ok   elite: after arrival th/WW/BGC are the island's 
+ok   elite: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   elite: the arrival checkpoint is saved for the new island 
+ok   elite: the title card names the island we arrive on 
+ok   climb-camp-on-left: walk to exit opens the camp and 1/1 closes it 
+ok   climb-camp-on-left: leave > journey > arrive in order, ends on the next island 
+ok   climb-camp-on-left: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   climb-camp-on-left: journey length ~ J.dur 
+ok   climb-camp-on-left: after arrival th/WW/BGC are the island's 
+ok   climb-camp-on-left: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   climb-camp-on-left: the arrival checkpoint is saved for the new island 
+ok   climb-camp-on-left: the title card names the island we arrive on 
+ok   no exceptions out of frame() 
+data {"res": {"clear": {"arr1": true, "menu": true, "framesToMenu": 15, "menuClosed": true, "next": {"goal": "survive", "th": "dusk", "name": "Violet Reach"}, "seq": "leave>journey>arrive", "frames": 465, "jFrames": 391, "jdur": 6.5, "jk": "bridge", "juse": "walk", "label": "Isle 7 of 23", "jname": "Violet Reach", "leaveY": [370], "maxLeaveX": 1603.9999999999993, "fadeLeaveEnd": 0.9733333333333251, "stonesSeen": 0, "thBad": 0, "camJ": 0, "after": {"wv": 7, "w0": 6, "mode": "play", "cut": false, "goal": "survive", "cth": "dusk", "thOk": true, "WW": 1000, "expWW": 1000, "stripOk": true, "x": 70, "y": 370, "on": true, "vy": 0, "ln": 0.073, "lt": 0, "mv": false, "x60": 40, "hurt60": 0.016666666666680797, "ln60": 0, "fade": 0, "cam": 0, "camY": 0, "stones": 0, "run": {"s": 6, "st": "a"}, "jnameMatches": true, "menuOpen": false, "pending": false, "cleared": false, "exit": false, "far": [934, 934], "labelOk": true, "expLabel": "Isle 7 of 23"}}, "climb": {"arr1": true, "menu": true, "framesToMenu": 8, "menuClosed": true, "next": {"goal": "survive", "th": "autumn", "name": "Amber Woods"}, "seq": "leave>journey>arrive", "frames": 464, "jFrames": 390, "jdur": 6.5, "jk": "trail", "juse": "walk", "label": "Isle 8 of 23", "jname": "Amber Woods", "leaveY": [-490], "maxLeaveX": 511.9999999999992, "fadeLeaveEnd": 0.9733333333332985, "stonesSeen": 0, "thBad": 0, "camJ": 0, "after": {"wv": 8, "w0": 7, "mode": "play", "cut": false, "goal": "survive", "cth": "autumn", "thOk": true, "WW": 1000, "expWW": 1000, "stripOk": true, "x": 70, "y": 370, "on": true, "vy": 0, "ln": 0.073, "lt": 0, "mv": false, "x60": 40, "hurt60": 0, "ln60": 0, "fade": 0, "cam": 0, "camY": 0, "stones": 0, "run": {"s": 7, "st": "a"}, "jnameMatches": true, "menuOpen": false, "pending": false, "cleared": false, "exit": false, "far": [934, 934], "labelOk": true, "expLabel": "Isle 8 of 23"}}, "chase": {"arr1": true, "menu": true, "framesToMenu": 15, "menuClosed": true, "next": {"goal": "clear", "th": "dusk", "name": "Twiligh

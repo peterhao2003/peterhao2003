@@ -1,0 +1,3 @@
+[t1+.2,2.05,u=>{scHero(ex,Yb,{f:PT[3].f,ang:1.05+.03*u,lean:.36,
+=====>
+[t1+.2,2.05,u=>{scHero(ex,Yb,{f:PT[3].f,ang:.12+.03*u,lean:.36,

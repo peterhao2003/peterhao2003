@@ -1,0 +1,82 @@
+ok   WP[6] is the Trident 
+ok   every per-weapon table has an entry 6 
+ok   P.cds and P.cdt have 7 slots 
+ok   forge: more iron and wood than the spear 
+ok   canForge the trident with materials 
+ok   cleanForge keeps wf[6] 
+ok   carried() keeps the trident 
+ok   the forge lists the Trident with its price 
+ok   its forge button is enabled 
+ok   camp card: forging it takes 14 iron and 8 wood 
+ok   info text names the 25% tide bonus 
+ok   light and heavy damage a little above the spear 
+ok   reach a little shorter than the spear 
+ok   same speed class as the spear 
+ok   the twirl (second light) hurts a foe behind 
+ok   light combo is thrust, twirl, fork 
+ok   first light (thrust) hurts the foe in front for its light damage 
+ok   heavy 1 is the pinning plunge and staggers the foe for 1.2 s 
+ok   heavy 2 is the undertow sweep 
+ok   air light uses the air table 
+ok   shK is on with the trident 
+ok   with a shield, the third light is a shield bash 
+ok   G tapped raises the bubble for 2 s 
+FAIL hurtP blocked while it is up (with a share-of-health floor too) {"hp": 100, "hp0": 100}
+FAIL a red unblockable hit is blocked: no damage, no guard break {"r1": 0, "hp": 100, "st": 0}
+ok   a foe touching it is hurt every 0.3 s 
+ok   and pushed out 
+ok   it is gone after 2 s 
+ok   tap recharge is the info cd (9 s) 
+ok   works in the air 
+ok   the bubble leaves P.hurt at 0 (so no hook grabs) 
+ok   G held: it swells to full 
+ok   the burst deals heavy damage inside its radius (TRBD*2 = 48 at full) 
+ok   a foe far outside is untouched 
+ok   it reaches upwards 
+ok   foe knocked back 
+ok   held recharge is HCD[6] 
+ok   a short hold bursts small (200 away is outside) 
+ok   Q throws the trident 
+ok   no knife is thrown 
+ok   E, R, G say the trident is still flying 
+ok   the hero can still move 
+ok   it pierced every foe on its line 
+ok   and hurt them again on the way back 
+ok   it came back to the hand 
+ok   its recharge is TRQ=4 s 
+ok   no second throw during recharge 
+ok   turns at the island edge 
+ok   switching weapons while it flies: it still comes home, the sword throws a knife 
+ok   and it can be thrown again once back in hand 
+ok   back in hand on a new island 
+ok   failsafe: back after 4 s 
+ok   back in hand after save and continue 
+ok   dead 
+ok   back in hand after death and a new run 
+ok   tide bonus x1.25: light 
+ok   tide bonus x1.25: heavy 
+ok   tide bonus x1.25: throw 
+ok   tide bonus x1.25: bubble 
+ok   tide bonus x1.25: burst 
+ok   tide bonus x1.25: tide 
+ok   heavy weather counts 
+ok   the spear gets no bonus 
+ok   the HUD shows Tide +25% while wet 
+ok   Air Smash lands and launches a tide that hurts a foe 300 ahead 
+ok   and knocks it back 
+ok   not the foe behind 
+ok   the tide runs about 360 (470 away is untouched) 
+ok   it shares the Air Smash recharge 
+ok   from a ledge the tide spills over and hurts a foe on the ground below 
+ok   a mini boss is hurt by the tide 
+ok   but not pushed by it 
+ok   the trident glows gold at every stage 
+ok   brighter per stage 
+ok   every trident sound is played 
+ok   no other tri_ names 
+ok   an old save loads unchanged (no wf[6] added) 
+ok   cleanSave keeps the trident and the loadout 
+ok   a save code round trip keeps it 
+ok   mergeSave keeps it 
+ok   the run checkpoint keeps the trident in hand and its enhancement 
+data {"forge": {"iron": 14, "wood": 8}, "rule 1 tables": 27, "rule 2 numbers": 0, "rule 3 moves": 6, "h4": [0.2, 1.9000000000000004, "play", false, 100, null, 0.2, 100, null], "rule 4 aegis tap": 2, "rule 4 burst": 2, "rule 5 throw": 7, "rule 6 tide bonus": 7, "rule 7 tide": 3, "rule 8 gold glow": 1, "rule 9 sounds": 4, "rule 10 saves": 1}

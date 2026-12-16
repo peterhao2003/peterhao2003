@@ -1,0 +1,40 @@
+Count Carmine saves
+
+save1.json to save4.json
+  The game's four saves at http://localhost:3400 (a file appears once that save is used).
+  The game keeps them up to date by itself and reads them back if the browser loses its data.
+  Save names and passwords are not in them, so a password does not protect a file.
+
+Changing a save by hand
+  Best done while the game is closed, or on its title screen. Then reload the game:
+  it uses your changed file as it is, and says so under Camp > Save.
+  If you change a file while you are in the middle of a run, the game combines it with
+  its own progress instead (things can be added that way, but not taken away),
+  and keeps your changed version in old/.
+
+old/
+  saveN-YYYY-MM-DD.json      the first version of each day
+  saveN-deleted-....json     a deleted save (to bring it back: close the game tab,
+                             copy it here, rename it saveN.json, open the game again)
+  saveN-changed-....json     a version changed by hand that the game later wrote over
+  saveN-unreadable-....json  a file that could not be read
+
+.written.json
+  The game's own notes about what it last wrote. Leave it alone.
+
+2026-12-07-Peter / 2026-12-07-Brody
+  Copies of the claude.ai saves made on 2026-12-07. These do NOT update.
+  To restore one: open the file ending in -code.txt, press Cmd+A then Cmd+C,
+  and in the game go to Camp > Save, click the Save code box, press Cmd+V,
+  then press "Load this code". Loading adds progress and never removes any.
+
+2026-12-16-save1 / 2026-12-16-save2
+  Copies of save1.json and save2.json made on 2026-12-16, when the project moved
+  to one GitHub repository. These do NOT update.
+  To restore one: close the game tab, copy the file, name the copy saveN.json
+  (N = the save's number) in this folder, and open the game again.
+
+What GitHub gets
+  Only the dated copies and this note. save1.json to save4.json, old/ and
+  .written.json stay on each person's own computer (the .gitignore file in the
+  folder above says so), so one player's progress never replaces another's.

@@ -1,0 +1,3 @@
+[2.7,3.0,u=>{const e=ease(u);st.lean=lerp(.4,-.3,e);
+=====>
+[2.7,3.0,u=>{const e=ease(u);st.rv=eOut(Math.min(1,u*1.5));st.lean=lerp(.4,-.3,e);

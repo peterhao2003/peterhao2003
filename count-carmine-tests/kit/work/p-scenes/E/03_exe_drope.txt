@@ -1,0 +1,3 @@
+hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),{f:td,ang:.9+Math.sin(T*16)*.5,
+=====>
+hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),{f:td,ang:cap(.9+Math.sin(T*16)*.5,y1-lerp(hy,y1-30,e)+12),

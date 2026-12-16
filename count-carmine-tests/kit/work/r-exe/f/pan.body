@@ -1,0 +1,5 @@
+FILM.size(400);
+for(const t of ['warlord','champion','golem','archmage','necro','duelist','count']){REgo({t,px:420,ox:600,w:1});FILM.play(6);REunder(t+' spear',200);}
+REgo({t:'warlord',px:420,ox:600,w:2});FILM.play(6);REunder('warlord axe',200);
+REgo({t:'champion',px:420,ox:600,w:3});FILM.play(6);REunder('champion bow',200);
+FILM.done(3);

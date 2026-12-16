@@ -1,0 +1,3 @@
+FAIL bad scene: the game clock keeps running 3-10 s after the leave started {"ticks": 87, "T0": 0.804799999976158, "T1": 1.4129, "T2": 1.4129, "k1": "journey", "cut": "journey", "wv": 6, "w0": 6, "fade": 1}
+FAIL bad scene: the hero got to the next island {"wv": 6, "w0": 6, "cut": "journey"}
+page errors ["Uncaught Error: gy boom @4306"]

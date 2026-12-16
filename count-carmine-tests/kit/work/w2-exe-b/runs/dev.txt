@@ -1,0 +1,92 @@
+ok   archmage off: no scene when scenes are off 
+ok   archmage off: the hero is defeated (mode lose, 0 health) 
+ok   archmage off: the foe shot in flight is still there 
+ok   archmage off: nothing left behind, no scene error 
+ok   archmage end: an execution starts when the hero falls 
+ok   archmage end: it is the right execution, its own (not the fallback) 
+ok   archmage end: the run is over at once 
+ok   archmage end: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   archmage: it ends by itself in 4.2 to 4.4 s 
+ok   archmage end: the hero is defeated (mode lose, 0 health) 
+ok   archmage end: the foe shot in flight is still there 
+ok   archmage end: nothing left behind, no scene error 
+ok   archmage end: the boss is drawn by drawE again, idle, not winding up 
+ok   archmage end: the hero lies in the scene's end pose 
+ok   archmage enter: an execution starts when the hero falls 
+ok   archmage enter: it is the right execution, its own (not the fallback) 
+ok   archmage enter: the run is over at once 
+ok   archmage enter: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   archmage enter: skipped at once 
+ok   archmage enter: the hero is defeated (mode lose, 0 health) 
+ok   archmage enter: the foe shot in flight is still there 
+ok   archmage enter: nothing left behind, no scene error 
+ok   archmage enter: the boss is drawn by drawE again, idle, not winding up 
+ok   archmage enter: the hero lies in the scene's end pose 
+ok   archmage nos: an execution starts when the hero falls 
+ok   archmage nos: it is the right execution, its own (not the fallback) 
+ok   archmage nos: the run is over at once 
+ok   archmage nos: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   archmage nos: skipped at once 
+ok   archmage nos: the hero is defeated (mode lose, 0 health) 
+ok   archmage nos: the foe shot in flight is still there 
+ok   archmage nos: nothing left behind, no scene error 
+ok   archmage nos: the boss is drawn by drawE again, idle, not winding up 
+ok   archmage nos: the hero lies in the scene's end pose 
+ok   necro off: no scene when scenes are off 
+ok   necro off: the hero is defeated (mode lose, 0 health) 
+ok   necro off: the foe shot in flight is still there 
+ok   necro off: nothing left behind, no scene error 
+ok   necro end: an execution starts when the hero falls 
+ok   necro end: it is the right execution, its own (not the fallback) 
+ok   necro end: the run is over at once 
+ok   necro end: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   necro: it ends by itself in 4.2 to 4.4 s 
+ok   necro end: the hero is defeated (mode lose, 0 health) 
+ok   necro end: the foe shot in flight is still there 
+ok   necro end: nothing left behind, no scene error 
+ok   necro end: the boss is drawn by drawE again, idle, not winding up 
+ok   necro end: the hero lies in the scene's end pose 
+ok   necro enter: an execution starts when the hero falls 
+ok   necro enter: it is the right execution, its own (not the fallback) 
+ok   necro enter: the run is over at once 
+ok   necro enter: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   necro enter: skipped at once 
+ok   necro enter: the hero is defeated (mode lose, 0 health) 
+ok   necro enter: the foe shot in flight is still there 
+ok   necro enter: nothing left behind, no scene error 
+ok   necro enter: the boss is drawn by drawE again, idle, not winding up 
+ok   necro enter: the hero lies in the scene's end pose 
+ok   necro nos: an execution starts when the hero falls 
+ok   necro nos: it is the right execution, its own (not the fallback) 
+ok   necro nos: the run is over at once 
+ok   necro nos: the boss is hidden from drawE while it runs (drawn by the scene) 
+ok   necro nos: skipped at once 
+ok   necro nos: the hero is defeated (mode lose, 0 health) 
+ok   necro nos: the foe shot in flight is still there 
+ok   necro nos: nothing left behind, no scene error 
+ok   necro nos: the boss is drawn by drawE again, idle, not winding up 
+ok   necro nos: the hero lies in the scene's end pose 
+ok   archmage: played out or skipped by Enter or noScene(), boss and hero end in the same place 
+ok   necro: played out or skipped by Enter or noScene(), boss and hero end in the same place 
+ok   archmage 240 away: she does not move 
+ok   archmage 70 away: she blinks to 240 on her side 
+ok   archmage near the left wall, hero to her left: she blinks round the hero 
+ok   necro 200 away: he does not blink; walks 45 away at the end 
+ok   necro 800 away: he blinks to 200, then walks 45 off 
+ok   necro too near the wall: blinks round the hero, keeps room for his walk 
+ok   archmage: killed in mid-air, the scene still plays and the body ends on the floor 
+ok   necro: killed in mid-air, the scene still plays and the body ends on the floor 
+ok   archmage sw: the hero is saved, no scene 
+ok   archmage sw: the next killing blow plays the execution 
+ok   archmage sw: and then the hero is defeated 
+ok   archmage helm: the hero is saved, no scene 
+ok   archmage helm: the next killing blow plays the execution 
+ok   archmage helm: and then the hero is defeated 
+ok   necro sw: the hero is saved, no scene 
+ok   necro sw: the next killing blow plays the execution 
+ok   necro sw: and then the hero is defeated 
+ok   necro helm: the hero is saved, no scene 
+ok   necro helm: the next killing blow plays the execution 
+ok   necro helm: and then the hero is defeated 
+ok   the boss gone mid-scene: it ends at once, defeat follows 
+data {"draws": 7512, "D": {"archmage/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "necro/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "necro/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "necro/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "necro/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 3

@@ -1,0 +1,1 @@
+data {"exitTab": {"mode": "play", "wv": 1, "goal": "clear", "cut": null, "cutT": null, "SCN": null, "PZ": false, "menuOpen": true, "CAMPA": true, "pending": false, "exit": true, "cleared": true, "mtab": "skills", "BOFF": "", "px": 1510, "py": 370, "hp": 100, "B": null, "FG": false, "hst": -6.98517632624629e-13}, "errs": [], "frames": 12669, "ok": 73}

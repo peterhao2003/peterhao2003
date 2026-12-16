@@ -1,0 +1,186 @@
+[
+{
+"old_text": "/* k: L light, H heavy, A skill",
+"new_text": "/* ---------- sounds of blows that land (1.5.0) ----------\n   sw2PJ = [projectile, foe, time]: the knife loop sets it just before its hurtFoe call, so a blow knows it came from an arrow or a dagger.\n   sw2One plays a name at most once per tick (ST.time only moves in step), so a skill that strikes five foes at once makes one hit, not five.\n   The stamp keeps the ST object too: a new run starts a new ST at time 0, and its first hits must not match the last run's stamps */\nlet sw2PJ=null;const sw2T={};\nfunction sw2One(n,o){const s=sw2T[n];if(s&&s[0]===ST&&s[1]===ST.time)return;sw2T[n]=[ST,ST.time];sfx(n,o)}\n/* indirect hits (X: thorns, lightning, a pulled dagger, the boots' stomp) and the thrown shield (T) are silent here: what caused them has\n   its own sound. A thrown dagger that sticks sounds in the knife loop (dagger_stick); one that kills, or a critical one, hits here */\nfunction sw2Hit(o,a,k,crit){\n if(k==='X'||k==='T')return;\n const pj=sw2PJ&&sw2PJ[1]===o&&sw2PJ[2]===ST.time?sw2PJ[0]:null;\n if(!crit&&pj&&pj.dag&&o.hp>0)return;\n const hv=k==='H'||k==='Q'||(k==='A'&&a>=16),   /* heavy attacks, slams and the stronger skills */\n  n=crit?'hit_crit':pj&&pj.ar?'arrow_hit':hv?'hit_heavy':'hit_light';\n sw2One(n,{x:o.x,v:crit?1:clamp(.5+a/50,.5,1),p:(pj&&!pj.ar?1.12:pj&&hv?.88:1)/Math.sqrt(o.sc||1)*(o===B||o.mini?.88:1)})}   /* bigger foes sound lower, knives and orbs a little higher, a heavy arrow lower */\n/* k: L light, H heavy, A skill"
+},
+{
+"old_text": "/* light attacks chain through three moves",
+"new_text": "/* ---------- sounds of the hero's swings and skills (1.5.0) ----------\n   a swing as it starts, by weapon, light or heavy; each light of a chain a little higher. Bare fists punch, the bow draws (it sounds again\n   when it looses, in strike), and a shield bash sounds when it lands, in strike */\nconst SW2S=['sword','spear','axe','','dagger','rapier'];\nfunction sw2Swing(k){\n if(P.sb)return;\n const h=k==='H';\n if(P.w===3){sfx('bow_draw',{v:h?1:.6,p:h?.85:1.15});return}\n if(P.fst){sfx('punch',{v:h?1:.7,p:h?.85:1.05});return}\n const s=SW2S[P.w];if(s)sfx('swing_'+s+(h?'_heavy':''),{p:(P.air?1.06:1)*(h?1:1+.05*P.sv)})}\n/* heavy in the air: the weapon raised for the Air Smash, or the bow drawn for the Sky Shot */\nfunction sw2Air(){if(P.w===3)sfx('bow_draw',{v:.8,p:1.25});else if(fists())sfx('punch',{p:.8});else{const s=SW2S[P.w];if(s)sfx('swing_'+s+'_heavy',{p:.85})}}\n/* a skill as G is pressed: the ones whose big moment comes a moment later wind up audibly (Whirl Slash, Shadow Step and the Crescents strike at once and sound then) */\nfunction sw2Sk(){const s=P.sk0;if(s==='lunge')sfx('skill_lunge');else if(s==='slam')sfx('swing_axe_heavy',{v:.7,p:.8});else if(s==='rain')sfx('bow_draw',{p:.9})}\n/* G kept down: the Bat Swarm takes over, or the Lunge becomes the Piercing Charge; the other held skills sound at every spin, volley, slam or blink */\nfunction sw2Held(sw){if(sw)sfx('skill_bat_swarm');else if(P.sk0==='lunge')sfx('skill_lunge',{p:.8})}\n/* light attacks chain through three moves"
+},
+{
+"old_text": "{o.wp=.6;",
+"new_text": "{o.wp=.6;sfx('hit_elite_shield',{x:o.x,v:.5,p:1.3});"
+},
+{
+"old_text": "if(o.esh>0){o.esh-=",
+"new_text": "if(o.esh>0){if(k!=='X')sw2One('hit_elite_shield',{x:o.x,v:k==='H'||k==='Q'?1:.7});o.esh-="
+},
+{
+"old_text": "if(o.esh<=0){o.esh=0;",
+"new_text": "if(o.esh<=0){o.esh=0;sw2One('guard_break',{x:o.x,p:1.2});"
+},
+{
+"old_text": "else{o.gt=o.t==='champion'?5:7;",
+"new_text": "else{sfx('guard_break',{x:o.x});o.gt=o.t==='champion'?5:7;"
+},
+{
+"old_text": "spark(o.x-o.f*30,cy(o),'#ffffff',5);",
+"new_text": "if(k!=='X'&&k!=='T')sw2One('hit_guard',{x:o.x,p:k==='L'?1.05:.92});spark(o.x-o.f*30,cy(o),'#ffffff',5);"
+},
+{
+"old_text": "o.loot=0;pops.push(",
+"new_text": "o.loot=0;sfx('dagger_pull',{x:o.x,p:1.2});pops.push("
+},
+{
+"old_text": "dmg(o,a,col,crit);",
+"new_text": "dmg(o,a,col,crit);sw2Hit(o,a,k,crit);"
+},
+{
+"old_text": "function zap(o){",
+"new_text": "function zap(o){sfx('sw2_zap',{x:o.x});"
+},
+{
+"old_text": "if(bo('shock'))pw.push(",
+"new_text": "if(bo('shock'))sfx('sw2_parry_wave'),pw.push("
+},
+{
+"old_text": "function pull(t){",
+"new_text": "function pull(t){sfx('dagger_pull',{x:t.x});"
+},
+{
+"old_text": "function recall(){",
+"new_text": "function recall(){sfx('sw2_dagger_recall');"
+},
+{
+"old_text": "l.length>1)P.lock=",
+"new_text": "l.length>1)sfx('ui_pick',{v:.4,p:1.3}),P.lock="
+},
+{
+"old_text": "spark(P.x+P.f*12,P.y-40,'#ff3b5c',8);",
+"new_text": "sfx('orb_cast',{p:n>3?.92:1});spark(P.x+P.f*12,P.y-40,'#ff3b5c',8);"
+},
+{
+"old_text": "if(P.dg<=0){pops.push(",
+"new_text": "if(P.dg<=0){sfx('ui_deny',{v:.6});pops.push("
+},
+{
+"old_text": "P.dg--;P.kt=",
+"new_text": "P.dg--;sfx('dagger_throw');P.kt="
+},
+{
+"old_text": "P.ktk=P.ktkM=P.kd+4}",
+"new_text": "sfx('knife_throw',{p:n>1?.95:1});P.ktk=P.ktkM=P.kd+4}"
+},
+{
+"old_text": "if(shK()!=='thr'){",
+"new_text": "if(shK()!=='thr'){sfx('ui_deny',{v:.6});"
+},
+{
+"old_text": "P.shcd=SHCD}",
+"new_text": "sfx('shield_throw');P.shcd=SHCD}"
+},
+{
+"old_text": "if(o){s.hit.push(o);",
+"new_text": "if(o){s.hit.push(o);sfx('shield_bounce',{x:s.x});"
+},
+{
+"old_text": "if(d<26){P.shOut=null;",
+"new_text": "if(d<26){P.shOut=null;sfx('shield_catch');"
+},
+{
+"old_text": "P.sb=sh&&P.sv===2;",
+"new_text": "P.sb=sh&&P.sv===2;sw2Swing(k);"
+},
+{
+"old_text": "spark(P.x,P.y-30,'#7a2a7a',10);streak",
+"new_text": "sfx('hero_dash_bat',{v:.8,p:1.15});spark(P.x,P.y-30,'#7a2a7a',10);streak"
+},
+{
+"old_text": "rings.push({x:P.x+P.f*22,y:P.y-35",
+"new_text": "sfx(k==='H'?'bow_shot_heavy':'bow_shot',{p:n>2?.95:1});rings.push({x:P.x+P.f*22,y:P.y-35"
+},
+{
+"old_text": "if(P.sb){const sx=",
+"new_text": "if(P.sb){sfx('shield_bash',{v:k==='L'?.75:1,p:k==='L'?1.1:.85});const sx="
+},
+{
+"old_text": "if(P.w===2&&k==='H'){const x=",
+"new_text": "if(P.w===2&&k==='H'){sfx('sw2_axe_ground');const x="
+},
+{
+"old_text": "function crescents(){",
+"new_text": "function crescents(){sfx('skill_crescents',{p:P.hk?1.1:1});"
+},
+{
+"old_text": "function vortexBurst(){",
+"new_text": "function vortexBurst(){sfx('sw2_bat_burst');"
+},
+{
+"old_text": "function smashLand(){",
+"new_text": "function smashLand(){sfx('air_smash',{p:.8});"
+},
+{
+"old_text": "const h=plungeHit(),x=P.x;",
+"new_text": "const h=plungeHit(),x=P.x;sfx('air_smash',{v:Math.min(1,.6+h.r/250),p:Math.sqrt(95/h.r)});"
+},
+{
+"old_text": "function skyShot(){",
+"new_text": "function skyShot(){sfx('sky_shot');"
+},
+{
+"old_text": "function skyBurst(x,y,first){",
+"new_text": "function skyBurst(x,y,first){sfx('sw2_sky_burst',{x});"
+},
+{
+"old_text": "m=m||1;shake=24;",
+"new_text": "m=m||1;sfx('skill_quake',{p:m>1?.82:1});shake=24;"
+},
+{
+"old_text": "const sw=P.w===5&&P.vamp;",
+"new_text": "const sw=P.w===5&&P.vamp;sw2Held(sw);"
+},
+{
+"old_text": "for(let i=0;i<P.cds.length;i++)",
+"new_text": "if(P.cds[P.w]>0&&P.cds[P.w]<=dt)sfx('skill_ready');for(let i=0;i<P.cds.length;i++)"
+},
+{
+"old_text": "P.sk0='smash';",
+"new_text": "P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});"
+},
+{
+"old_text": "P.sk0=P.w===3?'skyshot':'plunge';",
+"new_text": "P.sk0=P.w===3?'skyshot':'plunge';sw2Air();"
+},
+{
+"old_text": "fists()){tap('g');",
+"new_text": "fists()){tap('g');sfx('ui_deny',{v:.6});"
+},
+{
+"old_text": "P.sk0=SKN[P.w];",
+"new_text": "P.sk0=SKN[P.w];sw2Sk();"
+},
+{
+"old_text": "if(!P.did&&P.e>=.15){P.did=1;",
+"new_text": "if(!P.did&&P.e>=.15){P.did=1;sfx('skill_whirl');"
+},
+{
+"old_text": "if(P.hn<=0){P.hn=.25;",
+"new_text": "if(P.hn<=0){P.hn=.25;sfx('skill_whirl',{v:.55,p:1.15});"
+},
+{
+"old_text": "P.did=1;shake=Math.max(shake,6);",
+"new_text": "P.did=1;sfx('skill_arrow_rain',{p:P.hk?.92:1});shake=Math.max(shake,6);"
+},
+{
+"old_text": "pool.find(o=>!P.hs.includes(o)):pool[0];",
+"new_text": "pool.find(o=>!P.hs.includes(o)):pool[0];if(t||!P.hk)sfx('skill_shadow_step',{p:P.hk?1.12:1});"
+},
+{
+"old_text": "k.hit.push(o);",
+"new_text": "k.hit.push(o);sw2PJ=[k,o,ST.time];"
+},
+{
+"old_text": "{o.stuck=(o.stuck||0)+1;",
+"new_text": "{sfx('dagger_stick',{x:o.x});o.stuck=(o.stuck||0)+1;"
+}
+]

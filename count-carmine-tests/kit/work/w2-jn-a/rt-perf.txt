@@ -1,0 +1,7 @@
+ok   jaClimb/highsky: a journey frame costs no more than a forest trail frame (0.112 ms) 
+ok   jaClimb/sunset: a journey frame costs no more than a forest trail frame (0.112 ms) 
+ok   jaSnow/snow: a journey frame costs no more than a forest trail frame (0.112 ms) 
+ok   jaSnow/moon: a journey frame costs no more than a forest trail frame (0.112 ms) 
+ok   jaStorm/storm: a journey frame costs no more than a forest trail frame (0.112 ms) 
+ok   jaStorm/night: a journey frame costs no more than a forest trail frame (0.112 ms) 
+data {"ms_per_frame": {"forest/autumn": {"play": 0.113, "journey": 0.111}, "forest/night": {"play": 0.096, "journey": 0.112}, "jaClimb/highsky": {"play": 0.112, "journey": 0.118}, "jaClimb/sunset": {"play": 0.141, "journey": 0.112}, "jaSnow/snow": {"play": 0.085, "journey": 0.118}, "jaSnow/moon": {"play": 0.103, "journey": 0.119}, "jaStorm/storm": {"play": 0.115, "journey": 0.116}, "jaStorm/night": {"play": 0.12, "journey": 0.09}}}

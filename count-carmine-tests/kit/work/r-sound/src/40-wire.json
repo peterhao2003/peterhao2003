@@ -1,0 +1,18 @@
+[
+{
+"old_text": "rogue:['knight_swing',.6,1.25]",
+"new_text": "rogue:['rogue_attack',.8,1]"
+},
+{
+"old_text": "soldier:['knight_swing',.8,1.05]",
+"new_text": "soldier:['soldier_attack',.9,1]"
+},
+{
+"old_text": "const SW3D={slime:'slime_die',goblin:'goblin_die',",
+"new_text": "const SW3D={slime:'slime_die',skeleton:'skeleton_die',goblin:'goblin_die',"
+},
+{
+"old_text": "const rsFind=(q,s)=>q.split(/\\s+/).every(x=>s.includes(x));",
+"new_text": "const rsFind=(q,s)=>q.split(/\\s+/).every(x=>s.includes(x));\n/* rs: recipes that nothing in the game plays (yet): the Sound list says so, so no time goes into tuning them. elite_split and elite_boom have\n   newer twins that do play (sw3_elite_split; bomber_fuse and bomber_boom); so has c_duel (the Count's duel plays c_circle); the healer's aura, the totem and the skeleton's rattle have no moment */\nfor(const n of ['elite_split','elite_boom','elite_heal','totem_hum','skeleton_rattle','travel_hop','c_duel'])if(SFX[n]&&!/not played/.test(SFX[n].w||''))SFX[n].w=(SFX[n].w||'')+' (not played by the game yet)';"
+}
+]

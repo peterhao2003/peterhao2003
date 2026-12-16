@@ -1,0 +1,8 @@
+[
+ {"old_text": " if(typeof s.she==='string')SAVE.she=s.she;\n",
+  "new_text": " SAVE.she=typeof s.she==='string'?s.she:null;   /* '' is a shield taken off on purpose; null is an old save from before 'she', which gets its first shield */\n"},
+ {"old_text": "if(!SH[SAVE.she]||!SAVE.shs[SAVE.she])SAVE.she=Object.keys(SH).find(k=>SAVE.shs[k])||'';\nSAVE.races",
+  "new_text": "if(SAVE.she!==''&&(!SH[SAVE.she]||!SAVE.shs[SAVE.she]))SAVE.she=Object.keys(SH).find(k=>SAVE.shs[k])||'';\nSAVE.races"},
+ {"old_text": " if(b){mergeSave(b);if(!SH[SAVE.she]||!SAVE.shs[SAVE.she])SAVE.she=Object.keys(SH).find(q=>SAVE.shs[q])||'';save();stats()}",
+  "new_text": " if(b){const had=Object.keys(SH).some(q=>SAVE.shs[q]);mergeSave(b);if(!had&&!SAVE.she)SAVE.she=Object.keys(SH).find(q=>SAVE.shs[q])||'';save();stats()}"}
+]

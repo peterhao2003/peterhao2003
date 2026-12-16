@@ -1,0 +1,6 @@
+[43123:187660:1212/102209.402327:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[43123:187660:1212/102209.402734:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[43123:187660:1212/102209.402833:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+[43123:187660:1212/102209.402921:ERROR:ui/display/mac/cv_display_link_mac.mm:191] CVDisplayLinkCreateWithCGDisplay failed. CVReturn: -6670
+Trying to load the allocator multiple times. This is *not* supported.
+[43118:187577:1212/102209.475381:ERROR:components/headless/command_handler/headless_command_handler.cc:403] Page load failed: net::ERR_INVALID_URL

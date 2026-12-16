@@ -1,0 +1,18 @@
+[
+ {
+  "old_text": "if(NEXT){exit=false;matTake();startCut('leave')}",
+  "new_text": "if(NEXT){exit=false;matTake();saveRun();startCut('leave')}"
+ },
+ {
+  "old_text": " try{J.sc.init(J)}catch(e){jErr(e);J.use='walk';J.sc=JNY.walk;J.parts=[];J.cv={};JNY.walk.init(J)}   /* a scene that fails to set up falls back to the plain walk */\n let t=0,px=J.x0+40,py=J.gy(J.x0+40);P.x=px;P.y=py;\n for(const s of J.segs){s.d=Math.max(.001,+s.d||0);s.t0=t;t+=s.d;   /* look and wait stand where the segment before them ended, unless they give x,y */\n  if((s.k==='look'||s.k==='wait')&&s.x===undefined){s.x=px;if(s.y===undefined)s.y=py}\n  const e=jSeg(J,s,1);if(e){px=e.x;py=e.y}}\n J.st=t;\n J.dur=clamp(+J.dur||t||6,1,12);J.S=S;\n WW=Math.max(W,J.x1-Math.min(0,J.x0)+400);BGC=null;initAmb();fade=1;\n jHero(J,0);",
+  "new_text": " const prep=()=>{J.sc.init(J);\n let t=0,px=J.x0+40,py=J.gy(J.x0+40);P.x=px;P.y=py;\n for(const s of J.segs){s.d=Math.max(.001,+s.d||0);s.t0=t;t+=s.d;\n  if((s.k==='look'||s.k==='wait')&&s.x===undefined){s.x=px;if(s.y===undefined)s.y=py}\n  const e=jSeg(J,s,1);if(e){px=e.x;py=e.y}}\n J.st=t;J.dur=clamp(+J.dur||t||6,1,12);J.S=S;J.t=0;J.si=-1;jHero(J,0)};\n try{prep()}catch(e){jErr(e);J.use='walk';J.sc=JNY.walk;J.parts=[];J.cv={};J.segs=[];J.gy=()=>G;cut.jp=null;prep()}   /* a scene that fails to set up (init, ground line, segments) falls back to the plain walk */\n WW=Math.max(W,J.x1-Math.min(0,J.x0)+400);BGC=null;initAmb();fade=1;"
+ },
+ {
+  "old_text": "}catch(e){jErr(e);while(dp-->0)g.restore();J.t=J.dur}",
+  "new_text": "}catch(e){jErr(e);while(dp-->0)g.restore();try{if(g.reset)g.reset();else cv.width=cv.width}catch(_){}J.t=J.dur}"
+ },
+ {
+  "old_text": "if((mode!=='play'&&mode!=='title')||FG)D.enter=.15",
+  "new_text": "if((mode!=='play'&&mode!=='title')||FG||cut&&cut.kind==='journey')D.enter=.15"
+ }
+]

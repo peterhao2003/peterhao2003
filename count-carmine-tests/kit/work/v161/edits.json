@@ -1,0 +1,78 @@
+[
+ {
+  "old_text": "/* ---------- island-to-island cutscene: scripted hops, no physics, cannot touch chests ---------- */\nfunction rightStones(){stones=[{x:WW+50,y:300,w:90},{x:WW+190,y:270,w:90},{x:WW+330,y:300,w:90}]}",
+  "new_text": "/* ---------- island-to-island cutscene: scripted steps, no physics, cannot touch chests ----------\n   Since 1.6.1 nobody hops over stepping stones any more (the owner asked for the journeys to replace that): on leaving, the hero walks to the\n   island's edge while the screen fades and the journey takes over; on arriving, the hero walks in from the left edge. No stones are drawn */\nfunction rightStones(){stones=[]}"
+ },
+ {
+  "old_text": "  if(CUR.tall){const x=P.x,y=P.y;stones=[{x:x+60,y:y-12,w:90},{x:x+200,y:y-42,w:90},{x:x+340,y:y-12,w:90}];pts=[{x,y},{x:x+105,y:y-12},{x:x+245,y:y-42},{x:x+385,y:y-12},{x:x+530,y:y+8}]}\n  else{rightStones();pts=[{x:P.x,y:P.y}];if(P.y<G-5)pts.push({x:Math.min(P.x+50,WW-26),y:G});pts.push({x:WW-24,y:G,run:1},{x:WW+95,y:300},{x:WW+235,y:270},{x:WW+375,y:300},{x:WW+520,y:320})}}\n else if(th.castle){stones=[];P.x=-30;P.y=G;pts=[{x:-30,y:G},{x:80,y:G,run:1}]}\n else{stones=[{x:-420,y:300,w:90},{x:-280,y:270,w:90},{x:-140,y:300,w:90}];P.x=-375;P.y=300;pts=[{x:-375,y:300},{x:-235,y:270},{x:-95,y:300},{x:70,y:G}]}",
+  "new_text": "  stones=[];pts=[{x:P.x,y:P.y}];\n  if(CUR.tall)pts.push({x:gs.top?Math.max(P.x,Math.min(P.x+36,gs.top.x1-8)):P.x+36,y:P.y,run:1,min:.55});   /* a few steps to the end of the summit ledge */\n  else{if(P.y<G-5)pts.push({x:Math.min(P.x+50,WW-26),y:G});pts.push({x:Math.max(P.x+30,WW-24),y:G,run:1,min:.55})}}   /* down to the ground if need be, then a walk to the edge */\n else{stones=[];P.x=-30;P.y=G;pts=[{x:-30,y:G},{x:th.castle?80:70,y:G,run:1}]}   /* every arrival walks in from the left, as the castle's always did */"
+ },
+ {
+  "old_text": " if(kind==='arrive'){fade=1;cam=th.castle?0:clamp(P.x-W/2,-520,WW-W+520);camP=cam}}",
+  "new_text": " if(kind==='arrive'){fade=1;cam=0;camP=cam}}"
+ },
+ {
+  "old_text": "const a=cut.pts[cut.i],b=cut.pts[cut.i+1],run=!!b.run,dur=Math.max(.18,Math.abs(b.x-a.x)/(run?300:340));",
+  "new_text": "const a=cut.pts[cut.i],b=cut.pts[cut.i+1],run=!!b.run,dur=Math.max(b.min||.18,Math.abs(b.x-a.x)/(run?300:340)),wk=clamp(Math.abs(b.x-a.x)/dur/300,.35,1);   /* wk: a short stretch is walked, so the legs slow down with the feet */"
+ },
+ {
+  "old_text": "P.mv=run;if(run)P.wt+=14*dt;P.f=1;",
+  "new_text": "P.mv=run;if(run)P.wt+=14*dt*wk;P.f=1;"
+ },
+ {
+  "old_text": "const tc=cut?(th.castle?0:clamp(P.x-W/2,-520,WW-W+520)):clamp(P.x-W/2,0,Math.max(0,WW-W));",
+  "new_text": "const tc=clamp(P.x-W/2,0,Math.max(0,WW-W));   /* the camera stays on the island during the cutscene too: there are no stepping stones beyond its edges any more */"
+ },
+ {
+  "old_text": "const VERSION='1.6.0';",
+  "new_text": "const VERSION='1.6.1';"
+ },
+ {
+  "old_text": "col:fst?'#ffd9a0':WP[P.w].hc}};",
+  "new_text": "col:fst?'#ffd9a0':P.w===6?TRSEA:WP[P.w].hc}};   /* the trident's Air Smash is a burst of sea water, not the red of the other heavy blows (the owner asked, 1.6.1) */\nconst TRSEA='#3fc8f0';"
+ },
+ {
+  "old_text": "debris(x,P.y,th.dirt[0],14);cracks.push({x,y:P.y,l:3});\n for(let i=0;i<10;i++)fx.push({x:x+(rnd()-.5)*h.r*1.4,y:P.y-2,",
+  "new_text": "debris(x,P.y,th.dirt[0],14);cracks.push({x,y:P.y,l:3});\n /* the trident: a crown of water thrown up around the blow: drops that rise and fall, a foam ring and a wide pale ring */\n if(P.w===6){ring(x,P.y-4,h.r*1.3,'#bff4ff');ring(x,P.y-10,h.r*.8,'#ffffff');if(fx.length<600)for(let i=0;i<26;i++)fx.push({x:x+(rnd()-.5)*h.r*1.3,y:P.y-4,vx:(rnd()-.5)*420,vy:-200-rnd()*340,l:.5+rnd()*.4,c:i%3?'#bff4ff':'#ffffff',s:2.5+rnd()*3,rd:1})}\n for(let i=0;i<10;i++)fx.push({x:x+(rnd()-.5)*h.r*1.4,y:P.y-2,"
+ },
+ {
+  "old_text": "function weapon2(x,y,ang,w,off,cnt,en){\n g.save();g.translate(x+(w===3?0:off),y);g.rotate(ang);g.lineJoin='round';",
+  "new_text": "const TRGR=12;   /* the trident is held this much nearer its middle (the owner asked, 1.6.1) */\nfunction weapon2(x,y,ang,w,off,cnt,en){\n g.save();g.translate(x+(w===3?0:off),y);g.rotate(ang);g.lineJoin='round';if(w===6)g.translate(-TRGR,0);"
+ },
+ {
+  "old_text": "L=(w===1||w===6?100:w===4?30:w===5?64:w===3?0:55)*sc;",
+  "new_text": "L=(w===1?100:w===6?100-TRGR:w===4?30:w===5?64:w===3?0:55)*sc;"
+ },
+ {
+  "old_text": "const L=w===1||w===6?104:w===4?(P.fst?5:30):w===5?64:w===2?62:55,cx=wX+ca*L,",
+  "new_text": "const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:w===2?62:55,cx=wX+ca*L,"
+ },
+ {
+  "old_text": "halo(92,0,18*gr,'#ffb820',.45*k);halo(4,0,10*gr,'#ffd24a',.35*k)}",
+  "new_text": "halo(92,0,18*gr,'#ffb820',.45*k);halo(4,0,10*gr,'#ffd24a',.35*k);\n /* since 1.6.1 a richer aura: gold runs down the whole shaft, and a wide slow pulse sits round the head (a second, paler one from stage 4) */\n bladeAura(-10,70,3.2,'#ffd24a',k*.4,gr);halo(92,0,(30+6*Math.sin(T*3))*gr,'#ffd24a',.3*k);if(st>3)halo(92,0,46*gr,'#fff0b0',.16*k*(1+.5*Math.sin(T*5)))}"
+ },
+ {
+  "old_text": "if(st>2)halo(-10+96*u,0,8,'#ffffff',.7*(1-u)*k);if(st>4)halo(-10+96*u2,0,9,'#fff0b0',.8*(1-u2));if(st>2)motes(78,108,'#ffe58a',Math.round(5*mk),k)}",
+  "new_text": "if(st>2)halo(-10+96*u,0,8,'#ffffff',.7*(1-u)*k);if(st>4)halo(-10+96*u2,0,9,'#fff0b0',.8*(1-u2));if(st>1)motes(78,108,'#ffe58a',Math.round(7*mk),k);\n /* since 1.6.1: a twinkling star on each tine tip, sparks circling the head (more with each stage), and from stage 4 arcs of light between the tines */\n g.fillStyle='#fff6d0';for(const y of [-8.6,0,8.6]){const tw=.6+.4*Math.sin(T*9+y);g.globalAlpha=al*k*tw;star4(107,y*sy,(2.2+.5*st)*tw,T*2+y)}g.globalAlpha=al;\n for(let i=0;i<2+st;i++){const a=T*(2.2+.3*i)+i*TAU/(2+st);halo(92+Math.cos(a)*(17+2*st),Math.sin(a)*(9+st),2.6*gr,'#ffe58a',.85*k*(.6+.4*Math.sin(a*2)))}\n if(st>3){g.strokeStyle='#fff0b0';g.lineWidth=.9;g.globalAlpha=al*k*(.35+.35*Math.sin(T*17));g.beginPath();for(const q of [-1,1]){g.moveTo(104,0);g.quadraticCurveTo(100+2*Math.sin(T*23),q*5,103,q*8.6*sy)}g.stroke();g.globalAlpha=al}}"
+ },
+ {
+  "old_text": "P.trO={x,y,vx:P.f*Math.cos(an)*TRV,vy:Math.sin(an)*TRV,sp:TRV,",
+  "new_text": "P.trO={x,y,vx:P.f*Math.cos(an)*TRV*trSh(),vy:Math.sin(an)*TRV*trSh(),sp:TRV*trSh(),"
+ },
+ {
+  "old_text": "function trLoose(){",
+  "new_text": "const trSh=()=>P.sheath?1.3:1;   /* the Homing Sheath relic: the thrown trident flies 30% faster, out and back, like a thrown shield (1.6.1) */\nfunction trLoose(){"
+ },
+ {
+  "old_text": "sheath:{n:'Homing Sheath',d:'Thrown daggers fly back to you after 3.5 s. Thrown shields fly faster.'}",
+  "new_text": "sheath:{n:'Homing Sheath',d:'Thrown daggers fly back to you after 3.5 s. Thrown shields and the thrown trident fly 30% faster.'}"
+ },
+ {
+  "old_text": "function bdGain(d,rapier){return d/500*(rapier?1.6:1)}",
+  "new_text": "function bdGain(d,rapier){return d/300*(rapier?1.6:1)}   /* 300 since 1.6.1 (it was 500): the owner asked for more blood from each blow */"
+ },
+ {
+  "old_text": "Your blows fill a blood bar under your health: 500 damage fill it",
+  "new_text": "Your blows fill a blood bar under your health: 300 damage fill it"
+ }
+]

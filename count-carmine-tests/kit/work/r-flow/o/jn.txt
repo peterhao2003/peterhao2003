@@ -1,0 +1,1 @@
+data {"JNL": ["bridge", "forest", "castle", "jaClimb", "jaSnow", "jaStorm", "cave", "grave", "lava", "jcRest", "jcGate", "jcFerry"], "errs": [], "frames": 29939, "ok": 136}

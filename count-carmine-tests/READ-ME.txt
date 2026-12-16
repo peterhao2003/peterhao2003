@@ -1,0 +1,9 @@
+Count Carmine tests (made by Claude; safe to keep, not part of the game)
+
+kit/        the tools Claude's helpers use to test the game: run a test in a hidden browser (run.sh), film an animation
+            as a strip of pictures (film.sh), take a screenshot of a menu (shot.sh)
+suite/      the tests themselves: each .js file checks one feature of the game
+recovered/  older test files rebuilt from the chat history on 2026-12-11 (the temporary folder they lived in was emptied)
+tools/      the script that rebuilt them
+
+Nothing here is needed to play. It lets Claude check that a new version did not break an older feature.

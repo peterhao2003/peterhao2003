@@ -1,0 +1,220 @@
+== robust2
+ok   scene gy_throws: no exception escapes frame(), the hero reaches the next island 
+ok   scene seg_null: no exception escapes frame(), the hero reaches the next island 
+ok   scene path_throws_at_end: no exception escapes frame(), the hero reaches the next island 
+ok   scene gy_uses_cache: no exception escapes frame(), the hero reaches the next island 
+ok   after a scene throws inside nested save+clip, the main canvas is not left clipped 
+ok   leaving from a ledge at the right edge: hops down, walks on the ground, never past WW+10 
+ok   touch: a tap on the canvas (or a pad button) can skip the journey 
+== reload
+ok   phase 1 reached the middle of a journey 
+ok   a run is there to Continue after the reload 
+ok   Continue puts the hero back on the island that was left, cleared, exit open, boon kept 
+ok   materials are not counted twice (taken when sailing on, and again after Continue) 
+== enter-keys
+ok   clear: Enter at leave f1 -> lands on the next island once, sane 
+ok   clear: Enter at leave mid fade -> lands on the next island once, sane 
+ok   clear: Enter at leave last frame -> lands on the next island once, sane 
+ok   clear: Enter at journey f1 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>.05 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>.5 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>3 -> lands on the next island once, sane 
+ok   clear: Enter at journey t>dur-.1 -> lands on the next island once, sane 
+ok   clear: Enter at journey last frame -> lands on the next island once, sane 
+ok   clear: Enter at arrive f1 -> lands on the next island once, sane 
+ok   clear: Enter at arrive mid -> lands on the next island once, sane 
+ok   clear: Enter at arrive last -> lands on the next island once, sane 
+ok   climb: Enter at leave f1 -> lands on the next island once, sane 
+ok   climb: Enter at leave mid fade -> lands on the next island once, sane 
+ok   climb: Enter at leave last frame -> lands on the next island once, sane 
+ok   climb: Enter at journey f1 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>.05 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>.5 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>3 -> lands on the next island once, sane 
+ok   climb: Enter at journey t>dur-.1 -> lands on the next island once, sane 
+ok   climb: Enter at journey last frame -> lands on the next island once, sane 
+ok   climb: Enter at arrive f1 -> lands on the next island once, sane 
+ok   climb: Enter at arrive mid -> lands on the next island once, sane 
+ok   climb: Enter at arrive last -> lands on the next island once, sane 
+ok   holding Enter: one stage skipped, then the arrival plays out, the next island once 
+ok   mashing Enter: exactly one island further, still playing 
+ok   Tab/Escape/i during a journey open nothing and the journey goes on 
+ok   ... and the arrival is normal, no menu popping up later 
+ok   keys held through a journey do nothing to the hero there 
+ok   win -> E starts endless with the walk-in arrival (no stones) 
+ok   endless isle 1 -> journey labelled Endless isle 2 -> arrives on it 
+ok   no exceptions out of frame() 
+== flow-goals
+ok   clear: walk to exit opens the camp and 1/1 closes it 
+ok   clear: leave > journey > arrive in order, ends on the next island 
+ok   clear: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   clear: journey length ~ J.dur 
+ok   clear: after arrival th/WW/BGC are the island's 
+ok   clear: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   clear: the arrival checkpoint is saved for the new island 
+ok   clear: the title card names the island we arrive on 
+ok   climb: walk to exit opens the camp and 1/1 closes it 
+ok   climb: leave > journey > arrive in order, ends on the next island 
+ok   climb: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   climb: journey length ~ J.dur 
+ok   climb: after arrival th/WW/BGC are the island's 
+ok   climb: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   climb: the arrival checkpoint is saved for the new island 
+ok   climb: the title card names the island we arrive on 
+ok   chase: walk to exit opens the camp and 1/1 closes it 
+ok   chase: leave > journey > arrive in order, ends on the next island 
+ok   chase: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   chase: journey length ~ J.dur 
+ok   chase: after arrival th/WW/BGC are the island's 
+ok   chase: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   chase: the arrival checkpoint is saved for the new island 
+ok   chase: the title card names the island we arrive on 
+ok   survive: walk to exit opens the camp and 1/1 closes it 
+ok   survive: leave > journey > arrive in order, ends on the next island 
+ok   survive: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   survive: journey length ~ J.dur 
+ok   survive: after arrival th/WW/BGC are the island's 
+ok   survive: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   survive: the arrival checkpoint is saved for the new island 
+ok   survive: the title card names the island we arrive on 
+ok   totems: walk to exit opens the camp and 1/1 closes it 
+ok   totems: leave > journey > arrive in order, ends on the next island 
+ok   totems: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   totems: journey length ~ J.dur 
+ok   totems: after arrival th/WW/BGC are the island's 
+ok   totems: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   totems: the arrival checkpoint is saved for the new island 
+ok   totems: the title card names the island we arrive on 
+ok   goblin: walk to exit opens the camp and 1/1 closes it 
+ok   goblin: leave > journey > arrive in order, ends on the next island 
+ok   goblin: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   goblin: journey length ~ J.dur 
+ok   goblin: after arrival th/WW/BGC are the island's 
+ok   goblin: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   goblin: the arrival checkpoint is saved for the new island 
+ok   goblin: the title card names the island we arrive on 
+ok   rest: walk to exit opens the camp and 1/1 closes it 
+ok   rest: leave > journey > arrive in order, ends on the next island 
+ok   rest: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   rest: journey length ~ J.dur 
+ok   rest: after arrival th/WW/BGC are the island's 
+ok   rest: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   rest: the arrival checkpoint is saved for the new island 
+ok   rest: the title card names the island we arrive on 
+ok   mini: walk to exit opens the camp and 1/1 closes it 
+ok   mini: leave > journey > arrive in order, ends on the next island 
+ok   mini: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   mini: journey length ~ J.dur 
+ok   mini: after arrival th/WW/BGC are the island's 
+ok   mini: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   mini: the arrival checkpoint is saved for the new island 
+ok   mini: the title card names the island we arrive on 
+ok   castle-next: walk to exit opens the camp and 1/1 closes it 
+ok   castle-next: leave > journey > arrive in order, ends on the next island 
+ok   castle-next: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   castle-next: journey length ~ J.dur 
+ok   castle-next: after arrival th/WW/BGC are the island's 
+ok   castle-next: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   castle-next: the arrival checkpoint is saved for the new island 
+ok   castle-next: the title card names the island we arrive on 
+ok   endless: walk to exit opens the camp and 1/1 closes it 
+ok   endless: leave > journey > arrive in order, ends on the next island 
+ok   endless: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   endless: journey length ~ J.dur 
+ok   endless: after arrival th/WW/BGC are the island's 
+ok   endless: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   endless: the arrival checkpoint is saved for the new island 
+ok   endless: the title card names the island we arrive on 
+ok   endless-mini-next: walk to exit opens the camp and 1/1 closes it 
+ok   endless-mini-next: leave > journey > arrive in order, ends on the next island 
+ok   endless-mini-next: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   endless-mini-next: journey length ~ J.dur 
+ok   endless-mini-next: after arrival th/WW/BGC are the island's 
+ok   endless-mini-next: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   endless-mini-next: the arrival checkpoint is saved for the new island 
+ok   endless-mini-next: the title card names the island we arrive on 
+ok   elite: walk to exit opens the camp and 1/1 closes it 
+ok   elite: leave > journey > arrive in order, ends on the next island 
+ok   elite: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   elite: journey length ~ J.dur 
+ok   elite: after arrival th/WW/BGC are the island's 
+ok   elite: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   elite: the arrival checkpoint is saved for the new island 
+ok   elite: the title card names the island we arrive on 
+ok   climb-camp-on-left: walk to exit opens the camp and 1/1 closes it 
+ok   climb-camp-on-left: leave > journey > arrive in order, ends on the next island 
+ok   climb-camp-on-left: no stones at any time, th is the scene theme through the journey, cam follows J.cx 
+ok   climb-camp-on-left: journey length ~ J.dur 
+ok   climb-camp-on-left: after arrival th/WW/BGC are the island's 
+ok   climb-camp-on-left: after arrival the hero stands at 70/80 on G, no pose, fade 0, cam 0, no stones 
+ok   climb-camp-on-left: the arrival checkpoint is saved for the new island 
+ok   climb-camp-on-left: the title card names the island we arrive on 
+ok   no exceptions out of frame() 
+== skip-poses
+ok   Enter during hop u=.1: arrival starts on the ground facing right with no pose 
+ok   Enter during hop u=.1: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during hop top: arrival starts on the ground facing right with no pose 
+ok   Enter during hop top: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during climb: arrival starts on the ground facing right with no pose 
+ok   Enter during climb: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during mantle: arrival starts on the ground facing right with no pose 
+ok   Enter during mantle: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during look: arrival starts on the ground facing right with no pose 
+ok   Enter during look: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during custom: arrival starts on the ground facing right with no pose 
+ok   Enter during custom: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+ok   Enter during walk left: arrival starts on the ground facing right with no pose 
+ok   Enter during walk left: after arriving the hero is standing at 70 on G, no lean, no crouch, facing right, island 7 
+== realloop-bad
+ok   bad scene: the game clock keeps running 3-10 s after the leave started 
+ok   bad scene: the hero got to the next island 
+== realloop-good
+ok   good scene: the game clock keeps running 3-10 s after the leave started 
+ok   good scene: the hero got to the next island 
+== contract
+ok   a scene that rebuilds its cache "when J.S!==S" (DESIGN.md, STYLE.md rule 8) sees the S change in world() 
+ok   touch: tapping the canvas or any on-screen pad button skips the journey 
+== dirty
+ok   resize during the journey: clear -> meadow at journey frame 1 
+ok   resize during the journey: clear -> meadow at journey frame 25 
+ok   resize during the journey: clear -> volcano at journey frame 1 
+ok   resize during the journey: clear -> volcano at journey frame 25 
+ok   resize during the journey: clear -> castle at journey frame 1 
+ok   resize during the journey: clear -> castle at journey frame 25 
+ok   resize during the journey: clear -> grave at journey frame 1 
+ok   resize during the journey: clear -> grave at journey frame 25 
+ok   resize during the journey: clear -> snow at journey frame 1 
+ok   resize during the journey: clear -> snow at journey frame 25 
+ok   resize during the journey: climb -> meadow at journey frame 1 
+ok   resize during the journey: climb -> meadow at journey frame 25 
+ok   resize during the journey: climb -> volcano at journey frame 1 
+ok   resize during the journey: climb -> volcano at journey frame 25 
+ok   resize during the journey: climb -> castle at journey frame 1 
+ok   resize during the journey: climb -> castle at journey frame 25 
+ok   resize during the journey: climb -> grave at journey frame 1 
+ok   resize during the journey: climb -> grave at journey frame 25 
+ok   resize during the journey: climb -> snow at journey frame 1 
+ok   resize during the journey: climb -> snow at journey frame 25 
+== curve-test
+ok   mantle: arms never longer than 16.6 (0 of 21 samples over) 
+== reach-test
+ok   hop front reach within arm length 16.6 (max 13.45) 
+ok   walk front reach within arm length 16.6 (max 13.2) 
+ok   climb front reach within arm length 16.6 (max 16.19) 
+ok   climb back reach within arm length 16.6 (max 16.4) 
+ok   mantle front reach within arm length 16.6 (max 15.46) 
+ok   mantle back reach within arm length 16.6 (max 16.4) 
+ok   look front reach within arm length 16.6 (max 13.67) 
+ok   look back reach within arm length 16.6 (max 14.77) 
+ok   wait front reach within arm length 16.6 (max 13.45) 
+ok   walk/bal front reach within arm length 16.6 (max 12.11) 
+ok   walk/bal back reach within arm length 16.6 (max 11.5) 
+ok   climb front k into rock (px) (max 1.96 px) 
+ok   climb wolfkin snout into rock (max 1.8 px) 
+ok   mantle wolfkin snout into rock (max 1.98 px) 
+ok   mantle front k into rock (px) (max 1.92 px) 
+ok   mantle front toe into rock (px) (max 1.28 px) 
+ok   mantle back toe into rock (px) (max 1.33 px) 
+ok   mantle front heel into rock (px) (max 1 px) 
+ok   mantle back heel into rock (px) (max 1 px) 
+ok   weapon is drawn back (P.wsw about .3) each time a stowed pose ends: [{"t":9.3,"wsw":0.3,"seg":"walk"}] 

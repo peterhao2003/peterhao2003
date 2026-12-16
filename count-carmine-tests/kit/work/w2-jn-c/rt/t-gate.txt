@@ -1,0 +1,19 @@
+ok   jcGate: starts after the hop off the old island 
+ok   jcGate: its length is 6 s 
+ok   jcGate: ends by itself after its length, then the usual hop-in 
+ok   jcGate: drew every other frame without an error 
+ok   jcGate: its own particles stay at 80 or fewer 
+ok   jcGate: adds nothing to the game's effect lists (fx, rings, bursts, streaks) 
+ok   jcGate: plays its sounds, each with a recipe 
+ok   jcGate: no sound repeats every frame (each fires once per event) 
+ok   jcGate: Enter skips it to the hop-in at any moment 
+ok   jcGate: noScene() never starts it 
+ok   jcGate: the game ends in the same state played out, skipped or with noScene() 
+ok   jcGate: the hero is left as drawn before (PZ null) 
+ok   every journey draws on every theme it gets, with every weapon and race, leaving the hero and the foes untouched (6 trips) 
+ok   rest stops nearly always get the walk down to the fire 
+ok   no other island gets the walk down to the fire 
+ok   mini boss islands often get the gate 
+ok   no other island gets the gate 
+ok   the castle never gets these journeys 
+data {"frames": 2166}

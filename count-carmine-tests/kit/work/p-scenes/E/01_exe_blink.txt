@@ -1,0 +1,4 @@
+  [.4,.6,u=>{if(u<.05){B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],
+=====>
+  [.4,()=>{B.x=bx;B.y=by;B.f=td;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}],   /* he blinks behind the hero (once, whatever the frame rate) */
+  [.4,.6,u=>{st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],

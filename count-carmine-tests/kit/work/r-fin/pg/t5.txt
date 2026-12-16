@@ -1,0 +1,122 @@
+ok   warlord 5: no scene when scenes are off 
+ok   warlord 5 off: the mini boss is dead and its chest dropped 
+ok   warlord 5 off: nothing left behind 
+ok   warlord 5 end: a finishing move starts at 0 health 
+ok   warlord 5: it ends by itself in 3 to 4 s 
+ok   warlord 5: its sounds play once each and all have recipes 
+ok   warlord 5 end: the mini boss is dead and its chest dropped 
+ok   warlord 5 end: nothing left behind 
+ok   warlord 5 enter: a finishing move starts at 0 health 
+ok   warlord 5 enter: skipped at once 
+ok   warlord 5 enter: the mini boss is dead and its chest dropped 
+ok   warlord 5 enter: nothing left behind 
+ok   warlord 5 nos: a finishing move starts at 0 health 
+ok   warlord 5 nos: skipped at once 
+ok   warlord 5 nos: the mini boss is dead and its chest dropped 
+ok   warlord 5 nos: nothing left behind 
+ok   archmage 5: no scene when scenes are off 
+ok   archmage 5 off: the mini boss is dead and its chest dropped 
+ok   archmage 5 off: nothing left behind 
+ok   archmage 5 end: a finishing move starts at 0 health 
+ok   archmage 5: it ends by itself in 3 to 4 s 
+ok   archmage 5: its sounds play once each and all have recipes 
+ok   archmage 5 end: the mini boss is dead and its chest dropped 
+ok   archmage 5 end: nothing left behind 
+ok   archmage 5 enter: a finishing move starts at 0 health 
+ok   archmage 5 enter: skipped at once 
+ok   archmage 5 enter: the mini boss is dead and its chest dropped 
+ok   archmage 5 enter: nothing left behind 
+ok   archmage 5 nos: a finishing move starts at 0 health 
+ok   archmage 5 nos: skipped at once 
+ok   archmage 5 nos: the mini boss is dead and its chest dropped 
+ok   archmage 5 nos: nothing left behind 
+ok   golem 5: no scene when scenes are off 
+ok   golem 5 off: the mini boss is dead and its chest dropped 
+ok   golem 5 off: nothing left behind 
+ok   golem 5 end: a finishing move starts at 0 health 
+ok   golem 5: it ends by itself in 3 to 4 s 
+FAIL golem 5: its sounds play once each and all have recipes {"o": ["fin_rap_salute", "fin_rap_guard", "fin_rap_dash", "fin_rap_flick", "fin_rap_sheathe", "fin_rap_click", "fin_rap_glint", "fin_rap_hole", "fin_rap_tink", "fin_rap_tink", "fin_rap_tink", "fin_rap_golem_fall"], "dup": ["fin_rap_tink", "fin_rap_tink"], "miss": []}
+ok   golem 5 end: the mini boss is dead and its chest dropped 
+ok   golem 5 end: nothing left behind 
+ok   golem 5 enter: a finishing move starts at 0 health 
+ok   golem 5 enter: skipped at once 
+ok   golem 5 enter: the mini boss is dead and its chest dropped 
+ok   golem 5 enter: nothing left behind 
+ok   golem 5 nos: a finishing move starts at 0 health 
+ok   golem 5 nos: skipped at once 
+ok   golem 5 nos: the mini boss is dead and its chest dropped 
+ok   golem 5 nos: nothing left behind 
+ok   necro 5: no scene when scenes are off 
+ok   necro 5 off: the mini boss is dead and its chest dropped 
+ok   necro 5 off: nothing left behind 
+ok   necro 5 end: a finishing move starts at 0 health 
+ok   necro 5: it ends by itself in 3 to 4 s 
+ok   necro 5: its sounds play once each and all have recipes 
+ok   necro 5 end: the mini boss is dead and its chest dropped 
+ok   necro 5 end: nothing left behind 
+ok   necro 5 enter: a finishing move starts at 0 health 
+ok   necro 5 enter: skipped at once 
+ok   necro 5 enter: the mini boss is dead and its chest dropped 
+ok   necro 5 enter: nothing left behind 
+ok   necro 5 nos: a finishing move starts at 0 health 
+ok   necro 5 nos: skipped at once 
+ok   necro 5 nos: the mini boss is dead and its chest dropped 
+ok   necro 5 nos: nothing left behind 
+ok   duelist 5: no scene when scenes are off 
+ok   duelist 5 off: the mini boss is dead and its chest dropped 
+ok   duelist 5 off: nothing left behind 
+ok   duelist 5 end: a finishing move starts at 0 health 
+ok   duelist 5: it ends by itself in 3 to 4 s 
+ok   duelist 5: its sounds play once each and all have recipes 
+ok   duelist 5 end: the mini boss is dead and its chest dropped 
+ok   duelist 5 end: nothing left behind 
+ok   duelist 5 enter: a finishing move starts at 0 health 
+ok   duelist 5 enter: skipped at once 
+ok   duelist 5 enter: the mini boss is dead and its chest dropped 
+ok   duelist 5 enter: nothing left behind 
+ok   duelist 5 nos: a finishing move starts at 0 health 
+ok   duelist 5 nos: skipped at once 
+ok   duelist 5 nos: the mini boss is dead and its chest dropped 
+ok   duelist 5 nos: nothing left behind 
+ok   champion 5: no scene when scenes are off 
+ok   champion 5 off: the mini boss is dead and its chest dropped 
+ok   champion 5 off: nothing left behind 
+ok   champion 5 end: a finishing move starts at 0 health 
+ok   champion 5: it ends by itself in 3 to 4 s 
+ok   champion 5: its sounds play once each and all have recipes 
+ok   champion 5 end: the mini boss is dead and its chest dropped 
+ok   champion 5 end: nothing left behind 
+ok   champion 5 enter: a finishing move starts at 0 health 
+ok   champion 5 enter: skipped at once 
+ok   champion 5 enter: the mini boss is dead and its chest dropped 
+ok   champion 5 enter: nothing left behind 
+ok   champion 5 nos: a finishing move starts at 0 health 
+ok   champion 5 nos: skipped at once 
+ok   champion 5 nos: the mini boss is dead and its chest dropped 
+ok   champion 5 nos: nothing left behind 
+ok   count 5 off: the win comes 
+ok   count 5 off: nothing left behind 
+ok   count 5 end: the finisher starts 
+ok   count 5: plays 4 s at most 
+ok   count 5: its sounds play once each and all have recipes 
+ok   count 5: he is gone after a played scene 
+ok   count 5 end: the win comes 
+ok   count 5 end: nothing left behind 
+ok   count 5 enter: the finisher starts 
+ok   count 5 enter: skipped at once 
+ok   count 5 enter: the win comes 
+ok   count 5 enter: nothing left behind 
+ok   count 5 nos: the finisher starts 
+ok   count 5 nos: skipped at once 
+ok   count 5 nos: the win comes 
+ok   count 5 nos: nothing left behind 
+ok   5 duelist at x 40: the hero stays inside the world 
+ok   5 duelist at x 40: ends with no error 
+ok   5 warlord at x 760: the hero stays inside the world 
+ok   5 warlord at x 760: ends with no error 
+ok   5 golem at x 45: the hero stays inside the world 
+ok   5 golem at x 45: ends with no error 
+ok   5 golem at x 755: the hero stays inside the world 
+ok   5 golem at x 755: ends with no error 
+ok   5: a kill from the air plays and ends cleanly 
+data {"snd": {"warlord 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "archmage 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "golem 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_tink fin_rap_tink fin_rap_tink fin_rap_golem_fall", "necro 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "duelist 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "champion 5": "fin_rap_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_rap_fall", "count 5": "fin_rap_salute fin_count_salute fin_rap_guard fin_rap_dash fin_rap_flick fin_rap_sheathe fin_rap_click fin_rap_glint fin_rap_hole fin_count_touche fin_count_petals"}, "draws": 4250, "D": {"warlord/5/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "px": 560, "tr": false}, "warlord/5/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest dro

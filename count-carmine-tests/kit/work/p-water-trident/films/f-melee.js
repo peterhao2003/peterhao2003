@@ -1,0 +1,16 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.wf[6]=1;SAVE.wl=[6,0];save();startPlay();cut=null;
+setupStage(5,{s:5,kind:'normal',goal:'clear',th:'sunset',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;P.w=6;stats();P.hp=P.mh;fade=0;
+const calm=()=>{for(const o of enemies){if(o.s!=='stagger')o.s='idle';o.tm=Math.max(o.tm||0,9);o.cd=9;o.hp=Math.max(o.hp,50)}P.st=P.ms};
+const pl0=PL;PL=[];enemies=[mk('zombie',P.x+60,G,{tm:99}),mk('zombie',P.x-75,G,{tm:99})];P.f=1;
+FILM.play(.3,calm);FILM.zoom(P.x-cam,G-70,300);
+press('e');FILM.shoot(.3,.05,'thrust',calm);rel('e');FILM.play(.03,calm);
+press('e');FILM.shoot(.3,.05,'twirl',calm);rel('e');FILM.play(.03,calm);
+press('e');FILM.shoot(.36,.06,'fork',calm);rel('e');FILM.play(.5,calm);
+press('r');FILM.shoot(.72,.08,'pin',calm);rel('r');FILM.play(.2,calm);
+press('r');FILM.shoot(.72,.08,'undertow',calm);rel('r');FILM.play(.4,calm);
+enemies=[mk('zombie',P.x+70,G,{tm:99})];P.f=1;FILM.zoom(P.x-cam,G-110,340);
+press('w');FILM.play(.12,calm);rel('w');
+press('e');FILM.shoot(.24,.06,'air thrust',calm);rel('e');FILM.play(.02,calm);press('e');FILM.shoot(.24,.06,'air twirl',calm);rel('e');FILM.play(.02,calm);
+press('e');FILM.shoot(.24,.06,'air stab',calm);rel('e');FILM.play(1,()=>{calm();return P.on});
+press('w');FILM.play(.25,calm);rel('w');press('r');FILM.shoot(.4,.08,'air heavy',calm);rel('r');FILM.play(1,()=>{calm();return P.on});
+FILM.done(6);

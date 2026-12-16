@@ -1,0 +1,3 @@
+ok   a hero who comes down and plays it on the floor takes no hit from any answer to camping, first or follow-up (384 trials) 
+ok   a hero who keeps hopping is first hit no sooner than 0.7 s after a first answer starts, 0.45 s after a follow-up (384 trials) 
+data {"bad": [], "rain": ["archmage2 rain up ground 200 hits 1", "archmage2 rain top ground 200 hits 1", "archmage2 rain+ up ground 200 hits 1"], "early": [], "n": 768}

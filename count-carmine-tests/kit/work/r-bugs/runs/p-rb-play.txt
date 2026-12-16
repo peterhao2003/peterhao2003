@@ -1,0 +1,87 @@
+ok   d0 {"perk":"second"}: drowned in the end (mode lose), hp never below 0 
+ok   d0 {"perk":"second"}: Second Wind / Helm each saved once 
+ok   d0 {"perk":"second"}: air lasted 12 s before the first loss 
+ok   d0 {"helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d0 {"helm":1}: Second Wind / Helm each saved once 
+ok   d0 {"helm":1}: air lasted 12 s before the first loss 
+ok   d0 {"perk":"second","helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d0 {"perk":"second","helm":1}: Second Wind / Helm each saved once 
+ok   d0 {"perk":"second","helm":1}: air lasted 12 s before the first loss 
+ok   d0 {"race":"vampire"}: drowned in the end (mode lose), hp never below 0 
+ok   d0 {"race":"vampire"}: Second Wind / Helm each saved once 
+ok   d0 {"race":"vampire"}: air lasted 12 s before the first loss 
+ok   d1 {"perk":"second"}: drowned in the end (mode lose), hp never below 0 
+ok   d1 {"perk":"second"}: Second Wind / Helm each saved once 
+ok   d1 {"perk":"second"}: air lasted 12 s before the first loss 
+ok   d1 {"helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d1 {"helm":1}: Second Wind / Helm each saved once 
+ok   d1 {"helm":1}: air lasted 12 s before the first loss 
+ok   d1 {"perk":"second","helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d1 {"perk":"second","helm":1}: Second Wind / Helm each saved once 
+ok   d1 {"perk":"second","helm":1}: air lasted 12 s before the first loss 
+ok   d1 {"race":"vampire"}: drowned in the end (mode lose), hp never below 0 
+ok   d1 {"race":"vampire"}: Second Wind / Helm each saved once 
+ok   d1 {"race":"vampire"}: air lasted 12 s before the first loss 
+ok   d2 {"perk":"second"}: drowned in the end (mode lose), hp never below 0 
+ok   d2 {"perk":"second"}: Second Wind / Helm each saved once 
+ok   d2 {"perk":"second"}: air lasted 12 s before the first loss 
+ok   d2 {"helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d2 {"helm":1}: Second Wind / Helm each saved once 
+ok   d2 {"helm":1}: air lasted 12 s before the first loss 
+ok   d2 {"perk":"second","helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d2 {"perk":"second","helm":1}: Second Wind / Helm each saved once 
+ok   d2 {"perk":"second","helm":1}: air lasted 12 s before the first loss 
+ok   d2 {"race":"vampire"}: drowned in the end (mode lose), hp never below 0 
+ok   d2 {"race":"vampire"}: Second Wind / Helm each saved once 
+ok   d2 {"race":"vampire"}: air lasted 12 s before the first loss 
+ok   d3 {"perk":"second"}: drowned in the end (mode lose), hp never below 0 
+ok   d3 {"perk":"second"}: Second Wind / Helm each saved once 
+ok   d3 {"perk":"second"}: air lasted 12 s before the first loss 
+ok   d3 {"helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d3 {"helm":1}: Second Wind / Helm each saved once 
+ok   d3 {"helm":1}: air lasted 12 s before the first loss 
+ok   d3 {"perk":"second","helm":1}: drowned in the end (mode lose), hp never below 0 
+ok   d3 {"perk":"second","helm":1}: Second Wind / Helm each saved once 
+ok   d3 {"perk":"second","helm":1}: air lasted 12 s before the first loss 
+ok   d3 {"race":"vampire"}: drowned in the end (mode lose), hp never below 0 
+ok   d3 {"race":"vampire"}: Second Wind / Helm each saved once 
+ok   d3 {"race":"vampire"}: air lasted 12 s before the first loss 
+ok   w0 dry: shield thrown, bounces A then B, back within 1.5 s 
+ok   w0 dry: X before 3 s does nothing 
+ok   w0 dry: on its way back it hurts A for 60% 
+ok   w0 dry: after 3 s it can be thrown again 
+ok   w0 wet: shield thrown, bounces A then B, back within 1.5 s 
+ok   w0 wet: X before 3 s does nothing 
+ok   w0 wet: on its way back it hurts A for 60% 
+ok   w0 wet: after 3 s it can be thrown again 
+ok   w1 dry: shield thrown, bounces A then B, back within 1.5 s 
+ok   w1 dry: X before 3 s does nothing 
+ok   w1 dry: on its way back it hurts A for 60% 
+ok   w1 dry: after 3 s it can be thrown again 
+ok   w1 wet: shield thrown, bounces A then B, back within 1.5 s 
+ok   w1 wet: X before 3 s does nothing 
+ok   w1 wet: on its way back it hurts A for 60% 
+ok   w1 wet: after 3 s it can be thrown again 
+ok   w6 dry: shield thrown, bounces A then B, back within 1.5 s 
+ok   w6 dry: X before 3 s does nothing 
+ok   w6 dry: on its way back it hurts A for 60% 
+ok   w6 dry: after 3 s it can be thrown again 
+ok   w6 wet: shield thrown, bounces A then B, back within 1.5 s 
+ok   w6 wet: X before 3 s does nothing 
+ok   w6 wet: on its way back it hurts A for 60% 
+ok   w6 wet: after 3 s it can be thrown again 
+ok   d0 fish trident light blow under water in a storm: x1.2 x1.25, once each 
+ok   d3 fish trident light blow under water in a storm: x1.2 x1.25, once each 
+ok   sniper on a flooded island stands dry on a ledge 
+ok   a sniper arrow loses 30% in the water 
+ok   and gets it back out of the water 
+ok   treasure goblin under water escapes or is there, no error 
+ok   totems on a flooded island: some stand on the sea floor 
+ok   a totem on the sea floor can be struck with the trident 
+ok   a flooded island with a chest: it stands on a dry ledge or opens under water 
+ok   the chest opens 
+ok   forge on the sea floor 
+ok   E at the anvil under water opens the forge 
+ok   gust event on a flooded island: the hero is never held under (air never runs out) 
+ok   ledges event on a flooded island: the hero is never held under (air never runs out) 
+data {"d0 {\"perk\":\"second\"}": {"t": 31.1, "sw": 25.1, "hl": 0, "hits": 17, "minGap": 1.01}, "d0 {\"helm\":1}": {"t": 27.1, "sw": 0, "hl": 25.1, "hits": 14, "minGap": 1.01}, "d0 {\"perk\":\"second\",\"helm\":1}": {"t": 33.2, "sw": 25.1, "hl": 31.1, "hits": 18, "minGap": 1.01}, "d0 {\"race\":\"vampire\"}": {"t": 37.2, "sw": 0, "hl": 0, "hits": 25, "minGap": 1.01}, "d1 {\"perk\":\"second\"}": {"t": 31.1, "sw": 25.1, "hl": 0, "hits": 17, "minGap": 1.01}, "d1 {\"helm\":1}": {"t": 27.1, "sw": 0, "hl": 25.1, "hits": 14, "minGap": 1.01}, "d1 {\"perk\":\"second\",\"helm\":1}": {"t": 33.2, "sw": 25.1, "hl": 31.1, "hits": 18, "minGap": 1.01}, "d1 {\"race\":\"vampire\"}": {"t": 37.2, "sw": 0, "hl": 0, "hits": 25, "minGap": 1.01}, "d2 {\"perk\":\"second\"}": {"t": 31.1, "sw": 25.1, "hl": 0, "hits": 17, "minGap": 1.01}, "d2 {\"helm\":1}": {"t": 27.1, "sw": 0, "hl": 25.1, "hits": 14, "minGap": 1.01}, "d2 {\"perk\":\"second\",\"helm\":1}": {"t": 33.2, "sw": 25.1, "hl": 31.1, "hits": 18, "minGap": 1.01}, "d2 {\"race\":\"vampire\"}": {"t": 37.2, "sw": 0, "hl": 0, "hits": 25, "minGap": 1.01}, "d3 {\"perk\":\"second\"}": {"t": 31.1, "sw": 25.1, "hl": 0, "hits": 17, "minGap": 1.01}, "d3 {\"helm\":1}": {"t": 27.1, "sw": 0, "hl": 25.1, "hits": 14, "minGap": 1.01}, "d3 {\"perk\":\"second\",\"helm\":1}": {"t": 33.2, "sw": 25.1, "hl": 31.1, "hits": 18, "minGap": 1.01}, "d3 {\"race\":\"vampire\"}": {"t": 37.2, "sw": 0, "hl": 0, "hits": 25, "minGap": 1.01}}

@@ -1,0 +1,3 @@
+const x=lerp(lx,kx,eOut(u));hero(x,y1+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&rnd()<.5)scPart(c,{k:'dust',x:x-td*14,y:y1-4,
+=====>
+const x=lerp(lx,kx,eOut(u));hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45});if(u<.8&&SCN.t-gt>.03){gt=SCN.t;scPart(c,{k:'dust',x:x-td*14,y:ly-4,

@@ -1,0 +1,1 @@
+data {"finisherReload0.1": {"wv": 9, "cleared": false, "alive": 1, "goal": "mini"}, "finisherReload0.6": {"wv": 9, "cleared": false, "alive": 1, "goal": "mini"}, "hopReload": {"wv": 1, "cleared": true, "cut": null}, "errs": [], "frames": 6388, "ok": 40}

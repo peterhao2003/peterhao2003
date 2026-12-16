@@ -1,0 +1,1 @@
+[{"old_text":"if(o.wp>0)o.wp-=dt;if(o.t==='totem'){land(o,dt);return}","new_text":"if(o.wp>0)o.wp-=dt;if(o.t==='totem'){land(o,dt);dots(o,dt);return}   /* totems still burn and bleed */"}]

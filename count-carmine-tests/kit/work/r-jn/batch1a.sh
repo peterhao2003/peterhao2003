@@ -1,0 +1,11 @@
+cd /private/tmp/claude-501/-Users-grasstouch/8b175d70-cd6f-41ce-a8a2-155a1ae45c2f/scratchpad/KIT/work/r-jn
+./fl.sh snow-a "window.JK='jaSnow';window.JT='snow';window.JW=1;window.JR='wolfkin';window.JN=12;"
+./fl.sh snow-b "window.JK='jaSnow';window.JT='snow';window.JW=3;window.JR='fish';window.JAR=1;window.JN=12;"
+./fl.sh storm-a "window.JK='jaStorm';window.JT='storm';window.JW=4;window.JR='sylph';window.JN=12;"
+./fl.sh storm-b "window.JK='jaStorm';window.JT='storm';window.JW=6;window.JR='vampire';window.JAR=1;window.JN=12;"
+./fl.sh cave-q "window.JK='cave';window.JT='quarry';window.JW=0;window.JR='goblin';window.JN=12;"
+./fl.sh cave-a "window.JK='cave';window.JT='arcane';window.JW=1;window.JR='sylph';window.JAR=1;window.JN=12;"
+./fl.sh cave-v "window.JK='cave';window.JT='volcano';window.JW=3;window.JR='fish';window.JN=12;"
+./fl.sh grave-n "window.JK='grave';window.JT='night';window.JW=2;window.JR='vampire';window.JN=12;"
+./fl.sh grave-d "window.JK='grave';window.JT='dusk';window.JW=4;window.JR='wolfkin';window.JAR=1;window.JN=12;"
+./fl.sh grave-g "window.JK='grave';window.JT='grave';window.JW=6;window.JR='human';window.JN=12;"

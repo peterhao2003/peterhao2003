@@ -1,0 +1,3 @@
+[{"old_text":"function upBat(o,dt,dx){","new_text":"function upBat(o,dt,dx,sl){"},
+{"old_text":"const dy=P.y-26-o.y,d=Math.hypot(dx,dy)||1,v=150*(o.ch>0?.55:1);","new_text":"const dy=P.y-26-o.y,d=Math.hypot(dx,dy)||1,v=150*sl;   /* sl: slowed by frost, faster when Swift */"},
+{"old_text":"if(o.t==='bat')return upBat(o,dt,dx);","new_text":"if(o.t==='bat')return upBat(o,dt,dx,sl);"}]

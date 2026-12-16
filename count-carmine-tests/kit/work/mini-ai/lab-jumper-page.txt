@@ -1,0 +1,13 @@
+{'pol': 'jumper', 'T': 120, 'd': 1, 'low': 0, 'bosses': ['warlord', 'archmage', 'golem', 'necro', 'duelist', 'champion']}
+warlord  ph1 dpm 1720.5 boss   1668 hits  37 tch  7 idle 0.607 moves  75 {"upcut": 34, "slam": 1, "maHook": 2} {"charge": 1, "maHook": 36, "upcut": 36, "slam": 1, "cleave": 1}
+warlord  ph2 dpm 2198.7 boss 2176.2 hits  44 tch  3 idle 0.436 moves  76 {"upcut": 12, "leap": 16, "maHook": 16} {"hook": 1, "maHook": 36, "upcut": 18, "leap": 18, "charge": 1, "axe": 1, "floor": 1}
+archmage ph1 dpm  916.3 boss  908.8 hits  22 tch  1 idle 0.672 moves  69 {"stars": 8, "maScythe": 9, "ray": 5} {"stars": 18, "maScythe": 32, "ray": 17, "summon": 1, "bolts": 1}
+archmage ph2 dpm 1107.6 boss 1070.1 hits  24 tch  5 idle 0.474 moves  79 {"maScythe": 15, "stars": 3, "-": 1, "rain": 4, "ray": 1} {"floor": 1, "maScythe": 38, "ray": 10, "stars": 9, "rain": 15, "well": 2, "summon": 1, "bolts": 1, "circles": 1, "blink": 1}
+golem    ph1 dpm   1150 boss   1150 hits  23 tch  0 idle 0.791 moves  48 {"boulder": 1, "maGeyser": 12, "pillars": 10} {"boulder": 1, "maGeyser": 25, "pillars": 21, "smash": 1}
+golem    ph2 dpm 1737.5 boss   1700 hits  34 tch  5 idle 0.562 moves  61 {"boulder": 1, "maGeyser": 18, "pillars": 9, "flare": 6} {"boulder": 1, "maGeyser": 29, "flare": 16, "pillars": 14, "roll": 1}
+necro    ph1 dpm 1408.9 boss 1393.9 hits  40 tch  2 idle 0.672 moves  70 {"maGrasp": 21, "-": 12, "skulls": 7} {"bolts": 1, "maGrasp": 34, "skulls": 32, "blink": 1, "summon": 1, "circles": 1}
+necro    ph2 dpm 2306.1 boss 2246.1 hits  53 tch  8 idle 0.488 moves  87 {"maGrasp": 31, "skulls": 5, "stars": 9, "-": 5, "bolts": 1, "spikes": 1, "circles": 1} {"stars": 21, "maGrasp": 38, "skulls": 21, "blink": 1, "wraiths": 1, "cage": 1, "bolts": 1, "spikes": 1, "circles": 1, "summon": 1}
+duelist  ph1 dpm 1233.2 boss 1233.2 hits  36 tch  0 idle 0.439 moves  63 {"upcut": 10, "maFlurry": 24, "circles": 1, "feint": 1} {"dash": 3, "maFlurry": 27, "upcut": 27, "combo": 1, "circles": 1, "feint": 2, "lunge": 2}
+duelist  ph2 dpm 1384.4 boss 1384.4 hits  42 tch  0 idle 0.314 moves  73 {"maFlurry": 29, "vanish": 2, "upcut": 8, "fan": 2, "-": 1} {"dash": 2, "maFlurry": 33, "fan": 16, "upcut": 19, "vanish": 2, "circles": 1}
+champion ph1 dpm   2175 boss   2100 hits  42 tch 10 idle 0.561 moves  65 {"maSky": 42} {"bash": 1, "maSky": 62, "whirl": 1, "slam": 1}
+champion ph3 dpm   1710 boss   1650 hits  33 tch  8 idle 0.399 moves  63 {"upcut": 7, "maSky": 20, "brand": 4, "leap": 2} {"bash": 1, "maSky": 29, "upcut": 10, "brand": 11, "leap": 9, "beam": 1, "floor": 1, "whirl": 1}

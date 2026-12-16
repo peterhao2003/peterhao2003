@@ -1,0 +1,9 @@
+FILM.size(400);
+const go2=(lab,oy)=>{const o=REgo({t:'duelist',px:420,ox:700,w:0});};
+/* REgo kills at once; set the duelist airborne before the kill: redo by hand */
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;const s=+Object.keys(MINI).find(k=>MINI[k]==='duelist');setupStage(s);cut=null;gs.ev=null;
+const o=enemies.find(e=>e.mini);fade=0;const pl=PL.filter(p=>!p.dead&&p.y<G-20).map(p=>[Math.round(p.x),Math.round(p.y),Math.round(p.w)]);
+o.x=700;o.px=700;o.y=G-120;o.s='leap';o.tm=9;P.x=300;P.y=G;P.on=true;P.f=1;FILM.play(.1,()=>{o.y=G-120;o.x=700;o.tm=9;o.s='leap';P.hp=P.mh});
+P.swUsed=1;P.hlUsed=1;window.__noCamp=0;P.hurt=0;P.hp=1;hurtP(30);FILM.grab('plats '+JSON.stringify(pl).slice(0,60)+' y'+Math.round(o.y));
+for(const x of [.3,.8,1.5,2.5,3.5]){FILM.play(x===.3?.3:x-[.3,.8,1.5,2.5][[.8,1.5,2.5,3.5].indexOf(x)]);REat('t '+x,(P.x+o.x)/2,G-60,360)}
+FILM.done(3);

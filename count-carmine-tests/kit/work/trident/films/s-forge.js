@@ -1,0 +1,2 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.mat.iron=20;SAVE.mat.wood=10;save();startPlay();cut=null;setupStage(5,{s:5,kind:'normal',goal:'clear',th:'sunset',name:'Test',haz:'',chest:false,forge:true});cut=null;enemies=[];clearStage();openMenu('forge');
+setTimeout(()=>{const c=[...document.querySelectorAll('#fgl .card')].find(e=>/Trident/.test(e.textContent));if(c)c.scrollIntoView({block:'start'})},50);

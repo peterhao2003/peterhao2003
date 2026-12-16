@@ -1,0 +1,77 @@
+{
+  "v": 1,
+  "save": {
+    "perks": [],
+    "relics": [],
+    "eq": [],
+    "pe": [],
+    "pl": {},
+    "shs": {},
+    "she": "",
+    "races": [],
+    "race": "human",
+    "tier": 0,
+    "tsel": 0,
+    "dsel": 0,
+    "best": 0,
+    "t": 1796714023104,
+    "ar": {},
+    "aw": [],
+    "al": {},
+    "tl": 1,
+    "wf": {},
+    "wl": [
+      0
+    ],
+    "mat": {
+      "iron": 3,
+      "wood": 0
+    },
+    "gk": 0
+  },
+  "run": {
+    "v": 1,
+    "t": 1796714023104,
+    "s": 0,
+    "st": "a",
+    "tier": 0,
+    "cur": {
+      "s": 0,
+      "kind": "normal",
+      "goal": "clear",
+      "th": "meadow",
+      "name": "Sunlit Meadow",
+      "haz": "",
+      "chest": false,
+      "forge": false
+    },
+    "p": {
+      "hp": 100,
+      "sp": 0,
+      "spf": 0,
+      "w": 0,
+      "sk": {
+        "vit": 0,
+        "end": 0,
+        "mig": 0,
+        "swi": 0,
+        "reg": 0,
+        "kni": 0
+      },
+      "bo": {},
+      "en": {}
+    },
+    "ST": {
+      "kills": 0,
+      "dealt": 0,
+      "taken": 0,
+      "time": 0,
+      "chests": 0,
+      "sp": 0
+    },
+    "co": 0,
+    "fu": 0
+  },
+  "rt": 1796714023104,
+  "seal": "5d60ee5bc931dff7ea1c39e8d805d33ebc5073404eda5bd8046676185e8cbad8"
+}

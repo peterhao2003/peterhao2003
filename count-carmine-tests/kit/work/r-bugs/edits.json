@@ -1,0 +1,18 @@
+[
+ {
+  "old_text": " if(cut){if(P.trO||P.trW>0||P.trA>0||P.trBu||(P.trTd&&P.trTd.length))trHome();return}   /* walking to the next island: no flight or wave is left hanging in the air */",
+  "new_text": " if(cut||SCN){if(P.trO||P.trW>0||P.trA>0||P.trBu||(P.trTd&&P.trTd.length))trHome();return}   /* walking to the next island, or a scene: no flight or wave is left hanging in the air: it is back in hand, as scenes set the fight's shots aside */"
+ },
+ {
+  "old_text": " if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,",
+  "new_text": " if(P.shOut&&(cut||SCN||FG))P.shOut=null;   /* the thrown shield is back on the arm when a scene, the forge or the walk to the next island holds the game still, not frozen in the air */\n if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,"
+ },
+ {
+  "old_text": " else if(t==='rc'){SAVE.races=SAVE.races.filter(q=>q!==k);if(SAVE.race===k)SAVE.race='human';if(k==='goblin')SAVE.gk=Math.min(SAVE.gk|0,49)}}",
+  "new_text": " else if(t==='rc'){SAVE.races=SAVE.races.filter(q=>q!==k);if(SAVE.race===k)SAVE.race='human';if(k==='goblin')SAVE.gk=Math.min(SAVE.gk|0,49);if(k==='fish')SAVE.fiN=Math.min(SAVE.fiN|0,2)}}   /* the fish race too: 3 flooded islands, set back to 2 */"
+ },
+ {
+  "old_text": " if(r.st==='w'){wv=NS+1;return startEndless()}",
+  "new_text": " if(r.st==='w'){wv=NS+1;startEndless();P.bd=clamp(+r.p.bd||0,0,1);return}   /* the blood bar goes on into the endless isles, as without quitting */"
+ }
+]

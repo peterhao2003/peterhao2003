@@ -1,0 +1,2 @@
+ok   a scene that rebuilds its cache "when J.S!==S" (DESIGN.md, STYLE.md rule 8) sees the S change in world() 
+ok   touch: tapping the canvas or any on-screen pad button skips the journey 

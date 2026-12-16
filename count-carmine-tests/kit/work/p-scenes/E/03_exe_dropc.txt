@@ -1,0 +1,5 @@
+ const kick=(k)=>
+=====>
+ /* the weapon's angle, kept so that its tip stays above the floor when the hand is h above it and the body turns it x further (rot and lean); h measured from the films (wl: the weapon's length, as drawP draws it) */
+ const wl=c.w===1||c.w===6?100:c.w===4?30:c.w===5?64:c.w===3||c.w==='fists'?0:55,cap=(a,h,x)=>wl?Math.min(a,Math.asin(clamp((h-4)/wl,0,1))-(x||0)):a;
+ const kick=(k)=>

@@ -1,0 +1,1 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.races=['wolfkin','goblin','sylph','fish','vampire'];SAVE.race='fish';save();startPlay();cut=null;setupStage(5);cut=null;enemies=[];stats();clearStage();openMenu('race');

@@ -1,0 +1,68 @@
+FAIL weapon 0: a light attack (key held 1.5 s) makes exactly one swing_sword {"exp": {"swing_sword": 1}, "got": {}}
+FAIL weapon 0: a heavy attack makes exactly one swing_sword_heavy {"exp": {"swing_sword_heavy": 1}, "got": {}}
+FAIL weapon 1: a light attack (key held 1.5 s) makes exactly one swing_spear {"exp": {"swing_spear": 1}, "got": {}}
+FAIL weapon 1: a heavy attack makes exactly one swing_spear_heavy {"exp": {"swing_spear_heavy": 1}, "got": {}}
+FAIL weapon 2: a light attack (key held 1.5 s) makes exactly one swing_axe {"exp": {"swing_axe": 1}, "got": {}}
+FAIL weapon 2: a heavy attack makes exactly one swing_axe_heavy {"exp": {"swing_axe_heavy": 1}, "got": {}}
+FAIL weapon 4: a light attack (key held 1.5 s) makes exactly one swing_dagger {"exp": {"swing_dagger": 1}, "got": {}}
+FAIL weapon 4: a heavy attack makes exactly one swing_dagger_heavy {"exp": {"swing_dagger_heavy": 1}, "got": {}}
+FAIL weapon 5: a light attack (key held 1.5 s) makes exactly one swing_rapier {"exp": {"swing_rapier": 1}, "got": {}}
+FAIL weapon 5: a heavy attack makes exactly one swing_rapier_heavy {"exp": {"swing_rapier_heavy": 1}, "got": {}}
+FAIL bow light: one draw, one shot {"exp": {"bow_draw": 1, "bow_shot": 1}, "got": {}}
+FAIL bow heavy: one draw, one heavy shot {"exp": {"bow_draw": 1, "bow_shot_heavy": 1}, "got": {}}
+FAIL daggers gone: a jab is a punch {"exp": {"punch": 1}, "got": {}}
+FAIL daggers gone: a straight is a punch {"exp": {"punch": 1}, "got": {}}
+FAIL a light chain of three: three swings, rising pitch {"ps": []}
+FAIL sword and shield: two swings then one shield bash {"exp": {"swing_sword": 2, "shield_bash": 1}, "got": {}}
+FAIL sword and shield heavies: a heavy swing, then a shield slam {"exp": {"swing_sword_heavy": 1, "shield_bash": 1}, "got": {}}
+FAIL axe heavy: swing and ground bite {"exp": {"swing_axe_heavy": 1, "sw2_axe_ground": 1}, "got": {}}
+FAIL a light blow on a zombie: one hit_light {"exp": {"swing_sword": 1, "hit_light": 1}, "got": {}}
+FAIL the hit carries the foe x {"zx": 450}
+FAIL a heavy blow: one hit_heavy {"exp": {"swing_sword_heavy": 1, "hit_heavy": 1}, "got": {}}
+FAIL a heavy blow on five foes at once: one hit sound {"exp": {"hit_heavy": 1}, "got": {}}
+FAIL a critical blow: hit_crit instead of hit_light {"exp": {"hit_crit": 1, "hit_light": 0}, "got": {}}
+FAIL a light blow on a raised guard: hit_guard {"exp": {"hit_guard": 1, "hit_light": 0}, "got": {}}
+FAIL a heavy blow breaks the guard: guard_break {"exp": {"guard_break": 1, "hit_heavy": 0}, "got": {}}
+FAIL a blow on an elite shield: hit_elite_shield {"exp": {"hit_elite_shield": 1, "hit_light": 0}, "got": {}}
+FAIL the elite shield breaks: guard_break {"exp": {"hit_elite_shield": 1, "guard_break": 1}, "got": {}}
+ok   a wraith phased out: the blow passes through with no sound 
+FAIL Storm: four blows, one zap {}
+FAIL a thrown knife: one knife_throw, one hit {"exp": {"knife_throw": 1, "hit_light": 1}, "got": {}}
+FAIL a thrown dagger: throw, then it sticks {"exp": {"dagger_throw": 1, "dagger_stick": 1, "hit_light": 0}, "got": {}}
+FAIL E by the foe pulls the dagger out {"exp": {"dagger_pull": 1, "swing_dagger": 0}, "got": {}}
+FAIL Q with no dagger left: a refusal {"exp": {"ui_deny": 1}, "got": {}}
+FAIL the homing sheath recalls the dagger once {"exp": {"sw2_dagger_recall": 1}, "got": {}}
+FAIL vampire Q: one orb_cast {}
+FAIL bow arrows on a foe: arrow_hit, at most one per arrow {}
+FAIL shield: one throw, a bounce per foe struck, one catch {"shield_return_hit": 1}
+FAIL X without a Throwing Shield: a refusal {"exp": {"ui_deny": 1, "shield_throw": 0}, "got": {}}
+FAIL weapon 0 skill (tap G) {"exp": {"skill_whirl": 1}, "got": {}}
+FAIL weapon 1 skill (tap G) {"exp": {"skill_lunge": 1}, "got": {}}
+FAIL weapon 2 skill (tap G) {"exp": {"swing_axe_heavy": 1, "skill_quake": 1}, "got": {}}
+FAIL weapon 3 skill (tap G) {"exp": {"bow_draw": 1, "skill_arrow_rain": 1}, "got": {}}
+FAIL weapon 4 skill (tap G) {"exp": {"skill_shadow_step": 1}, "got": {}}
+FAIL weapon 5 skill (tap G) {"exp": {"skill_crescents": 1}, "got": {}}
+FAIL the skill comes off its recharge: skill_ready once {"exp": {"skill_ready": 1}, "got": {}}
+FAIL Whirlwind held 3 s: one whoosh per spin, no more than 8 a second {"c": 0}
+FAIL Lunge then Piercing Charge: two lunge sounds {"exp": {"skill_lunge": 2}, "got": {}}
+FAIL Earthshaker: three quakes {"exp": {"skill_quake": 3}, "got": {}}
+FAIL vampire held: crescents, bat swarm, burst {"exp": {"skill_crescents": 1, "skill_bat_swarm": 1, "sw2_bat_burst": 1}, "got": {}}
+FAIL Velvet Waltz: the third thrust steps behind the foe with one sound {}
+FAIL Air Smash: raised, then the landing {"exp": {"swing_sword_heavy": 1, "air_smash": 1}, "got": {}}
+FAIL Sky Shot: draw, shot, burst {"exp": {"bow_draw": 1, "sky_shot": 1, "sw2_sky_burst": 1}, "got": {}}
+FAIL vampire jump smash: raised, landing {"exp": {"swing_rapier_heavy": 1, "air_smash": 1}, "got": {}}
+FAIL a parry with Parry Shockwave: one wave sound {"exp": {"sw2_parry_wave": 1}, "got": {}}
+FAIL the Count: a light on his shield rings (hit_guard), a heavy breaks it with no guard_break from this part {"a": 0, "c": {}}
+FAIL a thief hit lets go of the dagger: dagger_pull once, and the blow sounds {}
+FAIL a warded foe: one soft ring for three quick blows, another once its .6 s are over, no hit sound {}
+FAIL V switches the bow target: one ui_pick {}
+FAIL critical arrows: hit_crit, no arrow_hit {}
+FAIL a heavy arrow: one arrow_hit, pitched lower {"h": []}
+FAIL a bigger foe sounds lower {}
+FAIL weapon 0: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+FAIL weapon 1: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+FAIL weapon 2: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+FAIL weapon 3: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+FAIL weapon 4: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+FAIL weapon 5: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened {}
+data {"busy0": {}, "busy1": {}, "busy2": {}, "busy3": {}, "busy4": {}, "busy5": {}}

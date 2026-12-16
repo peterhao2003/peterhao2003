@@ -1,0 +1,1 @@
+[{"old_text": "function jbDark(s,a,col,holes){\n", "new_text": "function jbDark(s,a,col,holes){return;\n"}]

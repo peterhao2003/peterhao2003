@@ -1,0 +1,3 @@
+st.lean=lerp(.42,-.3,e);st.aura*=.96;
+=====>
+st.lean=lerp(.4,-.3,e);st.aura=Math.min(st.aura,1-e);st.hd=u<.35?1:0;

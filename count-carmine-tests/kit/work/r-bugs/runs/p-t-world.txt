@@ -1,0 +1,41 @@
+ok   flooded islands come up as about one route option in six from isle 4 on 
+ok   never before isle 4, never on a mini boss, castle, climb, chase or rest stop, always a lagoon with a lagoon name 
+ok   never the story slot (the first option) before the castle, never both options 
+ok   the lagoon is not a random free theme 
+ok   the island card names the hazard 
+ok   a walker on the sea floor moves 20% slower 
+ok   a wolf on the sea floor moves 20% slower 
+ok   nothing drowns: a foe under water for 30 s keeps its health 
+ok   bat: while far from the hero it stays above the surface 
+ok   bat: it dips in to attack and can hit a hero on the sea floor 
+ok   bat: one that finds itself under water, far from the hero, rises out 
+ok   harpy: while far from the hero it stays above the surface 
+ok   harpy: it dips in to attack and can hit a hero on the sea floor 
+ok   harpy: one that finds itself under water, far from the hero, rises out 
+ok   wraith: while far from the hero it stays above the surface 
+ok   wraith: it dips in to attack and can hit a hero on the sea floor 
+ok   wraith: one that finds itself under water, far from the hero, rises out 
+ok   an arrow under water flies 30% slower, one in the air does not 
+ok   an arrow slows as it enters the water and speeds up again as it leaves 
+ok   an archer standing in the water shoots slow arrows 
+ok   clear: foes spawn on a flooded island (walkers on the sea floor) 
+ok   clear: beating every foe clears it 
+ok   the exit at the right edge works from the sea floor 
+ok   survive: walkers come from both edges onto the sea floor 
+ok   survive: the waves come and it ends when the time is up 
+ok   totems: three totems stand (on the floor and a ledge) 
+ok   totems: breaking them drops the ward 
+ok   totems: then the island clears 
+ok   goblin: the treasure goblin is there 
+ok   goblin: catching it and the rest clears the island 
+ok   a chest stands on a flooded island 
+ok   and it opens 
+ok   the forge works under water once the island is cleared 
+ok   timed events also come on flooded islands 
+ok   the crumbling-ledges event works there 
+ok   the run checkpoint keeps the flooded island 
+ok   continue: the island is flooded again, same name and goal 
+ok   a cleared flooded island is saved 
+ok   and continues as a cleared flooded island, the hero on the sea floor 
+ok   an old run with no water loads unchanged 
+data {"share": 0.15875, "speeds": {"zl": 50.41666666666208, "zw": 40.33333333332416, "wl": 101.99999999999727, "ww": 81.59999999999945}}

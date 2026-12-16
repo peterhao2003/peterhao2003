@@ -1,0 +1,2 @@
+[{"old_text":"SAVE.races=SAVE.races.filter(k=>RC[k]&&k!=='human');if(SAVE.race!=='human'","new_text":"SAVE.relics=SAVE.relics.filter(k=>k!=='lens');SAVE.races=SAVE.races.filter(k=>RC[k]&&k!=='human');if(SAVE.race!=='human'"},
+{"old_text":"P.sp=clamp(Math.floor(+r.p.sp||0),0,99999);","new_text":"P.sp=clamp(Math.floor(+r.p.sp||0),0,99999)+1;"}]

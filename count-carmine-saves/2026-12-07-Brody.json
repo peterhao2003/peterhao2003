@@ -1,0 +1,118 @@
+{
+  "rt": 1796536376071,
+  "run": {
+    "ST": {
+      "chests": 4,
+      "dealt": 11368.529191988717,
+      "kills": 19,
+      "sp": 42,
+      "taken": 2590.0800000000004,
+      "time": 665.301400001577
+    },
+    "bf": {
+      "done": "reach",
+      "ids": [
+        "reach",
+        "thrift",
+        "lungs"
+      ]
+    },
+    "ch": [],
+    "co": 0,
+    "cur": {
+      "forge": false,
+      "goal": "mini",
+      "haz": "",
+      "kind": "mini",
+      "mini": "warlord",
+      "name": "Warlord's Crater",
+      "s": 4,
+      "th": "volcano"
+    },
+    "fu": 0,
+    "p": {
+      "bo": {
+        "burn": 1,
+        "might": 1,
+        "quick": 1,
+        "reach": 1,
+        "shock": 1
+      },
+      "en": {
+        "0": 1
+      },
+      "hp": 180,
+      "sk": {
+        "end": 0,
+        "kni": 0,
+        "mig": 10,
+        "reg": 3,
+        "swi": 8,
+        "vit": 0
+      },
+      "sp": 2,
+      "spf": 0.34999999999999964,
+      "w": 0
+    },
+    "s": 4,
+    "st": "b",
+    "t": 1796536376071,
+    "tier": 0,
+    "v": 1
+  },
+  "save": {
+    "al": {},
+    "ar": {},
+    "aw": [],
+    "best": 0,
+    "dsel": 2,
+    "eq": [
+      "lens",
+      "ember"
+    ],
+    "gk": 23,
+    "mat": {
+      "iron": 8,
+      "wood": 18
+    },
+    "pe": [
+      "tank",
+      "lucky"
+    ],
+    "perks": [
+      "tank",
+      "lucky",
+      "berserk"
+    ],
+    "pl": {
+      "berserk": 1,
+      "lucky": 1,
+      "tank": 2
+    },
+    "race": "human",
+    "races": [],
+    "relics": [
+      "iron",
+      "feather",
+      "frost",
+      "ember",
+      "lens"
+    ],
+    "she": "std",
+    "shs": {
+      "lng": 1,
+      "std": 4
+    },
+    "t": 1796536334908,
+    "tier": 0,
+    "tl": 1,
+    "tsel": 0,
+    "wf": {
+      "3": 1
+    },
+    "wl": [
+      0
+    ]
+  },
+  "v": 1
+}

@@ -1,0 +1,7 @@
+ok   jcFerry to highsky: a frame costs no more than a forest trail frame (5% slack) 
+ok   jcFerry to moon: a frame costs no more than a forest trail frame (5% slack) 
+FAIL jcGate to volcano: a frame costs no more than a forest trail frame (5% slack) {"forest": 0.094, "journey": 0.119}
+FAIL jcGate to quarry: a frame costs no more than a forest trail frame (5% slack) {"forest": 0.093, "journey": 0.112}
+FAIL jcRest to meadow: a frame costs no more than a forest trail frame (5% slack) {"forest": 0.092, "journey": 0.107}
+ok   jcRest to night: a frame costs no more than a forest trail frame (5% slack) 
+data {"ms_per_frame": {"jcFerry/highsky": {"forest": 0.104, "journey": 0.103}, "jcFerry/moon": {"forest": 0.1, "journey": 0.098}, "jcGate/volcano": {"forest": 0.094, "journey": 0.119}, "jcGate/quarry": {"forest": 0.093, "journey": 0.112}, "jcRest/meadow": {"forest": 0.092, "journey": 0.107}, "jcRest/night": {"forest": 0.105, "journey": 0.098}}}

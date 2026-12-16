@@ -1,0 +1,27 @@
+ok   archmage off: no scene when scenes are off 
+ok   archmage off: the hero is defeated (mode lose, 0 health) 
+ok   archmage off: the foe shot in flight is still there 
+ok   archmage off: nothing left behind, no scene error 
+ok   archmage end: an execution starts when the hero falls 
+ok   archmage end: the hero is defeated (mode lose, 0 health) 
+ok   archmage end: the foe shot in flight is still there 
+ok   archmage end: nothing left behind, no scene error 
+ok   archmage enter: an execution starts when the hero falls 
+ok   archmage enter: skipped at once 
+ok   archmage enter: the hero is defeated (mode lose, 0 health) 
+ok   archmage enter: the foe shot in flight is still there 
+ok   archmage enter: nothing left behind, no scene error 
+ok   archmage nos: an execution starts when the hero falls 
+ok   archmage nos: skipped at once 
+ok   archmage nos: the hero is defeated (mode lose, 0 health) 
+ok   archmage nos: the foe shot in flight is still there 
+ok   archmage nos: nothing left behind, no scene error 
+FAIL archmage: killed in mid-air, the scene still plays and the body ends on the floor {"ko": {"rot": -1.5707963267948966, "y": 20, "limp": 1, "shut": 1, "pal": 0.35, "nb": 1, "f": 1}, "py": 280, "err": ""}
+ok   archmage sw: the hero is saved, no scene 
+ok   archmage sw: the next killing blow plays the execution 
+ok   archmage sw: and then the hero is defeated 
+ok   archmage helm: the hero is saved, no scene 
+ok   archmage helm: the next killing blow plays the execution 
+ok   archmage helm: and then the hero is defeated 
+ok   the boss gone mid-scene: it ends at once, defeat follows 
+data {"draws": 1642, "D": {"archmage/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "air/archmage": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "alive": 1, "ens": 1, "es": 0, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "ls/archmagesw": {"mode": "lose", "hp": 0, "run": true, "taken": 60, "kills": 0, "alive": 1, "ens": 1, "es": 0, "zn": 0, "tm": 0, "msg": "Second Wind!", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "ls/archmagehelm": {"mode": "lose", "hp": 0, "run": true, "taken": 60, "kills": 0, "alive": 1, "ens": 1, "es": 0, "zn": 0, "tm": 0, "msg": "The Warded Helm holds! You are untouchable for a moment", "cleared": false, "ch": 0, "races": 0, "wf": "{

@@ -1,0 +1,94 @@
+[
+ {
+  "old_text": "function upP(dt){",
+  "new_text": "/* hero sounds (wire-hero): a footfall each time the walk cycle plants a foot; a heartbeat when health first falls under 30%,\n   then every 4 s while it stays low; one hero_no_stamina per press of dash (C), light (E) or heavy (R) that finds too little stamina */\nfunction sw1Step(){const n=Math.floor(P.wt/PI-.5);if(n===P.sw1ft)return;P.sw1ft=n;sfx('hero_step',{v:P.blk?.3:.5,p:n&1?1.04:.96})}\nfunction sw1Tick(dt){const s=P.sw1ns||(P.sw1ns={});\n for(const k of 'cer'){const d=D[k]||0;if(d<=0||d>(s[k+'0']||0))s[k]=0;s[k+'0']=d}   /* a new press (or none buffered) may sound again */\n P.sw1hb=(P.sw1hb===undefined?9:P.sw1hb)+dt;if(mode==='play'&&P.hp>0&&P.hp<P.mh*.3&&P.sw1hb>=4){P.sw1hb=0;sfx('hero_low_health')}}\nfunction sw1NoSt(k){const s=P.sw1ns||(P.sw1ns={});if(!k||s[k])return;s[k]=1;sfx('hero_no_stamina')}\nfunction upP(dt){"
+ },
+ {
+  "old_text": "const busy=P.stun>0||!!P.sk0,",
+  "new_text": "sw1Tick(dt);const busy=P.stun>0||!!P.sk0,"
+ },
+ {
+  "old_text": "if(P.vamp&&P.w===5)blink()}",
+  "new_text": "sfx(P.vamp?'hero_dash_bat':P.phantom?'hero_dash_phantom':'hero_dash');if(P.vamp&&P.w===5)blink()}\n  if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st<dco&&D.c>0)sw1NoSt('c');"
+ },
+ {
+  "old_text": "P.vy=-560;",
+  "new_text": "P.vy=-560;sfx('hero_jump');"
+ },
+ {
+  "old_text": "P.flip=.42;",
+  "new_text": "P.flip=.42;sfx('hero_jump_air',{p:1+.08*(P.jc-2)});"
+ },
+ {
+  "old_text": "if(P.on&&P.vyp>300){",
+  "new_text": "if(P.on&&P.vyp>120&&!P.sk0){const q=Math.min(1,(P.vyp-120)/900);sfx('hero_land',{v:.15+.85*q,p:P.boots&&P.vyp>520?.8:1.1-.25*q})}\n  if(P.on&&P.vyp>300){"
+ },
+ {
+  "old_text": "P.mv&&P.on){P.wt+=dt*14;",
+  "new_text": "P.mv&&P.on){P.wt+=dt*14;sw1Step();"
+ },
+ {
+  "old_text": "P.bt=P.pcd>0?9:0;P.pok=0}",
+  "new_text": "P.bt=P.pcd>0?9:0;P.pok=0;sfx('hero_guard_up',{v:.5})}"
+ },
+ {
+  "old_text": "&&!P.pok)P.pcd=PCD}",
+  "new_text": "&&!P.pok){P.pcd=PCD;sfx('hero_parry_miss',{v:.45})}}"
+ },
+ {
+  "old_text": "&&!P.pok)P.pcd=PCD;",
+  "new_text": "&&!P.pok){P.pcd=PCD;sfx('hero_parry_miss',{v:.45})}"
+ },
+ {
+  "old_text": "{tap('x');throwShield()}}",
+  "new_text": "{tap('x');throwShield()}\n   else sw1NoSt(D.e>0&&P.st<w.L.s?'e':D.r>0&&P.st<w.H.s?'r':'')}"
+ },
+ {
+  "old_text": "function parryFx(x,y){P.pok=1;",
+  "new_text": "function parryFx(x,y){P.pok=1;sfx('hero_parry',{x});"
+ },
+ {
+  "old_text": "P.th,'X'));return 3}",
+  "new_text": "P.th,'X'));sfx(P.blk?'hero_block':'guard_break',{x:o.x,v:Math.min(1,.55+cost/40)});return 3}"
+ },
+ {
+  "old_text": "10*sm());spark(a.x,a.y,'#8fdcff',6)}",
+  "new_text": "10*sm());spark(a.x,a.y,'#8fdcff',6);sfx('hero_block',{x:a.x})}"
+ },
+ {
+  "old_text": "35:10)*sm());spark(a.x,a.y,'#8fdcff',6);",
+  "new_text": "35:10)*sm());spark(a.x,a.y,'#8fdcff',6);sfx('hero_block',{x:a.x,v:a.kind==='snipe'?1:.7});"
+ },
+ {
+  "old_text": "P.hurt=iv||.7;",
+  "new_text": "P.hurt=iv||.7;{const q=Math.min(1,x/P.mh*3);sfx('hero_hurt',{v:.5+.5*q,p:1.08-.28*q})}"
+ },
+ {
+  "old_text": "hurtV=.4;",
+  "new_text": "hurtV=.4;sfx('hero_hurt',{v:.85});"
+ },
+ {
+  "old_text": "say('Second Wind!',1.8);",
+  "new_text": "sfx('hero_second_wind');say('Second Wind!',1.8);"
+ },
+ {
+  "old_text": "P.hurt=P.helm;",
+  "new_text": "P.hurt=P.helm;sfx('hero_second_wind',{p:.85});"
+ },
+ {
+  "old_text": "return false}\n/* the goblin",
+  "new_text": "sfx('hero_death');return false}\n/* the goblin"
+ },
+ {
+  "old_text": "P.dk=.4;",
+  "new_text": "P.dk=.4;sfx('hero_duck');"
+ },
+ {
+  "old_text": ";spark(P.x,P.y-30,'#7dff9b',24)",
+  "new_text": ";sfx('hero_heal');spark(P.x,P.y-30,'#7dff9b',24)"
+ },
+ {
+  "old_text": "P.w=cw[i];P.wsw=.3;",
+  "new_text": "P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9][P.w]||1});"
+ }
+]

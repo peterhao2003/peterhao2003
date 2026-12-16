@@ -1,0 +1,8 @@
+FIN[0]=c=>{
+=====>
+/* ps: FIN[0]'s landing x: kept on the boss's own floor yb (a boss on a platform: the hero kneels beside it, not down on the ground below) when x
+   or the other side at distance nd is on it; otherwise x as it is (the hero drops to the floor there, and the camera follows them down) */
+function psLand(x,X,sd,nd,y0,yb){if(scFloor(x,y0)===yb)return x;
+ for(const q of [X+sd*nd,X-sd*nd])if(q>=30&&q<=WW-30&&scFloor(q,y0)===yb)return q;
+ return x}
+FIN[0]=c=>{

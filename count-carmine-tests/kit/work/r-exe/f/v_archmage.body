@@ -1,0 +1,1 @@
+FILM.size(400);for(const [n,v] of [['air',{air:110,px:420,ox:600}],['wallL',{px:50,ox:200}],['wallR',{px:-50,ox:-200}],['ledge',{plat:1,px:300,ox:600}]]){REgo(Object.assign({t:'archmage'},v));REseq(n,[.3,.9,1.6,2.4,3.2,3.9],420,.5);FILM.play(1.2)}FILM.done(6);

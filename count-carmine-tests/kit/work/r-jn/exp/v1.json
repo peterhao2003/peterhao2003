@@ -1,0 +1,1 @@
+[{"old_text": "const z=t<2.55?1.25:lerp(1.25,1,jnE((t-2.55)/.9)),q=(z-1)/.25", "new_text": "const z=1,q=0"}]

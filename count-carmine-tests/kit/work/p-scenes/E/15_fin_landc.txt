@@ -1,0 +1,3 @@
+lerp(PT[3].y1,Ye,ease(u)),{f:fe,ang:lerp(PT[3].ae-.1,.12,ease(u)),lean:.36,
+=====>
+lerp(PT[3].y1,Ye,ease(u)),{f:fe,air:u<.8&&Ye-PT[3].y1>30?1:0,ang:lerp(PT[3].ae-.1,.12,ease(u)),lean:.36,

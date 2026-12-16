@@ -1,0 +1,1 @@
+[{"old_text": "let pb=null;const TL=(cv,X,Y)=>pb?jbTileR(cv,X,Y,pb):jnTile(cv,X,Y);", "new_text": "let pb=null;const vb=z>1.001?[fx-W/2/z,fy-H/2/z,fx+W/2/z,fy+H/2/z]:null,TL=(cv,X,Y)=>pb||vb?jbTileR(cv,X,Y,pb||vb):jnTile(cv,X,Y);"}]

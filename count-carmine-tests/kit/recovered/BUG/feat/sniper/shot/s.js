@@ -1,0 +1,12 @@
+(function(){window.requestAnimationFrame=()=>0;
+try{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();save();startPlay();cut=null;
+ setupStage(9,{s:9,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;
+ enemies=[mk('sniper',400,G)];placeSnipers();const o=enemies[0];P.x=clamp(o.x-300,40,WW-40);P.y=G;P.on=true;P.f=1;
+ cam=clamp(P.x-W/2+150,0,WW-W);for(let i=0;i<30;i++)step(1/120);
+ o.s='wind';o.tm=.7;o.an=Math.atan2(P.y-26-(o.y-30),P.x-(o.x-14));o.f=-1;
+ eshots.push({kind:'snipe',x:o.x-150,y:o.y+40,vx:-700,vy:260,d:1,src:o});
+ knives.push({x:P.x+90,y:P.y-60,vx:700,vy:-300,a:0,d:30,k:'K',ar:1,pierce:1,hit:[],c:'#ffd24a',tr:0});
+ fade=0;flash=0;shake=0;T=1.3;draw();
+ const out=document.createElement('canvas');out.width=cv.width;out.height=cv.height;Object.assign(out.style,{position:'fixed',left:'0',top:'0',width:'1280px',height:(1280*cv.height/cv.width)+'px',zIndex:99999});document.body.appendChild(out);out.getContext('2d').drawImage(cv,0,0);
+ o.tm=.2;T=1.31;draw();const out2=document.createElement('canvas');out2.width=cv.width;out2.height=cv.height;Object.assign(out2.style,{position:'fixed',left:'0',top:(1280*cv.height/cv.width)+'px',width:'640px',height:(640*cv.height/cv.width)+'px',zIndex:99999});document.body.appendChild(out2);out2.getContext('2d').drawImage(cv,0,0);
+}catch(e){document.title='ERR '+e}})();

@@ -1,0 +1,8 @@
+ok   d0 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d0 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d1 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d1 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d2 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d2 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d3 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d3 held burst kill: the scene ends and the hero is free (no skill stuck) 

@@ -1,0 +1,152 @@
+{
+  "rt": 1796626740073,
+  "run": {
+    "ST": {
+      "chests": 6,
+      "dealt": 74382.24899200028,
+      "kills": 81,
+      "sp": 153,
+      "taken": 5014.620000000001,
+      "time": 782.1658000019983
+    },
+    "co": 0,
+    "cur": {
+      "chest": false,
+      "forge": false,
+      "goal": "totems",
+      "haz": "ice",
+      "kind": "normal",
+      "name": "Frostbite Fields",
+      "s": 23,
+      "tall": false,
+      "th": "snow"
+    },
+    "fu": 0,
+    "p": {
+      "bo": {
+        "combo": 2,
+        "dcan": 1,
+        "might": 1,
+        "reach": 2,
+        "thrift": 1,
+        "wall": 2
+      },
+      "en": {
+        "5": 4
+      },
+      "hp": 250,
+      "sk": {
+        "end": 10,
+        "kni": 10,
+        "mig": 10,
+        "reg": 10,
+        "swi": 10,
+        "vit": 10
+      },
+      "sp": 271,
+      "spf": 0.7799999999999976,
+      "w": 5
+    },
+    "s": 23,
+    "st": "a",
+    "t": 1796626740073,
+    "tier": 0,
+    "v": 1
+  },
+  "save": {
+    "al": {
+      "boots": 3,
+      "chest": 3,
+      "helm": 3,
+      "legs": 3
+    },
+    "ar": {
+      "boots": 1,
+      "chest": 1,
+      "helm": 1,
+      "legs": 1
+    },
+    "aw": [
+      "chest",
+      "boots",
+      "helm",
+      "legs"
+    ],
+    "best": 15,
+    "dsel": 2,
+    "eq": [
+      "chrono",
+      "lens",
+      "frost"
+    ],
+    "gk": 51,
+    "mat": {
+      "iron": 71,
+      "wood": 128
+    },
+    "pe": [
+      "vamp",
+      "fast"
+    ],
+    "perks": [
+      "glass",
+      "fast",
+      "vamp",
+      "tank",
+      "storm",
+      "lucky",
+      "berserk",
+      "second"
+    ],
+    "pl": {
+      "berserk": 5,
+      "fast": 5,
+      "glass": 5,
+      "lucky": 5,
+      "second": 5,
+      "storm": 5,
+      "tank": 5,
+      "vamp": 5
+    },
+    "race": "vampire",
+    "races": [
+      "sylph",
+      "vampire",
+      "wolfkin",
+      "goblin"
+    ],
+    "relics": [
+      "phantom",
+      "chrono",
+      "quiver",
+      "iron",
+      "sheath",
+      "ember",
+      "lens",
+      "feather",
+      "frost"
+    ],
+    "she": "thr",
+    "shs": {
+      "lng": 5,
+      "std": 5,
+      "thr": 5
+    },
+    "t": 1796614113782,
+    "tier": 1,
+    "tl": 5,
+    "tsel": 0,
+    "wf": {
+      "1": 1,
+      "2": 1,
+      "3": 1,
+      "4": 1,
+      "5": 1
+    },
+    "wl": [
+      5,
+      1
+    ]
+  },
+  "v": 1
+}

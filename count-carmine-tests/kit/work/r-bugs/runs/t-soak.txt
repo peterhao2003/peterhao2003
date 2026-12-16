@@ -1,0 +1,29 @@
+ok   warlord d0: no damage in 15 s inside the bubble 
+ok   warlord d0: never stunned 
+ok   archmage d0: no damage in 15 s inside the bubble 
+ok   archmage d0: never stunned 
+ok   golem d0: no damage in 15 s inside the bubble 
+ok   golem d0: never stunned 
+ok   necro d0: no damage in 15 s inside the bubble 
+ok   necro d0: never stunned 
+ok   duelist d0: no damage in 15 s inside the bubble 
+ok   duelist d0: never stunned 
+ok   champion d0: no damage in 15 s inside the bubble 
+ok   champion d0: never stunned 
+ok   warlord d3: no damage in 15 s inside the bubble 
+ok   warlord d3: never stunned 
+ok   archmage d3: no damage in 15 s inside the bubble 
+ok   archmage d3: never stunned 
+ok   golem d3: no damage in 15 s inside the bubble 
+ok   golem d3: never stunned 
+ok   necro d3: no damage in 15 s inside the bubble 
+ok   necro d3: never stunned 
+ok   duelist d3: no damage in 15 s inside the bubble 
+ok   duelist d3: never stunned 
+ok   champion d3: no damage in 15 s inside the bubble 
+ok   champion d3: never stunned 
+ok   Count d0: no damage in 15 s inside the bubble 
+ok   Count d0: never stunned 
+ok   Count d3: no damage in 15 s inside the bubble 
+ok   Count d3: never stunned 
+data {"warlord d0": {"blocks": 5, "moves": 0, "jumps": []}, "archmage d0": {"blocks": 3, "moves": 0, "jumps": []}, "golem d0": {"blocks": 7, "moves": 0, "jumps": []}, "necro d0": {"blocks": 5, "moves": 0, "jumps": []}, "duelist d0": {"blocks": 468, "moves": 0, "jumps": []}, "champion d0": {"blocks": 206, "moves": 0, "jumps": []}, "warlord d3": {"blocks": 5, "moves": 0, "jumps": []}, "archmage d3": {"blocks": 3, "moves": 0, "jumps": []}, "golem d3": {"blocks": 7, "moves": 0, "jumps": []}, "necro d3": {"blocks": 5, "moves": 0, "jumps": []}, "duelist d3": {"blocks": 182, "moves": 0, "jumps": []}, "champion d3": {"blocks": 190, "moves": 0, "jumps": []}, "Count d0": {"blocks": 156, "moves": 0, "jumps": []}, "Count d3": {"blocks": 85, "moves": 0, "jumps": []}}

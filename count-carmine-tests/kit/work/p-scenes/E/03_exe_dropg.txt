@@ -1,0 +1,7 @@
+const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;
+   hero(hx-td*3,y1-30,{f:td,ang:lerp(.9+Math.sin(T*16)*.5*k,1.45,clamp(u*1.6,0,1)),
+=====>
+const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;
+   /* the limp hand lets the weapon go: it falls and clatters on the floor */
+   if(u>.3&&!st.wd&&c.w!=='fists'&&PZ){const a=PZ.ang;st.wd={x:hp.x+td*9,y:hp.y-19,y0:hp.y-19,a0:a,a,vy:0,on:0}}
+   hero(hx-td*3,y1-30,{f:td,ang:cap(lerp(.9+Math.sin(T*16)*.5*k,1.45,clamp(u*1.6,0,1)),40,.55),

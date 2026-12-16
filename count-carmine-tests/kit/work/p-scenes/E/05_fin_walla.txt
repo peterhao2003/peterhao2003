@@ -1,0 +1,5 @@
+ const ex=clamp(PT[3].x1,30,WW-30),T0=.32,
+=====>
+ /* ex: where the hero lands after the last cut, back to the boss (fe: facing away from it). Against a wall the cuts are short: the hero then lands
+    clear of the boss, on the side with room, instead of on top of it */
+ const e0=clamp(PT[3].x1,30,WW-30),nd=c.hw+26,sd=e0>=X?1:-1,ex=Math.abs(e0-X)>=nd?e0:(X+sd*nd>WW-30||X+sd*nd<30?X-sd*nd:X+sd*nd),fe=ex>=X?1:-1,T0=.32,

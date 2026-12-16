@@ -1,0 +1,100 @@
+ok   d0 warlord hook control without bubble: it lands 
+ok   d0 warlord hook vs tapped bubble: the bubble was up 
+ok   d0 warlord hook vs tapped bubble: no damage, no pull 
+ok   d0 warlord hook vs held burst: the bubble was up 
+ok   d0 warlord hook vs held burst: no damage, no pull 
+ok   d0 warlord maHook control without bubble: it lands 
+ok   d0 warlord maHook vs tapped bubble: the bubble was up 
+ok   d0 warlord maHook vs tapped bubble: no damage, no pull 
+ok   d0 warlord maHook vs held burst: the bubble was up 
+ok   d0 warlord maHook vs held burst: no damage, no pull 
+ok   d0 warlord maHook air control without bubble: it lands 
+ok   d0 warlord maHook (hero in the air) vs tapped bubble: the bubble was up 
+ok   d0 warlord maHook (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d0 warlord maHook (hero in the air) vs held burst: the bubble was up 
+ok   d0 warlord maHook (hero in the air) vs held burst: no damage, no pull 
+ok   d0 necro maGrasp control without bubble: it lands 
+ok   d0 necro maGrasp vs tapped bubble: the bubble was up 
+ok   d0 necro maGrasp vs tapped bubble: no damage, no pull 
+ok   d0 necro maGrasp vs held burst: the bubble was up 
+ok   d0 necro maGrasp vs held burst: no damage, no pull 
+ok   d0 necro maGrasp air control without bubble: it lands 
+ok   d0 necro maGrasp (hero in the air) vs tapped bubble: the bubble was up 
+ok   d0 necro maGrasp (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d0 necro maGrasp (hero in the air) vs held burst: the bubble was up 
+ok   d0 necro maGrasp (hero in the air) vs held burst: no damage, no pull 
+ok   d1 warlord hook control without bubble: it lands 
+ok   d1 warlord hook vs tapped bubble: the bubble was up 
+ok   d1 warlord hook vs tapped bubble: no damage, no pull 
+ok   d1 warlord hook vs held burst: the bubble was up 
+ok   d1 warlord hook vs held burst: no damage, no pull 
+ok   d1 warlord maHook control without bubble: it lands 
+ok   d1 warlord maHook vs tapped bubble: the bubble was up 
+ok   d1 warlord maHook vs tapped bubble: no damage, no pull 
+ok   d1 warlord maHook vs held burst: the bubble was up 
+ok   d1 warlord maHook vs held burst: no damage, no pull 
+ok   d1 warlord maHook air control without bubble: it lands 
+ok   d1 warlord maHook (hero in the air) vs tapped bubble: the bubble was up 
+ok   d1 warlord maHook (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d1 warlord maHook (hero in the air) vs held burst: the bubble was up 
+ok   d1 warlord maHook (hero in the air) vs held burst: no damage, no pull 
+ok   d1 necro maGrasp control without bubble: it lands 
+ok   d1 necro maGrasp vs tapped bubble: the bubble was up 
+ok   d1 necro maGrasp vs tapped bubble: no damage, no pull 
+ok   d1 necro maGrasp vs held burst: the bubble was up 
+ok   d1 necro maGrasp vs held burst: no damage, no pull 
+ok   d1 necro maGrasp air control without bubble: it lands 
+ok   d1 necro maGrasp (hero in the air) vs tapped bubble: the bubble was up 
+ok   d1 necro maGrasp (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d1 necro maGrasp (hero in the air) vs held burst: the bubble was up 
+ok   d1 necro maGrasp (hero in the air) vs held burst: no damage, no pull 
+ok   d2 warlord hook control without bubble: it lands 
+ok   d2 warlord hook vs tapped bubble: the bubble was up 
+ok   d2 warlord hook vs tapped bubble: no damage, no pull 
+ok   d2 warlord hook vs held burst: the bubble was up 
+ok   d2 warlord hook vs held burst: no damage, no pull 
+ok   d2 warlord maHook control without bubble: it lands 
+ok   d2 warlord maHook vs tapped bubble: the bubble was up 
+ok   d2 warlord maHook vs tapped bubble: no damage, no pull 
+ok   d2 warlord maHook vs held burst: the bubble was up 
+ok   d2 warlord maHook vs held burst: no damage, no pull 
+ok   d2 warlord maHook air control without bubble: it lands 
+ok   d2 warlord maHook (hero in the air) vs tapped bubble: the bubble was up 
+ok   d2 warlord maHook (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d2 warlord maHook (hero in the air) vs held burst: the bubble was up 
+ok   d2 warlord maHook (hero in the air) vs held burst: no damage, no pull 
+ok   d2 necro maGrasp control without bubble: it lands 
+ok   d2 necro maGrasp vs tapped bubble: the bubble was up 
+ok   d2 necro maGrasp vs tapped bubble: no damage, no pull 
+ok   d2 necro maGrasp vs held burst: the bubble was up 
+ok   d2 necro maGrasp vs held burst: no damage, no pull 
+ok   d2 necro maGrasp air control without bubble: it lands 
+ok   d2 necro maGrasp (hero in the air) vs tapped bubble: the bubble was up 
+ok   d2 necro maGrasp (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d2 necro maGrasp (hero in the air) vs held burst: the bubble was up 
+ok   d2 necro maGrasp (hero in the air) vs held burst: no damage, no pull 
+ok   d3 warlord hook control without bubble: it lands 
+ok   d3 warlord hook vs tapped bubble: the bubble was up 
+ok   d3 warlord hook vs tapped bubble: no damage, no pull 
+ok   d3 warlord hook vs held burst: the bubble was up 
+ok   d3 warlord hook vs held burst: no damage, no pull 
+ok   d3 warlord maHook control without bubble: it lands 
+ok   d3 warlord maHook vs tapped bubble: the bubble was up 
+ok   d3 warlord maHook vs tapped bubble: no damage, no pull 
+ok   d3 warlord maHook vs held burst: the bubble was up 
+ok   d3 warlord maHook vs held burst: no damage, no pull 
+ok   d3 warlord maHook air control without bubble: it lands 
+ok   d3 warlord maHook (hero in the air) vs tapped bubble: the bubble was up 
+ok   d3 warlord maHook (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d3 warlord maHook (hero in the air) vs held burst: the bubble was up 
+ok   d3 warlord maHook (hero in the air) vs held burst: no damage, no pull 
+ok   d3 necro maGrasp control without bubble: it lands 
+ok   d3 necro maGrasp vs tapped bubble: the bubble was up 
+ok   d3 necro maGrasp vs tapped bubble: no damage, no pull 
+ok   d3 necro maGrasp vs held burst: the bubble was up 
+ok   d3 necro maGrasp vs held burst: no damage, no pull 
+ok   d3 necro maGrasp air control without bubble: it lands 
+ok   d3 necro maGrasp (hero in the air) vs tapped bubble: the bubble was up 
+ok   d3 necro maGrasp (hero in the air) vs tapped bubble: no damage, no pull 
+ok   d3 necro maGrasp (hero in the air) vs held burst: the bubble was up 
+ok   d3 necro maGrasp (hero in the air) vs held burst: no damage, no pull 

@@ -1,0 +1,30 @@
+<!doctype html><body><script>/* ---------- SHA-256, HMAC and PBKDF2 (for the password locks and the save seal), small and synchronous ---------- */
+const SHK=new Uint32Array([0x428a2f98,0x71374491,0xb5c0fbcf,0xe9b5dba5,0x3956c25b,0x59f111f1,0x923f82a4,0xab1c5ed5,0xd807aa98,0x12835b01,0x243185be,0x550c7dc3,0x72be5d74,0x80deb1fe,0x9bdc06a7,0xc19bf174,0xe49b69c1,0xefbe4786,0x0fc19dc6,0x240ca1cc,0x2de92c6f,0x4a7484aa,0x5cb0a9dc,0x76f988da,0x983e5152,0xa831c66d,0xb00327c8,0xbf597fc7,0xc6e00bf3,0xd5a79147,0x06ca6351,0x14292967,0x27b70a85,0x2e1b2138,0x4d2c6dfc,0x53380d13,0x650a7354,0x766a0abb,0x81c2c92e,0x92722c85,0xa2bfe8a1,0xa81a664b,0xc24b8b70,0xc76c51a3,0xd192e819,0xd6990624,0xf40e3585,0x106aa070,0x19a4c116,0x1e376c08,0x2748774c,0x34b0bcb5,0x391c0cb3,0x4ed8aa4a,0x5b9cca4f,0x682e6ff3,0x748f82ee,0x78a5636f,0x84c87814,0x8cc70208,0x90befffa,0xa4506ceb,0xbef9a3f7,0xc67178f2]),
+ SHI=[0x6a09e667,0xbb67ae85,0x3c6ef372,0xa54ff53a,0x510e527f,0x9b05688c,0x1f83d9ab,0x5be0cd19],SHW=new Uint32Array(64);
+/* one 64-byte block (in SHW[0..15]) into the state H */
+function shaBlk(H){const w=SHW;
+ for(let i=16;i<64;i++){const x=w[i-15],y=w[i-2];w[i]=((x>>>7|x<<25)^(x>>>18|x<<14)^x>>>3)+((y>>>17|y<<15)^(y>>>19|y<<13)^y>>>10)+w[i-7]+w[i-16]}
+ let a=H[0],b=H[1],c=H[2],d=H[3],e=H[4],f=H[5],q=H[6],h=H[7];
+ for(let i=0;i<64;i++){const t1=h+((e>>>6|e<<26)^(e>>>11|e<<21)^(e>>>25|e<<7))+(e&f^~e&q)+SHK[i]+w[i]|0,t2=((a>>>2|a<<30)^(a>>>13|a<<19)^(a>>>22|a<<10))+(a&b^a&c^b&c)|0;h=q;q=f;f=e;e=d+t1|0;d=c;c=b;b=a;a=t1+t2|0}
+ H[0]+=a;H[1]+=b;H[2]+=c;H[3]+=d;H[4]+=e;H[5]+=f;H[6]+=q;H[7]+=h}
+/* SHA-256 of the bytes m, from the state H0 after pre bytes (HMAC starts after its 64-byte key block) */
+function sha256(m,H0,pre){
+ const H=new Uint32Array(H0||SHI),n=m.length,tot=n+72>>6<<6,p=new Uint8Array(tot),bits=(n+(pre|0))*8;
+ p.set(m);p[n]=128;p[tot-5]=bits/4294967296;p[tot-4]=bits>>>24;p[tot-3]=bits>>>16;p[tot-2]=bits>>>8;p[tot-1]=bits;
+ for(let o=0;o<tot;o+=64){for(let i=0;i<16;i++){const k=o+i*4;SHW[i]=p[k]<<24|p[k+1]<<16|p[k+2]<<8|p[k+3]}shaBlk(H)}
+ const out=new Uint8Array(32);for(let i=0;i<8;i++){out[i*4]=H[i]>>>24;out[i*4+1]=H[i]>>>16;out[i*4+2]=H[i]>>>8;out[i*4+3]=H[i]}return out}
+/* an HMAC key: the states after the inner and outer key blocks */
+function hmacKey(k){if(k.length>64)k=sha256(k);const I=new Uint32Array(SHI),O=new Uint32Array(SHI);
+ for(const [S,x] of [[I,54],[O,92]]){for(let i=0;i<16;i++){let v=0;for(let j=0;j<4;j++)v=v<<8|(k[i*4+j]|0)^x;SHW[i]=v}shaBlk(S)}return{I,O}}
+const hmac=(K,m)=>sha256(sha256(m,K.I,64),K.O,64),u8=s=>new TextEncoder().encode(String(s)),shaHex=b=>Array.from(b,x=>(x<16?'0':'')+x.toString(16)).join('');
+/* PBKDF2-HMAC-SHA256, one 32-byte block */
+function pbk(pw,salt,it){const K=hmacKey(pw),s=new Uint8Array(salt.length+4);s.set(salt);s[salt.length+3]=1;let u=hmac(K,s);const t=u.slice();
+ for(let i=1;i<it;i++){u=hmac(K,u);for(let j=0;j<32;j++)t[j]^=u[j]}return t}
+const R={};const msgs=['','abc','a'.repeat(55),'a'.repeat(56),'a'.repeat(64),'a'.repeat(1000),'héllo wörld ✓ 🦇'];
+R.sha=msgs.map(m=>shaHex(sha256(u8(m))));
+R.hmac=[['key','The quick brown fox jumps over the lazy dog'],['k'.repeat(100),'x'.repeat(300)]].map(([k,m])=>shaHex(hmac(hmacKey(u8(k)),u8(m))));
+R.pbk=[['password','salt',1],['password','salt',4096],['passwordPASSWORDpassword','saltSALTsaltSALTsaltSALTsaltSALTsalt',4096]].map(([p,s,i])=>shaHex(pbk(u8(p),u8(s),i)));
+for(const it of [50000,100000,150000]){const t0=performance.now();pbk(u8('1234abcd5678ef90'),u8('cc|abcdef'),it);R['ms'+it]=Math.round(performance.now()-t0)}
+const big=u8(JSON.stringify({a:'x'.repeat(30000)}));let t0=performance.now();for(let i=0;i<20;i++)hmac(hmacKey(u8('k')),big);R.sealMs=+((performance.now()-t0)/20).toFixed(2);
+document.body.innerHTML='<pre id="r">'+JSON.stringify(R)+'</pre>';
+</script></body>

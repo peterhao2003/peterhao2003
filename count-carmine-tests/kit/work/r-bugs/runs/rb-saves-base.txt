@@ -1,0 +1,37 @@
+ok   d0 A0 fish race owned after 3 flooded islands 
+ok   d0 A1 admin removes the fish race 
+FAIL d0 A2 it stays removed after a merge with its own copy (cloud or file sync) {"races": ["fish"], "fiN": 3}
+ok   d0 A3 the next flooded island cleared gives it back (as goblin at the 50th goblin) 
+ok   d3 A0 fish race owned after 3 flooded islands 
+ok   d3 A1 admin removes the fish race 
+FAIL d3 A2 it stays removed after a merge with its own copy (cloud or file sync) {"races": ["fish"], "fiN": 3}
+ok   d3 A3 the next flooded island cleared gives it back (as goblin at the 50th goblin) 
+ok   B0 old save loads: fiN 0, no trident, vampire kept 
+ok   B1 old run continues: weapon 6 not owned falls back to one carried, blood bar empty 
+ok   B2 old run plays and draws 
+ok   B3 its save code loads on a fresh device 
+ok   C0 code carries trident, races, fiN 
+ok   C1 code carries the run: trident enhancement and blood bar 
+ok   C2 it continues on the flooded island with both 
+ok   D0 merge: fiN is the larger, fish below 3 not unlocked by count, but owned in the newer copy kept 
+ok   D1 merge: an older copy with fiN 5 unlocks fish 
+ok   D2 merge of junk values stays sane 
+ok   d0 E0 continue an island in progress: the blood bar as on arrival 
+ok   d0 E1 continue a cleared island: the blood bar as when it was cleared 
+FAIL d0 E2 continue after beating the Count (endless): the blood bar is kept, as it is when you go on without quitting {"wv": 24, "wrun": "w"}
+ok   d1 E0 continue an island in progress: the blood bar as on arrival 
+ok   d1 E1 continue a cleared island: the blood bar as when it was cleared 
+FAIL d1 E2 continue after beating the Count (endless): the blood bar is kept, as it is when you go on without quitting {"wv": 24, "wrun": "w"}
+ok   d2 E0 continue an island in progress: the blood bar as on arrival 
+ok   d2 E1 continue a cleared island: the blood bar as when it was cleared 
+FAIL d2 E2 continue after beating the Count (endless): the blood bar is kept, as it is when you go on without quitting {"wv": 24, "wrun": "w"}
+ok   d3 E0 continue an island in progress: the blood bar as on arrival 
+ok   d3 E1 continue a cleared island: the blood bar as when it was cleared 
+FAIL d3 E2 continue after beating the Count (endless): the blood bar is kept, as it is when you go on without quitting {"wv": 24, "wrun": "w"}
+ok   human F0 flooded island continued: water and air are set 
+ok   human F1 cleared flooded island continued: plays and draws, air full 
+ok   fish F0 flooded island continued: water and air are set 
+ok   fish F1 cleared flooded island continued: plays and draws, air full 
+ok   G odd flooded checkpoint clear/meadow: continues, plays and draws without error 
+ok   G odd flooded checkpoint chase/lagoon: continues, plays and draws without error 
+ok   G odd flooded checkpoint climb/lagoon: continues, plays and draws without error 

@@ -1,0 +1,10 @@
+sd=o.x>=hx?1:-1,bx=clamp(hx+sd*(c.hw+22),30,WW-30),kd=-sd,kx=clamp(hx+kd*48,24,WW-24),f=sd,ox=o.x;
+ const ko={rot:-PI/2,y:20,limp:1,shut:1,pal:.35,nb:1,f};let hit=-1,tp={x:hx,y:hy};
+ const kneel=(u,o2)=>Object.assign({f,ang:lerp(-.3,1.35,ease(u)),
+=====>
+sd=o.x>=hx?1:-1,bx=clamp(hx+sd*(c.hw+22),30,WW-30),kd=-sd,kx0=clamp(hx+kd*48,24,WW-24),kx=scFloor(kx0,y1)===y1?kx0:hx,f=sd,ox=o.x;
+ /* ko.y: the body lies on the floor y1 even when the hero died in the air (P.y stays where they fell); kx: thrown back only along the same floor */
+ const ko={rot:-PI/2,y:20+y1-hy,limp:1,shut:1,pal:.35,nb:1,f};let hit=-1,tp={x:hx,y:hy},px=ox;
+ /* kneeling, the weapon is held low enough that its tip stays above the floor (lengths as drawP draws them) */
+ const wl=c.w===1||c.w===6?100:c.w===4?30:c.w===5?64:c.w===3||c.w==='fists'?0:55,amax=wl?Math.asin(18/wl)-.28:9;
+ const kneel=(u,o2)=>Object.assign({f,ang:Math.min(lerp(-.3,1.35,ease(u)),amax),

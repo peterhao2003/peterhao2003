@@ -1,0 +1,106 @@
+ok   warlord off: no scene when scenes are off 
+ok   warlord off: the hero is defeated (mode lose, 0 health) 
+ok   warlord off: the foe shot in flight is back 
+ok   warlord off: nothing left behind, no error inside the scene or its drawing 
+ok   warlord end: an execution starts when the hero falls 
+ok   warlord end: the run is over at once 
+ok   warlord end: the game still shows play while it runs 
+ok   warlord end: it is the warlord's own scene (4.1 s) 
+ok   warlord: it ends by itself after its full length 
+ok   warlord end: the hero is defeated (mode lose, 0 health) 
+ok   warlord end: the foe shot in flight is back 
+ok   warlord end: nothing left behind, no error inside the scene or its drawing 
+ok   warlord end: the Defeated picture draws (with its smear, pool and weapon) 
+ok   warlord end: the boss is drawn by the game again 
+ok   warlord enter: an execution starts when the hero falls 
+ok   warlord enter: the run is over at once 
+ok   warlord enter: the game still shows play while it runs 
+ok   warlord enter: it is the warlord's own scene (4.1 s) 
+ok   warlord enter: skipped at once 
+ok   warlord enter: the hero is defeated (mode lose, 0 health) 
+ok   warlord enter: the foe shot in flight is back 
+ok   warlord enter: nothing left behind, no error inside the scene or its drawing 
+ok   warlord enter: the Defeated picture draws (with its smear, pool and weapon) 
+ok   warlord enter: the boss is drawn by the game again 
+ok   warlord nos: an execution starts when the hero falls 
+ok   warlord nos: the run is over at once 
+ok   warlord nos: the game still shows play while it runs 
+ok   warlord nos: it is the warlord's own scene (4.1 s) 
+ok   warlord nos: skipped at once 
+ok   warlord nos: the hero is defeated (mode lose, 0 health) 
+ok   warlord nos: the foe shot in flight is back 
+ok   warlord nos: nothing left behind, no error inside the scene or its drawing 
+ok   warlord: the natural end leaves boss and hero exactly where a skip does 
+ok   warlord: a skip at 0.1 s ends the same way 
+ok   golem off: no scene when scenes are off 
+ok   golem off: the hero is defeated (mode lose, 0 health) 
+ok   golem off: the foe shot in flight is back 
+ok   golem off: nothing left behind, no error inside the scene or its drawing 
+ok   golem end: an execution starts when the hero falls 
+ok   golem end: the run is over at once 
+ok   golem end: the game still shows play while it runs 
+ok   golem end: it is the golem's own scene (4.2 s) 
+ok   golem: it ends by itself after its full length 
+ok   golem end: the hero is defeated (mode lose, 0 health) 
+ok   golem end: the foe shot in flight is back 
+ok   golem end: nothing left behind, no error inside the scene or its drawing 
+ok   golem end: the Defeated picture draws (with its cairn) 
+ok   golem end: the boss is drawn by the game again 
+ok   golem enter: an execution starts when the hero falls 
+ok   golem enter: the run is over at once 
+ok   golem enter: the game still shows play while it runs 
+ok   golem enter: it is the golem's own scene (4.2 s) 
+ok   golem enter: skipped at once 
+ok   golem enter: the hero is defeated (mode lose, 0 health) 
+ok   golem enter: the foe shot in flight is back 
+ok   golem enter: nothing left behind, no error inside the scene or its drawing 
+ok   golem enter: the Defeated picture draws (with its cairn) 
+ok   golem enter: the boss is drawn by the game again 
+ok   golem nos: an execution starts when the hero falls 
+ok   golem nos: the run is over at once 
+ok   golem nos: the game still shows play while it runs 
+ok   golem nos: it is the golem's own scene (4.2 s) 
+ok   golem nos: skipped at once 
+ok   golem nos: the hero is defeated (mode lose, 0 health) 
+ok   golem nos: the foe shot in flight is back 
+ok   golem nos: nothing left behind, no error inside the scene or its drawing 
+ok   golem: the natural end leaves boss and hero exactly where a skip does 
+ok   golem: a skip at 0.1 s ends the same way 
+ok   layout warlord near (40, steps back): plays through and ends cleanly 
+ok   layout warlord far (800, walks in): plays through and ends cleanly 
+ok   layout warlord hero on his left: plays through and ends cleanly 
+ok   layout warlord against the left wall: plays through and ends cleanly 
+ok   layout warlord between hero and wall (mirrors through the hero): plays through and ends cleanly 
+ok   layout golem between hero and wall (mirrors): plays through and ends cleanly 
+ok   layout warlord against the right wall: plays through and ends cleanly 
+ok   layout warlord, hero killed in the air: plays through and ends cleanly 
+ok   layout warlord, fists: plays through and ends cleanly 
+ok   layout warlord, bow: plays through and ends cleanly 
+ok   layout warlord, daggers: plays through and ends cleanly 
+ok   layout warlord, rapier: plays through and ends cleanly 
+ok   layout warlord, trident: plays through and ends cleanly 
+ok   layout warlord, spear: plays through and ends cleanly 
+ok   layout warlord, axe: plays through and ends cleanly 
+ok   layout golem near (40, rolls): plays through and ends cleanly 
+ok   layout golem far (600, rolls): plays through and ends cleanly 
+ok   layout golem hero on his left: plays through and ends cleanly 
+ok   layout golem against the right wall (mirrors): plays through and ends cleanly 
+ok   layout golem against the left wall: plays through and ends cleanly 
+ok   layout golem, hero killed in the air: plays through and ends cleanly 
+ok   layout golem phase 2: plays through and ends cleanly 
+ok   layout golem caught rolling: plays through and ends cleanly 
+ok   layout golem, bow: plays through and ends cleanly 
+ok   warlord sw: the hero is saved, no scene 
+ok   warlord sw: the next killing blow plays the execution 
+ok   warlord sw: and then the hero is defeated 
+ok   warlord helm: the hero is saved, no scene 
+ok   warlord helm: the next killing blow plays the execution 
+ok   warlord helm: and then the hero is defeated 
+ok   golem sw: the hero is saved, no scene 
+ok   golem sw: the next killing blow plays the execution 
+ok   golem sw: and then the hero is defeated 
+ok   golem helm: the hero is saved, no scene 
+ok   golem helm: the next killing blow plays the execution 
+ok   golem helm: and then the hero is defeated 
+ok   every sound of the two scenes has a recipe (19) 
+data {"warlord near (40, steps back)": {"px": 543, "ox": 640, "f": -1, "kof": 1}, "warlord far (800, walks in)": {"px": 537, "ox": 440, "f": 1, "kof": -1}, "warlord hero on his left": {"px": 423, "ox": 520, "f": -1, "kof": 1}, "warlord against the left wall": {"px": 123, "ox": 220, "f": -1, "kof": 1}, "warlord between hero and wall (mirrors through the hero)": {"px": 163, "ox": 260, "f": -1, "kof": 1}, "golem between hero and wall (mirrors)": {"px": 72, "ox": 250, "f": -1, "kof": 1}, "warlord against the right wall": {"px": 887, "ox": 790, "f": 1, "kof": -1}, "warlord, hero killed in the air": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, fists": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, bow": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, daggers": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, rapier": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, trident": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, spear": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "warlord, axe": {"px": 503, "ox": 600, "f": -1, "kof": 1}, "golem near (40, rolls)": {"px": 432, "ox": 610, "f": -1, "kof": 1}, "golem far (600, rolls)": {"px": 748, "ox": 570, "f": 1, "kof": -1}, "golem hero on his left": {"px": 332, "ox": 520, "f": -1, "kof": 1}, "golem against the right wall (mirrors)": {"px": 960, "ox": 800, "f": 1, "kof": -1}, "golem against the left wall": {"px": 40, "ox": 180, "f": -1, "kof": 1}, "golem, hero killed in the air": {"px": 392, "ox": 570, "f": -1, "ko

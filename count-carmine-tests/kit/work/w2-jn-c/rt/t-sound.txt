@@ -1,0 +1,2 @@
+ok   every recipe renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (36 recipes) 
+ok   30 loud sounds stacked through the master limiter stay below 0.95 (no clipping) 

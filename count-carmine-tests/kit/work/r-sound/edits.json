@@ -1,0 +1,230 @@
+[
+{
+"old_text": "exe_body:{w:'execution: the hero\\'s body hits the ground',",
+"new_text": "exe_body:{v:.87,w:'execution: the hero\\'s body hits the ground',"
+},
+{
+"old_text": "exe_cha_bash:{w:'Champion execution: the shield bash, a shield ringing on plate',v:.6",
+"new_text": "exe_cha_bash:{w:'Champion execution: the shield bash, a shield ringing on plate',v:.52"
+},
+{
+"old_text": "exe_cha_clang:{w:'Champion execution: the hero\\'s weapon is struck away',v:.8",
+"new_text": "exe_cha_clang:{w:'Champion execution: the hero\\'s weapon is struck away',v:.68"
+},
+{
+"old_text": "exe_cha_pillar:{w:'Champion execution: the brand bursts, a roaring column of light and a bell',v:.6",
+"new_text": "exe_cha_pillar:{w:'Champion execution: the brand bursts, a roaring column of light and a bell',v:.53"
+},
+{
+"old_text": "exe_nec_bones:{",
+"new_text": "exe_nec_bones:{v:.86,"
+},
+{
+"old_text": "exe_war_hook_bite:{",
+"new_text": "exe_war_hook_bite:{v:.90,"
+},
+{
+"old_text": "fin_axe_timber:{w:'axe finisher: TIMBER, the felled boss hits the ground, a huge thud with a wooden crack',g:'Scenes',v:0.4",
+"new_text": "fin_axe_timber:{w:'axe finisher: TIMBER, the felled boss hits the ground, a huge thud with a wooden crack',g:'Scenes',v:.35"
+},
+{
+"old_text": "fin_axe_timber_plate:{w:'axe finisher: TIMBER for the armoured champion, the thud with a clang of plate',g:'Scenes',v:0.36",
+"new_text": "fin_axe_timber_plate:{w:'axe finisher: TIMBER for the armoured champion, the thud with a clang of plate',g:'Scenes',v:.32"
+},
+{
+"old_text": "fin_boss_fall:{w:'finisher: a fallen boss hits the ground',g:'Scenes',v:.8",
+"new_text": "fin_boss_fall:{w:'finisher: a fallen boss hits the ground',g:'Scenes',v:.70"
+},
+{
+"old_text": "fin_count_rapier_twang:{",
+"new_text": "fin_count_rapier_twang:{v:.91,"
+},
+{
+"old_text": "fin_dag_cross:{",
+"new_text": "fin_dag_cross:{v:.84,"
+},
+{
+"old_text": "fin_fist_golem_fall:{",
+"new_text": "fin_fist_golem_fall:{v:.88,"
+},
+{
+"old_text": "fin_fist_pop:{",
+"new_text": "fin_fist_pop:{v:.83,"
+},
+{
+"old_text": "fin_rap_click:{",
+"new_text": "fin_rap_click:{v:.73,"
+},
+{
+"old_text": "fin_rap_golem_fall:{",
+"new_text": "fin_rap_golem_fall:{v:.74,"
+},
+{
+"old_text": "fin_spear_pierce:{w:'spear finisher: the pierce, a dry crack and a long ringing note',g:'Scenes',v:0.72",
+"new_text": "fin_spear_pierce:{w:'spear finisher: the pierce, a dry crack and a long ringing note',g:'Scenes',v:.65"
+},
+{
+"old_text": "fin_tri_golem_sit:{",
+"new_text": "fin_tri_golem_sit:{v:.87,"
+},
+{
+"old_text": "fin_tri_thunder:{",
+"new_text": "fin_tri_thunder:{v:.92,"
+},
+{
+"old_text": "hit_guard:{",
+"new_text": "hit_guard:{v:.88,"
+},
+{
+"old_text": "jn_cave_flint:{",
+"new_text": "jn_cave_flint:{v:.81,"
+},
+{
+"old_text": "jn_gate_name:{",
+"new_text": "jn_gate_name:{v:.90,"
+},
+{
+"old_text": "jn_lava_geyser:{",
+"new_text": "jn_lava_geyser:{v:.81,"
+},
+{
+"old_text": "jn_lava_land:{",
+"new_text": "jn_lava_land:{v:.87,"
+},
+{
+"old_text": "m_axe_catch:{",
+"new_text": "m_axe_catch:{v:.88,"
+},
+{
+"old_text": "m_crash:{w:'Warlord: his charge crashes into the wall',g:'Mini bosses',v:.5",
+"new_text": "m_crash:{w:'Warlord: his charge crashes into the wall',g:'Mini bosses',v:.45"
+},
+{
+"old_text": "m_roll:{",
+"new_text": "m_roll:{v:.90,"
+},
+{
+"old_text": "m_slam:{v:.48",
+"new_text": "m_slam:{v:.42"
+},
+{
+"old_text": "mini_geyser:{w:'Golem: a geyser of molten rock bursts up',g:'Mini bosses',v:.7",
+"new_text": "mini_geyser:{w:'Golem: a geyser of molten rock bursts up',g:'Mini bosses',v:.62"
+},
+{
+"old_text": "sniper_shot:{v:.78",
+"new_text": "sniper_shot:{v:.67"
+},
+{
+"old_text": "sw2_axe_ground:{w:'the axe\\'s heavy attack hits the ground',g:'Weapons, blows and skills',v:.6",
+"new_text": "sw2_axe_ground:{w:'the axe\\'s heavy attack hits the ground',g:'Weapons, blows and skills',v:.52"
+},
+{
+"old_text": "thunder_strike:{v:.62",
+"new_text": "thunder_strike:{v:.56"
+},
+{
+"old_text": "zone_burst:{",
+"new_text": "zone_burst:{v:.87,"
+},
+{
+"old_text": "m_shatter:{v:.85",
+"new_text": "m_shatter:{v:.46"
+},
+{
+"old_text": "c_shield_break:{v:.59",
+"new_text": "c_shield_break:{v:.35"
+},
+{
+"old_text": "jn_gate_ready:{",
+"new_text": "jn_gate_ready:{v:.52,"
+},
+{
+"old_text": "jn_gate_crystal:{",
+"new_text": "jn_gate_crystal:{v:.58,"
+},
+{
+"old_text": "mini_roar_duelist:{",
+"new_text": "mini_roar_duelist:{v:.57,"
+},
+{
+"old_text": "fin_bow_count_away:{",
+"new_text": "fin_bow_count_away:{v:.55,"
+},
+{
+"old_text": "exe_gol_loose:{",
+"new_text": "exe_gol_loose:{v:.63,"
+},
+{
+"old_text": "forge_hiss:{",
+"new_text": "forge_hiss:{v:.63,"
+},
+{
+"old_text": "fin_bow_deflect:{",
+"new_text": "fin_bow_deflect:{v:.50,"
+},
+{
+"old_text": "fin_tri_quench:{",
+"new_text": "fin_tri_quench:{v:.53,"
+},
+{
+"old_text": "ledge_warn:{",
+"new_text": "ledge_warn:{v:1.96,"
+},
+{
+"old_text": "function runOver(won){sfx(won?'victory':'defeat');",
+"new_text": "/* rs: no jingle while a scene runs (an execution calls runOver as it starts): the frame loop calls it again when the Defeated screen comes up */\nfunction runOver(won){if(!SCN)sfx(won?'victory':'defeat');"
+},
+{
+"old_text": " sfx(d.tab?(d.tab!==mtab?'ui_tab':'ui_click'):snDeny(d)?'ui_deny':'ui_click')},true);",
+"new_text": " rsClick(d.tab?(d.tab!==mtab?'ui_tab':'ui_click'):snDeny(d)?'ui_deny':'ui_click')},true);"
+},
+{
+"old_text": "$('title').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)sfx('ui_click')},true);",
+"new_text": "$('title').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)rsClick('ui_click')},true);\n/* rs: a click's own sound (n) waits until the button has acted. When the action played a sound of its own (ui_pick, ui_upgrade, ui_start, ui_deny,\n   the camp opening ...), the plain click is left out, so one click never plays two sounds. sfx is watched for that moment only */\nfunction rsClick(n){const f=sfx;let hit=0;const w=function(a,o){hit=1;return f(a,o)};sfx=w;setTimeout(()=>{if(sfx===w)sfx=f;if(!hit)f(n)},0)}"
+},
+{
+"old_text": " if(!(v>.001))return false;SN.last[key]=tm;const now=c.currentTime;snCap(now);\n SN.vox.push(snVoice(c,SN.bus,SN.rvi,r,v,+o.p>0?+o.p:1,pan,now+.004));return true}",
+"new_text": " if(!(v>.001)||!force&&rsCov(name,tm))return false;SN.last[key]=tm;const now=c.currentTime;snCap(now);\n const q=snVoice(c,SN.bus,SN.rvi,r,v,+o.p>0?+o.p:1,pan,now+.004);q.n=name;SN.vox.push(q);if(!force)rsCovKill(name,tm,now);return true}\n/* rs: one moment, one sound. When a name on the left plays, the names on its right that belong to the same moment are left out: one asked for\n   up to RSCW ms before is stopped before it is heard, one asked for up to RSCW ms after is not played. The island won already says healed and paid;\n   the Count's fall carries his unlocks (the victory screen lists them); a boss landing carries the burst of the warned circle under it */\nconst RSCOV={island_clear:'hero_heal sp_gain',c_death:'race_unlock perk_unlock weapon_unlock',m_land:'zone_burst',c_smash_land:'zone_burst'},RSCW=60,RSCT={},RSCL={};\nfor(const k in RSCOV)for(const n of RSCOV[k].split(' '))(RSCL[n]=RSCL[n]||[]).push(k);\nfunction rsCov(n,tm){const l=RSCL[n];return!!l&&l.some(k=>tm-(RSCT[k]||-1e9)<RSCW)}\nfunction rsCovKill(n,tm,now){const l=RSCOV[n];if(!l)return;RSCT[n]=tm;const ks=l.split(' ');\n SN.vox=SN.vox.filter(q=>{if(!ks.includes(q.n)||q.t0<now-RSCW/1000)return true;try{q.g.gain.cancelScheduledValues(0);q.g.gain.value=0}catch(e){}for(const s of q.s)try{s.stop()}catch(e){}return false})}"
+},
+{
+"old_text": " ['Mini bosses','boss_ tel_ mini_ m_'],['Count Carmine','c_ victory defeat'],['Menus','ui_']];",
+"new_text": " ['Mini bosses','boss_ tel_ mini_ m_'],['Count Carmine','c_ victory defeat'],['Menus','ui_']];\n/* rs: the big sets of the Sound list get a family each, so a sound can be found by what it belongs to: each mini boss (its moves, roar and phase),\n   the warnings, each weapon's finishing move, each mini boss's execution and each journey (220 of them were in one lump, \"More sounds\").\n   rsGroup(name) gives that family, or '' to keep the one the recipe (g) or SNG gives. RSMB is in the game's order of the mini bosses */\nconst RSMB=[['warlord','Warlord','Gorrak the Warlord','war'],['archmage','Archmage','Archmage Velisca','arc'],['golem','Golem','The Quarry Golem','gol'],\n ['necro','Necromancer','Mortis the Necromancer','nec'],['duelist','Duelist','Sable the Masked Duelist','due'],['champion','Champion','The Crimson Champion','cha']];\nconst RSFW=[['axe','axe'],['spear','spear'],['bow','bow'],['dag','daggers'],['fist','bare fists'],['rap','rapier'],['tri','trident'],['count','on Count Carmine']];\nconst RSJN={climb:'the mountain climb',eagle:'the mountain climb',cave:'the cave',ferry:'the sky ferry',gate:'a mini boss\\'s gate',grave:'the graveyard',\n lava:'the lava river',rest:'the walk down to a rest stop',snow:'the snow pass',storm:'the storm crossing'};\nfunction rsGroup(n){const p=n.split('_'),r=SFX[n]||{},w=String(r.w||'');\n if(p[0]==='fin'){const f=RSFW.find(a=>a[0]===p[1]);return'Finishing moves: '+(f?f[1]:'shared by every weapon')}\n if(p[0]==='exe'){const m=RSMB.find(a=>a[3]===p[1]);return'Executions: '+(m?m[2]:'shared, and Count Carmine\\'s')}\n if(p[0]==='jn')return'Journeys: '+(RSJN[p[1]]||'shared by every trip');\n if(p[0]==='tel')return'Warnings: blue, red and purple';\n if(n==='boss_intro')return'Count Carmine';   /* it plays only when the Count rises from his throne */\n if(r.g==='Mini bosses'||/^(boss|mini|m)$/.test(p[0])){const m=RSMB.find(a=>p[p.length-1]===a[0]||w.startsWith(a[1]+':'));return'Mini boss: '+(m?m[2]:'any of the six')}\n return''}\n/* the order of the families: SNG's, with the mini bosses and the warnings where \"Mini bosses\" was, then the other families, then the scenes' */\nfunction rsOrder(fam){const ks=Object.keys(fam),rs=t=>/^(Mini boss:|Warnings|Finishing moves|Executions|Journeys)/.test(t),r=[];\n const pick=l=>l.filter(t=>fam[t]&&!r.includes(t));\n for(const t of SNG.map(g=>g[0]).concat(ks.filter(t=>!SNG.some(g=>g[0]===t)&&!rs(t)))){r.push(t);\n  if(t==='Mini bosses')r.push(...pick(['Mini boss: any of the six'].concat(RSMB.map(a=>'Mini boss: '+a[2]),['Warnings: blue, red and purple'])))}\n r.push(...pick(RSFW.map(a=>'Finishing moves: '+a[1]).concat(['Finishing moves: shared by every weapon'])),...pick(RSMB.map(a=>'Executions: '+a[2]).concat(['Executions: shared, and Count Carmine\\'s'])));\n r.push(...pick(ks.filter(t=>t.startsWith('Journeys')).sort()));return r.concat(ks.filter(t=>!r.includes(t)))}\n/* the search box: every word typed must appear in the sound's name, its description or its family's title */\nconst rsFind=(q,s)=>q.split(/\\s+/).every(x=>s.includes(x));"
+},
+{
+"old_text": "const snGroup=n=>{const r=SFX[n];if(r&&r.g)return r.g;",
+"new_text": "const snGroup=n=>{const r=SFX[n],z=rsGroup(n);if(z)return z;if(r&&r.g)return r.g;"
+},
+{
+"old_text": "const order=SNG.map(g=>g[0]).concat(Object.keys(fam).filter(t=>!SNG.some(g=>g[0]===t)));",
+"new_text": "const order=rsOrder(fam);"
+},
+{
+"old_text": "m.querySelectorAll('.sng').forEach(g=>{let any=0;g.querySelectorAll('.snr').forEach(r=>{const on=!q||r.dataset.n.includes(q)||r.textContent.toLowerCase().includes(q);",
+"new_text": "m.querySelectorAll('.sng').forEach(g=>{let any=0;const h=g.querySelector('h3'),gt=h&&h.firstChild?String(h.firstChild.textContent).toLowerCase():'';g.querySelectorAll('.snr').forEach(r=>{const on=!q||rsFind(q,gt+' '+r.dataset.n+' '+r.textContent.toLowerCase());"
+},
+{
+"old_text": "rogue:['knight_swing',.6,1.25]",
+"new_text": "rogue:['rogue_attack',.8,1]"
+},
+{
+"old_text": "soldier:['knight_swing',.8,1.05]",
+"new_text": "soldier:['soldier_attack',.9,1]"
+},
+{
+"old_text": "const SW3D={slime:'slime_die',goblin:'goblin_die',",
+"new_text": "const SW3D={slime:'slime_die',skeleton:'skeleton_die',goblin:'goblin_die',"
+},
+{
+"old_text": "const rsFind=(q,s)=>q.split(/\\s+/).every(x=>s.includes(x));",
+"new_text": "const rsFind=(q,s)=>q.split(/\\s+/).every(x=>s.includes(x));\n/* rs: recipes that nothing in the game plays (yet): the Sound list says so, so no time goes into tuning them. elite_split and elite_boom have\n   newer twins that do play (sw3_elite_split; bomber_fuse and bomber_boom); so has c_duel (the Count's duel plays c_circle); the healer's aura, the totem and the skeleton's rattle have no moment */\nfor(const n of ['elite_split','elite_boom','elite_heal','totem_hum','skeleton_rattle','travel_hop','c_duel'])if(SFX[n]&&!/not played/.test(SFX[n].w||''))SFX[n].w=(SFX[n].w||'')+' (not played by the game yet)';"
+},
+{
+"old_text": "swing_spear:{w:'spear thrust: short and piercing',L:[{noise:'white',bp:[1800,3600],q:3,a:.01,d:.09,c:2,v:.6},{noise:'white',hp:5000,d:.04,v:.18}]},",
+"new_text": "swing_spear:{w:'spear thrust: short and piercing, with a knock of the wooden shaft',L:[{noise:'white',bp:[1500,3200],q:3,a:.008,d:.09,c:2,v:.55},{noise:'white',hp:5000,d:.04,v:.15},{ring:'wood',f:340,d:.07,v:.18}]},"
+},
+{
+"old_text": "wraith_phase:{w:'a wraith fades through: eerie',rv:.4,L:[{tone:'sine',f:[600,300],vib:[7,1],u:20,a:.1,d:.6,c:1.5,v:.2},{noise:'white',bp:[2000,800],q:4,a:.1,d:.5,v:.2}]},",
+"new_text": "wraith_phase:{w:'a wraith fades through: eerie',rv:.3,L:[{tone:'sine',f:[600,300],vib:[7,1],u:20,a:.08,d:.42,c:1.5,v:.2},{noise:'white',bp:[2000,800],q:4,a:.08,d:.35,v:.2}]},"
+}
+]

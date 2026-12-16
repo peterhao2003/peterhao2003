@@ -1,0 +1,37 @@
+page errors base [] core []
+===== island sword | frames 187 465 | cuts {'leave': 107, 'arrive': 80} {'leave': 35, 'journey': 391, 'arrive': 39}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones', 'fade']  differ: []
+   P fields differing: [('jt', 9.017, 15.517), ('ln', 0.021, 0.073), ('lt', 0.1, 0), ('wt', 2.567, 59.217)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)
+===== island bow+shield | frames 187 465 | cuts {'leave': 107, 'arrive': 80} {'leave': 35, 'journey': 391, 'arrive': 39}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones', 'fade']  differ: []
+   P fields differing: [('jt', 9.017, 15.517), ('ln', 0.021, 0.073), ('lt', 0.1, 0), ('wt', 2.567, 59.217)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)
+===== tower | frames 174 465 | cuts {'leave': 94, 'arrive': 80} {'leave': 35, 'journey': 391, 'arrive': 39}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones', 'fade']  differ: []
+   P fields differing: [('jt', 9.017, 15.517), ('ln', 0.021, 0.073), ('lt', 0.1, 0), ('wt', 0, 56.617)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)
+===== tower spear+shield | frames 174 465 | cuts {'leave': 94, 'arrive': 80} {'leave': 35, 'journey': 391, 'arrive': 39}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones', 'fade']  differ: []
+   P fields differing: [('jt', 9.017, 15.517), ('ln', 0.021, 0.073), ('lt', 0.1, 0), ('wt', 0, 56.617)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)
+===== to the castle | frames 129 469 | cuts {'leave': 107, 'arrive': 22} {'leave': 35, 'journey': 391, 'arrive': 43}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones']  differ: [('fade', 0.387, 0)]
+   P fields differing: [('jt', 9.017, 15.517), ('lt', 0.1, 0), ('wt', 7.7, 59.784)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)
+===== endless | frames 187 465 | cuts {'leave': 107, 'arrive': 80} {'leave': 35, 'journey': 391, 'arrive': 39}
+   same: ['wv', 'th', 'WW', 'camY', 'msg', 'goal', 'PL', 'E', 'stones', 'fade']  differ: []
+   P fields differing: [('jt', 9.017, 15.517), ('ln', 0.021, 0.073), ('lt', 0.1, 0), ('wt', 2.567, 59.217)]
+   gs fields differing: []
+   B fields differing: []
+   120-frame fight after arrival: IDENTICAL (6 checkpoints, canvas hashes + state)

@@ -1,0 +1,1546 @@
+{
+ "steps": [
+  {
+   "name": "done",
+   "ok": true
+  }
+ ],
+ "data": {
+  "log": {
+   "island bow+shield": {
+    "deep": {
+     "P": "{\"x\":70,\"y\":370,\"vy\":0,\"on\":true,\"hp\":100,\"st\":100,\"f\":1,\"act\":\"\",\"sk0\":\"\",\"e\":0,\"did\":0,\"hurt\":0,\"blk\":0,\"bt\":0,\"stun\":0,\"drop\":-0.033,\"lh\":9.033,\"kt\":0,\"w\":3,\"wt\":59.217,\"vyp\":0,\"cds\":[0,0,0,0,0,0],\"sp\":2,\"hs\":[],\"en\":{},\"wsw\":0.3,\"dash\":0,\"dd\":1,\"dsp\":0,\"dcd\":0,\"lock\":null,\"aim\":0,\"jc\":0,\"dg\":2,\"dgt\":0,\"shOut\":null,\"swUsed\":0,\"hlUsed\":0,\"dk\":0,\"camp\":0,\"hc\":0,\"lt\":0,\"mv\":false,\"aid\":0,\"hk\":0,\"ht\":0,\"hn\":0,\"hf\":0,\"gh\":0,\"cdt\":[0,0,0,0,0,0],\"spf\":0,\"bo\":{},\"ivx\":0,\"lust\":0,\"cbn\":0,\"cbt\":0,\"cmb\":0,\"hv\":-1,\"sv\":0,\"shc\":false,\"sb\":false,\"lat\":9.033,\"jt\":15.5,\"flip\":0,\"ln\":0.073,\"pk\":[],\"pls\":{},\"eq\":[],\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"ls\":0,\"vamp\":false,\"dcost\":22,\"dcdM\":2.05,\"bz\":0,\"stm\":0,\"sw\":0,\"crit\":0,\"spb\":0,\"pcr\":1,\"ember\":false,\"frost\":false,\"lens\":false,\"sheath\":false,\"phantom\":false,\"quiver\":false,\"maxj\":2,\"aspd\":1,\"glide\":0,\"airD\":0,\"wolf\":false,\"sylph\":false,\"gob\":false,\"apr\":0,\"asl\":0,\"th\":0,\"boots\":0,\"helm\":0,\"mh\":100,\"ms\":100,\"mul\":1,\"spd\":270,\"rg\":1,\"sr\":22,\"red\":1,\"kd\":1.1,\"cdm\":1}",
+     "E": "[{\"t\":\"bat\",\"x\":1225.025,\"y\":92.474,\"vy\":0,\"hp\":8,\"mh\":8,\"f\":-1,\"s\":\"idle\",\"tm\":0.779,\"guard\":0,\"a\":2.68,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"goblin\",\"x\":1095.909,\"y\":370,\"vy\":0,\"hp\":34,\"mh\":34,\"f\":-1,\"s\":\"idle\",\"tm\":0.823,\"guard\":0,\"a\":5.675,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"goblin\",\"x\":478.507,\"y\":370,\"vy\":0,\"hp\":34,\"mh\":34,\"f\":-1,\"s\":\"idle\",\"tm\":1.207,\"guard\":0,\"a\":3.421,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"sv\":{\"c\":{},\"x\":{},\"q\":1,\"t\":107.833,\"k\":\"idle1\",\"h\":null,\"hk\":\"\"}},{\"t\":\"bat\",\"x\":1363.594,\"y\":125.302,\"vy\":0,\"hp\":8,\"mh\":8,\"f\":-1,\"s\":\"idle\",\"tm\":0.873,\"guard\":0,\"a\":1.11,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"tgob\",\"x\":960,\"y\":370,\"vy\":0,\"hp\":70,\"mh\":70,\"f\":-1,\"s\":\"idle\",\"tm\":0.758,\"guard\":0,\"a\":3.19,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"esc\":34}]",
+     "B": "null",
+     "gs": "{\"t\":45,\"wave\":2.5,\"delay\":2.4,\"top\":null,\"fx\":1260,\"ev\":{\"k\":\"ledges\",\"t\":9,\"ph\":0,\"on\":0,\"dir\":1,\"w\":0,\"list\":null}}",
+     "hz": "{\"t\":2.6,\"g\":0,\"dir\":1}",
+     "glob": "{\"hst\":0,\"hurtV\":0,\"lagHp\":1,\"timers\":1,\"later\":0,\"T\":107.85,\"msg\":{\"t\":\"Golden Hour: Catch the treasure goblin before it escapes\",\"l\":3.983,\"m\":4},\"eshots\":0,\"knives\":0,\"drops\":0,\"chests\":0,\"mats\":0,\"pw\":0,\"zones\":0,\"CAMPA\":null,\"FG\":null,\"BOFF\":null}"
+    },
+    "n": 464,
+    "seen": {
+     "leave": 35,
+     "journey": 390,
+     "arrive": 39
+    },
+    "wv": 6,
+    "th": "sunset",
+    "WW": 1600,
+    "camY": 0,
+    "B": null,
+    "msg": "Golden Hour: Catch the treasure goblin before it escapes",
+    "goal": "goblin",
+    "P": {
+     "x": 70,
+     "y": 370,
+     "vy": 0,
+     "on": true,
+     "hp": 100,
+     "st": 100,
+     "f": 1,
+     "act": "",
+     "sk0": "",
+     "e": 0,
+     "did": 0,
+     "hurt": 0,
+     "blk": 0,
+     "bt": 0,
+     "stun": 0,
+     "drop": -0.033,
+     "lh": 9.033,
+     "kt": 0,
+     "w": 3,
+     "wt": 59.217,
+     "vyp": 0,
+     "sp": 2,
+     "wsw": 0.3,
+     "dash": 0,
+     "dd": 1,
+     "dsp": 0,
+     "dcd": 0,
+     "lock": null,
+     "aim": 0,
+     "jc": 0,
+     "dg": 2,
+     "dgt": 0,
+     "shOut": null,
+     "swUsed": 0,
+     "hlUsed": 0,
+     "dk": 0,
+     "camp": 0,
+     "hc": 0,
+     "lt": 0,
+     "mv": false,
+     "aid": 0,
+     "hk": 0,
+     "ht": 0,
+     "hn": 0,
+     "hf": 0,
+     "gh": 0,
+     "spf": 0,
+     "ivx": 0,
+     "lust": 0,
+     "cbn": 0,
+     "cbt": 0,
+     "cmb": 0,
+     "hv": -1,
+     "sv": 0,
+     "shc": false,
+     "sb": false,
+     "lat": 9.033,
+     "jt": 15.5,
+     "flip": 0,
+     "ln": 0.073,
+     "ls": 0,
+     "vamp": false,
+     "dcost": 22,
+     "dcdM": 2.05,
+     "bz": 0,
+     "stm": 0,
+     "sw": 0,
+     "crit": 0,
+     "spb": 0,
+     "pcr": 1,
+     "ember": false,
+     "frost": false,
+     "lens": false,
+     "sheath": false,
+     "phantom": false,
+     "quiver": false,
+     "maxj": 2,
+     "aspd": 1,
+     "glide": 0,
+     "airD": 0,
+     "wolf": false,
+     "sylph": false,
+     "gob": false,
+     "apr": 0,
+     "asl": 0,
+     "th": 0,
+     "boots": 0,
+     "helm": 0,
+     "mh": 100,
+     "ms": 100,
+     "mul": 1,
+     "spd": 270,
+     "rg": 1,
+     "sr": 22,
+     "red": 1,
+     "kd": 1.1,
+     "cdm": 1
+    },
+    "PL": 10,
+    "E": [
+     [
+      "bat",
+      1225.025,
+      92.474
+     ],
+     [
+      "goblin",
+      1095.909,
+      370
+     ],
+     [
+      "goblin",
+      478.507,
+      370
+     ],
+     [
+      "bat",
+      1363.594,
+      125.302
+     ],
+     [
+      "tgob",
+      960,
+      370
+     ]
+    ],
+    "stones": 0,
+    "fade": 0,
+    "gs": {
+     "t": 45,
+     "wave": 2.5,
+     "delay": 2.4,
+     "top": null,
+     "fx": 1260
+    },
+    "trace": [
+     [
+      19,
+      "d7a62f0d",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        160,
+        370,
+        100,
+        100,
+        1,
+        true,
+        "",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         1176.224,
+         109.09,
+         8
+        ],
+        [
+         "goblin",
+         1064.242,
+         370,
+         34
+        ],
+        [
+         "goblin",
+         446.84,
+         370,
+         34
+        ],
+        [
+         "bat",
+         1314.311,
+         144.025,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ],
+     [
+      39,
+      "df1e8e63",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        95,
+        1,
+        true,
+        "L",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         1127.662,
+         110.659,
+         8
+        ],
+        [
+         "goblin",
+         1032.575,
+         370,
+         34
+        ],
+        [
+         "goblin",
+         415.174,
+         370,
+         34
+        ],
+        [
+         "bat",
+         1265.114,
+         144.264,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ],
+     [
+      59,
+      "ef320a16",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        90.367,
+        1,
+        true,
+        "L",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         1084.011,
+         128.924,
+         8
+        ],
+        [
+         "goblin",
+         1004.075,
+         370,
+         34
+        ],
+        [
+         "goblin",
+         386.674,
+         370,
+         20
+        ],
+        [
+         "bat",
+         1220.904,
+         153.125,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ],
+     [
+      79,
+      "a71da401",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        85.733,
+        1,
+        true,
+        "L",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         1040.268,
+         141.55,
+         8
+        ],
+        [
+         "goblin",
+         975.575,
+         370,
+         34
+        ],
+        [
+         "goblin",
+         358.174,
+         370,
+         6
+        ],
+        [
+         "bat",
+         1176.639,
+         169.543,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ],
+     [
+      99,
+      "1a560c6d",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        81.1,
+        1,
+        true,
+        "L",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         996.596,
+         142.986,
+         8
+        ],
+        [
+         "goblin",
+         947.075,
+         370,
+         34
+        ],
+        [
+         "bat",
+         1132.375,
+         168.783,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ],
+     [
+      119,
+      "2daeed44",
+      {
+       "wv": 6,
+       "mode": "play",
+       "cut": "",
+       "th": "sunset",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        81.833,
+        1,
+        true,
+        "",
+        "",
+        3
+       ],
+       "E": [
+        [
+         "bat",
+         948.092,
+         163.77,
+         8
+        ],
+        [
+         "goblin",
+         915.409,
+         370,
+         34
+        ],
+        [
+         "bat",
+         1083.257,
+         180.017,
+         8
+        ],
+        [
+         "tgob",
+         960,
+         370,
+         70
+        ]
+       ],
+       "B": null,
+       "msg": "Golden Hour: Catch the treasure goblin before it escapes"
+      }
+     ]
+    ]
+   },
+   "to the castle": {
+    "deep": {
+     "P": "{\"x\":80,\"y\":370,\"vy\":0,\"on\":true,\"hp\":100,\"st\":100,\"f\":1,\"act\":\"\",\"sk0\":\"\",\"e\":0,\"did\":0,\"hurt\":0,\"blk\":0,\"bt\":0,\"stun\":0,\"drop\":-0.017,\"lh\":9.017,\"kt\":0,\"w\":0,\"wt\":60.053,\"vyp\":0,\"cds\":[0,0,0,0,0,0],\"sp\":5,\"hs\":[],\"en\":{},\"wsw\":0.3,\"dash\":0,\"dd\":1,\"dsp\":0,\"dcd\":0,\"lock\":null,\"aim\":0,\"jc\":0,\"dg\":2,\"dgt\":0,\"shOut\":null,\"swUsed\":0,\"hlUsed\":0,\"dk\":0,\"camp\":0,\"hc\":0,\"lt\":0,\"mv\":false,\"aid\":0,\"hk\":0,\"ht\":0,\"hn\":0,\"hf\":0,\"gh\":0,\"cdt\":[0,0,0,0,0,0],\"spf\":0,\"bo\":{},\"ivx\":0,\"lust\":0,\"cbn\":0,\"cbt\":0,\"cmb\":0,\"hv\":-1,\"sv\":0,\"shc\":false,\"sb\":false,\"lat\":9.017,\"jt\":15.517,\"flip\":0,\"ln\":0.073,\"pk\":[],\"pls\":{},\"eq\":[],\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"ls\":0,\"vamp\":false,\"dcost\":22,\"dcdM\":2.05,\"bz\":0,\"stm\":0,\"sw\":0,\"crit\":0,\"spb\":0,\"pcr\":1,\"ember\":false,\"frost\":false,\"lens\":false,\"sheath\":false,\"phantom\":false,\"quiver\":false,\"maxj\":2,\"aspd\":1,\"glide\":0,\"airD\":0,\"wolf\":false,\"sylph\":false,\"gob\":false,\"apr\":0,\"asl\":0,\"th\":0,\"boots\":0,\"helm\":0,\"mh\":100,\"ms\":100,\"mul\":1,\"spd\":270,\"rg\":1,\"sr\":22,\"red\":1,\"kd\":1.1,\"cdm\":1}",
+     "E": "[]",
+     "B": "{\"x\":620,\"y\":336,\"base\":336,\"hp\":3100,\"mh\":3100,\"ph\":1,\"s\":\"intro\",\"t\":1.8,\"f\":-1,\"guard\":0,\"sb\":0,\"combo\":0,\"kind\":\"\",\"stuck\":0,\"sc\":1,\"last\":\"\"}",
+     "gs": "{\"t\":45,\"wave\":2.5,\"delay\":2.4,\"top\":null,\"ev\":null}",
+     "hz": "{\"t\":2.6,\"g\":0,\"dir\":1}",
+     "glob": "{\"hst\":-0.003,\"hurtV\":0,\"lagHp\":1,\"timers\":0,\"later\":0,\"T\":107.933,\"msg\":{\"t\":\"Count Carmine rises from his throne\",\"l\":2.783,\"m\":2.8},\"eshots\":0,\"knives\":0,\"drops\":0,\"chests\":0,\"mats\":0,\"pw\":0,\"zones\":0,\"CAMPA\":null,\"FG\":null,\"BOFF\":null}"
+    },
+    "n": 470,
+    "seen": {
+     "leave": 36,
+     "journey": 391,
+     "arrive": 43
+    },
+    "wv": 23,
+    "th": "castle",
+    "WW": 800,
+    "camY": 0,
+    "B": {
+     "x": 620,
+     "y": 336,
+     "base": 336,
+     "hp": 3100,
+     "mh": 3100,
+     "ph": 1,
+     "s": "intro",
+     "t": 1.8,
+     "f": -1,
+     "guard": 0,
+     "sb": 0,
+     "combo": 0,
+     "kind": "",
+     "stuck": 0,
+     "sc": 1,
+     "last": ""
+    },
+    "msg": "Count Carmine rises from his throne",
+    "goal": "boss",
+    "P": {
+     "x": 80,
+     "y": 370,
+     "vy": 0,
+     "on": true,
+     "hp": 100,
+     "st": 100,
+     "f": 1,
+     "act": "",
+     "sk0": "",
+     "e": 0,
+     "did": 0,
+     "hurt": 0,
+     "blk": 0,
+     "bt": 0,
+     "stun": 0,
+     "drop": -0.017,
+     "lh": 9.017,
+     "kt": 0,
+     "w": 0,
+     "wt": 60.053,
+     "vyp": 0,
+     "sp": 5,
+     "wsw": 0.3,
+     "dash": 0,
+     "dd": 1,
+     "dsp": 0,
+     "dcd": 0,
+     "lock": null,
+     "aim": 0,
+     "jc": 0,
+     "dg": 2,
+     "dgt": 0,
+     "shOut": null,
+     "swUsed": 0,
+     "hlUsed": 0,
+     "dk": 0,
+     "camp": 0,
+     "hc": 0,
+     "lt": 0,
+     "mv": false,
+     "aid": 0,
+     "hk": 0,
+     "ht": 0,
+     "hn": 0,
+     "hf": 0,
+     "gh": 0,
+     "spf": 0,
+     "ivx": 0,
+     "lust": 0,
+     "cbn": 0,
+     "cbt": 0,
+     "cmb": 0,
+     "hv": -1,
+     "sv": 0,
+     "shc": false,
+     "sb": false,
+     "lat": 9.017,
+     "jt": 15.517,
+     "flip": 0,
+     "ln": 0.073,
+     "ls": 0,
+     "vamp": false,
+     "dcost": 22,
+     "dcdM": 2.05,
+     "bz": 0,
+     "stm": 0,
+     "sw": 0,
+     "crit": 0,
+     "spb": 0,
+     "pcr": 1,
+     "ember": false,
+     "frost": false,
+     "lens": false,
+     "sheath": false,
+     "phantom": false,
+     "quiver": false,
+     "maxj": 2,
+     "aspd": 1,
+     "glide": 0,
+     "airD": 0,
+     "wolf": false,
+     "sylph": false,
+     "gob": false,
+     "apr": 0,
+     "asl": 0,
+     "th": 0,
+     "boots": 0,
+     "helm": 0,
+     "mh": 100,
+     "ms": 100,
+     "mul": 1,
+     "spd": 270,
+     "rg": 1,
+     "sr": 22,
+     "red": 1,
+     "kd": 1.1,
+     "cdm": 1
+    },
+    "PL": 3,
+    "E": [],
+    "stones": 0,
+    "fade": 0,
+    "gs": {
+     "t": 45,
+     "wave": 2.5,
+     "delay": 2.4,
+     "top": null,
+     "ev": null
+    },
+    "trace": [
+     [
+      19,
+      "b688cc08",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        170,
+        370,
+        100,
+        100,
+        1,
+        true,
+        "",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "intro",
+        620,
+        3100
+       ],
+       "msg": "Count Carmine rises from his throne"
+      }
+     ],
+     [
+      39,
+      "6f78eb6e",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        215,
+        370,
+        100,
+        95,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "intro",
+        620,
+        3100
+       ],
+       "msg": "Count Carmine rises from his throne"
+      }
+     ],
+     [
+      59,
+      "6ccb0d07",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        215,
+        370,
+        100,
+        90.367,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "intro",
+        620,
+        3100
+       ],
+       "msg": "Count Carmine rises from his throne"
+      }
+     ],
+     [
+      79,
+      "593b54a",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        215,
+        370,
+        100,
+        86.467,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "intro",
+        620,
+        3100
+       ],
+       "msg": "Count Carmine rises from his throne"
+      }
+     ],
+     [
+      99,
+      "97abaee2",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        215,
+        370,
+        100,
+        81.833,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "intro",
+        620,
+        3100
+       ],
+       "msg": "Count Carmine rises from his throne"
+      }
+     ],
+     [
+      119,
+      "ce4589c",
+      {
+       "wv": 23,
+       "mode": "play",
+       "cut": "",
+       "th": "castle",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        215,
+        370,
+        100,
+        77.933,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [],
+       "B": [
+        "idle",
+        590,
+        3100
+       ],
+       "msg": "The Duel: parry his thrusts, then strike"
+      }
+     ]
+    ]
+   },
+   "tower": {
+    "deep": {
+     "P": "{\"x\":70,\"y\":370,\"vy\":0,\"on\":true,\"hp\":100,\"st\":100,\"f\":1,\"act\":\"\",\"sk0\":\"\",\"e\":0,\"did\":0,\"hurt\":0,\"blk\":0,\"bt\":0,\"stun\":0,\"drop\":-0.017,\"lh\":9.017,\"kt\":0,\"w\":0,\"wt\":56.617,\"vyp\":0,\"cds\":[0,0,0,0,0,0],\"sp\":6,\"hs\":[],\"en\":{},\"wsw\":0.3,\"dash\":0,\"dd\":1,\"dsp\":0,\"dcd\":0,\"lock\":null,\"aim\":0,\"jc\":0,\"dg\":2,\"dgt\":0,\"shOut\":null,\"swUsed\":0,\"hlUsed\":0,\"dk\":0,\"camp\":0,\"hc\":0,\"lt\":0,\"mv\":false,\"aid\":0,\"hk\":0,\"ht\":0,\"hn\":0,\"hf\":0,\"gh\":0,\"cdt\":[0,0,0,0,0,0],\"spf\":0,\"bo\":{},\"ivx\":0,\"lust\":0,\"cbn\":0,\"cbt\":0,\"cmb\":0,\"hv\":-1,\"sv\":0,\"shc\":false,\"sb\":false,\"lat\":9.017,\"jt\":15.5,\"flip\":0,\"ln\":0.073,\"pk\":[],\"pls\":{},\"eq\":[],\"sk\":{\"vit\":0,\"end\":0,\"mig\":0,\"swi\":0,\"reg\":0,\"kni\":0},\"ls\":0,\"vamp\":false,\"dcost\":22,\"dcdM\":2.05,\"bz\":0,\"stm\":0,\"sw\":0,\"crit\":0,\"spb\":0,\"pcr\":1,\"ember\":false,\"frost\":false,\"lens\":false,\"sheath\":false,\"phantom\":false,\"quiver\":false,\"maxj\":2,\"aspd\":1,\"glide\":0,\"airD\":0,\"wolf\":false,\"sylph\":false,\"gob\":false,\"apr\":0,\"asl\":0,\"th\":0,\"boots\":0,\"helm\":0,\"mh\":100,\"ms\":100,\"mul\":1,\"spd\":270,\"rg\":1,\"sr\":22,\"red\":1,\"kd\":1.1,\"cdm\":1}",
+     "E": "[{\"t\":\"goblin\",\"x\":1236.857,\"y\":370,\"vy\":0,\"hp\":43,\"mh\":43,\"f\":-1,\"s\":\"idle\",\"tm\":0.735,\"guard\":0,\"a\":2.557,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"els\":[\"swift\"]},{\"t\":\"rogue\",\"x\":613.655,\"y\":370,\"vy\":0,\"hp\":33,\"mh\":33,\"f\":-1,\"s\":\"idle\",\"tm\":1.484,\"guard\":0,\"a\":5.709,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"els\":[\"heal\"],\"sv\":{\"c\":{},\"x\":{},\"q\":1,\"t\":107.817,\"k\":\"idle1\",\"h\":null,\"hk\":\"\"}},{\"t\":\"harpy\",\"x\":1115.447,\"y\":81.061,\"vy\":0,\"hp\":26,\"mh\":26,\"f\":-1,\"s\":\"idle\",\"tm\":0.986,\"guard\":0,\"a\":5.096,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"goblin\",\"x\":438.879,\"y\":370,\"vy\":0,\"hp\":43,\"mh\":43,\"f\":-1,\"s\":\"idle\",\"tm\":1.099,\"guard\":0,\"a\":5.611,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"els\":[\"heal\"],\"sv\":{\"c\":{},\"x\":{},\"q\":1,\"t\":107.817,\"k\":\"idle1\",\"h\":null,\"hk\":\"\"}},{\"t\":\"rogue\",\"x\":1300.872,\"y\":370,\"vy\":0,\"hp\":26,\"mh\":26,\"f\":-1,\"s\":\"idle\",\"tm\":0.728,\"guard\":0,\"a\":1.769,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"sniper\",\"x\":1470,\"y\":230,\"vy\":0,\"hp\":14,\"mh\":14,\"f\":-1,\"s\":\"idle\",\"tm\":0.687,\"guard\":0,\"a\":1.848,\"cd\":0,\"on\":true,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"ax\":1470},{\"t\":\"skeleton\",\"x\":644.935,\"y\":370,\"vy\":0,\"hp\":38,\"mh\":38,\"f\":-1,\"s\":\"idle\",\"tm\":0.828,\"guard\":0,\"a\":1.968,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"sv\":{\"c\":{},\"x\":{},\"q\":1,\"t\":107.817,\"k\":\"idle1\",\"h\":null,\"hk\":\"\"}},{\"t\":\"totem\",\"x\":512,\"y\":370,\"vy\":0,\"hp\":55,\"mh\":55,\"f\":-1,\"s\":\"idle\",\"tm\":99,\"guard\":0,\"a\":2.852,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6,\"sv\":{\"c\":{},\"x\":{},\"q\":1,\"t\":107.817,\"k\":\"idle1\",\"h\":null,\"hk\":\"\"}},{\"t\":\"totem\",\"x\":896,\"y\":290,\"vy\":0,\"hp\":55,\"mh\":55,\"f\":-1,\"s\":\"idle\",\"tm\":99,\"guard\":0,\"a\":0.39,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6},{\"t\":\"totem\",\"x\":1280,\"y\":370,\"vy\":0,\"hp\":55,\"mh\":55,\"f\":-1,\"s\":\"idle\",\"tm\":99,\"guard\":0,\"a\":5.602,\"cd\":0,\"on\":false,\"d\":0,\"sc\":1,\"mini\":0,\"ph\":1,\"phz\":0,\"stuck\":0,\"reach\":72,\"ng\":0.6}]",
+     "B": "null",
+     "gs": "{\"t\":45,\"wave\":2.5,\"delay\":2.4,\"top\":null,\"tw0\":22,\"tw\":22,\"fx\":1260,\"ev\":{\"k\":\"gust\",\"t\":9,\"ph\":0,\"on\":0,\"dir\":1,\"w\":0,\"list\":null}}",
+     "hz": "{\"t\":2.6,\"g\":0,\"dir\":1}",
+     "glob": "{\"hst\":-0.003,\"hurtV\":0,\"lagHp\":1,\"timers\":1,\"later\":0,\"T\":107.833,\"msg\":{\"t\":\"Rustleaf Hollow: Smash the ward totems in time, then the foes\",\"l\":3.983,\"m\":4},\"eshots\":0,\"knives\":0,\"drops\":0,\"chests\":1,\"mats\":0,\"pw\":0,\"zones\":0,\"CAMPA\":null,\"FG\":null,\"BOFF\":null}"
+    },
+    "n": 464,
+    "seen": {
+     "leave": 35,
+     "journey": 390,
+     "arrive": 39
+    },
+    "wv": 8,
+    "th": "autumn",
+    "WW": 1600,
+    "camY": 0,
+    "B": null,
+    "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes",
+    "goal": "totems",
+    "P": {
+     "x": 70,
+     "y": 370,
+     "vy": 0,
+     "on": true,
+     "hp": 100,
+     "st": 100,
+     "f": 1,
+     "act": "",
+     "sk0": "",
+     "e": 0,
+     "did": 0,
+     "hurt": 0,
+     "blk": 0,
+     "bt": 0,
+     "stun": 0,
+     "drop": -0.017,
+     "lh": 9.017,
+     "kt": 0,
+     "w": 0,
+     "wt": 56.617,
+     "vyp": 0,
+     "sp": 6,
+     "wsw": 0.3,
+     "dash": 0,
+     "dd": 1,
+     "dsp": 0,
+     "dcd": 0,
+     "lock": null,
+     "aim": 0,
+     "jc": 0,
+     "dg": 2,
+     "dgt": 0,
+     "shOut": null,
+     "swUsed": 0,
+     "hlUsed": 0,
+     "dk": 0,
+     "camp": 0,
+     "hc": 0,
+     "lt": 0,
+     "mv": false,
+     "aid": 0,
+     "hk": 0,
+     "ht": 0,
+     "hn": 0,
+     "hf": 0,
+     "gh": 0,
+     "spf": 0,
+     "ivx": 0,
+     "lust": 0,
+     "cbn": 0,
+     "cbt": 0,
+     "cmb": 0,
+     "hv": -1,
+     "sv": 0,
+     "shc": false,
+     "sb": false,
+     "lat": 9.017,
+     "jt": 15.5,
+     "flip": 0,
+     "ln": 0.073,
+     "ls": 0,
+     "vamp": false,
+     "dcost": 22,
+     "dcdM": 2.05,
+     "bz": 0,
+     "stm": 0,
+     "sw": 0,
+     "crit": 0,
+     "spb": 0,
+     "pcr": 1,
+     "ember": false,
+     "frost": false,
+     "lens": false,
+     "sheath": false,
+     "phantom": false,
+     "quiver": false,
+     "maxj": 2,
+     "aspd": 1,
+     "glide": 0,
+     "airD": 0,
+     "wolf": false,
+     "sylph": false,
+     "gob": false,
+     "apr": 0,
+     "asl": 0,
+     "th": 0,
+     "boots": 0,
+     "helm": 0,
+     "mh": 100,
+     "ms": 100,
+     "mul": 1,
+     "spd": 270,
+     "rg": 1,
+     "sr": 22,
+     "red": 1,
+     "kd": 1.1,
+     "cdm": 1
+    },
+    "PL": 8,
+    "E": [
+     [
+      "goblin",
+      1236.857,
+      370
+     ],
+     [
+      "rogue",
+      613.655,
+      370
+     ],
+     [
+      "harpy",
+      1115.447,
+      81.061
+     ],
+     [
+      "goblin",
+      438.879,
+      370
+     ],
+     [
+      "rogue",
+      1300.872,
+      370
+     ],
+     [
+      "sniper",
+      1470,
+      230
+     ],
+     [
+      "skeleton",
+      644.935,
+      370
+     ],
+     [
+      "totem",
+      512,
+      370
+     ],
+     [
+      "totem",
+      896,
+      290
+     ],
+     [
+      "totem",
+      1280,
+      370
+     ]
+    ],
+    "stones": 0,
+    "fade": 0,
+    "gs": {
+     "t": 45,
+     "wave": 2.5,
+     "delay": 2.4,
+     "top": null,
+     "tw0": 22,
+     "tw": 22,
+     "fx": 1260
+    },
+    "trace": [
+     [
+      19,
+      "fb35dd8c",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        160,
+        370,
+        100,
+        100,
+        1,
+        true,
+        "",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         1190.94,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         558.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         1072.114,
+         117.728,
+         26
+        ],
+        [
+         "goblin",
+         407.213,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         1245.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         618.268,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ],
+     [
+      39,
+      "c635cdae",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        95,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         1145.024,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         503.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         1028.78,
+         154.395,
+         26
+        ],
+        [
+         "goblin",
+         375.546,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         1190.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         591.601,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ],
+     [
+      59,
+      "c79583cd",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        90.367,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         1099.107,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         448.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         985.447,
+         191.061,
+         26
+        ],
+        [
+         "goblin",
+         343.879,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         1135.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         578.268,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ],
+     [
+      79,
+      "159bc9fd",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        86.467,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         1053.19,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         393.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         942.114,
+         220,
+         26
+        ],
+        [
+         "goblin",
+         312.213,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         1080.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         578.268,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ],
+     [
+      99,
+      "ee3b1585",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        81.833,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         1007.274,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         338.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         898.78,
+         220,
+         26
+        ],
+        [
+         "goblin",
+         280.546,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         1025.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         559.601,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ],
+     [
+      119,
+      "e4cde736",
+      {
+       "wv": 8,
+       "mode": "play",
+       "cut": "",
+       "th": "autumn",
+       "cam": 0,
+       "camY": 0,
+       "P": [
+        205,
+        370,
+        100,
+        77.933,
+        1,
+        true,
+        "L",
+        "",
+        0
+       ],
+       "E": [
+        [
+         "goblin",
+         961.357,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         283.655,
+         370,
+         33
+        ],
+        [
+         "harpy",
+         855.447,
+         220,
+         26
+        ],
+        [
+         "goblin",
+         267.879,
+         370,
+         43
+        ],
+        [
+         "rogue",
+         970.872,
+         370,
+         26
+        ],
+        [
+         "sniper",
+         1470,
+         230,
+         14
+        ],
+        [
+         "skeleton",
+         532.935,
+         370,
+         38
+        ],
+        [
+         "totem",
+         512,
+         370,
+         55
+        ],
+        [
+         "totem",
+         896,
+         290,
+         55
+        ],
+        [
+         "totem",
+         1280,
+         370,
+         55
+        ]
+       ],
+       "B": null,
+       "msg": "Rustleaf Hollow: Smash the ward totems in time, then the foes"
+      }
+     ]
+    ]
+   }
+  }
+ },
+ "errors": []
+}

@@ -1,0 +1,3 @@
+/* h0: where the hero fell; hx: where he holds them (off the walls),
+=====>
+/* h0: where the hero fell; hx: where he holds them (off the walls: 72, so that his cape, 48 behind him, stays on the screen),

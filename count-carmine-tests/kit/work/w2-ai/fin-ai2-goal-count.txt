@@ -1,0 +1,10 @@
+ok   phase 1: he never stands idle (idle at most 20.44%, at least 22 moves a minute) 
+ok   phase 1: the ledge jumper takes 2268.53%/min, at least twice the 658%/min of 1.4.1 
+ok   phase 1: the grounded hero takes 6.67%/min, under a third of the jumper's 
+ok   phase 2: he never stands idle (idle at most 19.92%, at least 21 moves a minute) 
+ok   phase 2: the ledge jumper takes 2711.16%/min, at least twice the 868%/min of 1.4.1 
+ok   phase 2: the grounded hero takes 79.41%/min, under a third of the jumper's 
+ok   phase 3: he never stands idle (idle at most 12.32%, at least 21 moves a minute) 
+ok   phase 3: the ledge jumper takes 3454.16%/min, at least twice the 1442%/min of 1.4.1 
+ok   phase 3: the grounded hero takes 308.93%/min, under a third of the jumper's 
+data {"res": {"1": {"jumper": 2268.53, "grounded": 6.67, "live": 658, "ratio": 3.45}, "2": {"jumper": 2711.16, "grounded": 79.41, "live": 868, "ratio": 3.12}, "3": {"jumper": 3454.16, "grounded": 308.93, "live": 1442, "ratio": 2.4}}}

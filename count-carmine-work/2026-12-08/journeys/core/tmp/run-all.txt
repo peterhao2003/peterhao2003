@@ -1,0 +1,60 @@
+== smoke
+ok   a run starts and the game steps 5 s without error 
+ok   sailing on reaches island 2 within 20 s 
+data {"cutscenes": ["leave", "journey", "arrive"]}
+== core-tests
+ok   every segment kind is played 
+ok   walk follows J.gy, balancing walk holds the arms out, the mantle never puts the feet inside the rock 
+ok   hop arcs about h above the line and lands with a crouch 
+ok   climb: off the ground, hips fixed at x, only going up, weapon stowed 
+ok   climb: the gripping hand stays put on the rock 
+ok   mantle ends standing at x+18 on y1 (where the look stands) 
+ok   look: the front hand is up at the brow 
+ok   wait: standing, no pose, the weapon is drawn again after a stowed pose 
+ok   custom: path and pose are used (stow:false keeps the weapon in hand) 
+ok   walking left faces left 
+ok   leave (island): no stones, the hero walks on the ground to the right edge and the screen fades 
+ok   leave (island) leads into the journey 
+ok   leave (tower summit): the hero walks along the summit ledge, never off it, and the screen fades 
+ok   leave (tower) leads into the journey 
+ok   Enter skips the journey at once (one press, one stage: now arriving) 
+ok   the arrival then plays to the end 
+ok   Enter during the leave walk goes straight to the next island 
+ok   the castle journey is 'stairs' (falls back to walk until that scene exists) 
+ok   after the castle journey the hero is in the castle hall 
+ok   endless isle: label "Endless isle 2" and a kind from its theme 
+ok   endless isle journey arrives on endless isle 2 
+ok   kinds come from the theme table, the same island gives the same kind, never the same kind twice in a row, the castle is stairs 
+ok   frame loop leaves the camera to the journey 
+ok   arrival: the hero walks in from the left edge on the ground 
+ok   arrival: the camera stays at the island's left end 
+ok   after arriving: on the ground, still, no pose left, weapon drawn 
+ok   the hero walks normally after arriving 
+ok   after the last segment the hero holds its end 
+ok   the journey ends at J.dur even if the segments run longer 
+ok   a journey frame costs about as much as a normal frame 
+data {"ms": {"journey": 0.78, "island": 0.95}}
+== robust-tests
+ok   a scene whose init throws falls back to the walk 
+ok   ... and keeps running 
+ok   a scene that throws while drawing ends the journey, the game goes on 
+ok   a scene that throws in step ends the journey too 
+ok   a missing kind uses the walk fallback 
+ok   the skeleton scene from JOURNEY-API.md runs to the next island 
+ok   a new screen scale empties J.cv and the scene rebuilds its pictures 
+ok   every theme with every kind runs and draws (also after a resize marks the caches dirty) 
+== errors-tests
+ok   every weapon (0-5) and race climbs, mantles, looks and balances without an error 
+ok   leave, journey and arrival through the frame loop for every weapon 
+== pose-tests
+ok   every hand stays within reach (16.41) in every pose of the test scene, all weapons and races 
+ok   hands never jump more than 6 px in a frame on the wall, also from the climb into the mantle 
+ok   legs turn less than .35 rad in a frame on the wall (no snap into the mantle: before the fix the knees jumped 1.1 rad there; the quickest move now is the knee coming up in the mantle) 
+ok   the weapon is away in the last 60 px before the wall (no blade through the rock) 
+ok   a goblin on the wall folds its front ear (P.ear goes to 1) and it is back to 0 after the journey 
+ok   sheathing on the walk to the wall goes from 0 to 1 and never back 
+ok   a custom pose with a hand far out of reach is pulled back to 16.4 from the shoulder 
+ok   a scene whose ground line gives NaN falls back to the walk and the hero arrives 
+ok   a scene whose x1 is not a number falls back to the walk and the hero arrives 
+ok   ... and each of those errors went to __jerr 
+ok   a custom path that turns NaN ends the journey and the hero arrives 

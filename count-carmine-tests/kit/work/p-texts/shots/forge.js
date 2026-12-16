@@ -1,0 +1,1 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.wf={6:1};SAVE.wl=[0,6];SAVE.mat={iron:20,wood:20};SAVE.ar={helm:1};SAVE.aw=['helm'];save();startPlay();cut=null;setupStage(5,{s:5,kind:'normal',goal:'clear',th:'sunset',name:'Test',haz:'',chest:false,forge:true});cut=null;enemies=[];clearStage();openMenu('forge');

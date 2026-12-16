@@ -1,0 +1,3 @@
+B.x=bx;B.y=by;B.f=td;spark(bx
+=====>
+B.x=bx;B.y=by;B.f=td;st.rv=0;spark(bx

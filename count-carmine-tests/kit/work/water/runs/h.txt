@@ -1,0 +1,36 @@
+ok   no water on a normal island: wtY() is null, wetP() false 
+ok   flooded island: the surface is at y 300 (70 above the ground) 
+ok   a hero standing on the ground is fully under water (head too) 
+ok   the low ledges (y 285-290) are dry: their tops are above the surface 
+ok   a hero standing on a low ledge is out of the water 
+ok   wtIn: a shot under the surface is in, one above is not 
+ok   under water the hero walks 25% slower 
+ok   wearing any armor piece: 15% slower still under water (0.75 x 0.85) 
+ok   the sea race (P.fish) is 30% faster under water than on land 
+ok   the sea race with armor: 1.3 x 0.85 of the land speed with that armor 
+ok   the camp says so where it describes armor 
+ok   the armor sentence is there for a vampire too 
+ok   under water a hero falls slowly (never faster than 150 a second): from the waterline (waist at the surface) to the floor takes nearly twice as long 
+ok   gravity under water is weak: 420 a second squared instead of 1500 
+ok   diving in fast, the water brakes the fall to 150 a second 
+ok   W is a swim stroke that works again and again under water, in mid water too (12 strokes in a row) 
+ok   strokes take the hero up out of the water 
+ok   one stroke from the sea floor gives an upward push 
+ok   a stroke near the surface leaps out like a jump (-560) 
+ok   holding W swims up and floats with the head out 
+ok   and it keeps floating there while W is held 
+ok   holding S swims down quicker than sinking 
+ok   a dash under water is 25% shorter 
+ok   under water: 12 seconds of air 
+ok   after 11.95 s the hero is unhurt with a little air left 
+ok   with no air the hero loses 8% of max health every second 
+ok   each drowning hit shows the red screen flash 
+ok   no knockback from drowning: the hero stays put 
+ok   once the head is out, air refills in 2 seconds (not yet at 1.5 s, full at 2.05 s) 
+ok   drowning can kill (about 12 s + 13 s at 8% a second) 
+ok   Second Wind saves the hero once from drowning, then it goes on 
+ok   the Warded Helm holds once and its moment is respected (death comes more than 2 s later) 
+ok   on a cleared island the air refills even under water 
+ok   the sea race never runs out of air (wtAirMax is Infinity) and takes no harm 
+ok   the sea race deals 20% more damage in the water 
+data {"land0": 272.25, "wat0": 204.1875, "land1": 250.47000000000025, "wat1": 159.6746249999968, "land2": 272.25, "wat2": 353.9249999999986, "f0": {"t": 0.24166666666666664, "mx": 350}, "f1": {"t": 0.47500000000000064, "mx": 150}, "d0": 116.66666666666629, "d1": 87.5}

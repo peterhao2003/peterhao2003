@@ -1,0 +1,26 @@
+[
+ {
+  "old_text": "/* ===== FIN.gen, every weapon without its own finisher yet",
+  "new_text": "/* r-fin: no 'E' prompt (open, pull dagger, trade, forge) is drawn while a scene runs: the hero cannot act then, and a dagger stuck in the boss\n   would float its 'E  pull dagger' over the finisher. prompt is wrapped here (as drawP is for the executions), not edited where it is called */\nconst rfPr=prompt;\nprompt=function(){if(SCN)return;return rfPr.apply(this,arguments)};\n/* ===== FIN.gen, every weapon without its own finisher yet"
+ },
+ {
+  "old_text": "if(u>0){q.rot=1.45*u*u;q.pv=[6,0]}}",
+  "new_text": "if(u>0){q.rot=1.45*u*u;q.pv=[6,0];q.clip=Yb+1}}   /* r-fin: what pitches forward (a warlord's axe, a staff) stops at the floor */"
+ },
+ {
+  "old_text": "else if(t<T1){const u=(t-1.58)/(T1-1.58);q.rot=-.2-1.37*u*u}",
+  "new_text": "else if(t<T1){const u=(t-1.58)/(T1-1.58);q.rot=-.2-1.37*u*u;q.clip=Yb+1}"
+ },
+ {
+  "old_text": "else{const u=clamp((t-T1)/.17,0,1);q.rot=-1.57+.04*Math.sin(PI*u);q.dy-=6*Math.sin(PI*u)}",
+  "new_text": "else{const u=clamp((t-T1)/.17,0,1);q.rot=-1.57+.04*Math.sin(PI*u);q.dy-=6*Math.sin(PI*u);q.clip=Yb+1}   /* r-fin: nothing of the felled body (a banner) shows below the floor */"
+ },
+ {
+  "old_text": "uE=gol?c.hw+105:ua+10,",
+  "new_text": "uE=gol?c.hw+105:cnt?ua:Math.max(ua+10,Math.round(c.h+6*c.ps+8)),"
+ },
+ {
+  "old_text": "beats.push(gol?[2.2,2.5,u=>{const e=ease(u);scHero(lerp(xa,xe,e)",
+  "new_text": "/* r-fin: a person topples toward the hero as far as it is tall, so the hero hops back out from under it too, and its head lands at his feet */\n  beats.push(gol||uE>ua+30?[2.2,2.5,u=>{const e=ease(u);scHero(lerp(xa,xe,e)"
+ }
+]

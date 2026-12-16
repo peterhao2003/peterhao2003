@@ -1,0 +1,3 @@
+nd=c.hw+26,
+=====>
+nd=Math.max(c.hw+26,psReach(c,e0>=X?1:-1)+24),

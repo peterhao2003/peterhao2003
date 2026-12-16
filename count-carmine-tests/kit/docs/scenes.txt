@@ -1,0 +1,222 @@
+SCENES: the scripted-scene engine (SCN), the finisher table FIN with the sword scene, the execution table EXE with the Count, the pose override PZ, and the picture helpers
+(lines copied from base.html, version 1.6.0; the number before each line is its line number there)
+
+----- lines 1204 to 1327 -----
+1204: /* ---------- scripted scenes (SCN): the hero's finishing moves on bosses (FIN) and the bosses' executions of the hero (EXE) ----------
+1205:  While a scene runs, step() only advances it: no foe, shot, zone or timer moves and the hero cannot be hurt or open the camp. Sparks, rings, streaks and
+1206:  numbers keep animating, the HUD dims, black bars slide in, the camera may zoom on a point, and Enter (or a tap on the screen) skips. noScene() (tests)
+1207:  skips every scene at once. However a scene ends - by itself, skipped, or because its boss died - the engine then runs the OLD code, so the game is left
+1208:  exactly as it was before scenes existed (rewards, chest, unlocks, texts, mode). The drawing is the scene's; the outcome is never the scene's.
+1209:  Triggers: kill() of a mini boss -> scFin(o), then kill() again at the end (miniDown); check() at the Count's final death -> scFin(B) after his death is
+1210:  counted (unlocks saved at once), then his dying sequence and the win; hurtP() when the hero dies with a boss alive, after lastStand() -> scExe(), then mode 'lose'.
+1211: 
+1212:  ADDING A SCENE (one function, nothing else to touch):
+1213:    FIN[k]=c=>({...})  the hero's finisher with weapon k: 0 sword, 1 spear, 2 axe, 3 bow, 4 daggers, 5 rapier, 6 trident, 'fists' (daggers both thrown). FIN.gen = fallback
+1214:    EXE[t]=c=>({...})  boss t executes the hero: 'count', or a mini boss type (warlord, archmage, golem, necro, duelist, champion). EXE.gen = fallback
+1215:  The function gets the context c (below) and returns the scene:
+1216:    d          its length in seconds (finishers 2 to 4, executions 3 to 5)
+1217:    beats      the timeline, in time order: [t,fn] runs fn() once when the clock passes t; [t0,t1,fn] runs fn(u) every tick from t0 to t1 with u going 0..1
+1218:               (linear: ease it yourself), and always once more with u=1 when t1 is passed. Use scBeats/sfx/effects freely; never after() or defer()
+1219:    go()       optional, once at the start.   tick(dt) optional, every tick after the beats (your own particles: scTick does c.pt)
+1220:    bk(),fr()  optional drawing in world space: bk behind the hero (after foes and the Count), fr in front of the hero
+1221:    last()     executions only, optional: puts boss and hero in the scene's final places; the engine calls it when the scene is skipped
+1222:    ko         executions only: the hero's pose left lying under the "Defeated" panel (a PZ object, see drawP); kx: the hero's final x
+1223:  Scenes may set: PZ (the hero's pose), SCN.z (zoom, 1 = none, about 1.1 to 1.45), SCN.fx,SCN.fy (the world point the zoom centres on), flash, shake,
+1224:  hurtV, effects, and the boss's drawing fields (o.x/o.y/o.f/o.s/o.af of a mini boss, B.x/B.y/B.f during an execution). Never rewards, hp, mode or timers.
+1225:  The engine eases the zoom and the bars in and out by itself and sets PZ back to null at the end.
+1226:  The context c: o the boss (a foe or B); cnt true for the Count; t its type ('count' or the mini's); col its colour; f its facing; x its centre x;
+1227:    y the floor under it; top the top of its head; h its height (y-top); hw its half width; px,py,pf,ps where its picture is drawn (origin, flip, size);
+1228:    hx,hy,hf where the hero was and which way they faced; w the weapon key; pt a list of your particles (scPart adds one, scTick moves them, scParts draws).
+1229:  Helpers: scSnap(c) its picture {cv,ox,oy,w,h} at the moment it fell (local units); scPic(c,a,dx,dy,rot) draws it whole; scCut(c,lines) cuts it along
+1230:    world lines [{x,y,a}] into pieces; scPcsGo/scPcsStep/scPcs throw, move and draw the pieces; scHero(x,y,pose) sets PZ with the hero's feet at world x,y;
+1231:    scGhost(c,l) leaves an afterimage of the hero; scGhosts(c) draws them; scBurst(c,x,y) the boss's own debris (rock, bones, runes ...). */
+1232: let SCN=null,PZ=null,scErr='';   /* scErr: the last error a scene threw (the scene was ended; tests read it) */
+1233: const FIN={},EXE={};
+1234: /* the boss that is alive on this island, or null */
+1235: const scBoss=()=>B&&B.hp>0&&B.s!=='dying'?B:enemies.find(e=>e.mini&&!e.dead&&e.hp>0)||null;
+1236: function scPlay(s){
+1237:  if(SCN||noScene()||mode!=='play'||cut||FG)return false;
+1238:  SCN=s;s.t=0;s.bar=0;s.z=s.z||1;s.zs=1;if(s.fx===undefined){s.fx=P.x;s.fy=P.y-40}s.fxs=s.fx;s.fys=s.fy;s.dn=[];s.ml=msg.l;
+1239:  D.enter=0;
+1240:  try{if(s.go)s.go()}catch(e){scErr=String(e&&e.stack||e);scEnd(true)}
+1241:  return true}
+1242: function scStep(dt){
+1243:  const s=SCN;
+1244:  if(!s.here()){scDrop();return}   /* its island is gone (a new run, or a test jumped away): dropped without an outcome */
+1245:  /* the fight's own shots, warned zones, thrown knives and shockwaves stand aside until the end, so nothing hangs frozen over the scene.
+1246:     Done here, on the first held tick, and not when the scene starts: the killing blow can come from inside the loops that rebuild those lists */
+1247:  if(!s.keep){s.keep={eshots,zones,knives,pw};eshots=[];zones=[];knives=[];pw=[]}
+1248:  if(noScene()||s.over()){scEnd(true);return}
+1249:  if(s.k==='fin'&&s.o!==B)s.o.inv=1;   /* the scene draws the fallen mini boss, not drawE */
+1250:  if(tap('enter')){sfx('scene_skip');scEnd(true);return}
+1251:  s.t+=dt;
+1252:  try{for(let i=0;i<s.beats.length&&SCN===s;i++){const b=s.beats[i];if(s.dn[i])continue;
+1253:    if(b.length===2){if(s.t>=b[0]){s.dn[i]=1;b[1]()}}
+1254:    else if(s.t>=b[0]){const u=clamp((s.t-b[0])/Math.max(1e-6,b[1]-b[0]),0,1);b[2](u);if(u>=1)s.dn[i]=1}}
+1255:   if(SCN===s&&s.tick)s.tick(dt)}
+1256:  catch(e){scErr=String(e&&e.stack||e);if(SCN===s)scEnd(true);return}
+1257:  if(SCN!==s)return;
+1258:  const k=Math.min(1,dt*7);s.zs+=(s.z-s.zs)*k;s.fxs+=(s.fx-s.fxs)*k;s.fys+=(s.fy-s.fys)*k;
+1259:  s.bar=clamp(Math.min(s.t/.3,(s.d-s.t)/.3),0,1);
+1260:  if(s.t>=s.d)scEnd(false)}
+1261: function scDrop(){SCN=null;PZ=null}
+1262: /* the only way out: the shots come back, the message shown when it began gets its time back, then the old code runs */
+1263: function scEnd(skip){
+1264:  const s=SCN;if(!s)return;SCN=null;PZ=null;
+1265:  if(s.keep){eshots=s.keep.eshots.concat(eshots);zones=s.keep.zones.concat(zones);knives=s.keep.knives.concat(knives);pw=s.keep.pw.concat(pw)}
+1266:  msg.l=Math.max(msg.l,s.ml);
+1267:  if(skip&&s.last)try{s.last()}catch(e){scErr=String(e&&e.stack||e)}
+1268:  s.end(!!skip)}
+1269: /* the scene's own drawing (k: 'bk' behind the hero, 'fr' in front), called by drawWorld. A drawing error ends the scene instead of stopping the game */
+1270: function scDraw(k){
+1271:  const s=SCN;if(!s||!s[k])return;
+1272:  if(!s.here()){scDrop();return}
+1273:  g.save();try{s[k]()}catch(e){scErr=String(e&&e.stack||e);if(SCN===s)scEnd(true)}g.restore()}
+1274: /* zoom on SCN.fx,SCN.fy, kept inside the screen; called by draw() before the background */
+1275: function scCam(){
+1276:  const s=SCN,z=1+(s.zs-1)*clamp((s.d-s.t)/.4,0,1);if(z<=1.002)return;
+1277:  const qx=clamp(s.fxs-cam,W/2/z,W-W/2/z),qy=clamp(s.fys-camY,H/2/z,H-H/2/z);
+1278:  g.translate(W/2,H/2);g.scale(z,z);g.translate(-qx,-qy)}
+1279: /* black bars and the skip hint, over everything */
+1280: function scBars(){
+1281:  const s=SCN,h=Math.round(46*ease(s.bar));if(h<1)return;
+1282:  g.fillStyle='#000000';g.fillRect(0,0,W,h);g.fillRect(0,H-h,W,h);
+1283:  g.globalAlpha=s.bar*.6;g.textAlign='right';g.font='11px '+FB;g.fillStyle='#ffffff';g.fillText('Enter skips',W-16,H-h/2+4);g.globalAlpha=1}
+1284: /* what a scene knows about its boss */
+1285: function scCtx(o){
+1286:  const cnt=o===B,ps=cnt?1:o.sc||1,h=cnt?92:(o.t==='golem'?58:(ES[o.t]&&ES[o.t].wide?62:58))*ps,y=cnt?G:o.y;
+1287:  return{o,cnt,t:cnt?'count':o.t,col:cnt?'#ff2846':(MB[o.t]?MB[o.t].col:'#ffd24a'),f:o.f||1,x:o.x,y,top:(cnt?B.y+34:o.y)-h,h,hw:(cnt?24:20)*ps,
+1288:   px:o.x,py:o.y,pf:cnt?1:o.f||1,ps,hx:P.x,hy:P.y,hf:P.f,w:fists()?'fists':P.w,pt:[],gh:[]}}
+1289: /* the hero's finishing move (from kill() for a mini boss, from check() for the Count). True: a scene took over */
+1290: function scFin(o){
+1291:  if(SCN)return SCN.o===o&&SCN.k==='fin';
+1292:  if(o.scD||noScene())return false;
+1293:  const cnt=o===B,c=scCtx(o),inv=o.inv,x0=o.x,y0=o.y;let s;   /* x0,y0: where the blow found it (the rest of that tick may still move it) */
+1294:  try{s=(FIN[c.w]||FIN.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
+1295:  Object.assign(s,{k:'fin',o,c,here:()=>cnt?B===o:enemies.includes(o),over:()=>false,
+1296:   end(skip){o.scD=1;
+1297:    if(cnt){B.scGone=skip?0:1;return}   /* his death already ran in check(): the dying sequence and the win follow. Cut to pieces, he is not drawn again */
+1298:    o.inv=inv;const n=ghosts.length,kx=o.x,ky=o.y;o.x=x0;o.y=y0;kill(o);o.x=kx;o.y=ky;
+1299:    if(!skip)ghosts=ghosts.filter((q,i)=>i<n||!q.scD)}});   /* the pieces are gone: no whole ghost of him rises */
+1300:  scSnap(c);if(cnt)B.scGone=1;else o.inv=1;   /* the scene draws him from now on */
+1301:  return scPlay(s)}
+1302: /* a boss executes the hero (from hurtP() once the hero is dead and lastStand() failed). True: a scene took over and sets mode 'lose' at its end */
+1303: function scExe(){
+1304:  if(SCN||noScene())return false;
+1305:  const o=scBoss();if(!o)return false;
+1306:  const cnt=o===B,c=scCtx(o);let s;
+1307:  try{s=(EXE[c.t]||EXE.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
+1308:  Object.assign(s,{k:'exe',o,c,here:()=>cnt?B===o:enemies.includes(o),over:()=>cnt?B.s==='dying':!!o.dead,
+1309:   end(){if(cnt)B.scGone=0;if(s.kx!==undefined)P.x=s.kx;P.hp=0;P.scKO=s.ko||null;mode='lose'}});
+1310:  if(!scPlay(s))return false;
+1311:  runOver(false);   /* the run is lost now, as before: closing the game during the scene cannot bring it back */
+1312:  return true}
+1313: /* the goblin race ducks under 1 hit in 5 */
+1314: function ducks(){if(!P.gob||rnd()>=.2)return false;P.dk=.4;sfx('hero_duck');P.hurt=Math.max(P.hurt,.35);pops.push({x:P.x,y:P.y-70,t:'Ducked!',l:.9,c:'#8fce6a',big:1});spark(P.x,P.y-40,'#8fce6a',8);return true}
+1315: /* touching a foe hurts: a share of your max health, the same on every difficulty and Peril, untouchable for 0.4 s after it.
+1316:    Small foes 5%, rising with a foe's usual health to 15% for a brute, a split-off child 5%, a mini boss 15%, Count Carmine 20%, 25% and 30% in his three phases.
+1317:    No touch from: totems, the treasure goblin, a rogue running off with a dagger, a see-through wraith, a dazed foe, a foe that has only just appeared or landed,
+1318:    slimes and bats (touching you is already their attack), a wolf mid-leap, a harpy mid-swoop, a mini boss mid-charge or mid-leap, and the Count while he
+1319:    jumps, dives, sweeps as bats, thrusts, lunges or drags you in (those moves have their own hits). A shield raised towards the foe stops it, and so does
+1320:    every dash that makes you untouchable (bat dash, Phantom Cloak) and every weapon skill, until a moment after them */
+1321: const TOUCHB={sm1:1,sm2:1,sm3:1,dive1:1,dive2:1,dive3:1,grab1:1,grab2:1,swarm1:1,swarm2:1,vortex:1,strike:1,stagger:1,tp:1};
+1322: let touchTip=0;
+1323: function touchPc(o){if(o===B)return[0,.2,.25,.3][B.ph]||.2;if(o.mini)return .15;if(o.child)return .05;return clamp(.05+.1*(((EN[o.t]&&EN[o.t].hp)||8)-8)/102,.05,.15)}
+1324: function touchBox(o){if(o===B)return{x:16,y0:B.y-40,y1:B.y+34};const s=o.sc||1;if(FLY[o.t])return{x:14,y0:o.y-16,y1:o.y+16};return{x:12*s,y0:o.y-40*s,y1:o.y}}
+1325: const touchOff=o=>o.t==='totem'||o.t==='tgob'||o.t==='slime'||o.t==='bat'||o.loot>0||o.d>0||o.s==='stagger'||o.s==='down'||!!o.inv||(o.t==='wraith'&&(o.phz||o.s==='wind'))||(o.t==='wolf'&&o.s==='leap')||(o.t==='harpy'&&o.s==='swoop')||(o.mini&&o.s==='run');
+1326: function touchFoes(dt){
+1327:  if(P.dash>0&&(P.phantom||P.vamp)||P.sk0)P.tgh=.3;else if(P.tgh>0)P.tgh-=dt;
+----- lines 5371 to 5396 -----
+5371:    air    1: drawn as in a jump (no landing crouch, head bobs with the fall)
+5372:    legs   [front thigh, front knee, back thigh, back knee] in radians: a thigh at 0 hangs straight down, - swings it forward, + back;
+5373:           a knee at 0 is straight, + bends it (the shin folds back). Standing: [0,0,0,0]; a stride: [-.6,.3,.5,.6]; a kneel: [-1.2,1.5,.5,2.2]
+5374:    limp   0..1: legs go slack, the free arm hangs and, with no hand given, the weapon arm hangs too (for a climb, give legs and hands instead)
+5375:    ang    the weapon's angle: 0 points forward, - up, + down (rest is -0.3, an overhead swing goes from about -2.5 to 1.2). The weapon hand follows it
+5376:    off    push of the weapon along its angle (a thrust), or how far a bow is drawn
+5377:    hand   [x,y] the weapon hand, in body units: x forward, y up from the feet negative (the front shoulder is at 3.9,-38.6)
+5378:    back   [x,y] the free hand, body units (the back shoulder is at -3.9,-38.9); a climb uses hand and back on the holds
+5379:    nw     1: no weapon in the hand (dropped, thrown or put away)
+5380:    pal    0..1 pallor: the skin drains to a grey white (blood drained)
+5381:    shut   1: eyes closed
+5382:    nb     1: no blinking while hurt (scenes nearly always want it) */
+5383: function scPZ(pz){
+5384:  g.translate((pz.x||0)*(pz.f||P.f),pz.y||0);
+5385:  if(pz.rot){const v=-(pz.piv===undefined?30:pz.piv);g.translate(0,v);g.rotate(pz.rot);g.translate(0,-v)}
+5386:  if(pz.sx||pz.sy)g.scale(pz.sx||1,pz.sy||1);
+5387:  if(pz.a!==undefined)g.globalAlpha*=clamp(pz.a,0,1)}
+5388: /* ---------- Osteichthyes, the bony fish folk: what drawP adds for them, at the places where the other races' features are drawn ----------
+5389:    sea-green skin with a pale throat, gill slits and a few scales on the cheek, a big round lidless eye with a gold ring, fin ears that stand
+5390:    out past the helmet, a spined crest over the helmet, a dorsal fin down the back and a short forked tail, webbed hands with a fin at the wrist,
+5391:    and a slow glint that runs over the fins and scales. Armour never hides any of it. Under water (wetP) the fins spread a little.
+5392:    The camp picture (fiPic) uses the same colours */
+5393: const fiCol={sk:'#5cb8a0',skD:'#3c8a7c',th:'#e2f6ec',sc:'rgba(20,80,70,.55)',fin:'rgba(255,138,106,.95)',ray:'#a83c26',dk:'#1f4a44',ring:'#ffd86a'};
+5394: let fiSp=1;   /* how far the fins are spread: 1 on land, a little more under water (set once per frame by fiBack, the first fish hook drawP calls) */
+5395: /* a fin: spines from the base points b to the tips t ([x,y,x,y,...]), a coral membrane with a scalloped edge between them and an outline.
+5396:    The glint (gl, 0 = none, as in the camp picture) is one light stroke that walks from spine to spine */
+----- lines 5711 to 5776 -----
+5711:  else if(k0==='plunge'&&!P.did&&P.e>=.09){const c=w===4&&P.fst?'#ffd9a0':WP[w].hc;g.globalAlpha=.7;g.fillStyle=lg(0,-180,0,-66,'rgba(255,255,255,0)',c);g.beginPath();g.moveTo(-8,-180);g.lineTo(8,-180);g.lineTo(5,-66);g.lineTo(-5,-66);g.closePath();g.fill()}
+5712:  g.globalAlpha=1;g.globalCompositeOperation='source-over';
+5713:  if(P.stun>0&&!pz){g.fillStyle='#ffd24a';for(let i=0;i<3;i++){circ(Math.cos(T*8+i*2.1)*14,-71+Math.sin(T*8+i*2.1)*4,3);g.fill()}}
+5714:  g.restore()}
+5715: /* ---------- scenes: helpers, the finishing moves (FIN) and the executions (EXE). The engine and how to add a scene: see "scripted scenes (SCN)" ---------- */
+5716: /* the boss's picture at the moment it fell, in its own units: {cv,ox,oy,w,h}. A mini boss: a copy of its sprite; the Count: drawn once off screen */
+5717: function scSnap(c){
+5718:  if(c.pic)return c.pic;const o=c.o;
+5719:  if(c.cnt){const ox=-62,oy=-70,w=124,h=102,q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.round(w*q);cv.height=Math.round(h*q);
+5720:   const x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh];
+5721:   g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s='scx';B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;drawB.gh=1;drawB()}
+5722:   finally{g=o0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh]=k}
+5723:   c.pic={cv,ox,oy,w,h}}
+5724:  else{o.hf=0;o.af=0;if(o.sv)o.sv.t=-9;const sp=eSprite(o),cv=document.createElement('canvas');cv.width=sp.c.width;cv.height=sp.c.height;cv.getContext('2d').drawImage(sp.c,0,0);
+5725:   c.pic={cv,ox:-EX,oy:-EY,w:EW,h:EH}}
+5726:  return c.pic}
+5727: /* the whole picture, faded to a, shifted by dx,dy and turned by rot about its feet */
+5728: function scPic(c,a,dx,dy,rot){
+5729:  const p=scSnap(c);if(!(a>0))return;
+5730:  g.save();g.translate(c.px+(dx||0),c.y+(dy||0));if(rot)g.rotate(rot);g.translate(0,c.py-c.y);g.scale(c.pf*c.ps,c.ps);g.globalAlpha*=Math.min(1,a);
+5731:  g.drawImage(p.cv,p.ox,p.oy,p.w,p.h);g.restore()}
+5732: /* cuts the picture along world lines [{x,y,a}] (a point and an angle) into convex pieces, each painted once into its own small canvas */
+5733: function scCut(c,lines){
+5734:  const p=scSnap(c),k=p.cv.width/p.w,fl=(c.y-c.py)/c.ps;
+5735:  const L=lines.map(l=>{const dx=Math.cos(l.a)*c.pf,dy=Math.sin(l.a),n=Math.hypot(dx,dy)||1;return{x:(l.x-c.px)/(c.pf*c.ps),y:(l.y-c.py)/c.ps,dx:dx/n,dy:dy/n}});
+5736:  const area=q=>{let a=0;for(let i=0;i<q.length;i++){const u=q[i],v=q[(i+1)%q.length];a+=u[0]*v[1]-v[0]*u[1]}return a/2};
+5737:  let polys=[[[p.ox,p.oy],[p.ox+p.w,p.oy],[p.ox+p.w,p.oy+p.h],[p.ox,p.oy+p.h]]];
+5738:  for(const l of L){const out=[];
+5739:   for(const q of polys){const A=[],Bq=[];
+5740:    for(let i=0;i<q.length;i++){const u=q[i],v=q[(i+1)%q.length],su=l.dx*(u[1]-l.y)-l.dy*(u[0]-l.x),sv=l.dx*(v[1]-l.y)-l.dy*(v[0]-l.x);
+5741:     if(su>=0)A.push(u);if(su<=0)Bq.push(u);
+5742:     if((su>0&&sv<0)||(su<0&&sv>0)){const t=su/(su-sv),m=[u[0]+(v[0]-u[0])*t,u[1]+(v[1]-u[1])*t];A.push(m);Bq.push(m)}}
+5743:    for(const r of [A,Bq])if(r.length>=3&&Math.abs(area(r))>4)out.push(r)}
+5744:   polys=out}
+5745:  const pcs=polys.map(q=>{let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9,cx=0,cy=0;for(const v of q){x0=Math.min(x0,v[0]);y0=Math.min(y0,v[1]);x1=Math.max(x1,v[0]);y1=Math.max(y1,v[1]);cx+=v[0];cy+=v[1]}
+5746:   cx/=q.length;cy/=q.length;const bw=x1-x0,bh=y1-y0,cv=document.createElement('canvas');cv.width=Math.max(1,Math.ceil(bw*k));cv.height=Math.max(1,Math.ceil(bh*k));
+5747:   const x=cv.getContext('2d');x.beginPath();q.forEach((v,i)=>x[i?'lineTo':'moveTo']((v[0]-x0)*k,(v[1]-y0)*k));x.closePath();x.clip();x.drawImage(p.cv,(p.ox-x0)*k,(p.oy-y0)*k);
+5748:   let nx=0,ny=0;for(const l of L){const sg=l.dx*(cy-l.y)-l.dy*(cx-l.x)>=0?1:-1;nx-=l.dy*sg;ny+=l.dx*sg}
+5749:   const re=.42*Math.min(bw,bh)+.08*Math.max(bw,bh);
+5750:   return{cv,x0,y0,bw,bh,cx,cy,nx,ny,re,fl:Math.max(0,fl-re-cy),dx:0,dy:0,vx:0,vy:0,a:0,va:0}});
+5751:  pcs.L=L;return pcs}
+5752: /* the pieces fly apart: away from the cuts, the top ones a little up; pow in world units a second */
+5753: /* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa). During these scenes the boss is hidden from drawE
+5754:    (o.inv=1) and drawn by xaBoss: the same sprite, but the wind-up glyph is never drawn, the red outline and ground cracks only on the one big
+5755:    wind-up (tel), and the swing direction can be forced (dn). The end picture under the "Defeated" panel may carry drawings of its own:
+5756:    ko.xaKD() behind the hero and ko.xaKF() in front. drawP is wrapped for that (no edit to drawWorld): the wrapper acts only under the panel
+5757:    (mode 'lose', no scene pose) when the pose left lying carries them. P.scKO lives on P, which init() makes anew, so they clear themselves ===== */
+5758: function xaKO(fn){if(!fn)return;g.save();try{fn()}catch(e){scErr=String(e&&e.stack||e)}g.restore()}
+5759: const xaDP=drawP;
+5760: drawP=function(){const q=!PZ&&mode==='lose'&&P.scKO;if(!q||!(q.xaKD||q.xaKF))return xaDP();xaKO(q.xaKD);xaDP();xaKO(q.xaKF)};
+5761: /* the floor of the scene: the lower of the boss's and the hero's (a hero who died in the air or on a platform drops to it at their own x) */
+5762: const xaFloor=o=>Math.max(scFloor(o.x,o.y-2),P.on?P.y:scFloor(P.x,P.y));
+5763: /* the hero kneeling, u 0..1 from standing (the KNEEL pose of the storyboards) */
+5764: const xaKneel=(u,f,o2)=>Object.assign({f,ang:lerp(-.3,1.35,u),lean:.28*u,limp:.25*u,legs:[-1.15*u,1.55*u,.45*u,2.1*u]},o2);
+5765: /* red drops; on the red themes 4 white sparks too, so the blow still reads */
+5766: function xaBlood(c,x,y,n,vx){scBlood(c,x,y,n,vx);if(CUR.th==='volcano'||CUR.th==='crimson')spark(x,y,'#ffffff',4)}
+5767: /* dust puffs on the floor */
+5768: function xaDust(c,x,y,n,sp){for(let i=0;i<n;i++)scPart(c,{k:'dust',x:x+(rnd()-.5)*sp,y:y-5,vx:(rnd()-.5)*110,vy:-15-rnd()*25,s:9+rnd()*7,c:'#b8ae9c',l:.8+rnd()*.3})}
+5769: /* the boss as drawE draws him, without the glyph. k: tel 1 = outline, halo and ground marks of his wind-up; dn 1/0 = a downward/rising swing;
+5770:    sq = squash (1 none); gl = an extra glow r at his core (the golem); tr = afterimages [x,x] of a dash */
+5771: function xaBoss(o,k){
+5772:  const sc=o.sc||1,ga=g.globalAlpha,wsg=o.s==='wind',tel=wsg&&k.tel,gcol=TELC[o.tel]||TELC.w,gy=o.y+2,a0=o.a;
+5773:  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(o.x,gy,15*sc,4,0,0,TAU);g.fill();
+5774:  if(tel&&o.tel==='r'){g.strokeStyle='rgba(255,90,60,'+(.5+.4*Math.sin(T*24)).toFixed(2)+')';g.lineWidth=2.4;g.lineCap='round';g.beginPath();for(let i=0;i<6;i++){const dx=(i-2.5)*16*sc,l=8+hsh(i,Math.floor(T*12))*12;g.moveTo(o.x+dx,gy);g.lineTo(o.x+dx*1.25,gy-l)}g.stroke()}
+5775:  if(k.dn!==undefined){const v=o.x/40+o.a;if(((Math.floor(v)&1)===0)!==!!k.dn)o.a+=Math.floor(v)+1-v+1e-3}   /* eSwing and human() pick the cut from floor(x/40+a) */
+5776:  try{const sp=eSprite(o),dw=sp.c.width/sp.q,dh=sp.c.height/sp.q,X=Math.round(o.x*S)/S,Y=Math.round(o.y*S)/S;

@@ -1,0 +1,15 @@
+ok   a pose (PZ) changes the hero's picture 
+ok   PZ=null draws the same picture again 
+ok   PZ field hand changes the picture 
+ok   PZ field back changes the picture 
+ok   PZ field nw changes the picture 
+ok   PZ field ang changes the picture 
+ok   PZ field legs changes the picture 
+ok   PZ field sx changes the picture 
+ok   PZ field a changes the picture 
+ok   PZ field lean changes the picture 
+ok   PZ field f changes the picture 
+ok   PZ field x changes the picture 
+ok   PZ field air changes the picture 
+ok   nb switches off the hurt blink 
+data {"H": {"human/0/idle": "802320ca/365346", "human/0/run": "3da66a81/366237", "human/0/air": "8de51611/366073", "human/0/fall": "c2700e47/366035", "human/0/left": "88f5bbe1/365342", "human/0/block": "a02df81e/368484", "human/0/stun": "44c055b1/365714", "human/0/hurt": "fbeff6fa/365244", "human/0/dash": "62f9c447/366289", "human/0/lunge": "c5bd391b/392724", "human/0/flip": "7571508f/365980", "human/0/L0.1": "65283912/365603", "human/0/L0.35": "42da2efd/367633", "human/0/L0.6": "161f04c9/365664", "human/0/L0.9": "a184b358/365703", "human/0/H0.1": "9b9511a2/366167", "human/0/H0.35": "f5535cd3/367209", "human/0/H0.6": "8d46b79e/367073", "human/0/H0.9": "cda40f14/365714", "human/1/idle": "ff4bff82/366242", "human/1/run": "c3d18c8f/367182", "human/1/air": "3885354c/366971", "human/1/fall": "2e359941/366918", "human/1/left": "4355da18/366232", "human/1/block": "8cdfcdc4/369603", "human/1/stun": "c8ba9ad/366610", "human/1/hurt": "9e150e09/366207", "human/1/dash": "3a62046/367449", "human/1/lunge": "12293a16/392562", "human/1/flip": "4989515f/366892", "human/1/L0.1": "63535bff/366267", "human/1/L0.35": "7d88bf13/367362", "human/1/L0.6": "2bcd1734/367025", "human/1/L0.9": "496eda0a/366643", "human/1/H0.1": "affae6d8/366768", "human/1/H0.35": "2ed79b1/368218", "human/1/H0.6": "1f3230db/367189", "human/1/H0.9": "e4a5c53d/366839", "human/2/idle": "d251e8a9/369371", "human/2/run": "70bf3bdd/370337", "human/2/air": "c5ecb3b6/370072", "human/2/fall": "928f1953/370035", "human/2/left": "144c27e

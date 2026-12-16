@@ -1,0 +1,3 @@
+ const s0=c.hx<c.x?-1:1,X=c.x,Yb=c.y,top=c.top,hb=c.h;
+=====>
+ const s0=c.hx<c.x?-1:1,X=c.x,Yb=c.y=scFloor(c.x,c.top+c.h-2),top=c.top,hb=c.h;   /* Yb: the floor under the boss (a boss cut down in mid-leap: its pieces fall to it) */

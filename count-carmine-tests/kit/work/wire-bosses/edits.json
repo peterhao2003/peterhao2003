@@ -1,0 +1,182 @@
+[
+ {
+  "old_text": "/* ================= Count Carmine ================= */",
+  "new_text": "/* ---------- sounds of the mini bosses (sw4) ----------\n   A wind-up plays the sound of its warning colour (w blue, r red, s purple, as TELC) once, on its first tick: sw4W runs every tick of the wind state and\n   plays when the move in hand changed or its clock went up, so it also catches the feint's lunge, the riposte's answer and moves started from elsewhere.\n   A move that goes off plays m_ + its id; SW4M names the ids whose sound has another name ('' = none: the riposte stance that nobody strikes ends quietly).\n   k asks the sound engine for the boss's own version of a sound when it has one; the pitch follows the boss's size (the golem lowest, the duelist highest).\n   The laugh's clock is ST.time, which step() advances (T only moves in frame()) */\nconst SW4M={axe:'m_axe_throw',bolts:'m_bolt',circles:'m_circle',pillars:'m_pillar',rocks:'m_rockslide',ray:'m_ray_aim',ripcut:'m_ripcut',riposte:''},\n SW4P={warlord:.95,archmage:1.08,golem:.82,necro:.92,duelist:1.12,champion:1},SW4T={w:'tel_blue',r:'tel_red',s:'tel_purple'};\nfunction sw4T(c,x){if(SW4T[c])sfx(SW4T[c],{x})}\nfunction sw4O(o,v){return{x:o.x,k:o.t,p:SW4P[o.t]||1,v}}\nfunction sw4S(n,o,v){sfx(n,sw4O(o,v))}\n/* the two walls of a bone cage rise in the same tick: only the first plays (a wall that rose this tick still has l===m) */\nfunction sw4Wall(a){if(!eshots.some(b=>b!==a&&b.kind==='bwall'&&b.w<=0&&b.l===b.m))sfx('m_bone_wall',{x:a.x})}\nfunction sw4W(o){if(o.mv!==o.sw4m||o.tm>=o.sw4t)sw4T(o.tel,o.x);o.sw4m=o.mv;o.sw4t=o.tm}\nfunction sw4Go(o){let id='';for(const k in MV)if(MV[k]===o.mv){id=k;break}\n const n=id in SW4M?SW4M[id]:'m_'+id;if(id&&n)sw4S(n,o)}\n/* ================= Count Carmine ================= */"
+ },
+ {
+  "old_text": "const BRED='#ff2d55';",
+  "new_text": "const BRED='#ff2d55';\n/* ---------- sounds of Count Carmine (sw4) ----------\n   Every move plays c_ + its id the moment he starts it (SW4C names the ids whose sound has another name), with the sound of its warning colour if his glow\n   shows one from the start (SW4CT: the colours drawB gives him). The thrust does not come through bossStart: wind() plays its warning (the final one red,\n   as drawn) and the strike its sound. Moves whose blow comes later play a second sound when it lands or flies (c_wave_slam, c_cast_fly ...) */\nconst SW4C={tp:'c_teleport',sky:'c_teleport',cheq:'c_chequer',duel:'c_circle'},\n SW4CT={cast:'r',wave:'r',floor:'r',geyser:'r',tide:'r',smash:'r',lance:'r',mirror:'r',duel:'r',stars:'r',rise:'r',cheq:'r',nova:'r',swarm:'r',grab:'s',vortex:'s',brand:'s',blades:'w',fleche:'w'};\nfunction sw4CStart(a){sfx(SW4C[a]||'c_'+a,{x:B.x});sw4T(SW4CT[a],B.x)}\n/* he laughs when one of his heavy moves (those that take a share of your health: pc) lands on you, at most once every 6 s */\nfunction sw4Laugh(){if(!B||B.s==='dying'||ST.time<(B.sw4l||0))return;B.sw4l=ST.time+6;sfx('c_laugh',{x:B.x})}"
+ },
+ {
+  "old_text": "if(o.mv.hold)",
+  "new_text": "sw4W(o);if(o.mv.hold)"
+ },
+ {
+  "old_text": "const r=o.mv.go(o)",
+  "new_text": "sw4Go(o);const r=o.mv.go(o)"
+ },
+ {
+  "old_text": "blocks the way!',3)",
+  "new_text": "blocks the way!',3),sfx('mini_roar',{x:(enemies.find(e=>e.mini)||P).x,k:CUR.mini})"
+ },
+ {
+  "old_text": "ring(o.x,cy(o),100,'#ffffff');",
+  "new_text": "ring(o.x,cy(o),100,'#ffffff');sw4S('mini_phase',o);"
+ },
+ {
+  "old_text": "PL.forEach(p=>{p.warn=0});",
+  "new_text": "PL.forEach(p=>{p.warn=0});sw4S('mini_down',o);"
+ },
+ {
+  "old_text": "if(o.on&&o.e>.2){",
+  "new_text": "if(o.on&&o.e>.2){sw4S('m_land',o);"
+ },
+ {
+  "old_text": "if(nx!==o.x){",
+  "new_text": "if(nx!==o.x){sw4S('m_crash',o);"
+ },
+ {
+  "old_text": "after(.35,()=>{if(!o.dead)",
+  "new_text": "after(.35,()=>{if(!o.dead)sw4S('m_beam',o,.85),"
+ },
+ {
+  "old_text": "o.f=P.x>o.x?1:-1;o.inv=0;",
+  "new_text": "o.f=P.x>o.x?1:-1;o.inv=0;sfx('m_vanish',{x:o.x,k:o.t,p:1.25,v:.8});"
+ },
+ {
+  "old_text": "<30)return false}",
+  "new_text": "<30)return sfx('m_axe_catch',{x:a.x}),false}"
+ },
+ {
+  "old_text": "spark(o.x,o.y-40,'#ffffff',12)",
+  "new_text": "spark(o.x,o.y-40,'#ffffff',12);sw4S('m_riposte',o)"
+ },
+ {
+  "old_text": "a.an=Math.atan2(P.y-26-a.y,P.x-a.x);",
+  "new_text": "a.an=Math.atan2(P.y-26-a.y,P.x-a.x);else if(!a.sw4k){a.sw4k=1;sw4T('r',a.x)}"
+ },
+ {
+  "old_text": "if(!a.fi){a.fi=1;",
+  "new_text": "if(!a.fi){a.fi=1;sfx('m_ray',{x:a.x});"
+ },
+ {
+  "old_text": "if(a.w<=0){a.m=a.l;",
+  "new_text": "if(a.w<=0){a.m=a.l;sw4Wall(a);"
+ },
+ {
+  "old_text": "if(a==='bats'){",
+  "new_text": "sw4CStart(a);if(a==='bats'){"
+ },
+ {
+  "old_text": "?.24+rnd()*.08:.5)",
+  "new_text": "?.24+rnd()*.08:.5);sw4T(B.kind==='final'?'r':'w',B.x)"
+ },
+ {
+  "old_text": "B.s='strike';B.t=.12;",
+  "new_text": "B.s='strike';B.t=.12;sfx(B.kind==='final'?'c_final_thrust':'c_thrust',{x:B.x});"
+ },
+ {
+  "old_text": "rises from his throne',2.8)",
+  "new_text": "rises from his throne',2.8),sfx('boss_intro',{x:B?B.x:P.x})"
+ },
+ {
+  "old_text": "ring(B.x,B.y,200,'#ff3b5c');",
+  "new_text": "ring(B.x,B.y,200,'#ff3b5c');sfx(n===2?'c_shield_up':'c_eclipse',{x:B.x});"
+ },
+ {
+  "old_text": "say('The blood shield reforms',1.2)",
+  "new_text": "say('The blood shield reforms',1.2);sfx('c_shield_up',{x:B.x,v:.7})"
+ },
+ {
+  "old_text": "B.t=2.4;B.sb=6;",
+  "new_text": "B.t=2.4;B.sb=6;sfx('c_shield_break',{x:B.x});"
+ },
+ {
+  "old_text": "B.wz=0;if(B.guard){",
+  "new_text": "B.wz=0;if(B.guard){sfx('c_shield_break',{x:B.x});"
+ },
+ {
+  "old_text": "1.8+frz();if(B.guard){",
+  "new_text": "1.8+frz();if(B.guard){sfx('c_shield_break',{x:B.x});"
+ },
+ {
+  "old_text": "shake=Math.max(shake,9);hurtV=.35;",
+  "new_text": "shake=Math.max(shake,9);hurtV=.35;if(pc&&d>0&&B)sw4Laugh();"
+ },
+ {
+  "old_text": "say('Count Carmine falls!'",
+  "new_text": "sfx('c_death',{x:B.x});say('Count Carmine falls!'"
+ },
+ {
+  "old_text": "(i-(n-1)/2)*.2);B.s='recover';B.t=.8",
+  "new_text": "(i-(n-1)/2)*.2);sfx('c_cast_fly',{x:B.x});B.s='recover';B.t=.8"
+ },
+ {
+  "old_text": "shake=Math.max(shake,12);blasts.push({x:B.x,y:G,r:60",
+  "new_text": "sfx('c_wave_slam',{x:B.x});shake=Math.max(shake,12);blasts.push({x:B.x,y:G,r:60"
+ },
+ {
+  "old_text": "'#ff3b5c',8)};thr();",
+  "new_text": "'#ff3b5c',8);sfx('c_blades_throw',{x:B.x})};thr();"
+ },
+ {
+  "old_text": "B.s='dive2';B.t=.6;",
+  "new_text": "B.s='dive2';B.t=.6;sw4T('r',B.x);"
+ },
+ {
+  "old_text": "spark(B.x,G,'#ff3b5c',26);",
+  "new_text": "spark(B.x,G,'#ff3b5c',26);sfx('c_dive_land',{x:B.x});"
+ },
+ {
+  "old_text": "mkZone(B.x,br(150),.3,bd(24),'#c58bff',bpc());",
+  "new_text": "mkZone(B.x,br(150),.3,bd(24),'#c58bff',bpc());sfx('c_vortex_burst',{x:B.x});"
+ },
+ {
+  "old_text": "B.s='swarm2';B.sd=B.f;B.sn=2;",
+  "new_text": "B.s='swarm2';B.sd=B.f;B.sn=2;sfx('c_swarm_sweep',{x:B.x});"
+ },
+ {
+  "old_text": "B.sd=-B.sd;B.hitd=0}",
+  "new_text": "B.sd=-B.sd;B.hitd=0;sfx('c_swarm_sweep',{x:B.x,v:.8})}"
+ },
+ {
+  "old_text": "B.s='grab2';B.t=.36;",
+  "new_text": "B.s='grab2';B.t=.36;sfx('c_grab_lunge',{x:B.x});"
+ },
+ {
+  "old_text": "B.hp=Math.min(B.mh,B.hp+60);",
+  "new_text": "B.hp=Math.min(B.mh,B.hp+60);sfx('c_drain',{x:B.x});"
+ },
+ {
+  "old_text": "B.y=G-34;B.sn--;",
+  "new_text": "B.y=G-34;B.sn--;sfx('c_smash_land',{x:B.x,v:B.sn>0?.8:1});"
+ },
+ {
+  "old_text": "const off=B.nv*.5,n=10;B.nv++;",
+  "new_text": "const off=B.nv*.5,n=10;B.nv++;sfx('c_nova_ring',{x:B.x,v:B.nv>1?.85:1});"
+ },
+ {
+  "old_text": "spark(B.x+B.f*56,B.y-70,'#ff3b5c',14);",
+  "new_text": "spark(B.x+B.f*56,B.y-70,'#ff3b5c',14);sfx('c_rise_cut',{x:B.x});"
+ },
+ {
+  "old_text": "eshots.push({kind:'clone',",
+  "new_text": "sfx('c_mirror_charge',{x:sd>0?16:WW-16});eshots.push({kind:'clone',"
+ },
+ {
+  "old_text": "ring(x,G-120,70,BRED)}",
+  "new_text": "ring(x,G-120,70,BRED)}sfx('c_circle_walls',{x:P.x});"
+ },
+ {
+  "old_text": "B.s='fl2';",
+  "new_text": "B.s='fl2';sfx('c_fleche_lunge',{x:B.x});"
+ },
+ {
+  "old_text": "B.s='fl1';B.t=1;B.ax=P.x;",
+  "new_text": "B.s='fl1';B.t=1;B.ax=P.x;sfx('c_teleport',{x:B.x});sw4T('w',B.x);"
+ },
+ {
+  "old_text": "B.wz--;B.s='tp';",
+  "new_text": "B.wz--;B.s='tp';sfx('c_teleport',{x:B.x});"
+ }
+]

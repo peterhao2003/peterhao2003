@@ -1,0 +1,3 @@
+  [.6,.95,u=>{const e=eOut(u);B.y=by-8*e;hero(hx-td*3*e,lerp(hy,y1-30,e),
+=====>
+  [.6,.95,u=>{const e=eOut(u);B.y=by-2*e;hero(lerp(h0,hx-td*3,e),lerp(hy,y1-30,e),

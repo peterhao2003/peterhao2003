@@ -1,0 +1,38 @@
+ok   the journeys are registered: cave, grave, lava 
+ok   cave: it starts as a journey of 5.8 to 6.4 s 
+ok   cave: it ends by itself at its length, then the hop-in 
+ok   cave: its sounds play, each one has a recipe 
+ok   cave: its one-off sounds fire once 
+ok   cave: the game ends in exactly the state the rope bridge leaves 
+ok   cave: Enter at 0.3 s skips to the hop-in and the same end state 
+ok   cave: Enter at 2.6 s skips to the hop-in and the same end state 
+ok   cave: Enter at 5 s skips to the hop-in and the same end state 
+ok   cave: with noScene() it never starts, and the island is reached as before 
+ok   cave: cut=null mid-way leaves the hero playing on the island 
+ok   cave: drawn every tick in each of its themes with each weapon, no error 
+ok   grave: it starts as a journey of 5.8 to 6.4 s 
+ok   grave: it ends by itself at its length, then the hop-in 
+ok   grave: its sounds play, each one has a recipe 
+ok   grave: its one-off sounds fire once 
+ok   grave: the game ends in exactly the state the rope bridge leaves 
+ok   grave: Enter at 0.3 s skips to the hop-in and the same end state 
+ok   grave: Enter at 2.6 s skips to the hop-in and the same end state 
+ok   grave: Enter at 5 s skips to the hop-in and the same end state 
+ok   grave: with noScene() it never starts, and the island is reached as before 
+ok   grave: cut=null mid-way leaves the hero playing on the island 
+ok   grave: drawn every tick in each of its themes with each weapon, no error 
+ok   lava: it starts as a journey of 5.8 to 6.4 s 
+ok   lava: it ends by itself at its length, then the hop-in 
+ok   lava: its sounds play, each one has a recipe 
+ok   lava: its one-off sounds fire once 
+ok   lava: the game ends in exactly the state the rope bridge leaves 
+ok   lava: Enter at 0.3 s skips to the hop-in and the same end state 
+ok   lava: Enter at 2.6 s skips to the hop-in and the same end state 
+ok   lava: Enter at 5 s skips to the hop-in and the same end state 
+ok   lava: with noScene() it never starts, and the island is reached as before 
+ok   lava: cut=null mid-way leaves the hero playing on the island 
+ok   lava: drawn every tick in each of its themes with each weapon, no error 
+ok   cave: picked for quarry, arcane, volcano and nothing else 
+ok   grave: picked for night, dusk, grave and nothing else 
+ok   lava: picked for volcano, crimson, sunset and nothing else 
+data {"cave_sounds": ["run_saved", "jn_start", "jn_cave_flint", "jn_cave_catch", "jn_cave_torch", "jn_cave_step", "jn_cave_wake_crystal", "jn_cave_bats", "jn_cave_drip", "jn_cave_exit", "jn_arrive"], "grave_sounds": ["jn_start", "jn_grave_wind", "jn_grave_step", "jn_grave_wisp", "jn_grave_freeze", "jn_grave_gate_creak", "jn_grave_rush", "jn_grave_gate_clank", "jn_arrive"], "lava_sounds": ["jn_start", "jn_lava_bed", "jn_lava_hop", "jn_lava_sink", "jn_lava_lurch", "jn_lava_rumble", "jn_lava_geyser", "jn_lava_flip", "jn_lava_land", "jn_lava_bubble", "jn_lava_step", "jn_arrive"], "fits": {"meadow": {"jcFerry": 1, "forest": 1, "bridge": 1}, "highsky": {"jcFerry": 1, "bridge": 1, "jaClimb": 1}, "sunset": {"lava": 1, "forest": 1, "jcFerry": 1, "bridge": 1}, "autumn": {"bridge": 1, "forest": 1, "jcFerry": 1}, "dusk": {"grave": 1, "forest": 1, "bridge": 1}, "storm": {"jaStorm": 1, "bridge": 1}, "snow": {"jaSnow": 1, "bridge": 1}, "night": {"grave": 1, "bridge": 1, "forest": 1}, "volcano": {"jcGate": 1, "lava": 1, "bridge": 1, "cave": 1}, "arcane": {"cave": 1, "jcGate": 1, "bridge": 1}, "quarry": {"jcGate": 1, "cave": 1, "bridge": 1}, "grave": {"jcGate": 1, "grave": 1, "bridge": 1}, "moon": {"jcGate": 1, "jcFerry": 1, "bridge": 1}, "crimson": {"jcGate": 1, "lava": 1, "bridge": 1}, "rest": {"jcRest": 1, "forest": 1, "bridge": 1}, "boss": {"castle": 1}}}

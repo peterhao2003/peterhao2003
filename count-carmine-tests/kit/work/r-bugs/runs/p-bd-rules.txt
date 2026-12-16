@@ -1,0 +1,71 @@
+ok   a new run starts with an empty bar 
+ok   a vampire without the Vampiric perk has no straight lifesteal (P.ls 0) 
+ok   ... not even with the rapier in hand 
+ok   a hit does not heal the vampire 
+ok   a hit of d damage fills d/500 of the bar 
+ok   bdGain: 500 damage fill the bar, 60% faster with the rapier 
+ok   bdGain is one small function 
+ok   with Carmine's rapier in hand the same hit fills 1.6 times as much 
+ok   another weapon (spear) fills at the plain rate 
+ok   a real light attack fills the bar by what it dealt 
+ok   bleeding fills the bar at half rate 
+ok   burning fills the bar at half rate 
+ok   bleeding with the rapier in hand: half rate times 1.6 
+ok   ward totems give no blood (hits and bleeding) 
+ok   a killing blow fills only for the health the foe had left 
+ok   a blow that does not hurt gives nothing 
+ok   the bar stops at full 
+ok   a full bar heals 15% of max health a second 
+ok   ... and drains at the same pace 
+ok   it stops when health is full, and keeps the rest of the bar 
+ok   a part-full bar does not heal a full hero 
+ok   a full bar waits while health is full 
+ok   ... and heals at once after a wound 
+ok   half a bar at 50% health: no healing 
+ok   at 21% health a part-full bar does not heal 
+ok   at exactly 20% health it does not heal yet (below 20% only) 
+ok   below 20% health a part-full bar heals 
+ok   ... and keeps healing above 20% 
+ok   ... until the bar is empty (a full bar = 100% of max health) 
+ok   an empty bar does not heal, even below 20% 
+ok   a hit that drops health below 20% starts the healing 
+ok   being hit does not stop the healing 
+ok   health above max while healing: healing stops, the bar is not refilled 
+ok   no healing while dead 
+ok   no healing during the cut scene 
+ok   bdStep itself refuses during a cut scene 
+ok   no healing while the camp menu is open 
+ok   a hero who is no longer a vampire is not healed by a leftover bar 
+ok   the Vampiric perk still heals 25% of the damage (human) 
+ok   ... and the rapier adds nothing to it (human) 
+ok   the Vampiric perk still heals 25% of the damage (vampire) 
+ok   ... and the rapier adds nothing to it (vampire) 
+ok   human: no bar, no healing from hits, no blood sound 
+ok   wolfkin: no bar, no healing from hits, no blood sound 
+ok   goblin: no bar, no healing from hits, no blood sound 
+ok   sylph: no bar, no healing from hits, no blood sound 
+ok   blood_gain on a hit 
+ok   blood_gain is not repeated within 0.1 s (one sound for a sweep over many foes) 
+ok   ... and comes again after 
+ok   bleeding makes no blood_gain sound 
+ok   blood_full when it fills, then blood_heal_start 
+ok   blood_heal_tick every half second while healing 
+ok   blood_empty when the bar runs dry 
+ok   at low health, sips that heal at once: blood_heal_start at most once a second, no blood_empty 
+ok   a small hit sends 1 drop, a big one 3 
+ok   the drops land on the hero 
+ok   no drops when there are already 500 particles 
+ok   no drops for other races 
+ok   a faint red glow on the hero while healing (about 30 a second) 
+ok   the race text has the real numbers 
+ok   the rapier text speaks of the blood bar, not of draining 
+ok   bdGain and the texts agree 
+ok   the HUD draws the bar for a vampire, not for a human 
+ok   runSnap keeps the bar 
+ok   resumeRun brings it back 
+ok   through browser storage too (arrived, readRun, resumeRun), healing included 
+ok   an old run without a bar loads with an empty bar 
+ok   a broken value loads as 0..1 
+ok   a new run starts empty 
+ok   the bar is kept when the next island is set up 
+ok   frames draw with the bar healing 

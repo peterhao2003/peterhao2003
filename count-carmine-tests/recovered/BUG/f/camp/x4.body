@@ -1,0 +1,3 @@
+ fresh();clearIsle();SAVE.shs={lng:1};SAVE.she='lng';save();openMenu('inv');menuAct({she:'lng'},'');closeMenu();const off=SAVE.she;
+ readSave(1);cleanSave();out.data={off,afterLoad:SAVE.she,raw:JSON.parse(localStorage.getItem('cc_save3')).she};
+ rec('x',true);

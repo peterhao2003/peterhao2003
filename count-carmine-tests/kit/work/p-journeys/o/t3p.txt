@@ -1,0 +1,13 @@
+ok   bridge to snow (raster): a journey frame costs at most 1.3 play frames (median ratio 1.077) 
+ok   bridge to snow (calls): a journey frame costs at most 1.3 play frames (median ratio 0.933) 
+ok   bridge to highsky (raster): a journey frame costs at most 1.3 play frames (median ratio 1.088) 
+ok   bridge to highsky (calls): a journey frame costs at most 1.3 play frames (median ratio 0.944) 
+ok   bridge to grave (raster): a journey frame costs at most 1.3 play frames (median ratio 1.29) 
+ok   bridge to grave (calls): a journey frame costs at most 1.3 play frames (median ratio 0.867) 
+ok   forest to autumn (raster): a journey frame costs at most 1.3 play frames (median ratio 0.934) 
+ok   forest to autumn (calls): a journey frame costs at most 1.3 play frames (median ratio 0.687) 
+ok   forest to night (raster): a journey frame costs at most 1.3 play frames (median ratio 1.108) 
+ok   forest to night (calls): a journey frame costs at most 1.3 play frames (median ratio 0.65) 
+ok   castle to castle (raster): a journey frame costs at most 1.3 play frames (median ratio 1.275) 
+ok   castle to castle (calls): a journey frame costs at most 1.3 play frames (median ratio 0.864) 
+data {"bridge/snow raster": {"play": 0.602, "journey": 0.636, "median_ratio": 1.077}, "bridge/snow calls": {"play": 0.145, "journey": 0.136, "median_ratio": 0.933}, "bridge/highsky raster": {"play": 0.575, "journey": 0.625, "median_ratio": 1.088}, "bridge/highsky calls": {"play": 0.149, "journey": 0.142, "median_ratio": 0.944}, "bridge/grave raster": {"play": 0.56, "journey": 0.702, "median_ratio": 1.29}, "bridge/grave calls": {"play": 0.186, "journey": 0.147, "median_ratio": 0.867}, "forest/autumn raster": {"play": 0.667, "journey": 0.621, "median_ratio": 0.934}, "forest/autumn calls": {"play": 0.158, "journey": 0.104, "median_ratio": 0.687}, "forest/night raster": {"play": 0.621, "journey": 0.676, "median_ratio": 1.108}, "forest/night calls": {"play": 0.19, "journey": 0.124, "median_ratio": 0.65}, "castle/castle raster": {"play": 0.831, "journey": 1.007, "median_ratio": 1.275}, "castle/castle calls": {"play": 0.208, "journey": 0.169, "median_ratio": 0.864}}

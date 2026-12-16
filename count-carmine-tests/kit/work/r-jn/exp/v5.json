@@ -1,0 +1,1 @@
+[{"old_text": "g.beginPath();g.arc(X,Y,r,0,TAU);g.clip();pb=", "new_text": "g.beginPath();g.rect(X-r,Y-r,r*2,r*2);g.clip();pb="}]

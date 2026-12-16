@@ -1,0 +1,3 @@
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{const a=performance.now();let x=0;for(let i=0;i<3e7;i++)x+=Math.sqrt(i);const b=performance.now();out.data.ms=b-a;out.data.S=S;out.data.cw=cv.width;out.data.ch=cv.height;out.data.mode=mode;out.data.inner=[innerWidth,innerHeight]}catch(e){rec('threw',false,String(e))}finish()})();

@@ -1,0 +1,208 @@
+ok   warlord off: no scene when scenes are off 
+ok   warlord off: the hero is defeated (mode lose, 0 health) 
+ok   warlord off: the foe shot in flight is still there 
+ok   warlord off: nothing left behind 
+ok   warlord end: an execution starts when the hero falls 
+ok   warlord end: it is the right execution 
+ok   warlord end: the run is over at once (no autosave can bring it back) 
+ok   warlord end: the game still shows play while it runs 
+ok   warlord: it ends by itself in 2.5 to 4 s 
+ok   warlord end: the hero is defeated (mode lose, 0 health) 
+ok   warlord end: the foe shot in flight is still there 
+ok   warlord end: nothing left behind 
+ok   warlord enter: an execution starts when the hero falls 
+ok   warlord enter: it is the right execution 
+ok   warlord enter: the run is over at once (no autosave can bring it back) 
+ok   warlord enter: the game still shows play while it runs 
+ok   warlord enter: skipped at once 
+ok   warlord enter: the hero is defeated (mode lose, 0 health) 
+ok   warlord enter: the foe shot in flight is still there 
+ok   warlord enter: nothing left behind 
+ok   warlord nos: an execution starts when the hero falls 
+ok   warlord nos: it is the right execution 
+ok   warlord nos: the run is over at once (no autosave can bring it back) 
+ok   warlord nos: the game still shows play while it runs 
+ok   warlord nos: skipped at once 
+ok   warlord nos: the hero is defeated (mode lose, 0 health) 
+ok   warlord nos: the foe shot in flight is still there 
+ok   warlord nos: nothing left behind 
+ok   archmage off: no scene when scenes are off 
+ok   archmage off: the hero is defeated (mode lose, 0 health) 
+ok   archmage off: the foe shot in flight is still there 
+ok   archmage off: nothing left behind 
+ok   archmage end: an execution starts when the hero falls 
+ok   archmage end: it is the right execution 
+ok   archmage end: the run is over at once (no autosave can bring it back) 
+ok   archmage end: the game still shows play while it runs 
+ok   archmage: it ends by itself in 2.5 to 4 s 
+ok   archmage end: the hero is defeated (mode lose, 0 health) 
+ok   archmage end: the foe shot in flight is still there 
+ok   archmage end: nothing left behind 
+ok   archmage enter: an execution starts when the hero falls 
+ok   archmage enter: it is the right execution 
+ok   archmage enter: the run is over at once (no autosave can bring it back) 
+ok   archmage enter: the game still shows play while it runs 
+ok   archmage enter: skipped at once 
+ok   archmage enter: the hero is defeated (mode lose, 0 health) 
+ok   archmage enter: the foe shot in flight is still there 
+ok   archmage enter: nothing left behind 
+ok   archmage nos: an execution starts when the hero falls 
+ok   archmage nos: it is the right execution 
+ok   archmage nos: the run is over at once (no autosave can bring it back) 
+ok   archmage nos: the game still shows play while it runs 
+ok   archmage nos: skipped at once 
+ok   archmage nos: the hero is defeated (mode lose, 0 health) 
+ok   archmage nos: the foe shot in flight is still there 
+ok   archmage nos: nothing left behind 
+ok   golem off: no scene when scenes are off 
+ok   golem off: the hero is defeated (mode lose, 0 health) 
+ok   golem off: the foe shot in flight is still there 
+ok   golem off: nothing left behind 
+ok   golem end: an execution starts when the hero falls 
+ok   golem end: it is the right execution 
+ok   golem end: the run is over at once (no autosave can bring it back) 
+ok   golem end: the game still shows play while it runs 
+ok   golem: it ends by itself in 2.5 to 4 s 
+ok   golem end: the hero is defeated (mode lose, 0 health) 
+ok   golem end: the foe shot in flight is still there 
+ok   golem end: nothing left behind 
+ok   golem enter: an execution starts when the hero falls 
+ok   golem enter: it is the right execution 
+ok   golem enter: the run is over at once (no autosave can bring it back) 
+ok   golem enter: the game still shows play while it runs 
+ok   golem enter: skipped at once 
+ok   golem enter: the hero is defeated (mode lose, 0 health) 
+ok   golem enter: the foe shot in flight is still there 
+ok   golem enter: nothing left behind 
+ok   golem nos: an execution starts when the hero falls 
+ok   golem nos: it is the right execution 
+ok   golem nos: the run is over at once (no autosave can bring it back) 
+ok   golem nos: the game still shows play while it runs 
+ok   golem nos: skipped at once 
+ok   golem nos: the hero is defeated (mode lose, 0 health) 
+ok   golem nos: the foe shot in flight is still there 
+ok   golem nos: nothing left behind 
+ok   necro off: no scene when scenes are off 
+ok   necro off: the hero is defeated (mode lose, 0 health) 
+ok   necro off: the foe shot in flight is still there 
+ok   necro off: nothing left behind 
+ok   necro end: an execution starts when the hero falls 
+ok   necro end: it is the right execution 
+ok   necro end: the run is over at once (no autosave can bring it back) 
+ok   necro end: the game still shows play while it runs 
+ok   necro: it ends by itself in 2.5 to 4 s 
+ok   necro end: the hero is defeated (mode lose, 0 health) 
+ok   necro end: the foe shot in flight is still there 
+ok   necro end: nothing left behind 
+ok   necro enter: an execution starts when the hero falls 
+ok   necro enter: it is the right execution 
+ok   necro enter: the run is over at once (no autosave can bring it back) 
+ok   necro enter: the game still shows play while it runs 
+ok   necro enter: skipped at once 
+ok   necro enter: the hero is defeated (mode lose, 0 health) 
+ok   necro enter: the foe shot in flight is still there 
+ok   necro enter: nothing left behind 
+ok   necro nos: an execution starts when the hero falls 
+ok   necro nos: it is the right execution 
+ok   necro nos: the run is over at once (no autosave can bring it back) 
+ok   necro nos: the game still shows play while it runs 
+ok   necro nos: skipped at once 
+ok   necro nos: the hero is defeated (mode lose, 0 health) 
+ok   necro nos: the foe shot in flight is still there 
+ok   necro nos: nothing left behind 
+ok   duelist off: no scene when scenes are off 
+ok   duelist off: the hero is defeated (mode lose, 0 health) 
+ok   duelist off: the foe shot in flight is still there 
+ok   duelist off: nothing left behind 
+ok   duelist end: an execution starts when the hero falls 
+ok   duelist end: it is the right execution 
+ok   duelist end: the run is over at once (no autosave can bring it back) 
+ok   duelist end: the game still shows play while it runs 
+ok   duelist: it ends by itself in 2.5 to 4 s 
+ok   duelist end: the hero is defeated (mode lose, 0 health) 
+ok   duelist end: the foe shot in flight is still there 
+ok   duelist end: nothing left behind 
+ok   duelist enter: an execution starts when the hero falls 
+ok   duelist enter: it is the right execution 
+ok   duelist enter: the run is over at once (no autosave can bring it back) 
+ok   duelist enter: the game still shows play while it runs 
+ok   duelist enter: skipped at once 
+ok   duelist enter: the hero is defeated (mode lose, 0 health) 
+ok   duelist enter: the foe shot in flight is still there 
+ok   duelist enter: nothing left behind 
+ok   duelist nos: an execution starts when the hero falls 
+ok   duelist nos: it is the right execution 
+ok   duelist nos: the run is over at once (no autosave can bring it back) 
+ok   duelist nos: the game still shows play while it runs 
+ok   duelist nos: skipped at once 
+ok   duelist nos: the hero is defeated (mode lose, 0 health) 
+ok   duelist nos: the foe shot in flight is still there 
+ok   duelist nos: nothing left behind 
+ok   champion off: no scene when scenes are off 
+ok   champion off: the hero is defeated (mode lose, 0 health) 
+ok   champion off: the foe shot in flight is still there 
+ok   champion off: nothing left behind 
+ok   champion end: an execution starts when the hero falls 
+ok   champion end: it is the right execution 
+ok   champion end: the run is over at once (no autosave can bring it back) 
+ok   champion end: the game still shows play while it runs 
+ok   champion: it ends by itself in 2.5 to 4 s 
+ok   champion end: the hero is defeated (mode lose, 0 health) 
+ok   champion end: the foe shot in flight is still there 
+ok   champion end: nothing left behind 
+ok   champion enter: an execution starts when the hero falls 
+ok   champion enter: it is the right execution 
+ok   champion enter: the run is over at once (no autosave can bring it back) 
+ok   champion enter: the game still shows play while it runs 
+ok   champion enter: skipped at once 
+ok   champion enter: the hero is defeated (mode lose, 0 health) 
+ok   champion enter: the foe shot in flight is still there 
+ok   champion enter: nothing left behind 
+ok   champion nos: an execution starts when the hero falls 
+ok   champion nos: it is the right execution 
+ok   champion nos: the run is over at once (no autosave can bring it back) 
+ok   champion nos: the game still shows play while it runs 
+ok   champion nos: skipped at once 
+ok   champion nos: the hero is defeated (mode lose, 0 health) 
+ok   champion nos: the foe shot in flight is still there 
+ok   champion nos: nothing left behind 
+ok   count off: no scene when scenes are off 
+ok   count off: the hero is defeated (mode lose, 0 health) 
+ok   count off: the foe shot in flight is still there 
+ok   count off: nothing left behind 
+ok   count end: an execution starts when the hero falls 
+ok   count end: it is the right execution 
+ok   count end: the run is over at once (no autosave can bring it back) 
+ok   count end: the game still shows play while it runs 
+ok   count: it ends by itself in 4 to 5 s 
+ok   count end: the hero is defeated (mode lose, 0 health) 
+ok   count end: the foe shot in flight is still there 
+ok   count end: nothing left behind 
+ok   count enter: an execution starts when the hero falls 
+ok   count enter: it is the right execution 
+ok   count enter: the run is over at once (no autosave can bring it back) 
+ok   count enter: the game still shows play while it runs 
+ok   count enter: skipped at once 
+ok   count enter: the hero is defeated (mode lose, 0 health) 
+ok   count enter: the foe shot in flight is still there 
+ok   count enter: nothing left behind 
+ok   count nos: an execution starts when the hero falls 
+ok   count nos: it is the right execution 
+ok   count nos: the run is over at once (no autosave can bring it back) 
+ok   count nos: the game still shows play while it runs 
+ok   count nos: skipped at once 
+ok   count nos: the hero is defeated (mode lose, 0 health) 
+ok   count nos: the foe shot in flight is still there 
+ok   count nos: nothing left behind 
+ok   sw: the hero is saved, no scene 
+ok   sw: the next killing blow plays the execution 
+ok   sw: and then the hero is defeated 
+ok   helm: the hero is saved, no scene 
+ok   helm: the next killing blow plays the execution 
+ok   helm: and then the hero is defeated 
+ok   a normal foe kills the hero: no scene, defeat at once 
+ok   a hazard kills the hero: no scene, defeat at once 
+ok   the Count's own attack ends it with his execution 
+ok   then the defeat 
+ok   no execution once the Count has fallen 
+data {"draws": 5438, "D": {"warlord/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "warlord/nos": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/off": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/end": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "zn": 0, "tm": 0, "msg": "", "cleared": false, "ch": 0, "races": 0, "wf": "{}", "tier": 0}, "archmage/enter": {"mode": "lose", "hp": 0, "run": true, "taken": 30, "kills": 0, "bhp": -1, "bph": 0, "alive": 1, "ens": 1, "es": 1, "z

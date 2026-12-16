@@ -1,0 +1,39 @@
+{
+  "v": 1,
+  "save": {
+    "perks": [
+      "storm"
+    ],
+    "relics": [],
+    "eq": [],
+    "pe": [],
+    "pl": {
+      "storm": 1
+    },
+    "shs": {},
+    "she": "",
+    "races": [],
+    "race": "human",
+    "tier": 0,
+    "tsel": 0,
+    "dsel": 0,
+    "best": 0,
+    "t": 1796714010543,
+    "ar": {},
+    "aw": [],
+    "al": {},
+    "tl": 1,
+    "wf": {},
+    "wl": [
+      0
+    ],
+    "mat": {
+      "iron": 0,
+      "wood": 0
+    },
+    "gk": 0
+  },
+  "run": null,
+  "rt": 0,
+  "seal": "fa69c629e143af79a67e67a6d5b31d81f176c0c5d9a576b52233b3c8abc4fd15"
+}

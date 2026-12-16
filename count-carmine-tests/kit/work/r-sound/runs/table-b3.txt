@@ -1,0 +1,605 @@
+name                         group                        secs   peak  rmsdB loud50  cenHz
+blood_empty                  Blood bar                    0.25   0.25  -23.0  -18.6   1292
+blood_full                   Blood bar                    0.92   0.72  -18.2   -8.6    172
+blood_gain                   Blood bar                    0.05   0.29  -20.4 -120.0   1009
+blood_heal_start             Blood bar                    0.80   0.23  -28.2  -19.8   2240
+blood_heal_tick              Blood bar                    0.07   0.46  -17.5  -15.8    744
+c_bats                       Count Carmine                0.86   0.21  -30.4  -25.6   4093
+c_blades                     Count Carmine                0.26   0.39  -22.8  -21.4   4134
+c_blades_throw               Count Carmine                0.23   0.25  -29.7  -24.8   3728
+c_brand                      Count Carmine                1.33   0.76  -17.6   -9.2   2587
+c_cahawk                     Count Carmine                0.59   0.24  -24.4  -19.5    383
+c_cast                       Count Carmine                0.93   0.27  -26.6  -18.8   4122
+c_cast_fly                   Count Carmine                0.28   0.27  -24.9  -19.8   2809
+c_chequer                    Count Carmine                0.47   0.27  -22.9  -19.6   3429
+c_circle                     Count Carmine                2.01   0.56  -19.7  -11.6    178
+c_circle_walls               Count Carmine                1.22   0.65  -20.8  -12.2   1105
+c_death                      Count Carmine                2.54   0.81  -20.8  -12.6   2413
+c_dive                       Count Carmine                0.48   0.34  -24.3  -19.9   2667
+c_dive_land                  Count Carmine                0.82   0.62  -20.0  -11.5    585
+c_drain                      Count Carmine                0.14   0.57  -14.0  -10.3    357
+c_duel                       Count Carmine                1.11   0.73  -21.4  -14.1   3406
+c_eclipse                    Count Carmine                2.77   0.82  -18.5  -11.4    139
+c_final_thrust               Count Carmine                0.80   0.43  -25.1  -17.7   3966
+c_fleche                     Count Carmine                0.41   0.27  -25.6  -21.0   4731
+c_fleche_lunge               Count Carmine                0.21   0.37  -24.3  -20.2   4112
+c_floor                      Count Carmine                1.34   0.49  -21.0  -14.9    340
+c_geyser                     Count Carmine                0.65   0.71  -17.1  -11.5   1338
+c_grab                       Count Carmine                0.76   0.55  -21.0  -15.5    426
+c_grab_lunge                 Count Carmine                0.25   0.24  -27.6  -22.0   2020
+c_lance                      Count Carmine                0.28   0.34  -21.4  -16.3   3499
+c_laugh                      Count Carmine                1.14   0.15  -35.2  -28.2   1429
+c_mirror                     Count Carmine                0.92   0.47  -23.7  -16.9   1608
+c_mirror_charge              Count Carmine                0.81   0.25  -30.0  -22.8   3000
+c_nova                       Count Carmine                1.12   0.74  -18.3  -10.0   1233
+c_nova_ring                  Count Carmine                0.90   0.47  -24.7  -15.6   2426
+c_orbs                       Count Carmine                1.14   0.31  -24.0  -16.4   1032
+c_rain                       Count Carmine                1.75   0.18  -32.5  -27.6   6300
+c_rise                       Count Carmine                0.28   0.28  -25.1  -20.1   2254
+c_rise_cut                   Count Carmine                0.21   0.39  -25.1  -20.8   3632
+c_shield_break               Count Carmine                0.87   0.75  -19.1  -10.8   7970
+c_shield_up                  Count Carmine                1.53   0.44  -23.1  -16.8    434
+c_smash                      Count Carmine                1.18   0.58  -20.1  -12.5    662
+c_smash_land                 Count Carmine                0.50   0.60  -15.8   -9.5   1470
+c_stars                      Count Carmine                0.49   0.23  -23.4  -21.3   6941
+c_swarm                      Count Carmine                1.57   0.38  -27.6  -22.7   3284
+c_swarm_sweep                Count Carmine                0.58   0.24  -30.1  -25.6   3235
+c_teleport                   Count Carmine                0.28   0.43  -23.9  -18.5   6450
+c_thrust                     Count Carmine                0.09   0.29  -25.5  -23.2   4623
+c_tide                       Count Carmine                2.01   0.44  -23.3  -17.1   2424
+c_vortex                     Count Carmine                1.85   0.34  -23.9  -17.8   2124
+c_vortex_burst               Count Carmine                0.91   0.46  -24.9  -16.2   2645
+c_waltz                      Count Carmine                0.96   0.44  -25.3  -16.5   2213
+c_wave                       Count Carmine                0.56   0.31  -24.5  -19.3   2419
+c_wave_slam                  Count Carmine                0.92   0.70  -18.7  -10.0    590
+count_heron                  Count Carmine                0.71   0.60  -20.9  -10.8   1856
+count_punish                 Count Carmine                0.27   0.77  -12.4   -7.2    435
+defeat                       Count Carmine                2.88   0.40  -20.1  -13.5    294
+lance_fly                    Count Carmine                0.19   0.25  -27.5  -23.8   3896
+lance_strike                 Count Carmine                0.12   0.74  -14.9  -11.4   3181
+victory                      Count Carmine                2.07   0.64  -18.3  -10.9   1461
+acid_splash                  Foes                         0.37   0.65  -20.7  -15.0   8024
+air_burst                    Foes                         0.31   0.58  -21.4  -15.2   5252
+archer_shot                  Foes                         0.12   0.38  -22.6  -19.3   3311
+arrow_deflect                Foes                         0.05   0.58  -19.6  -19.2   6457
+bat_screech                  Foes                         0.14   0.25  -21.6  -18.1   3595
+bolt_fizzle                  Foes                         0.18   0.53  -21.6  -17.5   8111
+bolt_fly                     Foes                         0.24   0.27  -24.7  -20.3   2940
+bomber_boom                  Foes                         0.92   0.70  -18.7  -10.8   3131
+bomber_fuse                  Foes                         0.59   0.39  -24.0  -19.2   8994
+bone_clatter                 Foes                         0.19   0.43  -23.5  -21.3   1810
+brute_swing                  Foes                         0.33   0.31  -23.9  -19.6    649
+elite_boom                   Foes                         0.85   0.82  -17.7   -9.6   3022
+elite_heal                   Foes                         0.77   0.22  -29.8  -20.5   6736
+elite_spawn                  Foes                         1.29   0.37  -25.2  -17.5   1578
+elite_split                  Foes                         0.18   0.48  -19.9  -16.4    985
+foe_die                      Foes                         0.23   0.45  -18.8  -14.0    925
+foe_spawn                    Foes                         0.28   0.16  -26.8  -21.3   1147
+foe_windup                   Foes                         0.25   0.25  -24.9  -21.4   2084
+goblin_attack                Foes                         0.14   0.30  -25.2  -21.6   3177
+goblin_die                   Foes                         0.28   0.26  -24.9  -20.2   1884
+harpy_swoop                  Foes                         0.38   0.14  -32.7  -27.0   2658
+knight_swing                 Foes                         0.20   0.18  -30.4  -27.2   1860
+rogue_attack                 Foes                         0.07   0.19  -28.6  -26.9   4144
+shaman_cast                  Foes                         0.82   0.32  -25.5  -17.7   4831
+skeleton_die                 Foes                         0.40   0.51  -24.1  -20.1   1168
+skeleton_rattle              Foes                         0.22   0.44  -21.3  -19.9   1979
+slime_die                    Foes                         0.18   0.62  -17.9  -13.3    753
+slime_hop                    Foes                         0.11   0.51  -15.4  -12.4    248
+sniper_aim                   Foes                         0.49   0.17  -24.9  -20.4    801
+sniper_shot                  Foes                         0.26   0.81  -21.3  -14.2   7941
+soldier_attack               Foes                         0.15   0.25  -26.4  -23.1   3557
+spitter_spit                 Foes                         0.08   0.23  -25.3  -23.0   2820
+sw3_bone_throw               Foes                         0.13   0.23  -31.1  -27.2   2066
+sw3_elite_split              Foes                         0.22   0.38  -20.7  -16.9   1167
+sw3_foe_vault                Foes                         0.17   0.16  -29.1  -24.6   1788
+sw3_goblin_duck              Foes                         0.08   0.23  -27.3  -25.2   3222
+sw3_guard_up                 Foes                         0.10   0.62  -19.4  -16.5   1477
+sw3_sniper_lock              Foes                         0.11   0.51  -23.7  -23.2   8012
+tgob_escape                  Foes                         0.24   0.18  -28.6  -25.6   2526
+tgob_jingle                  Foes                         0.36   0.30  -24.6  -23.0   5608
+thief_steal                  Foes                         0.21   0.28  -27.1  -22.2   5601
+totem_break                  Foes                         0.23   0.68  -19.6  -14.0   2372
+totem_hum                    Foes                         1.19   0.25  -20.5  -17.0    373
+wolf_growl                   Foes                         0.48   0.50  -20.1  -16.0    375
+wolf_leap                    Foes                         0.17   0.36  -17.2  -13.3   2678
+wraith_phase                 Foes                         1.17   0.25  -26.9  -18.1   1864
+wraith_strike                Foes                         0.19   0.36  -24.8  -20.4   4182
+zombie_die                   Foes                         0.55   0.61  -18.9  -12.7    329
+zombie_groan                 Foes                         0.68   0.46  -19.6  -14.9    486
+zone_burst                   Foes                         0.41   0.86  -14.9   -8.9   1308
+hero_block                   Hero                         0.08   0.73  -16.9  -14.9   1323
+hero_dash                    Hero                         0.19   0.21  -27.7  -24.4   3589
+hero_dash_bat                Hero                         0.24   0.28  -29.0  -24.8   3790
+hero_dash_phantom            Hero                         0.56   0.31  -29.4  -21.1   3414
+hero_death                   Hero                         1.39   0.64  -18.8  -12.3    567
+hero_duck                    Hero                         0.13   0.25  -26.2  -22.9   3965
+hero_guard_up                Hero                         0.06   0.23  -27.7  -26.9   2800
+hero_heal                    Hero                         1.08   0.54  -20.9  -13.6   4779
+hero_hurt                    Hero                         0.11   0.66  -15.0  -11.9   1083
+hero_jump                    Hero                         0.10   0.17  -28.0  -25.0   1593
+hero_jump_air                Hero                         0.13   0.23  -26.9  -23.2   2922
+hero_land                    Hero                         0.09   0.61  -13.6  -11.0    226
+hero_low_health              Hero                         0.34   0.88  -13.1   -7.0     71
+hero_no_stamina              Hero                         0.15   0.23  -23.1  -19.9    775
+hero_parry                   Hero                         0.46   0.65  -21.3  -13.3   6107
+hero_parry_miss              Hero                         0.10   0.21  -28.1  -25.2   1893
+hero_second_wind             Hero                         1.32   0.42  -24.6  -15.8   1851
+hero_step                    Hero                         0.06   0.37  -20.7  -20.2    272
+hero_switch_weapon           Hero                         0.12   0.32  -24.4  -22.8   8912
+jn_animal                    Journeys                     0.43   0.22  -30.1  -25.4   4175
+jn_arrive                    Journeys                     0.99   0.41  -24.4  -16.5    989
+jn_bats                      Journeys                     0.98   0.21  -31.5  -26.7   4469
+jn_bird                      Journeys                     0.50   0.19  -25.6  -21.0   3102
+jn_doors                     Journeys                     2.08   0.62  -22.3  -10.2    178
+jn_plank_crack               Journeys                     0.12   0.74  -17.1  -13.9   4530
+jn_start                     Journeys                     1.04   0.26  -25.8  -19.3   1449
+jn_step_grass                Journeys                     0.07   0.29  -26.1  -25.0   4805
+jn_step_stone                Journeys                     0.33   0.39  -28.1  -19.8   3086
+jn_step_wood                 Journeys                     0.05   0.47  -20.0 -120.0    727
+jn_torch                     Journeys                     0.44   0.18  -31.1  -26.3   7110
+jn_wind                      Journeys                     1.36   0.15  -32.3  -26.6   2091
+ui_click                     Menus                        0.04   0.20  -25.0 -120.0   1729
+ui_close                     Menus                        0.18   0.12  -31.2  -26.2   2612
+ui_deny                      Menus                        0.18   0.26  -21.3  -18.8    353
+ui_open                      Menus                        0.24   0.10  -31.6  -26.4   1697
+ui_pick                      Menus                        0.13   0.23  -22.0  -20.7   1008
+ui_start                     Menus                        1.06   0.37  -24.2  -17.1   4864
+ui_tab                       Menus                        0.03   0.28  -22.7 -120.0   5975
+ui_upgrade                   Menus                        0.20   0.32  -22.7  -21.0   2962
+boss_intro                   Mini bosses                  2.35   0.66  -17.1  -12.3    218
+boulder_land                 Mini bosses                  0.44   0.58  -15.7  -10.5    575
+m_axe_catch                  Mini bosses                  0.12   0.83  -17.2  -13.6    963
+m_axe_throw                  Mini bosses                  0.59   0.19  -29.4  -24.4   1380
+m_bash                       Mini bosses                  0.17   0.80  -16.9  -12.0    638
+m_beam                       Mini bosses                  1.25   0.49  -20.5  -12.8   5754
+m_blink                      Mini bosses                  0.24   0.33  -22.3  -17.2   2881
+m_blink_necro                Mini bosses                  0.31   0.25  -27.7  -22.0   3827
+m_bolt                       Mini bosses                  0.24   0.41  -19.2  -14.8   7707
+m_bolt_necro                 Mini bosses                  0.75   0.23  -30.1  -21.2   2241
+m_bone_wall                  Mini bosses                  0.26   0.62  -17.2  -13.6    598
+m_boulder                    Mini bosses                  0.43   0.70  -15.4   -9.2    234
+m_brand                      Mini bosses                  1.55   0.75  -17.2  -10.4   2667
+m_cage                       Mini bosses                  0.37   0.49  -20.6  -19.1   1459
+m_charge                     Mini bosses                  0.98   0.56  -20.8  -13.5   1156
+m_circle                     Mini bosses                  0.66   0.46  -21.9  -16.6   2553
+m_circle_duelist             Mini bosses                  0.29   0.35  -23.8  -21.0   4690
+m_circle_necro               Mini bosses                  1.21   0.33  -23.7  -17.0    437
+m_cleave                     Mini bosses                  0.28   0.32  -23.2  -19.6   1010
+m_combo                      Mini bosses                  0.27   0.21  -29.9  -27.2   4338
+m_combo_champion             Mini bosses                  0.40   0.27  -25.0  -20.9   1169
+m_crash                      Mini bosses                  0.68   0.88  -18.5  -10.7    808
+m_dash                       Mini bosses                  0.14   0.23  -25.8  -22.7   3663
+m_fan                        Mini bosses                  0.20   0.20  -29.5  -28.0   4699
+m_feint                      Mini bosses                  0.38   0.20  -31.7  -25.4   3772
+m_flare                      Mini bosses                  1.00   0.51  -21.8  -13.4   2436
+m_floor                      Mini bosses                  1.57   0.53  -18.0  -10.9    460
+m_floor_archmage             Mini bosses                  1.48   0.26  -26.4  -18.2   2188
+m_floor_golem                Mini bosses                  1.29   0.71  -16.4   -8.0    140
+m_hook                       Mini bosses                  0.21   0.42  -22.6  -20.7   4379
+m_land                       Mini bosses                  0.65   0.72  -17.9   -9.3    406
+m_leap                       Mini bosses                  0.37   0.25  -26.0  -20.5    888
+m_lunge                      Mini bosses                  0.21   0.25  -25.8  -22.3   3212
+m_pillar                     Mini bosses                  0.74   0.72  -15.6   -8.6    140
+m_rain                       Mini bosses                  0.57   0.28  -25.3  -22.6   7850
+m_ray                        Mini bosses                  0.37   0.65  -17.1  -12.2   5001
+m_ray_aim                    Mini bosses                  0.89   0.23  -23.5  -18.3   1482
+m_ripcut                     Mini bosses                  0.14   0.47  -24.2  -20.5   4777
+m_riposte                    Mini bosses                  0.21   0.67  -19.0  -13.9   4321
+m_rockslide                  Mini bosses                  1.13   0.54  -21.1  -15.3    664
+m_roll                       Mini bosses                  1.16   0.91  -16.0   -8.9    186
+m_shatter                    Mini bosses                  0.28   0.77  -16.1  -10.8   5352
+m_skulls                     Mini bosses                  0.33   0.23  -22.7  -18.1   2643
+m_slam                       Mini bosses                  0.95   0.92  -17.0   -8.8    608
+m_smash                      Mini bosses                  0.98   0.57  -20.1  -12.9    498
+m_spikes                     Mini bosses                  0.21   0.74  -16.2  -12.1   1708
+m_spikes_necro               Mini bosses                  0.17   0.60  -18.7  -17.2   4789
+m_stars                      Mini bosses                  0.76   0.31  -26.0  -21.3   4734
+m_stars_necro                Mini bosses                  1.24   0.24  -26.0  -19.5   1144
+m_summon                     Mini bosses                  1.32   0.31  -24.6  -17.1   1033
+m_summon_necro               Mini bosses                  1.68   0.36  -23.5  -16.0    472
+m_upcut                      Mini bosses                  0.19   0.22  -28.1  -24.9   3167
+m_upcut_duelist              Mini bosses                  0.14   0.20  -26.6  -23.7   3746
+m_vanish                     Mini bosses                  0.28   0.18  -31.2  -26.0   2035
+m_well                       Mini bosses                  1.75   0.45  -20.9  -13.3    278
+m_whirl                      Mini bosses                  0.89   0.18  -32.2  -27.4   1898
+m_wraiths                    Mini bosses                  1.50   0.25  -26.0  -17.1   1342
+mini_down                    Mini bosses                  1.17   0.71  -20.5  -12.2    504
+mini_drag                    Mini bosses                  0.32   0.63  -20.1  -14.5   1875
+mini_flurry                  Mini bosses                  0.38   0.25  -30.1  -27.3   4644
+mini_geyser                  Mini bosses                  1.09   0.92  -16.2   -8.7    273
+mini_grasp                   Mini bosses                  0.98   0.41  -27.2  -18.7   1977
+mini_hook                    Mini bosses                  0.32   0.47  -25.2  -19.8   2734
+mini_phase                   Mini bosses                  1.69   0.67  -21.9  -13.0    472
+mini_phase_archmage          Mini bosses                  1.56   0.45  -19.5  -13.7   1573
+mini_phase_champion          Mini bosses                  1.30   0.79  -20.7  -12.0    762
+mini_phase_duelist           Mini bosses                  0.78   0.67  -21.0  -13.5   4480
+mini_phase_golem             Mini bosses                  1.66   0.69  -16.7   -9.0    200
+mini_phase_necro             Mini bosses                  1.66   0.47  -21.7  -15.4    456
+mini_phase_warlord           Mini bosses                  1.54   0.52  -16.8   -9.1    720
+mini_punish                  Mini bosses                  0.22   0.74  -13.3   -8.8    270
+mini_roar                    Mini bosses                  1.47   0.55  -16.7   -8.6   1609
+mini_roar_archmage           Mini bosses                  1.32   0.51  -24.2  -16.4   4830
+mini_roar_champion           Mini bosses                  1.45   0.52  -21.1  -14.5   1109
+mini_roar_duelist            Mini bosses                  0.68   0.88  -20.7  -11.6   3882
+mini_roar_golem              Mini bosses                  1.33   0.86  -14.7   -7.5    263
+mini_roar_necro              Mini bosses                  1.70   0.41  -23.2  -15.9    690
+mini_roar_warlord            Mini bosses                  1.40   0.60  -15.6   -8.4   1736
+mini_scythe                  Mini bosses                  1.08   0.34  -26.2  -17.9   2375
+mini_sidestep                Mini bosses                  0.15   0.12  -30.3  -28.9   2218
+mini_skybreak                Mini bosses                  1.05   0.28  -28.6  -19.6    948
+tel_blue                     Mini bosses                  0.13   0.70  -19.3  -15.4   2972
+tel_purple                   Mini bosses                  0.33   0.29  -20.4  -16.2   2645
+tel_red                      Mini bosses                  0.24   0.27  -21.7  -17.4   2618
+exe_arc_aim                  More sounds                  0.59   0.17  -24.6  -20.4   1975
+exe_arc_blink                More sounds                  0.79   0.32  -26.9  -16.1   3455
+exe_arc_cave                 More sounds                  0.34   0.53  -20.1  -14.8   3782
+exe_arc_lift                 More sounds                  1.29   0.27  -22.0  -15.1    504
+exe_arc_lock                 More sounds                  0.39   0.47  -15.5  -12.7   3533
+exe_arc_rays                 More sounds                  1.16   0.73  -19.0  -10.4   3631
+exe_arc_rune                 More sounds                  0.64   0.59  -23.4  -13.9   3288
+exe_arc_runes_fall           More sounds                  0.17   0.53  -19.7  -18.3   3492
+exe_arc_well                 More sounds                  1.79   0.39  -19.5  -12.2    416
+exe_cha_bash                 More sounds                  0.72   0.90  -20.6   -9.9   1692
+exe_cha_bash_plate           More sounds                  0.16   0.78  -15.9  -11.6   4086
+exe_cha_bash_wind            More sounds                  0.32   0.48  -25.6  -19.3   1222
+exe_cha_brand                More sounds                  2.02   0.52  -18.2  -12.3    223
+exe_cha_charge               More sounds                  0.16   0.32  -26.2  -25.0    793
+exe_cha_clang                More sounds                  0.45   0.85  -19.4  -11.9   5616
+exe_cha_cut                  More sounds                  0.14   0.74  -15.6  -11.6   2291
+exe_cha_halt                 More sounds                  0.14   0.80  -17.5  -13.1    936
+exe_cha_hiss                 More sounds                  0.67   0.43  -23.7  -18.9   8913
+exe_cha_oath                 More sounds                  1.68   0.50  -16.7  -10.5    885
+exe_cha_pillar               More sounds                  1.40   0.79  -18.0  -10.4   1002
+exe_cha_turn                 More sounds                  0.17   0.61  -20.2  -15.5   1504
+exe_cha_whirl                More sounds                  0.98   0.27  -29.1  -24.4   3192
+exe_due_appear               More sounds                  0.06   0.32  -20.5  -20.0    325
+exe_due_bloom                More sounds                  0.68   0.88  -18.9   -9.5   4753
+exe_due_card                 More sounds                  0.34   0.74  -22.0  -14.2    965
+exe_due_cuts                 More sounds                  0.26   0.30  -27.4  -24.2   4548
+exe_due_dash                 More sounds                  0.23   0.26  -25.8  -22.5   3636
+exe_due_feint                More sounds                  0.11   0.23  -26.3  -23.8   4292
+exe_due_flick                More sounds                  0.22   0.28  -26.9  -21.8   4742
+exe_due_heartbeat            More sounds                  0.33   0.80  -13.7   -7.5     67
+exe_due_laugh                More sounds                  0.29   0.29  -29.4  -24.9   1631
+exe_due_line                 More sounds                  0.58   0.74  -20.3  -12.9   7407
+exe_due_salute               More sounds                  0.59   0.68  -21.7  -13.5   6530
+exe_due_vanish               More sounds                  0.71   0.36  -29.0  -20.1   4280
+exe_gol_cap                  More sounds                  0.51   0.71  -16.5  -10.6    429
+exe_gol_crash                More sounds                  0.91   0.54  -21.2  -14.8   3319
+exe_gol_hum                  More sounds                  1.44   0.41  -21.6  -13.2    130
+exe_gol_land                 More sounds                  0.21   0.55  -16.4  -11.2    434
+exe_gol_lift                 More sounds                  0.40   0.34  -23.5  -18.4   1020
+exe_gol_loose                More sounds                  0.47   0.73  -19.4  -13.0   5108
+exe_gol_pillar               More sounds                  0.31   0.47  -18.7  -14.0    601
+exe_gol_roll                 More sounds                  0.54   0.56  -17.0  -12.6    234
+exe_gol_rumble               More sounds                  0.59   0.45  -19.8  -16.0    476
+exe_gol_stamp                More sounds                  0.40   0.61  -17.5  -12.3    414
+exe_nec_blink                More sounds                  0.31   0.29  -26.9  -21.2   3803
+exe_nec_bones                More sounds                  0.59   0.95  -20.8  -12.7   1156
+exe_nec_call                 More sounds                  1.47   0.20  -30.7  -21.5   1590
+exe_nec_crumble              More sounds                  0.65   0.51  -27.0  -20.6   2167
+exe_nec_eyes                 More sounds                  1.18   0.40  -17.2  -11.9    130
+exe_nec_raise                More sounds                  0.05   0.79  -15.8  -15.8   2441
+exe_nec_shamble              More sounds                  0.69   0.24  -27.5  -20.1    834
+exe_nec_skull_hit            More sounds                  0.17   0.84  -18.1  -13.1   5659
+exe_nec_skulls               More sounds                  1.55   0.34  -23.0  -15.1   1090
+exe_nec_soul_rip             More sounds                  1.74   0.31  -24.8  -17.6   1583
+exe_nec_swallow              More sounds                  1.23   0.55  -23.8  -12.9    819
+exe_war_breath               More sounds                  0.64   0.55  -16.5  -12.1    134
+exe_war_chop                 More sounds                  1.04   0.74  -20.0  -10.3   3952
+exe_war_drag                 More sounds                  0.44   0.34  -22.9  -19.8   2663
+exe_war_heave                More sounds                  0.47   0.47  -16.1  -10.8   1148
+exe_war_hook_bite            More sounds                  0.27   0.91  -18.4  -12.8   1649
+exe_war_hook_throw           More sounds                  0.21   0.35  -23.7  -21.3   3641
+exe_war_hook_wind            More sounds                  0.34   0.42  -24.5  -23.3   4096
+exe_war_rip                  More sounds                  0.14   0.48  -22.1  -20.0   4114
+exe_war_roar                 More sounds                  1.67   0.61  -15.2   -8.0   2306
+fin_bow_charge               More sounds                  0.39   0.30  -23.8  -19.7    909
+fin_bow_count_away           More sounds                  0.56   0.64  -20.8  -13.1   4694
+fin_bow_count_lift           More sounds                  1.49   0.20  -29.1  -21.9   3477
+fin_bow_deflect              More sounds                  0.30   0.91  -17.8  -11.3   6040
+fin_bow_flip                 More sounds                  0.19   0.21  -27.2  -24.3   3128
+fin_bow_hit                  More sounds                  0.06   0.78  -15.5  -14.9    787
+fin_bow_kneel                More sounds                  0.14   0.65  -14.3  -10.3    181
+fin_bow_land                 More sounds                  0.20   0.31  -24.7  -19.0   1634
+fin_bow_lock                 More sounds                  0.05   0.46  -21.0 -120.0   8018
+fin_bow_loose                More sounds                  0.15   0.45  -21.1  -16.9   2988
+fin_bow_mark                 More sounds                  0.17   0.59  -20.0  -15.1   3828
+fin_bow_pierce               More sounds                  1.01   0.77  -19.5   -9.8   2566
+fin_bow_stone                More sounds                  0.66   0.39  -21.9  -17.3    352
+fin_count_ash                More sounds                  0.86   0.19  -29.9  -25.6   3160
+fin_count_bolt               More sounds                  0.79   0.81  -21.8  -12.7   5877
+fin_count_petals             More sounds                  0.87   0.16  -32.1  -27.2   8316
+fin_count_salute             More sounds                  0.58   0.55  -22.6  -14.0   4984
+fin_count_touche             More sounds                  1.10   0.46  -20.5  -13.2    404
+fin_dag_blink                More sounds                  0.07   0.35  -24.7  -22.9   4264
+fin_dag_count_bats           More sounds                  0.88   0.28  -28.9  -22.5   3622
+fin_dag_count_blink          More sounds                  0.19   0.19  -29.9  -25.5   3681
+fin_dag_cross                More sounds                  0.66   0.97  -21.5  -11.4   4181
+fin_dag_drop                 More sounds                  0.18   0.69  -15.0  -10.2    289
+fin_dag_poise                More sounds                  0.30   0.33  -23.3  -19.6   8536
+fin_dag_slump                More sounds                  0.66   0.45  -21.4  -13.2   4244
+fin_dag_stab                 More sounds                  0.04   0.25  -25.6 -120.0   5403
+fin_dag_vanish               More sounds                  0.22   0.34  -25.1  -19.1   2266
+fin_fist_body                More sounds                  0.11   0.80  -12.8   -9.6    287
+fin_fist_catch               More sounds                  0.09   0.50  -21.5  -18.8   4244
+fin_fist_charge              More sounds                  0.29   0.17  -25.5  -21.4   1678
+fin_fist_count_cape          More sounds                  0.68   0.14  -33.7  -27.9   2378
+fin_fist_count_vault         More sounds                  1.02   0.70  -21.7  -10.5    184
+fin_fist_crash               More sounds                  0.73   0.80  -17.6   -8.5    341
+fin_fist_golem_fall          More sounds                  0.97   0.92  -17.6   -7.8   1806
+fin_fist_head_roll           More sounds                  0.37   0.43  -21.0  -13.9    324
+fin_fist_jab                 More sounds                  0.05   0.45  -16.8 -120.0   1324
+fin_fist_over                More sounds                  0.10   0.74  -12.5   -9.7    947
+fin_fist_pop                 More sounds                  0.42   0.98  -19.3  -10.5    611
+fin_fist_ready               More sounds                  0.11   0.15  -31.4  -30.9   3503
+fin_fist_twinkle             More sounds                  0.25   0.45  -23.0  -16.9   2194
+fin_fist_upper               More sounds                  0.81   0.80  -18.4   -7.7    761
+fin_rap_click                More sounds                  0.31   0.89  -23.1  -15.2   5992
+fin_rap_dash                 More sounds                  0.20   0.25  -27.6  -24.1   6786
+fin_rap_fall                 More sounds                  0.22   0.71  -14.1   -9.1    258
+fin_rap_flick                More sounds                  0.07   0.29  -25.7  -24.2   4233
+fin_rap_glint                More sounds                  0.24   0.26  -25.8  -20.0   6124
+fin_rap_golem_fall           More sounds                  0.69   1.01  -14.0   -5.5    346
+fin_rap_guard                More sounds                  0.10   0.21  -26.2  -23.4   1680
+fin_rap_hole                 More sounds                  0.64   0.48  -25.4  -14.5    543
+fin_rap_salute               More sounds                  0.46   0.57  -21.6  -13.7   4868
+fin_rap_sheathe              More sounds                  0.37   0.20  -27.5  -23.6   4365
+fin_rap_tink                 More sounds                  0.06   0.61  -19.3  -18.5   3501
+fin_tri_bubble               More sounds                  0.40   0.28  -19.7  -15.7    476
+fin_tri_crackle              More sounds                  0.34   0.47  -21.1  -17.4   7294
+fin_tri_dive                 More sounds                  0.13   0.48  -17.0  -13.8   4186
+fin_tri_gather               More sounds                  0.85   0.39  -19.4  -13.7    169
+fin_tri_golem_sit            More sounds                  0.74   0.86  -15.1   -6.6    253
+fin_tri_land                 More sounds                  0.10   0.50  -16.1  -13.3   4706
+fin_tri_launch               More sounds                  0.42   0.54  -22.8  -15.2   2308
+fin_tri_quench               More sounds                  1.05   0.98  -14.6  -10.6   8240
+fin_tri_rain                 More sounds                  0.98   0.30  -25.1  -22.1   5282
+fin_tri_splash               More sounds                  0.60   0.64  -20.2  -10.7   2310
+fin_tri_strike               More sounds                  0.98   0.80  -19.6   -8.8   2211
+fin_tri_thunder              More sounds                  1.75   0.72  -16.9   -9.3    888
+jn_cave_bats                 More sounds                  0.94   0.21  -30.7  -26.0   3741
+jn_cave_catch                More sounds                  0.89   0.40  -23.8  -14.6   1004
+jn_cave_drip                 More sounds                  1.01   0.32  -31.5  -18.8   1653
+jn_cave_exit                 More sounds                  2.49   0.15  -33.3  -28.0   1766
+jn_cave_flint                More sounds                  0.06   0.94  -17.3  -16.8   8205
+jn_cave_step                 More sounds                  0.72   0.35  -31.2  -19.8    454
+jn_cave_torch                More sounds                  2.97   0.23  -33.8  -29.9   3828
+jn_cave_wake_crystal         More sounds                  1.64   0.60  -19.4  -14.9   3974
+jn_cave_wake_lava            More sounds                  1.35   0.55  -20.1  -13.7   2235
+jn_cave_wake_rune            More sounds                  2.09   0.45  -22.2  -14.6    603
+jn_climb_clip                More sounds                  0.12   0.52  -21.5  -20.2   5313
+jn_climb_crack               More sounds                  0.13   0.56  -19.6  -17.2   2707
+jn_climb_grip                More sounds                  0.07   0.27  -24.2  -22.5   4941
+jn_climb_grunt               More sounds                  0.15   0.21  -28.1  -24.2   1265
+jn_climb_heave               More sounds                  0.36   0.27  -28.3  -22.9   2509
+jn_climb_pebbles             More sounds                  1.11   0.64  -27.2  -19.9   2262
+jn_climb_rope                More sounds                  0.53   0.65  -15.7   -9.9    314
+jn_climb_slap                More sounds                  0.10   0.34  -21.2  -18.5    972
+jn_climb_slip                More sounds                  0.23   0.42  -20.5  -16.4   2759
+jn_climb_step                More sounds                  0.06   0.22  -27.9  -27.3   4213
+jn_climb_tink                More sounds                  0.15   0.61  -20.6  -16.1   5996
+jn_climb_top                 More sounds                  1.76   0.18  -29.5  -24.9   3217
+jn_climb_wind                More sounds                  2.92   0.21  -30.1  -24.9   2628
+jn_eagle_cry                 More sounds                  1.05   0.30  -26.9  -18.0   3314
+jn_eagle_whoosh              More sounds                  0.57   0.20  -30.0  -23.6   2841
+jn_ferry_bump                More sounds                  0.48   0.84  -19.9  -10.8    360
+jn_ferry_creak               More sounds                  0.42   0.37  -26.6  -19.8    669
+jn_ferry_flap                More sounds                  0.18   0.14  -35.9  -32.6   2360
+jn_ferry_gust                More sounds                  0.58   0.24  -26.9  -22.3   3285
+jn_ferry_island              More sounds                  1.66   0.55  -15.7   -9.1    138
+jn_ferry_land                More sounds                  0.10   0.77  -14.5  -11.9   3082
+jn_ferry_luff                More sounds                  0.39   0.12  -33.0  -28.3   2155
+jn_ferry_step                More sounds                  0.06   0.15  -32.3  -31.8   5454
+jn_ferry_wake                More sounds                  0.38   0.17  -30.1  -24.8   3487
+jn_ferry_whump               More sounds                  0.19   0.85  -13.5   -8.6    957
+jn_ferry_wind                More sounds                  2.86   0.15  -30.1  -26.4   2552
+jn_gate_axe                  More sounds                  0.54   0.78  -19.8  -10.7   1081
+jn_gate_banner               More sounds                  0.19   0.22  -31.0  -27.1   3174
+jn_gate_boulder              More sounds                  0.78   0.58  -19.4   -9.9    118
+jn_gate_brand                More sounds                  0.71   0.70  -23.0  -12.1   2606
+jn_gate_crystal              More sounds                  0.93   0.69  -22.6  -13.3   5211
+jn_gate_drum                 More sounds                  0.80   0.75  -17.0   -7.1    131
+jn_gate_eyes                 More sounds                  1.65   0.43  -21.9  -15.0    233
+jn_gate_glove                More sounds                  1.51   0.29  -26.5  -16.1    593
+jn_gate_name                 More sounds                  1.60   0.86  -18.2  -10.3    176
+jn_gate_portcullis           More sounds                  0.71   0.67  -23.9  -15.1    951
+jn_gate_ready                More sounds                  0.45   0.81  -18.5  -11.7   6551
+jn_gate_skull                More sounds                  0.99   0.66  -27.3  -17.5   2146
+jn_gate_step                 More sounds                  0.04   0.28  -23.5 -120.0   2329
+jn_gate_wind                 More sounds                  2.89   0.25  -24.9  -19.9    814
+jn_grave_freeze              More sounds                  0.97   0.52  -27.6  -15.6   4990
+jn_grave_gate_clank          More sounds                  0.86   0.82  -23.2  -13.1    686
+jn_grave_gate_creak          More sounds                  1.77   0.35  -24.1  -19.7   1565
+jn_grave_rush                More sounds                  1.02   0.44  -23.9  -18.3   4037
+jn_grave_step                More sounds                  0.07   0.30  -27.7  -26.6   4625
+jn_grave_wind                More sounds                  2.91   0.12  -29.5  -24.6    930
+jn_grave_wisp                More sounds                  0.83   0.63  -23.6  -13.5   1733
+jn_lava_bed                  More sounds                  2.94   0.60  -17.2  -10.9    120
+jn_lava_bubble               More sounds                  0.14   0.50  -15.1  -11.4     91
+jn_lava_flip                 More sounds                  0.42   0.11  -36.0  -30.9   2819
+jn_lava_geyser               More sounds                  1.32   0.81  -16.6   -8.9   1490
+jn_lava_hop                  More sounds                  0.04   0.41  -19.7 -120.0   1300
+jn_lava_land                 More sounds                  0.16   0.94  -11.8   -7.6   1779
+jn_lava_lurch                More sounds                  0.28   0.57  -18.1  -12.0    808
+jn_lava_rumble               More sounds                  0.40   0.63  -15.7  -10.7    149
+jn_lava_sink                 More sounds                  0.87   0.43  -21.3  -17.0   8359
+jn_lava_step                 More sounds                  0.05   0.35  -24.8  -24.7   4593
+jn_rest_catch                More sounds                  0.10   0.35  -22.9  -20.0   2684
+jn_rest_crickets             More sounds                  2.86   0.12  -32.6  -28.5   2641
+jn_rest_glint                More sounds                  0.18   0.28  -26.7  -21.6   5718
+jn_rest_hail                 More sounds                  0.67   0.47  -23.3  -16.4   1176
+jn_rest_lantern              More sounds                  0.34   0.30  -24.8  -20.6    435
+jn_rest_pocket               More sounds                  0.12   0.28  -27.7  -25.1   2993
+jn_rest_pop                  More sounds                  0.23   0.40  -28.8  -22.9   8338
+jn_rest_sit                  More sounds                  0.09   0.61  -16.5  -14.0    313
+jn_rest_step                 More sounds                  0.06   0.14  -31.7  -31.3   5054
+jn_rest_stow                 More sounds                  0.38   0.44  -26.3  -20.1   4183
+jn_rest_toss                 More sounds                  0.29   0.15  -30.0  -26.1   2797
+jn_snow_breath               More sounds                  0.43   0.12  -33.9  -28.6   2896
+jn_snow_flump                More sounds                  0.26   0.82  -17.2  -11.7   1791
+jn_snow_gust                 More sounds                  1.34   0.54  -19.5  -15.3   3750
+jn_snow_gust_fade            More sounds                  1.13   0.12  -33.9  -28.2   2069
+jn_snow_gust_rise            More sounds                  0.50   0.16  -28.3  -24.1   1676
+jn_snow_pull                 More sounds                  0.20   0.24  -26.0  -20.9   3068
+jn_snow_shake                More sounds                  0.43   0.29  -25.5  -21.3   4686
+jn_snow_sigh                 More sounds                  0.55   0.16  -31.8  -25.4    833
+jn_snow_step                 More sounds                  0.14   0.46  -22.3  -17.9   2972
+jn_snow_wind                 More sounds                  2.92   0.19  -30.6  -25.9   2141
+jn_storm_crack               More sounds                  1.39   0.72  -18.8  -10.9   6319
+jn_storm_hiss                More sounds                  1.15   0.67  -21.0  -15.3   8274
+jn_storm_rain                More sounds                  2.98   0.59  -17.9  -15.7   5032
+jn_storm_splash              More sounds                  0.18   0.41  -24.6  -19.7   3624
+jn_storm_split               More sounds                  0.41   0.71  -18.1  -15.1   2359
+jn_storm_static              More sounds                  0.29   0.41  -23.6  -19.8   8454
+jn_storm_step                More sounds                  0.09   0.17  -28.7  -26.4   3542
+jn_storm_thunder_far         More sounds                  2.04   0.66  -19.6  -10.8    214
+jn_storm_thunder_near        More sounds                  2.48   0.56  -19.9  -12.9    490
+boon_pick                    Progress and rewards         0.84   0.46  -22.9  -16.7   4918
+chest_land                   Progress and rewards         0.09   0.87  -13.9  -11.4   1161
+chest_open                   Progress and rewards         1.14   0.38  -26.3  -19.3    967
+exit_open                    Progress and rewards         1.29   0.27  -25.6  -17.6    897
+island_clear                 Progress and rewards         1.46   0.47  -20.7  -14.1   1550
+item_get                     Progress and rewards         1.02   0.69  -20.4  -13.3   1312
+perk_unlock                  Progress and rewards         1.21   0.49  -20.1  -14.8   1164
+pickup_iron                  Progress and rewards         0.12   0.64  -19.8  -16.6   4163
+pickup_wood                  Progress and rewards         0.12   0.69  -17.8  -16.8    979
+race_unlock                  Progress and rewards         1.53   0.50  -20.8  -15.0    628
+route_pick                   Progress and rewards         0.18   0.15  -28.9  -24.0   1265
+run_saved                    Progress and rewards         0.27   0.22  -22.9  -19.5   1277
+sp_gain                      Progress and rewards         0.16   0.21  -23.2  -21.3   2093
+sw5_beacon                   Progress and rewards         1.39   0.52  -22.7  -15.1    213
+weapon_unlock                Progress and rewards         1.02   0.75  -20.6  -12.6   2487
+exe_bite                     Scenes                       0.16   0.54  -21.2  -16.3   2601
+exe_body                     Scenes                       0.30   0.85  -11.8   -6.3    272
+exe_bow                      Scenes                       1.39   0.55  -22.1  -14.2    309
+exe_drain                    Scenes                       1.54   0.55  -20.2  -11.1    161
+exe_grab                     Scenes                       0.20   0.44  -20.8  -14.9   2108
+exe_throw                    Scenes                       0.32   0.41  -20.1  -13.3    947
+fin_apart                    Scenes                       1.18   0.77  -18.9  -10.2   1668
+fin_axe_chop                 Scenes                       0.12   0.84  -13.7  -10.2    718
+fin_axe_coil                 Scenes                       0.50   0.61  -15.8  -11.7   1738
+fin_axe_core_roll            Scenes                       0.78   0.45  -19.5  -14.7    938
+fin_axe_creak                Scenes                       1.09   0.62  -20.6  -15.5    529
+fin_axe_fell                 Scenes                       0.49   0.71  -17.0   -8.1    560
+fin_axe_heft                 Scenes                       0.23   0.56  -25.0  -18.4    447
+fin_axe_hook                 Scenes                       0.18   0.78  -18.3  -13.2   2988
+fin_axe_shatter              Scenes                       1.32   0.72  -18.8  -12.1    959
+fin_axe_shoulder             Scenes                       0.10   0.75  -17.0  -14.3    847
+fin_axe_timber               Scenes                       1.20   0.78  -17.7   -9.6   2750
+fin_axe_timber_plate         Scenes                       1.20   0.72  -18.4   -9.9   1701
+fin_boss_fall                Scenes                       0.23   0.91  -12.4   -6.7    336
+fin_count_earth              Scenes                       1.77   0.78  -16.3   -8.9   3009
+fin_count_motes              Scenes                       1.51   0.53  -21.8  -16.2   3321
+fin_count_rapier_fly         Scenes                       0.44   0.47  -22.9  -18.5   4307
+fin_count_rapier_twang       Scenes                       0.86   0.67  -21.2  -12.7   5583
+fin_end                      Scenes                       0.40   0.57  -26.3  -18.3   3473
+fin_slash                    Scenes                       0.10   0.55  -18.8  -15.8   3801
+fin_spear_answer             Scenes                       0.99   0.57  -21.0  -16.0   4928
+fin_spear_charge             Scenes                       0.37   0.47  -14.0  -11.8   2683
+fin_spear_jab                Scenes                       0.05   0.63  -17.3  -17.3   2699
+fin_spear_parried            Scenes                       0.29   0.83  -20.9  -14.1   6238
+fin_spear_pierce             Scenes                       0.84   0.89  -20.3  -11.0   4471
+fin_spear_plant              Scenes                       0.09   0.78  -16.7  -14.1    369
+fin_spear_raise              Scenes                       0.59   0.47  -19.4  -14.1    759
+fin_spear_ready              Scenes                       0.50   0.61  -22.7  -14.2   5744
+fin_spear_rip                Scenes                       0.17   0.41  -22.8  -18.4   1988
+fin_spear_sink               Scenes                       1.00   0.66  -18.7  -10.7    637
+fin_start                    Scenes                       0.84   0.58  -22.1  -13.3   2516
+fin_still                    Scenes                       1.38   0.38  -24.9  -16.7   5180
+scene_skip                   Scenes                       0.10   0.19  -28.1  -25.6   3529
+bounce_pad                   The world                    0.28   0.50  -15.5  -11.0    219
+camp_fire                    The world                    0.86   0.42  -23.9  -16.6   5421
+camp_flint                   The world                    0.10   0.59  -20.9  -20.5   8921
+camp_hammer                  The world                    0.06   0.75  -17.6  -16.5    709
+forge_done                   The world                    1.28   0.67  -21.5  -13.5   2237
+forge_enhance                The world                    1.00   0.40  -25.6  -17.3   4716
+forge_hammer                 The world                    0.29   0.87  -20.6  -14.3   5724
+forge_hiss                   The world                    0.95   0.60  -18.6  -13.2   8316
+ledge_crumble                The world                    0.38   0.80  -19.8  -13.5    479
+ledge_warn                   The world                    0.39   0.22  -29.2  -24.0    758
+platform_break               The world                    0.21   0.77  -20.0  -14.2   2146
+shop_buy                     The world                    0.30   0.37  -23.1  -20.3   8316
+shop_deny                    The world                    0.20   0.25  -21.6  -18.9    611
+sw5_carve                    The world                    0.11   0.24  -26.3  -23.7   4542
+sw5_clock_tick               The world                    0.04   0.45  -20.3 -120.0   2960
+sw5_grind                    The world                    0.30   0.19  -28.4  -24.2   4770
+sw5_ledge_return             The world                    0.31   0.35  -26.3  -22.9   1536
+sw5_totem_call               The world                    1.35   0.41  -23.3  -16.0    575
+sw5_wards_down               The world                    0.74   0.42  -24.4  -18.5   4559
+sw5_wave_horn                The world                    1.56   0.34  -22.5  -17.0    521
+sw5_wax                      The world                    0.25   0.12  -31.4  -27.7   2141
+thunder_strike               The world                    1.61   0.79  -16.8  -10.1    818
+thunder_warn                 The world                    0.69   0.47  -21.4  -17.0   7785
+travel_hop                   The world                    0.07   0.21  -23.5  -22.2    531
+wind_gust                    The world                    1.33   0.11  -34.3  -28.4   1638
+tri_aegis_block              Trident                      0.15   0.68  -19.2  -14.8   1394
+tri_aegis_burst              Trident                      0.75   0.51  -21.7  -12.4   1350
+tri_aegis_hit                Trident                      0.06   0.38  -17.9  -17.0    969
+tri_aegis_up                 Trident                      0.95   0.27  -27.4  -18.4   1297
+tri_catch                    Trident                      0.10   0.60  -20.4  -17.5   2758
+tri_fork                     Trident                      0.13   0.34  -24.1  -20.9   4016
+tri_heavy                    Trident                      0.21   0.24  -26.0  -22.4   2961
+tri_pierce                   Trident                      0.06   0.61  -16.8  -16.3   3693
+tri_return                   Trident                      0.16   0.26  -28.1  -23.8   4393
+tri_throw                    Trident                      0.24   0.18  -29.1  -24.8   3202
+tri_thrust                   Trident                      0.09   0.24  -26.4  -24.1   3664
+tri_tide                     Trident                      0.86   0.29  -25.6  -17.5   4627
+tri_twirl                    Trident                      0.37   0.16  -31.9  -27.6   1858
+water_air_low                Water                        0.49   0.37  -19.7  -14.6    542
+water_bubbles                Water                        0.26   0.19  -24.9  -23.8    665
+water_drown_hit              Water                        0.19   0.62  -16.5  -11.3    329
+water_splash_in              Water                        0.32   0.32  -26.1  -20.0   2872
+water_splash_out             Water                        0.34   0.17  -31.4  -26.3   7367
+water_stroke                 Water                        0.23   0.17  -27.9  -22.6   1233
+air_smash                    Weapons, blows and skills    0.55   0.66  -19.5  -12.1   1225
+arrow_hit                    Weapons, blows and skills    0.04   0.51  -17.3 -120.0   2270
+bow_draw                     Weapons, blows and skills    0.30   0.22  -27.4  -23.9   1190
+bow_shot                     Weapons, blows and skills    0.17   0.44  -20.1  -15.6   3154
+bow_shot_heavy               Weapons, blows and skills    0.28   0.64  -18.3  -12.5   2736
+crescent_catch               Weapons, blows and skills    0.10   0.57  -22.8  -19.9   7031
+dagger_drop                  Weapons, blows and skills    0.12   0.40  -25.5  -22.7   4018
+dagger_pickup                Weapons, blows and skills    0.09   0.42  -22.8  -20.5   7631
+dagger_pull                  Weapons, blows and skills    0.15   0.35  -23.1  -19.5   8609
+dagger_stick                 Weapons, blows and skills    0.05   0.51  -17.3  -17.3    956
+dagger_throw                 Weapons, blows and skills    0.12   0.18  -29.5  -26.7   3828
+guard_break                  Weapons, blows and skills    0.24   0.65  -18.3  -13.0   4066
+hit_crit                     Weapons, blows and skills    0.15   0.73  -16.1  -11.7   3876
+hit_elite_shield             Weapons, blows and skills    0.19   0.77  -19.2  -13.9   5811
+hit_guard                    Weapons, blows and skills    0.09   0.83  -17.6  -15.2   2506
+hit_heavy                    Weapons, blows and skills    0.14   0.81  -13.7   -9.9   2048
+hit_light                    Weapons, blows and skills    0.06   0.74  -14.8  -14.4   2989
+knife_throw                  Weapons, blows and skills    0.07   0.17  -29.2  -27.5   4432
+orb_cast                     Weapons, blows and skills    0.27   0.32  -20.1  -15.2   4235
+punch                        Weapons, blows and skills    0.06   0.68  -13.8  -12.9    430
+shield_bash                  Weapons, blows and skills    0.09   0.85  -15.8  -13.3    588
+shield_bounce                Weapons, blows and skills    0.12   0.77  -17.5  -13.8   2040
+shield_catch                 Weapons, blows and skills    0.08   0.67  -19.5  -17.7    991
+shield_return_hit            Weapons, blows and skills    0.10   0.80  -17.2  -14.1   1053
+shield_throw                 Weapons, blows and skills    0.29   0.10  -33.6  -28.7   1700
+skill_arrow_rain             Weapons, blows and skills    0.44   0.20  -30.6  -27.4   3914
+skill_bat_swarm              Weapons, blows and skills    0.67   0.23  -31.0  -26.6   3807
+skill_crescents              Weapons, blows and skills    0.28   0.31  -26.7  -23.7   3587
+skill_lunge                  Weapons, blows and skills    0.24   0.30  -24.9  -21.1   2806
+skill_quake                  Weapons, blows and skills    1.10   0.64  -19.3  -11.5    215
+skill_ready                  Weapons, blows and skills    0.24   0.52  -21.9  -16.4   3852
+skill_shadow_step            Weapons, blows and skills    0.56   0.48  -26.3  -16.9   3613
+skill_whirl                  Weapons, blows and skills    0.57   0.23  -29.5  -25.4   2955
+sky_shot                     Weapons, blows and skills    0.18   0.55  -21.3  -16.5   3272
+sw2_axe_ground               Weapons, blows and skills    0.56   0.89  -16.9   -9.2    507
+sw2_bat_burst                Weapons, blows and skills    0.89   0.49  -23.0  -12.5   2393
+sw2_dagger_recall            Weapons, blows and skills    0.29   0.28  -26.3  -23.4   4223
+sw2_parry_wave               Weapons, blows and skills    0.45   0.38  -21.2  -13.8    923
+sw2_sky_burst                Weapons, blows and skills    0.32   0.65  -17.8  -11.6   2534
+sw2_zap                      Weapons, blows and skills    0.16   0.59  -20.5  -16.2   7853
+swing_axe                    Weapons, blows and skills    0.19   0.27  -23.2  -18.9   1248
+swing_axe_heavy              Weapons, blows and skills    0.33   0.27  -24.3  -20.2    709
+swing_dagger                 Weapons, blows and skills    0.06   0.25  -25.5  -24.5   4771
+swing_dagger_heavy           Weapons, blows and skills    0.14   0.31  -26.7  -25.3   5106
+swing_rapier                 Weapons, blows and skills    0.09   0.25  -26.2  -23.8   5405
+swing_rapier_heavy           Weapons, blows and skills    0.23   0.26  -26.9  -23.9   4121
+swing_spear                  Weapons, blows and skills    0.08   0.30  -25.7  -23.8   5338
+swing_spear_heavy            Weapons, blows and skills    0.17   0.25  -26.0  -22.8   3268
+swing_sword                  Weapons, blows and skills    0.12   0.22  -26.1  -23.2   4026
+swing_sword_heavy            Weapons, blows and skills    0.25   0.28  -23.6  -20.4   2715

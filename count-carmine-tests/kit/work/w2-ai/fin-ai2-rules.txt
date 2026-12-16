@@ -1,0 +1,9 @@
+ok   the fall time used for the answers' warnings (ai2Fall, caFall) matches the real fall within 0.03 s, going up or down 
+ok   against a hero who camps hard he gives up to 3 answers in a row, then a move of his round (and answers most of the time) 
+ok   against a hero who only jumps a lot he gives answers and moves of his round by turns (never 2 answers in a row) 
+ok   every mini boss's answer to a hero who just jumped winds up long enough for him to land and 0.2 s more (0.7 s at least; 0.45 s for a follow-up) 
+ok   a blow of an answer to camping hurts AI2PD = 1.25 times as much (mini bosses and the Count), other blows are unchanged 
+ok   Count Carmine idles AI2CI = 0.75 times as long between moves while the hero camps 
+ok   the Crimson Heron blinks beneath the hero without hurting him by touch (the spring up is the only blow) 
+ok   the Count's answer table gives the Sky Blink the smallest weight in every phase 
+data {"cap": {"hard": {"maxRun": 3, "ans": 25, "seq": "slam bash maSky* maSky* maSky* whirl slam maSky* maSky* maSky* whirl bash maSky* maSky* maSky* bash maSky* whirl maSky* maSky* maSky* whirl maSky* maSky* maSky* whirl slam maSky* whirl maSky* maSky* maSky* bash maSky* maSky* maSky* bash slam maSky* maSky*"}, "mild": {"maxRun": 1, "ans": 19, "seq": "maSky* bash maSky* whirl maSky* bash maSky* slam maSky* bash whirl maSky* bash maSky* bash maSky* bash slam maSky* slam maSky* slam maSky* bash maSky* whirl maSky* bash maSky* bash maSky* slam maSky* bash maSky* bash maSky* slam maSky* slam"}}}

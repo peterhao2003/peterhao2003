@@ -1,0 +1,30 @@
+ok   trident flooded clear d0 human: no NaN, no page error, draws 
+ok   trident flooded clear d0 human: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident flooded survive d3 human armor: no NaN, no page error, draws 
+ok   trident flooded survive d3 human armor: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident flooded totems d2 fish: no NaN, no page error, draws 
+ok   trident flooded totems d2 fish: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident flooded goblin d1 sylph: no NaN, no page error, draws 
+ok   trident flooded goblin d1 sylph: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident flooded clear d1 vampire en5: no NaN, no page error, draws 
+ok   trident flooded clear d1 vampire en5: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   sword flooded clear d2 goblin: no NaN, no page error, draws 
+ok   sword flooded clear d2 goblin: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   sword dry clear d2 goblin: no NaN, no page error, draws 
+ok   sword dry clear d2 goblin: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   bow flooded clear d1 wolfkin: no NaN, no page error, draws 
+ok   bow flooded clear d1 wolfkin: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident storm d3 wolfkin: no NaN, no page error, draws 
+ok   trident storm d3 wolfkin: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident snow ice d2 human: no NaN, no page error, draws 
+ok   trident snow ice d2 human: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident meadow d0 goblin en3: no NaN, no page error, draws 
+ok   trident meadow d0 goblin en3: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident golem d2: no NaN, no page error, draws 
+ok   trident golem d2: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident necro d3 fish: no NaN, no page error, draws 
+ok   trident necro d3 fish: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident archmage d1: no NaN, no page error, draws 
+ok   trident archmage d1: nothing stuck (trident away < 4.1 s, skill < 3 s, action < 3 s) 
+ok   trident vs the Count d2: no NaN, no page error, full time 
+data {"trident flooded clear d0 human": {"played": 14, "deaths": 0, "moves": {"aegis": 3.9999999999999885, "tide": 3, "throw": 3}, "minHp": 90, "wt": 12}, "trident flooded survive d3 human armor": {"played": 14, "deaths": 0, "moves": {"throw": 3, "tide": 2, "aegis": 0.4000000000000004, "burst": 1}, "minHp": 1, "wt": 11.7}, "trident flooded totems d2 fish": {"played": 14, "deaths": 0, "moves": {"throw": 4, "aegis": 0.40833333333333377, "burst": 1, "tide": 2}, "minHp": 20, "wt": 99}, "trident flooded goblin d1 sylph": {"played": 14, "deaths": 0, "moves": {"aegis": 0.8416666666666661, "burst": 1, "throw": 3, "tide": 2}, "minHp": 17, "wt": 11.7}, "trident flooded clear d1 vampire en5": {"played": 14, "deaths": 0, "moves": {"tide": 3, "aegis": 1.3833333333333309, "burst": 1, "throw": 3}, "minHp": 20, "wt": 12}, "sword flooded clear d2 goblin": {"played": 14, "deaths": 0, "moves": {}, "minHp": 22, "wt": 12}, "sword dry clear d2 goblin": {"played": 14, "deaths": 0, "moves": {}, "minHp": 22}, "bow flooded clear d1 wolfkin": {"played": 14, "deaths": 0, "moves": {}, "minHp": 45, "wt": 11.7}, "why trident storm d3 wolfkin": {"hp0": 85, "hp": 0, "y0": 370, "y": 370, "x": 30, "mode": "lose", "pops": ["18", "Blocked"], "B": false, "mh": 85}, "trident storm d3 wolfkin": {"played": 14, "deaths": 5, "moves": {"tide": 3, "throw": 3, "aegis": 3.9999999999999885}, "minHp": 0}, "why trident snow ice d2 human": {"hp0": 81.07107843137591, "hp": 0, "y0": 370, "y": 370, "x": 1416.9353647279036, "mode": "l

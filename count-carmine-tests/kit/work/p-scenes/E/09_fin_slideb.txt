@@ -1,0 +1,3 @@
+pcs=scCut(c,LN);scPcsSlide(c,pcs,50/c.ps)
+=====>
+pcs=scCut(c,LN);psSlide(c,pcs,80/c.ps)

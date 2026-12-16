@@ -1,0 +1,12 @@
+  last(){B.x=bx;B.y=by;B.f=td},
+  tick(dt){scTick(c,dt)},
+  bk(){
+   if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(hx-td*2,y1+1,4+16*st.pool,1.5+2.5*st.pool,0,0,TAU);g.fill()}
+=====>
+  last(){B.x=bx;B.y=by;B.f=td},
+  tick(dt){scTick(c,dt);const w=st.wd;   /* the dropped weapon falls, tips over flat and bounces once or twice (a bow lies on its side) */
+   if(w&&!w.on){w.vy+=900*dt;w.y+=w.vy*dt;const fl=y1-(c.w===3?6:3),lie=c.w===3?PI/2:0;w.a=lerp(w.a0,lie,clamp((w.y-w.y0)/(fl-w.y0),0,1));
+    if(w.y>=fl){w.y=fl;w.a=lie;if(!w.hit){w.hit=1;sfx('ps_exe_drop',{x:w.x})}if(w.vy>140)w.vy*=-.28;else w.on=1}}},
+  bk(){
+   if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(hx-td*2,y1+1,4+16*st.pool,1.5+2.5*st.pool,0,0,TAU);g.fill()}
+   if(st.wd){const w=st.wd;g.save();g.translate(w.x,w.y);g.scale(td,1);weapon2(0,0,w.a,c.w,0,P.dg,(P.en&&P.en[c.w])|0);g.restore()}

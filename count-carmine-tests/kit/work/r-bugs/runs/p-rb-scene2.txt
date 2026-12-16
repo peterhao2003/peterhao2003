@@ -1,0 +1,60 @@
+ok   d0 before the execution the flying trident and shield are drawn 
+ok   d0 during the execution nothing of them is drawn frozen 
+ok   d0 the execution ends in defeat 
+ok   d0 sword finisher while the trident flies, the bubble is up and the shield flies: it runs 
+ok   d0 sword finisher: no trident, bubble or shield drawn frozen over it 
+ok   d0 after the finisher the trident comes back 
+ok   d0 the tide fells the mini boss: the trident finisher runs 
+ok   d0 trident finisher: no tide drawn frozen over it 
+ok   d0 walking to the next island: the cutscene runs 
+ok   d0 walking to the next island: the shield is not drawn frozen in the air 
+ok   d0 next island reached, shield in hand 
+ok   d0 forge opened with the shield out: the hammering starts 
+ok   d0 forge: the shield is not drawn frozen in the air 
+ok   d0 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d0 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d1 before the execution the flying trident and shield are drawn 
+ok   d1 during the execution nothing of them is drawn frozen 
+ok   d1 the execution ends in defeat 
+ok   d1 sword finisher while the trident flies, the bubble is up and the shield flies: it runs 
+ok   d1 sword finisher: no trident, bubble or shield drawn frozen over it 
+ok   d1 after the finisher the trident comes back 
+ok   d1 the tide fells the mini boss: the trident finisher runs 
+ok   d1 trident finisher: no tide drawn frozen over it 
+ok   d1 walking to the next island: the cutscene runs 
+ok   d1 walking to the next island: the shield is not drawn frozen in the air 
+ok   d1 next island reached, shield in hand 
+ok   d1 forge opened with the shield out: the hammering starts 
+ok   d1 forge: the shield is not drawn frozen in the air 
+ok   d1 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d1 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d2 before the execution the flying trident and shield are drawn 
+ok   d2 during the execution nothing of them is drawn frozen 
+ok   d2 the execution ends in defeat 
+ok   d2 sword finisher while the trident flies, the bubble is up and the shield flies: it runs 
+ok   d2 sword finisher: no trident, bubble or shield drawn frozen over it 
+ok   d2 after the finisher the trident comes back 
+ok   d2 the tide fells the mini boss: the trident finisher runs 
+ok   d2 trident finisher: no tide drawn frozen over it 
+ok   d2 walking to the next island: the cutscene runs 
+ok   d2 walking to the next island: the shield is not drawn frozen in the air 
+ok   d2 next island reached, shield in hand 
+ok   d2 forge opened with the shield out: the hammering starts 
+ok   d2 forge: the shield is not drawn frozen in the air 
+ok   d2 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d2 held burst kill: the scene ends and the hero is free (no skill stuck) 
+ok   d3 before the execution the flying trident and shield are drawn 
+ok   d3 during the execution nothing of them is drawn frozen 
+ok   d3 the execution ends in defeat 
+ok   d3 sword finisher while the trident flies, the bubble is up and the shield flies: it runs 
+ok   d3 sword finisher: no trident, bubble or shield drawn frozen over it 
+ok   d3 after the finisher the trident comes back 
+ok   d3 the tide fells the mini boss: the trident finisher runs 
+ok   d3 trident finisher: no tide drawn frozen over it 
+ok   d3 walking to the next island: the cutscene runs 
+ok   d3 walking to the next island: the shield is not drawn frozen in the air 
+ok   d3 next island reached, shield in hand 
+ok   d3 forge opened with the shield out: the hammering starts 
+ok   d3 forge: the shield is not drawn frozen in the air 
+ok   d3 trident-throw kill: finisher runs and ends, trident back in hand 
+ok   d3 held burst kill: the scene ends and the hero is free (no skill stuck) 

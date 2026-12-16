@@ -1,0 +1,817 @@
+ok   4 warlord off: no scene with scenes off 
+ok   4 warlord enter@0.02: scene started and ended 
+ok   4 warlord enter@0.02: same outcome as scenes off 
+ok   4 warlord enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@0.02: hero inside the world, on a floor 
+ok   4 warlord enter@0.02: hero pose stayed inside the world 
+ok   4 warlord enter@0.02: the boss is not left hidden 
+ok   4 warlord enter@0.02: no E prompt during the scene 
+ok   4 warlord enter@0.3: scene started and ended 
+ok   4 warlord enter@0.3: same outcome as scenes off 
+ok   4 warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@0.3: hero inside the world, on a floor 
+ok   4 warlord enter@0.3: hero pose stayed inside the world 
+ok   4 warlord enter@0.3: the boss is not left hidden 
+ok   4 warlord enter@0.3: no E prompt during the scene 
+ok   4 warlord enter@0.9: scene started and ended 
+ok   4 warlord enter@0.9: same outcome as scenes off 
+ok   4 warlord enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@0.9: hero inside the world, on a floor 
+ok   4 warlord enter@0.9: hero pose stayed inside the world 
+ok   4 warlord enter@0.9: the boss is not left hidden 
+ok   4 warlord enter@0.9: no E prompt during the scene 
+ok   4 warlord enter@1.6: scene started and ended 
+ok   4 warlord enter@1.6: same outcome as scenes off 
+ok   4 warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@1.6: hero inside the world, on a floor 
+ok   4 warlord enter@1.6: hero pose stayed inside the world 
+ok   4 warlord enter@1.6: the boss is not left hidden 
+ok   4 warlord enter@1.6: no E prompt during the scene 
+ok   4 warlord enter@2.3: scene started and ended 
+ok   4 warlord enter@2.3: same outcome as scenes off 
+ok   4 warlord enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@2.3: hero inside the world, on a floor 
+ok   4 warlord enter@2.3: hero pose stayed inside the world 
+ok   4 warlord enter@2.3: the boss is not left hidden 
+ok   4 warlord enter@2.3: no E prompt during the scene 
+ok   4 warlord enter@2.9: scene started and ended 
+ok   4 warlord enter@2.9: same outcome as scenes off 
+ok   4 warlord enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@2.9: hero inside the world, on a floor 
+ok   4 warlord enter@2.9: hero pose stayed inside the world 
+ok   4 warlord enter@2.9: the boss is not left hidden 
+ok   4 warlord enter@2.9: no E prompt during the scene 
+ok   4 warlord enter@3.35: scene started and ended 
+ok   4 warlord enter@3.35: same outcome as scenes off 
+ok   4 warlord enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   4 warlord enter@3.35: hero inside the world, on a floor 
+ok   4 warlord enter@3.35: hero pose stayed inside the world 
+ok   4 warlord enter@3.35: the boss is not left hidden 
+ok   4 warlord enter@3.35: no E prompt during the scene 
+ok   4 golem off: no scene with scenes off 
+ok   4 golem enter@0.02: scene started and ended 
+ok   4 golem enter@0.02: same outcome as scenes off 
+ok   4 golem enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@0.02: hero inside the world, on a floor 
+ok   4 golem enter@0.02: hero pose stayed inside the world 
+ok   4 golem enter@0.02: the boss is not left hidden 
+ok   4 golem enter@0.02: no E prompt during the scene 
+ok   4 golem enter@0.3: scene started and ended 
+ok   4 golem enter@0.3: same outcome as scenes off 
+ok   4 golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@0.3: hero inside the world, on a floor 
+ok   4 golem enter@0.3: hero pose stayed inside the world 
+ok   4 golem enter@0.3: the boss is not left hidden 
+ok   4 golem enter@0.3: no E prompt during the scene 
+ok   4 golem enter@0.9: scene started and ended 
+ok   4 golem enter@0.9: same outcome as scenes off 
+ok   4 golem enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@0.9: hero inside the world, on a floor 
+ok   4 golem enter@0.9: hero pose stayed inside the world 
+ok   4 golem enter@0.9: the boss is not left hidden 
+ok   4 golem enter@0.9: no E prompt during the scene 
+ok   4 golem enter@1.6: scene started and ended 
+ok   4 golem enter@1.6: same outcome as scenes off 
+ok   4 golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@1.6: hero inside the world, on a floor 
+ok   4 golem enter@1.6: hero pose stayed inside the world 
+ok   4 golem enter@1.6: the boss is not left hidden 
+ok   4 golem enter@1.6: no E prompt during the scene 
+ok   4 golem enter@2.3: scene started and ended 
+ok   4 golem enter@2.3: same outcome as scenes off 
+ok   4 golem enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@2.3: hero inside the world, on a floor 
+ok   4 golem enter@2.3: hero pose stayed inside the world 
+ok   4 golem enter@2.3: the boss is not left hidden 
+ok   4 golem enter@2.3: no E prompt during the scene 
+ok   4 golem enter@2.9: scene started and ended 
+ok   4 golem enter@2.9: same outcome as scenes off 
+ok   4 golem enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@2.9: hero inside the world, on a floor 
+ok   4 golem enter@2.9: hero pose stayed inside the world 
+ok   4 golem enter@2.9: the boss is not left hidden 
+ok   4 golem enter@2.9: no E prompt during the scene 
+ok   4 golem enter@3.35: scene started and ended 
+ok   4 golem enter@3.35: same outcome as scenes off 
+ok   4 golem enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   4 golem enter@3.35: hero inside the world, on a floor 
+ok   4 golem enter@3.35: hero pose stayed inside the world 
+ok   4 golem enter@3.35: the boss is not left hidden 
+ok   4 golem enter@3.35: no E prompt during the scene 
+ok   4 count off: no scene with scenes off 
+ok   4 count enter@0.02: scene started and ended 
+ok   4 count enter@0.02: same outcome as scenes off 
+ok   4 count enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@0.02: hero inside the world, on a floor 
+ok   4 count enter@0.02: hero pose stayed inside the world 
+ok   4 count enter@0.02: skipped: the Count is shown for his dying 
+ok   4 count enter@0.02: no E prompt during the scene 
+ok   4 count enter@0.3: scene started and ended 
+ok   4 count enter@0.3: same outcome as scenes off 
+ok   4 count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@0.3: hero inside the world, on a floor 
+ok   4 count enter@0.3: hero pose stayed inside the world 
+ok   4 count enter@0.3: skipped: the Count is shown for his dying 
+ok   4 count enter@0.3: no E prompt during the scene 
+ok   4 count enter@0.9: scene started and ended 
+ok   4 count enter@0.9: same outcome as scenes off 
+ok   4 count enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@0.9: hero inside the world, on a floor 
+ok   4 count enter@0.9: hero pose stayed inside the world 
+ok   4 count enter@0.9: skipped: the Count is shown for his dying 
+ok   4 count enter@0.9: no E prompt during the scene 
+ok   4 count enter@1.6: scene started and ended 
+ok   4 count enter@1.6: same outcome as scenes off 
+ok   4 count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@1.6: hero inside the world, on a floor 
+ok   4 count enter@1.6: hero pose stayed inside the world 
+ok   4 count enter@1.6: skipped: the Count is shown for his dying 
+ok   4 count enter@1.6: no E prompt during the scene 
+ok   4 count enter@2.3: scene started and ended 
+ok   4 count enter@2.3: same outcome as scenes off 
+ok   4 count enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@2.3: hero inside the world, on a floor 
+ok   4 count enter@2.3: hero pose stayed inside the world 
+ok   4 count enter@2.3: skipped: the Count is shown for his dying 
+ok   4 count enter@2.3: no E prompt during the scene 
+ok   4 count enter@2.9: scene started and ended 
+ok   4 count enter@2.9: same outcome as scenes off 
+ok   4 count enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@2.9: hero inside the world, on a floor 
+ok   4 count enter@2.9: hero pose stayed inside the world 
+ok   4 count enter@2.9: skipped: the Count is shown for his dying 
+ok   4 count enter@2.9: no E prompt during the scene 
+ok   4 count enter@3.35: scene started and ended 
+ok   4 count enter@3.35: same outcome as scenes off 
+ok   4 count enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   4 count enter@3.35: hero inside the world, on a floor 
+ok   4 count enter@3.35: hero pose stayed inside the world 
+ok   4 count enter@3.35: skipped: the Count is shown for his dying 
+ok   4 count enter@3.35: no E prompt during the scene 
+ok   5 warlord off: no scene with scenes off 
+ok   5 warlord enter@0.02: scene started and ended 
+ok   5 warlord enter@0.02: same outcome as scenes off 
+ok   5 warlord enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@0.02: hero inside the world, on a floor 
+ok   5 warlord enter@0.02: hero pose stayed inside the world 
+ok   5 warlord enter@0.02: the boss is not left hidden 
+ok   5 warlord enter@0.02: no E prompt during the scene 
+ok   5 warlord enter@0.3: scene started and ended 
+ok   5 warlord enter@0.3: same outcome as scenes off 
+ok   5 warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@0.3: hero inside the world, on a floor 
+ok   5 warlord enter@0.3: hero pose stayed inside the world 
+ok   5 warlord enter@0.3: the boss is not left hidden 
+ok   5 warlord enter@0.3: no E prompt during the scene 
+ok   5 warlord enter@0.9: scene started and ended 
+ok   5 warlord enter@0.9: same outcome as scenes off 
+ok   5 warlord enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@0.9: hero inside the world, on a floor 
+ok   5 warlord enter@0.9: hero pose stayed inside the world 
+ok   5 warlord enter@0.9: the boss is not left hidden 
+ok   5 warlord enter@0.9: no E prompt during the scene 
+ok   5 warlord enter@1.6: scene started and ended 
+ok   5 warlord enter@1.6: same outcome as scenes off 
+ok   5 warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@1.6: hero inside the world, on a floor 
+ok   5 warlord enter@1.6: hero pose stayed inside the world 
+ok   5 warlord enter@1.6: the boss is not left hidden 
+ok   5 warlord enter@1.6: no E prompt during the scene 
+ok   5 warlord enter@2.3: scene started and ended 
+ok   5 warlord enter@2.3: same outcome as scenes off 
+ok   5 warlord enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@2.3: hero inside the world, on a floor 
+ok   5 warlord enter@2.3: hero pose stayed inside the world 
+ok   5 warlord enter@2.3: the boss is not left hidden 
+ok   5 warlord enter@2.3: no E prompt during the scene 
+ok   5 warlord enter@2.9: scene started and ended 
+ok   5 warlord enter@2.9: same outcome as scenes off 
+ok   5 warlord enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@2.9: hero inside the world, on a floor 
+ok   5 warlord enter@2.9: hero pose stayed inside the world 
+ok   5 warlord enter@2.9: the boss is not left hidden 
+ok   5 warlord enter@2.9: no E prompt during the scene 
+ok   5 warlord enter@3.35: scene started and ended 
+ok   5 warlord enter@3.35: same outcome as scenes off 
+ok   5 warlord enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   5 warlord enter@3.35: hero inside the world, on a floor 
+ok   5 warlord enter@3.35: hero pose stayed inside the world 
+ok   5 warlord enter@3.35: the boss is not left hidden 
+ok   5 warlord enter@3.35: no E prompt during the scene 
+ok   5 golem off: no scene with scenes off 
+ok   5 golem enter@0.02: scene started and ended 
+ok   5 golem enter@0.02: same outcome as scenes off 
+ok   5 golem enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@0.02: hero inside the world, on a floor 
+ok   5 golem enter@0.02: hero pose stayed inside the world 
+ok   5 golem enter@0.02: the boss is not left hidden 
+ok   5 golem enter@0.02: no E prompt during the scene 
+ok   5 golem enter@0.3: scene started and ended 
+ok   5 golem enter@0.3: same outcome as scenes off 
+ok   5 golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@0.3: hero inside the world, on a floor 
+ok   5 golem enter@0.3: hero pose stayed inside the world 
+ok   5 golem enter@0.3: the boss is not left hidden 
+ok   5 golem enter@0.3: no E prompt during the scene 
+ok   5 golem enter@0.9: scene started and ended 
+ok   5 golem enter@0.9: same outcome as scenes off 
+ok   5 golem enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@0.9: hero inside the world, on a floor 
+ok   5 golem enter@0.9: hero pose stayed inside the world 
+ok   5 golem enter@0.9: the boss is not left hidden 
+ok   5 golem enter@0.9: no E prompt during the scene 
+ok   5 golem enter@1.6: scene started and ended 
+ok   5 golem enter@1.6: same outcome as scenes off 
+ok   5 golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@1.6: hero inside the world, on a floor 
+ok   5 golem enter@1.6: hero pose stayed inside the world 
+ok   5 golem enter@1.6: the boss is not left hidden 
+ok   5 golem enter@1.6: no E prompt during the scene 
+ok   5 golem enter@2.3: scene started and ended 
+ok   5 golem enter@2.3: same outcome as scenes off 
+ok   5 golem enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@2.3: hero inside the world, on a floor 
+ok   5 golem enter@2.3: hero pose stayed inside the world 
+ok   5 golem enter@2.3: the boss is not left hidden 
+ok   5 golem enter@2.3: no E prompt during the scene 
+ok   5 golem enter@2.9: scene started and ended 
+ok   5 golem enter@2.9: same outcome as scenes off 
+ok   5 golem enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@2.9: hero inside the world, on a floor 
+ok   5 golem enter@2.9: hero pose stayed inside the world 
+ok   5 golem enter@2.9: the boss is not left hidden 
+ok   5 golem enter@2.9: no E prompt during the scene 
+ok   5 golem enter@3.35: scene started and ended 
+ok   5 golem enter@3.35: same outcome as scenes off 
+ok   5 golem enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   5 golem enter@3.35: hero inside the world, on a floor 
+ok   5 golem enter@3.35: hero pose stayed inside the world 
+ok   5 golem enter@3.35: the boss is not left hidden 
+ok   5 golem enter@3.35: no E prompt during the scene 
+ok   5 count off: no scene with scenes off 
+ok   5 count enter@0.02: scene started and ended 
+ok   5 count enter@0.02: same outcome as scenes off 
+ok   5 count enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@0.02: hero inside the world, on a floor 
+ok   5 count enter@0.02: hero pose stayed inside the world 
+ok   5 count enter@0.02: skipped: the Count is shown for his dying 
+ok   5 count enter@0.02: no E prompt during the scene 
+ok   5 count enter@0.3: scene started and ended 
+ok   5 count enter@0.3: same outcome as scenes off 
+ok   5 count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@0.3: hero inside the world, on a floor 
+ok   5 count enter@0.3: hero pose stayed inside the world 
+ok   5 count enter@0.3: skipped: the Count is shown for his dying 
+ok   5 count enter@0.3: no E prompt during the scene 
+ok   5 count enter@0.9: scene started and ended 
+ok   5 count enter@0.9: same outcome as scenes off 
+ok   5 count enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@0.9: hero inside the world, on a floor 
+ok   5 count enter@0.9: hero pose stayed inside the world 
+ok   5 count enter@0.9: skipped: the Count is shown for his dying 
+ok   5 count enter@0.9: no E prompt during the scene 
+ok   5 count enter@1.6: scene started and ended 
+ok   5 count enter@1.6: same outcome as scenes off 
+ok   5 count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@1.6: hero inside the world, on a floor 
+ok   5 count enter@1.6: hero pose stayed inside the world 
+ok   5 count enter@1.6: skipped: the Count is shown for his dying 
+ok   5 count enter@1.6: no E prompt during the scene 
+ok   5 count enter@2.3: scene started and ended 
+ok   5 count enter@2.3: same outcome as scenes off 
+ok   5 count enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@2.3: hero inside the world, on a floor 
+ok   5 count enter@2.3: hero pose stayed inside the world 
+ok   5 count enter@2.3: skipped: the Count is shown for his dying 
+ok   5 count enter@2.3: no E prompt during the scene 
+ok   5 count enter@2.9: scene started and ended 
+ok   5 count enter@2.9: same outcome as scenes off 
+ok   5 count enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@2.9: hero inside the world, on a floor 
+ok   5 count enter@2.9: hero pose stayed inside the world 
+ok   5 count enter@2.9: skipped: the Count is shown for his dying 
+ok   5 count enter@2.9: no E prompt during the scene 
+ok   5 count enter@3.35: scene started and ended 
+ok   5 count enter@3.35: same outcome as scenes off 
+ok   5 count enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   5 count enter@3.35: hero inside the world, on a floor 
+ok   5 count enter@3.35: hero pose stayed inside the world 
+ok   5 count enter@3.35: skipped: the Count is shown for his dying 
+ok   5 count enter@3.35: no E prompt during the scene 
+ok   6 warlord off: no scene with scenes off 
+ok   6 warlord enter@0.02: scene started and ended 
+ok   6 warlord enter@0.02: same outcome as scenes off 
+ok   6 warlord enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@0.02: hero inside the world, on a floor 
+ok   6 warlord enter@0.02: hero pose stayed inside the world 
+ok   6 warlord enter@0.02: the boss is not left hidden 
+ok   6 warlord enter@0.02: no thrown trident left 
+ok   6 warlord enter@0.02: no E prompt during the scene 
+ok   6 warlord enter@0.3: scene started and ended 
+ok   6 warlord enter@0.3: same outcome as scenes off 
+ok   6 warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@0.3: hero inside the world, on a floor 
+ok   6 warlord enter@0.3: hero pose stayed inside the world 
+ok   6 warlord enter@0.3: the boss is not left hidden 
+ok   6 warlord enter@0.3: no thrown trident left 
+ok   6 warlord enter@0.3: no E prompt during the scene 
+ok   6 warlord enter@0.9: scene started and ended 
+ok   6 warlord enter@0.9: same outcome as scenes off 
+ok   6 warlord enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@0.9: hero inside the world, on a floor 
+ok   6 warlord enter@0.9: hero pose stayed inside the world 
+ok   6 warlord enter@0.9: the boss is not left hidden 
+ok   6 warlord enter@0.9: no thrown trident left 
+ok   6 warlord enter@0.9: no E prompt during the scene 
+ok   6 warlord enter@1.6: scene started and ended 
+ok   6 warlord enter@1.6: same outcome as scenes off 
+ok   6 warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@1.6: hero inside the world, on a floor 
+ok   6 warlord enter@1.6: hero pose stayed inside the world 
+ok   6 warlord enter@1.6: the boss is not left hidden 
+ok   6 warlord enter@1.6: no thrown trident left 
+ok   6 warlord enter@1.6: no E prompt during the scene 
+ok   6 warlord enter@2.3: scene started and ended 
+ok   6 warlord enter@2.3: same outcome as scenes off 
+ok   6 warlord enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@2.3: hero inside the world, on a floor 
+ok   6 warlord enter@2.3: hero pose stayed inside the world 
+ok   6 warlord enter@2.3: the boss is not left hidden 
+ok   6 warlord enter@2.3: no thrown trident left 
+ok   6 warlord enter@2.3: no E prompt during the scene 
+ok   6 warlord enter@2.9: scene started and ended 
+ok   6 warlord enter@2.9: same outcome as scenes off 
+ok   6 warlord enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@2.9: hero inside the world, on a floor 
+ok   6 warlord enter@2.9: hero pose stayed inside the world 
+ok   6 warlord enter@2.9: the boss is not left hidden 
+ok   6 warlord enter@2.9: no thrown trident left 
+ok   6 warlord enter@2.9: no E prompt during the scene 
+ok   6 warlord enter@3.35: scene started and ended 
+ok   6 warlord enter@3.35: same outcome as scenes off 
+ok   6 warlord enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   6 warlord enter@3.35: hero inside the world, on a floor 
+ok   6 warlord enter@3.35: hero pose stayed inside the world 
+ok   6 warlord enter@3.35: the boss is not left hidden 
+ok   6 warlord enter@3.35: no thrown trident left 
+ok   6 warlord enter@3.35: no E prompt during the scene 
+ok   6 golem off: no scene with scenes off 
+ok   6 golem enter@0.02: scene started and ended 
+ok   6 golem enter@0.02: same outcome as scenes off 
+ok   6 golem enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@0.02: hero inside the world, on a floor 
+ok   6 golem enter@0.02: hero pose stayed inside the world 
+ok   6 golem enter@0.02: the boss is not left hidden 
+ok   6 golem enter@0.02: no thrown trident left 
+ok   6 golem enter@0.02: no E prompt during the scene 
+ok   6 golem enter@0.3: scene started and ended 
+ok   6 golem enter@0.3: same outcome as scenes off 
+ok   6 golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@0.3: hero inside the world, on a floor 
+ok   6 golem enter@0.3: hero pose stayed inside the world 
+ok   6 golem enter@0.3: the boss is not left hidden 
+ok   6 golem enter@0.3: no thrown trident left 
+ok   6 golem enter@0.3: no E prompt during the scene 
+ok   6 golem enter@0.9: scene started and ended 
+ok   6 golem enter@0.9: same outcome as scenes off 
+ok   6 golem enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@0.9: hero inside the world, on a floor 
+ok   6 golem enter@0.9: hero pose stayed inside the world 
+ok   6 golem enter@0.9: the boss is not left hidden 
+ok   6 golem enter@0.9: no thrown trident left 
+ok   6 golem enter@0.9: no E prompt during the scene 
+ok   6 golem enter@1.6: scene started and ended 
+ok   6 golem enter@1.6: same outcome as scenes off 
+ok   6 golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@1.6: hero inside the world, on a floor 
+ok   6 golem enter@1.6: hero pose stayed inside the world 
+ok   6 golem enter@1.6: the boss is not left hidden 
+ok   6 golem enter@1.6: no thrown trident left 
+ok   6 golem enter@1.6: no E prompt during the scene 
+ok   6 golem enter@2.3: scene started and ended 
+ok   6 golem enter@2.3: same outcome as scenes off 
+ok   6 golem enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@2.3: hero inside the world, on a floor 
+ok   6 golem enter@2.3: hero pose stayed inside the world 
+ok   6 golem enter@2.3: the boss is not left hidden 
+ok   6 golem enter@2.3: no thrown trident left 
+ok   6 golem enter@2.3: no E prompt during the scene 
+ok   6 golem enter@2.9: scene started and ended 
+ok   6 golem enter@2.9: same outcome as scenes off 
+ok   6 golem enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@2.9: hero inside the world, on a floor 
+ok   6 golem enter@2.9: hero pose stayed inside the world 
+ok   6 golem enter@2.9: the boss is not left hidden 
+ok   6 golem enter@2.9: no thrown trident left 
+ok   6 golem enter@2.9: no E prompt during the scene 
+ok   6 golem enter@3.35: scene started and ended 
+ok   6 golem enter@3.35: same outcome as scenes off 
+ok   6 golem enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   6 golem enter@3.35: hero inside the world, on a floor 
+ok   6 golem enter@3.35: hero pose stayed inside the world 
+ok   6 golem enter@3.35: the boss is not left hidden 
+ok   6 golem enter@3.35: no thrown trident left 
+ok   6 golem enter@3.35: no E prompt during the scene 
+ok   6 count off: no scene with scenes off 
+ok   6 count enter@0.02: scene started and ended 
+ok   6 count enter@0.02: same outcome as scenes off 
+ok   6 count enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@0.02: hero inside the world, on a floor 
+ok   6 count enter@0.02: hero pose stayed inside the world 
+ok   6 count enter@0.02: skipped: the Count is shown for his dying 
+ok   6 count enter@0.02: no thrown trident left 
+ok   6 count enter@0.02: no E prompt during the scene 
+ok   6 count enter@0.3: scene started and ended 
+ok   6 count enter@0.3: same outcome as scenes off 
+ok   6 count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@0.3: hero inside the world, on a floor 
+ok   6 count enter@0.3: hero pose stayed inside the world 
+ok   6 count enter@0.3: skipped: the Count is shown for his dying 
+ok   6 count enter@0.3: no thrown trident left 
+ok   6 count enter@0.3: no E prompt during the scene 
+ok   6 count enter@0.9: scene started and ended 
+ok   6 count enter@0.9: same outcome as scenes off 
+ok   6 count enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@0.9: hero inside the world, on a floor 
+ok   6 count enter@0.9: hero pose stayed inside the world 
+ok   6 count enter@0.9: skipped: the Count is shown for his dying 
+ok   6 count enter@0.9: no thrown trident left 
+ok   6 count enter@0.9: no E prompt during the scene 
+ok   6 count enter@1.6: scene started and ended 
+ok   6 count enter@1.6: same outcome as scenes off 
+ok   6 count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@1.6: hero inside the world, on a floor 
+ok   6 count enter@1.6: hero pose stayed inside the world 
+ok   6 count enter@1.6: skipped: the Count is shown for his dying 
+ok   6 count enter@1.6: no thrown trident left 
+ok   6 count enter@1.6: no E prompt during the scene 
+ok   6 count enter@2.3: scene started and ended 
+ok   6 count enter@2.3: same outcome as scenes off 
+ok   6 count enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@2.3: hero inside the world, on a floor 
+ok   6 count enter@2.3: hero pose stayed inside the world 
+ok   6 count enter@2.3: skipped: the Count is shown for his dying 
+ok   6 count enter@2.3: no thrown trident left 
+ok   6 count enter@2.3: no E prompt during the scene 
+ok   6 count enter@2.9: scene started and ended 
+ok   6 count enter@2.9: same outcome as scenes off 
+ok   6 count enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@2.9: hero inside the world, on a floor 
+ok   6 count enter@2.9: hero pose stayed inside the world 
+ok   6 count enter@2.9: skipped: the Count is shown for his dying 
+ok   6 count enter@2.9: no thrown trident left 
+ok   6 count enter@2.9: no E prompt during the scene 
+ok   6 count enter@3.35: scene started and ended 
+ok   6 count enter@3.35: same outcome as scenes off 
+ok   6 count enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   6 count enter@3.35: hero inside the world, on a floor 
+ok   6 count enter@3.35: hero pose stayed inside the world 
+ok   6 count enter@3.35: skipped: the Count is shown for his dying 
+ok   6 count enter@3.35: no thrown trident left 
+ok   6 count enter@3.35: no E prompt during the scene 
+ok   fists warlord off: no scene with scenes off 
+ok   fists warlord enter@0.02: scene started and ended 
+ok   fists warlord enter@0.02: same outcome as scenes off 
+ok   fists warlord enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@0.02: hero inside the world, on a floor 
+ok   fists warlord enter@0.02: hero pose stayed inside the world 
+ok   fists warlord enter@0.02: the boss is not left hidden 
+ok   fists warlord enter@0.02: both daggers back 
+ok   fists warlord enter@0.02: no E prompt during the scene 
+ok   fists warlord enter@0.3: scene started and ended 
+ok   fists warlord enter@0.3: same outcome as scenes off 
+ok   fists warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@0.3: hero inside the world, on a floor 
+ok   fists warlord enter@0.3: hero pose stayed inside the world 
+ok   fists warlord enter@0.3: the boss is not left hidden 
+ok   fists warlord enter@0.3: both daggers back 
+ok   fists warlord enter@0.3: no E prompt during the scene 
+ok   fists warlord enter@0.9: scene started and ended 
+ok   fists warlord enter@0.9: same outcome as scenes off 
+ok   fists warlord enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@0.9: hero inside the world, on a floor 
+ok   fists warlord enter@0.9: hero pose stayed inside the world 
+ok   fists warlord enter@0.9: the boss is not left hidden 
+ok   fists warlord enter@0.9: both daggers back 
+ok   fists warlord enter@0.9: no E prompt during the scene 
+ok   fists warlord enter@1.6: scene started and ended 
+ok   fists warlord enter@1.6: same outcome as scenes off 
+ok   fists warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@1.6: hero inside the world, on a floor 
+ok   fists warlord enter@1.6: hero pose stayed inside the world 
+ok   fists warlord enter@1.6: the boss is not left hidden 
+ok   fists warlord enter@1.6: both daggers back 
+ok   fists warlord enter@1.6: no E prompt during the scene 
+ok   fists warlord enter@2.3: scene started and ended 
+ok   fists warlord enter@2.3: same outcome as scenes off 
+ok   fists warlord enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@2.3: hero inside the world, on a floor 
+ok   fists warlord enter@2.3: hero pose stayed inside the world 
+ok   fists warlord enter@2.3: the boss is not left hidden 
+ok   fists warlord enter@2.3: both daggers back 
+ok   fists warlord enter@2.3: no E prompt during the scene 
+ok   fists warlord enter@2.9: scene started and ended 
+ok   fists warlord enter@2.9: same outcome as scenes off 
+ok   fists warlord enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@2.9: hero inside the world, on a floor 
+ok   fists warlord enter@2.9: hero pose stayed inside the world 
+ok   fists warlord enter@2.9: the boss is not left hidden 
+ok   fists warlord enter@2.9: both daggers back 
+ok   fists warlord enter@2.9: no E prompt during the scene 
+ok   fists warlord enter@3.35: scene started and ended 
+ok   fists warlord enter@3.35: same outcome as scenes off 
+ok   fists warlord enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   fists warlord enter@3.35: hero inside the world, on a floor 
+ok   fists warlord enter@3.35: hero pose stayed inside the world 
+ok   fists warlord enter@3.35: the boss is not left hidden 
+ok   fists warlord enter@3.35: both daggers back 
+ok   fists warlord enter@3.35: no E prompt during the scene 
+ok   fists golem off: no scene with scenes off 
+ok   fists golem enter@0.02: scene started and ended 
+ok   fists golem enter@0.02: same outcome as scenes off 
+ok   fists golem enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@0.02: hero inside the world, on a floor 
+ok   fists golem enter@0.02: hero pose stayed inside the world 
+ok   fists golem enter@0.02: the boss is not left hidden 
+ok   fists golem enter@0.02: both daggers back 
+ok   fists golem enter@0.02: no E prompt during the scene 
+ok   fists golem enter@0.3: scene started and ended 
+ok   fists golem enter@0.3: same outcome as scenes off 
+ok   fists golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@0.3: hero inside the world, on a floor 
+ok   fists golem enter@0.3: hero pose stayed inside the world 
+ok   fists golem enter@0.3: the boss is not left hidden 
+ok   fists golem enter@0.3: both daggers back 
+ok   fists golem enter@0.3: no E prompt during the scene 
+ok   fists golem enter@0.9: scene started and ended 
+ok   fists golem enter@0.9: same outcome as scenes off 
+ok   fists golem enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@0.9: hero inside the world, on a floor 
+ok   fists golem enter@0.9: hero pose stayed inside the world 
+ok   fists golem enter@0.9: the boss is not left hidden 
+ok   fists golem enter@0.9: both daggers back 
+ok   fists golem enter@0.9: no E prompt during the scene 
+ok   fists golem enter@1.6: scene started and ended 
+ok   fists golem enter@1.6: same outcome as scenes off 
+ok   fists golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@1.6: hero inside the world, on a floor 
+ok   fists golem enter@1.6: hero pose stayed inside the world 
+ok   fists golem enter@1.6: the boss is not left hidden 
+ok   fists golem enter@1.6: both daggers back 
+ok   fists golem enter@1.6: no E prompt during the scene 
+ok   fists golem enter@2.3: scene started and ended 
+ok   fists golem enter@2.3: same outcome as scenes off 
+ok   fists golem enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@2.3: hero inside the world, on a floor 
+ok   fists golem enter@2.3: hero pose stayed inside the world 
+ok   fists golem enter@2.3: the boss is not left hidden 
+ok   fists golem enter@2.3: both daggers back 
+ok   fists golem enter@2.3: no E prompt during the scene 
+ok   fists golem enter@2.9: scene started and ended 
+ok   fists golem enter@2.9: same outcome as scenes off 
+ok   fists golem enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@2.9: hero inside the world, on a floor 
+ok   fists golem enter@2.9: hero pose stayed inside the world 
+ok   fists golem enter@2.9: the boss is not left hidden 
+ok   fists golem enter@2.9: both daggers back 
+ok   fists golem enter@2.9: no E prompt during the scene 
+ok   fists golem enter@3.35: scene started and ended 
+ok   fists golem enter@3.35: same outcome as scenes off 
+ok   fists golem enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   fists golem enter@3.35: hero inside the world, on a floor 
+ok   fists golem enter@3.35: hero pose stayed inside the world 
+ok   fists golem enter@3.35: the boss is not left hidden 
+ok   fists golem enter@3.35: both daggers back 
+ok   fists golem enter@3.35: no E prompt during the scene 
+ok   fists count off: no scene with scenes off 
+ok   fists count enter@0.02: scene started and ended 
+ok   fists count enter@0.02: same outcome as scenes off 
+ok   fists count enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@0.02: hero inside the world, on a floor 
+ok   fists count enter@0.02: hero pose stayed inside the world 
+ok   fists count enter@0.02: skipped: the Count is shown for his dying 
+ok   fists count enter@0.02: both daggers back 
+ok   fists count enter@0.02: no E prompt during the scene 
+ok   fists count enter@0.3: scene started and ended 
+ok   fists count enter@0.3: same outcome as scenes off 
+ok   fists count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@0.3: hero inside the world, on a floor 
+ok   fists count enter@0.3: hero pose stayed inside the world 
+ok   fists count enter@0.3: skipped: the Count is shown for his dying 
+ok   fists count enter@0.3: both daggers back 
+ok   fists count enter@0.3: no E prompt during the scene 
+ok   fists count enter@0.9: scene started and ended 
+ok   fists count enter@0.9: same outcome as scenes off 
+ok   fists count enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@0.9: hero inside the world, on a floor 
+ok   fists count enter@0.9: hero pose stayed inside the world 
+ok   fists count enter@0.9: skipped: the Count is shown for his dying 
+ok   fists count enter@0.9: both daggers back 
+ok   fists count enter@0.9: no E prompt during the scene 
+ok   fists count enter@1.6: scene started and ended 
+ok   fists count enter@1.6: same outcome as scenes off 
+ok   fists count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@1.6: hero inside the world, on a floor 
+ok   fists count enter@1.6: hero pose stayed inside the world 
+ok   fists count enter@1.6: skipped: the Count is shown for his dying 
+ok   fists count enter@1.6: both daggers back 
+ok   fists count enter@1.6: no E prompt during the scene 
+ok   fists count enter@2.3: scene started and ended 
+ok   fists count enter@2.3: same outcome as scenes off 
+ok   fists count enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@2.3: hero inside the world, on a floor 
+ok   fists count enter@2.3: hero pose stayed inside the world 
+ok   fists count enter@2.3: skipped: the Count is shown for his dying 
+ok   fists count enter@2.3: both daggers back 
+ok   fists count enter@2.3: no E prompt during the scene 
+ok   fists count enter@2.9: scene started and ended 
+ok   fists count enter@2.9: same outcome as scenes off 
+ok   fists count enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@2.9: hero inside the world, on a floor 
+ok   fists count enter@2.9: hero pose stayed inside the world 
+ok   fists count enter@2.9: skipped: the Count is shown for his dying 
+ok   fists count enter@2.9: both daggers back 
+ok   fists count enter@2.9: no E prompt during the scene 
+ok   fists count enter@3.35: scene started and ended 
+ok   fists count enter@3.35: same outcome as scenes off 
+ok   fists count enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   fists count enter@3.35: hero inside the world, on a floor 
+ok   fists count enter@3.35: hero pose stayed inside the world 
+ok   fists count enter@3.35: skipped: the Count is shown for his dying 
+ok   fists count enter@3.35: both daggers back 
+ok   fists count enter@3.35: no E prompt during the scene 
+ok   dag1 warlord off: no scene with scenes off 
+ok   dag1 warlord enter@0.02: scene started and ended 
+ok   dag1 warlord enter@0.02: same outcome as scenes off 
+ok   dag1 warlord enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@0.02: hero inside the world, on a floor 
+ok   dag1 warlord enter@0.02: hero pose stayed inside the world 
+ok   dag1 warlord enter@0.02: the boss is not left hidden 
+ok   dag1 warlord enter@0.02: both daggers back 
+ok   dag1 warlord enter@0.02: no E prompt during the scene 
+ok   dag1 warlord enter@0.3: scene started and ended 
+ok   dag1 warlord enter@0.3: same outcome as scenes off 
+ok   dag1 warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@0.3: hero inside the world, on a floor 
+ok   dag1 warlord enter@0.3: hero pose stayed inside the world 
+ok   dag1 warlord enter@0.3: the boss is not left hidden 
+ok   dag1 warlord enter@0.3: both daggers back 
+ok   dag1 warlord enter@0.3: no E prompt during the scene 
+ok   dag1 warlord enter@0.9: scene started and ended 
+ok   dag1 warlord enter@0.9: same outcome as scenes off 
+ok   dag1 warlord enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@0.9: hero inside the world, on a floor 
+ok   dag1 warlord enter@0.9: hero pose stayed inside the world 
+ok   dag1 warlord enter@0.9: the boss is not left hidden 
+ok   dag1 warlord enter@0.9: both daggers back 
+ok   dag1 warlord enter@0.9: no E prompt during the scene 
+ok   dag1 warlord enter@1.6: scene started and ended 
+ok   dag1 warlord enter@1.6: same outcome as scenes off 
+ok   dag1 warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@1.6: hero inside the world, on a floor 
+ok   dag1 warlord enter@1.6: hero pose stayed inside the world 
+ok   dag1 warlord enter@1.6: the boss is not left hidden 
+ok   dag1 warlord enter@1.6: both daggers back 
+ok   dag1 warlord enter@1.6: no E prompt during the scene 
+ok   dag1 warlord enter@2.3: scene started and ended 
+ok   dag1 warlord enter@2.3: same outcome as scenes off 
+ok   dag1 warlord enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@2.3: hero inside the world, on a floor 
+ok   dag1 warlord enter@2.3: hero pose stayed inside the world 
+ok   dag1 warlord enter@2.3: the boss is not left hidden 
+ok   dag1 warlord enter@2.3: both daggers back 
+ok   dag1 warlord enter@2.3: no E prompt during the scene 
+ok   dag1 warlord enter@2.9: scene started and ended 
+ok   dag1 warlord enter@2.9: same outcome as scenes off 
+ok   dag1 warlord enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@2.9: hero inside the world, on a floor 
+ok   dag1 warlord enter@2.9: hero pose stayed inside the world 
+ok   dag1 warlord enter@2.9: the boss is not left hidden 
+ok   dag1 warlord enter@2.9: both daggers back 
+ok   dag1 warlord enter@2.9: no E prompt during the scene 
+ok   dag1 warlord enter@3.35: scene started and ended 
+ok   dag1 warlord enter@3.35: same outcome as scenes off 
+ok   dag1 warlord enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@3.35: hero inside the world, on a floor 
+ok   dag1 warlord enter@3.35: hero pose stayed inside the world 
+ok   dag1 warlord enter@3.35: the boss is not left hidden 
+ok   dag1 warlord enter@3.35: both daggers back 
+ok   dag1 warlord enter@3.35: no E prompt during the scene 
+ok   dag1 golem off: no scene with scenes off 
+ok   dag1 golem enter@0.02: scene started and ended 
+ok   dag1 golem enter@0.02: same outcome as scenes off 
+ok   dag1 golem enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@0.02: hero inside the world, on a floor 
+ok   dag1 golem enter@0.02: hero pose stayed inside the world 
+ok   dag1 golem enter@0.02: the boss is not left hidden 
+ok   dag1 golem enter@0.02: both daggers back 
+ok   dag1 golem enter@0.02: no E prompt during the scene 
+ok   dag1 golem enter@0.3: scene started and ended 
+ok   dag1 golem enter@0.3: same outcome as scenes off 
+ok   dag1 golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@0.3: hero inside the world, on a floor 
+ok   dag1 golem enter@0.3: hero pose stayed inside the world 
+ok   dag1 golem enter@0.3: the boss is not left hidden 
+ok   dag1 golem enter@0.3: both daggers back 
+ok   dag1 golem enter@0.3: no E prompt during the scene 
+ok   dag1 golem enter@0.9: scene started and ended 
+ok   dag1 golem enter@0.9: same outcome as scenes off 
+ok   dag1 golem enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@0.9: hero inside the world, on a floor 
+ok   dag1 golem enter@0.9: hero pose stayed inside the world 
+ok   dag1 golem enter@0.9: the boss is not left hidden 
+ok   dag1 golem enter@0.9: both daggers back 
+ok   dag1 golem enter@0.9: no E prompt during the scene 
+ok   dag1 golem enter@1.6: scene started and ended 
+ok   dag1 golem enter@1.6: same outcome as scenes off 
+ok   dag1 golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@1.6: hero inside the world, on a floor 
+ok   dag1 golem enter@1.6: hero pose stayed inside the world 
+ok   dag1 golem enter@1.6: the boss is not left hidden 
+ok   dag1 golem enter@1.6: both daggers back 
+ok   dag1 golem enter@1.6: no E prompt during the scene 
+ok   dag1 golem enter@2.3: scene started and ended 
+ok   dag1 golem enter@2.3: same outcome as scenes off 
+ok   dag1 golem enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@2.3: hero inside the world, on a floor 
+ok   dag1 golem enter@2.3: hero pose stayed inside the world 
+ok   dag1 golem enter@2.3: the boss is not left hidden 
+ok   dag1 golem enter@2.3: both daggers back 
+ok   dag1 golem enter@2.3: no E prompt during the scene 
+ok   dag1 golem enter@2.9: scene started and ended 
+ok   dag1 golem enter@2.9: same outcome as scenes off 
+ok   dag1 golem enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@2.9: hero inside the world, on a floor 
+ok   dag1 golem enter@2.9: hero pose stayed inside the world 
+ok   dag1 golem enter@2.9: the boss is not left hidden 
+ok   dag1 golem enter@2.9: both daggers back 
+ok   dag1 golem enter@2.9: no E prompt during the scene 
+ok   dag1 golem enter@3.35: scene started and ended 
+ok   dag1 golem enter@3.35: same outcome as scenes off 
+ok   dag1 golem enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@3.35: hero inside the world, on a floor 
+ok   dag1 golem enter@3.35: hero pose stayed inside the world 
+ok   dag1 golem enter@3.35: the boss is not left hidden 
+ok   dag1 golem enter@3.35: both daggers back 
+ok   dag1 golem enter@3.35: no E prompt during the scene 
+ok   dag1 count off: no scene with scenes off 
+ok   dag1 count enter@0.02: scene started and ended 
+ok   dag1 count enter@0.02: same outcome as scenes off 
+ok   dag1 count enter@0.02: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@0.02: hero inside the world, on a floor 
+ok   dag1 count enter@0.02: hero pose stayed inside the world 
+ok   dag1 count enter@0.02: skipped: the Count is shown for his dying 
+ok   dag1 count enter@0.02: both daggers back 
+ok   dag1 count enter@0.02: no E prompt during the scene 
+ok   dag1 count enter@0.3: scene started and ended 
+ok   dag1 count enter@0.3: same outcome as scenes off 
+ok   dag1 count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@0.3: hero inside the world, on a floor 
+ok   dag1 count enter@0.3: hero pose stayed inside the world 
+ok   dag1 count enter@0.3: skipped: the Count is shown for his dying 
+ok   dag1 count enter@0.3: both daggers back 
+ok   dag1 count enter@0.3: no E prompt during the scene 
+ok   dag1 count enter@0.9: scene started and ended 
+ok   dag1 count enter@0.9: same outcome as scenes off 
+ok   dag1 count enter@0.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@0.9: hero inside the world, on a floor 
+ok   dag1 count enter@0.9: hero pose stayed inside the world 
+ok   dag1 count enter@0.9: skipped: the Count is shown for his dying 
+ok   dag1 count enter@0.9: both daggers back 
+ok   dag1 count enter@0.9: no E prompt during the scene 
+ok   dag1 count enter@1.6: scene started and ended 
+ok   dag1 count enter@1.6: same outcome as scenes off 
+ok   dag1 count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@1.6: hero inside the world, on a floor 
+ok   dag1 count enter@1.6: hero pose stayed inside the world 
+ok   dag1 count enter@1.6: skipped: the Count is shown for his dying 
+ok   dag1 count enter@1.6: both daggers back 
+ok   dag1 count enter@1.6: no E prompt during the scene 
+ok   dag1 count enter@2.3: scene started and ended 
+ok   dag1 count enter@2.3: same outcome as scenes off 
+ok   dag1 count enter@2.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@2.3: hero inside the world, on a floor 
+ok   dag1 count enter@2.3: hero pose stayed inside the world 
+ok   dag1 count enter@2.3: skipped: the Count is shown for his dying 
+ok   dag1 count enter@2.3: both daggers back 
+ok   dag1 count enter@2.3: no E prompt during the scene 
+ok   dag1 count enter@2.9: scene started and ended 
+ok   dag1 count enter@2.9: same outcome as scenes off 
+ok   dag1 count enter@2.9: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@2.9: hero inside the world, on a floor 
+ok   dag1 count enter@2.9: hero pose stayed inside the world 
+ok   dag1 count enter@2.9: skipped: the Count is shown for his dying 
+ok   dag1 count enter@2.9: both daggers back 
+ok   dag1 count enter@2.9: no E prompt during the scene 
+ok   dag1 count enter@3.35: scene started and ended 
+ok   dag1 count enter@3.35: same outcome as scenes off 
+ok   dag1 count enter@3.35: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@3.35: hero inside the world, on a floor 
+ok   dag1 count enter@3.35: hero pose stayed inside the world 
+ok   dag1 count enter@3.35: skipped: the Count is shown for his dying 
+ok   dag1 count enter@3.35: both daggers back 
+ok   dag1 count enter@3.35: no E prompt during the scene 
+ok   after a finisher, "E open" shows at the chest 
+ok   "E pull dagger" shows next to a boss with a dagger in it (no scene) 
+ok   "E pull dagger" never shows during the daggers finisher, even with the hero right next to the boss 
+data {"draws": 20409}

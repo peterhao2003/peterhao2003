@@ -1,0 +1,45 @@
+ok   an ordinary island: killed by a zombie, no scene, lose 
+ok   warlord: killed by a zombie touch -> scene 
+ok   warlord: Second Wind saves first, then the Warded Helm, then the execution 
+ok   warlord: after it, lose 
+ok   golem: killed by a zombie touch -> scene 
+ok   golem: Second Wind saves first, then the Warded Helm, then the execution 
+ok   golem: after it, lose 
+ok   archmage: killed by a zombie touch -> scene 
+ok   archmage: Second Wind saves first, then the Warded Helm, then the execution 
+ok   archmage: after it, lose 
+ok   necro: killed by a zombie touch -> scene 
+ok   necro: Second Wind saves first, then the Warded Helm, then the execution 
+ok   necro: after it, lose 
+ok   duelist: killed by a zombie touch -> scene 
+ok   duelist: Second Wind saves first, then the Warded Helm, then the execution 
+ok   duelist: after it, lose 
+ok   champion: killed by a zombie touch -> scene 
+ok   champion: Second Wind saves first, then the Warded Helm, then the execution 
+ok   champion: after it, lose 
+ok   count: killed by a zombie touch -> scene 
+ok   count: Second Wind saves first, then the Warded Helm, then the execution 
+ok   count: after it, lose 
+ok   warlord air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   warlord run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   warlord ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   golem air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   golem run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   golem ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   archmage air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   archmage run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   archmage ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   necro air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   necro run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   necro ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   duelist air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   duelist run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   duelist ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   champion air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   champion run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   champion ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   count air: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   count run: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   count bats: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+ok   count ph3: scene, lose, boss at the end on the floor the hero lies on (370 / 370), no error 
+data {"ordinary island lightning (info)": {"mode": "play", "scn": false}, "warlord route opts": ["/volcano/mini"], "warlord island": {"haz": "", "ev": null, "others": []}, "warlord zombie": "scene exe", "warlord bolt": "scene exe", "warlord pit": "play", "warlord dbg": [{"hurt": 0, "mode": "play", "cut": false, "tw": false, "hp": 1, "mh": 100}, {"hp": 30, "sw": 1, "hl": 0, "hurt": 2, "scn": false}], "golem route opts": ["/quarry/mini"], "golem island": {"haz": "", "ev": null, "others": []}, "golem zombie": "scene exe", "golem bolt": "scene exe", "golem pit": "play", "golem dbg": [{"hurt": 0, "mode": "play", "cut": false, "tw": false, "hp": 1, "mh": 100}, {"hp": 30, "sw": 1, "hl": 0, "hurt": 2, "scn": false}], "archmage route opts": ["/arcane/mini"], "archmage island": {"haz": "", "ev": null, "others": []}, "archmage zombie": "scene exe", "archmage bolt": "scene exe", "archmage pit": "play", "archmage dbg": [{"hurt": 0, "mode": "play", "cut": false, "tw": false, "hp": 1, "mh": 100}, {"hp": 30, "sw": 1, "hl": 0, "hurt": 2, "scn": false}], "necro route opts": ["/grave/mini"], "necro island": {"haz": "", "ev": null, "others": []}, "necro zombie": "scene exe", "necro bolt": "scene exe", "necro pit": "play", "necro dbg": [{"hurt": 0, "mode": "play", "cut": false, "tw": false, "hp": 1, "mh": 100}, {"hp": 30, "sw": 1, "hl": 0, "hurt": 2, "scn": false}], "duelist route opts": ["/moon/mini"], "duelist island": {"haz": "", "ev": null, "others": []}, "duelist zombie": "scene exe", "duelist bo

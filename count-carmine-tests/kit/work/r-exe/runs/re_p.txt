@@ -1,0 +1,158 @@
+ok   warlord ground: ended in lose 
+ok   warlord ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   warlord ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   warlord ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   warlord air: ended in lose 
+ok   warlord air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   warlord air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   warlord air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   warlord ledge: ended in lose 
+ok   warlord ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   warlord ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   warlord ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   warlord wallL: ended in lose 
+ok   warlord wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   warlord wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   warlord wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   warlord wallR: ended in lose 
+ok   warlord wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   warlord wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   warlord wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   golem ground: ended in lose 
+ok   golem ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   golem ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   golem ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   golem air: ended in lose 
+ok   golem air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   golem air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   golem air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   golem ledge: ended in lose 
+ok   golem ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   golem ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   golem ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   golem wallL: ended in lose 
+ok   golem wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   golem wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   golem wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   golem wallR: ended in lose 
+ok   golem wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   golem wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   golem wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   archmage ground: ended in lose 
+ok   archmage ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   archmage ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   archmage ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   archmage air: ended in lose 
+ok   archmage air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   archmage air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   archmage air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   archmage ledge: ended in lose 
+ok   archmage ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   archmage ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   archmage ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   archmage wallL: ended in lose 
+ok   archmage wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   archmage wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   archmage wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   archmage wallR: ended in lose 
+ok   archmage wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   archmage wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   archmage wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   necro ground: ended in lose 
+ok   necro ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   necro ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   necro ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   necro air: ended in lose 
+ok   necro air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   necro air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   necro air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   necro ledge: ended in lose 
+ok   necro ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   necro ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   necro ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   necro wallL: ended in lose 
+ok   necro wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   necro wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   necro wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   necro wallR: ended in lose 
+ok   necro wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   necro wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   necro wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   duelist ground: ended in lose 
+ok   duelist ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   duelist ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   duelist ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   duelist air: ended in lose 
+ok   duelist air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   duelist air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   duelist air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   duelist ledge: ended in lose 
+ok   duelist ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   duelist ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   duelist ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   duelist wallL: ended in lose 
+ok   duelist wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   duelist wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   duelist wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   duelist wallR: ended in lose 
+ok   duelist wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   duelist wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   duelist wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   champion ground: ended in lose 
+ok   champion ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   champion ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   champion ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   champion air: ended in lose 
+ok   champion air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   champion air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   champion air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   champion ledge: ended in lose 
+ok   champion ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   champion ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   champion ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   champion wallL: ended in lose 
+ok   champion wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   champion wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   champion wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   champion wallR: ended in lose 
+ok   champion wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   champion wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   champion wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   count ground: ended in lose 
+ok   count ground: the panel pose has its floor, and that floor exists at the hero's x 
+ok   count ground: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   count ground: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   count air: ended in lose 
+ok   count air: the panel pose has its floor, and that floor exists at the hero's x 
+ok   count air: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   count air: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   count ledge: ended in lose 
+ok   count ledge: the panel pose has its floor, and that floor exists at the hero's x 
+ok   count ledge: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   count ledge: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   count wallL: ended in lose 
+ok   count wallL: the panel pose has its floor, and that floor exists at the hero's x 
+ok   count wallL: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   count wallL: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   count wallR: ended in lose 
+ok   count wallR: the panel pose has its floor, and that floor exists at the hero's x 
+ok   count wallR: nothing of the hero more than 2 under the floor (scene and panel) 
+ok   count wallR: the panel pose is at a floor height (feet on it, or 20 under it lying) 
+ok   the plain drawing did put pixels under the floor (spear), the cut drawing never: 35 of 35 runs before 
+ok   in normal play drawP draws exactly the plain drawing 
+ok   under a Defeated panel without an execution: the plain drawing 
+ok   warlord: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   golem: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   archmage: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   necro: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   duelist: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   champion: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   count: skipped with Enter, boss and hero end where the natural end leaves them 
+ok   warlord: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   golem: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   archmage: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   necro: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   duelist: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   champion: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+ok   count: the same end at 30/60/144 fps and with Enter at 0 s, 3.2 s and just before the end 
+data {"warlord ground panel with floor drawings": 11, "warlord ground": {"ky": 390, "kx": 503, "worst": 1, "worstOld": 88}, "warlord air panel with floor drawings": 11, "warlord air": {"ky": 390, "kx": 503, "worst": 1, "worstOld": 88}, "warlord ledge panel with floor drawings": 11, "warlord ledge": {"ky": 390, "kx": 543, "worst": 1, "worstOld": 88}, "warlord wallL panel with floor drawings": 11, "warlord wallL": {"ky": 390, "kx": 108, "worst": 1, "worstOld": 88}, "warlord wallR panel with floor drawings": 4, "warlord wallR": {"ky": 390, "kx": 892, "worst": 1, "worstOld": 88}, "golem ground panel with floor drawings": 5, "golem ground": {"ky": 390, "kx": 372, "worst": 1, "worstOld": 88}, "golem air panel with floor drawings": 5, "golem air": {"ky": 390, "kx": 372, "worst": 1, "worstOld": 88}, "golem ledge panel with floor drawings": 5, "golem ledge": {"ky": 390, "kx": 152, "worst": 1, "worstOld": 88}, "golem wallL panel with floor drawings": 5, "golem wallL": {"ky": 390, "kx": 40, "worst": 1, "worstOld": 88}, "golem wallR panel with floor drawings": 5, "golem wallR": {"ky": 390, "kx": 960, "worst": 1, "worstOld": 88}, "archmage ground panel with floor drawings": 1, "archmage ground": {"ky": 390, "kx": 420, "worst": 1, "worstOld": 88}, "archmage air panel with floor drawings": 1, "archmage air": {"ky": 390, "kx": 420, "worst": 1, "worstOld": 88}, "archmage ledge panel with floor drawings": 1, "archmage ledge": {"ky": 390, "kx": 200, "worst": 1, "worstOld": 88}, "archmage wallL panel

@@ -1,0 +1,69 @@
+ok   d0 dry 1 the throw clears the island and the trident comes back 
+ok   d0 dry 1b on the next island the trident is in hand 
+ok   d0 dry 2 death while it flies: defeat 
+ok   d0 dry 2b retry: trident in hand, no error 
+ok   d0 dry 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d0 dry 3b and it can be taken again 
+ok   d0 dry 4 quit and continue while it flies: back in hand 
+ok   d0 flood 1 the throw clears the island and the trident comes back 
+ok   d0 flood 1b on the next island the trident is in hand 
+ok   d0 flood 2 death while it flies: defeat 
+ok   d0 flood 2b retry: trident in hand, no error 
+ok   d0 flood 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d0 flood 3b and it can be taken again 
+ok   d0 flood 4 quit and continue while it flies: back in hand 
+ok   d1 dry 1 the throw clears the island and the trident comes back 
+ok   d1 dry 1b on the next island the trident is in hand 
+ok   d1 dry 2 death while it flies: defeat 
+ok   d1 dry 2b retry: trident in hand, no error 
+ok   d1 dry 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d1 dry 3b and it can be taken again 
+ok   d1 dry 4 quit and continue while it flies: back in hand 
+ok   d1 flood 1 the throw clears the island and the trident comes back 
+ok   d1 flood 1b on the next island the trident is in hand 
+ok   d1 flood 2 death while it flies: defeat 
+ok   d1 flood 2b retry: trident in hand, no error 
+ok   d1 flood 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d1 flood 3b and it can be taken again 
+ok   d1 flood 4 quit and continue while it flies: back in hand 
+ok   d2 dry 1 the throw clears the island and the trident comes back 
+ok   d2 dry 1b on the next island the trident is in hand 
+ok   d2 dry 2 death while it flies: defeat 
+ok   d2 dry 2b retry: trident in hand, no error 
+ok   d2 dry 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d2 dry 3b and it can be taken again 
+ok   d2 dry 4 quit and continue while it flies: back in hand 
+ok   d2 flood 1 the throw clears the island and the trident comes back 
+ok   d2 flood 1b on the next island the trident is in hand 
+ok   d2 flood 2 death while it flies: defeat 
+ok   d2 flood 2b retry: trident in hand, no error 
+ok   d2 flood 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d2 flood 3b and it can be taken again 
+ok   d2 flood 4 quit and continue while it flies: back in hand 
+ok   d3 dry 1 the throw clears the island and the trident comes back 
+ok   d3 dry 1b on the next island the trident is in hand 
+ok   d3 dry 2 death while it flies: defeat 
+ok   d3 dry 2b retry: trident in hand, no error 
+ok   d3 dry 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d3 dry 3b and it can be taken again 
+ok   d3 dry 4 quit and continue while it flies: back in hand 
+ok   d3 flood 1 the throw clears the island and the trident comes back 
+ok   d3 flood 1b on the next island the trident is in hand 
+ok   d3 flood 2 death while it flies: defeat 
+ok   d3 flood 2b retry: trident in hand, no error 
+ok   d3 flood 3 trident put away in the camp while flying: it comes back, the spear in hand, nothing stuck 
+ok   d3 flood 3b and it can be taken again 
+ok   d3 flood 4 quit and continue while it flies: back in hand 
+ok   d0 ph1 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d0 ph2 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d0 ph3 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d1 ph1 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d1 ph2 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d1 ph3 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d2 ph1 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d2 ph2 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d2 ph3 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d3 ph1 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d3 ph2 5 the bubble stops the Count's grab: no damage, no drain 
+ok   d3 ph3 5 the bubble stops the Count's grab: no damage, no drain 
+data {"d0 dry": [[0, 1, null, 600, 352, [456, 338, 0]], [0.03, 1, null, 600, 352, [480, 340, 0]], [0.07, 1, null, 600, 352, [504, 341, 0]], [0.1, 1, null, 600, 352, [528, 342, 0]], [0.13, 1, null, 600, 352, [552, 344, 0]], [0.17, 1, null, 600, 352, [576, 345, 0]], [0.2, -16.5, 1, 600, 352, [600, 347, 0]], [0.23, -16.5, 1, 600, 352, [624, 348, 0]], [0.27, -16.5, 1, 600, 352, [648, 350, 0]]], "d0 flood": [[0, 1, null, 600, 352, [456, 338, 0]], [0.03, 1, null, 600, 352, [480, 340, 0]], [0.07, 1, null, 600, 352, [504, 341, 0]], [0.1, 1, null, 600, 352, [528, 342, 0]], [0.13, 1, null, 600, 352, [552, 344, 0]], [0.17, 1, null, 600, 352, [576, 345, 0]], [0.2, -20, 1, 600, 352, [600, 347, 0]], [0.23, -20, 1, 600, 352, [624, 348, 0]], [0.27, -20, 1, 600, 352, [648, 350, 0]]], "d1 dry": [[0, 1, null, 600, 352, [456, 338, 0]], [0.03, 1, null, 600, 352, [480, 340, 0]], [0.07, 1, null, 600, 352, [504, 341, 0]], [0.1, 1, null, 600, 352, [528, 342, 0]], [0.13, 1, null, 600, 352, [552, 344, 0]], [0.17, 1, null, 600, 352, [576, 345, 0]], [0.2, -16.5, 1, 600, 352, [600, 347, 0]], [0.23, -16.5, 1, 600, 352, [624, 348, 0]], [0.27, -16.5, 1, 600, 352, [648, 350, 0]]], "d1 flood": [[0, 1, null, 600, 352, [456, 338, 0]], [0.03, 1, null, 600, 352, [480, 340, 0]], [0.07, 1, null, 600, 352, [504, 341, 0]], [0.1, 1, null, 600, 352, [528, 342, 0]], [0.13, 1, null, 600, 352, [552, 344, 0]], [0.17, 1, null, 600, 352, [576, 345, 0]], [0.2, -20, 1, 600, 352, [600, 347, 0]], [0.23, -20, 1, 600, 352, [624, 348, 0]

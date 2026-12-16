@@ -1,0 +1,424 @@
+ok   warlord 0 off: the mini boss is dead and its chest dropped 
+ok   warlord 0 off: nothing left behind 
+ok   warlord 0 end: the mini boss is dead and its chest dropped 
+ok   warlord 0 end: nothing left behind 
+ok   warlord 0 enter: the mini boss is dead and its chest dropped 
+ok   warlord 0 enter: nothing left behind 
+ok   warlord 0 nos: the mini boss is dead and its chest dropped 
+ok   warlord 0 nos: nothing left behind 
+ok   warlord 1 off: the mini boss is dead and its chest dropped 
+ok   warlord 1 off: nothing left behind 
+ok   warlord 1 end: the mini boss is dead and its chest dropped 
+ok   warlord 1 end: nothing left behind 
+ok   warlord 1 enter: the mini boss is dead and its chest dropped 
+ok   warlord 1 enter: nothing left behind 
+ok   warlord 1 nos: the mini boss is dead and its chest dropped 
+ok   warlord 1 nos: nothing left behind 
+ok   warlord 2 off: the mini boss is dead and its chest dropped 
+ok   warlord 2 off: nothing left behind 
+ok   warlord 2 end: the mini boss is dead and its chest dropped 
+ok   warlord 2 end: nothing left behind 
+ok   warlord 2 enter: the mini boss is dead and its chest dropped 
+ok   warlord 2 enter: nothing left behind 
+ok   warlord 2 nos: the mini boss is dead and its chest dropped 
+ok   warlord 2 nos: nothing left behind 
+ok   warlord 3 off: the mini boss is dead and its chest dropped 
+ok   warlord 3 off: nothing left behind 
+ok   warlord 3 end: the mini boss is dead and its chest dropped 
+ok   warlord 3 end: nothing left behind 
+ok   warlord 3 enter: the mini boss is dead and its chest dropped 
+ok   warlord 3 enter: nothing left behind 
+ok   warlord 3 nos: the mini boss is dead and its chest dropped 
+ok   warlord 3 nos: nothing left behind 
+ok   warlord 4 off: the mini boss is dead and its chest dropped 
+ok   warlord 4 off: nothing left behind 
+ok   warlord 4 end: the mini boss is dead and its chest dropped 
+ok   warlord 4 end: nothing left behind 
+ok   warlord 4 enter: the mini boss is dead and its chest dropped 
+ok   warlord 4 enter: nothing left behind 
+ok   warlord 4 nos: the mini boss is dead and its chest dropped 
+ok   warlord 4 nos: nothing left behind 
+ok   warlord 5 off: the mini boss is dead and its chest dropped 
+ok   warlord 5 off: nothing left behind 
+ok   warlord 5 end: the mini boss is dead and its chest dropped 
+ok   warlord 5 end: nothing left behind 
+ok   warlord 5 enter: the mini boss is dead and its chest dropped 
+ok   warlord 5 enter: nothing left behind 
+ok   warlord 5 nos: the mini boss is dead and its chest dropped 
+ok   warlord 5 nos: nothing left behind 
+ok   warlord fists off: the mini boss is dead and its chest dropped 
+ok   warlord fists off: nothing left behind 
+ok   warlord fists end: the mini boss is dead and its chest dropped 
+ok   warlord fists end: nothing left behind 
+ok   warlord fists enter: the mini boss is dead and its chest dropped 
+ok   warlord fists enter: nothing left behind 
+ok   warlord fists nos: the mini boss is dead and its chest dropped 
+ok   warlord fists nos: nothing left behind 
+ok   archmage 0 off: the mini boss is dead and its chest dropped 
+ok   archmage 0 off: nothing left behind 
+ok   archmage 0 end: the mini boss is dead and its chest dropped 
+ok   archmage 0 end: nothing left behind 
+ok   archmage 0 enter: the mini boss is dead and its chest dropped 
+ok   archmage 0 enter: nothing left behind 
+ok   archmage 0 nos: the mini boss is dead and its chest dropped 
+ok   archmage 0 nos: nothing left behind 
+ok   archmage 1 off: the mini boss is dead and its chest dropped 
+ok   archmage 1 off: nothing left behind 
+ok   archmage 1 end: the mini boss is dead and its chest dropped 
+ok   archmage 1 end: nothing left behind 
+ok   archmage 1 enter: the mini boss is dead and its chest dropped 
+ok   archmage 1 enter: nothing left behind 
+ok   archmage 1 nos: the mini boss is dead and its chest dropped 
+ok   archmage 1 nos: nothing left behind 
+ok   archmage 2 off: the mini boss is dead and its chest dropped 
+ok   archmage 2 off: nothing left behind 
+ok   archmage 2 end: the mini boss is dead and its chest dropped 
+ok   archmage 2 end: nothing left behind 
+ok   archmage 2 enter: the mini boss is dead and its chest dropped 
+ok   archmage 2 enter: nothing left behind 
+ok   archmage 2 nos: the mini boss is dead and its chest dropped 
+ok   archmage 2 nos: nothing left behind 
+ok   archmage 3 off: the mini boss is dead and its chest dropped 
+ok   archmage 3 off: nothing left behind 
+ok   archmage 3 end: the mini boss is dead and its chest dropped 
+ok   archmage 3 end: nothing left behind 
+ok   archmage 3 enter: the mini boss is dead and its chest dropped 
+ok   archmage 3 enter: nothing left behind 
+ok   archmage 3 nos: the mini boss is dead and its chest dropped 
+ok   archmage 3 nos: nothing left behind 
+ok   archmage 4 off: the mini boss is dead and its chest dropped 
+ok   archmage 4 off: nothing left behind 
+ok   archmage 4 end: the mini boss is dead and its chest dropped 
+ok   archmage 4 end: nothing left behind 
+ok   archmage 4 enter: the mini boss is dead and its chest dropped 
+ok   archmage 4 enter: nothing left behind 
+ok   archmage 4 nos: the mini boss is dead and its chest dropped 
+ok   archmage 4 nos: nothing left behind 
+ok   archmage 5 off: the mini boss is dead and its chest dropped 
+ok   archmage 5 off: nothing left behind 
+ok   archmage 5 end: the mini boss is dead and its chest dropped 
+ok   archmage 5 end: nothing left behind 
+ok   archmage 5 enter: the mini boss is dead and its chest dropped 
+ok   archmage 5 enter: nothing left behind 
+ok   archmage 5 nos: the mini boss is dead and its chest dropped 
+ok   archmage 5 nos: nothing left behind 
+ok   archmage fists off: the mini boss is dead and its chest dropped 
+ok   archmage fists off: nothing left behind 
+ok   archmage fists end: the mini boss is dead and its chest dropped 
+ok   archmage fists end: nothing left behind 
+ok   archmage fists enter: the mini boss is dead and its chest dropped 
+ok   archmage fists enter: nothing left behind 
+ok   archmage fists nos: the mini boss is dead and its chest dropped 
+ok   archmage fists nos: nothing left behind 
+ok   golem 0 off: the mini boss is dead and its chest dropped 
+ok   golem 0 off: nothing left behind 
+ok   golem 0 end: the mini boss is dead and its chest dropped 
+ok   golem 0 end: nothing left behind 
+ok   golem 0 enter: the mini boss is dead and its chest dropped 
+ok   golem 0 enter: nothing left behind 
+ok   golem 0 nos: the mini boss is dead and its chest dropped 
+ok   golem 0 nos: nothing left behind 
+ok   golem 1 off: the mini boss is dead and its chest dropped 
+ok   golem 1 off: nothing left behind 
+ok   golem 1 end: the mini boss is dead and its chest dropped 
+ok   golem 1 end: nothing left behind 
+ok   golem 1 enter: the mini boss is dead and its chest dropped 
+ok   golem 1 enter: nothing left behind 
+ok   golem 1 nos: the mini boss is dead and its chest dropped 
+ok   golem 1 nos: nothing left behind 
+ok   golem 2 off: the mini boss is dead and its chest dropped 
+ok   golem 2 off: nothing left behind 
+ok   golem 2 end: the mini boss is dead and its chest dropped 
+ok   golem 2 end: nothing left behind 
+ok   golem 2 enter: the mini boss is dead and its chest dropped 
+ok   golem 2 enter: nothing left behind 
+ok   golem 2 nos: the mini boss is dead and its chest dropped 
+ok   golem 2 nos: nothing left behind 
+ok   golem 3 off: the mini boss is dead and its chest dropped 
+ok   golem 3 off: nothing left behind 
+ok   golem 3 end: the mini boss is dead and its chest dropped 
+ok   golem 3 end: nothing left behind 
+ok   golem 3 enter: the mini boss is dead and its chest dropped 
+ok   golem 3 enter: nothing left behind 
+ok   golem 3 nos: the mini boss is dead and its chest dropped 
+ok   golem 3 nos: nothing left behind 
+ok   golem 4 off: the mini boss is dead and its chest dropped 
+ok   golem 4 off: nothing left behind 
+ok   golem 4 end: the mini boss is dead and its chest dropped 
+ok   golem 4 end: nothing left behind 
+ok   golem 4 enter: the mini boss is dead and its chest dropped 
+ok   golem 4 enter: nothing left behind 
+ok   golem 4 nos: the mini boss is dead and its chest dropped 
+ok   golem 4 nos: nothing left behind 
+ok   golem 5 off: the mini boss is dead and its chest dropped 
+ok   golem 5 off: nothing left behind 
+ok   golem 5 end: the mini boss is dead and its chest dropped 
+ok   golem 5 end: nothing left behind 
+ok   golem 5 enter: the mini boss is dead and its chest dropped 
+ok   golem 5 enter: nothing left behind 
+ok   golem 5 nos: the mini boss is dead and its chest dropped 
+ok   golem 5 nos: nothing left behind 
+ok   golem fists off: the mini boss is dead and its chest dropped 
+ok   golem fists off: nothing left behind 
+ok   golem fists end: the mini boss is dead and its chest dropped 
+ok   golem fists end: nothing left behind 
+ok   golem fists enter: the mini boss is dead and its chest dropped 
+ok   golem fists enter: nothing left behind 
+ok   golem fists nos: the mini boss is dead and its chest dropped 
+ok   golem fists nos: nothing left behind 
+ok   necro 0 off: the mini boss is dead and its chest dropped 
+ok   necro 0 off: nothing left behind 
+ok   necro 0 end: the mini boss is dead and its chest dropped 
+ok   necro 0 end: nothing left behind 
+ok   necro 0 enter: the mini boss is dead and its chest dropped 
+ok   necro 0 enter: nothing left behind 
+ok   necro 0 nos: the mini boss is dead and its chest dropped 
+ok   necro 0 nos: nothing left behind 
+ok   necro 1 off: the mini boss is dead and its chest dropped 
+ok   necro 1 off: nothing left behind 
+ok   necro 1 end: the mini boss is dead and its chest dropped 
+ok   necro 1 end: nothing left behind 
+ok   necro 1 enter: the mini boss is dead and its chest dropped 
+ok   necro 1 enter: nothing left behind 
+ok   necro 1 nos: the mini boss is dead and its chest dropped 
+ok   necro 1 nos: nothing left behind 
+ok   necro 2 off: the mini boss is dead and its chest dropped 
+ok   necro 2 off: nothing left behind 
+ok   necro 2 end: the mini boss is dead and its chest dropped 
+ok   necro 2 end: nothing left behind 
+ok   necro 2 enter: the mini boss is dead and its chest dropped 
+ok   necro 2 enter: nothing left behind 
+ok   necro 2 nos: the mini boss is dead and its chest dropped 
+ok   necro 2 nos: nothing left behind 
+ok   necro 3 off: the mini boss is dead and its chest dropped 
+ok   necro 3 off: nothing left behind 
+ok   necro 3 end: the mini boss is dead and its chest dropped 
+ok   necro 3 end: nothing left behind 
+ok   necro 3 enter: the mini boss is dead and its chest dropped 
+ok   necro 3 enter: nothing left behind 
+ok   necro 3 nos: the mini boss is dead and its chest dropped 
+ok   necro 3 nos: nothing left behind 
+ok   necro 4 off: the mini boss is dead and its chest dropped 
+ok   necro 4 off: nothing left behind 
+ok   necro 4 end: the mini boss is dead and its chest dropped 
+ok   necro 4 end: nothing left behind 
+ok   necro 4 enter: the mini boss is dead and its chest dropped 
+ok   necro 4 enter: nothing left behind 
+ok   necro 4 nos: the mini boss is dead and its chest dropped 
+ok   necro 4 nos: nothing left behind 
+ok   necro 5 off: the mini boss is dead and its chest dropped 
+ok   necro 5 off: nothing left behind 
+ok   necro 5 end: the mini boss is dead and its chest dropped 
+ok   necro 5 end: nothing left behind 
+ok   necro 5 enter: the mini boss is dead and its chest dropped 
+ok   necro 5 enter: nothing left behind 
+ok   necro 5 nos: the mini boss is dead and its chest dropped 
+ok   necro 5 nos: nothing left behind 
+ok   necro fists off: the mini boss is dead and its chest dropped 
+ok   necro fists off: nothing left behind 
+ok   necro fists end: the mini boss is dead and its chest dropped 
+ok   necro fists end: nothing left behind 
+ok   necro fists enter: the mini boss is dead and its chest dropped 
+ok   necro fists enter: nothing left behind 
+ok   necro fists nos: the mini boss is dead and its chest dropped 
+ok   necro fists nos: nothing left behind 
+ok   duelist 0 off: the mini boss is dead and its chest dropped 
+ok   duelist 0 off: nothing left behind 
+ok   duelist 0 end: the mini boss is dead and its chest dropped 
+ok   duelist 0 end: nothing left behind 
+ok   duelist 0 enter: the mini boss is dead and its chest dropped 
+ok   duelist 0 enter: nothing left behind 
+ok   duelist 0 nos: the mini boss is dead and its chest dropped 
+ok   duelist 0 nos: nothing left behind 
+ok   duelist 1 off: the mini boss is dead and its chest dropped 
+ok   duelist 1 off: nothing left behind 
+ok   duelist 1 end: the mini boss is dead and its chest dropped 
+ok   duelist 1 end: nothing left behind 
+ok   duelist 1 enter: the mini boss is dead and its chest dropped 
+ok   duelist 1 enter: nothing left behind 
+ok   duelist 1 nos: the mini boss is dead and its chest dropped 
+ok   duelist 1 nos: nothing left behind 
+ok   duelist 2 off: the mini boss is dead and its chest dropped 
+ok   duelist 2 off: nothing left behind 
+ok   duelist 2 end: the mini boss is dead and its chest dropped 
+ok   duelist 2 end: nothing left behind 
+ok   duelist 2 enter: the mini boss is dead and its chest dropped 
+ok   duelist 2 enter: nothing left behind 
+ok   duelist 2 nos: the mini boss is dead and its chest dropped 
+ok   duelist 2 nos: nothing left behind 
+ok   duelist 3 off: the mini boss is dead and its chest dropped 
+ok   duelist 3 off: nothing left behind 
+ok   duelist 3 end: the mini boss is dead and its chest dropped 
+ok   duelist 3 end: nothing left behind 
+ok   duelist 3 enter: the mini boss is dead and its chest dropped 
+ok   duelist 3 enter: nothing left behind 
+ok   duelist 3 nos: the mini boss is dead and its chest dropped 
+ok   duelist 3 nos: nothing left behind 
+ok   duelist 4 off: the mini boss is dead and its chest dropped 
+ok   duelist 4 off: nothing left behind 
+ok   duelist 4 end: the mini boss is dead and its chest dropped 
+ok   duelist 4 end: nothing left behind 
+ok   duelist 4 enter: the mini boss is dead and its chest dropped 
+ok   duelist 4 enter: nothing left behind 
+ok   duelist 4 nos: the mini boss is dead and its chest dropped 
+ok   duelist 4 nos: nothing left behind 
+ok   duelist 5 off: the mini boss is dead and its chest dropped 
+ok   duelist 5 off: nothing left behind 
+ok   duelist 5 end: the mini boss is dead and its chest dropped 
+ok   duelist 5 end: nothing left behind 
+ok   duelist 5 enter: the mini boss is dead and its chest dropped 
+ok   duelist 5 enter: nothing left behind 
+ok   duelist 5 nos: the mini boss is dead and its chest dropped 
+ok   duelist 5 nos: nothing left behind 
+ok   duelist fists off: the mini boss is dead and its chest dropped 
+ok   duelist fists off: nothing left behind 
+ok   duelist fists end: the mini boss is dead and its chest dropped 
+ok   duelist fists end: nothing left behind 
+ok   duelist fists enter: the mini boss is dead and its chest dropped 
+ok   duelist fists enter: nothing left behind 
+ok   duelist fists nos: the mini boss is dead and its chest dropped 
+ok   duelist fists nos: nothing left behind 
+ok   champion 0 off: the mini boss is dead and its chest dropped 
+ok   champion 0 off: nothing left behind 
+ok   champion 0 end: the mini boss is dead and its chest dropped 
+ok   champion 0 end: nothing left behind 
+ok   champion 0 enter: the mini boss is dead and its chest dropped 
+ok   champion 0 enter: nothing left behind 
+ok   champion 0 nos: the mini boss is dead and its chest dropped 
+ok   champion 0 nos: nothing left behind 
+ok   champion 1 off: the mini boss is dead and its chest dropped 
+ok   champion 1 off: nothing left behind 
+ok   champion 1 end: the mini boss is dead and its chest dropped 
+ok   champion 1 end: nothing left behind 
+ok   champion 1 enter: the mini boss is dead and its chest dropped 
+ok   champion 1 enter: nothing left behind 
+ok   champion 1 nos: the mini boss is dead and its chest dropped 
+ok   champion 1 nos: nothing left behind 
+ok   champion 2 off: the mini boss is dead and its chest dropped 
+ok   champion 2 off: nothing left behind 
+ok   champion 2 end: the mini boss is dead and its chest dropped 
+ok   champion 2 end: nothing left behind 
+ok   champion 2 enter: the mini boss is dead and its chest dropped 
+ok   champion 2 enter: nothing left behind 
+ok   champion 2 nos: the mini boss is dead and its chest dropped 
+ok   champion 2 nos: nothing left behind 
+ok   champion 3 off: the mini boss is dead and its chest dropped 
+ok   champion 3 off: nothing left behind 
+ok   champion 3 end: the mini boss is dead and its chest dropped 
+ok   champion 3 end: nothing left behind 
+ok   champion 3 enter: the mini boss is dead and its chest dropped 
+ok   champion 3 enter: nothing left behind 
+ok   champion 3 nos: the mini boss is dead and its chest dropped 
+ok   champion 3 nos: nothing left behind 
+ok   champion 4 off: the mini boss is dead and its chest dropped 
+ok   champion 4 off: nothing left behind 
+ok   champion 4 end: the mini boss is dead and its chest dropped 
+ok   champion 4 end: nothing left behind 
+ok   champion 4 enter: the mini boss is dead and its chest dropped 
+ok   champion 4 enter: nothing left behind 
+ok   champion 4 nos: the mini boss is dead and its chest dropped 
+ok   champion 4 nos: nothing left behind 
+ok   champion 5 off: the mini boss is dead and its chest dropped 
+ok   champion 5 off: nothing left behind 
+ok   champion 5 end: the mini boss is dead and its chest dropped 
+ok   champion 5 end: nothing left behind 
+ok   champion 5 enter: the mini boss is dead and its chest dropped 
+ok   champion 5 enter: nothing left behind 
+ok   champion 5 nos: the mini boss is dead and its chest dropped 
+ok   champion 5 nos: nothing left behind 
+ok   champion fists off: the mini boss is dead and its chest dropped 
+ok   champion fists off: nothing left behind 
+ok   champion fists end: the mini boss is dead and its chest dropped 
+ok   champion fists end: nothing left behind 
+ok   champion fists enter: the mini boss is dead and its chest dropped 
+ok   champion fists enter: nothing left behind 
+ok   champion fists nos: the mini boss is dead and its chest dropped 
+ok   champion fists nos: nothing left behind 
+ok   a mini boss bled to death gets its finisher 
+ok   count 0 off: unlocks saved at the moment he falls 
+ok   count 0 off: the win comes 
+ok   count 0 off: nothing left behind 
+ok   count 0 end: unlocks saved at the moment he falls 
+ok   count 0 end: the win comes 
+ok   count 0 end: nothing left behind 
+ok   count 0 enter: unlocks saved at the moment he falls 
+ok   count 0 enter: the win comes 
+ok   count 0 enter: nothing left behind 
+ok   count 0 nos: unlocks saved at the moment he falls 
+ok   count 0 nos: the win comes 
+ok   count 0 nos: nothing left behind 
+ok   count 1 off: unlocks saved at the moment he falls 
+ok   count 1 off: the win comes 
+ok   count 1 off: nothing left behind 
+ok   count 1 end: unlocks saved at the moment he falls 
+ok   count 1 end: the win comes 
+ok   count 1 end: nothing left behind 
+ok   count 1 enter: unlocks saved at the moment he falls 
+ok   count 1 enter: the win comes 
+ok   count 1 enter: nothing left behind 
+ok   count 1 nos: unlocks saved at the moment he falls 
+ok   count 1 nos: the win comes 
+ok   count 1 nos: nothing left behind 
+ok   count 2 off: unlocks saved at the moment he falls 
+ok   count 2 off: the win comes 
+ok   count 2 off: nothing left behind 
+ok   count 2 end: unlocks saved at the moment he falls 
+ok   count 2 end: the win comes 
+ok   count 2 end: nothing left behind 
+ok   count 2 enter: unlocks saved at the moment he falls 
+ok   count 2 enter: the win comes 
+ok   count 2 enter: nothing left behind 
+ok   count 2 nos: unlocks saved at the moment he falls 
+ok   count 2 nos: the win comes 
+ok   count 2 nos: nothing left behind 
+ok   count 3 off: unlocks saved at the moment he falls 
+ok   count 3 off: the win comes 
+ok   count 3 off: nothing left behind 
+ok   count 3 end: unlocks saved at the moment he falls 
+ok   count 3 end: the win comes 
+ok   count 3 end: nothing left behind 
+ok   count 3 enter: unlocks saved at the moment he falls 
+ok   count 3 enter: the win comes 
+ok   count 3 enter: nothing left behind 
+ok   count 3 nos: unlocks saved at the moment he falls 
+ok   count 3 nos: the win comes 
+ok   count 3 nos: nothing left behind 
+ok   count 4 off: unlocks saved at the moment he falls 
+ok   count 4 off: the win comes 
+ok   count 4 off: nothing left behind 
+ok   count 4 end: unlocks saved at the moment he falls 
+ok   count 4 end: the win comes 
+ok   count 4 end: nothing left behind 
+ok   count 4 enter: unlocks saved at the moment he falls 
+ok   count 4 enter: the win comes 
+ok   count 4 enter: nothing left behind 
+ok   count 4 nos: unlocks saved at the moment he falls 
+ok   count 4 nos: the win comes 
+ok   count 4 nos: nothing left behind 
+ok   count 5 off: unlocks saved at the moment he falls 
+ok   count 5 off: the win comes 
+ok   count 5 off: nothing left behind 
+ok   count 5 end: unlocks saved at the moment he falls 
+ok   count 5 end: the win comes 
+ok   count 5 end: nothing left behind 
+ok   count 5 enter: unlocks saved at the moment he falls 
+ok   count 5 enter: the win comes 
+ok   count 5 enter: nothing left behind 
+ok   count 5 nos: unlocks saved at the moment he falls 
+ok   count 5 nos: the win comes 
+ok   count 5 nos: nothing left behind 
+ok   count fists off: unlocks saved at the moment he falls 
+ok   count fists off: the win comes 
+ok   count fists off: nothing left behind 
+ok   count fists end: unlocks saved at the moment he falls 
+ok   count fists end: the win comes 
+ok   count fists end: nothing left behind 
+ok   count fists enter: unlocks saved at the moment he falls 
+ok   count fists enter: the win comes 
+ok   count fists enter: nothing left behind 
+ok   count fists nos: unlocks saved at the moment he falls 
+ok   count fists nos: the win comes 
+ok   count fists nos: nothing left behind 
+ok   arrows in flight stand aside during the scene 
+ok   and none are doubled after it 
+data {"draws": 0, "D": {"warlord/0/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0}, "warlord/0/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0}, "warlord/0/enter": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0}, "warlord/0/nos": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0}, "warlord/1/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0}, "warlord/1/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0

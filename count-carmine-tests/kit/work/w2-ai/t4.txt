@@ -1,0 +1,7 @@
+ok   phase 1: the ledge jumper takes 2134%/min, at least twice the 658%/min of 1.4.1 
+ok   phase 1: the grounded hero takes 0%/min, under a third of the jumper's 
+ok   phase 2: the ledge jumper takes 3171%/min, at least twice the 868%/min of 1.4.1 
+ok   phase 2: the grounded hero takes 25%/min, under a third of the jumper's 
+ok   phase 3: the ledge jumper takes 3363.32%/min, at least twice the 1442%/min of 1.4.1 
+ok   phase 3: the grounded hero takes 328.8%/min, under a third of the jumper's 
+data {"res": {"1": {"jumper": 2134, "grounded": 0, "live": 658, "ratio": 3.24}, "2": {"jumper": 3171, "grounded": 25, "live": 868, "ratio": 3.65}, "3": {"jumper": 3363.32, "grounded": 328.8, "live": 1442, "ratio": 2.33}}}

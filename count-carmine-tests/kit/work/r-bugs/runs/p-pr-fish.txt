@@ -1,0 +1,19 @@
+ok   choosing the race sets P.fish (and not for a human) 
+ok   fish: 30% faster under water than on land 
+ok   fish on land as fast as a human on land 
+ok   a human is still 25% slower in the water 
+ok   fish with helm: the armour rule still applies (1.3 x 0.85) 
+ok   fish with chest: the armour rule still applies (1.3 x 0.85) 
+ok   fish with legs: the armour rule still applies (1.3 x 0.85) 
+ok   fish with boots: the armour rule still applies (1.3 x 0.85) 
+ok   fish with helm+chest+legs+boots: the armour rule still applies (1.3 x 0.85) 
+ok   fish deals 20% more damage in the water with a real attack (4 difficulties x sword, axe, daggers), humans do not 
+ok   fish: 40 s at the bottom of an uncleared island, head under, no air lost, no harm, still playing 
+ok   a human in the same place loses health after 12 s 
+ok   fish: the dash in water goes 30% farther than on land 
+ok   human: the dash in water is still 25% shorter 
+ok   fish: diving (hold S) is faster than a human (top speed x1.3; the 70 px of water are crossed before it is reached, so at least x1.15 here); swimming up (hold W) is the same 
+ok   a 15 s fight under water as a fish in full armour: no NaN 
+ok   three flooded islands cleared in play unlock the fish race, with the line about the Race tab 
+ok   flooded islands are offered often enough to reach 3 (at least 3 routes in 20 offer one; measured share in data) 
+data {"dash": {"dl": 116.66666666666629, "dw": 151.6666666666663, "dhl": 116.66666666666629, "dhw": 87.5}, "vert": {"vf": {"up": 120.5303531394301, "dn": 193.10866296168558}, "vh": {"up": 120.5303531394301, "dn": 161.77408174789116}}, "tries": 68, "floodShare": 0.2118421052631579}

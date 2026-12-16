@@ -1,0 +1,1 @@
+variants per boss: ground (done), air 100, wall left (px 50), wall right (px -50), ledge (plat)

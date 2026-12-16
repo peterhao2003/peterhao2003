@@ -1,0 +1,3 @@
+sy=hp.y-8-rnd()*40,side=
+=====>
+sy=hp.y-18-rnd()*28,side=

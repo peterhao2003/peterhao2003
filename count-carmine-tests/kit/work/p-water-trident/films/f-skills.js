@@ -1,0 +1,11 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.wf[6]=1;SAVE.wl=[6,0];save();startPlay();cut=null;
+setupStage(5,{s:5,kind:'normal',goal:'clear',th:'sunset',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;P.w=6;stats();P.hp=P.mh;fade=0;
+const calm=()=>{for(const o of enemies){if(o.s!=='stagger')o.s='idle';o.tm=Math.max(o.tm||0,9);o.cd=9;o.hp=Math.max(o.hp,50)}P.st=P.ms};
+PL=[];P.x=160;enemies=[mk('zombie',300,G,{tm:99}),mk('zombie',400,G,{tm:99}),mk('knight',480,G,{tm:99})];P.f=1;FILM.play(.2,calm);FILM.zoom(null);
+press('q');FILM.shoot(1.2,.1,'throw',calm);rel('q');
+enemies=[mk('zombie',P.x+75,G,{tm:99}),mk('zombie',P.x-120,G,{tm:99}),mk('zombie',P.x+220,G,{tm:99})];P.f=1;FILM.play(.2,calm);
+FILM.zoom(P.x-cam,G-70,380);press('g');FILM.play(.03,calm);rel('g');FILM.shoot(.5,.1,'aegis',calm);FILM.play(.3,calm);hurtP(10);FILM.grab('aegis blocks a hit');FILM.play(1.5,calm);P.cds[6]=0;
+FILM.zoom(null);press('g');FILM.shoot(1.3,.16,'held',calm);rel('g');FILM.shoot(.48,.08,'burst',calm);FILM.play(.5,calm);
+P.x=200;enemies=[mk('zombie',330,G,{tm:99}),mk('knight',470,G,{tm:99})];P.f=1;P.y=G-140;P.on=false;P.vy=0;P.acd=0;
+press('r');FILM.shoot(1.1,.1,'tide',calm);rel('r');
+FILM.done(4);

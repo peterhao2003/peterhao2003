@@ -1,0 +1,13 @@
+{'pol': 'jumper', 'T': 120, 'd': 1, 'low': 0, 'bosses': ['warlord', 'archmage', 'golem', 'necro', 'duelist', 'champion']}
+warlord  ph1 dpm  174.8 boss  144.8 hits   3 tch  4 idle 1.005 moves  40 {"cleave": 1, "axe": 1, "slam": 1} {"charge": 7, "axe": 14, "upcut": 9, "cleave": 4, "slam": 6}
+warlord  ph2 dpm  543.3 boss  490.8 hits  10 tch  7 idle 0.702 moves  49 {"slam": 1, "leap": 1, "cleave": 1, "axe": 3, "hook": 1, "upcut": 2, "-": 1} {"charge": 6, "hook": 5, "axe": 7, "upcut": 12, "leap": 5, "floor": 4, "slam": 5, "cleave": 5}
+archmage ph1 dpm  250.5 boss  235.5 hits   7 tch  2 idle 1.102 moves  44 {"bolts": 2, "-": 2, "ray": 1, "circles": 2} {"stars": 14, "bolts": 6, "circles": 6, "blink": 6, "ray": 6, "summon": 6}
+archmage ph2 dpm    471 boss  448.5 hits  11 tch  3 idle 0.775 moves  52 {"floor": 1, "stars": 2, "bolts": 2, "-": 4, "rain": 1, "well": 1} {"rain": 5, "stars": 14, "blink": 4, "bolts": 5, "floor": 5, "well": 4, "ray": 5, "summon": 5, "circles": 5}
+golem    ph1 dpm  457.5 boss    450 hits   9 tch  1 idle 1.297 moves  31 {"boulder": 2, "pillars": 6, "-": 1} {"boulder": 7, "floor": 9, "pillars": 8, "smash": 7}
+golem    ph2 dpm    480 boss    450 hits   9 tch  4 idle 0.916 moves  38 {"flare": 2, "pillars": 2, "roll": 1, "-": 2, "smash": 1, "floor": 1} {"roll": 5, "boulder": 4, "flare": 8, "spikes": 4, "rocks": 5, "pillars": 5, "floor": 4, "smash": 3}
+necro    ph1 dpm  252.3 boss  244.8 hits   8 tch  1 idle 1.102 moves  44 {"skulls": 4, "circles": 1, "-": 3} {"circles": 9, "summon": 9, "skulls": 9, "bolts": 8, "blink": 9}
+necro    ph2 dpm  528.4 boss  528.4 hits  13 tch  0 idle 0.775 moves  55 {"-": 5, "skulls": 3, "blink": 1, "stars": 3, "spikes": 1} {"stars": 18, "blink": 5, "bolts": 4, "circles": 5, "skulls": 5, "cage": 5, "spikes": 4, "summon": 4, "wraiths": 5}
+duelist  ph1 dpm    253 boss    223 hits   5 tch  4 idle 0.702 moves  55 {"circles": 2, "upcut": 2, "dash": 1} {"dash": 8, "circles": 13, "feint": 7, "lunge": 7, "upcut": 15, "combo": 5}
+duelist  ph2 dpm    514 boss  491.5 hits  12 tch  3 idle 0.496 moves  63 {"fan": 3, "vanish": 3, "upcut": 3, "combo": 1, "dash": 1, "-": 1} {"dash": 10, "fan": 7, "circles": 6, "upcut": 10, "feint": 6, "lunge": 6, "combo": 5, "vanish": 8, "riposte": 5}
+champion ph1 dpm  171.8 boss  149.3 hits   3 tch  3 idle 1.182 moves  35 {"slam": 1, "bash": 2} {"bash": 12, "slam": 9, "whirl": 9, "combo": 5}
+champion ph3 dpm    304 boss  296.5 hits   6 tch  1 idle 0.637 moves  46 {"beam": 2, "whirl": 1, "brand": 1, "slam": 1, "leap": 1} {"bash": 5, "beam": 7, "upcut": 8, "floor": 5, "leap": 4, "brand": 6, "whirl": 4, "slam": 4, "combo": 3}

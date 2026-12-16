@@ -1,0 +1,41 @@
+# This list tells git which files to never save.
+# A line starting with # is a note for people.
+
+# macOS system files
+.DS_Store
+._*
+
+# Editor settings
+.vscode/
+.idea/
+*.swp
+
+# Secrets: never commit these
+.env
+.env.*
+*.pem
+*.key
+credentials.json
+settings.local.json
+
+# An older duplicate of the backups, saves, tests and work folders
+/count-carmine-extras/
+
+# Live saves: each person's own progress, rewritten by the game while it runs.
+# Sharing them would let one player's save replace another's.
+# Dated copies (for example 2026-12-16-save1.json) ARE kept.
+/count-carmine-saves/save[1-4].json
+/count-carmine-saves/.written.json
+/count-carmine-saves/old/
+
+# Leftovers from test runs. Running the tests makes them again.
+# Chrome's temporary profile folders:
+prof.*/
+prof/
+# Logs:
+*.log
+# Queue markers of the test tools:
+/count-carmine-tests/kit/.locks/
+# Thousands of test copies of the game page, and screenshots:
+/count-carmine-tests/kit/work/**/*.html
+/count-carmine-tests/kit/work/**/*.png

@@ -1,0 +1,1 @@
+[{"old_text":"w=s==='wind',st=s==='strike',fin=B.kind==='final',","new_text":"w=s==='wind',st=s==='strike',fin=B.kind==='final'&&(w||st),"}]

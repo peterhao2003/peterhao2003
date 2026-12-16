@@ -1,0 +1,14 @@
+[
+{
+"old_text": "function runOver(won){sfx(won?'victory':'defeat');",
+"new_text": "/* rs: no jingle while a scene runs (an execution calls runOver as it starts): the frame loop calls it again when the Defeated screen comes up */\nfunction runOver(won){if(!SCN)sfx(won?'victory':'defeat');"
+},
+{
+"old_text": " sfx(d.tab?(d.tab!==mtab?'ui_tab':'ui_click'):snDeny(d)?'ui_deny':'ui_click')},true);",
+"new_text": " rsClick(d.tab?(d.tab!==mtab?'ui_tab':'ui_click'):snDeny(d)?'ui_deny':'ui_click')},true);"
+},
+{
+"old_text": "$('title').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)sfx('ui_click')},true);",
+"new_text": "$('title').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(b&&!b.disabled)rsClick('ui_click')},true);\n/* rs: a click's own sound (n) waits until the button has acted. When the action played a sound of its own (ui_pick, ui_upgrade, ui_start, ui_deny,\n   the camp opening ...), the plain click is left out, so one click never plays two sounds. sfx is watched for that moment only */\nfunction rsClick(n){const f=sfx;let hit=0;const w=function(a,o){hit=1;return f(a,o)};sfx=w;setTimeout(()=>{if(sfx===w)sfx=f;if(!hit)f(n)},0)}"
+}
+]

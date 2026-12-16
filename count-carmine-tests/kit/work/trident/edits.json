@@ -1,0 +1,206 @@
+[
+{
+"old_text": "vortex burst.\"}];",
+"new_text": "vortex burst.\"},\n {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:\"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident: it goes through every foe on its line, turns at the end of its reach and flies back to your hand, striking again on the way (ready 4 s after a throw). R in the air: Air Smash, and a tide rolls along the ground on the side you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather every trident hit deals 25% more.\"}];"
+},
+{
+"old_text": "const HCD=[24,20,28,24,30,22],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm'];",
+"new_text": "const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];"
+},
+{
+"old_text": "const SKN=['whirl','lunge','slam','rain','step','blades'];",
+"new_text": "const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];"
+},
+{
+"old_text": "const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,wood:3}};",
+"new_text": "const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,wood:3},6:{iron:14,wood:8}};   /* 6: the trident */"
+},
+{
+"old_text": "function cleanForge(){const wf={};for(const k of [1,2,3,4,5])",
+"new_text": "function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6])"
+},
+{
+"old_text": "if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5])",
+"new_text": "if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5,6])"
+},
+{
+"old_text": "cds:[0,0,0,0,0,0]",
+"new_text": "cds:[0,0,0,0,0,0,0]"
+},
+{
+"old_text": "cdt:[0,0,0,0,0,0]",
+"new_text": "cdt:[0,0,0,0,0,0,0]"
+},
+{
+"old_text": "const ACD=4,PLG=[{r:95,m:1.3},{r:80,m:1.4},{r:115,m:1.2},null,{r:75,m:1.5},{r:90,m:1.3}];",
+"new_text": "const ACD=4,PLG=[{r:95,m:1.3},{r:80,m:1.4},{r:115,m:1.2},null,{r:75,m:1.5},{r:90,m:1.3},{r:85,m:1.35}];"
+},
+{
+"old_text": "const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1}];",
+"new_text": "const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-6,y:-26,a:-1.98,s:.7}];"
+},
+{
+"old_text": "const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5]];",
+"new_text": "const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5],[-41,.37]];"
+},
+{
+"old_text": "const shK=()=>(P.w<2||fists())",
+"new_text": "const shK=()=>(P.w<2||P.w===6||fists())"
+},
+{
+"old_text": "thr=SAVE.she==='thr'&&shOwn('thr')&&(P.w<2||fists())",
+"new_text": "thr=SAVE.she==='thr'&&shOwn('thr')&&(P.w<2||P.w===6||fists())"
+},
+{
+"old_text": "Needs the Throwing Shield with sword, spear or bare fists",
+"new_text": "Needs the Throwing Shield with sword, spear, trident or bare fists"
+},
+{
+"old_text": "$('fgl').innerHTML=[1,2,3,4].map(w=>",
+"new_text": "$('fgl').innerHTML=[1,2,3,4,6].map(w=>"
+},
+{
+"old_text": "[0,-59,-15,0,11,-9][FG.w]",
+"new_text": "[0,-59,-15,0,11,-9,-57][FG.w]"
+},
+{
+"old_text": "[[5,57,0],[76,106,0],[32,60,24],[0,0,0],[2,31,-2],[4,65,0]][FG.w]",
+"new_text": "[[5,57,0],[76,106,0],[32,60,24],[0,0,0],[2,31,-2],[4,65,0],[78,106,0]][FG.w]"
+},
+{
+"old_text": "const L=w===1?80:w===4?26",
+"new_text": "const L=w===1||w===6?80:w===4?26"
+},
+{
+"old_text": ":'Grind its edge on the whetstone')",
+"new_text": ":w===6?'Grind its tines on the whetstone':'Grind its edge on the whetstone')"
+},
+{
+"old_text": "[1,2,3,4,5].map(w=>admO",
+"new_text": "[1,2,3,4,5,6].map(w=>admO"
+},
+{
+"old_text": "nF=1+[1,2,3,4,5].filter(forged)",
+"new_text": "nF=1+[1,2,3,4,5,6].filter(forged)"
+},
+{
+"old_text": "she?SH[she].n+(P.w>1&&!fists()?' (needs sword or spear)':''):''",
+"new_text": "she?SH[she].n+(P.w>1&&P.w!==6&&!fists()?' (needs sword, spear or trident)':''):''"
+},
+{
+"old_text": "wf:{1:1,2:1,3:1,4:1,5:1}",
+"new_text": "wf:{1:1,2:1,3:1,4:1,5:1,6:1}"
+},
+{
+"old_text": "c==='wp'&&/^[1-5]$/.test(k)",
+"new_text": "c==='wp'&&/^[1-6]$/.test(k)"
+},
+{
+"old_text": "/* the Throwing Shield (since 1.4.1)",
+"new_text": "/* ---------- the trident (weapon 6, since 1.5.0) ----------\n   Q throws it: it flies straight through every foe on its line (TRD + 2 per Knife Mastery level each), turns at the end of its reach (TRR) or at the\n   island's edge and flies back to the hand, striking each foe again on the way back for TRB of that. It can be thrown again TRQ s after a throw.\n   While it is away E, R, G and Q only say so; walking, jumping, dashing and blocking still work. It always comes back: a new island puts it back in hand at once.\n   G tapped, Tidal Aegis: a bubble for TRA s that blocks every attack (the red ones too: no damage, no stun, no grab, no share of health) and hurts foes\n   that touch it (TRT every TRTI s) and pushes them out. G held, Tidal Burst: the bubble swells for up to TRH s, then bursts in one wave to both sides\n   and upwards, TRBD to TRBD*2 damage within TRBR to TRBR+130.\n   Its Air Smash sends a tide TRTD along the ground on the side you face, TRTW damage to every foe it meets, sweeping them back (mini bosses and the Count are only hurt).\n   In water or heavy weather (wetP, heavyWx) every trident hit deals TRW more: swings, the throw, the bubble, the burst and the tide */\nconst TRQ=4,TRD=14,TRR=380,TRV=720,TRB=.65,TRA=2,TRAR=58,TRT=5,TRTI=.3,TRH=1.2,TRBD=24,TRBR=110,TRTD=360,TRTV=640,TRTW=14,TRW=.25;\nlet trS=0,trTw=0;   /* trS: a trident move other than a swing is striking; trTw: how far the trident's head is turned in a thrust (drawing only) */\nconst trWet=()=>!!(wetP()||heavyWx());\nfunction trMul(k){return(trS||(P.w===6&&(k==='L'||k==='H')&&!(P.dash>0)))&&trWet()?1+TRW:1}\nfunction trHit(o,d,k){trS=1;try{return hurtFoe(o,d,k)}finally{trS=0}}\nconst trGone=()=>!!(P&&(P.trO||P.trW>0));\nconst trR=()=>TRAR*(1+1.1*(P.trSw||0));\n/* the bubble stops a hit; it flashes and says so at most every 0.25 s */\nfunction trWard(){\n if(!P||!(P.trA>0)||P.hurt>0||cut||mode!=='play'||(B&&B.s==='dying'))return false;\n if(!(P.trBk>0)){P.trBk=.25;P.trFl=.25;sfx('tri_aegis_block',{x:P.x});ring(P.x,P.y-30,trR()+14,'#bff8ee');spark(P.x+P.f*trR()*.7,P.y-30,'#e8fffb',8);pops.push({x:P.x,y:P.y-92,t:'Blocked',l:.7,c:'#8ff0dc'})}\n return true}\n/* a foe swept along for l seconds at v (the bubble, the burst, the tide, the undertow): never a mini boss, the Count or a totem */\nfunction trPush(o,v,l){if(!o||o===B||o.mini||o.t==='totem'||o.dead||o.s==='down')return;const L=P.trCar||(P.trCar=[]),c=L.find(q=>q.o===o);if(c){c.v=v;c.l=l}else L.push({o,v,l})}\nfunction trKeys(){trSync();\n if(trGone()){if(D.e>0||D.r>0||D.g>0||D.q>0){tap('e');tap('r');tap('g');tap('q');if(!(P.trPop>0)){P.trPop=.5;pops.push({x:P.x,y:P.y-66,t:'The trident is still flying',l:1.2,c:'#8ff0dc'})}}return}\n if(D.q>0){tap('q');if(!(P.trQ>0)){P.trW=.1;P.trQ=TRQ}}}   /* a short wind-up, then it flies */\nfunction trLoose(){\n const an=aimAng(),x=P.x+P.f*20,y=P.y-34;\n P.trO={x,y,vx:P.f*Math.cos(an)*TRV,vy:Math.sin(an)*TRV,sp:TRV,tr:0,t:0,ret:0,hit:[],rh:[],d:TRD+2*P.sk.kni,hx:[]};P.trF=.24;\n sfx('tri_throw',{x});spark(x,y,'#bff8ee',8);if(fx.length<650)for(let i=0;i<6;i++)fx.push({x,y,vx:P.f*(120+rnd()*200),vy:-60-rnd()*120,l:.4+rnd()*.3,c:'#8ff0dc',s:2+rnd()*2,rd:1})}\nfunction trCatch(q){P.trO=null;if(q)return;sfx('tri_catch',{x:P.x});spark(P.x+P.f*8,P.y-34,'#8ff0dc',10);rings.push({x:P.x+P.f*8,y:P.y-34,l:.2,m:.2,R:26,c:'#bff8ee'})}\nconst trNear=(q,x,y)=>!(q.t==='wraith'&&q.phz)&&Math.abs(q.x-x)<20+10*((q.sc||1)-1)&&Math.abs(cy(q)-y)<30*(q.sc||1);\nfunction trPierce(q,o){sfx('tri_pierce',{x:q.x});spark(q.x,cy(q),'#e8fffb',6);if(fx.length<650)for(let i=0;i<6;i++)fx.push({x:q.x,y:cy(q),vx:sgn(o.ret?P.x-o.x:o.vx)*(80+rnd()*220),vy:-40-rnd()*160,l:.35+rnd()*.3,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2+rnd()*2.5,rd:1})}\n/* the tide of the Air Smash runs TRTD along the ground on the side you face. On a ledge it runs to the ledge's end, spills over,\n   falls to the ground (or the ledge) below and runs on for what is left of its TRTD there */\nconst trFloor=(x,y)=>{let f=G;for(const q of PL)if(!q.dead&&q.y>=y-2&&q.y<f&&x>q.x-8&&x<q.x+q.w+8)f=q.y;return f};\nfunction trEnd(x,y,d,xe){if(y<G-1){const p=PL.find(q=>!q.dead&&Math.abs(q.y-y)<3&&x>q.x-8&&x<q.x+q.w+8);if(p)return d>0?Math.min(xe,p.x+p.w+6):Math.max(xe,p.x-6)}return xe}\nfunction trTide(x,y){trSync();\n const d=P.f,xe=clamp(x+d*TRTD,Math.max(10,GX0+10),WW-10);\n (P.trTd||(P.trTd=[])).push({x:x+d*20,x0:x,x1:trEnd(x,y,d,xe),xe,y,d,hit:[],f:0,vy:0,fall:0,sh:[]});sfx('tri_tide',{x});\n if(fx.length<620)for(let i=0;i<14;i++)fx.push({x:x+d*(10+rnd()*40),y:y-4,vx:d*(80+rnd()*260),vy:-120-rnd()*260,l:.5+rnd()*.4,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2.5+rnd()*3,rd:1})}\nfunction trTideStep(t,dt){\n if(t.f>0){t.f-=dt;return t.f>0}   /* a spent wave sinks away */\n if(t.fall){/* spilling over a ledge's end */\n  t.x+=t.d*TRTV*.45*dt;t.vy+=2400*dt;t.y+=t.vy*dt;const fl=trFloor(t.x,t.y-t.vy*dt);\n  if(t.y>=fl){t.y=fl;t.fall=0;t.x0=t.x;t.x1=trEnd(t.x,t.y,t.d,t.xe);shake=Math.max(shake,5);\n   if(fx.length<630)for(let i=0;i<10;i++)fx.push({x:t.x+(rnd()-.5)*30,y:t.y-3,vx:(rnd()-.5)*240+t.d*80,vy:-100-rnd()*220,l:.4+rnd()*.3,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2+rnd()*2.5,rd:1})}\n  return true}\n t.x+=t.d*TRTV*dt;\n if((t.x-t.x1)*t.d>=0){t.x=t.x1;t.sh.push([t.x0,t.x,t.y]);if(t.y<G-1&&Math.abs(t.xe-t.x)>16){t.fall=1;t.vy=-120}else t.f=.35}\n for(const o of foes())if(!t.hit.includes(o)&&Math.abs(o.x-t.x)<30+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(fy(o)-t.y)<70){t.hit.push(o);if(trHit(o,TRTW,'Q')){stun(o,.5);trPush(o,t.d*TRTV,.16)}}\n if(rnd()<dt*45&&fx.length<650)fx.push({x:t.x,y:t.y-30-rnd()*12,vx:t.d*(60+rnd()*140),vy:-80-rnd()*140,l:.35+rnd()*.3,c:rnd()<.5?'#e8fffb':'#8ff0dc',s:2+rnd()*2.5,rd:1});\n return true}\n/* Tidal Burst: c = how far the bubble swelled, 0 to 1 */\nfunction trBurst(c){\n const R=TRBR+130*c,d=TRBD*(1+c),x=P.x,y=P.y-30;\n P.trA=0;P.trSw=0;P.trBu={x,y:P.y,R,l:.55,m:.55};P.hurt=Math.max(P.hurt,.3);\n shake=Math.max(shake,12+10*c);hst=Math.max(hst,.06);flash=Math.max(flash,.12+.1*c);sfx('tri_aegis_burst',{x,v:.75+.25*c});\n ring(x,y,R,'#4fe0c8');ring(x,y,R*.62,'#e8fffb');if(P.on)blast(x,R*.5,'#4fe0c8',P.y,1);\n if(fx.length<600)for(let i=0;i<26;i++){const a=PI+rnd()*PI,v=200+rnd()*R*2.2;fx.push({x:x+Math.cos(a)*20,y:y+Math.sin(a)*20,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.5+rnd()*.4,c:rnd()<.35?'#e8fffb':'#4fe0c8',s:2.5+rnd()*3,rd:1})}\n for(const o of foes()){const dx=o.x-x,dy=cy(o)-y,ex=(o.sc||1)>1?14*o.sc:0;\n  if(Math.abs(dx)<R+ex&&dy<R*.45+20&&-dy<R*.9&&trHit(o,d,'Q')){stun(o,.6);trPush(o,(dx===0?P.f:sgn(dx))*720,.16)}}}\n/* G: the bubble forms as the trident is raised; G held past that, the bubble swells until G is let go */\nfunction trSkill(dt){trSync();\n if(!P.hk){if(!P.did&&P.e>=.12){P.did=1;P.trA=TRA;sfx('tri_aegis_up',{x:P.x});ring(P.x,P.y-30,TRAR+20,'#8ff0dc');ring(P.x,P.y-30,TRAR*.6,'#e8fffb');spark(P.x,P.y-30,'#bff8ee',16)}\n  if(!P.on&&P.e<.3)P.vy=Math.min(P.vy,120);\n  if(P.e>=.3)skEnd(.3)}\n else{P.ht+=dt;const c=Math.min(1,P.ht/TRH);P.trSw=c;P.hf=1-c;P.trA=Math.max(P.trA,.3);if(!P.on)P.vy=Math.min(P.vy,60);\n  if(!K.g||P.ht>=TRH){trBurst(c);heldEnd()}}}\n/* the bubble's touch: every foe inside it is hurt once every TRTI s and pushed out */\nfunction trAegis(){\n const R=trR(),x=P.x,y=P.y-30;\n for(const o of foes()){const b=touchBox(o),dx=o.x-x,ex=Math.max(0,Math.abs(dx)-b.x),ey=y<b.y0?b.y0-y:y>b.y1?y-b.y1:0;\n  if(Math.hypot(ex,ey)>R)continue;\n  trPush(o,(dx===0?P.f:sgn(dx))*420,.1);\n  if((o.trB||0)>P.trAt)continue;o.trB=P.trAt+TRTI;\n  if(trHit(o,TRT,'X')){sfx('tri_aegis_hit',{x:o.x});spark(o.x-sgn(dx)*10,cy(o),'#bff8ee',6)}}}\n/* the trident's swings: each move has its own reach; the twirl sweeps both sides, the fork reaches up, the plunge pins */\nfunction trStrike(k){\n const vs=(P.air?SWGA[6]:SWG[6])[k],v=vs[(P.shc&&k==='L'&&P.sv>2?2:P.sv)%vs.length],t=v.t,a=WP[6][k],hy=P.y-26,col=k==='L'?WP[6].lc:WP[6].hc;\n let d=a.d;const r=a.r*(1+.15*bm('reach'));if(t==='fork')d*=1.3;else if(t==='twirl')d*=.85;\n sfx(t==='twirl'?'tri_twirl':t==='fork'?'tri_fork':k==='H'?'tri_heavy':'tri_thrust',{x:P.x});\n foes().forEach(o=>{const dd=(o.x-P.x)*P.f,big=(o.sc||1)>1,ex=big?12*(o.sc-1):0,ey=big?20:0,dy=cy(o)-hy;\n  const hit=t==='twirl'?Math.abs(dd)<r*.75+ex&&Math.abs(dy)<(P.air?85:60)+ey\n   :t==='fork'?dd>-15&&dd<r*.85+20+ex&&dy<55+ey&&-dy<125+ey\n   :t==='pin'&&v.air?Math.abs(dd)<r*.6+ex&&dy>-40-ey&&dy<140+ey\n   :dd>-15&&dd<r+20+ex&&dy<(P.air?90:55)+ey&&-dy<55+ey;\n  if(!hit||!hurtFoe(o,d,k))return;\n  if(t==='pin'){stun(o,1.2);if(o.s==='stagger')pops.push({x:o.x,y:cy(o)-44,t:'Pinned!',l:.8,c:'#8ff0dc'})}\n  else if(t==='surge'){stun(o,.45);trPush(o,P.f*620,.15)}\n  else if(t==='twirl')trPush(o,(o.x<P.x?-1:1)*300,.08);\n  else if(t==='fork')stun(o,.35)});\n /* water flies off the tines */\n if(fx.length<650){const n=k==='H'?10:5;for(let i=0;i<n;i++){const sd=t==='twirl'?(i%2?1:-1):P.f;fx.push({x:P.x+sd*(30+rnd()*r*.6),y:P.y-30+(rnd()-.5)*44-(t==='fork'?30:0),vx:sd*(100+rnd()*200),vy:-60-rnd()*160,l:.3+rnd()*.3,c:rnd()<.4?'#e8fffb':col,s:2+rnd()*2.5,rd:1})}}\n if(t==='pin'&&P.on){const x=clamp(P.x+P.f*74,10,WW-10);shake=Math.max(shake,11);hst=Math.max(hst,.05);ring(x,P.y-4,80,'#4fe0c8');ring(x,P.y-4,46,'#e8fffb');debris(x,P.y,th.dirt[0],10);cracks.push({x,y:P.y,l:2.5});\n  if(fx.length<650)for(let i=0;i<12;i++)fx.push({x:x+(rnd()-.5)*30,y:P.y-4,vx:(rnd()-.5)*260,vy:-160-rnd()*260,l:.45+rnd()*.35,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2.5+rnd()*3,rd:1})}\n if(t==='surge'){shake=Math.max(shake,9);ring(P.x+P.f*60,P.y-30,70,'#4fe0c8')}}\n/* everything the trident has under way stops, and it is back in hand: on a new island, and when the hero walks off to the next one */\n/* a new island (gs is new) puts everything back first: checked before any trident move starts, so a move begun on an island's first tick is kept */\nconst trSync=()=>{if(P.trGs!==gs)trHome()};\nfunction trHome(){P.trGs=gs;P.trCar=[];P.trTd=[];P.trBu=null;P.trA=0;P.trSw=0;P.trW=0;if(P.trO)trCatch(1)}\n/* every tick: the throw's wind-up and flight, the bubble, the swept foes, the tides */\nfunction trStep(dt){\n trSync();\n for(const k of ['trQ','trBk','trFl','trF','trPop'])if(P[k]>0)P[k]-=dt;\n if(P.trBu&&(P.trBu.l-=dt)<=0)P.trBu=null;\n if(P.trA>0){P.trAt=(P.trAt||0)+dt;trAegis();if(!(P.sk0==='aegis'&&P.hk)&&(P.trA-=dt)<=0){P.trA=0;ring(P.x,P.y-30,TRAR,'#8ff0dc');spark(P.x,P.y-30,'#bff8ee',10)}}\n if(P.trW>0&&(P.trW-=dt)<=0){P.trW=0;trLoose()}\n const o=P.trO;\n if(o){o.t+=dt;\n  if(o.t>4)trCatch(1);   /* failsafe: it never stays away */\n  else if(!o.ret){o.x+=o.vx*dt;o.y+=o.vy*dt;o.tr+=o.sp*dt;\n   for(const q of foes())if(!o.hit.includes(q)&&trNear(q,o.x,o.y)){o.hit.push(q);if(trHit(q,o.d,'K'))trPierce(q,o)}\n   if(o.tr>=TRR||o.x<Math.max(12,GX0+12)||o.x>WW-12||o.y>G-4||o.y<(CUR.tall?-1400:-30)){o.ret=1;sfx('tri_return',{x:o.x});rings.push({x:o.x,y:o.y,l:.22,m:.22,R:30,c:'#8ff0dc'});spark(o.x,o.y,'#e8fffb',6)}}\n  else{const dx=P.x-o.x,dy=(P.y-34)-o.y,d=Math.hypot(dx,dy)||1,s=Math.min(d,o.sp*1.2*dt);o.x+=dx/d*s;o.y+=dy/d*s;\n   for(const q of foes())if(!o.rh.includes(q)&&trNear(q,o.x,o.y)){o.rh.push(q);if(trHit(q,o.d*TRB,'K'))trPierce(q,o)}\n   if(Math.hypot(P.x-o.x,P.y-34-o.y)<30)trCatch()}\n  if(P.trO)for(let i=tk60(o,dt);i>0;i--){o.hx.push(o.x,o.y);if(o.hx.length>16)o.hx.splice(0,2)}}\n if(P.trCar&&P.trCar.length)P.trCar=P.trCar.filter(c=>{const q=c.o;if(q.dead||q.s==='down'||!enemies.includes(q))return false;q.x=clamp(q.x+c.v*dt,20,WW-20);return(c.l-=dt)>0});\n if(P.trTd&&P.trTd.length)P.trTd=P.trTd.filter(t=>trTideStep(t,dt))}\n/* the HUD's weapon bar: a mark by the trident while the tide bonus is on */\nfunction trHudW(cw,x0){const i=cw.indexOf(6);if(i<0||!trWet())return;const x=x0+i*38+17,t='Tide +'+Math.round(TRW*100)+'%';\n g.font='bold 8px '+FB;g.textAlign='center';g.lineWidth=2.5;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x,H-42);g.fillStyle=P.w===6?'#8ff0dc':'#5fa89c';g.fillText(t,x,H-42);g.textAlign='left'}\n/* the Throwing Shield (since 1.4.1)"
+},
+{
+"old_text": "function hurtFoe(o,a,k){",
+"new_text": "function hurtFoe(o,a,k){a*=trMul(k);   /* the trident's tide bonus */"
+},
+{
+"old_text": "function hurtP(d,pc,iv){",
+"new_text": "function hurtP(d,pc,iv){\n if(trWard())return;   /* the trident's Tidal Aegis blocks every hit */"
+},
+{
+"old_text": "if(!unb&&P.blk){P.st-=cost*sm();",
+"new_text": "if(trWard())return 3;   /* the Tidal Aegis: no damage, no stamina, no guard break, no grab */\n if(!unb&&P.blk){P.st-=cost*sm();"
+},
+{
+"old_text": "function strike(k){",
+"new_text": "function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own moves; its shield moves are the spear's */"
+},
+{
+"old_text": "function plungeLand(){",
+"new_text": "function plungeLand(){if(P.w===6)trTide(P.x,P.y);   /* the trident's Air Smash sends a tide */"
+},
+{
+"old_text": "if(D.e>0||D.r>0||D.g>0||D.q>0)autoFace();",
+"new_text": "if(D.e>0||D.r>0||D.g>0||D.q>0)autoFace();\n  if(P.w===6)trKeys();   /* Q throws the trident; while it flies E, R, G and Q only say so */"
+},
+{
+"old_text": "else if(s==='skyshot'){",
+"new_text": "else if(s==='aegis')trSkill(dt);   /* the trident: Tidal Aegis, held Tidal Burst */\n   else if(s==='skyshot'){"
+},
+{
+"old_text": "/* daggers: homing sheath and a failsafe so none is ever lost */",
+"new_text": "trStep(dt);   /* the trident: its throw, bubble, burst and tides */\n  /* daggers: homing sheath and a failsafe so none is ever lost */"
+},
+{
+"old_text": "function weapon2(x,y,ang,w,off,cnt,en){",
+"new_text": "/* the trident: a butt spike, a dark sea-wood shaft with cord wrapping, a bronze socket with a sea-glass bead, a crescent crossbar and three barbed tines.\n   In a thrust the head turns (trTw), so the side tines swing past each other */\nconst trSY=()=>{const c=Math.cos(trTw);return Math.abs(c)<.16?(c<0?-.16:.16):c};\nfunction trDrawW(){\n const sy=trSY(),ink='#1c2a32';g.strokeStyle=ink;g.lineWidth=.8;\n g.fillStyle=steel(-3,3);g.beginPath();g.moveTo(-13,-2.6);g.lineTo(-25,0);g.lineTo(-13,2.6);g.closePath();g.fill();g.stroke();\n g.fillStyle=lg(0,-3,0,3,'#f0d080','#a87a28');rr(-15,-3.1,3.4,6.2,1);g.fill();g.stroke();\n g.fillStyle=lg(0,-2.2,0,2.2,'#5a7a7c','#2c4048','#18242a');g.fillRect(-11.6,-2.1,80,4.2);\n /* cord wound round the grip and below the head */\n g.fillStyle='#cdb67c';g.fillRect(-3,-2.5,25,5);g.fillRect(57,-2.4,9,4.8);g.strokeStyle='#7a5a2a';g.lineWidth=1;g.beginPath();\n for(let x=-2;x<21;x+=3){g.moveTo(x,-2.5);g.lineTo(x+2.3,2.5)}for(let x=58;x<65;x+=3){g.moveTo(x,-2.4);g.lineTo(x+2.3,2.4)}g.stroke();\n g.fillStyle='#f0d080';g.fillRect(-3,-2.5,1.4,5);g.fillRect(20.6,-2.5,1.4,5);\n /* bronze socket with a sea-glass bead */\n g.fillStyle=lg(0,-4.4,0,4.4,'#f6dc8c','#b8862e','#6a4a14');g.beginPath();g.moveTo(67,-2.6);g.lineTo(75,-4.4);g.lineTo(78.4,0);g.lineTo(75,4.4);g.lineTo(67,2.6);g.closePath();g.fill();g.strokeStyle='#4a3008';g.lineWidth=.8;g.stroke();\n g.fillStyle='#4fe0c8';circ(72,0,1.8);g.fill();g.fillStyle='#e8fffb';circ(71.5,-.6,.6);g.fill();\n g.save();g.translate(77,0);g.scale(1,sy);g.strokeStyle=ink;g.lineWidth=.8;\n /* the crossbar, a crescent that carries the side tines */\n g.fillStyle=steel(-14,14);g.beginPath();g.moveTo(0,-2.6);g.quadraticCurveTo(2.4,-10.4,6.6,-13.6);g.lineTo(9.6,-12);g.quadraticCurveTo(5.4,-6.4,5.2,0);g.quadraticCurveTo(5.4,6.4,9.6,12);g.lineTo(6.6,13.6);g.quadraticCurveTo(2.4,10.4,0,2.6);g.closePath();g.fill();g.stroke();\n /* the side tines curve in a little at their points, each with a barb on the inside */\n for(const s of [-1,1]){g.fillStyle=steel(s*7,s*14);g.beginPath();g.moveTo(6.6,s*13.6);g.quadraticCurveTo(16,s*13.4,23.6,s*11);g.lineTo(29.4,s*8.4);g.lineTo(22.6,s*8.2);g.lineTo(21,s*5.8);g.lineTo(19.2,s*9.2);g.quadraticCurveTo(13,s*10.4,9.6,s*12);g.closePath();g.fill();g.stroke()}\n /* the centre tine: an arrowhead with two barbs */\n g.fillStyle=steel(-6,6);g.beginPath();g.moveTo(4,-2);g.lineTo(21,-2);g.lineTo(19.6,-5.8);g.lineTo(31.6,0);g.lineTo(19.6,5.8);g.lineTo(21,2);g.lineTo(4,2);g.closePath();g.fill();g.stroke();\n g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=.9;g.beginPath();g.moveTo(6,0);g.lineTo(29,0);g.moveTo(9,-11.6);g.quadraticCurveTo(16,-12.2,23,-10.2);g.moveTo(9,11.6);g.quadraticCurveTo(16,12.2,23,10.2);g.stroke();\n g.restore()}\n/* enhanced at a forge it glows gold at every stage, brighter and wider with each one */\nfunction trEnhB(st,k,gr,bz){if(bz)for(const x of [84,100])halo(x,0,22,'#ffd24a',bz);bladeAura(76,109,9,'#ffd24a',k*.85,gr);halo(92,0,18*gr,'#ffb820',.45*k);halo(4,0,10*gr,'#ffd24a',.35*k)}\nfunction trEnhF(st,k,gr,mk,u,u2,al){\n const sy=trSY();g.save();g.translate(77,0);g.scale(1,sy);g.strokeStyle='#ffe27a';g.lineWidth=1.3;g.beginPath();g.moveTo(5,0);g.lineTo(30,0);for(const s of [-1,1]){g.moveTo(8,s*12.4);g.quadraticCurveTo(16,s*12.6,28,s*8.8)}g.stroke();\n g.strokeStyle='#fff6d0';g.lineWidth=.6;g.stroke();for(const y of [-8.6,0,8.6])halo(30,y,(6+2*Math.sin(T*8+y))*gr,'#ffd24a',.9*k);g.restore();\n /* the cord's rings and the bead burn gold; runes light up along the shaft */\n g.fillStyle='#ffe27a';g.fillRect(-3,-2.5,1.4,5);g.fillRect(20.6,-2.5,1.4,5);halo(72,0,8*gr,'#ffd24a',.9*k);\n g.strokeStyle='#ffe27a';g.lineWidth=1.1;for(let i=0;i<4;i++){const x=28+i*7,a=.35+.65*Math.max(0,Math.sin(T*5-i*.9));g.globalAlpha=al*a*k;g.beginPath();g.moveTo(x-1.4,-1.6);g.lineTo(x+1.2,0);g.lineTo(x-1.4,1.6);g.stroke()}g.globalAlpha=al;\n if(st>2)halo(-10+96*u,0,8,'#ffffff',.7*(1-u)*k);if(st>4)halo(-10+96*u2,0,9,'#fff0b0',.8*(1-u2));if(st>2)motes(78,108,'#ffe58a',Math.round(5*mk),k)}\nfunction weapon2(x,y,ang,w,off,cnt,en){"
+},
+{
+"old_text": " else{ /* great axe",
+"new_text": " else if(w===6)trDrawW();\n else{ /* great axe"
+},
+{
+"old_text": "else if(w===5){if(bz)for(const x of [16,36,56])",
+"new_text": "else if(w===6)trEnhB(st,k,gr,bz);\n else if(w===5){if(bz)for(const x of [16,36,56])"
+},
+{
+"old_text": "else if(w===5){g.strokeStyle='#ff2d55';g.lineWidth=1.8;",
+"new_text": "else if(w===6)trEnhF(st,k,gr,mk,u,u2,al);\n else if(w===5){g.strokeStyle='#ff2d55';g.lineWidth=1.8;"
+},
+{
+"old_text": "function swingPose(){",
+"new_text": "/* the trident's own moves (tr: drawn by trPose). On the ground, light: a thrust whose head turns as it drives home, a twirl round the hand that sweeps\n   both sides, a rising fork; heavy: a two-handed plunge that pins the foe, an undertow sweep from low behind. In the air: thrusts angled down, the twirl,\n   and a two-handed stab straight down. With a shield it bashes and braces like the spear */\nSWG[6]={L:[{t:'tthr',tr:1,an:-.05,pull:-12,push:34,lg:6},{t:'twirl',tr:1,lg:2},{t:'fork',tr:1,hop:7,lg:7}],H:[{t:'pin',tr:1,lg:11},{t:'surge',tr:1,lg:9}]};\nSWGA[6]={L:[{t:'tthr',tr:1,an:.6,pull:-10,push:32,lg:3},{t:'twirl',tr:1,lg:2},{t:'tthr',tr:1,an:.95,pull:-12,push:36,lg:4}],H:[{t:'pin',tr:1,air:1,lg:6}]};\nSWS[6]=SWS[1];\nfunction trPose(o,v,p,hp,q,r,wd){\n const t=v.t,E=ease(q),R=eOut(r),w0=p<hp;o.tr=1;\n if(t==='tthr'){o.ang=v.an+o.j*.04;o.off=w0?lerp(0,v.pull,wd):(q<1?lerp(v.pull,v.push,E):lerp(v.push,0,R));o.tw=w0?0:E*PI}\n else if(t==='twirl'){/* gripped at the middle of the shaft, it turns one and a quarter times round the hand */\n  const a1=-.9+TAU*1.25;o.ang=w0?lerp(-.3,-.9,wd):(q<1?-.9+E*TAU*1.25:lerp(a1,TAU-.3,R));o.off=w0?lerp(0,-44,wd):(q<1?-44:lerp(-44,0,R));\n  o.aa=w0?lerp(.14,.5,wd):(q<1?.5:lerp(.5,.14,R));o.lean=0;o.a0=-.9;o.a1=a1}\n else if(t==='fork'){o.ang=w0?lerp(-.3,.55,wd):(q<1?lerp(.55,-1.15,E):lerp(-1.15,-.3,R));o.off=w0?lerp(0,-8,wd):(q<1?lerp(-8,30,E):lerp(30,0,R));o.lean=w0?.06*wd:-.1*(1-R);o.a0=.55;o.a1=-1.15}\n else if(t==='pin'){const a0=v.air?-1.25:-2.05,a1=v.air?1.3:1,h=r<.45?0:eOut((r-.45)/.55);\n  o.ang=w0?lerp(-.3,a0,wd):(q<1?lerp(a0,a1,E):lerp(a1,-.3,h));o.off=w0?lerp(0,-8,wd):(q<1?lerp(-8,22,E):lerp(22,0,h));o.two=-15;\n  o.lean=w0?-.08*wd:(q<1?.3*E:.3*(1-h));if(!v.air)o.dy=w0?-7*wd:(q<1?-7*(1-E):0);o.a0=a0;o.a1=a1}\n else{/* surge: from low behind, up and over in front */\n  o.ang=w0?lerp(-.3,1.7,wd):(q<1?lerp(1.7,-1.05,E):lerp(-1.05,-.3,R));o.off=w0?-6*wd:(q<1?lerp(-6,18,E):lerp(18,0,R));o.two=-14;o.lean=w0?-.1*wd:.22*(1-R);o.a0=1.7;o.a1=-1.05}}\n/* poses outside a swing: raising the bubble, holding it as it swells, the strike after the burst, the Air Smash, the throw */\nfunction trPoseK(k0,sp){\n if(k0==='aegis'){if(P.hk){const c=P.trSw||0;return{ang:-1.5+Math.sin(T*40)*.03*c,off:2-5*c,lean:-.06,st:1}}const u=eOut(clamp(P.e/.12,0,1));return{ang:lerp(-.3,-1.45,u),off:6*u,lean:-.04*u,st:1}}\n if(k0==='plunge'){const h0=clamp(P.e/.09,0,1);return{ang:P.did?1.3:(P.e<.09?lerp(-.3,-1.55,h0):1.45),off:P.did?16:(P.e<.09?-8*h0:14)}}\n if(k0||sp)return null;\n if(P.trW>0){const u=1-P.trW/.1;return{ang:lerp(-.3,-.75,eOut(u)),off:-14*u,lean:-.1*u}}\n if(P.trF>0){const u=1-P.trF/.24;return{ang:lerp(-.05,-.3,u*u),off:lerp(16,0,eOut(u)),lean:.14*(1-u)}}\n if(P.trBu&&P.trBu.l>P.trBu.m-.3){const u=(P.trBu.m-P.trBu.l)/.3;return{ang:lerp(-1.5,1.15,eOut(clamp(u*2.5,0,1))),off:10*(1-u),lean:.2*(1-u),st:1}}\n return null}\n/* where the back hand holds the shaft, as a distance along it from the front hand (0: one hand) */\nfunction trTwo(sp,k0){return sp?sp.two||0:(k0==='aegis'||k0==='plunge'?-14:0)}\n/* the trails of the trident's moves: water follows the tines */\nfunction trTrail(sp,px,py,hX,hY,ca,sa,ang){\n const t=sp.t,c=sp.col,th=.3+.1*Math.abs(sp.j),al=g.globalAlpha;\n if(t==='tthr'){thrustFx(hX,hY,ca,sa,118+(P.act==='H'?14:0),c,P.aid);\n  /* two strands of water wind round the thrust */\n  g.lineWidth=1.6;g.lineCap='round';for(const s of [0,PI]){g.strokeStyle=s?'#e8fffb':c;g.beginPath();for(let i=0;i<=12;i++){const u=i/12,L=30+u*96,w=Math.sin(u*9+sp.q*6+s)*7*(1-u*.4);g.lineTo(hX+ca*L-sa*w,hY+sa*L+ca*w)}g.globalAlpha=al*.8;g.stroke()}g.globalAlpha=al}\n else if(t==='twirl'){const cur=sp.q<1?ang:sp.a1,sw=Math.min(2.6,cur-sp.a0);\n  crescent(px,py,64,cur-sw,cur,c,1,th);g.globalAlpha=al*.75;crescent(px,py,58,cur-sw+PI,cur+PI,'#bff8ee',1,.26);g.globalAlpha=al*.5;crescent(px,py,50,cur-sw*.8,cur,'#ffffff',1,.12);g.globalAlpha=al}\n else{const cur=sp.q<1?ang:sp.a1,d=sgn(sp.a1-sp.a0),as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8),R=t==='fork'?92:104;\n  crescent(px,py,R,as,cur,c,1,th);g.globalAlpha=al*.55;crescent(px,py,R*.82,as+d*.3,cur,'#e8fffb',1,.16);\n  /* drops shed along the arc */\n  g.fillStyle='#bff8ee';for(let i=0;i<6;i++){const u=hsh(P.aid,30+i),a=lerp(as,cur,u),rr0=R*(1.02+.1*hsh(P.aid,40+i))+sp.r*14;g.globalAlpha=al*(1-sp.r)*.9;circ(px+Math.cos(a)*rr0,py+Math.sin(a)*rr0,1.6+hsh(P.aid,50+i)*1.4);g.fill()}\n  g.globalAlpha=al}}\nfunction swingPose(){"
+},
+{
+"old_text": "else{const big=v.big?1.3:1;",
+"new_text": "else if(v.tr)trPose(o,v,p,hp,q,r,wd);\n  else{const big=v.big?1.3:1;"
+},
+{
+"old_text": "/* at the forge: a carving knife",
+"new_text": "if(w===6&&!FG){const z=trPoseK(k0,sp);trTw=sp&&sp.tw||0;if(z){ang=z.ang;off=z.off;lean+=z.lean||0;if(z.st!==undefined)st=z.st}}   /* the trident's skill, Air Smash and throw poses */\n  /* at the forge: a carving knife"
+},
+{
+"old_text": "aa=clamp(ang,-2.8,1.8)*.7+.35",
+"new_text": "aa=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35"
+},
+{
+"old_text": "else if(shFront)arm2(-3.9,bsy,shX-1.5,shY+1.5,sleeve,sleeve2);",
+"new_text": "else if(shFront)arm2(-3.9,bsy,shX-1.5,shY+1.5,sleeve,sleeve2);\n  else if(w===6&&trTwo(sp,k0))arm2(-3.9,bsy,hX+ca*trTwo(sp,k0),hY+sa*trTwo(sp,k0),sleeve,sleeve2);   /* both hands on the trident's shaft */"
+},
+{
+"old_text": "if(sto&&!sto.hip)stowW(ow,sto);",
+"new_text": "if(sto&&!sto.hip&&!(ow===6&&trGone()))stowW(ow,sto);"
+},
+{
+"old_text": "else if(dw>0){const sc=lerp(1,sw0.s,dw)",
+"new_text": "else if(w===6&&trGone()){}   /* the trident is flying: an empty hand */\n  else if(dw>0){const sc=lerp(1,sw0.s,dw)"
+},
+{
+"old_text": "L=(w===1?100:w===4?30",
+"new_text": "L=(w===1||w===6?100:w===4?30"
+},
+{
+"old_text": "const L=w===1?104:w===4?(P.fst?5:30)",
+"new_text": "const L=w===1||w===6?104:w===4?(P.fst?5:30)"
+},
+{
+"old_text": "else thrustFx(hX,hY,ca,sa,(w===1?100",
+"new_text": "else if(sp.tr)trTrail(sp,px,py,hX,hY,ca,sa,ang);\n    else thrustFx(hX,hY,ca,sa,(w===1?100"
+},
+{
+"old_text": "function drawKnife(k){",
+"new_text": "/* the trident in the world: the flying trident and its wake, the Tidal Aegis bubble, the burst, the tides */\n/* a wave with a curling crest, d = the way it runs, h = its height, a = how solid it is */\nfunction trCurl(x,y,d,h,a){\n const al=g.globalAlpha;g.globalAlpha=al*a;\n g.fillStyle=lg(0,y-h*1.1,0,y,'#d8fff8','#3cc8b4','#167a8a');g.beginPath();g.moveTo(x-d*h*1.7,y);g.quadraticCurveTo(x-d*h*.7,y-h*.2,x-d*h*.25,y-h*.85);\n g.quadraticCurveTo(x+d*h*.2,y-h*1.18,x+d*h*.62,y-h*.78);g.quadraticCurveTo(x+d*h*.3,y-h*.8,x+d*h*.2,y-h*.52);g.quadraticCurveTo(x+d*h*.32,y-h*.16,x+d*h*.66,y);g.closePath();g.fill();\n g.strokeStyle='#ffffff';g.lineWidth=2;g.lineCap='round';g.beginPath();g.moveTo(x-d*h*.45,y-h*.72);g.quadraticCurveTo(x+d*h*.12,y-h*1.14,x+d*h*.6,y-h*.78);g.stroke();\n g.fillStyle='#ffffff';for(let i=0;i<4;i++){const u=hsh(i,(x|0)%97);circ(x+d*h*(.62-u*.3)+Math.sin(T*20+i)*1.5,y-h*(.8+.25*u),1.2+u*1.4);g.fill()}\n g.globalAlpha=al}\nfunction trDraw(){\n if(!P||P.trGs!==gs||FG)return;trTw=0;\n if(cut){if(P.trO||P.trW>0||P.trA>0||P.trBu||(P.trTd&&P.trTd.length))trHome();return}   /* walking to the next island: no flight or wave is left hanging in the air */\n for(const t of P.trTd||[]){const a=t.f>0?t.f/.35:1,h=34+8*Math.sin(T*9);\n  /* the sheet of water it leaves behind */\n  for(const [x0,x1,y] of t.fall||t.f>0?t.sh:t.sh.concat([[t.x0,t.x,t.y]])){const xa=Math.min(x0,x1),xb=Math.max(x0,x1);if(xb-xa>2){g.globalAlpha=.42*a;g.fillStyle=lg(x0,0,x1,0,'rgba(79,224,200,0)','rgba(79,224,200,.9)');g.fillRect(xa,y-4,xb-xa,5);g.globalAlpha=1}}\n  if(t.fall){/* a curtain of water pouring off the ledge */g.globalAlpha=.75;g.strokeStyle='#bff8ee';g.lineWidth=7;g.lineCap='round';const s=t.sh[t.sh.length-1];g.beginPath();g.moveTo(s[1],s[2]-6);g.quadraticCurveTo(t.x-t.d*6,s[2]-4,t.x,t.y-10);g.stroke();g.globalAlpha=1;halo(t.x,t.y-12,30,'#4fe0c8',.5);continue}\n  halo(t.x,t.y-h*.5,h*1.2,'#4fe0c8',.45*a);trCurl(t.x,t.y,t.d,h*(t.f>0?.4+.6*a:1),a)}\n const o=P.trO;\n if(o){const an=o.ret?Math.atan2(o.y-(P.y-34),o.x-P.x):Math.atan2(o.vy,o.vx),h=o.hx;\n  if(h.length>=4){g.lineCap='round';for(let i=2;i<h.length;i+=2){const u=i/h.length;g.globalAlpha=u*.65;g.strokeStyle=i>=h.length-4?'#e8fffb':'#4fe0c8';g.lineWidth=1+6*u;g.beginPath();g.moveTo(h[i-2],h[i-1]);g.lineTo(h[i],h[i+1]);g.stroke()}g.globalAlpha=1}\n  halo(o.x,o.y,32,'#4fe0c8',.55);weapon2(o.x-Math.cos(an)*46,o.y-Math.sin(an)*46,an,6,0,2,(P.en&&P.en[6])|0);halo(o.x+Math.cos(an)*60,o.y+Math.sin(an)*60,14,'#e8fffb',.8)}\n if(P.trA>0||P.trSw>0){const R0=trR(),x=P.x,y=P.y-30,fi=P.sk0==='aegis'&&!P.hk?clamp((P.e-.06)/.12,0,1):1,fo=P.trSw>0?1:clamp(P.trA/.35,0,1),a=Math.min(fi,fo);\n  if(a>0){const R=R0*(.55+.45*fi)+Math.sin(T*7)*1.5,c=P.trSw||0;g.globalAlpha=a;\n   g.fillStyle=radg(x,y,R*.3,R,'rgba(79,224,200,0)','rgba(79,224,200,'+(.12+.12*c).toFixed(2)+')','rgba(170,250,236,'+(.45+.2*c).toFixed(2)+')');circ(x,y,R);g.fill();\n   g.lineWidth=2.2+3*c;g.strokeStyle='rgba(200,255,246,.85)';g.stroke();\n   g.lineCap='round';g.lineWidth=1.4;g.strokeStyle='rgba(255,255,255,.8)';g.beginPath();g.arc(x,y,R*.8,PI*1.12+Math.sin(T*2)*.1,PI*1.42);g.stroke();\n   g.lineWidth=1.1;g.strokeStyle='rgba(143,240,220,.6)';for(let i=0;i<3;i++){const b=T*(1.4+i*.5)+i*2.1;g.beginPath();g.arc(x,y,R*(.5+.15*i),b,b+1.1);g.stroke()}\n   g.strokeStyle='rgba(143,240,220,.5)';g.lineWidth=1.5;g.beginPath();g.ellipse(x,P.y,R*.8,R*.13,0,0,TAU);g.stroke();\n   if(c>0){halo(x,y,R*1.15,'#4fe0c8',.3+.4*c);g.fillStyle='#e8fffb';for(let i=0;i<8;i++){const u=(T*1.7+i/8)%1,b=i*.79+T*2.2,d=R*(1.45-.45*u);g.globalAlpha=a*u;circ(x+Math.cos(b)*d,y+Math.sin(b)*d,1.4+u);g.fill()}g.globalAlpha=a}\n   if(P.trFl>0){halo(x,y,R*1.3,'#bff8ee',Math.min(1,P.trFl*3));g.strokeStyle='#ffffff';g.lineWidth=3;circ(x,y,R+2);g.stroke()}\n   g.globalAlpha=1}}\n const b=P.trBu;\n if(b){const u=1-b.l/b.m,e=1-(1-u)*(1-u),a=1-u,R=b.R*(.3+.7*e),x=b.x,y=b.y;\n  /* a dome of water thrown out and up, and a wave rolling out on each side */\n  g.globalAlpha=a*.6;g.fillStyle=radg(x,y,R*.45,R,'rgba(79,224,200,0)','rgba(79,224,200,.28)','rgba(220,255,250,.7)');g.beginPath();g.ellipse(x,y,R,R*.9,0,PI,TAU);g.closePath();g.fill();\n  g.globalAlpha=a;g.strokeStyle='#e8fffb';g.lineWidth=4*a+1;g.beginPath();g.ellipse(x,y,R,R*.9,0,PI,TAU);g.stroke();g.strokeStyle='#4fe0c8';g.lineWidth=2.5*a+.6;g.beginPath();g.ellipse(x,y,R*.8,R*.72,0,PI,TAU);g.stroke();g.globalAlpha=1;\n  for(const d of [-1,1])trCurl(x+d*R,y,d,26+34*a,a)}\n trTw=0}\nfunction drawKnife(k){"
+},
+{
+"old_text": "knives.forEach(drawKnife);",
+"new_text": "knives.forEach(drawKnife);trDraw();"
+},
+{
+"old_text": "if(P.w===4){lbl('Daggers '+P.dg+'/2',57);",
+"new_text": "if(P.w===6){lbl(trGone()?'Trident flying':'Trident (Q)',57);hbar(84,49,160,8,trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1),'#bff8ee','#2fb8a8')}\n else if(P.w===4){lbl('Daggers '+P.dg+'/2',57);"
+},
+{
+"old_text": "/* materials for the forge */",
+"new_text": "trHudW(cw,x0);   /* the trident's tide bonus */\n   /* materials for the forge */"
+}
+]

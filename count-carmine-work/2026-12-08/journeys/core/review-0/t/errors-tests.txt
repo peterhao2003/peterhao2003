@@ -1,0 +1,2 @@
+ok   every weapon (0-5) and race climbs, mantles, looks and balances without an error 
+ok   leave, journey and arrival through the frame loop for every weapon 

@@ -1,0 +1,58 @@
+ok   0 warlord: no sound repeats more than 4 times 
+ok   0 archmage: no sound repeats more than 4 times 
+ok   0 golem: no sound repeats more than 4 times 
+ok   0 necro: no sound repeats more than 4 times 
+ok   0 duelist: no sound repeats more than 4 times 
+ok   0 champion: no sound repeats more than 4 times 
+ok   0 count: no sound repeats more than 4 times 
+FAIL 1 warlord: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 archmage: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 golem: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 necro: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 duelist: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 champion: no sound repeats more than 4 times {"many": ["fin_spear_jabx12"]}
+FAIL 1 count: no sound repeats more than 4 times {"many": ["fin_spear_jabx9"]}
+ok   2 warlord: no sound repeats more than 4 times 
+ok   2 archmage: no sound repeats more than 4 times 
+ok   2 golem: no sound repeats more than 4 times 
+ok   2 necro: no sound repeats more than 4 times 
+ok   2 duelist: no sound repeats more than 4 times 
+ok   2 champion: no sound repeats more than 4 times 
+ok   2 count: no sound repeats more than 4 times 
+ok   3 warlord: no sound repeats more than 4 times 
+ok   3 archmage: no sound repeats more than 4 times 
+ok   3 golem: no sound repeats more than 4 times 
+ok   3 necro: no sound repeats more than 4 times 
+ok   3 duelist: no sound repeats more than 4 times 
+ok   3 champion: no sound repeats more than 4 times 
+FAIL 3 count: no sound repeats more than 4 times {"many": ["fin_bow_markx6", "fin_bow_loosex8", "fin_bow_hitx6"]}
+FAIL 4 warlord: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 archmage: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 golem: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 necro: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 duelist: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 champion: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+FAIL 4 count: no sound repeats more than 4 times {"many": ["fin_dag_blinkx8", "fin_dag_stabx8"]}
+ok   5 warlord: no sound repeats more than 4 times 
+ok   5 archmage: no sound repeats more than 4 times 
+ok   5 golem: no sound repeats more than 4 times 
+ok   5 necro: no sound repeats more than 4 times 
+ok   5 duelist: no sound repeats more than 4 times 
+ok   5 champion: no sound repeats more than 4 times 
+ok   5 count: no sound repeats more than 4 times 
+ok   6 warlord: no sound repeats more than 4 times 
+ok   6 archmage: no sound repeats more than 4 times 
+ok   6 golem: no sound repeats more than 4 times 
+ok   6 necro: no sound repeats more than 4 times 
+ok   6 duelist: no sound repeats more than 4 times 
+ok   6 champion: no sound repeats more than 4 times 
+ok   6 count: no sound repeats more than 4 times 
+ok   fists warlord: no sound repeats more than 4 times 
+ok   fists archmage: no sound repeats more than 4 times 
+ok   fists golem: no sound repeats more than 4 times 
+ok   fists necro: no sound repeats more than 4 times 
+ok   fists duelist: no sound repeats more than 4 times 
+ok   fists champion: no sound repeats more than 4 times 
+ok   fists count: no sound repeats more than 4 times 
+ok   every sound the finishers play has a recipe 
+data {"per": {"0 warlord": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 archmage": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 golem": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 necro": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 duelist": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 champion": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "0 count": "fin_start fin_slash fin_slash fin_slash fin_slash fin_still fin_apart fin_end", "1 warlord": "fin_start fin_spear_ready fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_charge fin_spear_pierce fin_spear_answer fin_spear_rip fin_spear_plant fin_boss_fall fin_end", "1 archmage": "fin_start fin_spear_ready fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_charge fin_spear_pierce fin_spear_answer fin_spear_rip fin_spear_plant fin_boss_fall fin_end", "1 golem": "fin_start fin_spear_ready fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_spear_jab fin_

@@ -1,0 +1,78 @@
+[
+ {
+  "old_text": "The goblin race comes back by itself at 50 goblins defeated, so removing it also sets that count back to 49",
+  "new_text": "The goblin race comes back by itself at 50 goblins defeated and the fish race at 3 floods survived, so removing one also sets its count back to 49 or 2"
+ },
+ {
+  "old_text": "if(k==='goblin')SAVE.gk=Math.min(SAVE.gk|0,49)}}",
+  "new_text": "if(k==='goblin')SAVE.gk=Math.min(SAVE.gk|0,49);if(k==='fish')SAVE.fiN=Math.min(SAVE.fiN|0,2)}}"
+ },
+ {
+  "old_text": ".adoff{opacity:.55}",
+  "new_text": ".adoff{opacity:.55}\n/* boon and skill chips: the stepper sits on the right of the name and the state line */\n.adc.pab{align-items:center}\n.pab .tx{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:.4em;align-items:center}\n.pab .tx>b,.pab .tx>small{grid-column:1}\n#tab-admin .pab .tx>.bt{grid-column:2;grid-row:1/span 2;margin:0}\n#adl button,#adl h3,#adl .adh{scroll-margin-top:2.6em}\n/* the sticky result line spans the whole panel, so rows scrolled under it do not show beside it (.info stops at 74ch) */\n#ad-msg{max-width:none}\n/* a picker's level stepper with its word: kept together, on the right */\n.palv{display:inline-flex;align-items:center;gap:.3em;margin-left:auto;color:var(--m-mut)}"
+ },
+ {
+  "old_text": "n>=b.max?'Fully stacked':n?'x'+n+' of '+b.max:'Not held',adStep('lv:bo:'+k,b.n,n,0,b.max,ro,'copies of '),n?'adu':'adx',b.d)",
+  "new_text": "n>=b.max?'Fully stacked':n?'Held':'Not held',adStep('lv:bo:'+k,b.n,n,0,b.max,ro,'copies of '),(n?'adu':'adx')+' pab',b.d)"
+ },
+ {
+  "old_text": "adStep('lv:sk:'+s.k,s.n,l,0,10,ro,'the level of '),l?'adu':'adx',s.d)",
+  "new_text": "adStep('lv:sk:'+s.k,s.n,l,0,10,ro,'the level of '),(l?'adu':'adx')+' pab',s.d)"
+ },
+ {
+  "old_text": "tag:k=>k==='0'?'Every hero has it':'Weapon'",
+  "new_text": "tag:()=>''"
+ },
+ {
+  "old_text": "tag:()=>'Shield, level 1 to 5'",
+  "new_text": "tag:()=>''"
+ },
+ {
+  "old_text": "tag:k=>AR[k].slot+', level 0 to '+ARUP",
+  "new_text": "tag:k=>AR[k].slot"
+ },
+ {
+  "old_text": "tag:()=>'Perk, level 1 to 5'",
+  "new_text": "tag:()=>''"
+ },
+ {
+  "old_text": "tag:()=>'Relic'",
+  "new_text": "tag:()=>''"
+ },
+ {
+  "old_text": "tag:k=>k==='human'?'Every hero has it':'Race'",
+  "new_text": "tag:()=>''"
+ },
+ {
+  "old_text": "'Boons, skills and skill points belong to a run: start or continue one, then open the camp again.'",
+  "new_text": "'Greyed out: boons, skills and skill points belong to a run. Start or continue one, then open the camp again.'"
+ },
+ {
+  "old_text": "+(ro?'<p class=\"info\">Greyed out: there is no run on the title screen. Start or continue a run to change them.</p>':'')",
+  "new_text": ""
+ },
+ {
+  "old_text": "   /* a sync is under way: go after it */   /* a sync is under way: go after it */",
+  "new_text": "   /* a sync is under way: go after it */"
+ },
+ {
+  "old_text": "adGive(t,q);adFix();adNorm();save();return D.own(q)?nm+' is owned now.':",
+  "new_text": "adGive(t,q);adFix();adNorm();save();return D.own(q)?nm+' is owned now'+(D.uh&&D.use(q)?' and '+D.uh+'.':'.'):"
+ },
+ {
+  "old_text": "D.uh?', '+use.length+' of '+cap+' '+D.uh:', current: '+ids.filter(k=>D.use(k)).map(D.n).join(''))+'</span></p>",
+  "new_text": "D.uh?', '+use.length+' of '+cap+' '+D.uh:', current: '+ids.filter(k=>D.use(k)).map(D.n).join(''))+(D.lv?', level '+D.lv[0]+' to '+D.lv[1]:'')+'</span></p>"
+ },
+ {
+  "old_text": "adBt('own:'+t+':'+k,o?'&#10003; Owned':'Own'",
+  "new_text": "adBt('own:'+t+':'+k,o?(D.keep&&D.keep(k)?'&#10003; Always owned':'&#10003; Owned'):'Own'"
+ },
+ {
+  "old_text": "return nm+' removed'+(u?' and taken off.':'.')}",
+  "new_text": "return nm+' removed'+(u?(t==='rc'?': you are '+RC.human.n+' again.':t==='wp'?' and put away.':' and taken off.'):'.')}"
+ },
+ {
+  "old_text": "+(D.lv?adStep('lv:'+t+':'+k,nm,o?D.gl(k):D.lv[0],D.lv[0],D.lv[1],!o,'the level of '):'');",
+  "new_text": "+(D.lv?'<span class=\"palv\">Level '+adStep('lv:'+t+':'+k,nm,o?D.gl(k):D.lv[0],D.lv[0],D.lv[1],!o,'the level of ')+'</span>':'');"
+ }
+]

@@ -1,0 +1,12 @@
+cd /private/tmp/claude-501/-Users-grasstouch/8b175d70-cd6f-41ce-a8a2-155a1ae45c2f/scratchpad/KIT/work/r-jn
+./fl.sh lava-v "window.JK='lava';window.JT='volcano';window.JW=1;window.JR='goblin';window.JN=12;"
+./fl.sh lava-c "window.JK='lava';window.JT='crimson';window.JW=3;window.JR='human';window.JAR=1;window.JN=12;"
+./fl.sh lava-s "window.JK='lava';window.JT='sunset';window.JW=2;window.JR='fish';window.JN=12;"
+./fl.sh ferry-h "window.JK='jcFerry';window.JT='highsky';window.JW=2;window.JR='wolfkin';window.JN=12;"
+./fl.sh ferry-m "window.JK='jcFerry';window.JT='meadow';window.JW=6;window.JR='sylph';window.JAR=1;window.JN=12;"
+./fl.sh ferry-o "window.JK='jcFerry';window.JT='moon';window.JW=4;window.JR='vampire';window.JN=12;"
+./fl.sh gate-w "window.JK='jcGate';window.JT='volcano';window.JG='mini';window.JM='warlord';window.JW=0;window.JR='fish';window.JN=12;"
+./fl.sh gate-d "window.JK='jcGate';window.JT='moon';window.JG='mini';window.JM='duelist';window.JW=3;window.JR='goblin';window.JAR=1;window.JN=12;"
+./fl.sh rest-m "window.JK='jcRest';window.JT='meadow';window.JG='rest';window.JW=1;window.JR='human';window.JN=12;"
+./fl.sh rest-n "window.JK='jcRest';window.JT='night';window.JG='rest';window.JW=3;window.JR='vampire';window.JAR=1;window.JN=12;"
+./fl.sh rest-s "window.JK='jcRest';window.JT='snow';window.JG='rest';window.JW=4;window.JR='sylph';window.JN=12;"

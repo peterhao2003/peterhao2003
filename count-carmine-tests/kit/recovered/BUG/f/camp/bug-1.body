@@ -1,0 +1,10 @@
+ /* Perk and shield upgrades in the camp spend run skill points on a level that is kept forever (save()), but the run checkpoint
+    still holds the old skill points: reload the page with the camp open and Continue gives the points back while the level stays */
+ const reload=()=>{readSave(1);cleanSave();readRun(1);resumeRun();cut=null};
+ fresh();SAVE.perks=['fast'];SAVE.pl={fast:1};SAVE.shs={std:1};SAVE.she='std';save();startPlay();cut=null;
+ clearIsle();P.sp=20;saveRun();const sp0=RUN.p.sp;
+ openMenu('inv');menuAct({pu:'fast'},'');menuAct({shu:'std'},'');const spAfter=P.sp,lvP=SAVE.pl.fast,lvS=SAVE.shs.std;
+ /* the page is reloaded here, with the camp still open */
+ reload();
+ out.data={sp0,spAfter,lvP,lvS,spReloaded:P.sp,lvPReloaded:SAVE.pl.fast,lvSReloaded:SAVE.shs.std};
+ rec('after a reload the perk and shield upgrades are still paid for (no skill points come back)',P.sp===spAfter&&SAVE.pl.fast===2&&SAVE.shs.std===2,out.data);

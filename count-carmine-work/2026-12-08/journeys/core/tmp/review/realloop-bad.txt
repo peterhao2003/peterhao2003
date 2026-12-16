@@ -1,0 +1,2 @@
+ok   bad scene: the game clock keeps running 3-10 s after the leave started 
+ok   bad scene: the hero got to the next island 

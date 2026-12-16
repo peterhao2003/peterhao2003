@@ -1,0 +1,22 @@
+[
+{
+"old_text": " Object.assign(s,{k:'exe',o,c,here:()=>cnt?B===o:enemies.includes(o),over:",
+"new_text": " Object.assign(s,{k:'exe',o,c,here:()=>cnt?B===o:enemies.includes(o)||!!o.dead,   /* a mini boss slain in the very tick the hero fell is no longer in enemies: over() still ends the scene in the defeat */\n  over:"
+},
+{
+"old_text": "lt.forEach(f=>f());\n if(mode!=='play')return;",
+"new_text": "lt.forEach(f=>f());\n if(mode!=='play'||SCN)return;   /* a scene that began during this tick holds the goal, the hazards and the exit too, as it holds everything else */"
+},
+{
+"old_text": "s.card=jnCardTxt();d.start(s);cut=s;sfx('jn_start')}",
+"new_text": "s.card=jnCardTxt();try{d.start(s)}catch(e){scErr=String(e&&e.stack||e);startCut('arrive');return}   /* a journey that fails to start: the plain hop in */\n cut=s;sfx('jn_start')}"
+},
+{
+"old_text": "s.u=clamp(s.t/s.dur,0,1);if(d.step)d.step(s,dt);",
+"new_text": "s.u=clamp(s.t/s.dur,0,1);try{if(d.step)d.step(s,dt)}catch(e){scErr=String(e&&e.stack||e);s.t=s.dur}   /* an error ends the trip (scErr, as for scenes) */\n "
+},
+{
+"old_text": "const s=cut,d=JN[s.jn];g.save();d.draw(s);g.restore();",
+"new_text": "const s=cut,d=JN[s.jn];g.save();try{d.draw(s)}catch(e){scErr=String(e&&e.stack||e);s.t=Math.max(s.t,s.dur)}g.restore();"
+}
+]

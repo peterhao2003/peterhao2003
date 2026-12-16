@@ -1,0 +1,50 @@
+ok   the unlocked panel draws the new buttons 
+ok   locked: every admin action, old and new (196), is refused, changes nothing and plays ui_deny 
+ok   the unlock check is the same one as before (same fingerprint test, same salt) 
+ok   a wrong password is refused and the box is emptied 
+ok   Give all boons: every boon at its most copies (3), with ui_click 
+ok   Max stats: all six skills at level 10, the cap, and the stats follow at once 
+ok   Give all boons again: says so, still a click 
+ok   a skill cannot go past 10 (refused with ui_deny) 
+ok   +50 skill points (and into the checkpoint) 
+ok   +50 iron and wood 
+ok   Unlock everything owns every weapon this save knows, shield, armor, perk, relic 
+ok   Max all upgrades: perks and shields 5, armor 3 
+ok   Unlock all races 
+ok   the save is still valid after the quick actions 
+ok   on the title screen boons, skills and skill points are refused with a note 
+ok   on the title screen those buttons are greyed out, under a note 
+ok   teleport from the title screen starts a run on that island 
+ok   each picker owns and un-owns (weapons, shields, armor, perks, relics, races) 
+ok   the sword and the human race cannot be removed 
+ok   perk level steps 1..5 and stops at both ends with ui_deny 
+ok   shield level 1..5, armor level 0..3 
+ok   a level of something not owned is refused 
+ok   boon copies 0..3, removable down to none 
+ok   a boon takes effect at once (Tailwind: +12% speed) 
+ok   Hearty Meal through the panel heals what it adds, like taking it 
+ok   two perks in use at most; un-owning one in use takes it off 
+ok   leggings give a third relic slot; taking them off drops the third relic 
+ok   un-owning Iron Heart in use takes it off and its +40 health goes at once 
+ok   one shield carried; switching works; un-owning the carried one leaves none carried 
+ok   un-owning worn armor takes it off 
+ok   two weapons carried at most, never fewer than one 
+ok   the weapon in hand: not taken mid attack; un-owned, the hand switches to what is left 
+ok   choosing a race works at once; un-owning the current race goes back to Human 
+ok   removing the Goblin race sets the goblin count to 49, so it does not come straight back 
+ok   the save is valid after all that 
+ok   1500 random admin buttons: the save stays valid and the hero in step with it 
+ok   saved and read back, the save is the same 
+ok   a save code made after removals loads back the same unlocks and levels 
+ok   in a fight: boons and skills from the panel are in the checkpoint, back after quit and continue 
+ok   on a cleared island too 
+ok   a waiting boon offer drops boons made full here, and goes when all are full (so the way on never waits on a full boon) 
+ok   a made-up boon and weapon are listed by themselves 
+ok   the made-up boon works and survives quit and continue 
+ok   a weapon the save code does not know yet is refused, not half given 
+ok   once the save knows it, the made-up weapon is owned, carried and removed 
+ok   a click works through the camp, keeps keyboard focus on that button and shows the line 
+ok   owned shows green and pressed 
+ok   each chip shows its full description on hover 
+ok   a refusal shows in its own colour 
+data {"buttons": 196}

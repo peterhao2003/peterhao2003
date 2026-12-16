@@ -1,0 +1,19 @@
+ok   fish race removed stays removed after a merge; its count drops to 2; back to Human 
+ok   a lower flood count is kept as it is 
+ok   the fish race is listed and can be owned again 
+ok   the trident is listed by itself and survives cleanSave and a save code 
+ok   the trident removed while it flies: the hand goes to the sword and the throw ends cleanly 
+ok   the throwing shield removed while it flies: it comes back and nothing breaks 
+ok   900 random buttons on the title screen: the save stays valid and the next run starts in step with it 
+ok   every race chosen mid fight works for a second of play; removing the vampire mid heal stops it; quit and continue keeps the race 
+ok   island 0: Give all boons and Max stats, then quit and continue: still there 
+ok   island 22: Give all boons and Max stats, then quit and continue: still there 
+ok   every admin button shows a line (a change or why not) 
+ok   owning a first shield says it is carried too; a second one is only owned 
+ok   a click deep in the list keeps the scroll place 
+ok   nothing in the admin tab sticks out of the panel 
+ok   a focused button is scrolled clear of the sticky line 
+ok   picker headings say what the steppers count 
+ok   the sticky result line spans the whole list 
+ok   picker steppers say Level, boon and skill steppers do not 
+data {"fishLine": "Osteichthyes removed: you are Human again."}

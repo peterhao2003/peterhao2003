@@ -1,0 +1,1 @@
+data {"steps11": "68/68", "last11": "win", "steps22": "68/68", "last22": "win", "sndDefeat": 0, "errs": [], "frames": 56119, "ok": 532}

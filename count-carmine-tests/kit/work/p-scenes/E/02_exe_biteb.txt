@@ -1,0 +1,5 @@
+const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0};let hp={x:hx,y:hy},tp=0,gt=0,rt=0;
+ const neck=()=>({x:hp.x+td*1.6,y:hp.y-42}),
+=====>
+const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0};let hp={x:h0,y:hy},tp=0,gt=0,rt=0;
+ const neck=()=>({x:hp.x-td*3,y:hp.y-44}),

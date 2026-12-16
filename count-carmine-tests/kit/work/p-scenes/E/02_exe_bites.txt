@@ -1,0 +1,5 @@
+ return{d:4.8,beats,ko,kx,
+=====>
+ /* his bow about his feet and his lean towards the neck about his chest */
+ const lean=()=>{g.translate(B.x,B.y+34);g.rotate(B.f*st.bow);g.translate(-B.x,-(B.y+34));g.translate(B.x,B.y-20);g.rotate(B.f*st.lean);g.translate(-B.x,-(B.y-20))};
+ return{d:4.8,beats,ko,kx,

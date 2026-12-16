@@ -1,0 +1,3 @@
+if(SCN.t-rt>.45){rt=SCN.t;ring(B.x,B.y-20,70+50*u,'#ff2846');halo(B.x,B.y-20,40,'#ff2846',.8)}
+=====>
+if(SCN.t-rt>.45){rt=SCN.t;ring(B.x-td*6,B.y-22,40+24*u,'#ff2846')}

@@ -1,0 +1,35 @@
+{
+  "v": 1,
+  "save": {
+    "perks": [],
+    "relics": [],
+    "eq": [],
+    "pe": [],
+    "pl": {},
+    "shs": {},
+    "she": "",
+    "races": [],
+    "race": "human",
+    "tier": 0,
+    "tsel": 0,
+    "dsel": 0,
+    "best": 0,
+    "t": 1796714010857,
+    "ar": {},
+    "aw": [],
+    "al": {},
+    "tl": 1,
+    "wf": {},
+    "wl": [
+      0
+    ],
+    "mat": {
+      "iron": 0,
+      "wood": 4
+    },
+    "gk": 0
+  },
+  "run": null,
+  "rt": 0,
+  "seal": "b9d853b9e128cf744e08c02338bfd303c0a522896feabea80974b12e95208086"
+}

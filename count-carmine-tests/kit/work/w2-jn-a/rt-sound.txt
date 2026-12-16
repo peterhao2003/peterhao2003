@@ -1,0 +1,4 @@
+ok   every recipe renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (34 recipes) 
+ok   30 loud sounds stacked through the master limiter stay below 0.95 (no clipping) 
+jn_storm_crack            1.45   0.86  0.03    -17.4       6195
+jn_storm_thunder_near     2.54   0.52  0.14    -19.7        412

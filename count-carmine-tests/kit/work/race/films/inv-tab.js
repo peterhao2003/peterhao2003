@@ -1,0 +1,1 @@
+window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.races=['fish'];SAVE.race='fish';SAVE.ar={helm:1,chest:1,legs:1,boots:1};SAVE.aw=['helm','chest','legs','boots'];save();startPlay();cut=null;setupStage(5);cut=null;enemies=[];stats();clearStage();newRace='fish';openMenu('inv');

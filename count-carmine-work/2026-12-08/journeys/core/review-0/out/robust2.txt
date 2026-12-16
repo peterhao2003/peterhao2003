@@ -1,0 +1,7 @@
+FAIL scene gy_throws: no exception escapes frame(), the hero reaches the next island {"thrown": "gy boom", "cut": "journey", "jt": 0, "wv": 6, "w0": 6, "jerr": 0, "thrown2": null, "cut2": null, "wv2": 7}
+FAIL scene seg_null: no exception escapes frame(), the hero reaches the next island {"thrown": "Cannot read properties of null (reading 'd')", "cut": "journey", "jt": 0, "wv": 6, "w0": 6, "jerr": 0, "thrown2": null, "cut2": null, "wv2": 7}
+FAIL scene path_throws_at_end: no exception escapes frame(), the hero reaches the next island {"thrown": "path boom", "cut": "journey", "jt": 0, "wv": 6, "w0": 6, "jerr": 0, "thrown2": null, "cut2": null, "wv2": 7}
+FAIL scene gy_uses_cache: no exception escapes frame(), the hero reaches the next island {"thrown": "Cannot read properties of undefined (reading '4')", "cut": "journey", "jt": 0, "wv": 6, "w0": 6, "jerr": 0, "thrown2": null, "cut2": null, "wv2": 7}
+FAIL after a scene throws inside nested save+clip, the main canvas is not left clipped {"corner": [49, 81, 75, 255], "mid": [148, 106, 195, 255], "wv": 7, "w0": 6, "cut": false}
+ok   leaving from a ledge at the right edge: hops down, walks on the ground, never past WW+10 
+FAIL touch: a tap on the canvas (or a pad button) can skip the journey {"kindAfterTap": "journey", "t0": 1.0000000000000713, "padEnter": false, "pad": "a,d,w,s,c,e,r,f,q,x,g,v,i,tab"}

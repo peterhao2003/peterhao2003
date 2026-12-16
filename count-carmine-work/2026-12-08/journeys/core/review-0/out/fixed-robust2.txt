@@ -1,0 +1,7 @@
+ok   scene gy_throws: no exception escapes frame(), the hero reaches the next island 
+ok   scene seg_null: no exception escapes frame(), the hero reaches the next island 
+ok   scene path_throws_at_end: no exception escapes frame(), the hero reaches the next island 
+ok   scene gy_uses_cache: no exception escapes frame(), the hero reaches the next island 
+ok   after a scene throws inside nested save+clip, the main canvas is not left clipped 
+ok   leaving from a ledge at the right edge: hops down, walks on the ground, never past WW+10 
+ok   touch: a tap on the canvas (or a pad button) can skip the journey 

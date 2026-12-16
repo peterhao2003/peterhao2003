@@ -1,0 +1,34 @@
+[
+ {
+  "old_text": "jnDef('jaClimb',{pick:(f,t)=>t.goal==='rest'?0:t.goal==='climb'?60:",
+  "new_text": "/* (r-jn) 1e6: a climb island always gets the climb (jnPick is weighted), unless the trip before was a climb */\njnDef('jaClimb',{pick:(f,t)=>t.goal==='rest'?0:t.goal==='climb'?1e6:"
+ },
+ {
+  "old_text": "jnDef('jcRest',{pick:(f,t)=>t.goal==='rest'?60:0,",
+  "new_text": "/* (r-jn) 1e6: a rest stop always gets the walk down to the fire (jnPick is weighted), unless the trip before was one */\njnDef('jcRest',{pick:(f,t)=>t.goal==='rest'?1e6:0,"
+ },
+ {
+  "old_text": "function jbBlend(a,b,u){",
+  "new_text": "/* (r-jn) the spear, the trident and the axe held low (cave walk .45, graveyard .6, kneeling 1.05) dug into the floor: rjWcap(pz) caps\n   the weapon angle for them; rjCvC() is the cave's pose table for them and the sword\n   and rapier (kneeling, each strike comes down only as far as the\n   torch head, not into the rock) */\nfunction rjWk(){return P.w===1||P.w===6?.15:P.w===2?.2:0}\nfunction rjWcap(pz){const k=rjWk();return k&&pz.ang>k?Object.assign({},pz,{ang:k}):pz}\nlet rjCP=null,rjCPw=-1;\nfunction rjCvC(){const k=rjWk(),C=JBCP;if(!k&&P.w!==0&&P.w!==5)return C;if(rjCPw!==P.w){rjCPw=P.w;\n rjCP={kneel:Object.assign({},C.kneel,{ang:-.2}),torch:k?Object.assign({},C.torch,{ang:k}):C.torch,reach:C.reach,low:k?Object.assign({},C.low,{ang:k-.25}):C.low,look:C.look}}return rjCP}\nfunction jbBlend(a,b,u){"
+ },
+ {
+  "old_text": "function jbCvPose(t,ph){const C=JBCP,",
+  "new_text": "function jbCvPose(t,ph){const C=rjCvC(),"
+ },
+ {
+  "old_text": "return[Object.assign({},C.kneel,{ang:1.05-1.35*up}),'kneel']",
+  "new_text": "return[Object.assign({},C.kneel,{ang:C===JBCP?1.05-1.35*up:C.kneel.ang-1.35*up}),'kneel'+Math.round(up*4)]"
+ },
+ {
+  "old_text": "const pz=jbGPose(t,s.wt),hp=",
+  "new_text": "const pz=rjWcap(jbGPose(t,s.wt)),hp="
+ },
+ {
+  "old_text": "const lo=P.w===1||P.w===6?.15:.9",
+  "new_text": "const lo=P.w===1||P.w===2||P.w===6?.15:.9"
+ },
+ {
+  "old_text": "if(x0>-60){g.fillStyle=lg(x0-60,0,x0,0,",
+  "new_text": "if(x1<W+60){g.fillStyle=lg(x1,0,x1+60,0,hexA(mix(th0.sky[2],'#ffffff',.4),A),hexA('#ffffff',0));g.fillRect(x1,-20,60,H+40)}   /* (r-jn) a soft trailing edge */\n   if(x0>-60){g.fillStyle=lg(x0-60,0,x0,0,"
+ }
+]

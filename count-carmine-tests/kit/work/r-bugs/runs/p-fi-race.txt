@@ -1,0 +1,41 @@
+ok   RC has the fish race, shown as Osteichthyes 
+ok   its card states the three water rules with the owner's numbers 
+ok   its lock text says how to unlock it 
+ok   the other races are unchanged and fish comes last 
+ok   P.fish is true for the fish race only 
+ok   the flag is cleared again when another race is chosen 
+ok   on land the fish race changes no number (water rules belong to the water feature) 
+ok   choosing it on the Race tab (island cleared, like every race) sets the flag 
+ok   a new save starts with no flooded islands counted 
+ok   a cleared island without a flood does not count 
+ok   a rest stop does not count 
+ok   a cleared flooded island counts once 
+ok   the hero is told how far along the unlock is 
+ok   clearing the same island twice does not count twice 
+ok   the count is saved for good at once 
+ok   a flooded island cleared in play counts (second) 
+ok   the locked card shows the progress (2 so far) 
+ok   the third flooded island unlocks the race 
+ok   the unlock is announced like the other races 
+ok   later flooded islands keep counting without a second unlock 
+ok   once owned, the card has a Choose button and no lock text 
+ok   resuming a cleared flooded island does not count it again 
+ok   an old save (no fiN) loads unchanged, fiN defaults to 0 
+ok   a save with the fish race chosen loads with it 
+ok   a broken fiN is made safe (0..999, whole) 
+ok   race fish without owning it falls back to human 
+ok   cleanSave keeps fish and drops unknown races 
+ok   mergeSave keeps the union of races and the larger count 
+ok   mergeSave never lowers the count 
+ok   a merged count of 3 or more brings the race 
+ok   mergeSave shrugs off junk 
+ok   a save code round trip keeps the fish race, the choice and the count 
+ok   ...and it is written to storage 
+ok   the admin's "Unlock all races" includes fish 
+ok   the admin can unlock fish alone 
+ok   the fish race has its own camp picture 
+ok   the Equipped-now strip shows the race and its picture 
+ok   the fish hero draws in every outfit, weapon and pose 
+ok   ...and in an attack 
+ok   under water the fins spread a little, and fold back on land 
+ok   a fish hero fights like any other (a light attack lands) 

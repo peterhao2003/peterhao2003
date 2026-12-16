@@ -1,0 +1,5 @@
+ok   phase 1 reached the middle of a journey 
+ok   a run is there to Continue after the reload 
+ok   Continue puts the hero back on the island that was left, cleared, exit open, boon kept 
+ok   materials are not counted twice (taken when sailing on, and again after Continue) 
+data {"p1": {"wv": 4, "kind": "journey", "jt": 3.0000000000000155, "mat0": {"iron": 0, "wood": 0}, "matNow": {"iron": 3, "wood": 2}, "savedMat": {"iron": 3, "wood": 2}, "run": {"s": 3, "st": "b", "mt": 0, "bf": {"ids": ["shock", "might", "yank"], "done": "shock"}, "bo": {"shock": 1}}, "bo0": "{}", "bo1": "{\"shock\":1}", "sp0": 4, "sp": 4, "matsLeft": 0}, "err1": null, "after": {"wv": 4, "cleared": true, "exit": true, "boff": "shock", "bo": "{\"shock\":1}", "mats": 0, "mode": "play", "cut": null}, "mat": {"before_leave": {"iron": 0, "wood": 0}, "after_leave": {"iron": 3, "wood": 2}, "after_reload": {"iron": 3, "wood": 2}, "after_pickup": {"iron": 3, "wood": 2}}}

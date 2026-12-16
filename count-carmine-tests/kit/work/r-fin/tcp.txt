@@ -1,0 +1,55 @@
+ok   dag1 warlord off: no scene with scenes off 
+ok   dag1 warlord enter@0.3: scene started and ended 
+ok   dag1 warlord enter@0.3: same outcome as scenes off 
+ok   dag1 warlord enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@0.3: hero inside the world, on a floor 
+ok   dag1 warlord enter@0.3: hero pose stayed inside the world 
+ok   dag1 warlord enter@0.3: the boss is not left hidden 
+ok   dag1 warlord enter@0.3: both daggers back 
+ok   dag1 warlord enter@0.3: no E prompt during the scene 
+ok   dag1 warlord enter@1.6: scene started and ended 
+ok   dag1 warlord enter@1.6: same outcome as scenes off 
+ok   dag1 warlord enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 warlord enter@1.6: hero inside the world, on a floor 
+ok   dag1 warlord enter@1.6: hero pose stayed inside the world 
+ok   dag1 warlord enter@1.6: the boss is not left hidden 
+ok   dag1 warlord enter@1.6: both daggers back 
+ok   dag1 warlord enter@1.6: no E prompt during the scene 
+ok   dag1 golem off: no scene with scenes off 
+ok   dag1 golem enter@0.3: scene started and ended 
+ok   dag1 golem enter@0.3: same outcome as scenes off 
+ok   dag1 golem enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@0.3: hero inside the world, on a floor 
+ok   dag1 golem enter@0.3: hero pose stayed inside the world 
+ok   dag1 golem enter@0.3: the boss is not left hidden 
+ok   dag1 golem enter@0.3: both daggers back 
+ok   dag1 golem enter@0.3: no E prompt during the scene 
+ok   dag1 golem enter@1.6: scene started and ended 
+ok   dag1 golem enter@1.6: same outcome as scenes off 
+ok   dag1 golem enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 golem enter@1.6: hero inside the world, on a floor 
+ok   dag1 golem enter@1.6: hero pose stayed inside the world 
+ok   dag1 golem enter@1.6: the boss is not left hidden 
+ok   dag1 golem enter@1.6: both daggers back 
+ok   dag1 golem enter@1.6: no E prompt during the scene 
+ok   dag1 count off: no scene with scenes off 
+ok   dag1 count enter@0.3: scene started and ended 
+ok   dag1 count enter@0.3: same outcome as scenes off 
+ok   dag1 count enter@0.3: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@0.3: hero inside the world, on a floor 
+ok   dag1 count enter@0.3: hero pose stayed inside the world 
+ok   dag1 count enter@0.3: skipped: the Count is shown for his dying 
+ok   dag1 count enter@0.3: both daggers back 
+ok   dag1 count enter@0.3: no E prompt during the scene 
+ok   dag1 count enter@1.6: scene started and ended 
+ok   dag1 count enter@1.6: same outcome as scenes off 
+ok   dag1 count enter@1.6: nothing left (PZ, SCN, error, zoom) 
+ok   dag1 count enter@1.6: hero inside the world, on a floor 
+ok   dag1 count enter@1.6: hero pose stayed inside the world 
+ok   dag1 count enter@1.6: skipped: the Count is shown for his dying 
+ok   dag1 count enter@1.6: both daggers back 
+ok   dag1 count enter@1.6: no E prompt during the scene 
+ok   after a finisher, "E open" shows at the chest 
+ok   "E pull dagger" shows next to a boss with a dagger in it (no scene) 
+ok   "E pull dagger" never shows during the daggers finisher, even with the hero right next to the boss 
+data {"draws": 681}

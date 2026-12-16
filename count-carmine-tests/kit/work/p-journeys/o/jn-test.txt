@@ -1,0 +1,36 @@
+ok   the hero first hops off the old island 
+ok   then a journey plays 
+ok   the next island is already set up behind it 
+ok   the card names the island and its goal 
+ok   the journey lasts 4 to 7 s (castle road 7 to 9) 
+ok   the checkpoint is the new island, saved as it is reached 
+ok   the journey ends by itself, then the usual hop-in 
+ok   the hero lands on the new island 
+ok   every journey sound is a jn_ sound, played once per event 
+ok   Enter skips the journey to the hop-in 
+ok   and the hero lands 
+ok   with noScene() there is never a journey 
+ok   setupStage alone starts the usual hop-in 
+ok   cut=null mid-journey leaves the hero on the new island, playing 
+ok   the hero fields the journey changed while drawing are put back 
+ok   a run checkpoint exists for the new island 
+ok   Continue: the new island, its mini boss and the hop-in (no journey) 
+ok   the continued island plays normally 
+ok   every kind of destination gets a valid journey (the castle only the castle road) 
+ok   the forest trail goes to meadow, autumn, dusk, sunset and night islands only 
+ok   never the same journey twice in a row when another fits 
+FAIL the rope bridge is the fallback when nothing else fits {"rb": 5}
+ok   bridge: plays for its whole length and then arrives 
+ok   bridge: its length 
+ok   bridge: its sounds 
+ok   forest: plays for its whole length and then arrives 
+ok   forest: its length 
+ok   forest: its sounds 
+ok   castle: plays for its whole length and then arrives 
+ok   castle: its length 
+ok   castle: its sounds 
+ok   castle: the road ends in the hall, the Count waiting 
+ok   castle: the arrival is not played twice 
+ok   200 random transitions without an error 
+ok   they included every journey 
+data {"random": {"n": 200, "js": 200, "cast": 15, "ks": ["jaStorm", "jcRest", "jaSnow", "castle", "jcGate", "forest", "bridge", "grave", "jcFerry", "lava", "jaClimb", "cave"]}}

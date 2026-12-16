@@ -1,0 +1,73 @@
+ok   30fps ground: he stands behind the hero by 0.6 s (blink) 
+ok   30fps ground: the scene ended in lose 
+ok   30fps ground: the body under the panel lies on a floor 
+ok   30fps left: he stands behind the hero by 0.6 s (blink) 
+ok   30fps left: the scene ended in lose 
+ok   30fps left: the body under the panel lies on a floor 
+ok   30fps air: he stands behind the hero by 0.6 s (blink) 
+ok   30fps air: the scene ended in lose 
+ok   30fps air: the body under the panel lies on a floor 
+ok   30fps ledgeL: he stands behind the hero by 0.6 s (blink) 
+ok   30fps ledgeL: the scene ended in lose 
+ok   30fps ledgeL: the body under the panel lies on a floor 
+ok   30fps ledgeR: he stands behind the hero by 0.6 s (blink) 
+ok   30fps ledgeR: the scene ended in lose 
+ok   30fps ledgeR: the body under the panel lies on a floor 
+ok   30fps ledgeT: he stands behind the hero by 0.6 s (blink) 
+ok   30fps ledgeT: the scene ended in lose 
+ok   30fps ledgeT: the body under the panel lies on a floor 
+ok   30fps wallL: he stands behind the hero by 0.6 s (blink) 
+ok   30fps wallL: the scene ended in lose 
+ok   30fps wallL: the body under the panel lies on a floor 
+ok   30fps wallR: he stands behind the hero by 0.6 s (blink) 
+ok   30fps wallR: the scene ended in lose 
+ok   30fps wallR: the body under the panel lies on a floor 
+ok   60fps ground: he stands behind the hero by 0.6 s (blink) 
+ok   60fps ground: the scene ended in lose 
+ok   60fps ground: the body under the panel lies on a floor 
+ok   60fps left: he stands behind the hero by 0.6 s (blink) 
+ok   60fps left: the scene ended in lose 
+ok   60fps left: the body under the panel lies on a floor 
+ok   60fps air: he stands behind the hero by 0.6 s (blink) 
+ok   60fps air: the scene ended in lose 
+ok   60fps air: the body under the panel lies on a floor 
+ok   60fps ledgeL: he stands behind the hero by 0.6 s (blink) 
+ok   60fps ledgeL: the scene ended in lose 
+ok   60fps ledgeL: the body under the panel lies on a floor 
+ok   60fps ledgeR: he stands behind the hero by 0.6 s (blink) 
+ok   60fps ledgeR: the scene ended in lose 
+ok   60fps ledgeR: the body under the panel lies on a floor 
+ok   60fps ledgeT: he stands behind the hero by 0.6 s (blink) 
+ok   60fps ledgeT: the scene ended in lose 
+ok   60fps ledgeT: the body under the panel lies on a floor 
+ok   60fps wallL: he stands behind the hero by 0.6 s (blink) 
+ok   60fps wallL: the scene ended in lose 
+ok   60fps wallL: the body under the panel lies on a floor 
+ok   60fps wallR: he stands behind the hero by 0.6 s (blink) 
+ok   60fps wallR: the scene ended in lose 
+ok   60fps wallR: the body under the panel lies on a floor 
+ok   144fps ground: he stands behind the hero by 0.6 s (blink) 
+ok   144fps ground: the scene ended in lose 
+ok   144fps ground: the body under the panel lies on a floor 
+ok   144fps left: he stands behind the hero by 0.6 s (blink) 
+ok   144fps left: the scene ended in lose 
+ok   144fps left: the body under the panel lies on a floor 
+ok   144fps air: he stands behind the hero by 0.6 s (blink) 
+ok   144fps air: the scene ended in lose 
+ok   144fps air: the body under the panel lies on a floor 
+ok   144fps ledgeL: he stands behind the hero by 0.6 s (blink) 
+ok   144fps ledgeL: the scene ended in lose 
+ok   144fps ledgeL: the body under the panel lies on a floor 
+ok   144fps ledgeR: he stands behind the hero by 0.6 s (blink) 
+ok   144fps ledgeR: the scene ended in lose 
+ok   144fps ledgeR: the body under the panel lies on a floor 
+ok   144fps ledgeT: he stands behind the hero by 0.6 s (blink) 
+ok   144fps ledgeT: the scene ended in lose 
+ok   144fps ledgeT: the body under the panel lies on a floor 
+ok   144fps wallL: he stands behind the hero by 0.6 s (blink) 
+ok   144fps wallL: the scene ended in lose 
+ok   144fps wallL: the body under the panel lies on a floor 
+ok   144fps wallR: he stands behind the hero by 0.6 s (blink) 
+ok   144fps wallR: the scene ended in lose 
+ok   144fps wallR: the body under the panel lies on a floor 
+data {"30fps ground": {"bx": {"dx": 15, "y": 324}, "kx": 154, "ky": 370}, "30fps left": {"bx": {"dx": -15, "y": 324}, "kx": 616, "ky": 370}, "30fps air": {"bx": {"dx": 15, "y": 324}, "kx": 154, "ky": 370}, "30fps ledgeL": {"bx": {"dx": -15, "y": 239}, "kx": 481, "ky": 370}, "30fps ledgeR": {"bx": {"dx": 15, "y": 239}, "kx": 319, "ky": 370}, "30fps ledgeT": {"bx": {"dx": 15, "y": 159}, "kx": 84, "ky": 285}, "30fps wallL": {"bx": {"dx": -15, "y": 324}, "kx": 356, "ky": 370}, "30fps wallR": {"bx": {"dx": 15, "y": 324}, "kx": 444, "ky": 370}, "60fps ground": {"bx": {"dx": 15, "y": 324}, "kx": 154, "ky": 370}, "60fps left": {"bx": {"dx": -15, "y": 324}, "kx": 616, "ky": 370}, "60fps air": {"bx": {"dx": 15, "y": 324}, "kx": 154, "ky": 370}, "60fps ledgeL": {"bx": {"dx": -15, "y": 239}, "kx": 481, "ky": 370}, "60fps ledgeR": {"bx": {"dx": 15, "y": 239}, "kx": 319, "ky": 370}, "60fps ledgeT": {"bx": {"dx": 15, "y": 159}, "kx": 84, "ky": 285}, "60fps wallL": {"bx": {"dx": -15, "y": 324}, "kx": 356, "ky": 370}, "60fps wallR": {"bx": {"dx": 15, "y": 324}, "kx": 444, "ky": 370}, "144fps ground": {"bx": {"dx": 15, "y": 323.8106575963719}, "kx": 154, "ky": 370}, "144fps left": {"bx": {"dx": -15, "y": 323.8106575963719}, "kx": 616, "ky": 370}, "144fps air": {"bx": {"dx": 15, "y": 323.8106575963719}, "kx": 154, "ky": 370}, "144fps ledgeL": {"bx": {"dx": -15, "y": 238.81065759637193}, "kx": 481, "ky": 370}, "144fps ledgeR": {"bx": {"dx": 15, "y": 238.81065759637193}, "kx": 319, "ky": 370}, "144fps

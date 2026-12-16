@@ -1,0 +1,234 @@
+[
+{
+"old_text": "t:'+'+w+' SP',l:1.1,c:'#ffd24a'})}",
+"new_text": "t:'+'+w+' SP',l:1.1,c:'#ffd24a'});if(!(ST.time-sw7SpT<.25)||ST.time<sw7SpT){sw7SpT=ST.time;sfx('sp_gain',{p:w>=5?1.12:1})}}\nlet sw7SpT=-9;   /* ST.time of the last sp_gain sound: at most 4 a second however many points come at once (and again at once after a new run resets the clock) */"
+},
+{
+"old_text": "newRace=k;say(",
+"new_text": "newRace=k;sfx('race_unlock');say("
+},
+{
+"old_text": "newRace='vampire';",
+"new_text": "newRace='vampire';sfx('race_unlock',{v:.75});"
+},
+{
+"old_text": "newPerk='vamp';",
+"new_text": "newPerk='vamp';sfx('perk_unlock',{v:.75});"
+},
+{
+"old_text": "newWeap=5;",
+"new_text": "newWeap=5;sfx('weapon_unlock',{v:.75});"
+},
+{
+"old_text": "SAVE.perks.push(it);",
+"new_text": "SAVE.perks.push(it);sfx('perk_unlock');"
+},
+{
+"old_text": "SAVE.wf[f.w]=1;",
+"new_text": "SAVE.wf[f.w]=1;sfx('weapon_unlock');"
+},
+{
+"old_text": "writeRun();svT=2.2}else if(manual)svT=2.2;",
+"new_text": "writeRun();if(manual||!(svT>0)&&!menuOpen)sfx('run_saved');svT=2.2}else if(manual){sfx('run_saved');svT=2.2}"
+},
+{
+"old_text": "function runOver(won){",
+"new_text": "function runOver(won){sfx(won?'victory':'defeat');"
+},
+{
+"old_text": "BOFF.done=id;saveRun()",
+"new_text": "BOFF.done=id;sfx('boon_pick');saveRun()"
+},
+{
+"old_text": "NEXT=o[i]||o[0];closeMenu()",
+"new_text": "NEXT=o[i]||o[0];sfx('route_pick');closeMenu()"
+},
+{
+"old_text": ":'Nothing to save yet.')",
+"new_text": ":(sfx('ui_deny'),'Nothing to save yet.'))"
+},
+{
+"old_text": ":'That is not a valid save code.')",
+"new_text": ":(sfx('ui_deny'),'That is not a valid save code.'))"
+},
+{
+"old_text": "if(d.sv==='pwset'&&!n)slMsg('Type the new password first.');",
+"new_text": "if(d.sv==='pwset'&&!n){sfx('ui_deny');slMsg('Type the new password first.')}"
+},
+{
+"old_text": "slotLocked(SLOT))slMsg('This save has no password.');",
+"new_text": "slotLocked(SLOT)){sfx('ui_deny');slMsg('This save has no password.')}"
+},
+{
+"old_text": "setPw(SLOT,o,n))slMsg('The current password is not right.');",
+"new_text": "setPw(SLOT,o,n)){sfx('ui_deny');slMsg('The current password is not right.')}"
+},
+{
+"old_text": "if(d.sv==='cont'){closeMenu();",
+"new_text": "if(d.sv==='cont'){sfx('ui_start');closeMenu();"
+},
+{
+"old_text": "GEARK.some(k=>d[k]!==undefined)){render();",
+"new_text": "GEARK.some(k=>d[k]!==undefined)){sfx('ui_deny');render();"
+},
+{
+"old_text": "TIER=SAVE.tsel;save()}",
+"new_text": "TIER=SAVE.tsel;sfx('ui_pick');save()}"
+},
+{
+"old_text": "clamp(+d.diff|0,0,DMAX);",
+"new_text": "clamp(+d.diff|0,0,DMAX);sfx('ui_pick');"
+},
+{
+"old_text": "P.w=+d.w;",
+"new_text": "P.w=+d.w;sfx('ui_pick');"
+},
+{
+"old_text": "if(i>=0){if(l.length>1)l.splice(i,1)}else if(l.length<2&&forged(w))l.push(w);",
+"new_text": "if(i>=0){if(l.length>1){l.splice(i,1);sfx('ui_pick',{p:.8})}else sfx('ui_deny')}else if(l.length<2&&forged(w)){l.push(w);sfx('ui_pick')}else sfx('ui_deny');"
+},
+{
+"old_text": "P.sk[d.s]++;stats()}}",
+"new_text": "P.sk[d.s]++;stats();sfx('ui_upgrade',{p:1+.03*l})}else sfx('ui_deny')}"
+},
+{
+"old_text": "if(i>=0)P.pk.splice(i,1);else if(P.pk.length<2)P.pk.push(d.p);",
+"new_text": "if(i>=0){P.pk.splice(i,1);sfx('ui_pick',{p:.8})}else if(P.pk.length<2){P.pk.push(d.p);sfx('ui_pick')}else sfx('ui_deny');"
+},
+{
+"old_text": "P.pls[d.pu]=l+1;save();saveRun();stats()}}",
+"new_text": "P.pls[d.pu]=l+1;save();saveRun();stats();sfx('ui_upgrade',{p:1+.05*l})}else sfx('ui_deny')}"
+},
+{
+"old_text": "if(i>=0)P.eq.splice(i,1);else if(P.eq.length<relCap())P.eq.push(d.r);",
+"new_text": "if(i>=0){P.eq.splice(i,1);sfx('ui_pick',{p:.8})}else if(P.eq.length<relCap()){P.eq.push(d.r);sfx('ui_pick')}else sfx('ui_deny');"
+},
+{
+"old_text": "SAVE.al[d.aru]=l+1;save();stats()}}",
+"new_text": "SAVE.al[d.aru]=l+1;save();stats();sfx('ui_upgrade',{p:1+.05*l})}else sfx('ui_deny')}"
+},
+{
+"old_text": "if(i>=0)SAVE.aw.splice(i,1);else if(SAVE.ar[d.arw])SAVE.aw.push(d.arw);",
+"new_text": "if(i>=0){SAVE.aw.splice(i,1);sfx('ui_pick',{p:.8})}else if(SAVE.ar[d.arw]){SAVE.aw.push(d.arw);sfx('ui_pick')}"
+},
+{
+"old_text": "if(d.she){",
+"new_text": "if(d.she){sfx('ui_pick',{p:SAVE.she===d.she?.8:1});"
+},
+{
+"old_text": "SAVE.shs[d.shu]=l+1;save();saveRun()}}",
+"new_text": "SAVE.shs[d.shu]=l+1;save();saveRun();sfx('ui_upgrade',{p:1+.05*l})}else if(l>0)sfx('ui_deny')}"
+},
+{
+"old_text": "{SAVE.race=d.race;save();stats()}",
+"new_text": "{SAVE.race=d.race;sfx('ui_pick');save();stats()}else if(d.race)sfx('ui_deny')"
+},
+{
+"old_text": "if(SLEEP)return;const st=$('stage');",
+"new_text": "if(SLEEP)return;sfx('ui_click');const st=$('stage');"
+},
+{
+"old_text": "else if(a==='cont'){if(RUN)resumeRun()}",
+"new_text": "else if(a==='cont'){if(RUN){sfx('ui_start');resumeRun()}}"
+},
+{
+"old_text": "else if(a==='new'){",
+"new_text": "else if(a==='new'){sfx('ui_click');"
+},
+{
+"old_text": "else if(a==='camp'){",
+"new_text": "else if(a==='camp'){sfx('ui_click');"
+},
+{
+"old_text": "else if(a==='saves'){",
+"new_text": "else if(a==='saves'){sfx('ui_click');"
+},
+{
+"old_text": "else if(a==='how'){",
+"new_text": "else if(a==='how'){sfx('ui_click');"
+},
+{
+"old_text": "else if(a==='back'){",
+"new_text": "else if(a==='back'){sfx('ui_click');"
+},
+{
+"old_text": "if(!p){TS.msg='Type a password first, or begin without one.';TS.foc=1}else{setPw(SLOT,'',p);",
+"new_text": "if(!p){sfx('ui_deny');TS.msg='Type a password first, or begin without one.';TS.foc=1}else{sfx('ui_click');setPw(SLOT,'',p);"
+},
+{
+"old_text": "else if(a==='first-skip'){",
+"new_text": "else if(a==='first-skip'){sfx('ui_click');"
+},
+{
+"old_text": "if(TS.view==='diff'&&!LOCKED){",
+"new_text": "if(TS.view==='diff'&&!LOCKED){sfx('ui_pick');sfx('ui_start');"
+},
+{
+"old_text": "if(slotLocked(n)){TS.act='open';",
+"new_text": "if(slotLocked(n)){sfx('ui_click');TS.act='open';"
+},
+{
+"old_text": "else if(openSlot(n,'')){TS.view='menu';TS.act=''}}",
+"new_text": "else if(openSlot(n,'')){sfx('ui_pick');TS.view='menu';TS.act=''}else sfx('ui_deny')}"
+},
+{
+"old_text": "else if(d.sr!==undefined){",
+"new_text": "else if(d.sr!==undefined){sfx('ui_click');"
+},
+{
+"old_text": "else if(d.sp!==undefined){",
+"new_text": "else if(d.sp!==undefined){sfx('ui_click');"
+},
+{
+"old_text": "else if(d.sd!==undefined){",
+"new_text": "else if(d.sd!==undefined){sfx('ui_click');"
+},
+{
+"old_text": "if(String(d.sgo)==='0')TS.act='';",
+"new_text": "if(String(d.sgo)==='0'){sfx('ui_click');TS.act=''}"
+},
+{
+"old_text": "if(openSlot(n,pw)){TS.act='';TS.view='menu'}else{TS.msg=bad;",
+"new_text": "if(openSlot(n,pw)){sfx('ui_pick');TS.act='';TS.view='menu'}else{sfx('ui_deny');TS.msg=bad;"
+},
+{
+"old_text": "{TS.act='';TS.msg='Renamed.'}else{TS.msg=bad;",
+"new_text": "{sfx('ui_click');TS.act='';TS.msg='Renamed.'}else{sfx('ui_deny');TS.msg=bad;"
+},
+{
+"old_text": "if(!slotLocked(n)&&!p2){TS.msg=",
+"new_text": "if(!slotLocked(n)&&!p2){sfx('ui_deny');TS.msg="
+},
+{
+"old_text": "else if(setPw(n,pw,p2)){TS.act='';",
+"new_text": "else if(setPw(n,pw,p2)){sfx('ui_click');TS.act='';"
+},
+{
+"old_text": "'Password removed.'}else{TS.msg=bad;",
+"new_text": "'Password removed.'}else{sfx('ui_deny');TS.msg=bad;"
+},
+{
+"old_text": "{TS.act='';TS.msg='Save '+n+' was deleted.'}else{TS.msg=bad;",
+"new_text": "{sfx('ui_click');TS.act='';TS.msg='Save '+n+' was deleted.'}else{sfx('ui_deny');TS.msg=bad;"
+},
+{
+"old_text": "else if(tap('tab')){TS.view='menu';TSIG=''}",
+"new_text": "else if(tap('tab')){sfx('ui_click');TS.view='menu';TSIG=''}"
+},
+{
+"old_text": "if(!LOCKED&&tap('tab')){TS.view='menu';",
+"new_text": "if(!LOCKED&&tap('tab')){sfx('ui_click');TS.view='menu';"
+},
+{
+"old_text": "if(tap('enter')){toTitle();askDiff()}",
+"new_text": "if(tap('enter')){sfx('ui_click');toTitle();askDiff()}"
+},
+{
+"old_text": "tap('e'))startEndless();",
+"new_text": "tap('e')){sfx('ui_start');startEndless()}"
+},
+{
+"old_text": "tap('tab'))toTitle()}",
+"new_text": "tap('tab')){sfx('ui_click');toTitle()}}"
+}
+]

@@ -1,0 +1,29 @@
+/* the two executions' sounds (format: see the comment above the SFX table) */
+sfxDef({
+ exe_due_dash:{w:'Duelist execution: he dashes into place, a swift rush of air',L:[{noise:'white',bp:[600,3000,900],q:1.2,a:.02,d:.25,c:1.6,v:.55},{noise:'pink',lp:600,a:.01,d:.1,v:.2}]},
+ exe_due_salute:{w:'Duelist execution: the salute, a thin steel ring',rv:.3,L:[{ring:'metal',f:1900,a:.001,d:.9,v:.3},{noise:'white',hp:5000,d:.05,v:.15},{tone:'sine',f:3800,a:.01,d:.5,v:.05}]},
+ exe_due_feint:{w:'Duelist execution: the feint, a swish that stops short',L:[{noise:'white',bp:[1200,4200,1500],q:2,a:.01,d:.12,c:1.6,v:.55}]},
+ exe_due_laugh:{w:'Duelist execution: a short dry laugh behind the mask',v:1.5,vr:[1,10],L:[{tone:'saw',f:[200,170],bp:900,q:2.5,a:.01,d:.08,c:2,n:3,s:.11,ps:[0,-1,-3],fa:.8,v:.45},{noise:'pink',bp:1400,q:2,a:.01,d:.06,n:3,s:.11,fa:.8,v:.25}]},
+ exe_due_vanish:{w:'Duelist execution: he vanishes, a breath and then near silence',rv:.4,L:[{noise:'white',bp:[2500,600],q:1,a:.05,d:.35,c:2,v:.45},{tone:'sine',f:[900,300],d:.3,v:.06}]},
+ exe_due_cuts:{w:'Duelist execution: four unseen cuts, rapid whispers',v:1.4,L:[{noise:'white',bp:[2000,6000],q:3,a:.005,d:.06,c:2,n:4,s:.07,fa:.9,v:.5},{ring:'glass',f:3000,d:.08,n:4,s:.07,fa:.8,v:.05}]},
+ exe_due_line:{w:'Duelist execution: the fifth line across the screen, a high clean ring',rv:.4,L:[{ring:'glass',f:2600,a:.001,d:1.2,v:.3},{tone:'sine',f:5200,d:.8,v:.06},{noise:'white',hp:6000,d:.05,v:.2}]},
+ exe_due_appear:{w:'Duelist execution: he reappears behind you, one soft step',L:[{noise:'pink',lp:[700,250],a:.003,d:.07,v:.45},{tone:'sine',f:[110,70],d:.06,c:3,v:.3}]},
+ exe_due_heartbeat:{w:'Duelist execution: the silence, one low heartbeat',v:.85,vr:[0,5],L:[{tone:'sine',f:[70,45],lp:220,d:.15,c:2,n:2,s:.2,fa:.6,v:.85}]},
+ exe_due_flick:{w:'Duelist execution: he flicks his blade clean, a wet flick and a small ring',L:[{noise:'pink',bp:[1500,600],q:1.5,a:.005,d:.08,v:.45},{noise:'white',bp:3500,q:2,d:.05,v:.3},{ring:'metal',f:2200,t:.03,d:.35,v:.15}]},
+ exe_due_bloom:{w:'Duelist execution: the cuts open, five slices at once, heavy',v:.6,rv:.3,L:[{noise:'white',bp:[3000,800],q:1,a:.005,d:.3,c:2,x:.3,v:.6},{tone:'sine',f:[140,45],d:.3,c:3,x:.2,v:.6},{noise:'pink',lp:[2500,300],d:.25,v:.5},{ring:'glass',f:1800,d:.4,v:.12}]},
+ exe_due_card:{w:'Duelist execution: a knife thrown over his shoulder, a whip then a thunk in the floor',L:[{noise:'white',bp:[1500,4500,2000],q:2,trem:[30,.5],a:.01,d:.22,c:1.5,v:.45},{ring:'wood',f:520,t:.25,d:.18,v:.35},{tone:'sine',f:[300,140],t:.25,d:.06,c:3,v:.4},{noise:'pink',bp:1200,t:.25,d:.03,v:.35}]},
+ exe_cha_bash_wind:{w:'Champion execution: armour settles, a breath behind the visor',L:[{ring:'metal',f:340,d:.25,c:3,n:2,s:.08,fa:.6,v:.22},{noise:'pink',bp:[600,1200],q:1.5,a:.08,d:.4,c:1.5,v:.28}]},
+ exe_cha_charge:{w:'Champion execution: the rush, quick armoured footfalls',L:[{noise:'pink',lp:[800,300],a:.003,d:.06,n:3,s:.05,v:.5},{ring:'metal',f:500,d:.08,n:3,s:.05,fa:.8,v:.12}]},
+ exe_cha_bash:{w:'Champion execution: the shield bash, a shield ringing on plate',v:.6,rv:.3,L:[{ring:'metal',f:380,a:.001,d:.6,v:.45},{tone:'sine',f:[130,45],d:.2,c:3,x:.3,v:.6},{noise:'white',bp:2000,q:.8,d:.06,v:.45}]},
+ exe_cha_bash_plate:{w:'Champion execution: the shoulder charge (no shield), a plate crunch',v:.5,L:[{noise:'white',bp:[1800,500],q:.9,d:.2,x:.5,v:.55},{tone:'sine',f:[120,40],d:.2,c:3,x:.3,v:.6},{ring:'metal',f:260,d:.25,c:3,v:.25}]},
+ exe_cha_whirl:{w:'Champion execution: the whirl, a spinning steel whoosh of about 1 s',L:[{noise:'white',bp:[600,2200,900],q:1.6,trem:[12,.7],a:.05,d:1,c:1,v:.55},{ring:'metal',f:900,n:5,s:.15,d:.08,fa:.9,v:.08}]},
+ exe_cha_cut:{w:'Champion execution: one of the three whirling cuts, a heavy slash',L:[{noise:'white',bp:[600,2600,700],q:1.4,a:.01,d:.16,c:1.6,v:.55},{tone:'sine',f:[150,50],t:.03,d:.14,c:3,v:.55},{noise:'pink',lp:1500,t:.03,d:.06,v:.4}]},
+ exe_cha_clang:{w:'Champion execution: the hero\'s weapon is struck away',v:.8,rv:.3,L:[{ring:'metal',f:900,a:.001,d:.8,v:.4},{ring:'metal',f:1350,t:.01,d:.5,v:.2},{noise:'white',hp:3000,d:.05,v:.3}]},
+ exe_cha_halt:{w:'Champion execution: the whirl stops, an armour clank',L:[{ring:'metal',f:300,d:.3,c:3,v:.35},{noise:'pink',bp:900,q:1,d:.06,v:.4},{tone:'sine',f:[100,60],d:.08,v:.3}]},
+ exe_cha_oath:{w:'Champion execution: the oath, a knightly roar',rv:.5,L:[{tone:'saw',f:[110,150,120],u:18,lp:[600,1800,900],wob:[6,.6],a:.06,h:.3,d:.9,c:1.6,x:.25,v:.35},{noise:'pink',bp:[400,900],q:1,a:.05,d:.7,v:.3},{tone:'saw',f:[220,300,240],lp:1400,a:.08,d:.8,v:.12}]},
+ exe_cha_brand:{w:'Champion execution: the blood brand fills under the hero, a low choir drone rising',rv:.6,L:[{tone:'saw',f:[98,147],u:20,lp:[400,1600],a:.3,h:.5,d:1.2,c:1,v:.22},{tone:'saw',f:[147,220],u:20,lp:[400,1600],a:.35,h:.5,d:1.2,c:1,v:.16},{tone:'sine',f:[49,74],a:.2,d:1.2,c:1,v:.3}]},
+ exe_cha_pillar:{w:'Champion execution: the brand bursts, a roaring column of light and a bell',v:.6,rv:.6,L:[{noise:'brown',lp:[300,1500,500],a:.01,d:1.2,c:1.6,x:.2,v:.6},{noise:'white',bp:[500,3000],q:.8,a:.02,d:.9,c:1.6,v:.4},{ring:'bell',f:294,t:.04,d:1.8,v:.35},{tone:'sine',f:[90,40],d:.5,c:2,v:.5}]},
+ exe_cha_hiss:{w:'Champion execution: the charred body smokes, a sizzle',L:[{noise:'white',hp:3500,trem:[45,.6],a:.03,d:.7,c:1.4,v:.3},{noise:'white',bp:7000,q:2,trem:[23,.8],a:.05,d:.6,v:.15}]},
+ exe_cha_turn:{w:'Champion execution: he turns his back, one armour clank',L:[{ring:'metal',f:420,d:.35,c:3,v:.3},{noise:'pink',bp:1100,q:1,d:.05,v:.35}]}});
+/* the Count's execution calls exe_body for a body hitting the floor and both scenes reuse it: a recipe here only if no other block gave it one */
+if(!SFX.exe_body)sfxDef({exe_body:{w:'an execution: a body hits the floor',L:[{tone:'sine',f:[110,40],d:.25,c:3,x:.2,v:.6},{noise:'brown',lp:[800,200],d:.25,v:.6},{noise:'pink',bp:400,d:.08,v:.3}]}});

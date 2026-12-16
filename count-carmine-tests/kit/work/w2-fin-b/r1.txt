@@ -1,0 +1,419 @@
+ok   warlord 3: no scene when scenes are off 
+ok   warlord 3 off: the mini boss is dead and its chest dropped 
+ok   warlord 3 off: nothing left behind 
+ok   warlord 3 end: its own finisher starts at 0 health 
+ok   warlord 3: it ends by itself after 3.4 s 
+ok   warlord 3: the hero ends on the floor inside the island, facing a side 
+ok   warlord 3 end: the mini boss is dead and its chest dropped 
+ok   warlord 3 end: nothing left behind 
+ok   warlord 3 enter: its own finisher starts at 0 health 
+ok   warlord 3 enter: skipped at once 
+ok   warlord 3 enter: the mini boss is dead and its chest dropped 
+ok   warlord 3 enter: nothing left behind 
+ok   warlord 3 nos: its own finisher starts at 0 health 
+ok   warlord 3 nos: skipped at once 
+ok   warlord 3 nos: the mini boss is dead and its chest dropped 
+ok   warlord 3 nos: nothing left behind 
+ok   warlord 4: no scene when scenes are off 
+ok   warlord 4 off: the mini boss is dead and its chest dropped 
+ok   warlord 4 off: nothing left behind 
+ok   warlord 4 end: its own finisher starts at 0 health 
+ok   warlord 4: it ends by itself after 3.3 s 
+ok   warlord 4: the hero ends on the floor inside the island, facing a side 
+ok   warlord 4 end: the mini boss is dead and its chest dropped 
+ok   warlord 4 end: nothing left behind 
+ok   warlord 4 enter: its own finisher starts at 0 health 
+ok   warlord 4 enter: skipped at once 
+ok   warlord 4 enter: the mini boss is dead and its chest dropped 
+ok   warlord 4 enter: nothing left behind 
+ok   warlord 4 nos: its own finisher starts at 0 health 
+ok   warlord 4 nos: skipped at once 
+ok   warlord 4 nos: the mini boss is dead and its chest dropped 
+ok   warlord 4 nos: nothing left behind 
+ok   warlord fists: no scene when scenes are off 
+ok   warlord fists off: the mini boss is dead and its chest dropped 
+ok   warlord fists off: nothing left behind 
+ok   warlord fists off: still exactly two daggers 
+ok   warlord fists end: its own finisher starts at 0 health 
+ok   warlord fists: it ends by itself after 3.4 s 
+ok   warlord fists: the hero ends on the floor inside the island, facing a side 
+ok   warlord fists end: the mini boss is dead and its chest dropped 
+ok   warlord fists end: nothing left behind 
+ok   warlord fists end: still exactly two daggers 
+ok   warlord fists end: both daggers back in hand 
+ok   warlord fists enter: its own finisher starts at 0 health 
+ok   warlord fists enter: skipped at once 
+ok   warlord fists enter: the mini boss is dead and its chest dropped 
+ok   warlord fists enter: nothing left behind 
+ok   warlord fists enter: still exactly two daggers 
+ok   warlord fists enter: both daggers back in hand 
+ok   warlord fists nos: its own finisher starts at 0 health 
+ok   warlord fists nos: skipped at once 
+ok   warlord fists nos: the mini boss is dead and its chest dropped 
+ok   warlord fists nos: nothing left behind 
+ok   warlord fists nos: still exactly two daggers 
+ok   archmage 3: no scene when scenes are off 
+ok   archmage 3 off: the mini boss is dead and its chest dropped 
+ok   archmage 3 off: nothing left behind 
+ok   archmage 3 end: its own finisher starts at 0 health 
+ok   archmage 3: it ends by itself after 3.4 s 
+ok   archmage 3: the hero ends on the floor inside the island, facing a side 
+ok   archmage 3 end: the mini boss is dead and its chest dropped 
+ok   archmage 3 end: nothing left behind 
+ok   archmage 3 enter: its own finisher starts at 0 health 
+ok   archmage 3 enter: skipped at once 
+ok   archmage 3 enter: the mini boss is dead and its chest dropped 
+ok   archmage 3 enter: nothing left behind 
+ok   archmage 3 nos: its own finisher starts at 0 health 
+ok   archmage 3 nos: skipped at once 
+ok   archmage 3 nos: the mini boss is dead and its chest dropped 
+ok   archmage 3 nos: nothing left behind 
+ok   archmage 4: no scene when scenes are off 
+ok   archmage 4 off: the mini boss is dead and its chest dropped 
+ok   archmage 4 off: nothing left behind 
+ok   archmage 4 end: its own finisher starts at 0 health 
+ok   archmage 4: it ends by itself after 3.3 s 
+ok   archmage 4: the hero ends on the floor inside the island, facing a side 
+ok   archmage 4 end: the mini boss is dead and its chest dropped 
+ok   archmage 4 end: nothing left behind 
+ok   archmage 4 enter: its own finisher starts at 0 health 
+ok   archmage 4 enter: skipped at once 
+ok   archmage 4 enter: the mini boss is dead and its chest dropped 
+ok   archmage 4 enter: nothing left behind 
+ok   archmage 4 nos: its own finisher starts at 0 health 
+ok   archmage 4 nos: skipped at once 
+ok   archmage 4 nos: the mini boss is dead and its chest dropped 
+ok   archmage 4 nos: nothing left behind 
+ok   archmage fists: no scene when scenes are off 
+ok   archmage fists off: the mini boss is dead and its chest dropped 
+ok   archmage fists off: nothing left behind 
+ok   archmage fists off: still exactly two daggers 
+ok   archmage fists end: its own finisher starts at 0 health 
+ok   archmage fists: it ends by itself after 3.4 s 
+ok   archmage fists: the hero ends on the floor inside the island, facing a side 
+ok   archmage fists end: the mini boss is dead and its chest dropped 
+ok   archmage fists end: nothing left behind 
+ok   archmage fists end: still exactly two daggers 
+ok   archmage fists end: both daggers back in hand 
+ok   archmage fists enter: its own finisher starts at 0 health 
+ok   archmage fists enter: skipped at once 
+ok   archmage fists enter: the mini boss is dead and its chest dropped 
+ok   archmage fists enter: nothing left behind 
+ok   archmage fists enter: still exactly two daggers 
+ok   archmage fists enter: both daggers back in hand 
+ok   archmage fists nos: its own finisher starts at 0 health 
+ok   archmage fists nos: skipped at once 
+ok   archmage fists nos: the mini boss is dead and its chest dropped 
+ok   archmage fists nos: nothing left behind 
+ok   archmage fists nos: still exactly two daggers 
+ok   golem 3: no scene when scenes are off 
+ok   golem 3 off: the mini boss is dead and its chest dropped 
+ok   golem 3 off: nothing left behind 
+ok   golem 3 end: its own finisher starts at 0 health 
+ok   golem 3: it ends by itself after 3.4 s 
+ok   golem 3: the hero ends on the floor inside the island, facing a side 
+ok   golem 3 end: the mini boss is dead and its chest dropped 
+ok   golem 3 end: nothing left behind 
+ok   golem 3 enter: its own finisher starts at 0 health 
+ok   golem 3 enter: skipped at once 
+ok   golem 3 enter: the mini boss is dead and its chest dropped 
+ok   golem 3 enter: nothing left behind 
+ok   golem 3 nos: its own finisher starts at 0 health 
+ok   golem 3 nos: skipped at once 
+ok   golem 3 nos: the mini boss is dead and its chest dropped 
+ok   golem 3 nos: nothing left behind 
+ok   golem 4: no scene when scenes are off 
+ok   golem 4 off: the mini boss is dead and its chest dropped 
+ok   golem 4 off: nothing left behind 
+ok   golem 4 end: its own finisher starts at 0 health 
+ok   golem 4: it ends by itself after 3.3 s 
+ok   golem 4: the hero ends on the floor inside the island, facing a side 
+ok   golem 4 end: the mini boss is dead and its chest dropped 
+ok   golem 4 end: nothing left behind 
+ok   golem 4 enter: its own finisher starts at 0 health 
+ok   golem 4 enter: skipped at once 
+ok   golem 4 enter: the mini boss is dead and its chest dropped 
+ok   golem 4 enter: nothing left behind 
+ok   golem 4 nos: its own finisher starts at 0 health 
+ok   golem 4 nos: skipped at once 
+ok   golem 4 nos: the mini boss is dead and its chest dropped 
+ok   golem 4 nos: nothing left behind 
+ok   golem fists: no scene when scenes are off 
+ok   golem fists off: the mini boss is dead and its chest dropped 
+ok   golem fists off: nothing left behind 
+ok   golem fists off: still exactly two daggers 
+ok   golem fists end: its own finisher starts at 0 health 
+ok   golem fists: it ends by itself after 3.5 s 
+ok   golem fists: the hero ends on the floor inside the island, facing a side 
+ok   golem fists end: the mini boss is dead and its chest dropped 
+ok   golem fists end: nothing left behind 
+ok   golem fists end: still exactly two daggers 
+ok   golem fists end: both daggers back in hand 
+ok   golem fists enter: its own finisher starts at 0 health 
+ok   golem fists enter: skipped at once 
+ok   golem fists enter: the mini boss is dead and its chest dropped 
+ok   golem fists enter: nothing left behind 
+ok   golem fists enter: still exactly two daggers 
+ok   golem fists enter: both daggers back in hand 
+ok   golem fists nos: its own finisher starts at 0 health 
+ok   golem fists nos: skipped at once 
+ok   golem fists nos: the mini boss is dead and its chest dropped 
+ok   golem fists nos: nothing left behind 
+ok   golem fists nos: still exactly two daggers 
+ok   necro 3: no scene when scenes are off 
+ok   necro 3 off: the mini boss is dead and its chest dropped 
+ok   necro 3 off: nothing left behind 
+ok   necro 3 end: its own finisher starts at 0 health 
+ok   necro 3: it ends by itself after 3.4 s 
+ok   necro 3: the hero ends on the floor inside the island, facing a side 
+ok   necro 3 end: the mini boss is dead and its chest dropped 
+ok   necro 3 end: nothing left behind 
+ok   necro 3 enter: its own finisher starts at 0 health 
+ok   necro 3 enter: skipped at once 
+ok   necro 3 enter: the mini boss is dead and its chest dropped 
+ok   necro 3 enter: nothing left behind 
+ok   necro 3 nos: its own finisher starts at 0 health 
+ok   necro 3 nos: skipped at once 
+ok   necro 3 nos: the mini boss is dead and its chest dropped 
+ok   necro 3 nos: nothing left behind 
+ok   necro 4: no scene when scenes are off 
+ok   necro 4 off: the mini boss is dead and its chest dropped 
+ok   necro 4 off: nothing left behind 
+ok   necro 4 end: its own finisher starts at 0 health 
+ok   necro 4: it ends by itself after 3.3 s 
+ok   necro 4: the hero ends on the floor inside the island, facing a side 
+ok   necro 4 end: the mini boss is dead and its chest dropped 
+ok   necro 4 end: nothing left behind 
+ok   necro 4 enter: its own finisher starts at 0 health 
+ok   necro 4 enter: skipped at once 
+ok   necro 4 enter: the mini boss is dead and its chest dropped 
+ok   necro 4 enter: nothing left behind 
+ok   necro 4 nos: its own finisher starts at 0 health 
+ok   necro 4 nos: skipped at once 
+ok   necro 4 nos: the mini boss is dead and its chest dropped 
+ok   necro 4 nos: nothing left behind 
+ok   necro fists: no scene when scenes are off 
+ok   necro fists off: the mini boss is dead and its chest dropped 
+ok   necro fists off: nothing left behind 
+ok   necro fists off: still exactly two daggers 
+ok   necro fists end: its own finisher starts at 0 health 
+ok   necro fists: it ends by itself after 3.4 s 
+ok   necro fists: the hero ends on the floor inside the island, facing a side 
+ok   necro fists end: the mini boss is dead and its chest dropped 
+ok   necro fists end: nothing left behind 
+ok   necro fists end: still exactly two daggers 
+ok   necro fists end: both daggers back in hand 
+ok   necro fists enter: its own finisher starts at 0 health 
+ok   necro fists enter: skipped at once 
+ok   necro fists enter: the mini boss is dead and its chest dropped 
+ok   necro fists enter: nothing left behind 
+ok   necro fists enter: still exactly two daggers 
+ok   necro fists enter: both daggers back in hand 
+ok   necro fists nos: its own finisher starts at 0 health 
+ok   necro fists nos: skipped at once 
+ok   necro fists nos: the mini boss is dead and its chest dropped 
+ok   necro fists nos: nothing left behind 
+ok   necro fists nos: still exactly two daggers 
+ok   duelist 3: no scene when scenes are off 
+ok   duelist 3 off: the mini boss is dead and its chest dropped 
+ok   duelist 3 off: nothing left behind 
+ok   duelist 3 end: its own finisher starts at 0 health 
+ok   duelist 3: it ends by itself after 3.4 s 
+ok   duelist 3: the hero ends on the floor inside the island, facing a side 
+ok   duelist 3 end: the mini boss is dead and its chest dropped 
+ok   duelist 3 end: nothing left behind 
+ok   duelist 3 enter: its own finisher starts at 0 health 
+ok   duelist 3 enter: skipped at once 
+ok   duelist 3 enter: the mini boss is dead and its chest dropped 
+ok   duelist 3 enter: nothing left behind 
+ok   duelist 3 nos: its own finisher starts at 0 health 
+ok   duelist 3 nos: skipped at once 
+ok   duelist 3 nos: the mini boss is dead and its chest dropped 
+ok   duelist 3 nos: nothing left behind 
+ok   duelist 4: no scene when scenes are off 
+ok   duelist 4 off: the mini boss is dead and its chest dropped 
+ok   duelist 4 off: nothing left behind 
+ok   duelist 4 end: its own finisher starts at 0 health 
+ok   duelist 4: it ends by itself after 3.3 s 
+ok   duelist 4: the hero ends on the floor inside the island, facing a side 
+ok   duelist 4 end: the mini boss is dead and its chest dropped 
+ok   duelist 4 end: nothing left behind 
+ok   duelist 4 enter: its own finisher starts at 0 health 
+ok   duelist 4 enter: skipped at once 
+ok   duelist 4 enter: the mini boss is dead and its chest dropped 
+ok   duelist 4 enter: nothing left behind 
+ok   duelist 4 nos: its own finisher starts at 0 health 
+ok   duelist 4 nos: skipped at once 
+ok   duelist 4 nos: the mini boss is dead and its chest dropped 
+ok   duelist 4 nos: nothing left behind 
+ok   duelist fists: no scene when scenes are off 
+ok   duelist fists off: the mini boss is dead and its chest dropped 
+ok   duelist fists off: nothing left behind 
+ok   duelist fists off: still exactly two daggers 
+ok   duelist fists end: its own finisher starts at 0 health 
+ok   duelist fists: it ends by itself after 3.4 s 
+ok   duelist fists: the hero ends on the floor inside the island, facing a side 
+ok   duelist fists end: the mini boss is dead and its chest dropped 
+ok   duelist fists end: nothing left behind 
+ok   duelist fists end: still exactly two daggers 
+ok   duelist fists end: both daggers back in hand 
+ok   duelist fists enter: its own finisher starts at 0 health 
+ok   duelist fists enter: skipped at once 
+ok   duelist fists enter: the mini boss is dead and its chest dropped 
+ok   duelist fists enter: nothing left behind 
+ok   duelist fists enter: still exactly two daggers 
+ok   duelist fists enter: both daggers back in hand 
+ok   duelist fists nos: its own finisher starts at 0 health 
+ok   duelist fists nos: skipped at once 
+ok   duelist fists nos: the mini boss is dead and its chest dropped 
+ok   duelist fists nos: nothing left behind 
+ok   duelist fists nos: still exactly two daggers 
+ok   champion 3: no scene when scenes are off 
+ok   champion 3 off: the mini boss is dead and its chest dropped 
+ok   champion 3 off: nothing left behind 
+ok   champion 3 end: its own finisher starts at 0 health 
+ok   champion 3: it ends by itself after 3.4 s 
+ok   champion 3: the hero ends on the floor inside the island, facing a side 
+ok   champion 3 end: the mini boss is dead and its chest dropped 
+ok   champion 3 end: nothing left behind 
+ok   champion 3 enter: its own finisher starts at 0 health 
+ok   champion 3 enter: skipped at once 
+ok   champion 3 enter: the mini boss is dead and its chest dropped 
+ok   champion 3 enter: nothing left behind 
+ok   champion 3 nos: its own finisher starts at 0 health 
+ok   champion 3 nos: skipped at once 
+ok   champion 3 nos: the mini boss is dead and its chest dropped 
+ok   champion 3 nos: nothing left behind 
+ok   champion 4: no scene when scenes are off 
+ok   champion 4 off: the mini boss is dead and its chest dropped 
+ok   champion 4 off: nothing left behind 
+ok   champion 4 end: its own finisher starts at 0 health 
+ok   champion 4: it ends by itself after 3.3 s 
+ok   champion 4: the hero ends on the floor inside the island, facing a side 
+ok   champion 4 end: the mini boss is dead and its chest dropped 
+ok   champion 4 end: nothing left behind 
+ok   champion 4 enter: its own finisher starts at 0 health 
+ok   champion 4 enter: skipped at once 
+ok   champion 4 enter: the mini boss is dead and its chest dropped 
+ok   champion 4 enter: nothing left behind 
+ok   champion 4 nos: its own finisher starts at 0 health 
+ok   champion 4 nos: skipped at once 
+ok   champion 4 nos: the mini boss is dead and its chest dropped 
+ok   champion 4 nos: nothing left behind 
+ok   champion fists: no scene when scenes are off 
+ok   champion fists off: the mini boss is dead and its chest dropped 
+ok   champion fists off: nothing left behind 
+ok   champion fists off: still exactly two daggers 
+ok   champion fists end: its own finisher starts at 0 health 
+ok   champion fists: it ends by itself after 3.4 s 
+ok   champion fists: the hero ends on the floor inside the island, facing a side 
+ok   champion fists end: the mini boss is dead and its chest dropped 
+ok   champion fists end: nothing left behind 
+ok   champion fists end: still exactly two daggers 
+ok   champion fists end: both daggers back in hand 
+ok   champion fists enter: its own finisher starts at 0 health 
+ok   champion fists enter: skipped at once 
+ok   champion fists enter: the mini boss is dead and its chest dropped 
+ok   champion fists enter: nothing left behind 
+ok   champion fists enter: still exactly two daggers 
+ok   champion fists enter: both daggers back in hand 
+ok   champion fists nos: its own finisher starts at 0 health 
+ok   champion fists nos: skipped at once 
+ok   champion fists nos: the mini boss is dead and its chest dropped 
+ok   champion fists nos: nothing left behind 
+ok   champion fists nos: still exactly two daggers 
+ok   count 3 off: the win comes 
+ok   count 3 off: nothing left behind 
+ok   count 3 end: its own finisher starts 
+ok   count 3: it ends by itself after 4 s 
+ok   count 3 end: the win comes 
+ok   count 3 end: nothing left behind 
+ok   count 3 enter: its own finisher starts 
+ok   count 3 enter: skipped at once 
+ok   count 3 enter: the win comes 
+ok   count 3 enter: nothing left behind 
+ok   count 3 nos: its own finisher starts 
+ok   count 3 nos: skipped at once 
+ok   count 3 nos: the win comes 
+ok   count 3 nos: nothing left behind 
+ok   count 4 off: the win comes 
+ok   count 4 off: nothing left behind 
+ok   count 4 end: its own finisher starts 
+ok   count 4: it ends by itself after 4 s 
+ok   count 4 end: the win comes 
+ok   count 4 end: nothing left behind 
+ok   count 4 enter: its own finisher starts 
+ok   count 4 enter: skipped at once 
+ok   count 4 enter: the win comes 
+ok   count 4 enter: nothing left behind 
+ok   count 4 nos: its own finisher starts 
+ok   count 4 nos: skipped at once 
+ok   count 4 nos: the win comes 
+ok   count 4 nos: nothing left behind 
+ok   count fists off: the win comes 
+ok   count fists off: nothing left behind 
+ok   count fists off: still exactly two daggers 
+ok   count fists end: its own finisher starts 
+ok   count fists: it ends by itself after 4 s 
+ok   count fists end: the win comes 
+ok   count fists end: nothing left behind 
+ok   count fists end: still exactly two daggers 
+ok   count fists enter: its own finisher starts 
+ok   count fists enter: skipped at once 
+ok   count fists enter: the win comes 
+ok   count fists enter: nothing left behind 
+ok   count fists enter: still exactly two daggers 
+ok   count fists nos: its own finisher starts 
+ok   count fists nos: skipped at once 
+ok   count fists nos: the win comes 
+ok   count fists nos: nothing left behind 
+ok   count fists nos: still exactly two daggers 
+ok   walls duelist 3 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls golem 3 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls count 3 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 3 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls golem 3 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls count 3 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 3 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls golem 3 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls count 3 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 3 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls golem 3 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls count 3 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 4 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls golem 4 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls count 4 boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 4 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls golem 4 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls count 4 boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 4 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls golem 4 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls count 4 boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls duelist 4 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls golem 4 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls count 4 boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls duelist fists boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls golem fists boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls count fists boss 70 hero 150: plays, the hero stays on the screen and ends inside 
+ok   walls duelist fists boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls golem fists boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls count fists boss 70 hero 30: plays, the hero stays on the screen and ends inside 
+ok   walls duelist fists boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls golem fists boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls count fists boss 730 hero 650: plays, the hero stays on the screen and ends inside 
+ok   walls duelist fists boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls golem fists boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   walls count fists boss 730 hero 770: plays, the hero stays on the screen and ends inside 
+ok   fists throw kill duelist end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists throw kill duelist enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists throw kill golem end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists throw kill golem enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists throw kill count end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists throw kill count enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill duelist end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill duelist enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill golem end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill golem enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill count end: the scene plays, then two daggers in hand, none left on the floor or in flight 
+ok   fists bleed kill count enter: the scene plays, then two daggers in hand, none left on the floor or in flight 
+data {"draws": 30252, "D": {"warlord/3/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "hp": 100, "sp": 12}, "warlord/3/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "hp": 100, "sp": 12}, "warlord/3/enter": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "hp": 100, "sp": 12}, "warlord/3/nos": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "hp": 100, "sp": 12}, "warlord/4/off": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk to the right edge", "alive": 0, "es": 0, "zn": 0, "tm": 0, "kills": 1, "dead": true, "cleared": true, "inv": 0, "hp": 100, "sp": 12}, "warlord/4/end": {"mode": "play", "ch": 1, "cx": [500], "it": ["string"], "msg": "Gorrak the Warlord is defeated! A chest drops. Walk t

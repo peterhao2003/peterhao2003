@@ -1,0 +1,4 @@
+    g.translate(B.x,B.y+34);g.rotate(B.f*st.bow);g.translate(-B.x,-(B.y+34));g.translate(B.x,B.y-20);g.rotate(B.f*st.lean);g.translate(-B.x,-(B.y-20));
+    drawB();g.restore()}
+=====>
+    lean();drawB();g.restore()}

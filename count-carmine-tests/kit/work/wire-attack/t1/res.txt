@@ -1,0 +1,68 @@
+ok   weapon 0: a light attack (key held 1.5 s) makes exactly one swing_sword 
+ok   weapon 0: a heavy attack makes exactly one swing_sword_heavy 
+ok   weapon 1: a light attack (key held 1.5 s) makes exactly one swing_spear 
+ok   weapon 1: a heavy attack makes exactly one swing_spear_heavy 
+ok   weapon 2: a light attack (key held 1.5 s) makes exactly one swing_axe 
+ok   weapon 2: a heavy attack makes exactly one swing_axe_heavy 
+ok   weapon 4: a light attack (key held 1.5 s) makes exactly one swing_dagger 
+ok   weapon 4: a heavy attack makes exactly one swing_dagger_heavy 
+ok   weapon 5: a light attack (key held 1.5 s) makes exactly one swing_rapier 
+ok   weapon 5: a heavy attack makes exactly one swing_rapier_heavy 
+ok   bow light: one draw, one shot 
+ok   bow heavy: one draw, one heavy shot 
+ok   daggers gone: a jab is a punch 
+ok   daggers gone: a straight is a punch 
+ok   a light chain of three: three swings, rising pitch 
+ok   sword and shield: two swings then one shield bash 
+ok   sword and shield heavies: a heavy swing, then a shield slam 
+ok   axe heavy: swing and ground bite 
+ok   a light blow on a zombie: one hit_light 
+ok   the hit carries the foe x 
+ok   a heavy blow: one hit_heavy 
+ok   a heavy blow on five foes at once: one hit sound 
+ok   a critical blow: hit_crit instead of hit_light 
+ok   a light blow on a raised guard: hit_guard 
+ok   a heavy blow breaks the guard: guard_break 
+ok   a blow on an elite shield: hit_elite_shield 
+ok   the elite shield breaks: guard_break 
+ok   a wraith phased out: the blow passes through with no sound 
+ok   Storm: four blows, one zap 
+ok   a thrown knife: one knife_throw, one hit 
+ok   a thrown dagger: throw, then it sticks 
+ok   E by the foe pulls the dagger out 
+ok   Q with no dagger left: a refusal 
+ok   the homing sheath recalls the dagger once 
+ok   vampire Q: one orb_cast 
+ok   bow arrows on a foe: arrow_hit, at most one per arrow 
+ok   shield: one throw, a bounce per foe struck, one catch 
+ok   X without a Throwing Shield: a refusal 
+ok   weapon 0 skill (tap G) 
+ok   weapon 1 skill (tap G) 
+ok   weapon 2 skill (tap G) 
+ok   weapon 3 skill (tap G) 
+ok   weapon 4 skill (tap G) 
+ok   weapon 5 skill (tap G) 
+ok   the skill comes off its recharge: skill_ready once 
+ok   Whirlwind held 3 s: one whoosh per spin, no more than 8 a second 
+ok   Lunge then Piercing Charge: two lunge sounds 
+ok   Earthshaker: three quakes 
+ok   vampire held: crescents, bat swarm, burst 
+ok   Velvet Waltz: the third thrust steps behind the foe with one sound 
+ok   Air Smash: raised, then the landing 
+ok   Sky Shot: draw, shot, burst 
+ok   vampire jump smash: raised, landing 
+ok   a parry with Parry Shockwave: one wave sound 
+ok   the Count: a light on his shield rings (hit_guard), a heavy breaks it with no guard_break from this part 
+ok   a thief hit lets go of the dagger: dagger_pull once, and the blow sounds 
+ok   a warded foe: one soft ring for three quick blows, another once its .6 s are over, no hit sound 
+ok   V switches the bow target: one ui_pick 
+ok   critical arrows: hit_crit, no arrow_hit 
+ok   a heavy arrow: one arrow_hit, pitched lower 
+ok   a bigger foe sounds lower 
+ok   weapon 0: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+ok   weapon 1: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+ok   weapon 2: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+ok   weapon 3: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+ok   weapon 4: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+ok   weapon 5: 10 s of fighting, no name above 80 plays (8 a second), and a hit sound happened 
+data {"busy0": {"swing_sword": 9, "hit_light": 9, "swing_sword_heavy": 2, "hit_heavy": 4, "ui_deny": 3, "hit_crit": 8, "knife_throw": 1, "skill_whirl": 1, "shield_bash": 2}, "busy1": {"swing_spear": 8, "hit_light": 8, "hit_crit": 9, "swing_spear_heavy": 2, "hit_heavy": 5, "ui_deny": 3, "knife_throw": 1, "skill_lunge": 1, "shield_bash": 3}, "busy2": {"swing_axe": 8, "hit_light": 7, "hit_crit": 8, "swing_axe_heavy": 4, "hit_heavy": 6, "sw2_axe_ground": 3, "ui_deny": 2, "skill_quake": 1}, "busy3": {"bow_draw": 14, "bow_shot": 9, "arrow_hit": 14, "hit_crit": 12, "bow_shot_heavy": 3, "ui_deny": 3, "knife_throw": 1, "skill_arrow_rain": 1, "hit_heavy": 1}, "busy4": {"swing_dagger": 10, "hit_light": 10, "hit_crit": 7, "swing_dagger_heavy": 3, "hit_heavy": 3, "ui_deny": 3, "dagger_throw": 2, "dagger_stick": 2, "skill_shadow_step": 1, "dagger_pull": 2}, "busy5": {"swing_rapier": 10, "hit_crit": 17, "hit_light": 10, "swing_rapier_heavy": 3, "hit_heavy": 8, "ui_deny": 3, "orb_cast": 1, "skill_crescents": 1, "hero_dash_bat": 2}}

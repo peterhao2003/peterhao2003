@@ -1,0 +1,2 @@
+FAIL a scene that rebuilds its cache "when J.S!==S" (DESIGN.md, STYLE.md rule 8) sees the S change in world() {"S0": 1, "S": 2, "artS": 1, "sawChange": 0, "frames": 40}
+FAIL touch: tapping the canvas or any on-screen pad button skips the journey {"still": "journey", "t": 0.5499999999999999, "t0": 0.5000000000000004, "pad": ["a", "d", "w", "s", "c", "e", "r", "f", "q", "x", "g", "v", "i", "tab"]}

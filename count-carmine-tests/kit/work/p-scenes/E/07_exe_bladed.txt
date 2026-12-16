@@ -1,0 +1,6 @@
+lean();drawB();g.restore()}
+=====>
+lean();
+    /* while he holds the hero in front of him his blade (held level, 60 long) is hidden behind their body: drawn, it came out through their far side. Only the hilt shows; it slides back out as he swings them up */
+    if(st.rv<1){const x0=18+64*st.rv;g.beginPath();g.rect(B.x-300,B.y-300,600,600);g.rect(B.f>0?B.x+x0:B.x-82,B.y-24,82-x0,12);g.clip('evenodd')}
+    drawB();g.restore()}

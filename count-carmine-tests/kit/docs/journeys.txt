@@ -1,0 +1,244 @@
+JOURNEYS: the registry and helpers and the whole Forest Trail scene as a model
+(lines copied from base.html, version 1.6.0; the number before each line is its line number there)
+
+----- lines 1390 to 1521 -----
+1390: /* ---------- journeys between islands ----------
+1391:    After the hero hops off an island (startCut('leave')) the next island is set up at once (setupStage, exactly as before) and a JOURNEY
+1392:    plays: a full-screen scene of 4 to 9 s painted in the destination's theme colours (th), with the real hero drawing; then the usual
+1393:    arrival (startCut('arrive')). The journey lives in cut (cut.kind==='journey'), so cut=null cancels it (the hero already stands at the
+1394:    island's arrival spot), Enter skips it, and noScene() never starts one. The destination's arrival checkpoint is written as the journey
+1395:    starts, so a page closed mid-journey continues on the new island, with the usual hop-in.
+1396:    ADDING A JOURNEY: jnDef('name',{pick,dur,start,step,draw,castle,out})
+1397:     pick(from,to)  weight of this journey for a trip from island def `from` to island def `to` (0 = never). The castle (to.goal==='boss')
+1398:                    only takes journeys marked castle:1, and those go nowhere else. The journey played last is skipped when another fits.
+1399:     dur            seconds (a number, or a function (s) => seconds): 4 to 7, the castle road 8
+1400:     start(s)       once: build the cached layers (jnLayer), place things. s is the journey state (= cut): s.t time, s.u = t/dur, s.dur,
+1401:                    s.from, s.to (island defs), s.th (the destination's TH colours), s.rd (a random number 0..1 fixed for this trip)
+1402:     step(s,dt)     moves things and plays sounds (jnAt(s,key,t,name): a sound once when s.t passes t)
+1403:     draw(s)        paints the whole screen (800 x 450, screen units). The island card, 'Enter skips' and the fades are added after it
+1404:     out            the colour the journey fades out to, as 'r,g,b' (default night blue-black)
+1405:    Helpers: jnHero(x,y,o)  the real hero (drawP) with its feet at x,y; o = {f,mv,wt,on,vy,lt,sc,sh} (sc scale, sh false: no shadow)
+1406:             jnLayer(s,k,w,h,fn)  an off-screen picture built once per trip (fn draws into it with g); blit(it,x,y) or jnTile it
+1407:             jnTile(cv,x,y)  a picture that repeats sideways, shifted by x (parallax: x = -camera*factor)
+1408:             jnSky(s)        the destination's sky with its sun or moon and stars (cached)
+1409:             jnIsle(w,top,seed,dir,c)  paints a floating island (grass top at y=top) in the colours c, trees or spires on top
+1410:             jnStepSfx(s,ph,name)  a footstep sound each time the stride phase ph passes half a stride
+1411:             jnClouds(w,h,seed,col,sh,n,sc)  (inside jnLayer) a bank of clouds that tiles sideways; jnFlame(s,x,y,k,tl) a torch flame
+1412:             (tl = when it was lit, -1 = an ember; it flares, then burns steadily); jnBanner(s,x,y,w,l,p) a rippling banner;
+1413:             jnAnimal(s,x,y,a) the deer, rabbit or owl of the forest trail (a = {k,st:'graze'|'alert'|'bolt',t,f,ph,y})
+1414:             jnR(seed) a seeded random generator, jnE(u) a smooth ease, jnAmb(dx) the island's weather particles moved by dx
+1415:    Keep a journey cheap: build everything that does not move once with jnLayer, never a transparent picture the size of the screen,
+1416:    and few large glows (halo, pillar); jn-perf.js checks that a journey frame costs no more than a play frame.
+1417:    Other code can test jnOn(): true while a journey is shown (the hero drawn by jnHero is then not on the island at P.x, P.y). */
+1418: const JN={},JNL=[];let jnLast='';
+1419: const jnOn=()=>!!cut&&cut.kind==='journey';
+1420: function jnDef(k,o){if(!JN[k])JNL.push(k);JN[k]=o;return o}
+1421: function jnPick(from,to){
+1422:  const bos=to.goal==='boss';let c=JNL.map(k=>({k,w:!!JN[k].castle===bos?Math.max(0,+JN[k].pick(from,to)||0):0})).filter(o=>o.w>0);
+1423:  if(c.some(o=>o.k!==jnLast))c=c.filter(o=>o.k!==jnLast);
+1424:  let r=rnd()*c.reduce((a,o)=>a+o.w,0);for(const o of c)if((r-=o.w)<0)return o.k;return c.length?c[c.length-1].k:''}
+1425: /* called by endCut right after the next island is set up; from = the island just left; k forces a journey (tests, films) */
+1426: function jnBegin(from,k){
+1427:  if(noScene()||mode!=='play'||!from)return;
+1428:  k=JN[k]?k:jnPick(from,CUR);if(!k)return;const d=JN[k];
+1429:  cut=null;stones=[];P.x=th.castle?80:70;P.y=G;P.vy=0;P.on=true;P.mv=false;P.jc=0;
+1430:  arrived();   /* the destination's arrival checkpoint now: closing the page mid-journey continues on the new island */
+1431:  const s={kind:'journey',jn:k,t:0,u:0,from,to:CUR,th,rd:rnd(),lay:{},once:{},stepN:-1,dx:0};
+1432:  s.dur=clamp(+(typeof d.dur==='function'?d.dur(s):d.dur)||6,3,10);jnLast=k;
+1433:  s.card=jnCardTxt();d.start(s);cut=s;sfx('jn_start')}
+1434: function jnStep(dt){const s=cut,d=JN[s.jn];SS.time-=dt;s.t+=dt;   /* the trip does not count as time spent on the island */
+1435:  s.u=clamp(s.t/s.dur,0,1);if(d.step)d.step(s,dt);if(cut===s&&(s.t>=s.dur||tap('enter')))jnEnd(s)}
+1436: /* the journey is over (or skipped): the usual arrival; the castle road already ends inside the hall */
+1437: function jnEnd(s){cut=null;sfx('jn_arrive');startCut('arrive');if(JN[s.jn].castle){endCut();fade=0;flash=1}}
+1438: function jnDraw(){
+1439:  const s=cut,d=JN[s.jn];g.save();d.draw(s);g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';
+1440:  jnCard(s);
+1441:  blit(jnLayer(s,'skip',80,18,()=>{g.fillStyle='rgba(10,6,18,.35)';rr(0,0,80,18,9);g.fill();g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.85)';g.fillText('Enter skips',40,13)}),W/2-40,H-27);
+1442:  /* in from the black of the hop off the old island, out to black (or the journey's own colour) */
+1443:  const fi=1-s.t/.5,fo=(s.t-(s.dur-.45))/.45,f=Math.max(fi,fo);
+1444:  if(f>0){g.fillStyle='rgba('+(fo>fi&&d.out||'10,5,25')+','+Math.min(1,f).toFixed(2)+')';g.fillRect(0,0,W,H)}}
+1445: /* the card: which island this is and what waits there, in the HUD's words */
+1446: function jnCardTxt(){
+1447:  const c=CUR,t=(wv>NS+1?'Endless isle '+depth():'Isle '+wv+' of '+(NS+1))+' · '+c.name;
+1448:  const gl=c.goal==='mini'?EN[c.mini].nm+' guards this island':c.goal==='boss'?GOALS.boss:GOALS[c.goal]+(c.kind==='elite'?' · elite foes':'');
+1449:  return[t,gl,c.haz&&HZN[c.haz]?'Hazard: '+HZN[c.haz]:'']}
+1450: function jnCard(s){
+1451:  const a=clamp(Math.min((s.t-.5)/.45,(s.dur-.6-s.t)/.45),0,1);if(a<=0)return;
+1452:  const L=s.card;if(!s.cw){g.font='700 17px '+FD;let w=g.measureText(L[0]).width;g.font='12px '+FB;w=Math.max(w,g.measureText(L[1]).width,g.measureText(L[2]).width);s.cw=Math.min(620,Math.ceil(w)+70)}
+1453:  const w=s.cw,h=L[2]?72:56,c=jnLayer(s,'card',w,h,()=>{
+1454:   g.fillStyle='rgba(14,8,22,.74)';rr(1,1,w-2,h-2,10);g.fill();g.strokeStyle='rgba(232,194,122,.75)';g.lineWidth=1.2;rr(4.5,4.5,w-9,h-9,7);g.stroke();
+1455:   g.fillStyle='#e8c27a';for(const x of [16,w-16]){g.beginPath();g.moveTo(x,17);g.lineTo(x+5,23);g.lineTo(x,29);g.lineTo(x-5,23);g.closePath();g.fill()}
+1456:   g.textAlign='center';g.fillStyle='#ffffff';g.font='700 17px '+FD;g.fillText(L[0],w/2,29);
+1457:   g.fillStyle='#f3e6c8';g.font='12px '+FB;g.fillText(L[1],w/2,47);if(L[2]){g.fillStyle='#ffb27a';g.font='11px '+FB;g.fillText(L[2],w/2,63)}});
+1458:  g.globalAlpha=a;blit(c,Math.round(W/2-w/2),Math.round(16-(1-a)*8));g.globalAlpha=1}
+1459: /* the real hero, drawn with its feet at screen x,y in one of the poses it already has; P is put back as it was afterwards */
+1460: const JNP=['x','y','f','mv','wt','on','vy','lt','lock','act','sk0','dash','hurt','shOut','stun','blk'];
+1461: function jnHero(x,y,o){
+1462:  o=o||{};const sv=JNP.map(n=>P[n]),c=o.sc||1;
+1463:  P.x=0;P.y=0;P.f=o.f||1;P.mv=!!o.mv;P.wt=o.wt||0;P.on=o.on!==false;P.vy=o.vy||0;P.lt=o.lt||0;P.lock=null;P.act='';P.sk0='';P.dash=0;P.hurt=0;P.shOut=null;P.stun=0;P.blk=0;
+1464:  g.save();g.translate(x,y);if(c!==1)g.scale(c,c);
+1465:  if(o.sh!==false){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,2,15,4,0,0,TAU);g.fill()}
+1466:  try{drawP()}finally{g.restore();JNP.forEach((n,i)=>{P[n]=sv[i]})}}
+1467: /* a big picture cv placed at world x,y, drawn only where it meets the visible world rectangle v=[x0,y0,x1,y1]: under a zoom,
+1468:    scaling only the visible part of a big picture is much cheaper than scaling all of it */
+1469: function jnPart(cv,x,y,v){const a=Math.max(x,v[0]),b=Math.max(y,v[1]),c=Math.min(x+cv.lw,v[2]),d=Math.min(y+cv.lh,v[3]);if(c<=a||d<=b)return;
+1470:  const k=cv.width/cv.lw;g.drawImage(cv,(a-x)*k,(b-y)*k,(c-a)*k,(d-b)*k,a,b,c-a,d-b)}
+1471: /* light rays baked once into a picture: n rays from x,y (in the picture), turned by angles a0, a0+da ..., widths w0+i*dw, length l */
+1472: function jnRays(s,k,w,h,x,y,n,a0,da,w0,dw,l,c,al){return jnLayer(s,k,w,h,()=>{for(let i=0;i<n;i++){g.save();g.translate(x,y);g.rotate(a0+i*da);pillar(0,0,w0+i*dw,l,c,al);g.restore()}})}
+1473: function jnLayer(s,k,w,h,fn){let c=s.lay[k];if(!c){const p=mkCv(w,h);onto(p[1],fn);c=s.lay[k]=p[0]}return c}
+1474: function jnTile(cv,x,y){const w=cv.lw;let a=x%w;if(a>0)a-=w;for(;a<W;a+=w)g.drawImage(cv,Math.round(a*S)/S,y,w,cv.lh)}
+1475: const jnE=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
+1476: function jnR(seed){let a=(seed*9301+49297)%233280||1;return()=>(a=(a*9301+49297)%233280)/233280}
+1477: function jnAt(s,k,t,name,o){if(s.once[k]||s.t<t)return false;s.once[k]=1;if(name)sfx(name,o);return true}
+1478: function jnStepSfx(s,ph,name){const n=Math.floor(ph/PI);if(n!==s.stepN){if(s.stepN>=0)sfx(name,{v:.35});s.stepN=n}}
+1479: /* the island's own weather (rain, snow, leaves, fireflies, embers ...) drifting with the journey's camera */
+1480: function jnAmb(dx){const c0=cam,p0=camP;cam=dx;camP=0;try{drawAmb()}finally{cam=c0;camP=p0}}
+1481: function jnSky(s){
+1482:  const c=s.th;return blit(jnLayer(s,'sky',W,H,()=>{
+1483:   g.fillStyle=lg(0,0,0,H,c.sky[0],c.sky[1],c.sky[2]);g.fillRect(0,0,W,H);
+1484:   const r=jnR(7),dark=!!(c.stars||c.moon);
+1485:   if(dark)for(let i=0;i<90;i++){g.globalAlpha=.25+r()*.6;g.fillStyle='#ffffff';const z=r()<.12?1.8:1;g.fillRect(r()*W,r()*H*.6,z,z)}
+1486:   g.globalAlpha=1;
+1487:   if(c.orb){const x=610,y=92;halo(x,y,150,c.orb,.55);halo(x,y,70,c.orb,.6);g.fillStyle=c.orb;circ(x,y,dark?22:30);g.fill();
+1488:    if(dark){g.fillStyle='rgba(0,0,0,.12)';circ(x-7,y-4,6);g.fill();circ(x+6,y+7,4);g.fill()}}}),0,0)}
+1489: /* a floating island: flat grass top at y=top across x 0..w, a rock body tapering to a tip below; dir = the side its edge faces
+1490:    (1 right, -1 left); c = TH colours. Trees for green themes, glowing spires for the rest */
+1491: function jnIsle(w,top,seed,dir,c){
+1492:  const r=jnR(seed),dk=c.dirt,gr=c.gr,tip=top+170+r()*60,tx=w*(.45+r()*.1);
+1493:  const pts=[];for(let i=0;i<=14;i++){const u=i/14;pts.push([u*w,top+10+(tip-top-10)*Math.pow(Math.sin(PI*u),.75)*(1-.25*Math.abs(u-tx/w))+(i%14?(r()-.5)*16:0)])}
+1494:  g.fillStyle=lg(0,top,0,tip,dk[0],dk[1],mix(dk[1],'#000000',.35));g.beginPath();g.moveTo(0,top);pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(w,top);g.closePath();g.fill();
+1495:  g.save();g.clip();g.strokeStyle=hexA(mix(dk[1],'#000000',.4),.45);g.lineWidth=2;
+1496:  for(let k=0;k<5;k++){const y=top+26+k*26;g.beginPath();g.moveTo(0,y);for(let x=0;x<=w;x+=40)g.lineTo(x,y+Math.sin(x*.05+k*2)*5);g.stroke()}
+1497:  g.fillStyle=hexA(mix(dk[0],'#ffffff',.25),.35);for(let k=0;k<26;k++){const x=r()*w,y=top+18+r()*(tip-top)*.7;g.beginPath();g.ellipse(x,y,4+r()*8,2+r()*3,0,0,TAU);g.fill()}
+1498:  g.fillStyle=lg(dir>0?w:0,0,dir>0?w-60:60,0,'rgba(255,255,255,.14)','rgba(255,255,255,0)');g.fillRect(0,top,w,tip-top);g.restore();
+1499:  /* hanging roots */
+1500:  g.strokeStyle=mix(c.trunk||dk[1],'#000000',.2);g.lineWidth=1.6;for(let k=0;k<9;k++){const x=20+r()*(w-40),l=14+r()*30;g.beginPath();g.moveTo(x,top+12);g.quadraticCurveTo(x+(r()-.5)*14,top+12+l*.6,x+(r()-.5)*10,top+12+l);g.stroke()}
+1501:  /* the grass cap with a scalloped lip and blades */
+1502:  g.fillStyle=gr[0];g.beginPath();g.moveTo(-4,top-3);g.lineTo(w+4,top-3);for(let x=w+4;x>=-4;x-=12)g.quadraticCurveTo(x-6,top+16+r()*5,x-12,top+9);g.closePath();g.fill();
+1503:  g.fillStyle=gr[1];g.fillRect(-4,top-4,w+8,8);g.fillStyle=gr[2];g.fillRect(-4,top-4,w+8,2.5);
+1504:  g.fillStyle=gr[1];for(let x=0;x<w;x+=5){const h=3+r()*6;g.beginPath();g.moveTo(x,top-3);g.lineTo(x+1.5+r(),top-3-h);g.lineTo(x+3.5,top-3);g.fill()}
+1505:  if(c.fl){const fc=['#ffffff','#ffe14a','#ff8ab0','#b08aff'];for(let k=0;k<14;k++){g.fillStyle=fc[k%4];circ(r()*w,top-4-r()*4,1.8);g.fill()}}
+1506:  /* what grows on top: trees (never in front of the bridge end), else rock spires with glowing tips */
+1507:  const t0=th;th=c;try{
+1508:   const n=3+Math.floor(r()*2);for(let k=0;k<n;k++){const x=dir>0?20+r()*(w-130):110+r()*(w-130),sc=.7+r()*.45;
+1509:    if(c.leaf){g.save();g.translate(0,top);tree(x,sc,r);g.restore()}
+1510:    else{const h=50+r()*70;g.fillStyle=lg(x-10,0,x+10,0,mix(c.mt[0],'#000000',.1),c.mt[1]);g.beginPath();g.moveTo(x-12,top);g.lineTo(x-3,top-h);g.lineTo(x+3,top-h+6);g.lineTo(x+12,top);g.closePath();g.fill();
+1511:     if(c.glow){halo(x,top-h,22,c.glow,.8);g.fillStyle=c.glow;circ(x-1,top-h+2,2.6);g.fill()}}}
+1512:  }finally{th=t0}}
+1513: /* a bank of clouds that repeats every w (tiles cleanly) */
+1514: function jnClouds(w,h,seed,col,sh,n,sc){const r=jnR(seed);for(let i=0;i<n;i++){const x=r()*w,y=h*.35+r()*h*.45,s=sc*(.8+r()*.7);for(const dx of [-w,0,w])if(x+dx>-90*s&&x+dx<w+90*s)cloud(x+dx,y,s,col,sh)}
+1515:  g.fillStyle=col;g.fillRect(0,h*.72,w,h*.28)}
+1516: /* ---- the rope bridge: a plank bridge sagging between two sky islands; the fallback for every island ----
+1517:    world units: the bridge hangs from x=0 (the island left behind) to x=L (the destination), its ends at y=0, sagging SAG in the middle.
+1518:    The camera starts wide on the whole bridge and closes in as the hero crosses, so the destination grows nearer */
+1519: const JNB={L:880,N:40,SAG:58,CR:17,PW:19};
+1520: const jnBy=x=>x<=0||x>=JNB.L?0:JNB.SAG*Math.sin(PI*x/JNB.L);
+1521: /* the bridge's surface at x: its sag, the dip under the hero's weight, and each plank's own spring */
+----- lines 1603 to 1709 -----
+1603: function jnRope(s,o,col,w){const L=JNB.L;g.strokeStyle=col;g.lineWidth=w;g.lineJoin='round';g.beginPath();g.moveTo(-14,-46-o*.2);for(let x=0;x<=L;x+=L/20)g.lineTo(x,jnBrope(s,x,o));g.lineTo(L+14,-46-o*.2);g.stroke()}
+1604: function jnSplint(s,x,y,n){for(let i=0;i<n;i++)s.sp.push({x:x+(rnd()-.5)*16,y,vx:(rnd()-.5)*160,vy:-60-rnd()*160,a:rnd()*6,va:(rnd()-.5)*20,w:3+rnd()*5,l:1.2,c:rnd()<.5?'#8a5a32':'#c08a52'})}
+1605: /* ---- the forest trail: a walk along a path through layered woods, for meadow, autumn, dusk, sunset and night islands ----
+1606:    screen units; the camera scrolls at a steady pace while the hero walks a little faster, drifting from the left towards the middle */
+1607: const JNF={GY:380,TH:['meadow','autumn','dusk','sunset','night']};
+1608: const jnFx=(s,t)=>150+178*t,jnFc=t=>118*t;   /* the hero's world x and the camera's at time t */
+1609: jnDef('forest',{pick:(f,t)=>JNF.TH.includes(t.th)?2:0,dur:6.2,
+1610:  start(s){
+1611:   const c=s.th,r=jnR(Math.floor(s.rd*1e5)+9),GY=JNF.GY,dark=!!c.stars||s.to.th==='dusk',lf=c.leaf,haze=c.sky[1];
+1612:   const an=s.to.th==='night'||s.to.th==='dusk'?'owl':s.to.th==='meadow'?(s.rd<.5?'rabbit':'deer'):'deer';
+1613:   Object.assign(s,{wt:0,an:{k:an,x:jnFx(s,1.05)+300,st:'graze',t:0,f:-1,ph:0,y:0,vy:0},lv:[],ff:[],dark});
+1614:   /* far: a ridge, then a row of hazy trees */
+1615:   s.ridge=jnLayer(s,'ridge',1100,200,()=>{const q=jnR(3);g.fillStyle=mix(c.mt[0],haze,.35);g.beginPath();g.moveTo(0,200);for(let x=0;x<=1100;x+=44)g.lineTo(x,90-Math.sin(x*.0057*TAU/6.2)*30-q()*16);g.lineTo(1100,200);g.closePath();g.fill();
+1616:    g.fillStyle=mix(c.mt[1],haze,.3);g.beginPath();g.moveTo(0,200);for(let x=0;x<=1100;x+=30)g.lineTo(x,130-Math.sin(x*.0114*TAU/12.5+2)*22-q()*10);g.lineTo(1100,200);g.closePath();g.fill()});
+1617:   const trees=(w,base,n,s0,s1,seed)=>{const q=jnR(seed),t0=th;th=c;try{for(let i=0;i<n;i++){const x=(i+.2+q()*.6)*w/n,sc=s0+q()*(s1-s0);for(const ox of [-w,0,w]){const X=x+ox;if(X<-90*sc||X>w+90*sc)continue;g.save();g.translate(0,base);const qq=jnR(seed*7+i);tree(X,sc,qq);g.restore()}}}finally{th=t0}};
+1618:   s.far=jnLayer(s,'far',1000,260,()=>{trees(1000,250,13,.75,1.05,5);g.globalCompositeOperation='source-atop';g.fillStyle=hexA(haze,.55);g.fillRect(0,0,1000,260)});
+1619:   s.mid=jnLayer(s,'mid',1300,350,()=>{trees(1300,330,7,1.35,1.75,8);
+1620:    g.fillStyle=mix(lf[0],'#000000',.15);for(let i=0;i<14;i++){const x=r()*1300;g.beginPath();el(x,330,26+r()*20,14+r()*6);el(x+20,326,18,12);g.fill()}
+1621:    g.globalCompositeOperation='source-atop';g.fillStyle=hexA(haze,.16);g.fillRect(0,0,1300,350)});
+1622:   /* the path: a grass bank behind, the trodden dirt, the grass in front with flowers, ferns, stones and mushrooms */
+1623:   s.path=jnLayer(s,'path',1200,110,()=>{const q=jnR(13),gr=c.gr,dk=c.dirt,y0=GY-40;
+1624:    g.fillStyle=gr[0];g.fillRect(0,0,1200,110);g.fillStyle=gr[1];for(let x=0;x<1200;x+=4){const h=4+q()*9;g.beginPath();g.moveTo(x,6);g.lineTo(x+2,6-h);g.lineTo(x+4,6);g.fill()}
+1625:    g.fillStyle=lg(0,6,0,30,gr[1],gr[0]);g.fillRect(0,6,1200,24);
+1626:    g.fillStyle=lg(0,30,0,58,mix(dk[0],'#ffffff',.12),dk[0],mix(dk[0],dk[1],.4));g.beginPath();g.moveTo(0,32);for(let x=0;x<=1200;x+=60)g.lineTo(x,31+Math.sin(x*.0105)*2.5);g.lineTo(1200,58);for(let x=1200;x>=0;x-=60)g.lineTo(x,57+Math.sin(x*.0157)*2.5);g.closePath();g.fill();
+1627:    g.fillStyle=hexA(mix(dk[0],'#ffffff',.3),.35);g.fillRect(0,40,1200,5);
+1628:    for(let i=0;i<70;i++){const x=q()*1200,y=34+q()*22;g.fillStyle=q()<.5?mix(dk[1],dk[0],.5):mix(dk[0],'#ffffff',.25);g.beginPath();el(x,y,1.5+q()*2.5,1+q()*1.4);g.fill()}
+1629:    g.fillStyle=lg(0,56,0,110,gr[1],mix(gr[0],'#000000',.25));g.beginPath();g.moveTo(0,110);g.lineTo(0,58);for(let x=0;x<=1200;x+=6)g.lineTo(x,58-(x%12?5+q()*5:0));g.lineTo(1200,110);g.closePath();g.fill();
+1630:    g.fillStyle=gr[2];for(let x=0;x<1200;x+=9){const h=5+q()*10;g.beginPath();g.moveTo(x,64);g.lineTo(x+2,64-h);g.lineTo(x+4.5,64);g.fill()}
+1631:    for(let i=0;i<18;i++){const x=q()*1200,y=78+q()*24;g.strokeStyle=mix(lf[0],'#000000',.1);g.lineWidth=2;for(let k=-2;k<=2;k++){g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+k*7,y-14,x+k*12,y-10+Math.abs(k)*3);g.stroke()}}
+1632:    for(let i=0;i<10;i++){const x=q()*1200,y=70+q()*10;g.fillStyle='#efe6d8';g.fillRect(x-1,y-6,2.4,7);g.fillStyle=q()<.5?'#d0402a':'#c8925a';g.beginPath();g.ellipse(x+.2,y-6,5,3.4,0,PI,TAU);g.fill();g.fillStyle='#ffffff';g.fillRect(x-2,y-8,1.4,1.4)}
+1633:    for(let i=0;i<12;i++){const x=q()*1200;g.fillStyle=mix('#8a8a90',dk[0],.4);g.beginPath();el(x,62+q()*30,4+q()*5,3+q()*2);g.fill()}
+1634:    if(c.fl||s.to.th==='meadow'){const fc=['#ffffff','#ffe14a','#ff8ab0','#b08aff'];for(let i=0;i<40;i++){const x=q()*1200,y=62+q()*40;g.strokeStyle=gr[0];g.lineWidth=1;g.beginPath();g.moveTo(x,y);g.lineTo(x,y+6);g.stroke();g.fillStyle=fc[i%4];circ(x,y,2);g.fill()}}});
+1635:   /* hanging leaves along the top, and dark trunks and bushes that pass close in front */
+1636:   s.can=jnLayer(s,'can',1200,120,()=>{const q=jnR(17),cc=mix(lf[0],'#000000',.35);g.fillStyle=cc;g.beginPath();for(let x=0;x<1200;x+=22){el(x,0,26+q()*10,18+q()*26)}g.fill();
+1637:    g.fillStyle=mix(lf[0],'#000000',.15);g.beginPath();for(let x=8;x<1200;x+=34)el(x,6,14+q()*8,10+q()*14);g.fill();
+1638:    g.strokeStyle=mix(lf[0],'#000000',.3);g.lineWidth=1.4;for(let i=0;i<9;i++){const x=q()*1200,l=40+q()*60;g.beginPath();g.moveTo(x,10);g.quadraticCurveTo(x+6,l*.5,x+2,l);g.stroke();g.fillStyle=lf[1];for(let k=14;k<l;k+=10){g.beginPath();el(x+3+Math.sin(k)*3,k,3.2,1.8);g.fill()}}});
+1639:   /* (the trunk and the bushes are separate small pictures: one transparent picture the size of the screen would cost a full-screen copy each frame) */
+1640:   s.trunk=jnLayer(s,'trunk',64,H+12,()=>{const x=32,dk=mix(c.trunk,'#000000',.55);g.fillStyle=lg(x-30,0,x+30,0,dk,mix(c.trunk,'#000000',.35),dk);g.beginPath();g.moveTo(x-26,H);g.quadraticCurveTo(x-18,H*.5,x-22,0);g.lineTo(x+22,0);g.quadraticCurveTo(x+16,H*.5,x+30,H);g.closePath();g.fill();
+1641:    g.strokeStyle=hexA(mix(c.trunk,'#000000',.7),.7);g.lineWidth=2;for(let k=0;k<6;k++){g.beginPath();g.moveTo(x-12+k*5,40+k*50);g.lineTo(x-10+k*5,90+k*50);g.stroke()}});
+1642:   s.bush=jnLayer(s,'bush',1700,52,()=>{const q=jnR(23);g.fillStyle=mix(lf[0],'#000000',.6);for(let i=0;i<9;i++){const x=q()*1700,w=50+q()*40,h=26+q()*20;g.beginPath();for(const ox of [-1700,0,1700]){el(x+ox,52,w,h);el(x+ox+40,56,40,22)}g.fill()}});
+1643:   s.sign=jnLayer(s,'sign',190,110,()=>{
+1644:    g.font='700 11px '+FD;const n1=s.to.name,n2=s.from.name||'',w1=Math.min(150,g.measureText(n1).width+22),w2=Math.min(130,g.measureText(n2).width+18);
+1645:    g.fillStyle='#4a2c16';g.fillRect(91,14,8,96);g.fillStyle='#7a4e2a';g.fillRect(92,14,5,96);
+1646:    const board=(x,y,w,d,txt,f)=>{g.fillStyle='#3a2210';g.beginPath();g.moveTo(x,y-1);g.lineTo(x+d*w,y-1);g.lineTo(x+d*(w+10),y+9);g.lineTo(x+d*w,y+19);g.lineTo(x,y+19);g.closePath();g.fill();
+1647:     g.fillStyle=lg(0,y,0,y+18,'#c89a62','#9a6a3a');g.beginPath();g.moveTo(x,y+1);g.lineTo(x+d*(w-1),y+1);g.lineTo(x+d*(w+7),y+9);g.lineTo(x+d*(w-1),y+17);g.lineTo(x,y+17);g.closePath();g.fill();
+1648:     g.fillStyle='#3a2210';g.font=f;g.textAlign='center';g.fillText(txt,x+d*w/2,y+13,w-8)};
+1649:    board(95,18,w1,1,n1,'700 11px '+FD);if(n2)board(95,42,w2,-1,n2,'700 9px '+FD)});
+1650:   if(lf)for(let i=0;i<16;i++)s.lv.push({x:rnd()*W,y:rnd()*H,vy:28+rnd()*22,p:rnd()*6,sz:3+rnd()*2.5,c:lf[i%3]});
+1651:   if(s.dark)for(let i=0;i<20;i++)s.ff.push({x:rnd()*W,y:170+rnd()*200,p:rnd()*6,q:rnd()*6})},
+1652:  step(s,dt){
+1653:   const a=s.an,hx=jnFx(s,s.t);s.wt+=11*dt;jnStepSfx(s,s.wt,'jn_step_grass');a.t+=dt;a.ph+=dt;
+1654:   if(a.st==='graze'&&a.x-hx<250){a.st='alert';a.t=0}
+1655:   else if(a.st==='alert'&&a.t>.6){a.st='bolt';a.t=0;a.f=1;a.vy=a.k==='owl'?-60:0;sfx('jn_animal')}
+1656:   else if(a.st==='bolt'){a.x+=(a.k==='owl'?190:a.k==='rabbit'?300:340)*dt;if(a.k==='owl'){a.vy-=40*dt;a.y+=a.vy*dt}}
+1657:   for(const l of s.lv){l.y+=l.vy*dt;l.x+=(Math.sin(s.t*1.8+l.p)*30-38)*dt;if(l.y>H+10){l.y=-10;l.x=rnd()*W*1.2}if(l.x<-10)l.x+=W+20}},
+1658:  draw(s){
+1659:   const c=s.th,GY=JNF.GY,cx=jnFc(s.t),hx=jnFx(s,s.t),a=s.an,lf=c.leaf;s.dx=cx-(s.pcx===undefined?cx:s.pcx);s.pcx=cx;
+1660:   jnSky(s);jnTile(s.ridge,-cx*.08,150);jnTile(s.far,-cx*.22,112);
+1661:   /* shafts of light through the trees: warm by day, pale moonbeams at night */
+1662:   const lc=s.dark?'#cfe0ff':(c.orb||'#fff6b0');
+1663:   const sh=jnLayer(s,'shaft',1320,H,()=>{for(let i=0;i<3;i++)for(const o of [-1320,0,1320]){g.save();g.translate(180+i*440+o,-20);g.rotate(PI+.36);pillar(0,0,56+i%2*26,470,lc,1);g.restore()}});
+1664:   g.globalCompositeOperation='lighter';g.globalAlpha=(s.dark?.1:.17)+.04*Math.sin(s.t*.9);jnTile(sh,-cx*.6-160,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+1665:   jnTile(s.mid,-cx*.55,32);
+1666:   jnTile(s.path,-cx,GY-46);
+1667:   blit(s.sign,820-cx-95,GY-112);
+1668:   jnAnimal(s,a.x-cx,GY-6,a);   /* the owl rises off its stump inside jnAnimal (a.y) */
+1669:   jnHero(hx-cx,GY,{f:1,mv:true,wt:s.wt,sc:1.25});
+1670:   /* leaves tumbling down, fireflies blinking */
+1671:   if(s.lv.length){for(const l of s.lv){const k=Math.cos(s.t*3+l.p);g.fillStyle=l.c;g.beginPath();g.ellipse(l.x,l.y,l.sz*Math.max(.2,Math.abs(k)),l.sz*.55,s.t*1.5+l.p,0,TAU);g.fill()}}
+1672:   for(const f of s.ff){const x=f.x+Math.sin(s.t*.9+f.p)*24-s.dx,y=f.y+Math.sin(s.t*1.3+f.q)*14,b=.5+.5*Math.sin(s.t*3.4+f.p*3);f.x=((f.x-s.dx)%W+W)%W;halo(x,y,10,'#d8ff7a',b*.9);g.fillStyle='#f4ffc0';g.globalAlpha=b;g.fillRect(x-1,y-1,2,2);g.globalAlpha=1}
+1673:   jnTile(s.can,-cx*.8,0);
+1674:   for(const x of [380,1260]){const X=((x-cx*1.5)%1700+1700)%1700-32;if(X<W+40)blit(s.trunk,X,-4);if(X-1700>-70)blit(s.trunk,X-1700,-4)}
+1675:   jnTile(s.bush,-cx*1.5,H-46);
+1676:   jnAmb(s.dx*.7)}});
+1677: /* the forest animal: a deer, a rabbit or an owl. It grazes (or dozes), looks up at the hero, then bolts away */
+1678: function jnAnimal(s,x,y,a){
+1679:  g.save();g.translate(x,y);const up=a.st==='graze'?0:1,b=a.st==='bolt';
+1680:  if(a.k==='owl'){
+1681:   g.fillStyle='#4a2c16';g.fillRect(-14-(a.y?0:0),-2,28,10);g.fillStyle='#6b4428';rr(-12,-34,24,34,3);g.fill();g.fillStyle='#a87a4a';g.beginPath();el(0,-34,12,4);g.fill();   /* the stump */
+1682:   g.translate(0,-38+a.y);const fl=b?Math.sin(a.ph*16):0;
+1683:   if(b){g.fillStyle='#5a4030';for(const d of [-1,1]){g.beginPath();g.moveTo(d*4,-10);g.quadraticCurveTo(d*20,-26-fl*12,d*30,-8-fl*14);g.quadraticCurveTo(d*16,-2,d*4,-2);g.fill()}}
+1684:   g.fillStyle='#7a5a3a';g.beginPath();el(0,-11,9,12);g.fill();g.fillStyle='#c8a878';g.beginPath();el(0,-8,5.5,7.5);g.fill();
+1685:   const tn=a.st==='alert'?Math.sin(clamp(a.t/.3,0,1)*PI*.5)*3:0;
+1686:   g.fillStyle='#7a5a3a';g.beginPath();el(tn,-24,8.5,7.5);g.moveTo(tn-8,-28);g.lineTo(tn-6,-34);g.lineTo(tn-3,-29);g.moveTo(tn+8,-28);g.lineTo(tn+6,-34);g.lineTo(tn+3,-29);g.fill();
+1687:   const op=up?3:.8;g.fillStyle='#ffe14a';g.beginPath();el(tn-3.4,-24,2.8,op);el(tn+3.4,-24,2.8,op);g.fill();g.fillStyle='#1a1008';g.fillRect(tn-4,-25,1.6,1.6);g.fillRect(tn+2.8,-25,1.6,1.6);
+1688:   g.fillStyle='#e0a030';g.beginPath();g.moveTo(tn-1.2,-21.5);g.lineTo(tn+1.2,-21.5);g.lineTo(tn,-19);g.fill()}
+1689:  else if(a.k==='rabbit'){
+1690:   const hop=b?Math.abs(Math.sin(a.t*11))*16:0;g.translate(0,-hop);g.scale(a.f,1);
+1691:   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();el(0,hop+1,12,3);g.fill();
+1692:   g.fillStyle='#b8a090';g.beginPath();el(0,-8,11,8);g.fill();g.fillStyle='#ffffff';circ(-10,-9,3.5);g.fill();
+1693:   const hy=up?-20:-12,hx=up?7:9;g.fillStyle='#b8a090';g.beginPath();el(hx,hy,6,5.4);g.fill();
+1694:   g.beginPath();g.ellipse(hx-2,hy-9,2.2,7,-.2-(b?.5:0),0,TAU);g.ellipse(hx+1.5,hy-9,2.2,7,.15-(b?.5:0),0,TAU);g.fill();g.fillStyle='#e8b0b0';g.beginPath();g.ellipse(hx+1.5,hy-9,1,5,.15-(b?.5:0),0,TAU);g.fill();
+1695:   g.fillStyle='#1a1008';g.fillRect(hx+2,hy-1.5,1.8,1.8)}
+1696:  else{
+1697:   const ph=b?a.t*12:0,leap=b?Math.abs(Math.sin(a.t*6))*24:0;g.translate(0,-leap);g.scale(a.f,1);const k=b?Math.sin(ph):0;
+1698:   g.fillStyle='rgba(0,0,0,.2)';g.beginPath();el(0,leap+1,20,3.5);g.fill();
+1699:   g.strokeStyle='#6a3e1e';g.lineWidth=3;g.lineCap='round';
+1700:   for(const [lx,o] of [[-12,0],[-9,1.6],[10,.8],[13,2.4]]){const sw=b?Math.sin(ph+o)*9:0;g.beginPath();g.moveTo(lx,-16);g.lineTo(lx+sw*.6,-8);g.lineTo(lx+sw,0);g.stroke()}
+1701:   g.fillStyle='#9a6038';g.beginPath();el(0,-20,18,8.5);g.fill();g.fillStyle='#d8b088';g.beginPath();el(1,-15,12,3.5);g.fill();
+1702:   g.fillStyle='#ffffff';g.beginPath();el(-18,-22,3,4);g.fill();
+1703:   const nx=13,ny=-24,hx2=up?nx+9:nx+12,hy2=up?ny-20:ny+8;g.strokeStyle='#9a6038';g.lineWidth=7;g.beginPath();g.moveTo(nx,ny);g.lineTo(hx2-2,hy2+3);g.stroke();
+1704:   g.fillStyle='#9a6038';g.beginPath();g.ellipse(hx2+2,hy2,7,4.4,up?.25:.9,0,TAU);g.fill();g.fillStyle='#2a1808';circ(hx2+(up?8:5),hy2+(up?2:5),1.6);g.fill();
+1705:   g.fillStyle='#7a4a28';g.beginPath();g.ellipse(hx2-3,hy2-5,2.2,4.5,-.7+(a.st==='alert'?Math.sin(a.t*20)*.3:0),0,TAU);g.fill();
+1706:   g.strokeStyle='#e8d8b8';g.lineWidth=1.6;g.beginPath();g.moveTo(hx2-1,hy2-4);g.lineTo(hx2-5,hy2-14);g.lineTo(hx2-10,hy2-17);g.moveTo(hx2-4,hy2-11);g.lineTo(hx2,hy2-16);g.stroke()}
+1707:  g.restore()}
+1708: /* ---- the castle road: only on the way to Count Carmine. A causeway and a long stair up to his castle under the blood moon; torches
+1709:    flare as the hero passes, bats burst from the towers, the great doors swing open and the hero walks into the light of the hall ----

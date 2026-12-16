@@ -1,0 +1,13 @@
+ok   warlord: the ledge jumper takes 1725%/min, at least twice the 182%/min of 1.4.1 
+ok   warlord: the grounded hero (parry, block, dash) takes 43.33%/min, under a third of the jumper's 
+ok   archmage: the ledge jumper takes 1228.66%/min, at least twice the 186%/min of 1.4.1 
+ok   archmage: the grounded hero (parry, block, dash) takes 131.06%/min, under a third of the jumper's 
+ok   golem: the ledge jumper takes 883.33%/min, at least twice the 287%/min of 1.4.1 
+ok   golem: the grounded hero (parry, block, dash) takes 76.67%/min, under a third of the jumper's 
+ok   necro: the ledge jumper takes 1083.45%/min, at least twice the 288%/min of 1.4.1 
+ok   necro: the grounded hero (parry, block, dash) takes 36.68%/min, under a third of the jumper's 
+ok   duelist: the ledge jumper takes 1029.64%/min, at least twice the 240%/min of 1.4.1 
+ok   duelist: the grounded hero (parry, block, dash) takes 93.86%/min, under a third of the jumper's 
+ok   champion: the ledge jumper takes 1415%/min, at least twice the 158%/min of 1.4.1 
+ok   champion: the grounded hero (parry, block, dash) takes 147.99%/min, under a third of the jumper's 
+data {"res": {"warlord": {"jumper": 1725, "grounded": 43.33, "live": 182, "ratio": 9.48}, "archmage": {"jumper": 1228.66, "grounded": 131.06, "live": 186, "ratio": 6.61}, "golem": {"jumper": 883.33, "grounded": 76.67, "live": 287, "ratio": 3.08}, "necro": {"jumper": 1083.45, "grounded": 36.68, "live": 288, "ratio": 3.76}, "duelist": {"jumper": 1029.64, "grounded": 93.86, "live": 240, "ratio": 4.29}, "champion": {"jumper": 1415, "grounded": 147.99, "live": 158, "ratio": 8.96}}}

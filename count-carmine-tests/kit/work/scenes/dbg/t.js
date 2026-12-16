@@ -1,0 +1,3 @@
+(function(){const out={steps:[],data:{}};function finish(){const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();startPlay();cut=null;setupStage(6,{s:6,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;enemies=[];zones=[];eshots=[];P.x=400;P.y=G;P.on=true;P.hurt=0;P.hp=1;
+zones.push({x:P.x,r:60,t:.01,m:.75,d:30,c:'#ff8a3a'});const L=[];for(let i=0;i<5;i++){step(1/120);L.push([zones.length,zones[0]&&zones[0].t,P.hp,P.hurt,P.x,P.y,mode])}out.data.L=L}catch(e){out.data.e=String(e.stack)}finish()})();
