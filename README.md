@@ -6,6 +6,8 @@ This repository is private. Only people invited on GitHub can see it.
 
 **Game version in this repository:** 1.6.2
 
+**Play online:** <https://peterhao2003.github.io/count-carmine-game/> (anyone with the link can play). That page comes from a second, public repository, `count-carmine-game`, which holds a copy of `count-carmine/index.html` and nothing else. After a release, the owner copies the new `index.html` there.
+
 ## What is in each folder
 
 | Folder | What it is |
