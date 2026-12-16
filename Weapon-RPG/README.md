@@ -21,14 +21,9 @@ TODO: add the steps once the game code is here.
 
 ## Getting the code
 
-Open a terminal and run:
+This folder is now part of the all-in-one repository. It no longer has a repository of its own.
 
-```sh
-git clone https://github.com/peterhao2003/Weapon-RPG.git
-cd Weapon-RPG
-```
-
-The first line downloads a copy of the project. The second moves you into its folder.
+The `README.md` one folder up explains how to download everything, this folder included.
 
 ## Contributing
 

@@ -76,13 +76,13 @@ The version number is the `VERSION` line near the top of the script in `index.ht
 
 ## Running the tests
 
-The tests need Google Chrome. From the repository folder:
+The tests do not run from a fresh download yet. They only run on the owner's Mac for now.
+
+Four tools in `count-carmine-tests/kit/` (`run.sh`, `suite-run.sh`, `film.sh`, `shot.sh`) start with a line `B=...` that names a temporary folder on the owner's Mac. To run the tests elsewhere, that line has to name your own `count-carmine-tests/kit` folder instead, and you need Google Chrome. Then:
 
 ```sh
 count-carmine-tests/kit/suite-run.sh count-carmine/index.html
 ```
-
-The test tools were written on the owner's Mac. Some of them name folders on that Mac and may need a small change on yours.
 
 ## What is not here
 
