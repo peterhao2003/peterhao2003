@@ -1,0 +1,2 @@
+ok   game steps 5 s without error 
+data {"mode": "play"}

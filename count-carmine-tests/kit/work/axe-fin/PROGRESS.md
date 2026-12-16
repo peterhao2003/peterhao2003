@@ -10,8 +10,13 @@ New top-level names start with `fax` (grep: unused in base). New sounds start fi
 - [x] build v1: ax_head.js + ax_body.js (source), `python3 -I build.py` -> edits.json (11 edits), page.html
       (edit 0 = the FIN[2] block sliced by markers; 5 deletions of dead recipes; 5 w-text updates)
 - [x] t_fa.js (copied here, pins changed: 3.4->4.2, 4.0->4.9, win within 7 -> D+3): 273 ok on page; digests 56/56 = base (cmp.py)
-- [ ] my own t_ax.js (Enter in hit-stop via frame(), platform, odd places, caps), t_snd copy, smoke, suite
-- [ ] film new scene on warlord / golem / count (whole + zoom), look, improve
+- [x] base became 1.7.0 (coordinator): build re-run, all 11 edits apply unchanged
+- [x] t_ax.js (mine): 136 ok / 0 FAIL on page (1.7.0); t_fa 273 ok; digests 56/56 = base 1.7.0; smoke ok
+- [x] t_snd.js (copy, 21 recipes + the 5 deleted are gone): all render ok. Tuned: breath v .7, cleave crack .55, bats v 1.6
+- [ ] suite-run (running), final re-run of t_ax/t_fa/smoke after the last change
+- [~] films v1..v3 looked at (war, gol, cnt): heave raised overhead, smear crescent, slip+gap seam, lit slabs done
+- [x] dense payoff film v4_war_pay (cleft reads: slip + gap + seam), platform film v4_plat (camera fixed to keep a boss above in view)
+- [ ] final films (new page): war/gol/cnt whole + zoom
 
 ## Design "Cleave" (minis D=4.2 s, Count D=5.2 s: +.25 still beat, +.35 hang, +.4 tail)
 - marks (u = distance from c.x toward the hero): end mark M0 u0=hw+48 (unchanged, t_fa checks it), heave mark Mb ub=hw+125
