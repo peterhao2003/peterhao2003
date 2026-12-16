@@ -28,7 +28,10 @@ The version lives in one place: `const VERSION` near the top of the script in `c
 - Pre-release builds do not get a numbered copy in `count-carmine-backups/` unless the owner asks.
 
 ## Contributors strip
-Bottom right of the title screen, above the version label: `CONTRIB` in `index.html`, drawn by `drawContrib()`. Each entry with a `gh` field shows that GitHub account's current profile picture, fetched from `https://github.com/NAME.png`. An entry without `gh`, or one whose picture has not loaded (offline), shows a coloured circle with the initial. To add a person, add one line to `CONTRIB`.
+Under the game, bottom right: `#contrib` in the page (inside `#view`, after the canvas), filled by the `CONTRIB` list in `index.html`. Each entry with a `gh` field shows that GitHub account's current profile picture, fetched from `https://github.com/NAME.png`. An entry without `gh`, or one whose picture fails to load (offline), shows a coloured circle with the initial. To add a person, add one line to `CONTRIB`. It is hidden in full screen and sits in the page flow on screens under 640px wide.
+
+## How to play text
+One markup, two places: `<div id="helptx">` (the "Controls and how to play" button under the game) and the How to play panel on the title screen, which copies its inner HTML (`HOWTX`). Keep it as headed sections (`.hw` > `h4` + `ul`) with key chips (`<kbd>`) in `ul.keys`. Do not turn it back into one paragraph. The tests read `#helptx` text and look for phrases such as `25% for a mini boss`, so keep each such sentence whole inside one list item.
 
 ## Run it locally
 - `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.
