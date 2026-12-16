@@ -209,8 +209,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><p id="helptx"><b>A/D</b> move, <b>W</b> jump (again in the air to double jump), <b>S</b> drop through platforms, <b>C</b> dash. <b>E</b> attack, open chests and pull daggers out, <b>R</b> heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s), <b>F</b> block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block). <b>Q</b> throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs), <b>X</b> throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw), <b>G</b> weapon skill (keep it held for a longer, stronger version with a long recharge), <b>V</b> change bow lock-on (the bow locks on only in the air or from above), <b>I</b> inventory, <b>Tab</b> camp, <b>1</b> and <b>2</b> swap between the two weapons you carry, <b>O</b> sound on or off (so does the Sound button under the game), <b>Enter</b> skip a journey or a scene.<br><br>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good, and each forge can also enhance a carried weapon for the rest of the run. The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw. Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave. In the water, rain, wind or lightning every trident hit deals 25% more.<br><br>After each island you take one of three boons and choose where to go next, and a short journey takes you there. While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race. The main menu keeps four separate saves, and each can have a password. The game saves by itself every minute and at every island; the camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.<br><br>The game asks for a difficulty each time you start a new run: Easy, Normal (foes deal 4 times the damage and have 2.4 times the health), Hard (10 times the damage and 6 times the health, and foes drop 40% less iron and wood) or God (Hard with 10 times the health as well). To change it for a saved run, open Camp on the title screen and go to the Run tab. Count Carmine drops his rapier only when you beat him on Hard or God.<br><br>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable. The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller. In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead. A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it. A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help. Count Carmine's attacks hit harder and reach further in each new phase. Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor. Use the same heavy blow or skill three times in a row and a mini boss sidesteps it. Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.<br><br>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter. Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive. The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.<br><br>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health. Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</p></details></div>
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
-/* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers */
-const VERSION='1.7.0';
+/* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers.
+   A build that is not final carries a stage: MAJOR.MINOR.PATCH-beta.N, -pre.N (Pre-Release) or -rc.N. A final release has no stage (1.7.0).
+   Order, oldest to final: beta, pre, rc, release. The title screen shows the stage next to the number (VERSION_LABEL) */
+const VERSION='1.7.0-beta.1';
+const STAGE_NAMES={beta:'Beta',pre:'Pre-Release',rc:'RC'};
+const VERSION_PARTS=/^(\d+\.\d+\.\d+)(?:-([a-z]+)\.(\d+))?$/.exec(VERSION);
+const VERSION_STAGE=VERSION_PARTS&&VERSION_PARTS[2]||'';   /* '' for a final release */
+const VERSION_LABEL=VERSION_PARTS?'v'+VERSION_PARTS[1]+(VERSION_STAGE?' '+(STAGE_NAMES[VERSION_STAGE]||VERSION_STAGE)+' '+VERSION_PARTS[3]:''):'v'+VERSION;
 /* the highest difficulty (0 Easy, 1 Normal, 2 Hard, 3 God). Up here because saves are cleaned while the page loads, before the difficulty tables further down */
 const DMAX=3;
 /* ---------- hooks shared by features (1.5.0) ----------
@@ -10205,6 +10211,27 @@ function titleCount(){
  TB.y=G-60+Math.sin(T*1.7)*5;
  const sv=B;B=TB;g.save();g.translate(TB.x,G);g.scale(1.22,1.22);g.translate(-TB.x,-G);try{drawB()}finally{B=sv}g.restore()}
 function spaced(t,x,y,sp){const ch=Array.from(t),ws=ch.map(c=>g.measureText(c).width),w=ws.reduce((p,c)=>p+c,0)+sp*(ch.length-1),al=g.textAlign;let cx=x-w/2;g.textAlign='left';ch.forEach((c,i)=>{g.fillText(c,cx,y);cx+=ws[i]+sp});g.textAlign=al;return w}
+/* the Contributors strip, bottom right of the title screen, above the version label.
+   gh: the GitHub account whose current profile picture is shown (https://github.com/NAME.png always serves the latest one; it is fetched when the title screen first shows).
+   No picture yet, offline, or no GitHub account (gh:null): a plain circle with the initial instead. To add a person, add a line here */
+const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757'}],CIMG={};
+function contribPic(p){
+ if(!p.gh)return null;
+ let r=CIMG[p.gh];
+ if(!r){r=CIMG[p.gh]={ok:false,im:new Image()};r.im.referrerPolicy='no-referrer';r.im.onload=()=>{r.ok=true};r.im.src='https://github.com/'+encodeURIComponent(p.gh)+'.png?size=48'}
+ return r.ok?r.im:null}
+function drawContrib(){
+ const R=9,GAP=6,n=CONTRIB.length,x1=W-12,cy=H-34;
+ g.save();
+ g.textAlign='right';g.textBaseline='alphabetic';g.font='500 9px '+FD;g.fillStyle='rgba(255,233,184,.6)';g.fillText('Contributors:',x1,cy-R-5);
+ CONTRIB.forEach((p,i)=>{
+  const x=x1-R-(n-1-i)*(R*2+GAP),im=contribPic(p);
+  g.save();g.beginPath();g.arc(x,cy,R,0,TAU);g.clip();
+  if(im)g.drawImage(im,x-R,cy-R,R*2,R*2);
+  else{g.fillStyle=p.c;g.fillRect(x-R,cy-R,R*2,R*2);g.fillStyle='#ffffff';g.textAlign='center';g.textBaseline='middle';g.font='700 10px '+FD;g.fillText(p.n[0].toUpperCase(),x,cy+.5)}
+  g.restore();
+  g.strokeStyle='rgba(255,233,184,.6)';g.lineWidth=1;g.beginPath();g.arc(x,cy,R,0,TAU);g.stroke()});
+ g.restore()}
 function drawTitle(){
  g.fillStyle=lg(0,0,0,176,'rgba(10,4,22,.88)','rgba(10,4,22,.55)','rgba(10,4,22,0)');g.fillRect(0,0,W,176);
  g.fillStyle=lg(0,0,430,0,'rgba(10,4,22,.8)','rgba(10,4,22,.5)','rgba(10,4,22,0)');g.fillRect(0,0,430,H);
@@ -10223,7 +10250,8 @@ function drawTitle(){
  g.font='700 17px '+FD;g.fillStyle='#1a0610';spaced('THE VELVET DUEL',cx+1,by+33,7);g.fillStyle='#ffe9b8';const sw=spaced('THE VELVET DUEL',cx,by+32,7);
  for(const d of [-1,1]){const x0=cx+d*(sw/2+16),x1=cx+d*(sw/2+118);g.strokeStyle=lg(x0,0,x1,0,'rgba(255,210,74,.95)','rgba(255,210,74,.15)');g.lineWidth=1.4;g.beginPath();g.moveTo(x0,by+26);g.lineTo(x1,by+26);g.stroke();
   g.fillStyle='#ffd24a';g.beginPath();g.moveTo(x0-d*1,by+21.5);g.lineTo(x0+d*5,by+26);g.lineTo(x0-d*1,by+30.5);g.lineTo(x0-d*7,by+26);g.closePath();g.fill()}
- g.textAlign='right';g.font='500 11px '+FD;g.fillStyle='rgba(255,233,184,.6)';g.fillText('v'+VERSION,W-12,H-12);
+ g.textAlign='right';g.font='500 11px '+FD;g.fillStyle=VERSION_STAGE?'rgba(255,210,74,.85)':'rgba(255,233,184,.6)';g.fillText(VERSION_LABEL,W-12,H-12);
+ drawContrib();
  g.textAlign='left'}
 /* ---------- the main menu (DOM, over the title scene): play, camp, the four saves and their passwords ---------- */
 let TS={view:'menu',act:'',n:0,msg:'',ask:0,foc:0},fsOn=false,fsNo=false;
