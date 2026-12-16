@@ -21,6 +21,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #c{width:100%;max-width:100%;display:block;aspect-ratio:16/9;border:3px solid var(--bd);border-radius:10px;touch-action:none;background:#17112a;box-sizing:border-box;outline:none}
 #contrib{position:absolute;right:0;top:100%;margin-top:3px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:10px;line-height:1.2;letter-spacing:.04em;color:var(--fg);opacity:.9}
 #contrib div{display:flex;gap:5px}
+#contrib a{color:inherit;text-decoration:none;display:block;border-radius:50%}
+#contrib>a{border-radius:3px}
+#contrib a:hover{opacity:.75}
+#contrib>a:hover{text-decoration:underline}
+#contrib a:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
 #contrib img,#contrib i{width:20px;height:20px;border-radius:50%;border:1px solid var(--bd);box-sizing:border-box;object-fit:cover;background:var(--btn)}
 #contrib i{display:grid;place-items:center;font:700 11px var(--body);font-style:normal;color:#fff}
 #stage:fullscreen #contrib{display:none}
@@ -201,7 +206,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #pad button{font:inherit;font-size:14px;padding:11px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--fg);touch-action:none;user-select:none;-webkit-user-select:none}
 @media (pointer:coarse){#pad{display:flex}}
 </style>
-<div id="stage"><div id="view"><canvas id="c" width="800" height="450" tabindex="0" aria-label="Count Carmine sword action game"></canvas><div id="contrib"><span>Contributors:</span><div id="cl"></div></div>
+<div id="stage"><div id="view"><canvas id="c" width="800" height="450" tabindex="0" aria-label="Count Carmine sword action game"></canvas><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div>
 <div id="title" hidden></div>
 <div id="menu" hidden>
 <div id="mhead"><h2>Camp</h2><div id="tabs" role="tablist" aria-label="Camp sections"><button id="tb-next" data-tab="next" role="tab" hidden>Next island</button><button id="tb-shop" data-tab="shop" role="tab" hidden>Merchant</button><button id="tb-forge" data-tab="forge" role="tab" hidden>Forge</button><button id="tb-inv" data-tab="inv" role="tab">Inventory</button><button id="tb-skills" data-tab="skills" role="tab">Skills</button><button id="tb-race" data-tab="race" role="tab">Race</button><button id="tb-run" data-tab="run" role="tab">Run</button><button id="tb-save" data-tab="save" role="tab">Save</button><button id="tb-sound" data-tab="sound" role="tab">Sound</button><button id="tb-admin" data-tab="admin" role="tab">Admin</button></div></div>
@@ -10233,12 +10238,16 @@ function spaced(t,x,y,sp){const ch=Array.from(t),ws=ch.map(c=>g.measureText(c).w
 /* the Contributors strip: under the game, bottom right (#contrib in the page).
    gh: the GitHub account whose current profile picture is shown (https://github.com/NAME.png always serves the latest one; the browser fetches it when the page loads).
    No picture (offline, or no GitHub account: gh:null): a coloured circle with the initial. To add a person, add a line here */
-const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757'}];
-(()=>{const box=$('cl');if(!box)return;
- const dot=p=>{const i=document.createElement('i');i.textContent=p.n[0].toUpperCase();i.style.background=p.c;i.title=p.n;return i};
+const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757',url:'https://claude.ai'}],CONTRIB_HOME='https://github.com/peterhao2003/count-carmine-game';
+/* every picture and the "Contributors:" text open a page in a new tab: a person's GitHub profile (or their url), the label opens CONTRIB_HOME */
+(()=>{const box=$('cl'),lab=$('cl-t');if(!box)return;
+ const link=(u,t)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.title=t;return a};
+ const dot=p=>{const i=document.createElement('i');i.textContent=p.n[0].toUpperCase();i.style.background=p.c;return i};
+ if(lab){const a=link(CONTRIB_HOME,'Count Carmine on GitHub');a.textContent=lab.textContent;lab.replaceWith(a);a.id='cl-t'}
  for(const p of CONTRIB){
-  if(!p.gh){box.appendChild(dot(p));continue}
-  const im=new Image();im.alt=p.n;im.title=p.n;im.referrerPolicy='no-referrer';im.onerror=()=>{if(im.parentNode)im.replaceWith(dot(p))};im.src='https://github.com/'+encodeURIComponent(p.gh)+'.png?size=48';box.appendChild(im)}})();
+  const a=link(p.url||'https://github.com/'+encodeURIComponent(p.gh),p.n);a.setAttribute('aria-label',p.n);box.appendChild(a);
+  if(!p.gh){a.appendChild(dot(p));continue}
+  const im=new Image();im.alt=p.n;im.referrerPolicy='no-referrer';im.onerror=()=>{if(im.parentNode)im.replaceWith(dot(p))};im.src='https://github.com/'+encodeURIComponent(p.gh)+'.png?size=48';a.appendChild(im)}})();
 function drawTitle(){
  g.fillStyle=lg(0,0,0,176,'rgba(10,4,22,.88)','rgba(10,4,22,.55)','rgba(10,4,22,0)');g.fillRect(0,0,W,176);
  g.fillStyle=lg(0,0,430,0,'rgba(10,4,22,.8)','rgba(10,4,22,.5)','rgba(10,4,22,0)');g.fillRect(0,0,430,H);
