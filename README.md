@@ -6,18 +6,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## Play
 
-**In your browser:** <https://peterhao2003.github.io/count-carmine-game/>. Nothing to install, anyone with the link can play.
+**In your browser:** <https://peterhao2003.github.io/count-carmine-game/> <- Click it to play (✿◠‿◠) 
 
-**On your own computer** (needs `python3`): on this page press the green **Code** button, choose **Download ZIP** and unzip it. Open a terminal in the unzipped folder and run:
 
-```sh
-cd count-carmine
-python3 server.py
-```
-
-Then open <http://localhost:3400> in your browser. Keep the terminal open while you play. On a Mac you can also double-click `count-carmine/start-game.command`, which does the same and opens the browser for you (macOS may ask you to allow it the first time).
-
-On a phone or tablet, touch buttons appear under the game.
 
 ## Controls
 
@@ -40,7 +31,7 @@ On a phone or tablet, touch buttons appear under the game.
 | **O** | Sound on or off |
 | **Enter** | Skip a journey or a scene |
 
-The title screen has a full **How to play** page, and the button under the game opens the same text.
+> The title screen has a full **How to play** page, and the button under the game opens the same text.
 
 ## How a run works
 
@@ -61,7 +52,7 @@ The game keeps four separate saves, and each can have a password. It saves by it
 
 ## Contributors
 
-YuYu9372, peterhao2003 and Claude, shown under the game. Want to help build it? See `CONTRIBUTING.md`.
+peterhao2003, YuYu9372 and Claude, shown under the game. Want to help build it? See `CONTRIBUTING.md`.
 
 ## License
 
