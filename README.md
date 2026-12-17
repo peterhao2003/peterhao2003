@@ -1,102 +1,68 @@
 # Count Carmine: The Velvet Duel
 
-Everything about the game in one place: the game itself, a copy of every version, save copies, tests and work notes.
+A sword action game that runs in your browser. You cross twenty-two sky islands, then storm the castle to face Count Carmine, a vampire who fights back harder in every phase.
 
-This repository is public. Anyone can see the code and copy it under the MIT License (see `LICENSE`).
+**Version:** 1.7.0 Beta 1 (the play link below may be a version behind)
 
-**Game version in this repository:** 1.7.0 (the public play link may be a version behind)
+## Play
 
-**Play online:** <https://peterhao2003.github.io/count-carmine-game/> (anyone with the link can play). That page comes from a second, public repository, `count-carmine-game`, which holds a copy of `count-carmine/index.html` and nothing else. After a release, the owner copies the new `index.html` there.
+**In your browser:** <https://peterhao2003.github.io/count-carmine-game/>. Nothing to install, anyone with the link can play.
 
-## What is in each folder
+**On your own computer** (needs `python3`): on this page press the green **Code** button, choose **Download ZIP** and unzip it. Open a terminal in the unzipped folder and run:
 
-| Folder | What it is |
+```sh
+cd count-carmine
+python3 server.py
+```
+
+Then open <http://localhost:3400> in your browser. Keep the terminal open while you play. On a Mac you can also double-click `count-carmine/start-game.command`, which does the same and opens the browser for you (macOS may ask you to allow it the first time).
+
+On a phone or tablet, touch buttons appear under the game.
+
+## Controls
+
+| Key | What it does |
 | --- | --- |
-| `count-carmine/` | The game. `index.html` is the whole game, `server.py` is its small web server, `start-game.command` starts both. |
-| `count-carmine-backups/` | One copy of every version that was ever released, numbered in order. Do not edit these. |
-| `count-carmine-saves/` | Dated copies of saves, and a `READ-ME.txt` about how saves work. Your own saves appear here when you play. |
-| `count-carmine-tests/` | The tests (`suite/`) and the tools that run them (`kit/`). `kit/work/` holds the notes and edit lists of each feature. |
-| `count-carmine-work/` | Older unfinished work from 2026-12-08. |
-| `Weapon-RPG/` | A placeholder for a future project. It holds a README only. |
+| **A** / **D** | Move |
+| **W** | Jump (press again in the air to double jump) |
+| **S** | Drop through platforms |
+| **C** | Dash |
+| **E** | Attack, open chests, pull daggers out |
+| **R** | Heavy attack (in the air: an Air Smash, or a Sky Shot with the bow) |
+| **F** | Block. Tap it just as a hit lands to parry |
+| **Q** | Throw knives (daggers, the trident, or blood orbs with the rapier as a vampire) |
+| **X** | Throw the Throwing Shield |
+| **G** | Weapon skill. Hold it for a longer, stronger version |
+| **V** | Change the bow's lock-on |
+| **1** / **2** | Swap between the two weapons you carry |
+| **I** | Inventory |
+| **Tab** | Camp |
+| **O** | Sound on or off |
+| **Enter** | Skip a journey or a scene |
 
-## Getting the code
+The title screen has a full **How to play** page, and the button under the game opens the same text.
 
-Open a terminal and run:
+## How a run works
 
-```sh
-git clone https://github.com/peterhao2003/peterhao2003.git count-carmine-all
-cd count-carmine-all
-```
+- You start with the sword. Forges turn iron (dropped by knights) and wood (dropped by goblins) into the other weapons, and can enhance a weapon for the rest of the run.
+- After each island you pick one of three boons and choose where to go next.
+- While foes remain on an island, the camp only lets you spend skill points. Clear the island to change weapons, armor, perks, relics or race.
+- Mini bosses and Count Carmine read how you fight. Stay in the air too long and they answer with a move that reaches you there, so fight them from the floor.
+- From island 4 on, an island may be flooded: you swim, and your air runs out.
+- Every weapon has its own finishing move for a beaten boss.
 
-The first line downloads the project into a new folder named `count-carmine-all`. The second moves you into that folder.
+## Difficulty
 
-## Running the game
+You choose a difficulty each time you start a run: **Easy**, **Normal**, **Hard** or **God**. Count Carmine drops his rapier only when you beat him on Hard or God.
 
-You need a Mac with `python3` (type `python3 --version` in a terminal to check).
+## Saves
 
-Double-click `count-carmine/start-game.command`. It starts the game's server and opens the game in your browser at <http://localhost:3400>. Only your own computer can reach that address.
+The game keeps four separate saves, and each can have a password. It saves by itself every minute and at every island. The camp's **Save** tab also has save codes, so you can carry a save to another device by hand. A password is a simple lock, not real security, and a forgotten password cannot be recovered.
 
-Your progress is kept in `count-carmine-saves/save1.json` to `save4.json`. Git ignores those files, so your save never replaces anyone else's.
+## Contributors
 
-## Making a change
-
-1. Get the newest version first:
-
-   ```sh
-   git switch main
-   git pull
-   ```
-
-2. Make a branch, which is your own line of work, so `main` keeps working:
-
-   ```sh
-   git switch -c short-name-of-your-change
-   ```
-
-3. Make your changes and try the game. Then save them as a commit:
-
-   ```sh
-   git add .
-   git commit -m "Say what changed in one line"
-   ```
-
-4. Send your branch to GitHub:
-
-   ```sh
-   git push -u origin short-name-of-your-change
-   ```
-
-5. On GitHub, open a pull request. That asks for the change to be looked at before it joins `main`.
-
-The game is one large file, `count-carmine/index.html`. Two people who change the same lines at the same time get a conflict, so say what you are working on before you start.
-
-The version number is the `VERSION` line near the top of the script in `index.html`. New features raise the middle number, fixes raise the last one. Each release also gets a numbered copy in `count-carmine-backups/`.
-
-## Team rules
-
-- Every change goes through a pull request. The owner (`peterhao2003`) approves it before it joins `main`.
-- Before you start, tell the owner what you are going to work on, so two people never edit the same part of `index.html` at once.
-- Play the game and check that your change works before you send it.
-- Only the owner raises the version number and makes a release.
-
-## Running the tests
-
-The tests do not run from a fresh download yet. They only run on the owner's Mac for now.
-
-Four tools in `count-carmine-tests/kit/` (`run.sh`, `suite-run.sh`, `film.sh`, `shot.sh`) start with a line `B=...` that names a temporary folder on the owner's Mac. To run the tests elsewhere, that line has to name your own `count-carmine-tests/kit` folder instead, and you need Google Chrome. Then:
-
-```sh
-count-carmine-tests/kit/suite-run.sh count-carmine/index.html
-```
-
-## What is not here
-
-- **Live saves.** See "Running the game" above.
-- **Leftovers from test runs:** copies of the game page, screenshots and Chrome's temporary folders. Running the tests makes them again.
-- **The version-by-version history before 2026-12-16.** This repository starts fresh from version 1.6.2. The owner keeps the older history.
-
-Never commit passwords or secret keys.
+YuYu9372, peterhao2003 and Claude, shown under the game. Want to help build it? See `CONTRIBUTING.md`.
 
 ## License
 
-The code and files in this repository are released under the MIT License. See the `LICENSE` file.
+MIT License. See `LICENSE`.

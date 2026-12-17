@@ -1,6 +1,6 @@
 # Count Carmine: The Velvet Duel
 
-A single-file browser game (`count-carmine/index.html`, canvas + a little DOM) with its backups, saves, tests and work notes. Read `README.md` first for folders and team rules.
+A single-file browser game (`count-carmine/index.html`, canvas + a little DOM) with its backups, saves, tests and work notes. `README.md` is for players. Folders, the git workflow and team rules are in `CONTRIBUTING.md`: read it first.
 
 ## Rules for every change
 - Before you start, and again before you push, run `git fetch` and look at `git status -sb`. The owner also pushes straight to `main`, so it moves without a pull request. If you are behind, `git pull` on `main`, and bring a branch up to date with `git merge main`. Never start new work from an old `main`.
