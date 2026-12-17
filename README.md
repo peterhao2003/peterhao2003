@@ -4,7 +4,7 @@ Everything about the game in one place: the game itself, a copy of every version
 
 This repository is public. Anyone can see the code and copy it under the MIT License (see `LICENSE`).
 
-**Game version in this repository:** 1.7.0 (the public play link may be a version behind)
+**Game version in this repository:** 1.7.0 Beta 1 (`1.7.0-beta.1`), the same as the play link below
 
 **Play online:** <https://peterhao2003.github.io/count-carmine-game/> (anyone with the link can play). That page comes from a second, public repository, `count-carmine-game`, which holds a copy of `count-carmine/index.html` and nothing else. After a release, the owner copies the new `index.html` there.
 
