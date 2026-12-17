@@ -1,0 +1,39 @@
+# Count Carmine: The Velvet Duel
+
+A single-file browser game (`count-carmine/index.html`, canvas + a little DOM) with its backups, saves, tests and work notes. Read `README.md` first for folders and team rules.
+
+## Rules for every change
+- Work on a branch and open a pull request. Never push to `main`. The owner (`peterhao2003`) approves and merges.
+- Say what you are working on before you start: the game is one large file, and two edits to the same lines conflict.
+- `count-carmine-backups/` is history. Do not edit it.
+- Never commit secrets or live saves (`count-carmine-saves/save[1-4].json`).
+
+## Versions and release stages
+The version lives in one place: `const VERSION` near the top of the script in `count-carmine/index.html`. Everything else is derived from it.
+
+| `VERSION` | Title screen shows | Meaning |
+| --- | --- | --- |
+| `1.7.0-beta.1` | v1.7.0 Beta 1 | first test build for a small group |
+| `1.7.0-pre.1` | v1.7.0 Pre-Release 1 | later test build, close to final |
+| `1.7.0-rc.1` | v1.7.0 RC 1 | release candidate: only fixes from here |
+| `1.7.0` | v1.7.0 | final release |
+
+- Order, oldest to final: beta, pre, rc, release. The number after the stage (`.1`, `.2`) counts builds of that stage.
+- The stage words are `beta`, `pre` and `rc`, all lowercase. `STAGE_NAMES` next to `VERSION` maps them to the text on screen. An unknown stage word still works and is shown as written.
+- `VERSION_STAGE` is `''` for a final release. The title screen draws any stage in gold and a final release in cream (`drawTitle`).
+- Git tags carry the same string with a `v`: `v1.7.0-beta.1`. A GitHub Release for any stage but final is marked "pre-release".
+- Before 1.7.0 the project had no stages: `v1.6.2` and `v1.7.0` are plain releases.
+- `VERSION = '...'` in `count-carmine/server.py` is the save server's own version and is a different number. Never put a stage in it: `start-game.command` compares it as plain numbers.
+- Raising the version, tagging and releasing are the owner's job. Change `VERSION` only when the owner has asked for it, and do it in the pull request.
+- Pre-release builds do not get a numbered copy in `count-carmine-backups/` unless the owner asks.
+
+## Contributors strip
+Under the game, bottom right: `#contrib` in the page (inside `#view`, after the canvas), filled by the `CONTRIB` list in `index.html`. Each entry with a `gh` field shows that GitHub account's current profile picture, fetched from `https://github.com/NAME.png`. An entry without `gh`, or one whose picture fails to load (offline), shows a coloured circle with the initial. Every picture links to that person's GitHub profile in a new tab (an entry can carry its own `url`; Claude's goes to claude.ai), and the "Contributors:" text links to `CONTRIB_HOME` (the public game repo). To add a person, add one line to `CONTRIB`. It is hidden in full screen and sits in the page flow on screens under 640px wide.
+
+## How to play text
+One markup, two places: `<div id="helptx">` (the "Controls and how to play" button under the game) and the How to play panel on the title screen, which copies its inner HTML (`HOWTX`). Keep it as headed sections (`.hw` > `h4` + `ul`) with key chips (`<kbd>`) in `ul.keys`. Do not turn it back into one paragraph. The tests read `#helptx` text and look for phrases such as `25% for a mini boss`, so keep each such sentence whole inside one list item.
+
+## Run it locally
+- `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.
+- To run a second copy that must not touch your saves: `PORT=5402 CC_SAVES=/some/other/folder python3 -I count-carmine/server.py`.
+- The test kit does not run unmodified on another Mac: the `B=` line in `count-carmine-tests/kit/*.sh` names the owner's temporary folder.
