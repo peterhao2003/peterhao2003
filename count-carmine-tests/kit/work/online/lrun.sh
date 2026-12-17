@@ -2,7 +2,7 @@
 # usage: lrun.sh <test.js> <computer>
 # Like orun.sh, but the page is served by the game's own save-file helper (server.py) at http://localhost:$LPORT (default 5472),
 # with its saves in lh-saves/ here. The pretend online store (store.py on $OPORT, default 5471) must be running.
-K=/Users/grasstouch/Projects/count-carmine-tests/kit; W=$K/work/online; PORT=${OPORT:-5471}; LP=${LPORT:-5472}
+K="$(cd "$(dirname "$0")/../.." && pwd)"; W=$K/work/online; PORT=${OPORT:-5471}; LP=${LPORT:-5472}
 T="$1"; PROF="$W/prof/$2"; TOK="$2-$(basename "$T" .js)-$$"
 [ -f "$T" ] && [ -n "$2" ] || { echo "usage: lrun.sh test.js computer"; exit 2; }
 mkdir -p "$W/lh" "$W/lh-saves" "$PROF"; cp -f "$K/server.py" "$W/lh/server.py" 2>/dev/null

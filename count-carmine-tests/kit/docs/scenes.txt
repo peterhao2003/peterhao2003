@@ -1,3 +1,5 @@
+NOTE: the line numbers in this sheet are from version 1.6.0. The names are still right: look up today's line numbers in ../INDEX.txt.
+
 SCENES: the scripted-scene engine (SCN), the finisher table FIN with the sword scene, the execution table EXE with the Count, the pose override PZ, and the picture helpers
 (lines copied from base.html, version 1.6.0; the number before each line is its line number there)
 

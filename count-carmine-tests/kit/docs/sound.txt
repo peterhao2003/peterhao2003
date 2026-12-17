@@ -1,3 +1,5 @@
+NOTE: the line numbers in this sheet are from version 1.6.0. The names are still right: look up today's line numbers in ../INDEX.txt.
+
 SOUND: the recipe format, the first recipes as examples, and sfxDef
 (lines copied from base.html, version 1.6.0; the number before each line is its line number there)
 

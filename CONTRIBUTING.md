@@ -69,13 +69,15 @@ The version number is the `VERSION` line near the top of the script in `index.ht
 
 ## Running the tests
 
-The tests do not run from a fresh download yet. They only run on the owner's Mac for now.
-
-Four tools in `count-carmine-tests/kit/` (`run.sh`, `suite-run.sh`, `film.sh`, `shot.sh`) start with a line `B=...` that names a temporary folder on the owner's Mac. To run the tests elsewhere, that line has to name your own `count-carmine-tests/kit` folder instead, and you need Google Chrome. Then:
+The tests need a Mac with Google Chrome and `python3`. From the project folder:
 
 ```sh
 count-carmine-tests/kit/suite-run.sh count-carmine/index.html
 ```
+
+That runs every test in `count-carmine-tests/kit/suite/` on the game and prints one line per test. One check in `minis-usage` plays long random fights and fails now and then on any version; a failure anywhere else is real.
+
+The other tools in `count-carmine-tests/kit/` are described in its `README.txt`: `run.sh` runs one test, `film.sh` and `shot.sh` take pictures of the game. `base.html` there is a snapshot of the game that the tools use when you name no page.
 
 ## What is not in the repository
 
