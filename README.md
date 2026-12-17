@@ -2,7 +2,7 @@
 
 Everything about the game in one place: the game itself, a copy of every version, save copies, tests and work notes.
 
-This repository is private. Only people invited on GitHub can see it.
+This repository is public. Anyone can see the code and copy it under the MIT License (see `LICENSE`).
 
 **Game version in this repository:** 1.7.0 (the public play link may be a version behind)
 
@@ -21,7 +21,7 @@ This repository is private. Only people invited on GitHub can see it.
 
 ## Getting the code
 
-You need to be invited to this repository on GitHub first. Then open a terminal and run:
+Open a terminal and run:
 
 ```sh
 git clone https://github.com/peterhao2003/peterhao2003.git count-carmine-all
@@ -96,3 +96,7 @@ count-carmine-tests/kit/suite-run.sh count-carmine/index.html
 - **The version-by-version history before 2026-12-16.** This repository starts fresh from version 1.6.2. The owner keeps the older history.
 
 Never commit passwords or secret keys.
+
+## License
+
+The code and files in this repository are released under the MIT License. See the `LICENSE` file.
