@@ -10238,14 +10238,14 @@ function spaced(t,x,y,sp){const ch=Array.from(t),ws=ch.map(c=>g.measureText(c).w
 /* the Contributors strip: under the game, bottom right (#contrib in the page).
    gh: the GitHub account whose current profile picture is shown (https://github.com/NAME.png always serves the latest one; the browser fetches it when the page loads).
    No picture (offline, or no GitHub account: gh:null): a coloured circle with the initial. To add a person, add a line here */
-const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757',url:'https://claude.ai'}],CONTRIB_HOME='https://github.com/peterhao2003/count-carmine-game';
-/* every picture and the "Contributors:" text open a page in a new tab: a person's GitHub profile (or their url), the label opens CONTRIB_HOME */
+const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757'}],CONTRIB_HOME='https://github.com/peterhao2003/peterhao2003';
+/* every picture and the "Contributors:" text open the project's GitHub repository (CONTRIB_HOME) in a new tab; the name of each person is the tooltip */
 (()=>{const box=$('cl'),lab=$('cl-t');if(!box)return;
- const link=(u,t)=>{const a=document.createElement('a');a.href=u;a.target='_blank';a.rel='noopener noreferrer';a.title=t;return a};
+ const link=t=>{const a=document.createElement('a');a.href=CONTRIB_HOME;a.target='_blank';a.rel='noopener noreferrer';a.title=t;return a};
  const dot=p=>{const i=document.createElement('i');i.textContent=p.n[0].toUpperCase();i.style.background=p.c;return i};
- if(lab){const a=link(CONTRIB_HOME,'Count Carmine on GitHub');a.textContent=lab.textContent;lab.replaceWith(a);a.id='cl-t'}
+ if(lab){const a=link('Count Carmine on GitHub');a.textContent=lab.textContent;lab.replaceWith(a);a.id='cl-t'}
  for(const p of CONTRIB){
-  const a=link(p.url||'https://github.com/'+encodeURIComponent(p.gh),p.n);a.setAttribute('aria-label',p.n);box.appendChild(a);
+  const a=link(p.n);a.setAttribute('aria-label',p.n+' (opens the project on GitHub)');box.appendChild(a);
   if(!p.gh){a.appendChild(dot(p));continue}
   const im=new Image();im.alt=p.n;im.referrerPolicy='no-referrer';im.onerror=()=>{if(im.parentNode)im.replaceWith(dot(p))};im.src='https://github.com/'+encodeURIComponent(p.gh)+'.png?size=48';a.appendChild(im)}})();
 function drawTitle(){

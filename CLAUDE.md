@@ -1,8 +1,9 @@
 # Count Carmine: The Velvet Duel
 
-A single-file browser game (`count-carmine/index.html`, canvas + a little DOM) with its backups, saves, tests and work notes. Read `README.md` first for folders and team rules.
+A single-file browser game (`count-carmine/index.html`, canvas + a little DOM) with its backups, saves, tests and work notes. `README.md` is for players. Folders, the git workflow and team rules are in `CONTRIBUTING.md`: read it first.
 
 ## Rules for every change
+- Before you start, and again before you push, run `git fetch` and look at `git status -sb`. The owner also pushes straight to `main`, so it moves without a pull request. If you are behind, `git pull` on `main`, and bring a branch up to date with `git merge main`. Never start new work from an old `main`.
 - Work on a branch and open a pull request. Never push to `main`. The owner (`peterhao2003`) approves and merges.
 - Say what you are working on before you start: the game is one large file, and two edits to the same lines conflict.
 - `count-carmine-backups/` is history. Do not edit it.
@@ -28,7 +29,7 @@ The version lives in one place: `const VERSION` near the top of the script in `c
 - Pre-release builds do not get a numbered copy in `count-carmine-backups/` unless the owner asks.
 
 ## Contributors strip
-Under the game, bottom right: `#contrib` in the page (inside `#view`, after the canvas), filled by the `CONTRIB` list in `index.html`. Each entry with a `gh` field shows that GitHub account's current profile picture, fetched from `https://github.com/NAME.png`. An entry without `gh`, or one whose picture fails to load (offline), shows a coloured circle with the initial. Every picture links to that person's GitHub profile in a new tab (an entry can carry its own `url`; Claude's goes to claude.ai), and the "Contributors:" text links to `CONTRIB_HOME` (the public game repo). To add a person, add one line to `CONTRIB`. It is hidden in full screen and sits in the page flow on screens under 640px wide.
+Under the game, bottom right: `#contrib` in the page (inside `#view`, after the canvas), filled by the `CONTRIB` list in `index.html`. Each entry with a `gh` field shows that GitHub account's current profile picture, fetched from `https://github.com/NAME.png`. An entry without `gh`, or one whose picture fails to load (offline), shows a coloured circle with the initial. Every picture and the "Contributors:" text open the project's GitHub repository (`CONTRIB_HOME`, `https://github.com/peterhao2003/peterhao2003`) in a new tab; the person's name is the tooltip. To add a person, add one line to `CONTRIB`. It is hidden in full screen and sits in the page flow on screens under 640px wide.
 
 ## How to play text
 One markup, two places: `<div id="helptx">` (the "Controls and how to play" button under the game) and the How to play panel on the title screen, which copies its inner HTML (`HOWTX`). Keep it as headed sections (`.hw` > `h4` + `ul`) with key chips (`<kbd>`) in `ul.keys`. Do not turn it back into one paragraph. The tests read `#helptx` text and look for phrases such as `25% for a mini boss`, so keep each such sentence whole inside one list item.
