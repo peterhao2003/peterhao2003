@@ -1,0 +1,4 @@
+ok   every name of this batch has a recipe (21) 
+ok   the old scene's unused recipes are gone 
+ok   every recipe of the batch renders: finite, peak 0.05..1, length 0.03..3 s, no DC offset (21 recipes) 
+data {"count": 21, "audioSecs": 38.6, "waits": 49, "t": 417, "peak": {"min": 0.25535449385643005, "med": 0.6386590003967285, "max": 0.9169600009918213}}
