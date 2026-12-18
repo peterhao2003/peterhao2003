@@ -28,7 +28,7 @@ try{
  keys();
  /* the tab */
  openMenu('sound');
- rec('tab is called Settings and holds sound + controls',$('tb-sound').textContent==='Settings'&&!$('tab-sound').hidden&&!!$('sn-on')&&!!$('sn-v')&&$('sn-l').children.length>3&&document.querySelectorAll('#sg-keys .r').length===Object.keys(SGA).length,{n:document.querySelectorAll('#sg-keys .r').length,t:$('tb-sound').textContent});
+ rec('tab is called Settings and holds sound + controls',$('tb-sound').textContent==='Settings'&&!$('tab-sound').hidden&&!!$('sn-on')&&!!$('sn-v')&&$('sn-l').children.length>3&&document.querySelectorAll('#sg-keys .r').length===Object.keys(SGA).length-(SGA.h&&!oqLive()?1:0),{n:document.querySelectorAll('#sg-keys .r').length,t:$('tb-sound').textContent});
  rec('Game section hidden while SGROWS is empty',$('sg-game').hidden===true,{});
  const on0=SN.on;$('sn-on').click();rec('Sound on/off button still works',SN.on===!on0,{});$('sn-on').click();
  /* bind a key */

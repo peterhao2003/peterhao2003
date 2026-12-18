@@ -47,6 +47,15 @@ The camp's Settings tab (its ids still say `sound`: `tb-sound`, `tab-sound`, `mt
 ## Air attacks and lock-on
 Every heavy attack in the air starts in `dzAir()`; the axe, sword, spear and daggers add their own second part there (the `dz` block). `dzLock()` says whether lock-on is allowed at all (not with mouse aim). A thrown shield or a locked arrow in the air picks flying foes first, then the highest one, and bounces off ledges toward its target.
 
+## Climb islands
+An island with the goal `climb` is a rock face (the `ck` block in front of `towerPlats`). The jump key is held to climb and never jumps there, also for a Sylph. All of its state is in `gs.ck`, which `setupStage` builds again on every arrival; nothing of it is saved. Dying there starts the climb again at the foot (`ckDie` in `hurtP`, in front of `scExe`). `ckUp(dt)` runs early in `upP` and returns true while the hero is on the rock, so anything placed after it in `upP` does not run then. Climb islands carry no forge.
+
+## Forge, chest and throw animations
+The `hn` block in front of the forge holds: the forge's own dry ledge on a flooded island (`hnLedge`; the flag `hnF` on that platform keeps it from moving, crumbling or breaking), the forge and enhance poses (`hnPose`), the hands-on chest opening (`hnChest`; the reward is still given by `openChest`, 0.34 s in) and the throw arm (`hnQ`). `hnBusy(dt)` must stay the first term of `const busy=` in `upP`. With scenes off (`noScene()`, as in most tests) a chest opens at once.
+
+## Ocean quest (switched off)
+The `oq` block after the water block is the frame of the ocean side quest: a third card at the route choice after isle 11 on Hard and God, three sea levels in a row, a clock, pillars to hide behind, and the Trident as the reward. Its three bosses are still placeholders, so the quest is switched off: `var OQ_ON=0` in front of the block, read through `oqLive()`. While it is off the card is never offered, the Hide row is left out of the Settings list, and the How to play text does not speak of it. A test switches it on with `window.__oqOn=1`. `count-carmine-tests/kit/OCEAN-HOOKS.md` lists the hooks for whoever builds the crab, the sea serpent and the Hydra. Set `OQ_ON=1`, and add the help sentences, only when all three exist.
+
 ## Cached layers
 The ground, the ledges, the scenery, the sky and the hills are painted once per island into off-screen canvases (`mkCv`, `buildCaches`) and only copied each frame. To have them painted again, set `dirty=true`; do not call `buildCaches()` yourself. The `kb` block next to `groundCv` gives the old layers' memory back before new ones are painted (`kbDrop`), and looks once a second whether the layers still hold their paint (`kbWatch`), so a browser that lost them cannot leave the play field black.
 
