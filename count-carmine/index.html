@@ -39,6 +39,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #menu #sn-v{width:14em;padding:0;border:0;background:none;accent-color:var(--m-gold)}
 #sn-vt{min-width:3em;font-variant-numeric:tabular-nums}
 #menu #sn-q{width:16em}
+.sgk{min-width:5.2em}#menu .sgk.sge{opacity:.55;min-width:2.4em}#menu .sgk.on{border-color:var(--m-gold);color:var(--m-gold)}#sg-keys .r.sgc{background:rgba(255,210,74,.08)}#sg-msg{display:flex;gap:.5em;flex-wrap:wrap;align-items:center;min-height:2.2em;color:var(--m-gold)}#sg-rs{display:flex;margin:.5em 0 .9em}#sg-box h3,#sg-box+h3{margin-top:.9em}
 #sn-c{color:var(--m-mut)}
 #tab-sound .sng h3{display:flex;align-items:center;gap:.5em;border-top:1px solid var(--m-line);padding-top:.55em}
 #tab-sound .sng:first-child h3{border-top:0;padding-top:0}
@@ -209,7 +210,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="stage"><div id="view"><canvas id="c" width="800" height="450" tabindex="0" aria-label="Count Carmine sword action game"></canvas><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div>
 <div id="title" hidden></div>
 <div id="menu" hidden>
-<div id="mhead"><h2>Camp</h2><div id="tabs" role="tablist" aria-label="Camp sections"><button id="tb-next" data-tab="next" role="tab" hidden>Next island</button><button id="tb-shop" data-tab="shop" role="tab" hidden>Merchant</button><button id="tb-forge" data-tab="forge" role="tab" hidden>Forge</button><button id="tb-inv" data-tab="inv" role="tab">Inventory</button><button id="tb-skills" data-tab="skills" role="tab">Skills</button><button id="tb-race" data-tab="race" role="tab">Race</button><button id="tb-run" data-tab="run" role="tab">Run</button><button id="tb-save" data-tab="save" role="tab">Save</button><button id="tb-sound" data-tab="sound" role="tab">Sound</button><button id="tb-admin" data-tab="admin" role="tab">Admin</button></div></div>
+<div id="mhead"><h2>Camp</h2><div id="tabs" role="tablist" aria-label="Camp sections"><button id="tb-next" data-tab="next" role="tab" hidden>Next island</button><button id="tb-shop" data-tab="shop" role="tab" hidden>Merchant</button><button id="tb-forge" data-tab="forge" role="tab" hidden>Forge</button><button id="tb-inv" data-tab="inv" role="tab">Inventory</button><button id="tb-skills" data-tab="skills" role="tab">Skills</button><button id="tb-race" data-tab="race" role="tab">Race</button><button id="tb-run" data-tab="run" role="tab">Run</button><button id="tb-save" data-tab="save" role="tab">Save</button><button id="tb-sound" data-tab="sound" role="tab">Settings</button><button id="tb-admin" data-tab="admin" role="tab">Admin</button></div></div>
 <div id="sp"></div><p id="lockn" role="status" hidden></p>
 <div id="tab-next" role="tabpanel" aria-labelledby="tb-next" hidden><h3 id="bnh"></h3><div id="bnl"></div><h3 id="rth"></h3><div id="rtl" class="cards"></div><h3 id="blh"></h3><p class="info" id="bli"></p><div id="bll" class="cards"></div></div>
 <div id="tab-shop" role="tabpanel" aria-labelledby="tb-shop" hidden><h3>Merchant <span class="nt">Prices are in skill points</span></h3><div id="shl" class="cards"></div></div>
@@ -219,7 +220,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="tab-race" role="tabpanel" aria-labelledby="tb-race" hidden><h3>Race <span class="nt">Kept forever, switch it when no foes are left</span></h3><div id="rcl" class="cards"></div></div>
 <div id="tab-run" role="tabpanel" aria-labelledby="tb-run" hidden><div id="runl"></div></div>
 <div id="tab-sound" role="tabpanel" aria-labelledby="tb-sound" hidden><h3>Sound</h3><p class="info" id="sn-i"></p><div id="sn-ctl"><button id="sn-on" type="button" aria-pressed="true">Sound: on</button><label for="sn-v">Volume</label><input id="sn-v" type="range" min="0" max="100" step="1" value="70"><span id="sn-vt">70%</span><button id="sn-stop" type="button">Stop all sounds</button></div>
-<h3 id="sn-lh">Sound list</h3><p class="info">"Play all" plays a family one after another. Each sound is listed by the name the game file gives it.</p><div id="sn-ctl2"><input id="sn-q" type="search" autocomplete="off" maxlength="40" placeholder="Find a sound" aria-label="Find a sound"><span id="sn-c" role="status"></span></div><div id="sn-l"></div></div>
+<div id="sg-box"></div><h3 id="sn-lh">Sound list</h3><p class="info">"Play all" plays a family one after another. Each sound is listed by the name the game file gives it.</p><div id="sn-ctl2"><input id="sn-q" type="search" autocomplete="off" maxlength="40" placeholder="Find a sound" aria-label="Find a sound"><span id="sn-c" role="status"></span></div><div id="sn-l"></div></div>
 <div id="tab-admin" role="tabpanel" aria-labelledby="tb-admin" hidden><div id="ad-lock"><h3>Admin panel</h3><p class="info">Type the admin password to open it. It is asked for again every time the page is loaded.</p><div class="bt"><input id="ad-pw" type="password" autocomplete="off" maxlength="40" placeholder="Admin password" aria-label="Admin password"><button data-adm="unlock">Unlock</button></div></div><p class="info" id="ad-msg" role="status"></p><div id="adl"></div></div>
 <div id="tab-save" role="tabpanel" aria-labelledby="tb-save" hidden><h3>Your run</h3><p class="info" id="sv-run"></p><div class="bt" id="sv-btn"></div>
 <h3>This save and its password</h3><p class="info" id="sl-i"></p><div class="bt"><input id="sl-old" type="password" autocomplete="off" maxlength="40" placeholder="Current password" aria-label="Current password"><input id="sl-new" type="password" autocomplete="new-password" maxlength="40" placeholder="New password" aria-label="New password"><button data-sv="pwset">Set password</button><button data-sv="pwoff" id="sl-off">Remove password</button></div><p class="info" id="sl-msg" role="status"></p>
@@ -230,7 +231,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <textarea id="sv-code" rows="3" spellcheck="false" autocomplete="off" aria-label="Save code"></textarea>
 <div class="bt"><button id="sv-make">Make a code</button><button id="sv-copy">Copy</button><button id="sv-load">Load this code</button></div><p class="info" id="sv-msg" role="status"></p></div>
 <div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div></div>
-<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
+<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul><ul><li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
 /* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers.
@@ -842,7 +843,150 @@ addEventListener('blur',()=>{for(const k in K)K[k]=0});
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
  b.addEventListener('pointerdown',e=>{e.preventDefault();press(k)});
  ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>rel(k)))});
-cv.addEventListener('pointerdown',()=>{try{cv.focus({preventScroll:true})}catch(e){}if((mode!=='play'&&mode!=='title')||FG||SCN)D.enter=.15});
+cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
+/* ---------- settings (sg): the player's own keys and mouse buttons, and the preferences of this device ----------
+   The game goes on reading its actions by their old key letters (K.e, tap('r'), press('tab')): nothing outside this block changes.
+   A physical key or mouse button is translated into such a letter by the table `alias` above, which sgApply() rebuilds from the
+   bindings SG.b. A key whose own name is an action letter but that is bound to nothing lands on the dead name 'sg_none', so an
+   unbound E no longer attacks. Keys the game reads that are no action (3 and 4 in the menus) pass through as before.
+   Everything is kept per device in ONE localStorage key, cc_set1 = {v:1, keys:{action:[key, ...]}, prefs:{name:value}}; never in the save.
+   SGACT: [action letter, name in the Settings tab, 1 = the game cannot do without it, today's keys]. A key name is e.key in small
+   letters (' ' is Space), a mouse button is 'mouse0' (left), 'mouse1' (middle), 'mouse2' (right), 'mouse3' (back), 'mouse4' (forward) */
+const SGACT=[['a','Move left',1,['a','arrowleft']],['d','Move right',1,['d','arrowright']],['w','Jump, swim up',1,['w','arrowup',' ']],['s','Drop down, dive',0,['s','arrowdown']],
+ ['c','Dash',0,['c','shift']],['e','Attack, open, use',1,['e']],['r','Heavy attack',0,['r']],['f','Block and parry',0,['f']],['q','Throw',0,['q']],['x','Throw the shield',0,['x']],
+ ['g','Weapon skill',0,['g']],['v','Bow lock-on',0,['v']],['1','First weapon',0,['1']],['2','Second weapon',0,['2']],['i','Inventory',0,['i']],['tab','Camp',1,['tab','escape']],
+ ['enter','Confirm, skip a scene',1,['enter']],['o','Sound on or off',0,['o']],['n','New run (main menu)',0,['n']],['m','Main menu (after a run)',0,['m']]];
+const SGA={};for(const r of SGACT)SGA[r[0]]={n:r[1],req:r[2],def:r[3],slots:Math.max(2,r[3].length)};
+/* keys that cannot be bound: the browser or the system keeps them (Esc is today's second key for the camp and stays valid, but a new binding cannot use it: Esc cancels) */
+const SGBAD=['control','alt','altgraph','meta','os','fn','fnlock','hyper','super','symbol','symbollock','capslock','numlock','scrolllock','contextmenu','dead','unidentified','process','printscreen','sg_none'];
+const SGLAB={' ':'Space',arrowleft:'Left arrow',arrowright:'Right arrow',arrowup:'Up arrow',arrowdown:'Down arrow',escape:'Esc',mouse0:'Left click',mouse1:'Middle click',mouse2:'Right click',mouse3:'Mouse back',mouse4:'Mouse forward',pageup:'Page up',pagedown:'Page down',backspace:'Backspace','delete':'Delete',insert:'Insert','<':'Less-than','>':'Greater-than','&':'Ampersand','"':'Quote',"'":'Apostrophe'};
+/* the HUD has room for three letters */
+const SGTINY={' ':'Spc',arrowleft:'←',arrowright:'→',arrowup:'↑',arrowdown:'↓',escape:'Esc',mouse0:'LMB',mouse1:'MMB',mouse2:'RMB',mouse3:'MB4',mouse4:'MB5',shift:'Shf',enter:'Ent',backspace:'Bsp',pageup:'PgU',pagedown:'PgD'};
+/* SG.b bindings (a fixed number of slots per action, '' = empty); SG.pref stored preferences; SG.cap = {a,i}: the Settings tab waits for a key for slot i of action a;
+   SG.dflt: every binding is today's; SG.nm: mouse buttons bound; SG.mh: the action each held mouse button pressed; SG.mt: when a bound button last acted;
+   SG.tt: when a finger last touched; SG.sw: when a mouse button was last captured (its click is swallowed) */
+const SG={b:{},pref:{},cap:null,msg:'',ask:0,lab:{},tiny:{},hud:{},dflt:true,nm:0,mh:{},mt:-1e9,tt:-1e9,sw:-1e9,swb:-1,tx:new Map(),ov:{},aim:false,hook:null,ok:false};
+/* rows shown at the top of the Controls section (same shape as SGROWS) */
+const SGCTL=[];
+const SGROWS=[];   /* rows other features add to the tab's "Game" section: {label, kind:'switch'|'choice', get(), set(v), opts:[[value,label], ...] for a choice, note} */
+const sgNow=()=>typeof performance==='object'&&performance.now?performance.now():Date.now();
+const sgValid=k=>typeof k==='string'&&(k.length===1||/^mouse[0-4]$/.test(k)||/^[a-z][a-z0-9]{1,23}$/.test(k))&&!SGBAD.includes(k)&&!/^f\d\d?$/.test(k)&&!(k in {});
+function sgDef(){const b={};for(const a in SGA){b[a]=SGA[a].def.slice();while(b[a].length<SGA[a].slots)b[a].push('')}return b}
+/* read once at start. Garbage is dropped piece by piece: an unknown action, a bad key, a key given twice (the first use wins).
+   An action that is missing gets today's keys, minus those in use elsewhere; if a needed action ends with no key, everything goes back to today's keys */
+function sgLoad(){let o=null;try{o=JSON.parse(localStorage.getItem('cc_set1')||'null')}catch(e){}
+ const b={},seen={},ks=o&&typeof o==='object'&&o.keys&&typeof o.keys==='object'&&!Array.isArray(o.keys)?o.keys:{};
+ for(const a in SGA){if(!Array.isArray(ks[a]))continue;b[a]=[];for(let i=0;i<SGA[a].slots;i++){const k=ks[a][i];if(sgValid(k)&&!seen[k]){seen[k]=1;b[a].push(k)}else b[a].push('')}}
+ for(const a in SGA){if(b[a])continue;b[a]=[];for(const k of SGA[a].def)if(!seen[k]){seen[k]=1;b[a].push(k)}while(b[a].length<SGA[a].slots)b[a].push('')}
+ SG.b=Object.keys(SGA).some(a=>SGA[a].req&&!b[a].some(k=>k))?sgDef():b;
+ SG.pref={};const pr=o&&typeof o==='object'&&o.prefs&&typeof o.prefs==='object'&&!Array.isArray(o.prefs)?o.prefs:{};let n=0;
+ for(const k of Object.keys(pr))if(n<40&&sgPrefOK(k,pr[k])){SG.pref[k]=pr[k];n++}}
+const sgPrefOK=(k,v)=>typeof k==='string'&&/^[a-z][a-z0-9_]{0,23}$/.test(k)&&!(k in {})&&(typeof v==='boolean'||(typeof v==='number'&&isFinite(v))||(typeof v==='string'&&v.length<=40));
+function sgStore(){try{localStorage.setItem('cc_set1',JSON.stringify({v:1,keys:SG.b,prefs:SG.pref}))}catch(e){}}
+/* stored preferences of this device, for other features: sgGet('name', fallback), sgSet('name', value) (a text of up to 40 letters, a number, true or false) */
+function sgGet(name,fallback){return Object.prototype.hasOwnProperty.call(SG.pref,name)?SG.pref[name]:fallback}
+function sgSet(name,value){if(!sgPrefOK(name,value)||(!Object.prototype.hasOwnProperty.call(SG.pref,name)&&Object.keys(SG.pref).length>=40))return false;if(SG.pref[name]===value)return true;SG.pref[name]=value;sgStore();return true}
+function sgLabel(k,tiny){if(!k)return tiny?'?':'no key';if(tiny)return SGTINY[k]||(k.length<=3?k.toUpperCase():k[0].toUpperCase()+k.slice(1,3));return SGLAB[k]||(k.length===1?k.toUpperCase():k[0].toUpperCase()+k.slice(1))}
+/* the label of an action's key, for every text that names one: sgKey('e') = "E", "Space", "Left click". prefer: show this key if the action still has it
+   (the forge says Space, the jump's third key). tiny: three letters at most, for the HUD */
+function sgKey(a,prefer,tiny){const b=SG.b[a];if(!b)return String(a).toUpperCase();if(prefer&&!SG.ov[a]&&b.includes(prefer))return sgLabel(prefer,tiny);return tiny?SG.tiny[a]:SG.lab[a]}
+const sgH=a=>SG.hud[a]||'';          /* ' (Q)' for a HUD label */
+const sgNum=n=>SG.b[n]?sgKey(''+n):''+n;   /* the keys 1 and 2 can be bound, 3 and 4 are fixed */
+/* texts written with today's key letters, shown with the player's keys. It knows these ways of naming a key:
+   "(Q)", "hold G", "press E", "tap F", "keep G held", "with E", "Its G", "Tap Space", "E fires", "Q throws", "V changes", "R a piercing", and a prompt "E  open".
+   With today's keys it returns the text untouched */
+const SGTXL='([ADWSCERFQXGVIONM]|Tab|Enter|Space)',SGTXR=[[new RegExp('\\('+SGTXL+'\\)','g'),0],[new RegExp('\\b([Hh]old|[Pp]ress|[Tt]ap|keep) '+SGTXL+'(?![A-Za-z0-9\'])','g'),1],
+ [/\b(with|[Ii]ts) ([WSCERFQXGV]|Tab|Enter|Space)(?![A-Za-z0-9'])/g,1],[/(^|[^A-Za-z0-9'])([WSCERFQXGV])(?= (?:throws|fires|changes|a piercing)\b)/g,2],[/^([A-Z])(?=  [a-z])/,3]];
+const sgTok=k=>k==='Space'?sgKey('w',' '):sgKey(k.toLowerCase());
+function sgTx(t){if(SG.dflt||typeof t!=='string'||!t)return t;let v=SG.tx.get(t);if(v!==undefined)return v;v=t;
+ for(const [re,m] of SGTXR)v=v.replace(re,m===0?(_,k)=>'('+sgTok(k)+')':m===3?(_,k)=>SGA[k.toLowerCase()]?sgTok(k):k:(_,p,k)=>p+(m===1?' ':'')+sgTok(k));
+ if(SG.tx.size>1500)SG.tx.clear();SG.tx.set(t,v);return v}
+/* after every change: rebuild the translation table, the labels, and the texts on the page that name a key */
+function sgApply(){for(const k in alias)delete alias[k];SG.nm=0;SG.dflt=true;const d=sgDef();
+ for(const a in SGA){const b=SG.b[a];for(let i=0;i<b.length;i++){if(b[i]){alias[b[i]]=a;if(b[i].startsWith('mouse'))SG.nm++}if(b[i]!==d[a][i])SG.dflt=false}}
+ for(const a in SG.ov)if(SG.ov[a])SG.dflt=false;
+ for(const a in SGA){if(alias[a]===undefined)alias[a]='sg_none';const k=SG.ov[a]||SG.b[a].find(x=>x)||'';SG.lab[a]=sgLabel(k);SG.tiny[a]=sgLabel(k,1);SG.hud[a]=' ('+SG.tiny[a]+')'}
+ SG.tx.clear();for(const k in K)K[k]=0;for(const k in D)D[k]=0;SG.mh={};if(SG.ok)sgShow()}
+/* the key chips of How to play (in the bar under the game, and its copy on the title screen), the sentences around them and the bar's Sound button */
+const SGHS=['and its Sound tab the volume and every sound of the game','and its Settings tab the volume, every sound of the game and your own keys and mouse buttons'];
+/* 'Enter skips' on scenes and journeys; a long key name is shortened, the label has little room */
+const sgSkip=()=>SG.dflt?'Enter skips':(SG.lab.enter.length>6?SG.tiny.enter:SG.lab.enter)+' skips';
+function sgHelp(root){try{if(!root||!root.querySelectorAll)return;
+  if(typeof document.createTreeWalker==='function'){const w=document.createTreeWalker(root,4),L=[];while(w.nextNode())L.push(w.currentNode);
+   for(const n of L){if(n.sgO===undefined){if(n.nodeValue.indexOf(SGHS[0])>=0)n.nodeValue=n.nodeValue.replace(SGHS[0],SGHS[1]);if(SG.dflt)continue;n.sgO=n.nodeValue}const v=SG.dflt?n.sgO:sgTx(n.sgO);if(v!==n.nodeValue)n.nodeValue=v}}
+  root.querySelectorAll('kbd,b').forEach(el=>{let a=el.getAttribute('data-sga');if(a===null){const t=String(el.textContent).trim().toLowerCase();a=SGA[t]&&(el.tagName==='KBD'||t.length===1)?t:'';el.setAttribute('data-sga',a)}
+   if(a){const v=sgKey(a);if(el.textContent!==v)el.textContent=v}});if(SG.hook)SG.hook(root)}catch(e){}}
+function sgShow(){sgHelp($('helptx'));const b=$('snb');if(b)b.title='Sound on or off ('+sgKey('o')+')';
+}
+/* called once, when the whole page and script are there */
+function sgInit(){SG.ok=true;sgShow()}
+const sgCount=a=>SG.b[a].filter(k=>k).length;
+const sgCapOK=()=>!!SG.cap&&menuOpen&&mtab==='sound'&&!$('menu').hidden;
+/* give key k to slot i of action a. A key does one thing only: it is taken from the action that had it, and the tab says so.
+   Refused: a key the browser keeps, and a key that is the last one of an action the game cannot do without */
+function sgBind(a,i,k){const A=SGA[a];if(!A||i<0||i>=A.slots)return false;
+ if(!sgValid(k)||k==='escape'){SG.msg=(k==='escape'?'Esc':sgLabel(String(k||'')))+' cannot be used here. Press another key or mouse button, or Esc to cancel.';sfx('sg_deny');sgRender();return false}
+ const o=SGA[alias[k]]&&SG.b[alias[k]].includes(k)?alias[k]:'',old=SG.b[a][i];
+ if(o===a){const j=SG.b[a].indexOf(k);SG.b[a][j]=old;SG.b[a][i]=k;SG.msg=sgLabel(k)+' already does "'+A.n+'".'}
+ else if(o&&SGA[o].req&&sgCount(o)<2){SG.msg=sgLabel(k)+' is the only key for "'+SGA[o].n+'", and the game needs one. Give "'+SGA[o].n+'" a second key first.';SG.cap=null;sfx('sg_deny');sgRender();return false}
+ else{if(o)SG.b[o][SG.b[o].indexOf(k)]='';SG.b[a][i]=k;SG.msg=sgLabel(k)+' now does "'+A.n+'".'+(o?' It was taken from "'+SGA[o].n+'"'+(sgCount(o)?'.':', which has no key now.'):'')}
+ SG.cap=null;sgApply();sgStore();sfx('sg_bind');sgRender();return true}
+function sgClear(a,i){const A=SGA[a];if(!A||!SG.b[a][i])return false;
+ if(A.req&&sgCount(a)<2){SG.msg='"'+A.n+'" needs at least one key.';SG.cap=null;sfx('sg_deny');sgRender();return false}
+ SG.b[a][i]='';SG.msg='"'+A.n+'" has one key less.';SG.cap=null;sgApply();sgStore();sfx('sg_bind');sgRender();return true}
+function sgReset(){SG.b=sgDef();SG.cap=null;SG.ask=0;SG.msg='Every key is back to its default.';sgApply();sgStore();sfx('sg_reset');sgRender()}
+/* the Controls and Game sections of the Settings tab. fresh: the camp drew the whole tab again, so nothing is waiting for a key any more */
+function sgRows(L,p){let q='';L.forEach((r,i)=>{if(!r||typeof r.get!=='function'||typeof r.set!=='function'||(typeof r.show==='function'&&!r.show()))return;let v;try{v=r.get()}catch(e){return}
+  q+='<div class="r"><span>'+esc(r.label||'')+(r.note?'<br><small>'+esc(r.note)+'</small>':'')+'</span><span class="bt">'+(r.kind==='choice'?(Array.isArray(r.opts)?r.opts:[]).map((o,j)=>'<button type="button" data-sgw="'+p+i+':'+j+'" class="'+(o[0]===v?'on':'')+'" aria-pressed="'+(o[0]===v)+'">'+esc(o[1])+'</button>').join('')
+   :'<button type="button" data-sgw="'+p+i+':s" class="'+(v?'on':'')+'" aria-pressed="'+!!v+'">'+(v?'On':'Off')+'</button>')+'</span></div>'});return q}
+function sgRender(fresh){const m=$('sg-box');if(!m)return;if(fresh){SG.cap=null;SG.ask=0}const c=SG.cap;
+ let h='<h3>Controls <span class="nt">This device only</span></h3><div id="sg-ctl">'+sgRows(SGCTL,'c')+'</div><p class="info">Click a key below, then press the key or the mouse button you want there (left, middle, right, back or forward). Esc cancels. A key does one thing only: giving it to another action takes it away from the first.</p><div id="sg-msg" role="status"><span>'+(c?'Press a key or a mouse button for "'+esc(SGA[c.a].n)+'".':esc(SG.msg))+'</span>'+(c?'<button type="button" data-sgx="clear"'+(SG.b[c.a][c.i]?'':' disabled')+'>Clear this key</button><button type="button" data-sgx="cancel">Cancel (Esc)</button>':'')+'</div><div class="gr" id="sg-keys">';
+ for(const [a] of SGACT){const A=SGA[a],on=c&&c.a===a;h+='<div class="r'+(on?' sgc':'')+'"><span>'+esc(A.n)+(SG.aim&&a==='v'?' <small>(off with mouse aim)</small>':'')+'</span><span class="bt">'+(SG.ov[a]?'<button type="button" class="sgk on" disabled>'+esc(sgLabel(SG.ov[a]))+'</button>':'');
+  for(let i=0;i<A.slots;i++){const k=SG.b[a][i],w=on&&c.i===i;h+='<button type="button" data-sgk="'+a+':'+i+'" class="sgk'+(w?' on':'')+(k?'':' sge')+'" aria-label="'+esc(A.n+', key '+(i+1)+': '+(w?'press a key now':sgLabel(k)))+'">'+(w?'Press a key…':k?esc(sgLabel(k)):'+')+'</button>'}
+  h+='</span></div>'}
+ h+='</div><div class="bt" id="sg-rs"><button type="button" data-sgr="1"'+(SG.dflt&&!SG.ask?' disabled':'')+'>'+(SG.ask?'Click again to reset every key':'Reset to defaults')+'</button></div>';
+ /* the Game section: hidden while no feature has added a row */
+ const q=sgRows(SGROWS,'g');
+ h+='<div id="sg-game"'+(q?'':' hidden')+'><h3>Game <span class="nt">This device only</span></h3><div class="gr">'+q+'</div></div>';
+ m.innerHTML=h}
+/* clicks in the two sections stop here, so the camp does not draw the whole tab again under the pointer */
+function sgClick(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;e.stopPropagation();if(b.disabled)return;const d=b.dataset;
+ if(d.sgk){const [a,i]=d.sgk.split(':');if(!SGA[a])return;SG.cap={a,i:+i};SG.ask=0;SG.msg='';try{b.blur()}catch(x){}sgRender()}
+ else if(d.sgx){const c=SG.cap;SG.cap=null;if(d.sgx==='clear'&&c)sgClear(c.a,c.i);else sgRender()}
+ else if(d.sgr){if(SG.ask)sgReset();else{SG.ask=1;SG.cap=null;sgRender()}}
+ else if(d.sgw){const [i,j]=d.sgw.split(':'),r=(i[0]==='c'?SGCTL:SGROWS)[+i.slice(1)];if(!r)return;try{if(j==='s')r.set(!r.get());else if(r.opts&&r.opts[+j])r.set(r.opts[+j][0])}catch(x){}sfx('sg_switch');sgRender()}}
+{const m=$('sg-box');if(m)m.addEventListener('click',sgClick)}
+/* waiting for a key: the next key or mouse button anywhere on the page is the answer, and nothing else hears it (Tab does not close the camp, O does not switch the sound) */
+addEventListener('keydown',e=>{if(!SG.cap)return;if(!sgCapOK()){SG.cap=null;return}e.preventDefault();e.stopImmediatePropagation();if(e.repeat)return;
+ const k=String(e.key).toLowerCase();if(k==='escape'){SG.cap=null;SG.msg='';sgRender();return}sgBind(SG.cap.a,SG.cap.i,k)},true);
+addEventListener('pointerdown',e=>{if(e.pointerType&&e.pointerType!=='mouse')SG.tt=sgNow()},true);
+addEventListener('mousedown',e=>{if(!SG.cap)return;if(!sgCapOK()){SG.cap=null;return}
+ if(e.target&&e.target.closest&&e.target.closest('[data-sgx]'))return;   /* Clear and Cancel are pressed, not bound */
+ e.preventDefault();e.stopImmediatePropagation();
+ if(sgNow()-SG.tt<1000){SG.cap=null;sgRender();return}   /* a finger is not a mouse button: a tap elsewhere cancels */
+ SG.sw=sgNow();SG.swb=e.button;sgBind(SG.cap.a,SG.cap.i,'mouse'+e.button)},true);
+/* the click (or menu) that the captured button would cause is swallowed */
+for(const v of ['click','auxclick','contextmenu','mouseup'])addEventListener(v,e=>{if(e.button===SG.swb&&sgNow()-SG.sw<500){e.preventDefault();e.stopImmediatePropagation();if(v==='mouseup')SG.sw=Math.min(SG.sw,sgNow()-400)}},true);
+/* mouse buttons in play. Wherever a click on the game is Enter (scenes, the forge, the end screens) it stays Enter and presses nothing else.
+   sgHot: a bound button that acted in the last 1.2 s is in the middle of a fight, so its next click does not skip the scene or the end screen that just began */
+const sgMB=n=>{const a=SG.aim&&(n===0||n===2)?(n?'r':'e'):alias['mouse'+n];return SGA[a]?a:''};
+const sgHot=e=>!!e&&e.pointerType==='mouse'&&!!sgMB(e.button)&&sgNow()-SG.mt<1200;
+function sgSound(){snSet(!SN.on);if(mode==='play'&&!menuOpen)say(SN.on?'Sound on':'Sound off',1.2)}
+cv.addEventListener('mousedown',e=>{const a=sgMB(e.button);if(!a||sgNow()-SG.tt<1000)return;if(e.button)e.preventDefault();
+ if(mode!=='play'||menuOpen||FG||SCN)return;SG.mt=sgNow();SG.mh[e.button]=a;if(a==='o')sgSound();else press(a)});
+addEventListener('mouseup',e=>{const a=SG.mh[e.button];if(a){SG.mh[e.button]='';rel(a)}if(e.button>2&&sgMB(e.button))e.preventDefault()});
+cv.addEventListener('contextmenu',e=>{if(SG.nm||SG.aim)e.preventDefault()});
+function sgDrop(){for(const b in SG.mh){const a=SG.mh[b];if(a){SG.mh[b]='';rel(a)}}}
+cv.addEventListener('mouseleave',sgDrop);addEventListener('blur',sgDrop);
+if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(document.hidden){sgDrop();for(const k in K)K[k]=0}});
+cv.addEventListener('auxclick',e=>{if(sgMB(e.button))e.preventDefault()});
+/* a bound key that would scroll or leave the page does not (Tab, Space and the arrows are already held back above) */
+addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey)return;const tg=e.target&&e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;
+ const k=String(e.key).toLowerCase();if(SGA[alias[k]]&&['pageup','pagedown','home','end','backspace',"'",'/'].includes(k))e.preventDefault()});
+/* the O key's own listener asks this: is the key of this event bound to "Sound on or off"? */
+const sgO=e=>{const k=String(e.key).toLowerCase();return(alias[k]||k)==='o'};
+sgLoad();sgApply();
+
 
 /* ---------- save: perks, relics, shields and their upgrades persist; skills do not ---------- */
 /* four save slots: each is a whole game of its own (its unlocks and its run). Slot 1 uses the storage keys from before slots existed, so an older save simply becomes slot 1.
@@ -1017,7 +1161,7 @@ cleanSave();
 /* ---------- state ---------- */
 let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[];
 let newPerk='',newRace='',newWeap=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
-function say(t,s){msg={t,l:s,m:s}}
+function say(t,s){msg={t:sgTx(t),l:s,m:s}}
 let ptHM=null;   /* the banner of the last hint. In hint (cleared on every island, like SS.time): ptT when the last hint was (or will be) shown, 'pt '+k until when hint k waits its turn */
 function hintOnce(k,t){if(hint[k])return;const now=SS?SS.time:0,q='pt '+k;if(hint[q]>now)return;
  const d=ptHM===msg&&hint.ptT!==undefined?hint.ptT+1.4-now:0;
@@ -1361,7 +1505,7 @@ function scCam(){
 function scBars(){
  const s=SCN,h=Math.round(46*ease(s.bar));if(h<1)return;
  g.fillStyle='#000000';g.fillRect(0,0,W,h);g.fillRect(0,H-h,W,h);
- g.globalAlpha=s.bar*.6;g.textAlign='right';g.font='11px '+FB;g.fillStyle='#ffffff';g.fillText('Enter skips',W-16,H-h/2+4);g.globalAlpha=1}
+ g.globalAlpha=s.bar*.6;g.textAlign='right';g.font='11px '+FB;g.fillStyle='#ffffff';g.fillText(sgSkip(),W-16,H-h/2+4);g.globalAlpha=1}
 /* what a scene knows about its boss */
 function scCtx(o){
  const cnt=o===B,ps=cnt?1:o.sc||1,h=cnt?92:(o.t==='golem'?58:(ES[o.t]&&ES[o.t].wide?62:58))*ps,y=cnt?G:o.y;
@@ -1524,7 +1668,7 @@ function jnEnd(s){cut=null;sfx('jn_arrive');startCut('arrive');if(JN[s.jn].castl
 function jnDraw(){
  const s=cut,d=JN[s.jn];g.save();try{d.draw(s)}catch(e){scErr=String(e&&e.stack||e);s.t=Math.max(s.t,s.dur)}g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';
  jnCard(s);
- blit(jnLayer(s,'skip',80,18,()=>{g.fillStyle='rgba(10,6,18,.35)';rr(0,0,80,18,9);g.fill();g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.85)';g.fillText('Enter skips',40,13)}),W/2-40,H-27);
+ blit(jnLayer(s,'skip',80,18,()=>{g.fillStyle='rgba(10,6,18,.35)';rr(0,0,80,18,9);g.fill();g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.85)';g.fillText(sgSkip(),40,13)}),W/2-40,H-27);
  /* in from the black of the hop off the old island, out to black (or the journey's own colour) */
  const fi=1-s.t/.5,fo=(s.t-(s.dur-.45))/.45,f=Math.max(fi,fo);
  if(f>0){g.fillStyle='rgba('+(fo>fi&&d.out||'10,5,25')+','+Math.min(1,f).toFixed(2)+')';g.fillRect(0,0,W,H)}}
@@ -3800,7 +3944,7 @@ function throwQ(){
   for(let i=0;i<n;i++){const s=(P.f>0?-.9:PI+.9)+(i-(n-1)/2)*.42*P.f;knives.push({x:P.x+P.f*12,y:P.y-40,vx:Math.cos(s)*430,vy:Math.sin(s)*430,a:0,d:(7+P.sk.kni*2)*splitD(i,n),k:'K',hit:[],tr:0,orb:1,lk:fo.length?fo[i%fo.length]:null})}
   sfx('orb_cast',{p:n>3?.92:1});spark(P.x+P.f*12,P.y-40,'#ff3b5c',8);P.kt=P.ktM=P.kd+4;return}   /* blood orbs recharge as long as throwing knives (since 1.3.3) */
  if(P.w===4){
-  if(P.dg<=0){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'No daggers left: press E by the foe',l:1.2,c:'#c58bff'});return}
+  if(P.dg<=0){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:sgTx('No daggers left: press E by the foe'),l:1.2,c:'#c58bff'});return}
   P.dg--;sfx('dagger_throw');P.kt=P.ktM=.3;knives.push({x:P.x+P.f*16,y:P.y-30,vx:P.f*640*Math.cos(an),vy:640*Math.sin(an),a:0,d:16+P.sk.kni*2,k:'D',dag:1,hit:[],tr:0});return}
  const n=1+Math.ceil(P.sk.kni/2)+splitN();
  for(let i=0;i<n;i++){const s=an+(i-(n-1)/2)*.13;knives.push({x:P.x+P.f*16,y:P.y-30,vx:P.f*560*Math.cos(s),vy:560*Math.sin(s),a:0,d:(6+P.sk.kni*2)*splitD(i,n),k:'K',hit:[],tr:0})}
@@ -5245,7 +5389,7 @@ function drawChest(ch){
   halo(0,-18,34,'#ffd250',.45+.25*Math.sin(T*4))}
  else if(ch.open<1)halo(0,-22,30+ch.open*40,'#fff0aa',1-ch.open);
  g.restore()}
-function prompt(x,y,t){g.font='bold 12px '+FB;const w=g.measureText(t).width+14;g.fillStyle='rgba(18,10,34,.85)';rr(x-w/2,y-16,w,20,6);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.5;g.stroke();g.fillStyle='#ffffff';g.textAlign='center';g.fillText(t,x,y-2)}
+function prompt(x,y,t){t=sgTx(t);g.font='bold 12px '+FB;const w=g.measureText(t).width+14;g.fillStyle='rgba(18,10,34,.85)';rr(x-w/2,y-16,w,20,6);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.5;g.stroke();g.fillStyle='#ffffff';g.textAlign='center';g.fillText(t,x,y-2)}
 
 /* ---------- ambient particles (screen space) ---------- */
 const AMB={pollen:{n:36,vx:[8,22],vy:[-6,6],c:'#fff8c8',s:[1,2.2],a:.55},leaves:{n:26,vx:[-50,-20],vy:[20,45],c:'#e0702a',s:[3,5],a:.9,leaf:1},
@@ -8956,7 +9100,7 @@ function goalLine(){
  if(g0==='chase')return'Run! Reach the far right edge';
  if(g0==='goblin'){const gb=enemies.find(e=>e.t==='tgob'&&!e.dead);return gb?'Catch the goblin: '+Math.ceil(gb.esc)+' s    Foes: '+(left-1):'Foes left: '+left}
  if(g0==='climb')return'Climb to the beacon at the top';
- return'Foes left: '+left+'    Tab opens the camp'}
+ return'Foes left: '+left+'    '+sgKey('tab')+' opens the camp'}
 /* ================= saving: run checkpoints, sync between devices, save codes ================= */
 /* RUN is the saved run (null = none); RT is when it last changed, so the newest one wins between devices */
 let RUN=null,RT=0,CKA=null,svT=0,svAsk=0,lastRunJson='',lastMode='title',heldTip=0;
@@ -9504,7 +9648,7 @@ function forgeStep(dt){
  else if(f.p>=1){const c=FORGE[f.w];SAVE.mat.iron-=c.iron;SAVE.mat.wood-=c.wood;SAVE.wf[f.w]=1;sfx('weapon_unlock');const l=carried();if(l.length<2){l.push(f.w);SAVE.wl=l}save();
   sfx('forge_done',{p:k==='carve'?1.1:1});if(k==='forge')sfx('forge_hiss',{p:.6});f.done=k==='carve'?2.6:3.3;flash=k==='carve'?.25:.5;shake=k==='carve'?5:14;ring(x,G-40,130,k==='carve'?'#9dff7a':'#ffd24a');ring(x,G-40,80,'#ffffff');
   if(k==='forge')steamPuff(x-2,G-30,16);   /* quenched: a cloud of steam */
-  say((k==='carve'?'Carved and strung: the ':'Forged and quenched: the ')+WP[f.w].n+'!'+(carried().includes(f.w)?' It is your second weapon (key 2)':' Carry it from the Inventory in the camp'),4)}}
+  say((k==='carve'?'Carved and strung: the ':'Forged and quenched: the ')+WP[f.w].n+'!'+(carried().includes(f.w)?' It is your second weapon (key '+sgKey('2')+')':' Carry it from the Inventory in the camp'),4)}}
 /* how hot steel looks: dull grey, cherry red, orange, straw yellow, white */
 function heatCol(h){h=clamp(h,0,1);return h<.33?mix('#5a5f6a','#c8281a',h/.33):h<.66?mix('#c8281a','#ff8a2a',(h-.33)/.33):mix('#ff8a2a','#fff6d0',(h-.66)/.34)}
 /* the weapon being made, drawn small into its own picture so it can be shown glowing hot */
@@ -9575,8 +9719,8 @@ function drawForgeProp(){
   if(!done){const bw=120,bx=x-bw/2,by=G-132;g.fillStyle='rgba(8,4,16,.8)';rr(bx-3,by-3,bw+6,16,8);g.fill();g.fillStyle=k==='temper'?lg(bx,0,bx+bw,0,'#5aa8e8','#e8f6ff'):(k==='string'||k==='carve'?lg(bx,0,bx+bw,0,'#6ac84a','#e0ffc0'):lg(bx,0,bx+bw,0,'#ff8a2a','#ffe9a0'));rr(bx,by,Math.max(10,bw*p),10,5);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.2;rr(bx-3,by-3,bw+6,16,8);g.stroke();
    if(k==='forge'){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(bx+bw*.3-.6,by-2,1.2,14)}
    g.font='bold 12px '+FB;g.textAlign='center';g.strokeStyle='#000000';g.lineWidth=3;g.fillStyle='#ffffff';const t=FTTL[k]+WP[w].n;g.strokeText(t,x,by-10);g.fillText(t,x,by-10);
-   if(Math.sin(T*10)>-.3){const t2=forgeHint(f);g.fillStyle='#ffd24a';g.strokeText(t2,x,by+30);g.fillText(t2,x,by+30)}
-   g.font='10px '+FB;g.fillStyle='#e8e0f4';g.strokeText('Tab stops',x,by+44);g.fillText('Tab stops',x,by+44)}}
+   if(Math.sin(T*10)>-.3){const t2=sgTx(forgeHint(f));g.fillStyle='#ffd24a';g.strokeText(t2,x,by+30);g.fillText(t2,x,by+30)}
+   g.font='10px '+FB;g.fillStyle='#e8e0f4';g.strokeText(sgKey('tab')+' stops',x,by+44);g.fillText(sgKey('tab')+' stops',x,by+44)}}
  else if(mode==='play'&&!cut&&cleared&&Math.abs(P.x-x)<56&&P.y>=G-5)prompt(x,G-82,'E  forge')}
 function renderForge(){
  $('fgm').textContent='You have '+SAVE.mat.iron+' iron and '+SAVE.mat.wood+' wood. Knights drop iron and goblins drop wood: walk over it to pick it up. A weapon you forge is yours for good, in every run. You carry two weapons at a time and choose them in the Inventory.';
@@ -9901,7 +10045,7 @@ function icon(kind,id,lv){
   url=c.toDataURL('image/png')}catch(e){url=''}
  return ICN[key]=url}
 const img=u=>u?'<img class="ic" alt="" src="'+u+'">':'<span class="ic"></span>';
-const card=(ic,tag,title,desc,btns,cls)=>'<div class="card '+(cls||'')+'">'+img(ic)+'<div class="tx"><span class="tg">'+tag+'</span><b>'+title+'</b><small>'+desc+'</small>'+(btns?'<div class="bt">'+btns+'</div>':'')+'</div></div>';
+const card=(ic,tag,title,desc,btns,cls)=>'<div class="card '+(cls||'')+'">'+img(ic)+'<div class="tx"><span class="tg">'+tag+'</span><b>'+title+'</b><small>'+sgTx(desc)+'</small>'+(btns?'<div class="bt">'+btns+'</div>':'')+'</div></div>';
 const slot=(lab,ic,name)=>'<div class="slot'+(name?'':' em')+'">'+img(ic)+'<span><small>'+lab+'</small><b>'+(name||'Empty')+'</b></span></div>';
 const row=(h,d,b)=>'<div class="r"><span>'+h+'<br><small>'+d+'</small></span><span class="bt">'+b+'</span></div>';
 const isleKey=d=>d.goal+(d.kind==='elite'?'!':''),isleTag=d=>(d.kind==='boss'?'The castle':d.kind==='mini'?'Mini boss':d.kind==='rest'?'Rest stop':d.kind==='elite'?'Elite island':'Island')+(d.s>NS?' · endless '+(d.s-NS):' · isle '+(d.s+1));
@@ -9926,9 +10070,9 @@ function render(){
   const need=!!BOFF&&!BOFF.done,ro=routeOpts(wv);
   $('bnh').innerHTML=BOFF?(need?'First choose one boon <span class="nt">It lasts until this run ends</span>':'Boon taken'):'No boon on offer here';
   $('bnl').innerHTML=BOFF?'<div class="cards">'+BOFF.ids.map((id,i)=>{const b=BOONS[id],on=BOFF.done===id;
-   return card(icon('boon',id),'Boon · you hold x'+bo(id)+' of '+b.max,b.n,bdesc(id),'<button data-boon="'+id+'" class="'+(on?'on':'')+'"'+(need?'':' disabled')+'>'+(on?'Taken':need?'Take (key '+(i+1)+')':'Not taken')+'</button>',on?'eq':'')}).join('')+'</div>':'<p class="none">'+(CUR.goal==='rest'?'Rest stops give no boon, but the merchant sells them.':'You already hold every boon at its top level.')+'</p>';
+   return card(icon('boon',id),'Boon · you hold x'+bo(id)+' of '+b.max,b.n,bdesc(id),'<button data-boon="'+id+'" class="'+(on?'on':'')+'"'+(need?'':' disabled')+'>'+(on?'Taken':need?'Take (key '+sgNum(i+1)+')':'Not taken')+'</button>',on?'eq':'')}).join('')+'</div>':'<p class="none">'+(CUR.goal==='rest'?'Rest stops give no boon, but the merchant sells them.':'You already hold every boon at its top level.')+'</p>';
   $('rth').innerHTML=ro.length>1?'The way ahead <span class="nt">Then choose your next island</span>':'The way ahead';
-  $('rtl').innerHTML=ro.map((d,i)=>card(icon('isle',isleKey(d)),isleTag(d),d.name,isleDesc(d),'<button data-route="'+i+'"'+(need?' disabled':'')+'>'+(need?'Pick a boon first':'Cross here (key '+(i+1)+')')+'</button>')).join('');
+  $('rtl').innerHTML=ro.map((d,i)=>card(icon('isle',isleKey(d)),isleTag(d),d.name,isleDesc(d),'<button data-route="'+i+'"'+(need?' disabled':'')+'>'+(need?'Pick a boon first':'Cross here (key '+sgNum(i+1)+')')+'</button>')).join('');
   /* the boon list, at the very bottom: every boon in the game, the ones held this run first (green border, as a taken boon) */
   const bl=Object.keys(BOONS),bh=bl.filter(k=>bo(k)>0);
   $('blh').innerHTML='Boon list <span class="nt">'+bl.length+' boons, you hold '+bh.length+'</span>';
@@ -9939,7 +10083,7 @@ function render(){
    return card(bn?icon('boon',id):am?icon('armor',id):sh?icon('shield',id.slice(3),0):icon(PK[id]?'perk':'relic',id),bn?'Boon · this run only · you hold x'+bo(id)+' of '+BOONS[id].max:(am?AR[id].slot:sh?'Shield':PK[id]?'Perk':'Relic')+' · kept forever',bn?BOONS[id].n:am?AR[id].n:gearName(id),bn?bdesc(id):am?armorDesc(id)+' You put it on when you buy it; take it off in the Inventory.':gearDesc(id),'<button data-buy="'+i+'"'+(it.sold||full||own||P.sp<it.cost?' disabled':'')+'>'+(it.sold?'Sold':own?'Already owned':full?'At top level':'Buy ('+it.cost+' SP)')+'</button>',it.sold?'eq':'')}).join('')||'<p class="none">The merchant has nothing to sell.</p>';
  else if(mtab==='save'){renderSave();renderDev()}
  else if(mtab==='forge')renderForge();
- else if(mtab==='sound')snRender();
+ else if(mtab==='sound'){snRender();sgRender(1)}
  else if(mtab==='run'){
   const ids=Object.keys(BOONS).filter(k=>bo(k)>0),play=mode==='play',mx=SAVE.tier|0;
   let h=play?'<h3>This island</h3><div class="cards">'+card(icon('isle',isleKey(CUR)),isleTag(CUR),CUR.name,isleDesc(CUR),'')+'</div>':'';
@@ -9948,7 +10092,7 @@ function render(){
   if(!play)h+='<div class="bt">'+DIFN.map((n,i)=>'<button data-diff="'+i+'" class="'+(DIFF===i?'on':'')+'">'+n+'</button>').join('')+'</div>';
   h+='<h3>Peril <span class="nt">Harder runs</span></h3><p class="info">'+(mx?'Each Peril level gives foes 15% more health and 10% more damage, and makes more of them elite. Beating the Count at your highest level unlocks the next one, up to Peril 5.':'Locked. Beat Count Carmine to unlock Peril 1: tougher foes and more elites.')+(play?(TIER?' This run is on Peril '+TIER+'.':' This run has no Peril.')+' Peril is picked on the title screen and only counts for a new run.':(mx?' It counts for a new run only; a saved run you continue keeps the Peril it began with.':''))+'</p>';
   if(!play&&mx)h+='<div class="bt">'+Array.from({length:mx+1},(_,i)=>'<button data-tier="'+i+'" class="'+(TIER===i?'on':'')+'">'+(i?'Peril '+i:'No Peril')+'</button>').join('')+'</div>';
-  h+='<h3>Endless mode</h3><p class="info">After you beat Count Carmine, press E on the victory screen to keep going. Each endless isle is harder than the last, with a mini boss on every fifth. '+(SAVE.best?'Your best: endless isle '+SAVE.best+'.':'You have not tried it yet.')+'</p>';
+  h+='<h3>Endless mode</h3><p class="info">After you beat Count Carmine, press '+sgKey('e')+' on the victory screen to keep going. Each endless isle is harder than the last, with a mini boss on every fifth. '+(SAVE.best?'Your best: endless isle '+SAVE.best+'.':'You have not tried it yet.')+'</p>';
   $('runl').innerHTML=h}
  else
  if(mtab==='inv'){
@@ -10285,15 +10429,15 @@ function hud(k){
  const lbl=(t,y)=>{g.fillStyle='#ffffff';g.fillText(t,16,y)};
  lbl('Health',23);hbar(84,14,160,11,P.hp/P.mh,'#ff7a90','#d1103a');if(P.vamp)bdHud();
  lbl('Stamina',40);hbar(84,32,160,9,P.st/P.ms,P.st<20?'#ffb36b':'#ffe98a',P.st<20?'#ff7a2a':'#f0b400');
- if(P.w===6){lbl(trGone()?'In flight':'Trident (Q)',57);hbar(84,49,160,8,trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1),'#bff8ee','#2fb8a8')}
+ if(P.w===6){lbl(trGone()?'In flight':'Trident'+sgH('q'),57);hbar(84,49,160,8,trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1),'#bff8ee','#2fb8a8')}
  else if(P.w===4){lbl('Daggers '+P.dg+'/2',57);hbar(84,49,160,8,P.dg/2,'#e0c0ff','#9a5fd0')}
- else{lbl(P.w===5&&P.vamp?'Orbs (Q)':'Knife (Q)',57);hbar(84,49,160,8,P.w===5&&P.vamp?1-P.kt/(P.ktM||P.kd):1-clamp((P.ktk||0)/(P.ktkM||P.kd+4),0,1),'#e8f0ff','#9fb4e0')}
- lbl((WP[P.w].hb||WP[P.w].ab)+' (G)',74);hbar(108,66,136,8,fists()?0:1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),'#ffd09a','#ff8a2a');
+ else{lbl(P.w===5&&P.vamp?'Orbs'+sgH('q'):'Knife'+sgH('q'),57);hbar(84,49,160,8,P.w===5&&P.vamp?1-P.kt/(P.ktM||P.kd):1-clamp((P.ktk||0)/(P.ktkM||P.kd+4),0,1),'#e8f0ff','#9fb4e0')}
+ lbl((WP[P.w].hb||WP[P.w].ab)+sgH('g'),74);hbar(108,66,136,8,fists()?0:1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),'#ffd09a','#ff8a2a');
  if(P.cds[P.w]>.05){g.font='bold 9px '+FB;g.textAlign='right';g.fillStyle='#ffffff';g.fillText(Math.ceil(P.cds[P.w])+'s',241,73.5);g.textAlign='left';g.font='bold 11px '+FB}
- lbl('Dash (C)',91);hbar(84,83,160,8,1-P.dcd/P.dcdM,'#cfe8ff','#5aa8e8');
- {const rv=P.w===5&&P.vamp;lbl(P.w===3?'Sky shot (R)':rv?'Jump smash (R)':'Air smash (R)',108);hbar(108,100,136,8,1-clamp((P.acd||0)/ACD,0,1),'#d8f5c8','#5fbf4a')}
+ lbl('Dash'+sgH('c'),91);hbar(84,83,160,8,1-P.dcd/P.dcdM,'#cfe8ff','#5aa8e8');
+ {const rv=P.w===5&&P.vamp;lbl(P.w===3?'Sky shot'+sgH('r'):rv?'Jump smash'+sgH('r'):'Air smash'+sgH('r'),108);hbar(108,100,136,8,1-clamp((P.acd||0)/ACD,0,1),'#d8f5c8','#5fbf4a')}
  let ty=125;
- if(thr){lbl('Shield (X)',125);hbar(84,117,160,8,P.shOut?0:1-clamp((P.shcd||0)/SHCD,0,1),'#bfe0ff','#3a6ad0');ty=142}
+ if(thr){lbl('Shield'+sgH('x'),125);hbar(84,117,160,8,P.shOut?0:1-clamp((P.shcd||0)/SHCD,0,1),'#bfe0ff','#3a6ad0');ty=142}
  const sh=shK()||(P.shOut?'thr':'');
  g.fillStyle='#ffd24a';g.fillText((fists()?'Fists':WP[P.w].n)+(sh?' + '+SH[sh].n:'')+'   SP '+P.sp,16,ty);
  const nb=Object.values(P.bo).reduce((a,b)=>a+b,0),tags=(SAVE.race!=='human'?[RC[SAVE.race].n]:[]).concat(P.pk.map(k=>PK[k].n),nb?['Boons '+nb]:[]);if(tags.length){g.fillStyle='#d8c8ff';g.font='10px '+FB;g.fillText(tags.join(' + '),16,ty+13)}
@@ -10404,9 +10548,9 @@ function renderTitle(){
    h+='</div>'}
   h+='</div><p class="tmsg" role="status">'+esc(TS.msg)+'</p><p class="sm">'+PWNOTE+'</p>'+(LOCKED?'':'<div class="bt"><button data-t="back">Back</button></div>')+'</div>'}
  else if(TS.view==='first')h='<div class="tpanel narrow"><h2>Protect this save?</h2><p>You can give "'+esc(slotName(SLOT))+'" a password. It is then asked for to open, change or delete this save. You can also set it later: here under Saves, or in the camp on the Save tab.</p><div class="bt">'+pwIn('t-pw2','Password (optional)',1)+'<button data-t="first-set" class="go">Set it and begin</button><button data-t="first-skip">Begin without a password</button><button data-t="back">Back</button></div><p class="tmsg" role="status">'+esc(TS.msg)+'</p><p class="sm">'+PWNOTE+'</p></div>';
- else if(TS.view==='diff')h='<div class="tpanel narrow"><h2>Choose a difficulty</h2><p><b>Easy:</b> foes have their usual health and damage.<br><b>Normal:</b> 4 times the damage and 2.4 times the health.<br><b>Hard:</b> 10 times the damage and 6 times the health, and foes drop 40% less iron and wood.<br><b>God:</b> 10 times the damage and the health, and foes drop 40% less iron and wood.<br>Count Carmine drops his rapier only on Hard and God.</p><div class="bt">'+DIFN.map((n,i)=>'<button data-dgo="'+i+'"'+(DIFF===i?' class="go"':'')+'>'+(i+1)+' &middot; '+n+'</button>').join('')+'<button data-t="back">Back</button></div><p class="sm">The run starts as soon as you choose. Keys: 1, 2, 3 or 4, or Enter for the highlighted one (the one you played last).</p></div>';
+ else if(TS.view==='diff')h='<div class="tpanel narrow"><h2>Choose a difficulty</h2><p><b>Easy:</b> foes have their usual health and damage.<br><b>Normal:</b> 4 times the damage and 2.4 times the health.<br><b>Hard:</b> 10 times the damage and 6 times the health, and foes drop 40% less iron and wood.<br><b>God:</b> 10 times the damage and the health, and foes drop 40% less iron and wood.<br>Count Carmine drops his rapier only on Hard and God.</p><div class="bt">'+DIFN.map((n,i)=>'<button data-dgo="'+i+'"'+(DIFF===i?' class="go"':'')+'>'+(i+1)+' &middot; '+n+'</button>').join('')+'<button data-t="back">Back</button></div><p class="sm">The run starts as soon as you choose. Keys: '+sgNum(1)+', '+sgNum(2)+', 3 or 4, or '+sgKey('enter')+' for the highlighted one (the one you played last).</p></div>';
  else h='<div class="tpanel"><h2>How to play</h2><div class="how hwr">'+HOWTX+'</div><div class="bt"><button data-t="back">Back</button></div></div>';
- el.innerHTML=h;
+ el.innerHTML=h;sgHelp(el.querySelector('.how'));
  for(const k in keep){const q=qs('#'+k);if(q)q.value=keep[k]}
  const fo=ids.includes(ae)?qs('#'+ae):(TS.foc?qs('input'):null);TS.foc=0;if(fo)try{fo.focus()}catch(e){}}
 /* every new run first asks for its difficulty: the title screen's 'diff' panel. Choosing one starts the run */
@@ -10453,7 +10597,7 @@ $('fs').addEventListener('click',toggleFs);
 const snGroup=n=>{const r=SFX[n],z=rsGroup(n);if(z)return z;if(r&&r.g)return r.g;for(const [t,ks] of SNG)for(const k of ks.split(' '))if(k.endsWith('_')?n.startsWith(k):n===k)return t;return'More sounds'};
 /* how long a recipe sounds, in seconds (its longest layer, with repeats and delays) */
 const snLen=r=>{let d=0;if(r&&Array.isArray(r.L))for(const L of r.L)d=Math.max(d,(+L.t||0)+((L.n|0)>1?((L.n|0)-1)*(+L.s||0):0)+(+L.d||.2));return d};
-const SNTX=()=>'Game sounds are '+(SN.on?'on':'off')+'. Press O at any time to switch them on or off. These settings are kept in this browser only.';
+const SNTX=()=>'Game sounds are '+(SN.on?'on':'off')+'. Press '+sgKey('o')+' at any time to switch them on or off. These settings are kept in this browser only.';
 function snSet(on){SN.on=!!on;snSave();
  if(SN.on){snWake();snPlay('ui_click',{},true)}
  else{const c=SN.ctx;SN.gq=null;if(c){for(const q of SN.vox)snKill(q,c.currentTime);SN.vox=[];try{const pr=c.suspend();if(pr&&pr.catch)pr.catch(()=>{})}catch(e){}}}
@@ -10477,7 +10621,7 @@ function snRender(){
  $('sn-i').textContent=(SN.ctx?'':'Sound starts with your first key or click. ')+SNTX();
  $('sn-lh').innerHTML='Sound list <span class="nt">'+names.length+' sounds · press &#9654; to hear one, and tell us its name to change it</span>';
  $('sn-l').innerHTML=order.filter(t=>fam[t]).map(t=>'<div class="sng"><h3>'+esc(t)+' <span class="nt">'+fam[t].length+'</span><button data-sng="'+esc(t)+'">Play all</button></h3><div class="sngr">'
-  +fam[t].map(n=>'<div class="snr" data-n="'+esc(n)+'"><button data-snp="'+esc(n)+'" aria-label="Play '+esc(n)+'">&#9654;</button><span><code>'+esc(n)+'</code> <i>'+snLen(SFX[n]).toFixed(2)+' s</i><small>'+esc(SFX[n].w||'')+'</small></span></div>').join('')+'</div></div>').join('');
+  +fam[t].map(n=>'<div class="snr" data-n="'+esc(n)+'"><button data-snp="'+esc(n)+'" aria-label="Play '+esc(n)+'">&#9654;</button><span><code>'+esc(n)+'</code> <i>'+snLen(SFX[n]).toFixed(2)+' s</i><small>'+esc(sgTx(SFX[n].w||''))+'</small></span></div>').join('')+'</div></div>').join('');
  snCtl();snFilter()}
 $('tab-sound').addEventListener('click',e=>{const b=e.target.closest&&e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
  /* these buttons are the Sound tab's own: they stop here, so the camp does not redraw the list under the pointer */
@@ -10492,7 +10636,7 @@ $('sn-q').addEventListener('input',e=>{SN.q=e.target.value;snFilter()});
 $('snb').addEventListener('click',e=>{snSet(!SN.on);if(e.detail>0)try{e.currentTarget.blur()}catch(x){}});snBtn();
 /* O switches sound on and off (the game does not use O for anything else); not while typing in a box */
 addEventListener('keydown',e=>{if(e.ctrlKey||e.metaKey||e.altKey||e.repeat)return;const tg=e.target&&e.target.tagName;if(tg==='TEXTAREA'||tg==='INPUT')return;
- if(e.key==='o'||e.key==='O'){snSet(!SN.on);if(mode==='play'&&!menuOpen)say(SN.on?'Sound on':'Sound off',1.2)}});
+ if(sgO(e)){snSet(!SN.on);if(mode==='play'&&!menuOpen)say(SN.on?'Sound on':'Sound off',1.2)}});
 /* the camp unrolling and closing: watched on the menu itself, so every way of opening or closing it sounds the same */
 if(typeof MutationObserver==='function')new MutationObserver(()=>{const h=$('menu').hidden;if(h===SN.mh)return;SN.mh=h;sfx(h?'ui_close':'ui_open')}).observe($('menu'),{attributes:true,attributeFilter:['hidden']});
 /* menu sounds: a capture listener hears each click before the camp acts on it, so it can tell a tab change from a refusal
@@ -10547,7 +10691,7 @@ function drawWin(){
  if(newTier){pill('Peril '+newTier+' unlocked. Pick it in the camp on the title screen, on the Run tab.',py);py-=32}
  if(newPerk){pill('Count Carmine dropped the '+PK[newPerk].n+' perk. Equip it in the camp.',py);py-=32}
  if(newWeap)pill('Count Carmine dropped his rapier. Carry it from the Inventory in the camp.',py);else if(!SAVE.wf[5])pill('Beat Count Carmine on Hard or God and he drops his rapier.',py);
- g.fillStyle='rgba(18,10,34,.8)';g.fillRect(0,H-32,W,32);g.fillStyle='#ffffff';g.font='13px '+FB;g.fillText('The Sunlit Spires are yours.  Enter or tap: new run.  E (Attack): carry on into Endless mode.  M: main menu.',W/2,H-12)}
+ g.fillStyle='rgba(18,10,34,.8)';g.fillRect(0,H-32,W,32);g.fillStyle='#ffffff';g.font='13px '+FB;g.fillText('The Sunlit Spires are yours.  '+sgKey('enter')+' or tap: new run.  '+sgKey('e')+' (Attack): carry on into Endless mode.  '+sgKey('m')+': main menu.',W/2,H-12)}
 
 /* ================= frame ================= */
 function drawWorld(){
@@ -10638,9 +10782,9 @@ function draw(){
  g.restore();
  drawFront();
  if(SCN)g.globalAlpha=1-.8*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(SCN)scBars();
- if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText('Enter skips',W/2,H-52)}
+ if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
  if(mode==='title')drawTitle();
- if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.','','Enter or tap the screen: try again.     M or Tab: main menu']);
+ if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.','',sgKey('enter')+' or tap the screen: try again.     '+sgKey('m')+' or '+sgKey('tab')+': main menu']);
  camP=cam}
 
 /* ================= simulation step and loop ================= */
@@ -10719,7 +10863,7 @@ function step(dt){
  hazStep(dt);evStep(dt);goalStep(dt);
  if(mode==='play')exitStep()}
 fit();if(typeof ResizeObserver!=='undefined')new ResizeObserver(fit).observe(cv);else addEventListener('resize',fit);
-init();preview();cloudInit();
+init();preview();cloudInit();sgInit();
 /* ---------- frame pacing: follow the screen, or run flat out (up to 250 frames a second) while you play ---------- */
 let DEV={fps:'',q:'auto'};
 try{const d=JSON.parse(localStorage.getItem('cc_dev')||'null');if(d&&typeof d==='object'){if(d.fps==='fast'||d.fps==='screen')DEV.fps=d.fps;if(d.q==='auto'||d.q==='full')DEV.q=d.q}}catch(e){}
