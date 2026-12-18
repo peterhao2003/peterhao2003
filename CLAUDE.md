@@ -34,7 +34,18 @@ Under the game, bottom right: `#contrib` in the page (inside `#view`, after the 
 ## How to play text
 One markup, two places: `<div id="helptx">` (the "Controls and how to play" button under the game) and the How to play panel on the title screen, which copies its inner HTML (`HOWTX`). Keep it as headed sections (`.hw` > `h4` + `ul`) with key chips (`<kbd>`) in `ul.keys`. Do not turn it back into one paragraph. The tests read `#helptx` text and look for phrases such as `25% for a mini boss`, so keep each such sentence whole inside one list item.
 
+## Settings tab and key bindings
+The camp's Settings tab (its ids still say `sound`: `tb-sound`, `tab-sound`, `mtab==='sound'`) holds the sound settings and a Controls list where a player gives every action their own key or mouse button. The bindings are kept per device in the localStorage key `cc_set1`, never in a save.
+- The remap happens at the input layer only: the `alias` table turns a physical key or button into the game's action letter. Game code keeps reading the letters (`K.e`, `tap('r')`); do not read `e.key` anywhere else.
+- A text that names a key must show the player's own key. In a new string use `sgKey('e')` (gives "E", "Space", "Left click"). Texts that pass through `say()`, `prompt()` or `card()` are translated from today's letters by `sgTx`. The `<kbd>` chips of the How to play text are rewritten by `sgHelp`.
+- Mouse aim is a choice at the top of the Controls list ("Control: Keys / Mouse aim", preference `ctl`). While it is on, the hero faces the pointer's side, shots and throws fly to the pointer, there is no lock-on, and left and right click are the light and the heavy attack. `sgAim()` says whether it is on in a fight, `sgAimAt()` gives the pointer in world coordinates. New code that makes a shot or a throw must pass its angle through `sgAng(...)` and must not lock onto a foe while `sgAim()` is true. With the choice on Keys every hook does nothing.
+- Other features add their own switches to the tab by pushing a row into `SGROWS`, and keep device preferences with `sgGet(name, fallback)` / `sgSet(name, value)`.
+
+## Cached layers
+The ground, the ledges, the scenery, the sky and the hills are painted once per island into off-screen canvases (`mkCv`, `buildCaches`) and only copied each frame. To have them painted again, set `dirty=true`; do not call `buildCaches()` yourself. The `kb` block next to `groundCv` gives the old layers' memory back before new ones are painted (`kbDrop`), and looks once a second whether the layers still hold their paint (`kbWatch`), so a browser that lost them cannot leave the play field black.
+
 ## Run it locally
 - `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.
 - To run a second copy that must not touch your saves: `PORT=5402 CC_SAVES=/some/other/folder python3 -I count-carmine/server.py`.
 - Tests: `count-carmine-tests/kit/suite-run.sh count-carmine/index.html` (a Mac with Google Chrome). The kit's tools find their own folder, so they run from any copy of the project. `kit/base.html` is a snapshot of the game for the tools; refresh it from `count-carmine/index.html` before building on it.
+- Speed: `run.sh` draws in software, so its timings say little about real play. `count-carmine-tests/kit/run-gpu.sh` is the same tool with the Mac's graphics card switched on; `kit/gpu-frames.js` times single frames with it.
