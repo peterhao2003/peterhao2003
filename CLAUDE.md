@@ -37,4 +37,4 @@ One markup, two places: `<div id="helptx">` (the "Controls and how to play" butt
 ## Run it locally
 - `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.
 - To run a second copy that must not touch your saves: `PORT=5402 CC_SAVES=/some/other/folder python3 -I count-carmine/server.py`.
-- The test kit does not run unmodified on another Mac: the `B=` line in `count-carmine-tests/kit/*.sh` names the owner's temporary folder.
+- Tests: `count-carmine-tests/kit/suite-run.sh count-carmine/index.html` (a Mac with Google Chrome). The kit's tools find their own folder, so they run from any copy of the project. `kit/base.html` is a snapshot of the game for the tools; refresh it from `count-carmine/index.html` before building on it.

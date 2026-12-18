@@ -4,7 +4,7 @@
 # in headless Chrome with a fresh profile inside <work-dir>, and prints the test's results.
 # The test must call finish() (see example-gameplay-test.js): it writes <pre id="__t">B64[...]</pre> into the page.
 # Uncaught page errors are collected in window.__errs and printed too.
-B=/private/tmp/claude-501/-Users-grasstouch/8b175d70-cd6f-41ce-a8a2-155a1ae45c2f/scratchpad/KIT
+B="$(cd "$(dirname "$0")" && pwd)"   # the folder this tool is in
 T="$1"; W="$2"; GAME="${3:-$B/base.html}"
 [ -f "$T" ] && [ -n "$W" ] || { echo "usage: run.sh test.js work-dir [game.html]"; exit 2; }
 mkdir -p "$W"; PROF=$(mktemp -d "$W/prof.XXXX")

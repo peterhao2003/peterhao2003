@@ -3,7 +3,7 @@
 # Runs test.js inside the game page, served by the pretend online store (store.py, which must be running on port $OPORT, default 5471),
 # in headless Chrome. <computer> names the browser profile, kept between runs in prof/<computer>: one profile = one "computer".
 # The page comes from http://[::1]:port and uses the store at http://127.0.0.1:port, a different website to the browser, like the real store.
-K=/Users/grasstouch/Projects/count-carmine-tests/kit; W=$K/work/online; PORT=${OPORT:-5471}
+K="$(cd "$(dirname "$0")/../.." && pwd)"; W=$K/work/online; PORT=${OPORT:-5471}
 T="$1"; PROF="$W/prof/$2"; GAME="${3:-$W/page.html}"; TOK="$2-$(basename "$T" .js)-$$"
 [ -f "$T" ] && [ -n "$2" ] || { echo "usage: orun.sh test.js computer [game.html]"; exit 2; }
 mkdir -p "$W/served" "$PROF"

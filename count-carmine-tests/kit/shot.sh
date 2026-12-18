@@ -2,7 +2,7 @@
 # usage: shot.sh <script.js> <out.png> [game.html]
 # Runs script.js inside the game page (default: base.html), then takes a screenshot of the whole page, HTML menus included
 # (window 1280x900). The script should bring the game to the state you want to see (for example open the camp: openMenu('inv')).
-B=/private/tmp/claude-501/-Users-grasstouch/8b175d70-cd6f-41ce-a8a2-155a1ae45c2f/scratchpad/KIT
+B="$(cd "$(dirname "$0")" && pwd)"   # the folder this tool is in
 T="$1"; OUT="$2"; GAME="${3:-$B/base.html}"
 [ -f "$T" ] && [ -n "$OUT" ] || { echo "usage: shot.sh script.js out.png [game.html]"; exit 2; }
 W=$(mktemp -d "${TMPDIR:-/tmp}/shot.XXXXXX")

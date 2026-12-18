@@ -1,850 +1,886 @@
-Index of base.html (line number, then: ## section, # subsection, function or data table). Lines can be very long: read slices with python or sed -n, and cut -c.
-  205   # hooks shared by features (1.5.0)
-  215     table SN
-  217     sfx(name,o)   [76 chars]
-  219     sfxDef(obj)   [104 chars]
-  220     snLoad()   [215 chars]
-  222     snSave()   [104 chars]
-  224     snLive()   [139 chars]
-  228     snChain(c,dry)   [24 chars]
-  241     snNoise(c,kind)   [79 chars]
-  248     table SNWAVE
-  250     table SNRING
-  252     snGlide(f,n,mul,mod)   [96 chars]
-  256     snParam(pr,f,ts,d,mul,mod)   [114 chars]
-  259     snWob(rate,d)   [204 chars]
-  261     snLayer(c,dst,L,p,t0,S)   [33 chars]
-  294     snVoice(c,out,rvi,r,v,p,pan,t0)   [41 chars]
-  302     snKill(q,now)   [201 chars]
-  304     snCap(now)   [96 chars]
-  308     snPlay(name,o,force)   [142 chars]
-  315     snWake(force)   [27 chars]
-  362     table SFX
-  619   # sounds for the moments that had none yet (sq, 1.5.0): the same recipe format as the table above. g
-  740     table SNG
-  745     wetP()   [116 chars]
-  747  ## core
-  753     RNG(s)   [139 chars]
-  756   # input: K
-  759     press(k)   [43 chars]
-  760     rel(k)   [23 chars]
-  761     tap(k)   [59 chars]
-  770   # save: perks, relics, shields and their upgrades persist; skills do not
-  777     sleepTab()   [20 chars]
-  797     readSave(n)   [34 chars]
-  811     saveRaw()   [104 chars]
-  813     save()   [79 chars]
-  815   # data
-  816     table BASE
-  824     table ARENA
-  825     table WP
-  834     table HCD
-  835     table SKN
-  836     table SK
-  837     table PK
-  846     table RL
-  858     table AR
-  866     cleanArmLv()   [102 chars]
-  868     table FORGE
-  870     carried()   [181 chars]
-  872     cleanForge()   [245 chars]
-  873     table SH
-  877     table RC
-  884     table EN
-  894     table SC
-  895     table CST
-  897     table STN
-  898     table STH
-  899     table POOL
-  900     stageList(s)   [22 chars]
-  907     table TH
-  924     oldGear(s)   [20 chars]
-  928     cleanSave()   [21 chars]
-  940   # state
-  943     say(t,s)   [34 chars]
-  944     hintOnce(k,t)   [62 chars]
-  945     spark(x,y,c,n)   [153 chars]
-  946     debris(x,y,c,n)   [163 chars]
-  947     ring(x,y,R,c)   [55 chars]
-  950     impact(x,y,c,big,a,s)   [146 chars]
-  952     mkZone(x,r,t,d,c,pc)   [72 chars]
-  957     mkAir(x,r,t,d,c,pc)   [88 chars]
-  959     airBurst(z)   [178 chars]
-  961     after(t,fn)   [41 chars]
-  963     tk60(o,dt)   [95 chars]
-  964     defer(fn)   [34 chars]
-  968     stats()   [17 chars]
-  997     clearAll()   [189 chars]
-  998     init()   [16 chars]
- 1012     preview()   [98 chars]
- 1013     startPlay()   [71 chars]
- 1014     mk(t,x,y,ex)   [265 chars]
- 1015     pickItem()   [20 chars]
- 1018     spawnChest()   [22 chars]
- 1021     heal()   [114 chars]
- 1022     openChest(ch)   [23 chars]
- 1031  ## physics and combat
- 1032     table FLY
- 1033     land(o,dt,drop)   [25 chars]
- 1045     gainSP(n,raw)   [289 chars]
- 1047     kill(o)   [17 chars]
- 1060     miniDown(o)   [21 chars]
- 1066     dmg(o,a,c,crit)   [235 chars]
- 1068   # the vampire's blood bar (1.5.0)
- 1074     bdGain(d,rapier)   [54 chars]
- 1080     bdHit(o,d,dot)   [24 chars]
- 1093     bdStep(dt)   [20 chars]
- 1112     bdHud()   [17 chars]
- 1119     stun(o,t)   [232 chars]
- 1120     afterHit(o)   [90 chars]
- 1121   # sounds of blows that land (1.5.0)
- 1126     sw2One(n,o)   [106 chars]
- 1129     sw2Hit(o,a,k,crit)   [28 chars]
- 1137     hurtFoe(o,a,k)   [69 chars]
- 1164     zap(o)   [129 chars]
- 1166     clearEnemies()   [217 chars]
- 1167     check()   [17 chars]
- 1176     phase(n)   [147 chars]
- 1180   # shields
- 1194     hurtP(d,pc,iv)   [24 chars]
- 1200     lastStand()   [21 chars]
- 1204   # scripted scenes (SCN): the hero's finishing moves on bosses (FIN) and the bosses' executions of the hero (EXE)
- 1233     table FIN
- 1236     scPlay(s)   [19 chars]
- 1242     scStep(dt)   [20 chars]
- 1261     scDrop()   [35 chars]
- 1263     scEnd(skip)   [21 chars]
- 1270     scDraw(k)   [19 chars]
- 1275     scCam()   [17 chars]
- 1280     scBars()   [18 chars]
- 1285     scCtx(o)   [18 chars]
- 1290     scFin(o)   [18 chars]
- 1303     scExe()   [17 chars]
- 1314     ducks()   [209 chars]
- 1321     table TOUCHB
- 1323     touchPc(o)   [166 chars]
- 1324     touchBox(o)   [158 chars]
- 1326     touchFoes(dt)   [23 chars]
- 1343     lungeRoom(n)   [208 chars]
- 1346     parryPull()   [258 chars]
- 1348     parryFx(x,y)   [566 chars]
- 1350     foeHit(o,dm,cost,reach,opt)   [37 chars]
- 1362   # island-to-island cutscene: scripted hops, no physics, cannot touch chests
- 1363     rightStones()   [97 chars]
- 1364     startCut(kind)   [24 chars]
- 1373     upCut(dt)   [19 chars]
- 1381     endCut()   [18 chars]
- 1390   # journeys between islands
- 1418     table JN
- 1420     jnDef(k,o)   [59 chars]
- 1421     jnPick(from,to)   [25 chars]
- 1426     jnBegin(from,k)   [25 chars]
- 1434     jnStep(dt)   [123 chars]
- 1437     jnEnd(s)   [108 chars]
- 1438     jnDraw()   [18 chars]
- 1446     jnCardTxt()   [21 chars]
- 1450     jnCard(s)   [19 chars]
- 1460     table JNP
- 1461     jnHero(x,y,o)   [23 chars]
- 1469     jnPart(cv,x,y,v)   [141 chars]
- 1472     jnRays(s,k,w,h,x,y,n,a0,da,w0,dw,l,c,al)   [185 chars]
- 1473     jnLayer(s,k,w,h,fn)   [108 chars]
- 1474     jnTile(cv,x,y)   [118 chars]
- 1476     jnR(seed)   [96 chars]
- 1477     jnAt(s,k,t,name,o)   [105 chars]
- 1478     jnStepSfx(s,ph,name)   [115 chars]
- 1480     jnAmb(dx)   [92 chars]
- 1481     jnSky(s)   [18 chars]
- 1491     jnIsle(w,top,seed,dir,c)   [34 chars]
- 1514     jnClouds(w,h,seed,col,sh,n,sc)   [203 chars]
- 1516   # the rope bridge: a plank bridge sagging between two sky islands; the fallback for every island
- 1519     table JNB
- 1522     jnBdip(s,x)   [124 chars]
- 1523     jnBsway(s,x)   [138 chars]
- 1602     jnPosts(x)   [235 chars]
- 1603     jnRope(s,o,col,w)   [216 chars]
- 1604     jnSplint(s,x,y,n)   [191 chars]
- 1605   # the forest trail: a walk along a path through layered woods, for meadow, autumn, dusk, sunset and night island
- 1607     table JNF
- 1678     jnAnimal(s,x,y,a)   [27 chars]
- 1711     table JNC
- 1826   # more journeys: the mountain climb, the snow pass and the storm crossing (jaClimb, jaSnow, jaStorm)
- 1839     jaHero(x,y,sc,pz,o)   [29 chars]
- 1845     jaLoc(x,y,sc,l,p)   [120 chars]
- 1846     jaScr(x,y,sc,l,bx,by)   [107 chars]
- 1847     jaStow(x,y,sc,l,hip)   [30 chars]
- 1856     jaCape(x,y,sc,l,k,t)   [30 chars]
- 1864     jaClock(s,dt)   [99 chars]
- 1865     jaShk(s,a,d)   [40 chars]
- 1866     jaAt(s,k,t,name,o)   [105 chars]
- 1867     jaKey(c,K)   [20 chars]
- 1871     jaPart(s,p)   [149 chars]
- 1872     jaTick(s,dt,dx)   [25 chars]
- 1875     jaParts(s)   [20 chars]
- 1888     table JAC
- 1894     jaWy(c)   [127 chars]
- 1896     jaTrack(tr,c)   [226 chars]
- 1898     jaCq(s,c)   [19 chars]
- 2040     jaEagleAt(c)   [22 chars]
- 2047     jaEagle(x,y,ang,fl)   [29 chars]
- 2063     jaPiton(x,y,out)   [247 chars]
- 2067     jaRope(s,q,c,wy,lipY)   [31 chars]
- 2100     table JAS
- 2188     jaSnowQ(s,c)   [22 chars]
- 2202     jaMix(a,b,u)   [237 chars]
- 2204     jaSnowHead(s,c)   [87 chars]
- 2206     jaBreath(s,n,k)   [273 chars]
- 2208     jaBough(s,c,px)   [25 chars]
- 2218     jaHat(s,c)   [145 chars]
- 2237     table JAT
- 2241     jaBolt(s)   [119 chars]
- 2331     jaStormQ(s,c)   [23 chars]
- 2338     jaStormHero(s,q,ink)   [30 chars]
- 2346     jaCrown(s,c)   [149 chars]
- 2349     jaBoltDraw(s,cx,on,ink)   [33 chars]
- 2368     jnFlame(s,x,y,k,tl,ng)   [32 chars]
- 2378   # three more journeys (prefix jb): the torch-lit cave (4), the graveyard path by lantern (5) and the lava crossi
- 2391     table JBH
- 2392     jbHero(x,y,o,pz)   [99 chars]
- 2395     jbHand(x,y,sc,f,pz,h)   [156 chars]
- 2397     jbBlend(a,b,u)   [86 chars]
- 2399     jbHoleCv()   [170 chars]
- 2401     jbDark(s,a,col,holes)   [31 chars]
- 2408     jbDim(cv,col,a,holes)   [77 chars]
- 2414     jbRing(col,a)   [178 chars]
- 2417     jbTileR(cv,x,y,b)   [76 chars]
- 2421     jbAdd(s,o)   [123 chars]
- 2422     jbStepPt(s,dt)   [122 chars]
- 2424     jbDrawPt(s,ox,oy)   [59 chars]
- 2433     jbSil(s,k,fn)   [60 chars]
- 2435     jbBan(s,col)   [87 chars]
- 2442     jbTorch(x,y,a,sc)   [88 chars]
- 2447   # (4) the waking cavern: a torch-lit tunnel for the quarry, arcane and volcano islands
- 2452     table JBC
- 2461     table JBCP
- 2465     jbCvPose(t,ph)   [128 chars]
- 2475     jbNode(s,n,X,Y,d,u,gw)   [93 chars]
- 2484     jbCvLit(s,k)   [22 chars]
- 2652   # (5) Grandmother's footsteps: the graveyard path by lantern, for night, dusk and grave islands
- 2659     table JBG
- 2666     jbGw(t,i)   [19 chars]
- 2687     table JBGP
- 2688     jbGPose(t,ph)   [82 chars]
- 2822   # (6) the sinking steps: a lava crossing for volcano, crimson and sunset islands
- 2828     table JBL
- 2834     table JBLS
- 2836     jbLd(i,t)   [101 chars]
- 2842     jbLtop(s,i)   [49 chars]
- 2844     jbLh(s,t)   [19 chars]
- 2852     jbLPose(s,t,h)   [24 chars]
- 2970     jnGlows(s,l)   [22 chars]
- 2975   # more journeys (prefix jc): the sky ferry, the gate of a mini boss and the walk down to a rest stop
- 2992     jcHero(x,y,sc,pz,o)   [29 chars]
- 2995     jcHip(pz)   [155 chars]
- 2996     jcPt(x,y,sc,pz,b)   [111 chars]
- 2998     jcStow(x,y,sc,pz,hip)   [31 chars]
- 3007     jcCape(x,y,sc,l,k,t)   [30 chars]
- 3016     jcKey(t,K)   [20 chars]
- 3020     jcMix(a,b,u)   [86 chars]
- 3022     jcPart(s,p)   [144 chars]
- 3023     jcTick(s,dt)   [22 chars]
- 3026     jcParts(s)   [20 chars]
- 3037     jcCam(s,fn)   [63 chars]
- 3040     jcView(s)   [144 chars]
- 3042     jcClampCam(s,w,h)   [101 chars]
- 3045     jcSnap(s,k,fn,x,y,w,h,opq)   [209 chars]
- 3046     jcCv(s,k,w,h,q,fn)   [247 chars]
- 3053     table JCR
- 3056     jcRx(s,t)   [133 chars]
- 3058     jcRpose(s,t)   [22 chars]
- 3193     jcMerch(s)   [168 chars]
- 3197     jcRbot(s,t)   [118 chars]
- 3199     jcBottle(x,y,a)   [128 chars]
- 3221     table JCG
- 3225     jcGx(s,t)   [133 chars]
- 3227     jcGch(s,t)   [20 chars]
- 3242     jcGpose(s,t)   [22 chars]
- 3384     jcGBan(s,x,y,w,l,col,st,t,ph)   [39 chars]
- 3393     jcGchal(s,t)   [22 chars]
- 3445     table JCF
- 3451     jcFo(s,t)   [133 chars]
- 3453     jcFb(t)   [17 chars]
- 3460     jcFbelly(t)   [172 chars]
- 3463     jcFhero(s,t)   [22 chars]
- 3573     jcFsail(t,mx,mt,c)   [28 chars]
- 3594     jnBanner(s,x,y,w,l,p)   [31 chars]
- 3601   # player
- 3602     autoFace()   [191 chars]
- 3604     updLock()   [19 chars]
- 3608     aimAng()   [146 chars]
- 3610     dropDagger(x,y)   [94 chars]
- 3611     breakPlat(p,t)   [244 chars]
- 3612     pull(t)   [212 chars]
- 3615     steal(o)   [149 chars]
- 3617     recall()   [306 chars]
- 3618     throwQ()   [18 chars]
- 3630   # the trident (weapon 6, since 1.5.0)
- 3642     trMul(k)   [91 chars]
- 3643     trHit(o,d,k)   [69 chars]
- 3647     trWard()   [18 chars]
- 3652     trPush(o,v,l)   [178 chars]
- 3653     trKeys()   [27 chars]
- 3656     trLoose()   [19 chars]
- 3660     trCatch(q)   [167 chars]
- 3663     pwThrowHit(q,d)   [157 chars]
- 3664     trPierce(q,o)   [264 chars]
- 3668     trEnd(x,y,d,xe)   [172 chars]
- 3669     trTide(x,y)   [30 chars]
- 3673     trTideStep(t,dt)   [26 chars]
- 3686     trBurst(c)   [20 chars]
- 3695     trSkill(dt)   [30 chars]
- 3702     trAegis()   [19 chars]
- 3710     trStrike(k)   [21 chars]
- 3732     trHome()   [106 chars]
- 3734     trStep(dt)   [20 chars]
- 3753     trHudW(cw,x0)   [123 chars]
- 3757     throwShield()   [23 chars]
- 3763   # sounds of the hero's swings and skills (1.5.0)
- 3766     table SW2S
- 3767     sw2Swing(k)   [21 chars]
- 3774     sw2Air()   [157 chars]
- 3776     sw2Sk()   [161 chars]
- 3778     sw2Held(sw)   [100 chars]
- 3780     swingStart(k)   [124 chars]
- 3787     blink()   [17 chars]
- 3793     crescents()   [257 chars]
- 3795     vortexBurst()   [44 chars]
- 3799     smashLand()   [45 chars]
- 3809     plungeCut()   [198 chars]
- 3810     plungeLand()   [94 chars]
- 3816     skyShot()   [35 chars]
- 3822     skyBurst(x,y,first)   [54 chars]
- 3825     strike(k)   [122 chars]
- 3850     heldEnd()   [35 chars]
- 3851     skEnd(tEnd)   [21 chars]
- 3855     quake(m)   [18 chars]
- 3866     sw1Step()   [130 chars]
- 3867     sw1Tick(dt)   [51 chars]
- 3870     sw1NoSt(k)   [99 chars]
- 3871     upP(dt)   [17 chars]
- 4012  ## enemies
- 4013   # foe sounds (sw3, 1.5.0)
- 4018     sw3s(n,o,v,p)   [158 chars]
- 4019     table SW3Z
- 4020     table SW3B
- 4021     table SW3D
- 4024     sw3Seen(o)   [118 chars]
- 4026     sw3Wind(o)   [114 chars]
- 4027     sw3Blow(o)   [66 chars]
- 4029     sw3Aim(o)   [145 chars]
- 4030     sw3Shot(o)   [149 chars]
- 4032     sw3Die(o)   [92 chars]
- 4035     sw3Boom(o)   [163 chars]
- 4036     dots(o,dt)   [20 chars]
- 4045     lob(o,kind,d,pc)   [111 chars]
- 4047     shoot(o,kind,d,spd,off,col)   [144 chars]
- 4049     wave(x,vx,d,c)   [87 chars]
- 4051     upBat(o,dt,dx,sl)   [27 chars]
- 4058     upHarpy(o,dt,dx,ad,sl)   [32 chars]
- 4069     upWraith(o,dt,dx,ad,sl)   [33 chars]
- 4080     upSniper(o,dt,ad)   [27 chars]
- 4087     deflect(a)   [171 chars]
- 4089     upE(o,dt)   [19 chars]
- 4153   # mini bosses: one per level, each with its own moves and phases
- 4154     table MB
- 4168     rush(o,v,dur,d,cost,unb,rec,pc)   [77 chars]
- 4174     table MV
- 4256     table MSK
- 4304   # smarter mini bosses: they read the hero, punish one who camps in the air or on the ledges, and reward one who 
- 4313     table MAP
- 4316     maLead(t)   [80 chars]
- 4320     maCamp(o)   [141 chars]
- 4321     maSee(o,dt)   [21 chars]
- 4352     maStart(o,id)   [191 chars]
- 4356     maPick(o,ad)   [64 chars]
- 4367     maAlt(o,ad)   [173 chars]
- 4370     table MAA
- 4372     maGap(o)   [106 chars]
- 4374     maWalk(o,dt,ad,sl)   [129 chars]
- 4378     maDodge(o)   [217 chars]
- 4382     maPre(o)   [123 chars]
- 4387     maTall(h)   [192 chars]
- 4389     maReach(o,top,d,cost,reach,opt)   [172 chars]
- 4480     minions(o)   [71 chars]
- 4481     pickMove(o,ad)   [24 chars]
- 4497     miniPhase(o)   [22 chars]
- 4503   # the smarter mini bosses, finished: how often they answer a hero who camps in the air, and how long each answer
- 4517     table AI2WK
- 4518     ai2Wk(o,ad)   [133 chars]
- 4520     ai2Fall()   [124 chars]
- 4521     ai2Hard(o)   [109 chars]
- 4524     ai2New(o,ad)   [72 chars]
- 4531     ai2Pick(o,ad)   [47 chars]
- 4537     miniAI(o,dt,dx,ad,sl)   [31 chars]
- 4548   # sounds of the mini bosses (sw4)
- 4554     table SW4M
- 4556     sw4T(c,x)   [47 chars]
- 4557     sw4O(o,v)   [56 chars]
- 4558     sw4S(n,o,v)   [38 chars]
- 4560     sw4Wall(a)   [110 chars]
- 4561     sw4W(o)   [88 chars]
- 4562     sw4Go(o)   [74 chars]
- 4564  ## Count Carmine
- 4565     wind()   [180 chars]
- 4566     table BW
- 4571   # sounds of Count Carmine (sw4)
- 4575     table SW4C
- 4577     sw4CStart(a)   [70 chars]
- 4579     sw4Laugh()   [109 chars]
- 4583     table BPD
- 4589     smashJump()   [199 chars]
- 4590     bossPick()   [20 chars]
- 4604     bossStart(a,dx)   [25 chars]
- 4655   # a smarter, faster Count (1.5.0): he watches how you fight him
- 4663     table CAJ
- 4665     caTr()   [165 chars]
- 4668     caFree()   [18 chars]
- 4674     caTrack(dt)   [36 chars]
- 4691     caCamp()   [81 chars]
- 4693     caPred(tau)   [80 chars]
- 4699     caFall()   [123 chars]
- 4701     table CAP
- 4702     table CAHN
- 4704     caSafe()   [147 chars]
- 4705     caPun(chain)   [127 chars]
- 4707     caPick()   [112 chars]
- 4712     caBegin(a)   [35 chars]
- 4718     caChain()   [131 chars]
- 4721     caWeigh(tb)   [36 chars]
- 4728     table CAI
- 4730     caIdleAct(dt,ad,dx)   [89 chars]
- 4736     caStars(n)   [104 chars]
- 4744     caRise()   [200 chars]
- 4746     caSky()   [173 chars]
- 4748     caAim()   [94 chars]
- 4751     caHawk()   [99 chars]
- 4754     caHawkUp(dt)   [130 chars]
- 4761     upB(dt)   [17 chars]
- 4847  ## drawing: helpers
- 4849     hexA(h,a)   [110 chars]
- 4850     mix(a,b,t)   [249 chars]
- 4851     lg(x0,y0,x1,y1,...c)   [147 chars]
- 4852     radg(x,y,r0,r1,...c)   [162 chars]
- 4853     rr(x,y,w,h,r)   [193 chars]
- 4854     circ(x,y,r)   [66 chars]
- 4855     el(x,y,rx,ry)   [93 chars]
- 4857     table HALO
- 4858     rgbOf(c)   [162 chars]
- 4859     haloCv(c)   [354 chars]
- 4860     halo(x,y,r,c,a)   [255 chars]
- 4862     colCv(c)   [334 chars]
- 4864     pillar(x,y,w,h,c,a)   [261 chars]
- 4865     glow()   [17 chars]
- 4866     noGlow()   [19 chars]
- 4867     mkCv(w,h,opq)   [231 chars]
- 4868     blit(c,x,y)   [50 chars]
- 4869     onto(x,fn)   [56 chars]
- 4870     archPath(x,y,w,h)   [141 chars]
- 4872     fit()   [175 chars]
- 4874   # cached layers: ground, platforms, scenery, castle
- 4877     buildCaches()   [262 chars]
- 4878     grassCap(x0,x1,r)   [27 chars]
- 4882     slabCap(x0,x1)   [24 chars]
- 4886     rockTex(w,hh,r)   [25 chars]
- 4891     buildGround()   [23 chars]
- 4907     rockCv(w,seed,small)   [30 chars]
- 4918     tree(x,s,r)   [21 chars]
- 4928     buildDecor()   [48 chars]
- 4936     buildCastle()   [23 chars]
- 4952   # animated grass: drawn once into a strip, then swayed by shearing narrow slices of it, so a frame does no path 
- 4954     mkGrass(x0,x1)   [24 chars]
- 4964     drawGrass(c,y,ox)   [27 chars]
- 4972   # backgrounds
- 4975     ridgeU(col,base,amp,seed,haze,u0,u1)   [46 chars]
- 4979     strip(par,y0,h,opq,fn)   [224 chars]
- 4980     blitStrip(s)   [131 chars]
- 4981     cloud(x,y,s,col,sh)   [262 chars]
- 4982     buildBg()   [19 chars]
- 4998     clouds()   [64 chars]
- 5000     isles()   [168 chars]
- 5005     ruins()   [17 chars]
- 5019     castleWin(ph)   [23 chars]
- 5026     castleLive()   [22 chars]
- 5032     drawBg()   [18 chars]
- 5041   # world props
- 5042     drawPlat(p,small)   [27 chars]
- 5050     brazier(x)   [20 chars]
- 5055     drawChest(ch)   [23 chars]
- 5066     prompt(x,y,t)   [258 chars]
- 5068   # ambient particles (screen space)
- 5069     table AMB
- 5073     initAmb()   [213 chars]
- 5074     drawAmb()   [19 chars]
- 5085  ## drawing: weapons, hero, enemies, boss
- 5087     steel(y0,y1)   [73 chars]
- 5089     bladeAura(x0,x1,hw,col,k,gr)   [38 chars]
- 5098     motes(x0,x1,col,n,k)   [235 chars]
- 5104     enhBack(w,en,cnt)   [27 chars]
- 5113     enhFront(w,en,off,cnt)   [32 chars]
- 5140     trDrawW()   [19 chars]
- 5162     trEnhB(st,k,gr,bz)   [188 chars]
- 5163     trEnhF(st,k,gr,mk,u,u2,al)   [36 chars]
- 5170     weapon2(x,y,ang,w,off,cnt,en)   [39 chars]
- 5219     drawShield(k,x,y,rot,s,glw)   [37 chars]
- 5256     star4(x,y,r,rot)   [159 chars]
- 5257     crescent(cx,cy0,R,a0,a1,col,ys,th)   [44 chars]
- 5268     thrustFx(x0,y0,ca,sa,L,col,aid)   [41 chars]
- 5277   # hero
- 5281     table SWG
- 5289     table SWS
- 5291     table SWF
- 5294     table SWGA
- 5301     table SWFA
- 5308     trPose(o,v,p,hp,q,r,wd)   [33 chars]
- 5321     trPoseK(k0,sp)   [24 chars]
- 5330     trTwo(sp,k0)   [78 chars]
- 5332     trTrail(sp,px,py,hX,hY,ca,sa,ang)   [43 chars]
- 5344     swingPose()   [21 chars]
- 5361     table STOW
- 5383     scPZ(pz)   [18 chars]
- 5388   # Osteichthyes, the bony fish folk: what drawP adds for them, at the places where the other races' features are 
- 5397     fiFin(b,t,col,gl)   [100 chars]
- 5405     fiFan(x,y,a0,a1,L,fl,sp,col,gl)   [81 chars]
- 5408     fiBack(by,cs,cw)   [45 chars]
- 5416     fiFace(hy,angry)   [91 chars]
- 5426     fiEye(hy)   [120 chars]
- 5429     fiEar(hy)   [80 chars]
- 5431     fiCrest(hy,cs,lift)   [75 chars]
- 5435     fiWeb(hx,hy,ux,uy)   [57 chars]
- 5439     fiPic()   [26 chars]
- 5451     drawP()   [17 chars]
- 5715   # scenes: helpers, the finishing moves (FIN) and the executions (EXE). The engine and how to add a scene: see "s
- 5717     scSnap(c)   [19 chars]
- 5728     scPic(c,a,dx,dy,rot)   [30 chars]
- 5733     scCut(c,lines)   [24 chars]
- 5758     xaKO(fn)   [99 chars]
- 5766     xaBlood(c,x,y,n,vx)   [114 chars]
- 5768     xaDust(c,x,y,n,sp)   [165 chars]
- 5771     xaBoss(o,k)   [21 chars]
- 5789     xaHold(o)   [75 chars]
- 5790     xaFree(o,h,x,y,f)   [117 chars]
- 5792     xaMove(o,st,x0,x1,y0,yb,u)   [139 chars]
- 5966     scPcsGo(c,pcs,pow)   [70 chars]
- 5977     xbBlood(c,x,y,n,vx)   [114 chars]
- 5980     xbSink(hx,hy,y1,tf,f)   [163 chars]
- 5984     xbEye(hy,col)   [144 chars]
- 5986     xbOrb(o)   [183 chars]
- 5990     xbBoss(o,k)   [21 chars]
- 6005     xbBlink(o,x,col)   [191 chars]
- 6008     xbTake(o,x,y,f)   [113 chars]
- 6012     xbSoul(x,y,pz,a,col)   [30 chars]
- 6208     scPcsSlide(c,pcs,v)   [40 chars]
- 6217     xcBlood(c,x,y,n,vx)   [83 chars]
- 6221     xcBoss(o,dn,tel,al)   [29 chars]
- 6233     xcEcho(o,x,f,al)   [233 chars]
- 6235     xcKnife(x,y,a,s)   [225 chars]
- 6452     scPcsStep(c,pcs,dt)   [58 chars]
- 6461     fcSnap(c,st)   [22 chars]
- 6472     fcSet(c,f,st)   [23 chars]
- 6481     fcPt(c,p,q)   [66 chars]
- 6486     fcPic(c,q)   [20 chars]
- 6505     fcW(pz,L)   [19 chars]
- 6512     fcMix(a,b,u)   [91 chars]
- 6516     fcZig(x0,y0,x1,y1,sd,n,j,wc,wg,col,a)   [47 chars]
- 6659     fcBub(x,y,rx,ry,a)   [139 chars]
- 6825     scPcs(c,pcs,a)   [24 chars]
- 6838     faM(c,q)   [18 chars]
- 6844     faWh(p)   [270 chars]
- 6846     faPic(c,q)   [20 chars]
- 6853     faCnt(c,st,nob)   [25 chars]
- 6861     faHand(pz)   [20 chars]
- 6868     faAim(pz,Q)   [143 chars]
- 6871     faClip(E,A,w)   [141 chars]
- 6872     faFar(h,E,w)   [22 chars]
- 6981     faWave(x,y,d,col)   [27 chars]
- 6986     faRap(x,y,a,al)   [25 chars]
- 7122     scSlit(l,len,a,col,wd)   [32 chars]
- 7131     fbMap(c)   [18 chars]
- 7143     fbPt(c,p,tr)   [22 chars]
- 7147     fbIn(c,tr,fn)   [23 chars]
- 7152     fbTint(p,k)   [21 chars]
- 7159     fbPic(c,tr)   [21 chars]
- 7164     fbSnapB(c,s)   [22 chars]
- 7173     fbArrow(x,y,a,s)   [26 chars]
- 7178     fbRet(x,y,u,r0,r1,col,a)   [34 chars]
- 7182     fbLine(a,b,u,col,w,al)   [32 chars]
- 7366     fbDag(x,y,a,s)   [223 chars]
- 7369     fbTake()   [18 chars]
- 7511     scHero(x,y,pose)   [82 chars]
- 7513     scGhost(c,l)   [96 chars]
- 7514     scGhosts(c,col)   [25 chars]
- 7518     scPart(c,p)   [128 chars]
- 7519     scTick(c,dt)   [22 chars]
- 7528     scParts(c)   [20 chars]
- 7546     scBurst(c,x,y)   [24 chars]
- 7558     scBlood(c,x,y,m,vx)   [168 chars]
- 7686  ## EXE.gen, every mini boss without its own execution yet: it closes in, winds up, and one heavy blow throws the 
- 7711   # humanoid enemies
- 7712     table ES
- 7731     gear(st,hy,C,ol)   [26 chars]
- 7752     limb(x0,y0,x1,y1,wd,col,ol)   [172 chars]
- 7754     bone2(sx,sy,hx,hy,L,wd,c1,c2,ol,flip)   [47 chars]
- 7758     eweap(o,st,ang,C,ol,tall,hx,hy0,sx,sy)   [48 chars]
- 7782     miniExtra(o,st,C,ol,tall,w2,SHY,hy,front)   [51 chars]
- 7794     human(o,st)   [21 chars]
- 7837     eSwing(o)   [19 chars]
- 7848   # special enemies
- 7849     dSlime(o)   [19 chars]
- 7861     dBat(o)   [17 chars]
- 7869     dWolf(o)   [18 chars]
- 7884     dHarpy(o)   [19 chars]
- 7897     dWraith(o)   [20 chars]
- 7911     dGolem(o)   [19 chars]
- 7929     eBody(o)   [248 chars]
- 7933     eSprite(o)   [20 chars]
- 7940     eOutline(sp,col)   [26 chars]
- 7947     drawE(o)   [18 chars]
- 7982   # the smarter Count's warnings (1.5.0), drawn behind him
- 7985     caTall(x,r,a)   [179 chars]
- 7987     caDrawB(s)   [20 chars]
- 7995   # Count Carmine: a floating duellist whose cape tails, legs, off hand, cravat, hair and head all move on their o
- 7996     drawB()   [17 chars]
- 8084  ## run structure: routes, goals, hazards, boons, elites, platforms, tiers
- 8086     table GOALS
- 8087     table HAZ
- 8088     table HZN
- 8089     table TNAMES
- 8091     table MTH
- 8092     table MNM
- 8095     table BOONS
- 8122     table ELT
- 8123     table CUR
- 8127     table DIFM
- 8136     fiFlood()   [128 chars]
- 8138     unlockRace(k)   [191 chars]
- 8140   # route: two islands to choose from after each one
- 8141     mkDef(s,slot,other)   [29 chars]
- 8154     routeOpts(s)   [22 chars]
- 8162     defList(def)   [22 chars]
- 8174     elite(o,ch)   [21 chars]
- 8179     rollBoons(n)   [186 chars]
- 8181     mkShop(s)   [96 chars]
- 8184     towerPlats()   [22 chars]
- 8191     specialPlats(s)   [169 chars]
- 8194     placeSnipers()   [142 chars]
- 8196     setupStage(s,def)   [27 chars]
- 8221     startEndless()   [128 chars]
- 8223   # goals
- 8224     poofAll()   [161 chars]
- 8226     sw5Clear(g0)   [22 chars]
- 8230     clearStage()   [22 chars]
- 8240     edgeWave(n,c)   [145 chars]
- 8244     totemClock(dt)   [24 chars]
- 8251     goalStep(dt)   [22 chars]
- 8272     exitStep()   [20 chars]
- 8276   # hazards and platforms
- 8281     table EVN
- 8282     evStep(dt)   [20 chars]
- 8296     hazStep(dt)   [21 chars]
- 8300   # water: flooded islands (the 'flood' hazard)
- 8317     wtIn(o)   [146 chars]
- 8325     wtBubble(x,y,n,sp)   [158 chars]
- 8327     wtSplash(x,v,into,s)   [83 chars]
- 8332     wtRoute(o,s)   [22 chars]
- 8339     wtSwim(dt,free)   [25 chars]
- 8350     wtStep(dt)   [20 chars]
- 8382     platStep(dt)   [29 chars]
- 8394     runAfterLand(dt)   [26 chars]
- 8401     takeBoon(id)   [247 chars]
- 8402     pickBoon(id)   [131 chars]
- 8403     pickRoute(i)   [129 chars]
- 8404     buy(i)   [108 chars]
- 8411   # drawing
- 8412     dTotem(o)   [19 chars]
- 8421     runEnemyFx(o,top)   [27 chars]
- 8437     platDeco(p)   [21 chars]
- 8443     runProps()   [20 chars]
- 8461   # drawing the water: a deep layer behind the foes and the hero (wtBack), a light one in front of them (wtFront)
- 8465     wtCache()   [19 chars]
- 8477     wtBack()   [18 chars]
- 8485     wtFront()   [19 chars]
- 8533     wtCol(x,s,r,c,wl,h,brk,lean)   [38 chars]
- 8547     wtPalm(x,s,r,wl)   [26 chars]
- 8557     wtDecor()   [19 chars]
- 8571     crumbleEdge()   [23 chars]
- 8574     drawBoltZone(z)   [25 chars]
- 8582     darkHole(x,y)   [23 chars]
- 8587     runFront()   [20 chars]
- 8603     goalLine()   [20 chars]
- 8612  ## saving: run checkpoints, sync between devices, save codes
- 8615     table CL
- 8618     okRun(r)   [275 chars]
- 8619     readRun(n)   [191 chars]
- 8624   # the run checkpoint
- 8625     runSnap(st)   [311 chars]
- 8626     writeRun()   [127 chars]
- 8628     saveRun(manual)   [25 chars]
- 8638     autoStep(dt)   [127 chars]
- 8639     arrived()   [76 chars]
- 8640     runOver(won)   [168 chars]
- 8641     cleanDef(r)   [21 chars]
- 8649     resumeRun()   [21 chars]
- 8673   # merging two saves: unlocks and upgrades are never lost, the newest loadout and run win
- 8674     mergeSave(b)   [22 chars]
- 8694     adoptRun(run,rt)   [187 chars]
- 8695     mergeDoc(d)   [21 chars]
- 8706   # cloud: one private document per signed-in person, kept by the page's own data store
- 8709     cloudSync()   [27 chars]
- 8734     cloudPush()   [131 chars]
- 8736     mergeSlots(d)   [23 chars]
- 8740     metaSync()   [26 chars]
- 8746     metaPush()   [88 chars]
- 8747     cloudInit()   [27 chars]
- 8760     fileReq(method,n,body)   [38 chars]
- 8771     fileGone(n)   [160 chars]
- 8782     fLast(n)   [114 chars]
- 8783     fSeen(n,d)   [258 chars]
- 8784     fEdit(n)   [118 chars]
- 8785     fEditSet(n,t)   [247 chars]
- 8789     takeFile(d)   [21 chars]
- 8793     localSlotDoc(n)   [25 chars]
- 8799     fileInit()   [26 chars]
- 8838   # save slots: names, password locks, opening, deleting
- 8843     saveSlots()   [140 chars]
- 8845     pwHash(pw,salt)   [25 chars]
- 8850     setPw(n,oldPw,newPw)   [30 chars]
- 8854     renameSlot(n,pw,name)   [206 chars]
- 8856     slotSum(n)   [20 chars]
- 8865     touchSlot()   [113 chars]
- 8867     applyDeleted()   [24 chars]
- 8870     loadSlot(n)   [101 chars]
- 8872     openSlot(n,pw)   [24 chars]
- 8876     deleteSlot(n,pw)   [26 chars]
- 8890   # save codes: the same save as text, to carry by hand
- 8891     makeCode()   [119 chars]
- 8892     loadCode(s)   [21 chars]
- 8900     svMsg(t)   [44 chars]
- 8901     renderSave()   [22 chars]
- 8912     slMsg(t)   [44 chars]
- 8913  ## forging: materials dropped by foes, the forge, and the hammering minigame
- 8917     dropMat(k,x,y,n)   [150 chars]
- 8919     lootFrom(o)   [117 chars]
- 8929     sw5Pick(m)   [203 chars]
- 8930     matStep(dt)   [21 chars]
- 8939     matTake()   [134 chars]
- 8940     matIcon(k,x,y,s)   [26 chars]
- 8945     drawMats()   [71 chars]
- 8949   # the forge and its minigame: hammer with Space until the bar is full
- 8957     table FTTL
- 8958     forgeHint(f)   [278 chars]
- 8959     startForge(w,enh)   [27 chars]
- 8966     sw5Forge(f,k)   [35 chars]
- 8971     forgeStep(dt)   [23 chars]
- 9008     heatCol(h)   [159 chars]
- 9010     forgePic(f)   [21 chars]
- 9013     drawForgeProp()   [25 chars]
- 9080     renderForge()   [23 chars]
- 9085  ## attack visuals: area attacks in the attacker's colour, shockwaves, projectiles
- 9088     table ECOL
- 9092     blast(x,r,c,y,nc)   [27 chars]
- 9103     drawBlasts()   [22 chars]
- 9114     drawZone(z)   [21 chars]
- 9142     drawShot(a)   [21 chars]
- 9183     trCurl(x,y,d,h,a)   [27 chars]
- 9191     pwTideFront()   [85 chars]
- 9195     trDraw()   [18 chars]
- 9224     drawKnife(k)   [22 chars]
- 9233     drawBursts()   [22 chars]
- 9248     streak(x0,y0,x1,y1,c,w,t)   [111 chars]
- 9249     drawStreaks()   [23 chars]
- 9257   # sounds of shots, area attacks, chests and dropped daggers (sw6)
- 9261     sw6one(n,o,gap)   [130 chars]
- 9263     sw6burst(x,r,v)   [118 chars]
- 9266     table SW6SH
- 9267     sw6shot(a,w)   [83 chars]
- 9269     table SHTR
- 9270     fxStep(dt)   [20 chars]
- 9276  ## camp menu: Inventory, Skills, Race
- 9278     table PKC
- 9279     table RLC
- 9280     table WIC
- 9282  ## item pictures: one small drawing per perk, relic and boon
- 9285     fI(c)   [109 chars]
- 9286     lI(c,w)   [161 chars]
- 9287     pg(a,open)   [127 chars]
- 9288     dotI(x,y,r)   [79 chars]
- 9294     table GLY
- 9336     icon(kind,id,lv)   [26 chars]
- 9407     isleDesc(d)   [21 chars]
- 9412     armorDesc(k)   [104 chars]
- 9416     shInfo(k,L)   [347 chars]
- 9417     render()   [18 chars]
- 9489     renderDev()   [21 chars]
- 9495     showMenu()   [144 chars]
- 9497     openMenu(tab)   [23 chars]
- 9502     closeMenu()   [175 chars]
- 9505     toggleMenu(tab)   [138 chars]
- 9507     toTitle()   [180 chars]
- 9511     sw5Camp(a,b)   [207 chars]
- 9512     drawCamp(front)   [25 chars]
- 9545     menuAct(d,id)   [23 chars]
- 9594   # admin pickers (1.5.0)
- 9598     table ADT
- 9612     adFix()   [17 chars]
- 9619     adGive(t,k)   [21 chars]
- 9627     adDrop(t,k,lv)   [24 chars]
- 9638     adRunSet(t,k,n,abs)   [29 chars]
- 9648     adDo(c,k)   [19 chars]
- 9704     adMark(q)   [65 chars]
- 9705     adNorm()   [203 chars]
- 9706     adRe()   [118 chars]
- 9707     adSync()   [24 chars]
- 9724     renderAdm()   [21 chars]
- 9755     admAct(a)   [19 chars]
- 9764     admGo(s)   [18 chars]
- 9772  ## HUD
- 9773     hbar(x,y,w,h,v,c0,c1)   [31 chars]
- 9776     box(x,y,w,h)   [142 chars]
- 9777     hud(k)   [16 chars]
- 9824   # the title scene: the hero faces the Count under a blood moon, and the game's name is written across the sky
- 9826     titleSky()   [20 chars]
- 9831     titleCount()   [22 chars]
- 9835     spaced(t,x,y,sp)   [253 chars]
- 9836     drawTitle()   [21 chars]
- 9856   # the main menu (DOM, over the title scene): play, camp, the four saves and their passwords
- 9857     table TS
- 9863     slotForm(n,lk)   [127 chars]
- 9868     renderTitle()   [23 chars]
- 9896     askDiff()   [71 chars]
- 9897     beginRun()   [110 chars]
- 9899     titleAct(d)   [21 chars]
- 9929     fsBtn()   [100 chars]
- 9930     toggleFs()   [298 chars]
- 9933   # sound controls: the "Sound: on/off" button under the game, the O key, and the camp's Sound tab with every reci
- 9938     snSet(on)   [39 chars]
- 9942     snVol(v)   [154 chars]
- 9943     snBtn()   [144 chars]
- 9945     snTry(name)   [175 chars]
- 9947     snSeq(list)   [170 chars]
- 9949     snMark(n)   [221 chars]
- 9950     snCtl()   [159 chars]
- 9952     snFilter()   [120 chars]
- 9955     snRender()   [20 chars]
- 9981     snDeny(d)   [23 chars]
- 9999     panel(title,lines)   [28 chars]
-10004     drawWin()   [19 chars]
-10030  ## frame
-10031     drawWorld()   [21 chars]
-10085     vignette()   [20 chars]
-10089     drawFront()   [21 chars]
-10098     table HUDP
-10100     hudLayer()   [20 chars]
-10105     draw()   [16 chars]
-10123  ## simulation step and loop
-10124     step(dt)   [18 chars]
-10200   # frame pacing: follow the screen, or run flat out (up to 250 frames a second) while you play
-10201     table DEV
-10204     saveDev()   [85 chars]
-10208     frame(ts)   [19 chars]
-10242     sched()   [150 chars]
-10243     rafTick(ts)   [64 chars]
+Index of base.html, version 1.7.0-beta.1 (line number, then: ## section, function or data table). Lines can be very long:
+read slices with sed -n and cut -c, never the whole file. Made by mkindex.py: run it again after the page changes.
+
+   240    table STAGE_NAMES
+   246 ## hooks shared by features (1.5.0)
+   256    table SN
+   258    sfx(name,o)
+   260    sfxDef(obj)
+   261    snLoad()
+   263    snSave()
+   265    snLive()
+   269    snChain(c,dry)
+   282    snNoise(c,kind)
+   289    table SNWAVE
+   291    table SNRING
+   293    snGlide(f,n,mul,mod)
+   297    snParam(pr,f,ts,d,mul,mod)
+   300    snWob(rate,d)
+   302    snLayer(c,dst,L,p,t0,S)
+   335    snVoice(c,out,rvi,r,v,p,pan,t0)
+   343    snKill(q,now)
+   345    snCap(now)
+   349    snPlay(name,o,force)
+   358    table RSCOV
+   360    rsCov(n,tm)
+   361    rsCovKill(n,tm,now)
+   364    snWake(force)
+   411    table SFX
+   789    table SNG
+   796    table RSMB
+   798    table RSFW
+   799    table RSJN
+   801    rsGroup(n)
+   810    rsOrder(fam)
+   822    wetP()
+   830    RNG(s)
+   833 ## input: K = held, D = buffered taps
+   836    press(k)
+   837    rel(k)
+   838    tap(k)
+   847 ## save: perks, relics, shields and their upgrades persist; skills do not
+   854    sleepTab()
+   872    table SAVE0
+   874    readSave(n)
+   888    saveRaw()
+   890    save()
+   892 ## data
+   893    table BASE
+   901    table ARENA
+   902    table WP
+   911    table HCD
+   912    table SKN
+   913    table SK   [418 chars]
+   914    table PK
+   923    table RL
+   935    table AR
+   943    cleanArmLv()
+   945    table FORGE
+   947    carried()
+   949    cleanForge()
+   950    table SH
+   954    table RC
+   961    table EN
+   971    table SC
+   972    table CST
+   974    table STN
+   975    table STH
+   976    table POOL   [603 chars]
+   977    stageList(s)
+   984    table TH
+  1001    oldGear(s)
+  1005    cleanSave()
+  1017 ## state
+  1020    say(t,s)
+  1022    hintOnce(k,t)
+  1026    spark(x,y,c,n)
+  1027    debris(x,y,c,n)
+  1028    ring(x,y,R,c)
+  1031    impact(x,y,c,big,a,s)
+  1033    mkZone(x,r,t,d,c,pc)
+  1038    mkAir(x,r,t,d,c,pc)
+  1040    airBurst(z)
+  1042    after(t,fn)
+  1044    tk60(o,dt)
+  1045    defer(fn)
+  1049    stats()
+  1078    clearAll()
+  1079    init()
+  1093    preview()
+  1094    startPlay()
+  1095    mk(t,x,y,ex)
+  1096    pickItem()
+  1099    spawnChest()
+  1102    heal()
+  1103    openChest(ch)
+  1113    table FLY
+  1114    land(o,dt,drop)
+  1126    gainSP(n,raw)
+  1128    kill(o)
+  1141    miniDown(o)
+  1147    dmg(o,a,c,crit)
+  1149 ## the vampire's blood bar (1.5.0)
+  1155    bdGain(d,rapier)
+  1161    bdHit(o,d,dot)
+  1174    bdStep(dt)
+  1193    bdHud()
+  1200    stun(o,t)
+  1201    afterHit(o)
+  1202 ## sounds of blows that land (1.5.0)
+  1207    sw2One(n,o)
+  1210    sw2Hit(o,a,k,crit)
+  1218    hurtFoe(o,a,k)
+  1245    zap(o)
+  1247    clearEnemies()
+  1248    check()
+  1257    phase(n)
+  1261 ## shields
+  1275    hurtP(d,pc,iv)
+  1281    lastStand()
+  1285 ## scripted scenes (SCN): the hero's finishing moves on bosses (FIN) and the bosses' executions of the hero (EXE)
+  1314    table FIN
+  1317    scPlay(s)
+  1323    scStep(dt)
+  1342    scDrop()
+  1344    scEnd(skip)
+  1351    scDraw(k)
+  1356    scCam()
+  1361    scBars()
+  1366    scCtx(o)
+  1371    scFin(o)
+  1384    scExe()
+  1396    ducks()
+  1403    table TOUCHB
+  1405    touchPc(o)
+  1406    touchBox(o)
+  1408    touchFoes(dt)
+  1425    lungeRoom(n)
+  1428    parryPull()
+  1430    parryFx(x,y)   [566 chars]
+  1432    foeHit(o,dm,cost,reach,opt)
+  1444 ## island-to-island cutscene: scripted steps, no physics, cannot touch chests
+  1447    rightStones()
+  1448    startCut(kind)
+  1457    upCut(dt)
+  1465    endCut()
+  1474 ## journeys between islands
+  1502    table JN
+  1504    jnDef(k,o)
+  1505    jnPick(from,to)
+  1510    jnBegin(from,k)
+  1519    jnStep(dt)
+  1523    jnEnd(s)
+  1524    jnDraw()
+  1532    jnCardTxt()
+  1536    jnCard(s)
+  1546    table JNP
+  1547    jnHero(x,y,o)
+  1555    jnPart(cv,x,y,v)
+  1558    jnRays(s,k,w,h,x,y,n,a0,da,w0,dw,l,c,al)
+  1559    jnLayer(s,k,w,h,fn)
+  1560    jnTile(cv,x,y)
+  1562    jnR(seed)
+  1563    jnAt(s,k,t,name,o)
+  1564    jnStepSfx(s,ph,name)
+  1566    jnAmb(dx)
+  1567    jnSky(s)
+  1577    jnIsle(w,top,seed,dir,c)
+  1600    jnClouds(w,h,seed,col,sh,n,sc)
+  1602 ## the rope bridge: a plank bridge sagging between two sky islands; the fallback for every island
+  1608    pjSkyO(s,fn,w)
+  1612    pjDark(c)
+  1614    pjDim(s,k)
+  1618    pjTops(cv,x,y,top,n)
+  1624    pjLamps(s)
+  1628    pjRT(M,x,y,a)
+  1629    table JNB
+  1632    jnBdip(s,x)
+  1633    jnBsway(s,x)
+  1713    jnPosts(x)
+  1714    jnRope(s,o,col,w)
+  1715    jnSplint(s,x,y,n)
+  1716 ## the forest trail: a walk along a path through layered woods, for meadow, autumn, dusk, sunset and night island
+  1719    pjFlies(s,cx,hx)
+  1722    table JNF
+  1794    jnAnimal(s,x,y,a)
+  1829    pjBatFr(s)
+  1831    pjGlows(s,l)
+  1837    pjParts(cv,x,y,v,r)
+  1839    pjDoors(C,da)
+  1852    pjFoot(ps,o)
+  1855    pjIK(dx,dy)
+  1865    pjStair(s,sc)
+  1874    pjHall(s,C)
+  1883    table JNC
+  1992 ## more journeys: the mountain climb, the snow pass and the storm crossing (jaClimb, jaSnow, jaStorm)
+  2005    jaHero(x,y,sc,pz,o)
+  2011    jaLoc(x,y,sc,l,p)
+  2012    jaScr(x,y,sc,l,bx,by)
+  2013    jaStow(x,y,sc,l,hip)
+  2022    jaCape(x,y,sc,l,k,t)
+  2030    jaClock(s,dt)
+  2031    jaShk(s,a,d)
+  2032    jaAt(s,k,t,name,o)
+  2033    jaKey(c,K)
+  2037    jaPart(s,p)
+  2038    jaTick(s,dt,dx)
+  2041    jaParts(s)
+  2054    table JAC
+  2060    jaWy(c)
+  2062    jaTrack(tr,c)
+  2064    jaCq(s,c)
+  2207    jaEagleAt(c)
+  2214    jaEagle(x,y,ang,fl)
+  2230    jaPiton(x,y,out)
+  2234    jaRope(s,q,c,wy,lipY)
+  2267    table JAS
+  2356    jaSnowQ(s,c)
+  2370    jaMix(a,b,u)
+  2372    jaSnowHead(s,c)
+  2374    jaBreath(s,n,k)
+  2376    jaBough(s,c,px)
+  2386    jaHat(s,c)
+  2405    table JAT
+  2409    jaBolt(s)
+  2499    jaStormQ(s,c)
+  2506    jaStormHero(s,q,ink)
+  2514    jaCrown(s,c)
+  2517    jaBoltDraw(s,cx,on,ink)
+  2536    jnFlame(s,x,y,k,tl,ng)
+  2546 ## three more journeys (prefix jb): the torch-lit cave (4), the graveyard path by lantern (5) and the lava crossi
+  2559    table JBH
+  2560    jbHero(x,y,o,pz)
+  2563    jbHand(x,y,sc,f,pz,h)
+  2569    rjWk()
+  2570    rjWcap(pz)
+  2572    rjCvC()
+  2574    jbBlend(a,b,u)
+  2576    jbHoleCv()
+  2578    jbDark(s,a,col,holes)
+  2585    jbDim(cv,col,a,holes)
+  2591    jbRing(col,a)
+  2594    jbTileR(cv,x,y,b)
+  2598    jbAdd(s,o)
+  2599    jbStepPt(s,dt)
+  2601    jbDrawPt(s,ox,oy)
+  2610    jbSil(s,k,fn)
+  2612    jbBan(s,col)
+  2619    jbTorch(x,y,a,sc)
+  2624 ## (4) the waking cavern: a torch-lit tunnel for the quarry, arcane and volcano islands
+  2629    table JBC
+  2638    table JBCP
+  2642    jbCvPose(t,ph)
+  2652    jbNode(s,n,X,Y,d,u,gw)
+  2661    jbCvLit(s,k)
+  2829 ## (5) Grandmother's footsteps: the graveyard path by lantern, for night, dusk and grave islands
+  2836    table JBG
+  2843    jbGw(t,i)
+  2864    table JBGP
+  2865    jbGPose(t,ph)
+  2999 ## (6) the sinking steps: a lava crossing for volcano, crimson and sunset islands
+  3005    table JBL
+  3011    table JBLS
+  3013    jbLd(i,t)
+  3019    jbLtop(s,i)
+  3021    jbLh(s,t)
+  3029    jbLPose(s,t,h)
+  3147    jnGlows(s,l)
+  3152 ## more journeys (prefix jc): the sky ferry, the gate of a mini boss and the walk down to a rest stop
+  3169    jcHero(x,y,sc,pz,o)
+  3172    jcHip(pz)
+  3173    jcPt(x,y,sc,pz,b)
+  3175    jcStow(x,y,sc,pz,hip)
+  3184    jcCape(x,y,sc,l,k,t)
+  3193    jcKey(t,K)
+  3197    jcMix(a,b,u)
+  3199    jcPart(s,p)
+  3200    jcTick(s,dt)
+  3203    jcParts(s)
+  3214    jcCam(s,fn)
+  3217    jcView(s)
+  3219    jcClampCam(s,w,h)
+  3222    jcSnap(s,k,fn,x,y,w,h,opq)
+  3223    jcCv(s,k,w,h,q,fn)
+  3230    table JCR
+  3233    jcRx(s,t)
+  3235    jcRpose(s,t)
+  3371    jcMerch(s)
+  3375    jcRbot(s,t)
+  3377    jcBottle(x,y,a)
+  3399    table JCG
+  3403    jcGx(s,t)
+  3405    jcGch(s,t)
+  3420    jcGpose(s,t)
+  3562    jcGBan(s,x,y,w,l,col,st,t,ph)
+  3571    jcGchal(s,t)
+  3623    table JCF
+  3629    jcFo(s,t)
+  3631    jcFb(t)
+  3638    jcFbelly(t)
+  3641    jcFhero(s,t)
+  3751    jcFsail(t,mx,mt,c)
+  3772    jnBanner(s,x,y,w,l,p)
+  3779 ## player
+  3780    autoFace()
+  3782    updLock()
+  3786    aimAng()
+  3788    dropDagger(x,y)
+  3789    breakPlat(p,t)
+  3790    pull(t)
+  3793    steal(o)
+  3795    recall()
+  3796    throwQ()
+  3808 ## the trident (weapon 6, since 1.5.0)
+  3820    trMul(k)
+  3821    trHit(o,d,k)
+  3825    trWard()
+  3830    trPush(o,v,l)
+  3831    trKeys()
+  3835    trLoose()
+  3839    trCatch(q)
+  3842    pwThrowHit(q,d)
+  3843    trPierce(q,o)
+  3847    trEnd(x,y,d,xe)
+  3848    trTide(x,y)
+  3852    trTideStep(t,dt)
+  3865    trBurst(c)
+  3874    trSkill(dt)
+  3881    trAegis()
+  3889    trStrike(k)
+  3911    trHome()
+  3913    trStep(dt)
+  3932    trHudW(cw,x0)
+  3936    throwShield()
+  3942 ## sounds of the hero's swings and skills (1.5.0)
+  3945    table SW2S
+  3946    sw2Swing(k)
+  3953    sw2Air()
+  3955    sw2Sk()
+  3957    sw2Held(sw)
+  3959    swingStart(k)
+  3966    blink()
+  3972    crescents()
+  3974    vortexBurst()
+  3978    smashLand()
+  3989    plungeCut()
+  3990    plungeLand()
+  3998    skyShot()
+  4004    skyBurst(x,y,first)
+  4007    strike(k)
+  4032    heldEnd()
+  4033    skEnd(tEnd)
+  4037    quake(m)
+  4048    sw1Step()
+  4049    sw1Tick(dt)
+  4052    sw1NoSt(k)
+  4053    upP(dt)
+  4195 ## foe sounds (sw3, 1.5.0)
+  4200    sw3s(n,o,v,p)
+  4201    table SW3Z
+  4202    table SW3B
+  4203    table SW3D
+  4206    sw3Seen(o)
+  4208    sw3Wind(o)
+  4209    sw3Blow(o)
+  4211    sw3Aim(o)
+  4212    sw3Shot(o)
+  4214    sw3Die(o)
+  4217    sw3Boom(o)
+  4218    dots(o,dt)
+  4227    lob(o,kind,d,pc)
+  4229    shoot(o,kind,d,spd,off,col)
+  4231    wave(x,vx,d,c)
+  4233    upBat(o,dt,dx,sl)
+  4240    upHarpy(o,dt,dx,ad,sl)
+  4251    upWraith(o,dt,dx,ad,sl)
+  4262    upSniper(o,dt,ad)
+  4269    deflect(a)
+  4271    upE(o,dt)
+  4335 ## mini bosses: one per level, each with its own moves and phases
+  4336    table MB
+  4350    rush(o,v,dur,d,cost,unb,rec,pc)
+  4356    table MV
+  4438    table MSK
+  4486 ## smarter mini bosses: they read the hero, punish one who camps in the air or on the ledges, and reward one who 
+  4495    table MAP
+  4498    maLead(t)
+  4502    maCamp(o)
+  4503    maSee(o,dt)
+  4534    maStart(o,id)
+  4538    maPick(o,ad)
+  4549    maAlt(o,ad)
+  4552    table MAA
+  4554    maGap(o)
+  4556    maWalk(o,dt,ad,sl)
+  4560    maDodge(o)
+  4564    maPre(o)
+  4569    maTall(h)
+  4571    maReach(o,top,d,cost,reach,opt)
+  4662    minions(o)
+  4663    pickMove(o,ad)
+  4679    miniPhase(o)
+  4685 ## the smarter mini bosses, finished: how often they answer a hero who camps in the air, and how long each answer
+  4699    table AI2WK
+  4700    ai2Wk(o,ad)
+  4702    ai2Fall()
+  4703    ai2Hard(o)
+  4706    ai2New(o,ad)
+  4713    ai2Pick(o,ad)
+  4719    miniAI(o,dt,dx,ad,sl)
+  4730 ## sounds of the mini bosses (sw4)
+  4736    table SW4M
+  4738    sw4T(c,x)
+  4739    sw4O(o,v)
+  4740    sw4S(n,o,v)
+  4742    sw4Wall(a)
+  4743    sw4W(o)
+  4744    sw4Go(o)
+  4747    wind()
+  4748    table BW
+  4753 ## sounds of Count Carmine (sw4)
+  4757    table SW4C
+  4759    sw4CStart(a)
+  4761    sw4Laugh()
+  4765    table BPD
+  4771    smashJump()
+  4772    bossPick()
+  4786    bossStart(a,dx)
+  4837 ## a smarter, faster Count (1.5.0): he watches how you fight him
+  4845    table CAJ
+  4847    caTr()
+  4850    caFree()
+  4856    caTrack(dt)
+  4873    caCamp()
+  4875    caPred(tau)
+  4881    caFall()
+  4883    table CAP
+  4884    table CAHN
+  4886    caSafe()
+  4887    caPun(chain)
+  4889    caPick()
+  4894    caBegin(a)
+  4900    caChain()
+  4903    caWeigh(tb)
+  4910    table CAI
+  4912    caIdleAct(dt,ad,dx)
+  4918    caStars(n)
+  4926    caRise()
+  4928    caSky()
+  4930    caAim()
+  4933    caHawk()
+  4936    caHawkUp(dt)
+  4943    upB(dt)
+  5031    hexA(h,a)
+  5032    mix(a,b,t)
+  5033    lg(x0,y0,x1,y1,...c)
+  5034    radg(x,y,r0,r1,...c)
+  5035    rr(x,y,w,h,r)
+  5036    circ(x,y,r)
+  5037    el(x,y,rx,ry)
+  5039    table HALO
+  5040    rgbOf(c)
+  5041    haloCv(c)
+  5042    halo(x,y,r,c,a)
+  5044    colCv(c)
+  5046    pillar(x,y,w,h,c,a)
+  5047    glow()
+  5048    noGlow()
+  5049    mkCv(w,h,opq)
+  5050    blit(c,x,y)
+  5051    onto(x,fn)
+  5052    archPath(x,y,w,h)
+  5054    fit()
+  5056 ## cached layers: ground, platforms, scenery, castle
+  5059    buildCaches()
+  5060    grassCap(x0,x1,r)
+  5064    slabCap(x0,x1)
+  5068    rockTex(w,hh,r)
+  5073    buildGround()
+  5089    rockCv(w,seed,small)
+  5100    tree(x,s,r)
+  5110    buildDecor()
+  5118    buildCastle()
+  5134 ## animated grass: drawn once into a strip, then swayed by shearing narrow slices of it, so a frame does no path 
+  5136    mkGrass(x0,x1)
+  5146    drawGrass(c,y,ox)
+  5154 ## backgrounds
+  5157    ridgeU(col,base,amp,seed,haze,u0,u1)
+  5161    strip(par,y0,h,opq,fn)
+  5162    blitStrip(s)
+  5163    cloud(x,y,s,col,sh)
+  5164    buildBg()
+  5180    clouds()
+  5182    isles()
+  5187    ruins()
+  5201    castleWin(ph)
+  5208    castleLive()
+  5214    drawBg()
+  5223 ## world props
+  5224    drawPlat(p,small)
+  5232    brazier(x)
+  5237    drawChest(ch)
+  5248    prompt(x,y,t)
+  5250 ## ambient particles (screen space)
+  5251    table AMB
+  5255    initAmb()
+  5256    drawAmb()
+  5269    steel(y0,y1)
+  5271    bladeAura(x0,x1,hw,col,k,gr)
+  5280    motes(x0,x1,col,n,k)
+  5286    enhBack(w,en,cnt)
+  5295    enhFront(w,en,off,cnt)
+  5322    trDrawW()
+  5344    trEnhB(st,k,gr,bz)
+  5347    trEnhF(st,k,gr,mk,u,u2,al)
+  5359    weapon2(x,y,ang,w,off,cnt,en)
+  5408    drawShield(k,x,y,rot,s,glw)
+  5445    star4(x,y,r,rot)
+  5446    crescent(cx,cy0,R,a0,a1,col,ys,th)
+  5457    thrustFx(x0,y0,ca,sa,L,col,aid)
+  5466 ## hero
+  5470    table SWG
+  5478    table SWS
+  5480    table SWF
+  5483    table SWGA
+  5490    table SWFA
+  5497    trPose(o,v,p,hp,q,r,wd)
+  5510    trPoseK(k0,sp)
+  5519    trTwo(sp,k0)
+  5521    trTrail(sp,px,py,hX,hY,ca,sa,ang)
+  5533    swingPose()
+  5550    table STOW
+  5572    scPZ(pz)
+  5577 ## Osteichthyes, the bony fish folk: what drawP adds for them, at the places where the other races' features are 
+  5586    fiFin(b,t,col,gl)
+  5594    fiFan(x,y,a0,a1,L,fl,sp,col,gl)
+  5597    fiBack(by,cs,cw)
+  5605    fiFace(hy,angry)
+  5615    fiEye(hy)
+  5618    fiEar(hy)
+  5620    fiCrest(hy,cs,lift)
+  5624    fiWeb(hx,hy,ux,uy)
+  5628    fiPic()
+  5640    drawP()
+  5904 ## scenes: helpers, the finishing moves (FIN) and the executions (EXE). The engine and how to add a scene: see "s
+  5906    scSnap(c)
+  5917    scPic(c,a,dx,dy,rot)
+  5922    scCut(c,lines)
+  5959    xaKO(fn)
+  5967    xaBlood(c,x,y,n,vx)
+  5969    xaDust(c,x,y,n,sp)
+  5972    xaBoss(o,k)
+  5990    xaHold(o)
+  5991    xaFree(o,h,x,y,f)
+  5993    xaMove(o,st,x0,x1,y0,yb,u)
+  6167    scPcsGo(c,pcs,pow)
+  6178    xbBlood(c,x,y,n,vx)
+  6181    xbSink(hx,hy,y1,tf,f)
+  6185    xbEye(hy,col)
+  6187    xbOrb(o)
+  6191    xbBoss(o,k)
+  6206    xbBlink(o,x,col)
+  6209    xbTake(o,x,y,f)
+  6213    xbSoul(x,y,pz,a,col)
+  6409    scPcsSlide(c,pcs,v)
+  6418    xcBlood(c,x,y,n,vx)
+  6422    xcBoss(o,dn,tel,al)
+  6434    xcEcho(o,x,f,al)
+  6436    xcKnife(x,y,a,s)
+  6653    scPcsStep(c,pcs,dt)
+  6662    fcSnap(c,st)
+  6673    fcSet(c,f,st)
+  6682    fcPt(c,p,q)
+  6687    fcPic(c,q)
+  6706    fcW(pz,L)
+  6713    fcMix(a,b,u)
+  6717    fcZig(x0,y0,x1,y1,sd,n,j,wc,wg,col,a)
+  6861    fcBub(x,y,rx,ry,a)
+  7027    scPcs(c,pcs,a)
+  7040    faM(c,q)
+  7046    faWh(p)
+  7048    faPic(c,q)
+  7055    faCnt(c,st,nob)
+  7063    faHand(pz)
+  7070    faAim(pz,Q)
+  7073    faClip(E,A,w)
+  7074    faFar(h,E,w)
+  7183    faWave(x,y,d,col)
+  7188    faRap(x,y,a,al)
+  7324    scSlit(l,len,a,col,wd)
+  7333    fbMap(c)
+  7345    fbPt(c,p,tr)
+  7349    fbIn(c,tr,fn)
+  7354    fbTint(p,k)
+  7361    fbPic(c,tr)
+  7366    fbSnapB(c,s)
+  7375    fbArrow(x,y,a,s)
+  7380    fbRet(x,y,u,r0,r1,col,a)
+  7384    fbLine(a,b,u,col,w,al)
+  7568    fbDag(x,y,a,s)
+  7571    fbTake()
+  7713    scHero(x,y,pose)
+  7715    scGhost(c,l)
+  7716    scGhosts(c,col)
+  7720    scPart(c,p)
+  7721    scTick(c,dt)
+  7730    scParts(c)
+  7748    scBurst(c,x,y)
+  7760    scBlood(c,x,y,m,vx)
+  7768    psSlide(c,pcs,v)
+  7772    psReach(c,s)
+  7779    psLand(x,X,sd,nd,y0,yb)
+  7958 ## humanoid enemies
+  7959    table ES
+  7978    gear(st,hy,C,ol)
+  7999    limb(x0,y0,x1,y1,wd,col,ol)
+  8001    bone2(sx,sy,hx,hy,L,wd,c1,c2,ol,flip)
+  8005    eweap(o,st,ang,C,ol,tall,hx,hy0,sx,sy)
+  8029    miniExtra(o,st,C,ol,tall,w2,SHY,hy,front)
+  8041    human(o,st)
+  8084    eSwing(o)
+  8095 ## special enemies
+  8096    dSlime(o)
+  8108    dBat(o)
+  8116    dWolf(o)
+  8131    dHarpy(o)
+  8144    dWraith(o)
+  8158    dGolem(o)
+  8176    eBody(o)
+  8180    eSprite(o)
+  8187    eOutline(sp,col)
+  8194    drawE(o)
+  8229 ## the smarter Count's warnings (1.5.0), drawn behind him
+  8232    caTall(x,r,a)
+  8234    caDrawB(s)
+  8242 ## Count Carmine: a floating duellist whose cape tails, legs, off hand, cravat, hair and head all move on their o
+  8243    drawB()
+  8333    table GOALS
+  8334    table HAZ
+  8335    table HZN
+  8336    table TNAMES   [450 chars]
+  8338    table MTH
+  8339    table MNM
+  8342    table BOONS
+  8369    table ELT
+  8370    table CUR
+  8374    table DIFM
+  8383    fiFlood()
+  8385    unlockRace(k)
+  8387 ## route: two islands to choose from after each one
+  8388    mkDef(s,slot,other)
+  8401    routeOpts(s)
+  8409    defList(def)
+  8421    elite(o,ch)
+  8426    rollBoons(n)
+  8428    mkShop(s)
+  8431    towerPlats()
+  8438    specialPlats(s)
+  8441    placeSnipers()
+  8443    setupStage(s,def)
+  8468    startEndless()
+  8470 ## goals
+  8471    poofAll()
+  8473    sw5Clear(g0)
+  8477    clearStage()
+  8487    edgeWave(n,c)
+  8491    totemClock(dt)
+  8498    goalStep(dt)
+  8519    exitStep()
+  8523 ## hazards and platforms
+  8528    table EVN
+  8529    evStep(dt)
+  8543    hazStep(dt)
+  8547 ## water: flooded islands (the 'flood' hazard)
+  8564    wtIn(o)
+  8572    wtBubble(x,y,n,sp)
+  8574    wtSplash(x,v,into,s)
+  8579    wtRoute(o,s)
+  8586    wtSwim(dt,free)
+  8597    wtStep(dt)
+  8629    platStep(dt)
+  8641    runAfterLand(dt)
+  8648    takeBoon(id)
+  8649    pickBoon(id)
+  8650    pickRoute(i)
+  8651    buy(i)
+  8658 ## drawing
+  8659    dTotem(o)
+  8668    runEnemyFx(o,top)
+  8684    platDeco(p)
+  8690    runProps()
+  8708 ## drawing the water: a deep layer behind the foes and the hero (wtBack), a light one in front of them (wtFront)
+  8712    wtCache()
+  8724    wtBack()
+  8732    wtFront()
+  8780    wtCol(x,s,r,c,wl,h,brk,lean)
+  8794    wtPalm(x,s,r,wl)
+  8804    wtDecor()
+  8818    crumbleEdge()
+  8821    drawBoltZone(z)
+  8829    darkHole(x,y)
+  8834    runFront()
+  8850    goalLine()
+  8862    table CL
+  8868    okRun(r)
+  8869    readRun(n)
+  8874 ## the run checkpoint
+  8875    runSnap(st)
+  8876    writeRun()
+  8878    saveRun(manual)
+  8888    autoStep(dt)
+  8889    arrived()
+  8891    runOver(won)
+  8892    cleanDef(r)
+  8900    resumeRun()
+  8924 ## merging two saves: unlocks and upgrades are never lost, the newest loadout and run win
+  8925    mergeSave(b)
+  8945    adoptRun(run,rt)
+  8946    mergeDoc(d)
+  8957 ## cloud: one private document per signed-in person, kept by the page's own data store
+  8960    cloudSync()
+  8985    cloudPush()
+  8987    mergeSlots(d)
+  8991    metaSync()
+  8997    metaPush()
+  8998    cloudInit()
+  9011    fileReq(method,n,body)
+  9022    fileGone(n)
+  9033    fLast(n)
+  9034    fSeen(n,d)
+  9035    fEdit(n)
+  9036    fEditSet(n,t)
+  9040    takeFile(d)
+  9044    localSlotDoc(n)
+  9050    fileInit()
+  9089 ## save slots: names, password locks, opening, deleting
+  9094    saveSlots()
+  9096    pwHash(pw,salt)
+  9101    setPw(n,oldPw,newPw)
+  9105    renameSlot(n,pw,name)
+  9107    slotSum(n)
+  9116    touchSlot()
+  9118    applyDeleted()
+  9121    loadSlot(n)
+  9123    openSlot(n,pw)
+  9127    deleteSlot(n,pw)
+  9141 ## online saves: a save with a name and a password can be opened on any computer
+  9156    wsDerive(name,pw)
+  9160    wsSeal(k,name,doc)
+  9163    wsOpen(k,rec)
+  9166    wsReq(method,id,body)
+  9172    wsSync(over)
+  9194    wsPush()
+  9196    wsArm(n,pw)
+  9201    wsPut(name,pw)
+  9211    wsFetch(n,name,pw)
+  9227    wsMove(n,oldPw,name,newPw)
+  9241    wsOff(n,pw)
+  9246    wsUi(p,cb)
+  9253    wsTitleAct(n,a,pw,name,p2)
+  9265    wsMsg(t)
+  9267    wsCampAct(a,o,nw)
+  9276    wsRender()
+  9290 ## save codes: the same save as text, to carry by hand
+  9291    makeCode()
+  9292    loadCode(s)
+  9300    svMsg(t)
+  9301    renderSave()
+  9312    slMsg(t)
+  9317    dropMat(k,x,y,n)
+  9319    lootFrom(o)
+  9329    sw5Pick(m)
+  9330    matStep(dt)
+  9339    matTake()
+  9340    matIcon(k,x,y,s)
+  9345    drawMats()
+  9349 ## the forge and its minigame: hammer with Space until the bar is full
+  9357    table FTTL
+  9358    forgeHint(f)
+  9359    startForge(w,enh)
+  9366    sw5Forge(f,k)
+  9371    forgeStep(dt)
+  9408    heatCol(h)
+  9410    forgePic(f)
+  9413    drawForgeProp()
+  9480    renderForge()
+  9488    table ECOL
+  9492    blast(x,r,c,y,nc)
+  9503    drawBlasts()
+  9514    drawZone(z)
+  9542    drawShot(a)
+  9583    trCurl(x,y,d,h,a)
+  9591    pwTideFront()
+  9595    trDraw()
+  9624    drawKnife(k)
+  9633    drawBursts()
+  9648    streak(x0,y0,x1,y1,c,w,t)
+  9649    drawStreaks()
+  9657 ## sounds of shots, area attacks, chests and dropped daggers (sw6)
+  9661    sw6one(n,o,gap)
+  9663    sw6burst(x,r,v)
+  9666    table SW6SH
+  9667    sw6shot(a,w)
+  9669    table SHTR
+  9670    fxStep(dt)
+  9678    table PKC
+  9679    table RLC
+  9680    table WIC
+  9685    fI(c)
+  9686    lI(c,w)
+  9687    pg(a,open)
+  9688    dotI(x,y,r)
+  9694    table GLY
+  9736    icon(kind,id,lv)
+  9807    isleDesc(d)
+  9812    armorDesc(k)
+  9816    shInfo(k,L)
+  9817    render()
+  9889    renderDev()
+  9895    showMenu()
+  9897    openMenu(tab)
+  9902    closeMenu()
+  9905    toggleMenu(tab)
+  9907    toTitle()
+  9911    sw5Camp(a,b)
+  9912    drawCamp(front)
+  9945    menuAct(d,id)
+  9996 ## admin pickers (1.5.0)
+ 10000    table ADT
+ 10014    adFix()
+ 10021    adGive(t,k)
+ 10029    adDrop(t,k,lv)
+ 10040    adRunSet(t,k,n,abs)
+ 10050    adDo(c,k)
+ 10106    adMark(q)
+ 10107    adNorm()
+ 10108    adRe()
+ 10109    adSync()
+ 10126    renderAdm()
+ 10157    admAct(a)
+ 10166    admGo(s)
+ 10175    hbar(x,y,w,h,v,c0,c1)
+ 10178    box(x,y,w,h)
+ 10179    hud(k)
+ 10226 ## the title scene: the hero faces the Count under a blood moon, and the game's name is written across the sky
+ 10228    titleSky()
+ 10233    titleCount()
+ 10237    spaced(t,x,y,sp)
+ 10241    table CONTRIB
+ 10251    drawTitle()
+ 10271 ## the main menu (DOM, over the title scene): play, camp, the four saves and their passwords
+ 10272    table TS
+ 10278    slotForm(n,lk)
+ 10284    renderTitle()
+ 10312    askDiff()
+ 10313    beginRun()
+ 10315    titleAct(d)
+ 10347    fsBtn()
+ 10348    toggleFs()
+ 10351 ## sound controls: the "Sound: on/off" button under the game, the O key, and the camp's Sound tab with every reci
+ 10355    table SNTX
+ 10356    snSet(on)
+ 10360    snVol(v)
+ 10361    snBtn()
+ 10363    snTry(name)
+ 10365    snSeq(list)
+ 10367    snMark(n)
+ 10368    snCtl()
+ 10370    snFilter()
+ 10373    snRender()
+ 10399    snDeny(d)
+ 10418    rsClick(n)
+ 10420    panel(title,lines)
+ 10425    drawWin()
+ 10452    drawWorld()
+ 10507    vignette()
+ 10511    drawFront()
+ 10520    table HUDP
+ 10522    hudLayer()
+ 10527    draw()
+ 10546    step(dt)
+ 10622 ## frame pacing: follow the screen, or run flat out (up to 250 frames a second) while you play
+ 10623    table DEV
+ 10626    saveDev()
+ 10630    frame(ts)
+ 10664    sched()
+ 10665    rafTick(ts)

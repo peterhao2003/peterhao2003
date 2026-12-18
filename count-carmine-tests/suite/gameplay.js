@@ -155,7 +155,7 @@ try{
  rec('a second dash is refused for 2.05 s, then works',blocked&&again,{blocked,again});
 
  /* ===== 6. the version, and drawing everything without errors ===== */
- rec('the version has the form x.y.z',/^\d+\.\d+\.\d+$/.test(VERSION),VERSION);
+ rec('the version has the form x.y.z or x.y.z-stage.n',/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(VERSION),VERSION);
  fresh();preview();mode='title';drawTitle();draw();
  castle(0,3);for(let i=0;i<240;i++){P.hp=P.mh;step(DT);if(i%6===0)draw()}
  m=miniIsle(21,2);for(let i=0;i<240;i++){P.hp=P.mh;step(DT);if(i%6===0)draw()}
