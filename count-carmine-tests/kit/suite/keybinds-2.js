@@ -33,7 +33,7 @@ try{
  out.data.nlit=lits.length;
  rec('default: every such literal is shown untouched',lits.every(s=>sgTx(s)===s),{});
  /* now every action on an odd key */
- const odd=['j','k','l','p','u','y','t','h','b','z',';',',','.','7','8','9','0','-','=','['],acts=Object.keys(SGA);
+ const odd=['j','k','l','p','u','y','t','h','b','z',';',',','.','7','8','9','0','-','=','[',']'],acts=Object.keys(SGA);
  acts.forEach((a,i)=>{SG.b[a]=SG.b[a].map((_,j)=>j?'':odd[i])});sgApply();sgStore();
  rec('all bound',acts.every((a,i)=>alias[odd[i]]===a)&&!SG.dflt,{});
  const left=lits.filter(s=>sgTx(s)===s||pat.test(sgTx(s).replace(/\((?:J|K|L|P|U|Y|T|H|B|Z)\)/g,'()').replace(/(?:[Pp]ress|[Hh]old|[Tt]ap|with|keep) (?:J|K|L|P|U|Y|T|H|B|Z)\b/g,'')));

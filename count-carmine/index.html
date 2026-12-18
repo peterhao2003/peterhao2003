@@ -232,8 +232,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <textarea id="sv-code" rows="3" spellcheck="false" autocomplete="off" aria-label="Save code"></textarea>
 <div class="bt"><button id="sv-make">Make a code</button><button id="sv-copy">Copy</button><button id="sv-load">Load this code</button></div><p class="info" id="sv-msg" role="status"></p></div>
 <div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div></div>
-<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul><ul><li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li><li>Mouse aim (camp, Settings tab, Control): the hero faces and aims at the mouse pointer, left click is the light attack and right click the heavy attack, walking stays on the keys, and there is no lock-on.</li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li><li>Each weapon has its own Air Smash (heavy attack in the air): the axe sends a shockwave along the ground, the sword a slice, the spear lets you vault onto it and stamp a second time, and the daggers are thrown down and snap back into your hands. The rapier, the bow and the trident keep theirs.</li><li>A Throwing Shield thrown in the air locks onto a foe (flying foes first, then the highest one) and bounces off ledges up to 3 times on its way.</li><li>In the air the bow locks onto flying foes first, then the highest one. Locked arrows bounce off ledges up to 2 times.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li><li>On the public web page your progress is kept in this browser on this device. Clearing the browser's data removes it; the save code in the camp's Save tab keeps a copy or moves it.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li><li>For 0.7 s after you arrive on an island nothing can hurt you; a pale shimmer around the hero shows it.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
-<div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
+<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul><ul><li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li><li>Mouse aim (camp, Settings tab, Control): the hero faces and aims at the mouse pointer, left click is the light attack and right click the heavy attack, walking stays on the keys, and there is no lock-on.</li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li><li>Each weapon has its own Air Smash (heavy attack in the air): the axe sends a shockwave along the ground, the sword a slice, the spear lets you vault onto it and stamp a second time, and the daggers are thrown down and snap back into your hands. The rapier, the bow and the trident keep theirs.</li><li>A Throwing Shield thrown in the air locks onto a foe (flying foes first, then the highest one) and bounces off ledges up to 3 times on its way.</li><li>In the air the bow locks onto flying foes first, then the highest one. Locked arrows bounce off ledges up to 2 times.</li><li>On a flooded island the forge stands on a dry ledge of its own above the water. That ledge never moves, crumbles or breaks.</li><li>A dagger lying on the ground is marked by a small arrow. Walk over it to pick it up.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li><li>On the public web page your progress is kept in this browser on this device. Clearing the browser's data removes it; the save code in the camp's Save tab keeps a copy or moves it.</li><li>Opening a chest takes about a second: you kneel and lift the lid with both hands and cannot act meanwhile. A blow stops you and the chest stays shut until you open it again.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li><li>For 0.7 s after you arrive on an island nothing can hurt you; a pale shimmer around the hero shows it.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Climb islands</h4><ul><li>On a climb island you climb the rock instead of jumping, whatever your race: hold <b>W</b> to climb, <b>A</b> and <b>D</b> move along the rock, <b>S</b> climbs down, and holding nothing hangs on.</li><li>Hanging on the rock drains 5% of your stamina every second. At zero your grip fails and you fall, so rest on the ledges, where stamina refills.</li><li>A fall hurts more the farther you drop: nothing for a short drop, a quarter of your health for about one screen's height, and a very long fall kills. A Sylph takes no fall damage.</li><li>Falling rocks show a red lane and trickling dust first, loose rocks wobble before they fall, and gusts, rain and ice are announced: move aside, or wait on a ledge.</li><li>From the rock you strike with one hand (<b>E</b>) at 60% of your light attack: it hits foes in reach and knocks rocks and arrows away.</li><li>Knocked off the rock? Hold <b>W</b> in the air to catch it again for 15% of your stamina. Any hit while you hang costs 20% of it.</li><li>Dying on a climb never ends the run: you start the climb again at the foot, healed.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
+<div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="h">Hide</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
 /* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers.
    A build that is not final carries a stage: MAJOR.MINOR.PATCH-beta.N, -pre.N (Pre-Release) or -rc.N. A final release has no stage (1.7.0).
@@ -821,7 +821,7 @@ const rsFind=(q,s)=>q.split(/\s+/).every(x=>s.includes(x));
    newer twins that do play (sw3_elite_split; bomber_fuse and bomber_boom); so has c_duel (the Count's duel plays c_circle); the healer's aura, the totem and the skeleton's rattle have no moment */
 for(const n of ['elite_split','elite_boom','elite_heal','totem_hum','skeleton_rattle','travel_hop','c_duel'])if(SFX[n]&&!/not played/.test(SFX[n].w||''))SFX[n].w=(SFX[n].w||'')+' (not played by the game yet)';
 const heavyWx=()=>th.amb==='rain'||CUR.haz==='lightning'||CUR.haz==='wind'||!!(gs.ev&&(gs.ev.k==='gust'||gs.ev.k==='bolts'));
-function wetP(){return wtIn(P)&&P.y-48>wtLv}   /* water: the hero's head (48 above the feet) is under the surface */
+function wetP(){return wtIn(P)&&(oqIn()||P.y-48>wtLv)}   /* water: the hero's head (48 above the feet) is under the surface */
 const noScene=()=>!!window.__noCamp;
 /* ================= core ================= */
 const $=id=>document.getElementById(id),cv=$('c');
@@ -855,7 +855,7 @@ cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x
    letters (' ' is Space), a mouse button is 'mouse0' (left), 'mouse1' (middle), 'mouse2' (right), 'mouse3' (back), 'mouse4' (forward) */
 const SGACT=[['a','Move left',1,['a','arrowleft']],['d','Move right',1,['d','arrowright']],['w','Jump, swim up',1,['w','arrowup',' ']],['s','Drop down, dive',0,['s','arrowdown']],
  ['c','Dash',0,['c','shift']],['e','Attack, open, use',1,['e']],['r','Heavy attack',0,['r']],['f','Block and parry',0,['f']],['q','Throw',0,['q']],['x','Throw the shield',0,['x']],
- ['g','Weapon skill',0,['g']],['v','Bow lock-on',0,['v']],['1','First weapon',0,['1']],['2','Second weapon',0,['2']],['i','Inventory',0,['i']],['tab','Camp',1,['tab','escape']],
+ ['g','Weapon skill',0,['g']],['v','Bow lock-on',0,['v']],['h','Hide behind a pillar (ocean)',0,['h']],['1','First weapon',0,['1']],['2','Second weapon',0,['2']],['i','Inventory',0,['i']],['tab','Camp',1,['tab','escape']],
  ['enter','Confirm, skip a scene',1,['enter']],['o','Sound on or off',0,['o']],['n','New run (main menu)',0,['n']],['m','Main menu (after a run)',0,['m']]];
 const SGA={};for(const r of SGACT)SGA[r[0]]={n:r[1],req:r[2],def:r[3],slots:Math.max(2,r[3].length)};
 /* keys that cannot be bound: the browser or the system keeps them (Esc is today's second key for the camp and stays valid, but a new binding cannot use it: Esc cancels) */
@@ -930,7 +930,7 @@ function sgBind(a,i,k){const A=SGA[a];if(!A||i<0||i>=A.slots)return false;
  const o=SGA[alias[k]]&&SG.b[alias[k]].includes(k)?alias[k]:'',old=SG.b[a][i];
  if(o===a){const j=SG.b[a].indexOf(k);SG.b[a][j]=old;SG.b[a][i]=k;SG.msg=sgLabel(k)+' already does "'+A.n+'".'}
  else if(o&&SGA[o].req&&sgCount(o)<2){SG.msg=sgLabel(k)+' is the only key for "'+SGA[o].n+'", and the game needs one. Give "'+SGA[o].n+'" a second key first.';SG.cap=null;sfx('sg_deny');sgRender();return false}
- else{if(o)SG.b[o][SG.b[o].indexOf(k)]='';SG.b[a][i]=k;SG.msg=sgLabel(k)+' now does "'+A.n+'".'+(o?' It was taken from "'+SGA[o].n+'"'+(sgCount(o)?'.':', which has no key now.'):'')}
+ else{if(o)SG.b[o][SG.b[o].indexOf(k)]='';SG.b[a][i]=k;SG.msg=sgLabel(k)+' now does "'+A.n+'".'+(o&&!(o==='h'&&!oqLive())?' It was taken from "'+SGA[o].n+'"'+(sgCount(o)?'.':', which has no key now.'):'')}
  SG.cap=null;sgApply();sgStore();sfx('sg_bind');sgRender();return true}
 function sgClear(a,i){const A=SGA[a];if(!A||!SG.b[a][i])return false;
  if(A.req&&sgCount(a)<2){SG.msg='"'+A.n+'" needs at least one key.';SG.cap=null;sfx('sg_deny');sgRender();return false}
@@ -942,7 +942,7 @@ function sgRows(L,p){let q='';L.forEach((r,i)=>{if(!r||typeof r.get!=='function'
    :'<button type="button" data-sgw="'+p+i+':s" class="'+(v?'on':'')+'" aria-pressed="'+!!v+'">'+(v?'On':'Off')+'</button>')+'</span></div>'});return q}
 function sgRender(fresh){const m=$('sg-box');if(!m)return;if(fresh){SG.cap=null;SG.ask=0}const c=SG.cap;
  let h='<h3>Controls <span class="nt">This device only</span></h3><div id="sg-ctl">'+sgRows(SGCTL,'c')+'</div><p class="info">Click a key below, then press the key or the mouse button you want there (left, middle, right, back or forward). Esc cancels. A key does one thing only: giving it to another action takes it away from the first.</p><div id="sg-msg" role="status"><span>'+(c?'Press a key or a mouse button for "'+esc(SGA[c.a].n)+'".':esc(SG.msg))+'</span>'+(c?'<button type="button" data-sgx="clear"'+(SG.b[c.a][c.i]?'':' disabled')+'>Clear this key</button><button type="button" data-sgx="cancel">Cancel (Esc)</button>':'')+'</div><div class="gr" id="sg-keys">';
- for(const [a] of SGACT){const A=SGA[a],on=c&&c.a===a;h+='<div class="r'+(on?' sgc':'')+'"><span>'+esc(A.n)+(SG.aim&&a==='v'?' <small>(off with mouse aim)</small>':'')+'</span><span class="bt">'+(SG.ov[a]?'<button type="button" class="sgk on" disabled>'+esc(sgLabel(SG.ov[a]))+'</button>':'');
+ for(const [a] of SGACT){if(a==='h'&&!oqLive())continue;const A=SGA[a],on=c&&c.a===a;h+='<div class="r'+(on?' sgc':'')+'"><span>'+esc(A.n)+(SG.aim&&a==='v'?' <small>(off with mouse aim)</small>':'')+'</span><span class="bt">'+(SG.ov[a]?'<button type="button" class="sgk on" disabled>'+esc(sgLabel(SG.ov[a]))+'</button>':'');
   for(let i=0;i<A.slots;i++){const k=SG.b[a][i],w=on&&c.i===i;h+='<button type="button" data-sgk="'+a+':'+i+'" class="sgk'+(w?' on':'')+(k?'':' sge')+'" aria-label="'+esc(A.n+', key '+(i+1)+': '+(w?'press a key now':sgLabel(k)))+'">'+(w?'Press a key…':k?esc(sgLabel(k)):'+')+'</button>'}
   h+='</span></div>'}
  h+='</div><div class="bt" id="sg-rs"><button type="button" data-sgr="1"'+(SG.dflt&&!SG.ask?' disabled':'')+'>'+(SG.ask?'Click again to reset every key':'Reset to defaults')+'</button></div>';
@@ -1059,7 +1059,7 @@ let SLOT=1,SLOTS={cur:1,s:{}};
 try{const m=JSON.parse(localStorage.getItem('cc_slots'));if(m&&typeof m==='object'&&m.s&&typeof m.s==='object'){const c=m.cur|0;SLOTS.cur=c>=1&&c<=4?c:1;for(let n=1;n<=4;n++)if(m.s[n]&&typeof m.s[n]==='object')SLOTS.s[n]=m.s[n]}}catch(e){}
 SLOT=SLOTS.cur;
 const sKey=n=>n===1?'cc_save3':'cc_save3_'+n,rKey=n=>n===1?'cc_run1':'cc_run1_'+n;
-const SAVE0=()=>({perks:[],relics:[],eq:[],pe:[],pl:{},shs:{},she:'',races:[],race:'human',tier:0,tsel:0,dsel:0,best:0,t:0,ar:{},aw:[],al:{},tl:1,wf:{},wl:[0],mat:{iron:0,wood:0},gk:0});
+const SAVE0=()=>({perks:[],relics:[],eq:[],pe:[],pl:{},shs:{},she:'',races:[],race:'human',tier:0,tsel:0,dsel:0,best:0,t:0,ar:{},aw:[],al:{},tl:1,wf:{},wl:[0],mat:{iron:0,wood:0},gk:0,oq:0});
 let SAVE=SAVE0();
 function readSave(n){SAVE=SAVE0();
 try{const s=JSON.parse(localStorage.getItem(sKey(n)));if(s&&typeof s==='object'){
@@ -1071,7 +1071,7 @@ try{const s=JSON.parse(localStorage.getItem(sKey(n)));if(s&&typeof s==='object')
  for(const k of ['tier','tsel','dsel','best'])if(typeof s[k]==='number')SAVE[k]=s[k]|0;
  if(typeof s.t==='number'&&isFinite(s.t))SAVE.t=s.t;
  if(s.ar&&typeof s.ar==='object'&&!Array.isArray(s.ar))SAVE.ar=s.ar;if(Array.isArray(s.aw))SAVE.aw=s.aw;if(typeof s.tl==='number')SAVE.tl=s.tl|0;if(s.al&&typeof s.al==='object'&&!Array.isArray(s.al))SAVE.al=s.al;
- if(s.wf&&typeof s.wf==='object'&&!Array.isArray(s.wf))SAVE.wf=s.wf;if(Array.isArray(s.wl))SAVE.wl=s.wl;if(s.mat&&typeof s.mat==='object')SAVE.mat={iron:s.mat.iron|0,wood:s.mat.wood|0};if(typeof s.gk==='number')SAVE.gk=s.gk|0;if(typeof s.fiN==='number')SAVE.fiN=s.fiN|0;
+ if(s.wf&&typeof s.wf==='object'&&!Array.isArray(s.wf))SAVE.wf=s.wf;if(Array.isArray(s.wl))SAVE.wl=s.wl;if(s.mat&&typeof s.mat==='object')SAVE.mat={iron:s.mat.iron|0,wood:s.mat.wood|0};if(typeof s.gk==='number')SAVE.gk=s.gk|0;if(typeof s.fiN==='number')SAVE.fiN=s.fiN|0;if(typeof s.oq==='number')SAVE.oq=s.oq|0;
  if(s.shield&&!SAVE.shs.std)SAVE.shs.std=clamp(s.sl|0,1,5);
  if(!Array.isArray(s.pe)&&s.perk)SAVE.pe=[s.perk]}}catch(e){}}
 readSave(SLOT);
@@ -1200,7 +1200,7 @@ SAVE.perks=SAVE.perks.filter(k=>PK[k]);for(const k in SAVE.pl)SAVE.pl[k]=clamp(S
 SAVE.pe=SAVE.pe.filter(k=>SAVE.perks.includes(k)).slice(0,2);SAVE.eq=SAVE.eq.filter(k=>SAVE.relics.includes(k)).slice(0,relCap());
 for(const k in SAVE.shs)if(!SH[k])delete SAVE.shs[k];else SAVE.shs[k]=clamp(SAVE.shs[k]|0,0,5);
 if(SAVE.she!==''&&(!SH[SAVE.she]||!SAVE.shs[SAVE.she]))SAVE.she=Object.keys(SH).find(k=>SAVE.shs[k])||'';
-SAVE.fiN=clamp(SAVE.fiN|0,0,999);SAVE.races=SAVE.races.filter(k=>RC[k]&&k!=='human');if(SAVE.race!=='human'&&!SAVE.races.includes(SAVE.race))SAVE.race='human';
+SAVE.fiN=clamp(SAVE.fiN|0,0,999);SAVE.oq=(SAVE.oq|0)&7;SAVE.races=SAVE.races.filter(k=>RC[k]&&k!=='human');if(SAVE.race!=='human'&&!SAVE.races.includes(SAVE.race))SAVE.race='human';
 SAVE.tier=clamp(SAVE.tier|0,0,5);SAVE.tsel=clamp(SAVE.tsel|0,0,SAVE.tier);SAVE.dsel=clamp(SAVE.dsel|0,0,DMAX);SAVE.best=Math.max(0,SAVE.best|0)}
 cleanSave();
 
@@ -1401,7 +1401,7 @@ function gainSP(n,raw){P.spf=(P.spf||0)+(raw?n:n*SPK*(1+(P.spb||0)));const w=Mat
 let sw7SpT=-9;   /* ST.time of the last sp_gain sound: at most 4 a second however many points come at once (and again at once after a new run resets the clock) */
 function kill(o){
  if(o.dead)return;
- if(o.mini&&scFin(o))return;   /* a mini boss's last blow plays the hero's finishing move first; kill() runs again at its end (scenes) */
+ if(o.oq)return oqKill(o);if(o.mini&&scFin(o))return;   /* a mini boss's last blow plays the hero's finishing move first; kill() runs again at its end (scenes) */
  if(o.t==='zombie'&&!o.rev){o.rev=1;sw3s('zombie_die',o,.6,1.15);o.hp=o.mh*.5;o.s='down';o.tm=2.5;o.bl=0;o.bn=0;spark(o.x,o.y-10,'#7a9a5a',14);return}
  o.dead=1;sw3Die(o);lootFrom(o);ghosts.push(Object.assign({},o,{dl:.45,stuck:0}));spark(o.x,cy(o),'#ffd24a',14);ST.kills++;SS.kills++;
  if(o.t==='tgob'){gainSP(12,true);chests.push({x:clamp(o.x,80,WW-150),y:o.y-30,vy:-320,open:0,item:gs.nol?'':pickItem()});say('Treasure goblin caught! It drops a chest',3)}
@@ -1471,7 +1471,7 @@ function bdHud(){
   if(hot>.05)halo(x+fw,y+h/2,5+3*hot,'#ff2d55',.9*hot)}
  /* a drop of blood marks the bar */
  g.fillStyle=mix('#b3123c','#ff5d7a',hot);g.beginPath();g.moveTo(77.5,24.6);g.quadraticCurveTo(81.6,29.6,77.5,31.6);g.quadraticCurveTo(73.4,29.6,77.5,24.6);g.fill()}
-function stun(o,t){if(!o||o===B||o.dead||o.mini||o.s==='down'||o.guard>0||o.t==='totem')return;const was=o.s==='stagger';o.s='stagger';o.tm=Math.max(was?o.tm||0:0,t);if(o.t==='wraith'){if(o.phz)sw3s('wraith_phase',o,.7,.8);o.phz=0}}
+function stun(o,t){if(!o||o.oq||o===B||o.dead||o.mini||o.s==='down'||o.guard>0||o.t==='totem')return;const was=o.s==='stagger';o.s='stagger';o.tm=Math.max(was?o.tm||0:0,t);if(o.t==='wraith'){if(o.phz)sw3s('wraith_phase',o,.7,.8);o.phz=0}}
 function afterHit(o){if(o===B)check();else if(o.hp<=0)kill(o);else if(o.mini)miniPhase(o)}
 /* ---------- sounds of blows that land (1.5.0) ----------
    sw2PJ = [projectile, foe, time]: the knife loop sets it just before its hurtFoe call, so a blow knows it came from an arrow or a dagger.
@@ -1550,7 +1550,7 @@ function hurtP(d,pc,iv){
  if(trWard())return;   /* the trident's Tidal Aegis blocks every hit */
  if(P.hurt>0||qfSafeOn()||cut||mode!=='play'||(B&&B.s==='dying')||SCN)return;
  let x=d*P.red*DMUL;if(pc)x=Math.max(x,pc*P.mh*(P.pcr||1));x*=P.hk?.5:1;P.hp-=x;impact(P.x,P.y-30,'#ff4d6d',1);ST.taken+=x;SS.taken+=x;P.hurt=iv||.7;{const q=Math.min(1,x/P.mh*3);sfx('hero_hurt',{v:.5+.5*q,p:1.08-.28*q})}P.lh=0;shake=Math.max(shake,9);hurtV=.35;if(pc&&d>0&&B)sw4Laugh();spark(P.x,P.y-30,'#ff4d6d',12);
- if(P.hp<=0&&!lastStand()){P.hp=0;if(!scExe())mode='lose'}}
+ if(P.hp<=0&&!lastStand()){P.hp=0;if(!ckDie()&&!scExe())mode='lose'}}
 /* a killing blow can be survived once per island by the Second Wind perk, and once more by the Warded Helm */
 function lastStand(){
  if(P.sw&&!P.swUsed){P.swUsed=1;P.hp=Math.max(1,P.mh*P.sw);P.hurt=2;flash=.4;ring(P.x,P.y-30,120,'#7dff9b');sfx('hero_second_wind');say('Second Wind!',1.8);return true}
@@ -1678,7 +1678,7 @@ const TOUCHB={sm1:1,sm2:1,sm3:1,dive1:1,dive2:1,dive3:1,grab1:1,grab2:1,swarm1:1
 let touchTip=0;
 function touchPc(o){if(o===B)return[0,.2,.25,.3][B.ph]||.2;if(o.mini)return .15;if(o.child)return .05;return clamp(.05+.1*(((EN[o.t]&&EN[o.t].hp)||8)-8)/102,.05,.15)}
 function touchBox(o){if(o===B)return{x:16,y0:B.y-40,y1:B.y+34};const s=o.sc||1;if(FLY[o.t])return{x:14,y0:o.y-16,y1:o.y+16};return{x:12*s,y0:o.y-40*s,y1:o.y}}
-const touchOff=o=>o.t==='totem'||o.t==='tgob'||o.t==='slime'||o.t==='bat'||o.loot>0||o.d>0||o.s==='stagger'||o.s==='down'||!!o.inv||(o.t==='wraith'&&(o.phz||o.s==='wind'))||(o.t==='wolf'&&o.s==='leap')||(o.t==='harpy'&&o.s==='swoop')||(o.mini&&o.s==='run');
+const touchOff=o=>(o.oq&&!o.oqTch)||o.t==='totem'||o.t==='tgob'||o.t==='slime'||o.t==='bat'||o.loot>0||o.d>0||o.s==='stagger'||o.s==='down'||!!o.inv||(o.t==='wraith'&&(o.phz||o.s==='wind'))||(o.t==='wolf'&&o.s==='leap')||(o.t==='harpy'&&o.s==='swoop')||(o.mini&&o.s==='run');
 function touchFoes(dt){
  if(P.dash>0&&(P.phantom||P.vamp)||P.sk0)P.tgh=.3;else if(P.tgh>0)P.tgh-=dt;
  /* a foe that cannot touch you now (dazed, down, see-through or winding up as a wraith, mid-leap, mid-swoop, mid-charge, running off with a dagger)
@@ -1738,7 +1738,7 @@ function upCut(dt){
  if(cut.i>=cut.pts.length-1||tap('enter'))endCut()}
 function endCut(){
  const k=cut.kind;cut=null;
- if(k==='leave'){const jf=CUR;setupStage(wv,NEXT||undefined);jnBegin(jf);return}
+ if(k==='leave'){const jf=CUR;setupStage(oqS(wv),NEXT||undefined);jnBegin(jf,oqJn());return}
  stones=[];P.x=th.castle?80:70;P.y=G;P.vy=0;P.on=true;P.jc=0;P.mv=false;P.hurt=0;P.wsw=.3;qfArrive();arrived();
  const g0=CUR.goal;
  if(g0==='boss')say('Count Carmine rises from his throne',2.8),sfx('boss_intro',{x:B?B.x:P.x});
@@ -4060,8 +4060,8 @@ function updLock(){if(sgAim()){P.lock=null;tap('v');return}
 function aimAng(){if(sgAim())return sgElev(16,-30);let b=null,bd=520;foes().forEach(o=>{const dx=(o.x-P.x)*P.f;if(dx>20&&dx<bd&&!(o.t==='wraith'&&o.phz)&&!warded(o)){bd=dx;b=o}});
  return b?clamp(Math.atan2(cy(b)-(P.y-30),Math.abs(b.x-P.x)),-.6,.6):0}
 function dropDagger(x,y){drops.push({x:clamp(x,24,WW-24),y:Math.min(y,G-2),vy:-140,on:false})}
-function breakPlat(p,t){if(p.dead)return;if(sw5BP!==sw5F){sw5BP=sw5F;sfx('platform_break',{x:p.x+p.w/2})}p.dead=t;p.warn=0;shake=Math.max(shake,8);debris(p.x+p.w/2,p.y+6,th.dirt[0],16);for(let i=0;i<8;i++)debris(p.x+rnd()*p.w,p.y,th.dirt[1],1)}
-function pull(t){sfx('dagger_pull',{x:t.x});const n=t.stuck;t.stuck=0;t.bl=0;P.dg=Math.min(2,P.dg+n);spark(t.x,cy(t),'#c4142e',14);pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'});hurtFoe(t,10*n,'X')}
+function breakPlat(p,t){if(p.dead||p.hnF)return;if(sw5BP!==sw5F){sw5BP=sw5F;sfx('platform_break',{x:p.x+p.w/2})}p.dead=t;p.warn=0;shake=Math.max(shake,8);debris(p.x+p.w/2,p.y+6,th.dirt[0],16);for(let i=0;i<8;i++)debris(p.x+rnd()*p.w,p.y,th.dirt[1],1)}
+function pull(t){hnPick({x:t.x,y:cy(t)+6});sfx('dagger_pull',{x:t.x});const n=t.stuck;t.stuck=0;t.bl=0;P.dg=Math.min(2,P.dg+n);spark(t.x,cy(t),'#c4142e',14);pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'});hurtFoe(t,10*n,'X')}
 /* Thief: a rogue whose hit lands on a hero holding both daggers takes one and runs, so you always keep one (never fists because of a thief).
    Any hit that lands on it knocks the dagger loose (hurtFoe); killing it drops it too; the homing sheath's recall takes it back */
 function steal(o){if(o.loot||o.child||P.w!==4||P.dg<2)return;P.dg--;o.loot=1;sw3s('thief_steal',o);o.s='idle';o.tm=.4;spark(P.x,P.y-36,'#c58bff',12);
@@ -4075,10 +4075,10 @@ function throwQ(){
   sfx('orb_cast',{p:n>3?.92:1});spark(P.x+P.f*12,P.y-40,'#ff3b5c',8);P.kt=P.ktM=P.kd+4;return}   /* blood orbs recharge as long as throwing knives (since 1.3.3) */
  if(P.w===4){
   if(P.dg<=0){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:sgTx('No daggers left: press E by the foe'),l:1.2,c:'#c58bff'});return}
-  P.dg--;sfx('dagger_throw');P.kt=P.ktM=.3;knives.push({x:P.x+P.f*16,y:P.y-30,vx:P.f*640*Math.cos(an),vy:640*Math.sin(an),a:0,d:16+P.sk.kni*2,k:'D',dag:1,hit:[],tr:0});return}
+  P.dg--;hnQ(1);sfx('dagger_throw');P.kt=P.ktM=.3;knives.push({x:P.x+P.f*16,y:P.y-30,vx:P.f*640*Math.cos(an),vy:640*Math.sin(an),a:0,d:16+P.sk.kni*2,k:'D',dag:1,hit:[],tr:0});return}
  const n=1+Math.ceil(P.sk.kni/2)+splitN();
  for(let i=0;i<n;i++){const s=an+(i-(n-1)/2)*.13;knives.push({x:P.x+P.f*16,y:P.y-30,vx:P.f*560*Math.cos(s),vy:560*Math.sin(s),a:0,d:(6+P.sk.kni*2)*splitD(i,n),k:'K',hit:[],tr:0})}
- sfx('knife_throw',{p:n>1?.95:1});P.ktk=P.ktkM=P.kd+4}   /* throwing knives recharge 4 s slower since 1.1.0, on their own timer so they never hold up a dagger throw or blood orbs */
+ hnQ(0);sfx('knife_throw',{p:n>1?.95:1});P.ktk=P.ktkM=P.kd+4}   /* throwing knives recharge 4 s slower since 1.1.0, on their own timer so they never hold up a dagger throw or blood orbs */
 /* ---------- the trident (weapon 6, since 1.5.0) ----------
    Q throws it: it flies straight through every foe on its line (TRD + 2 per Knife Mastery level each), turns at the end of its reach (TRR) or at the
    island's edge and flies back to the hand, striking each foe again on the way back for TRB of that. It can be thrown again TRQ s after a throw.
@@ -4210,7 +4210,7 @@ const SHCD=3,SHRET=.6;
 function throwShield(){
  if(P.shOut||P.shcd>0)return;
  if(shK()!=='thr'){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'Needs the Throwing Shield with sword, spear, trident or bare fists',l:1.2,c:'#8fdcff'});return}
- const L=shL(),v=620*(P.sheath?1.3:1);P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,tr:0,rng:300+40*L,d:12+4*L,stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};dzShThrow(P.shOut);sfx('shield_throw');P.shcd=SHCD;sgShield()}
+ const L=shL(),v=620*(P.sheath?1.3:1);P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,tr:0,rng:300+40*L,d:(12+4*L)*oqWeak(),stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};dzShThrow(P.shOut);sfx('shield_throw');P.shcd=SHCD;sgShield()}
 /* the thrown shield no longer passes through foes: it bounces from one to the nearest other (more bounces at higher levels), then flies back */
 const shBounces=L=>L>=5?4:L>=3?3:2;
 /* ---------- sounds of the hero's swings and skills (1.5.0) ----------
@@ -4314,7 +4314,7 @@ function dzMark(o){const s=o===B?46:24*(o.sc||1),y=cy(o);g.strokeStyle='#ff2a2a'
 
 /* every air attack (R off the floor with stamina and the recharge ready) starts HERE and nowhere else. false = refused: R is then the
    ordinary heavy swing, as it is while the air attack recharges */
-function dzAir(){const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];
+function dzAir(){if(oqIn())return false;const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];
  if(P.w===5&&P.vamp){P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});return true}   /* the Count's jump smash */
  P.sk0=P.w===3?'skyshot':'plunge';sw2Air();P.fst=fists();   /* Air Smash, or the bow's Sky Shot */
  P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':P.w===2?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';return true}
@@ -4483,10 +4483,11 @@ function upP(dt){
  P.hurt=Math.max(0,P.hurt-dt);P.lh+=dt;P.kt=Math.max(0,P.kt-dt);if(P.ktk>0)P.ktk-=dt;P.drop-=dt;P.dcd=Math.max(0,P.dcd-dt);P.lt=Math.max(0,P.lt-dt);if(P.acd>0)P.acd-=dt;if(P.shcd>0)P.shcd-=dt;
  if(P.cds[P.w]>0&&P.cds[P.w]<=dt)sfx('skill_ready');for(let i=0;i<P.cds.length;i++)P.cds[i]=Math.max(0,P.cds[i]-dt);
  if(P.stun>0){P.stun-=dt;P.blk=0}
+ if(ckUp(dt))return;
  if(P.w===3)updLock();else P.lock=null;
- sw1Tick(dt);const busy=P.stun>0||!!P.sk0,dco=P.dcost*(P.act==='H'?2-bm('dcan'):1);   /* 2 or 3 Dash Cancel boons: dashing out of a heavy attack costs half, then no stamina */
+ sw1Tick(dt);const busy=hnBusy(dt)||P.stun>0||!!P.sk0,dco=P.dcost*(P.act==='H'?2-bm('dcan'):1);   /* 2 or 3 Dash Cancel boons: dashing out of a heavy attack costs half, then no stamina */
  if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st>=dco&&D.c>0){tap('c');if(P.act){P.act='';spark(P.x,P.y-30,'#f59ad0',8)}P.st-=dco;   /* the Dash Cancel boon ends a heavy attack the way a hit does */
- P.dash=.16+.02*P.sk.swi;P.dsp=700*(1+.08*P.sk.swi)*(wtIn(P)?P.fish?1.3:.75:1);P.dd=((K.d?1:0)-(K.a?1:0))||P.f;P.f=P.dd;P.dcd=P.dcdM;P.hs=[];P.blk=0;
+ P.dash=.16+.02*P.sk.swi;P.dsp=700*(1+.08*P.sk.swi)*(wtIn(P)?P.fish?1.3:.75:1)*oqDash();P.dd=((K.d?1:0)-(K.a?1:0))||P.f;P.f=P.dd;P.dcd=P.dcdM;P.hs=[];P.blk=0;
   if(P.phantom||P.vamp)P.hurt=Math.max(P.hurt,P.dash+.06);spark(P.x,P.y-20,P.vamp?'#7a2a7a':'#cfe8ff',P.vamp?14:8);sfx(P.vamp?'hero_dash_bat':P.phantom?'hero_dash_phantom':'hero_dash');if(P.vamp&&P.w===5)blink()}
   if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st<dco&&D.c>0)sw1NoSt('c');
  const free=!busy&&P.dash<=0,dir=free?(K.d?1:0)-(K.a?1:0):0,spd=P.spd*(shK()==='lng'?.8:1);
@@ -4519,9 +4520,9 @@ function upP(dt){
   const w=WP[P.w];
   if(D.e>0){
    const ch=chests.find(c=>!c.open&&Math.abs(P.x-c.x)<46&&Math.abs(P.y-c.y)<52);
-   if(ch){tap('e');ch.open=.01;openChest(ch)}
+   if(ch){tap('e');hnChest(ch)}
    else if(CUR.goal==='rest'&&Math.abs(P.x-WW/2)<50&&P.y>=G-5){tap('e');openMenu('shop')}
-   else if(CUR.forge&&cleared&&gs.fx!==undefined&&Math.abs(P.x-gs.fx)<56&&P.y>=G-5){tap('e');openMenu('forge')}
+   else if(CUR.forge&&cleared&&gs.fx!==undefined&&Math.abs(P.x-gs.fx)<56&&hnAtF()){tap('e');openMenu('forge')}
    else if(P.dg<2){const t=allFoes().find(o=>o.stuck>0&&Math.abs(o.x-P.x)<64&&Math.abs(cy(o)-(P.y-26))<80);if(t){tap('e');pull(t)}}}
   if(D.e>0||D.r>0||D.g>0||D.q>0)autoFace();
   if(P.w===6)trKeys();   /* Q throws the trident; while it flies E, R, G and Q only say so */
@@ -4534,7 +4535,7 @@ function upP(dt){
    if(!heldTip){heldTip=1;after(1.2,()=>{if(mode==='play'&&!cut)say('Tip: keep G held and the skill carries on, for a much longer recharge',3.6)})}}
   else if(D.x>0){tap('x');throwShield()}
    else sw1NoSt(D.e>0&&P.st<w.L.s?'e':D.r>0&&P.st<w.H.s?'r':'')}
- if(P.act){const a=WP[P.w][P.act];P.e+=dt*(P.aspd||1);if(!P.did&&P.e>=a.h){P.did=1;strike(P.act)}if(P.e>=a.t)P.act=''}
+ if(P.act){const a=WP[P.w][P.act];P.e+=dt*(P.aspd||1)*oqSwing();if(!P.did&&P.e>=a.h){P.did=1;strike(P.act)}if(P.e>=a.t)P.act=''}
  if(!K.g)P.gh=0;
  if(P.sk0){if(!P.hk)P.hurt=Math.max(P.hurt,.2);P.e+=dt;const s=P.sk0,hd=(K.d?1:0)-(K.a?1:0);
   if(s==='whirl'){
@@ -4695,7 +4696,7 @@ function upSniper(o,dt,ad){
 /* a parried sniper arrow flies back, homing on the sniper that loosed it: it always kills it, and hurts any foe on the way */
 function deflect(a){sfx('arrow_deflect',{x:a.x});const t=a.src&&!a.src.dead&&enemies.includes(a.src)?a.src:null,an=t?Math.atan2(cy(t)-a.y,t.x-a.x):Math.atan2(-a.vy,-a.vx);
  knives.push({x:a.x,y:a.y,vx:Math.cos(an)*1000,vy:Math.sin(an)*1000,a:0,d:30,k:'K',ar:1,pierce:1,hit:[],c:'#ffd24a',tr:0,lk:t,dfl:t});pops.push({x:P.x,y:P.y-80,t:'Deflected!',l:.9,c:'#ffd24a',big:1})}
-function upE(o,dt){
+function upE(o,dt){if(o.oq)return oqUpE(o,dt);
  const e=EN[o.t],dx=P.x-o.x,ad=Math.abs(dx),sl=(o.ch>0?.55:1)*(has(o,'swift')?1.45:1);
  sw3Seen(o);o.px=o.x;o.ha=(o.ha||0)+dt;if(o.ha>=1/60){o.ha%=1/60;(o.hx||(o.hx=[])).push(o.x,o.y);if(o.hx.length>8)o.hx.splice(0,2)}o.cd-=dt;if(o.ch>0)o.ch-=dt;if(o.hf>0)o.hf-=dt;if(o.af>0)o.af-=dt;
  if(o.gt>0){o.gt-=dt;if(o.gt<=0&&e.guard&&!o.noG){if(!o.guard)sw3s('sw3_guard_up',o,.6);o.guard=1}}
@@ -5719,7 +5720,7 @@ function brazier(x){
  g.fillStyle=th.glow;g.beginPath();g.moveTo(x-9,G-44);g.quadraticCurveTo(x-10,G-58,x+f*.5,G-70-f);g.quadraticCurveTo(x+10,G-58,x+9,G-44);g.closePath();g.fill();
  g.fillStyle='#fff3c0';g.beginPath();g.moveTo(x-4,G-44);g.quadraticCurveTo(x-4,G-52,x+f*.3,G-58);g.quadraticCurveTo(x+4,G-52,x+4,G-44);g.closePath();g.fill()}
 function drawChest(ch){
- const o=ch.open?Math.min(1,ch.open*3):0;g.save();g.translate(ch.x,ch.y);
+ const o=hnLid(ch);g.save();g.translate(ch.x,ch.y);if(ch.hnM)g.scale(-1,1);
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(0,1,19,4,0,0,TAU);g.fill();
  g.strokeStyle='#2a1608';g.lineWidth=1.4;
  g.fillStyle=lg(0,-16,0,0,'#a8642c','#6e3c16');rr(-16,-16,32,16,2);g.fill();g.stroke();
@@ -5727,7 +5728,7 @@ function drawChest(ch){
  g.save();g.translate(-16,-16);g.rotate(-o*1.3);g.fillStyle=lg(0,-12,0,0,'#c47a36','#8a4b1f');g.beginPath();g.moveTo(0,0);g.lineTo(0,-6);g.quadraticCurveTo(16,-16,32,-6);g.lineTo(32,0);g.closePath();g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(5,-9,3,9);g.fillRect(24,-9,3,9);g.restore();
  if(!ch.open){g.fillStyle='#ffd24a';rr(-3,-14,6,7,1.5);g.fill();g.stroke();
   halo(0,-18,34,'#ffd250',.45+.25*Math.sin(T*4))}
- else if(ch.open<1)halo(0,-22,30+ch.open*40,'#fff0aa',1-ch.open);
+ else if(ch.open<1)halo(0,-22,30+ch.open*40,'#fff0aa',1-ch.open);hnChFx(ch);
  g.restore()}
 function prompt(x,y,t){t=sgTx(t);g.font='bold 12px '+FB;const w=g.measureText(t).width+14;g.fillStyle='rgba(18,10,34,.85)';rr(x-w/2,y-16,w,20,6);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.5;g.stroke();g.fillStyle='#ffffff';g.textAlign='center';g.fillText(t,x,y-2)}
 
@@ -6123,7 +6124,7 @@ function fiPic(){g.save();
 /* the hero: about four and a half heads tall, with real hips, knees, shoulders and elbows. Feet stay planted: the hips sink as the legs spread */
 function drawP(){
  /* while camp is being made the hero drops whatever they were doing: no blink, no skill pose, no swing */
- const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&P.scKO)||dzPose()||null;   /* a scene's pose (PZ) */
+ const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&P.scKO)||dzPose()||hnPose()||ckPose()||null;   /* a scene's pose (PZ) */
  if(P.hurt>0&&Math.floor(T*20)%2&&!P.sk0&&P.dash<=0&&!cut&&!camp&&!(pz&&pz.nb))return;
  const w=FG?0:P.w,air=pz?!!pz.air:!P.on,mv=!pz&&P.mv&&P.on,sk=shK(),vp=P.vamp,ph=P.wt,vy=clamp(P.vy/420,-1,1),k0=camp||pz?'':P.sk0;
  /* bat form: a vampire's dash, and the Bat Swarm of Carmine's rapier */
@@ -6147,7 +6148,7 @@ function drawP(){
  if(w===6&&!FG){const z=trPoseK(k0,sp);trTw=sp&&sp.tw||0;if(z){ang=z.ang;off=z.off;lean+=z.lean||0;if(z.st!==undefined)st=z.st}}   /* the trident's skill, Air Smash and throw poses */
   /* at the forge: a carving knife, tongs at the furnace, the hammer at the anvil, the weapon itself on the whetstone, a block of wax on the bowstring */
  let hov=null,ftool='';
- if(FG&&!(FG.done>0)){const q=clamp(FG.sw/.18,0,1),fk=FG.kind;ftool=fk==='carve'?'knife':fk==='forge'?(FG.hot?'hammer':'tongs'):fk==='temper'?'blade':'wax';
+ if(FG&&!(FG.done>0)){const q=clamp(FG.sw/.18,0,1),fk=FG.kind;ftool=fk==='carve'?hnTool():fk==='forge'?(FG.hot?'hammer':'tongs'):fk==='temper'?'blade':'wax';
   if(P.mv){}
   else if(ftool==='knife'){ang=.5;off=-4+17*eOut(q);lean=.2+.1*q;st=1}
   else if(ftool==='tongs'){ang=.42-.05*q;lean=.12+.05*q;st=.6}
@@ -6161,7 +6162,7 @@ function drawP(){
  /* drawing a weapon: the hand starts where it was stowed and sweeps it out */
  const dw=cp<0&&!sp&&!k0&&!FG&&!pz&&P.wsw>0?ease(clamp(P.wsw/.3,0,1)):0,sw0=STOW[w];
  if(dw>0){ang=lerp(ang,sw0.a,dw);lean+=.08*Math.sin(dw*PI)}
- if(P.dash>0&&!camp)lean=.26;
+ lean+=hnQlean();if(P.dash>0&&!camp)lean=.26;
  P.ln=lerp(P.ln||0,lean,Math.min(1,DT*16));
  if(pz){if(pz.ang!==undefined)ang=pz.ang;else if(pz.limp)ang=lerp(ang,1.45,pz.limp);off=pz.off||0}
  /* legs: run cycle with knees, tuck in the air, deep bend on landing, wide stance in a swing */
@@ -6209,7 +6210,7 @@ function drawP(){
   if(sto.sh&&dn&&P.en&&P.en[ow]){const st=enhSt(P.en[ow]);halo(-4,0,9*(.6+.4*ENG[st]),WP[ow].lc,.9*ENK[st])}   /* a sheathed blade shows its stage at the hilt */
   g.restore();g.strokeStyle=OL;g.lineWidth=1.3;g.lineJoin='round';g.lineCap='round'};
  if(cwl.includes(3)){g.save();g.translate(-7.6,-37+by);g.rotate(.5);g.fillStyle=lg(-3,0,3,0,'#8a5630','#5a3418');rr(-3.2,-2,6.4,17,2.2);g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(-3.2,1,6.4,1.6);for(let i=0;i<3;i++){g.fillStyle=['#d64a4a','#f4efe6','#d64a4a'][i];g.fillRect(-2.5+i*1.9,-7,1.4,5.4)}g.restore()}
- if(sto&&!sto.hip&&!(ow===6&&trGone()))stowW(ow,sto);if(cp>=0&&!STOW[w].hip)stowW(w,STOW[w]);
+ if(sto&&!sto.hip&&!(ow===6&&trGone()))stowW(ow,sto);if((cp>=0||pz&&pz.hnSt)&&!STOW[w].hip)stowW(w,STOW[w]);
  if(she2&&(!sk||pz))drawShield(she2,-8.6,-33+by,.2,.76);
  /* legs: a tapered thigh, a calf and a boot with a heel, a toe and a folded cuff. Leggings add thigh plates and knee guards; armored boots are steel with a spur */
  const leg=(th,kn,c,front)=>{const hi=mix(c,'#ffffff',front?.2:.08),stl=front?'#98a0b2':'#6c7486',stl2=front?'#eef2f8':'#aab2c2';
@@ -6246,6 +6247,7 @@ function drawP(){
  /* back arm: swings against the stride, reaches up in a jump, pulls the bowstring */
  const sleeve=aCh?'#7c8496':(vp?'#4a0c1c':'#1c3c94'),sleeve2=aCh?'#8a92a4':(vp?'#6a1428':'#2a4eb0'),fsl=aCh?'#aab2c2':(vp?'#8a1838':'#3a66dc'),fsl2=aCh?'#b8c0ce':(vp?'#a02444':'#4f80f4');
  if(pz&&(pz.back||pz.limp)){const b=pz.back;arm2(-3.9,bsy,b?b[0]:-3.4,b?b[1]+by:bsy+13.4,sleeve,sleeve2)}
+ else if(hnQarm())arm2(-3.9,bsy,HNQH[0],HNQH[1]+by,sleeve,sleeve2);
  else if(isBow&&off>.5){const sx0=px-ca*(5+off),sy0=py-sa*(5+off);arm2(-3.9,bsy,sx0,sy0,sleeve,sleeve2)}
  else if(shFront)arm2(-3.9,bsy,shX-1.5,shY+1.5,sleeve,sleeve2);
   else if(w===6&&trTwo(sp,k0))arm2(-3.9,bsy,hX+ca*trTwo(sp,k0),hY+sa*trTwo(sp,k0),sleeve,sleeve2);   /* both hands on the trident's shaft */
@@ -6337,7 +6339,7 @@ function drawP(){
  const wen=(P.en&&P.en[w])|0;
  if(ftool==='knife'){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-3,-2,11,4,1.8);g.fill();g.stroke();g.fillStyle=lg(0,-3,0,3,'#f4f8ff','#8e9ab0');g.beginPath();g.moveTo(8,-2.6);g.lineTo(24,-1);g.lineTo(27,2.2);g.lineTo(8,2.6);g.closePath();g.fill();g.stroke();g.restore()}
  else if(ftool==='hammer'){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-4,-1.8,30,3.6,1.6);g.fill();g.stroke();g.fillStyle=lg(0,-9,0,9,'#e8edf4','#6c7486');rr(22,-9,12,18,2.5);g.fill();g.stroke();g.restore()}
- else if(ftool==='tongs'){const tx=gs.fx+60-P.x,ty=G-18-P.y,L=Math.hypot(tx-hX,ty-hY);g.save();g.translate(hX,hY);g.rotate(Math.atan2(ty-hY,tx-hX));g.strokeStyle='#2a2630';g.lineWidth=2.4;g.beginPath();g.moveTo(-6,-2.4);g.lineTo(L,1);g.moveTo(-6,2.4);g.lineTo(L,-1);g.stroke();g.fillStyle='#5a5664';circ(L*.34,0,1.9);g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+ else if(ftool==='tongs'){const tx=gs.fx+60-P.x,ty=hnFy()-18-P.y,L=Math.hypot(tx-hX,ty-hY);g.save();g.translate(hX,hY);g.rotate(Math.atan2(ty-hY,tx-hX));g.strokeStyle='#2a2630';g.lineWidth=2.4;g.beginPath();g.moveTo(-6,-2.4);g.lineTo(L,1);g.moveTo(-6,2.4);g.lineTo(L,-1);g.stroke();g.fillStyle='#5a5664';circ(L*.34,0,1.9);g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
  else if(ftool==='blade'){weapon2(wX,wY,ang,FG.w,0,2,(P.en&&P.en[FG.w])|0);
   /* a bright line creeps along the edge as it is honed */
   const B2=[[5,57,0],[76,106,0],[32,60,24],[0,0,0],[2,31,-2],[4,65,0],[78,106,0]][FG.w];g.save();g.translate(wX,wY);g.rotate(ang);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.3;g.beginPath();g.moveTo(B2[0],B2[2]);g.lineTo(lerp(B2[0],B2[1],FG.p),B2[2]);g.stroke();halo(lerp(B2[0],B2[1],FG.p),B2[2],5+4*clamp(FG.sw/.18,0,1),'#ffffff',.9);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
@@ -8776,7 +8778,7 @@ function eOutline(sp,col){
  const m=sp.mx,h=sp.hx;m.globalCompositeOperation='copy';m.drawImage(sp.c,0,0);m.globalCompositeOperation='source-in';m.fillStyle=col;m.fillRect(0,0,w,hh);
  h.clearRect(0,0,w,hh);for(const ra of [[5.4,.3],[2.7,.9]]){h.globalAlpha=ra[1];const d=ra[0]*S;for(let i=0;i<8;i++)h.drawImage(sp.m,Math.cos(i*PI/4)*d,Math.sin(i*PI/4)*d)}
  h.globalAlpha=1;sp.hk=key;return sp.h}
-function drawE(o){
+function drawE(o){if(o.oq)return;
  if(o.inv||o.x<cam-90||o.x>cam+W+90)return;
  const sc=o.sc||1,fl=FLY[o.t],dn=o.s==='down',sy=dn?.3:(o.duck>0?.6:1),ga=g.globalAlpha;
  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(o.x,fl?G+2:o.y+2,(fl?10:15)*sc,4,0,0,TAU);g.fill();
@@ -8995,7 +8997,7 @@ function defList(def){
  const s=def.s,si=Math.min(s,21),g0=def.goal,pool=g0==='climb'?['bat','harpy','archer','spitter'].concat(si>=9?['wraith','shaman']:[]):poolFor(s);
  if(s===0)return['slime','slime','slime'];
  let n=Math.min(12,4+Math.floor(si*.45));
- if(g0==='chase'||g0==='goblin')n=Math.ceil(n*.6);else if(g0==='totems')n=Math.max(3,n-2);else if(g0==='survive')n=3;else if(g0==='climb')n=Math.min(8,3+Math.floor(si*.25));
+ if(g0==='chase'||g0==='goblin')n=Math.ceil(n*.6);else if(g0==='totems')n=Math.max(3,n-2);else if(g0==='survive')n=3;else if(g0==='climb')return ckFoes(def);
  if(def.kind==='elite')n+=2;
  const l=[];for(let i=0;i<n;i++)l.push(pool[Math.floor(rnd()*pool.length)]);
  if(g0!=='climb'&&g0!=='survive')l[0]=pool[pool.length-1];
@@ -9013,7 +9015,230 @@ const chestItem=()=>Object.keys(SH).some(k=>SAVE.shs[k])?pickItem():'sh:std';
 function mkShop(s){const ids=rollBoons(2),gear=pickItem(),c=5+Math.floor(Math.min(s,21)/4),l=[];
  const arm=Object.keys(AR).filter(k=>!SAVE.ar[k]),ak=arm[Math.floor(rnd()*arm.length)];
  if(ids[0])l.push({k:'boon',id:ids[0],cost:c});if(ak)l.push({k:'armor',id:ak,cost:AR[ak].c});if(gear)l.push({k:'gear',id:gear,cost:c+6});if(ids[1])l.push({k:'boon',id:ids[1],cost:c});return l}
+/* ---------- the climb island: a rock face that is climbed, not jumped (prefix ck) ----------
+   Everything lives in gs.ck, which setupStage makes again on every arrival: nothing of it is saved.
+   The hero: W (Space, Up) held grabs the rock and climbs, A and D move along it, S climbs down, holding still is hanging. W is never a jump here.
+   On the rock CKDR (5%) of the full stamina bar drains every second; at zero the grip fails and the hero falls with no way to catch the rock
+   again before landing. Standing on a ledge or on the ground refills stamina as everywhere. A hero knocked off (a rock) or walking off a ledge
+   catches the rock again by holding W, for CKCATCH (15%) of the bar.
+   Fall damage: CKFD of max health for every pixel of net drop beyond CKF0 (120): a drop of 370 costs a quarter, 1120 kills. Never for a Sylph,
+   never after the summit is reached. It is not changed by armour or difficulty.
+   What brings the hero down, each with a warning: rocks (a red lane and trickling dust for CKWARN s, or a loose rock that wobbles first),
+   weather (gust: pushes along the rock; rain and ice: wet holds, the drain is CKWET or CKICE times faster) and archers on the ledges
+   (an arrow or any other hit on the rock costs CKHITST of the bar). A rock does CKROCK (14) damage on every difficulty, as lightning does.
+   From the rock the hero strikes with one hand (E): CKH (60%) of the weapon's light damage, the weapon's light stamina cost; it hits foes in
+   reach, knocks rocks away and knocks arrows out of the air. A rock knocked away hurts the foes it meets. Swings from a ledge knock rocks away too.
+   Dying before the summit never ends the run: the climb starts again at the bottom (ckReset). */
+const CKDR=.05,CKCATCH=.15,CKF0=120,CKFD=1/1000,CKH=.6,CKHITST=.2,CKWARN=.9,CKWET=1.4,CKICE=1.7,CKUP=52,CKDN=90,CKSD=100,CKGUST=45,CKROCK=14;
+const CKWX={meadow:['gust','rain'],highsky:['gust'],snow:['ice','gust'],storm:['rain','gust'],night:['rain','gust']};
+const CKWXT={gust:'A gust is coming! It pushes you along the rock',rain:'Rain is coming! Wet holds drain your stamina faster',ice:'An icy squall is coming! Frozen holds drain your stamina much faster'};
+/* how hard this climb is, 0..1: the island number, the difficulty and the Peril tier */
+function ckLv(s){return clamp((Math.min(s,21)-4)/17*.55+DIFF/DMAX*.3+Math.min(TIER,4)/4*.15+(s>NS?.1:0),0,1)}
+/* the ledges: six to rest on, left and right in turn, and the summit ledge last (gs.top) */
+function ckPlats(){
+ const l=[],lv=ckLv(CUR.s),n=6;let y=G,sd=rnd()<.5?0:1;
+ for(let i=0;i<n;i++){const w=118+rnd()*40;y-=lerp(135,170,lv)+(rnd()-.5)*30;l.push(mkPlat({x:(i+sd)%2?clamp(90+rnd()*150,40,WW-40-w):clamp(470+rnd()*150,40,WW-40-w),y:Math.round(y),w}))}
+ y-=lerp(135,170,lv);l.push(mkPlat({x:280,y:Math.round(y),w:240}));
+ return l}
+/* the foes of a climb: archers on the ledges, 1 to 4 by the level, one more on an elite island (the owner named rocks, weather and arrows) */
+function ckFoes(def){const lv=ckLv(def.s),l=[];let na=1+Math.round(lv*3)+(def.kind==='elite'?1:0),nf=0;
+ for(let i=0;i<na;i++)l.push('archer');for(let i=0;i<nf;i++)l.push('bat');return l}
+function ckSpawn(){const c=gs.ck,n=PL.length-1;let k=0;c.rk=[];c.rt=3;c.wx={k:'',ph:'calm',t:lerp(9,5,c.lv)+rnd()*3,dir:1,n:0};
+ if(n<3)return;c.foes.forEach((t,i)=>{let o;if(EN[t].fly){const p=PL[2+(i%(n-2))];o=mk(t,100+rnd()*600,p.y-90-rnd()*50)}
+  else{const p=PL[1+((k++*2+1)%(n-1))];o=mk(t,p.x+p.w/2,p.y,c.kd[i]?{boss:1,child:1}:{});o.ckP=p;o.on=true}
+  o.ckI=i;elite(o,eliteChance());enemies.push(o)});   /* a foe killed in an earlier attempt comes back without loot or skill points (boss, child: as a split foe's children) */
+ /* loose rocks sit on the rock face between the ledges, never right over the start */
+ const lv=c.lv,m=2+Math.round(lv*4);
+ for(let i=0;i<m;i++){const p=PL[1+(i%(n-1))],x=clamp(p.x+p.w/2+(i%2?1:-1)*(90+rnd()*120),50,WW-50);c.rk.push({x,y:p.y-30-rnd()*50,vx:0,vy:0,r:13+rnd()*5,s:'perch',t:0,a:rnd()*6,sd:rnd()*99})}
+}
+function ckSetup(){
+ const lv=ckLv(CUR.s),tp=PL[PL.length-1];
+ gs.ck={lv,face:0,air:0,fy:G,no:0,kt:0,lie:0,big:0,man:0,at:0,did:0,sl:0,lg:0,ld:1,ph:0,shk:0,dead:0,tries:0,hp:P.hp,rk:[],rt:3,wx:null,foes:defList(CUR),kd:[],tip:0,sum:0,low:0,dn:0,
+  wk:(CKWX[CUR.th]||(CUR.s%2?['gust','rain']:['rain','gust'])).filter(k=>k!=='gust'||CUR.haz!=='lightning'),top:tp.y};   /* no gusts where lightning strikes: a bolt must stay avoidable on the rock */
+ ckSpawn()}
+/* dying on the climb: the hero lies still for a moment, then the climb starts again. Called by hurtP in place of the defeat */
+function ckDie(){const c=gs.ck;if(!c||CUR.goal!=='climb'||cleared||mode!=='play')return false;
+ if(!c.dead){c.dead=noScene()?.001:1.5;c.face=0;P.hp=1;P.hurt=9;P.act='';P.sk0='';P.blk=0;P.dash=0;sfx('ck_restart')}return true}
+function ckReset(){const c=gs.ck;c.foes.forEach((t,i)=>{if(!enemies.some(o=>o.ckI===i&&!o.dead))c.kd[i]=1});c.tries++;c.dead=0;c.go=0;c.face=0;c.air=0;c.no=0;c.kt=0;c.lie=0;c.man=0;c.at=0;c.sl=0;c.lg=0;c.shk=0;c.fy=G;
+ enemies=[];eshots=[];zones=[];knives=[];ghosts=[];pw=[];bolts=[];P.shOut=null;ckSpawn();
+ P.x=80;P.y=G;P.vy=0;P.on=true;P.f=1;P.hp=P.mh;P.st=P.ms;P.hurt=0;P.stun=0;P.ivx=0;P.swUsed=0;P.hlUsed=0;P.dg=2;P.act='';P.sk0='';P.lock=null;if(typeof bqFill==='function')bqFill();c.hp=P.hp;
+ hz.t=2.6;hz.g=0;fade=Math.max(fade,noScene()?0:.8);qfSafe();spark(P.x,P.y-30,'#7dff9b',18);
+ say('You are back at the foot of the rock, healed. The climb starts again',3.2)}
+function ckOff(kt){const c=gs.ck;c.face=0;c.air=1;c.fy=P.y;c.kt=kt||0;c.at=0;c.lg=0;P.on=false}
+/* landing after a fall of h pixels (net drop) */
+function ckLand(h){const c=gs.ck;if(h<40)return;
+ for(let i=0;i<6;i++)fx.push({x:P.x,y:P.y-2,vx:(rnd()-.5)*200,vy:-rnd()*80,l:.35,c:'#c9b79a',s:4,rd:1});
+ if(h<CKF0||P.sylph||cleared||qfSafeOn()||mode!=='play')return;
+ const x=Math.max(1,Math.round(P.mh*(h-CKF0)*CKFD));c.big=h>=300?1:0;c.lie=c.big?.95:.42;c.lt=c.lie;P.act='';P.blk=0;
+ P.hp-=x;ST.taken+=x;SS.taken+=x;P.lh=0;hurtV=.35;shake=Math.max(shake,c.big?12:6);P.hurt=Math.max(P.hurt,c.lie+.3);
+ pops.push({x:P.x,y:P.y-70,t:'-'+x,l:.9,c:'#ff8a9a'});impact(P.x,P.y-10,'#ff4d6d',c.big);debris(P.x,P.y,th.dirt[0],c.big?10:4);sfx(c.big?'ck_fall_land':'ck_fall_roll');
+ if(P.hp<=0&&!lastStand()){P.hp=0;if(!ckDie())mode='lose'}}
+/* the one-handed strike from the rock: foes in reach on the side the hero faces, rocks all around */
+function ckHit(){const c=gs.ck,d=WP[P.w].L.d*CKH*(fists()?.5:1),hx=P.x+P.f*26,hy=P.y-40;let n=0;
+ foes().forEach(o=>{if(Math.abs(o.x-hx)<58+((o.sc||1)>1?14:0)&&Math.abs(cy(o)-hy)<64&&hurtFoe(o,d,'L'))n++});
+ n+=ckSwat(P.x,hy,66,P.f);if(!n)sfx('ck_swipe_miss',{v:.5})}
+/* rocks within R of a point are knocked away to the side dir */
+function ckSwat(x,y,R,dir){const c=gs.ck;let n=0;
+ for(const r of c.rk)if(r.s!=='fly'&&!r.gone&&Math.hypot(r.x-x,r.y-y)<R+r.r){r.s='fly';r.vx=(Math.abs(r.x-x)>12?sgn(r.x-x):dir)*(250+rnd()*90);r.vy=-170-rnd()*60;n++;
+  impact(r.x,r.y,'#ffe9c0',0);spark(r.x,r.y,'#d8c4a0',6);sfx('ck_rock_swat',{x:r.x});pops.push({x:r.x,y:r.y-16,t:'Knocked away',l:.6,c:'#e8d8b8'})}
+ return n}
+function ckBreak(r,loud){r.gone=1;debris(r.x,r.y,'#8a7a68',5);for(let i=0;i<5;i++)fx.push({x:r.x,y:r.y,vx:(rnd()-.5)*180,vy:-rnd()*120,l:.4,c:'#b8a890',s:3,rd:1});if(loud)sfx('ck_rock_break',{x:r.x,v:.7})}
+/* the hero on the rock face. upP calls this first on every island; true = the hero was handled here */
+const CKBOLT=1.6;   /* on a climb island the lightning hazard waits this much longer between strikes */
+function ckUp(dt){
+ const c=gs.ck;if(!c||CUR.goal!=='climb')return false;
+ if(c.dead>0||c.lie>0||c.man>0){   /* lying after a fall, waiting for the restart, or pulling up onto a ledge: no control */
+  if(c.dead>0&&!P.on){land(P,dt,false);return true}   /* the body falls to the ledge or the ground below */
+  if(c.lie>0){c.lie-=dt;if(!c.big)P.x=clamp(P.x+P.f*130*dt,30,WW-30)}
+  if(c.man>0){c.man-=dt;if(c.man<=0)c.shk=P.st<P.ms*.7?1.3:0}
+  P.mv=false;P.blk=0;P.vy=0;P.st=Math.min(P.ms,P.st+P.sr*dt);for(const k of['w','s','e','r','g','q','x','c'])D[k]=0;return true}
+ if(c.kt>0)c.kt-=dt;if(c.sl>0)c.sl-=dt;if(c.sum>0)c.sum-=dt;if(cleared&&(c.rk.length||c.wx)){c.rk=[];c.wx=null}   /* a won climb (also one continued from a save) has no rocks and no weather */if(c.shk>0){c.shk-=dt;if(P.mv||P.act||P.blk||!P.on)c.shk=0}
+ const free=!(P.stun>0)&&!P.sk0&&!P.act&&P.dash<=0&&!P.hnCh;
+ if(!c.face){
+  if(P.on){if(c.air){c.air=0;ckLand(P.y-c.fy);if(c.lie>0||c.dead>0)return true}c.fy=P.y;c.no=0}else if(!c.air){c.air=1}
+  const top=Math.abs(P.y-c.top)<3&&P.on;if(!K.w)c.hold=0;   /* after a pull-up W must be let go once before it grabs the rock again: a ledge is a stop */
+  if(free&&!P.blk&&K.w&&!c.hold&&!top&&P.st>0){
+   if(P.on){c.face=1;c.go=1;P.on=false;P.y-=2;sfx('ck_grab')}
+   else if(!c.no&&c.kt<=0&&P.vy>=0&&P.st>=P.ms*CKCATCH&&P.y<G-20&&P.y>c.top+4){c.face=1;c.go=1;P.st-=P.ms*CKCATCH;c.sl=.35;shake=Math.max(shake,4);spark(P.x,P.y-56,'#e8d8b8',6);sfx('ck_catch')}}
+  else if(free&&P.on&&D.s>0&&P.y<G-4&&!top){tap('s');c.face=1;c.go=1;P.on=false;P.y+=3;c.dn=.25;sfx('ck_grab',{p:.9})}
+  D.w=0;   /* never a jump on the climb */
+  if(!c.face)return false}
+ /* on the rock */
+ P.on=false;P.vy=0;P.mv=false;P.blk=0;P.lock=null;P.jc=1;P.ivx=0;c.air=0;c.fy=P.y;P.hnQt=1;if(c.dn>0)c.dn-=dt;
+ if(P.hp<c.hp-.01&&P.hurt>0){P.st=Math.max(0,P.st-P.ms*CKHITST);c.sl=.5;sfx('ck_slip');pops.push({x:P.x,y:P.y-76,t:'Grip shaken',l:.7,c:'#ffd24a'})}
+ const wx=c.wx,on=wx&&wx.ph==='on',wet=on&&wx.k!=='gust',stn=P.stun>0;
+ let ux=stn?0:(K.d?1:0)-(K.a?1:0),uy=stn?0:(K.s?1:0)-(K.w?1:0);const py=P.y,sp=wet?.85:1;
+ if(c.lg>0){c.lg-=dt;P.x+=c.ld*400*dt;ux=0;uy=0}
+ else if(!stn&&D.c>0&&ux&&P.dcd<=0&&c.at<=0){if(P.st>=P.dcost){tap('c');P.st-=P.dcost;P.dcd=P.dcdM;c.lg=.17;c.ld=ux;P.f=ux;sfx('ck_lunge');for(let i=0;i<5;i++)fx.push({x:P.x,y:P.y-30-rnd()*20,vx:-ux*80,vy:20+rnd()*40,l:.3,c:'#c9b79a',s:3,rd:1})}else sw1NoSt('c')}
+ if(c.at>0){ux*=.4;uy*=.4}
+ P.x+=ux*CKSD*sp*dt;P.y+=uy*(uy<0?CKUP:CKDN)*sp*dt;if(ux)P.f=ux;sgFace(true);
+ if(on&&wx.k==='gust')P.x+=wx.dir*CKGUST*dt;
+ P.x=clamp(P.x,30,WW-30);if(P.y<c.top)P.y=c.top;
+ const mvd=Math.abs(ux)*CKSD*dt+Math.abs(P.y-py);if(mvd>0){const p0=Math.floor(c.ph/PI);c.ph+=mvd/13;if(Math.floor(c.ph/PI)>p0){sfx('ck_hold',{v:.35,p:.9+rnd()*.2});if(rnd()<.6)fx.push({x:P.x+P.f*6,y:P.y-58,vx:(rnd()-.5)*30,vy:30+rnd()*40,l:.4,c:'#b8a890',s:2.5,rd:1})}}
+ /* the one-handed strike; every other attack needs both hands */
+ if(c.at>0){c.at+=dt;if(!c.did&&c.at>=.11){c.did=1;ckHit()}
+  /* the swing also knocks arrows out of the air */
+  if(c.at>.04&&c.at<.32&&eshots.some(a=>a.kind==='arrow'&&Math.hypot(a.x-P.x,a.y-(P.y-34))<64))eshots=eshots.filter(a=>{if(a.kind!=='arrow'||Math.hypot(a.x-P.x,a.y-(P.y-34))>=64)return true;spark(a.x,a.y,'#ffe9c0',6);impact(a.x,a.y,'#ffe9c0',0);sfx('ck_arrow_swat',{x:a.x});pops.push({x:a.x,y:a.y-14,t:'Deflected',l:.6,c:'#e8d8b8'});return false});
+  if(c.at>=.36)c.at=0}
+ else if(!stn&&D.e>0){const w=WP[P.w];if(P.st>=w.L.s){tap('e');P.st-=w.L.s;c.at=.001;c.did=0;sfx('ck_swipe')}else sw1NoSt('e')}
+ for(const k of['r','g','q','x'])if(D[k]>0){D[k]=0;if(!(c.deny>T)){c.deny=T+1.5;sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-80,t:'One hand is on the rock: only '+sgKey('e')+' strikes',l:1.2,c:'#ffd24a'})}}
+ D.w=0;if(D.s>0)D.s=0;
+ /* the ground, and the ledges: reaching one from below is a pull-up, from above a step down */
+ if(P.y>=G){P.y=G;c.face=0;P.on=true;c.fy=G;return true}
+ if(!(c.dn>0))for(const p of PL)if(!p.dead&&P.x>p.x-6&&P.x<p.x+p.w+6&&((py>p.y&&P.y<=p.y)||(py<p.y&&P.y>=p.y)||(P.y<=c.top&&p.y===c.top))){
+  const up=py>=p.y;P.y=p.y;P.on=true;c.face=0;c.fy=p.y;c.at=0;if(up){c.man=.34;c.hold=1;sfx('ck_mantle')}else c.shk=P.st<P.ms*.7?1.3:0;return true}
+ /* the grip: stamina drains, faster on wet or frozen holds */
+ P.st-=P.ms*CKDR*(wet?(wx.k==='ice'?CKICE:CKWET):1)*dt;
+ if(P.st<P.ms*.25&&!c.low){c.low=1;sfx('ck_low');hintOnce('cklow','Your grip is failing! Reach a ledge to rest')}else if(P.st>P.ms*.4)c.low=0;
+ if(P.st<=0){P.st=0;ckOff(0);c.no=1;sfx('ck_grip_fail');pops.push({x:P.x,y:P.y-76,t:'Grip lost!',l:1,c:'#ff8a9a'})}
+ if(P.lh>2.5&&P.hp<P.mh)P.hp=Math.min(P.mh,P.hp+P.rg*dt);
+ return true}
+/* rocks, weather and the archers' manners; then the summit check. goalStep calls this while the climb is not won */
+function ckGoal(dt){
+ const c=gs.ck;if(!c)return!!gs.top&&P.on&&Math.abs(P.y-gs.top.y)<3&&(poofAll(),true);
+ if(c.dead>0){c.dead-=dt;if(c.dead<=0)ckReset();c.hp=P.hp;return false}
+ if(!c.tip&&!qfSafeOn()){c.tip=1;say('Hold '+sgKey('w')+' to climb the rock. Hanging on drains your stamina: rest on the ledges',4.6)}
+ const lv=c.lv,up=c.go&&P.y<G-60;   /* rocks and weather only come once the hero has taken hold of the rock and is off the ground */
+ /* archers stay on their ledge and only draw when the hero is near their height */
+ for(const o of enemies)if(o.ckP&&!o.dead){const p=o.ckP;if(o.on||Math.abs(o.y-p.y)<4)o.x=clamp(o.x,p.x+12,p.x+p.w-12);if(o.s==='idle'&&Math.abs(o.y-P.y)>260&&o.tm<.6)o.tm=.6}
+ /* rocks */
+ const act=P.act&&P.did&&P.e<WP[P.w][P.act].h+.12;if(act)ckSwat(P.x+P.f*30,P.y-36,46,P.f);
+ if(up){c.rt-=dt;if(c.rt<=0){c.rt=lerp(4.4,2,lv)*(.8+rnd()*.4);const x=clamp(rnd()<.55?P.x:P.x+(rnd()-.5)*220,40,WW-40);
+   if(c.rk.filter(r=>!r.gone&&(r.s==='warn'||r.s==='fall')&&Math.abs(r.x-x)<130).length===0&&c.rk.filter(r=>!r.gone&&r.s==='fall'||r.s==='warn').length<(lv>.5?2:1)){
+    c.rk.push({x,y:Math.max(c.top-120,P.y-330),vx:0,vy:0,r:13+rnd()*5,s:'warn',t:CKWARN,a:rnd()*6,sd:rnd()*99,sky:1});sfx('ck_rock_warn',{x})}}}
+ const vm=lerp(240,360,lv);
+ for(const r of c.rk){if(r.gone)continue;
+  if(r.s==='perch'){if(c.go&&Math.abs(P.x-r.x)<64&&P.y-60>r.y-10&&P.y-r.y<200){r.s='warn';r.t=CKWARN;sfx('ck_rock_loose',{x:r.x})}}
+  else if(r.s==='warn'){r.t-=dt;if(rnd()<dt*26)fx.push({x:r.x+(rnd()-.5)*r.r*2,y:r.sky?Math.max(r.y,camY+4):r.y+r.r,vx:(rnd()-.5)*20,vy:120+rnd()*120,l:.5,c:'#cbb89a',s:2+rnd()*2,rd:1});if(r.t<=0){r.s='fall';r.vy=70;sfx('ck_rock_fall',{x:r.x})}}
+  else if(r.s==='fall'){r.vy=Math.min(vm,r.vy+800*dt);r.y+=r.vy*dt;r.a+=dt*7;
+   if(Math.abs(r.x-P.x)<r.r+11&&r.y>P.y-60-r.r&&r.y<P.y+r.r&&!c.lie){
+    if(!(P.hurt>0)&&!qfSafeOn()){const h0=P.hp,f=c.face;hurtP(CKROCK/DIFM[DIFF]);if(P.hp<h0){ckBreak(r,0);sfx('ck_rock_hit',{x:P.x});c.hp=P.hp;if(f&&!c.dead){ckOff(.45);P.vy=60;c.sl=.6;pops.push({x:P.x,y:P.y-76,t:'Knocked off!',l:.9,c:'#ff8a9a'})}}}}
+   if(!r.gone&&r.y>G-r.r)ckBreak(r,Math.abs(r.y-P.y)<420)}
+  else{r.vy+=900*dt;r.x+=r.vx*dt;r.y+=r.vy*dt;r.a+=dt*14;
+   for(const o of foes())if(!r.gone&&Math.abs(o.x-r.x)<r.r+18*(o.sc||1)&&Math.abs(cy(o)-r.y)<r.r+26){hurtFoe(o,20,'X');ckBreak(r,1)}
+   if(!r.gone&&(r.x<-20||r.x>WW+20||r.y>G-r.r)){if(r.y>G-r.r-2)ckBreak(r,0);r.gone=1}}}
+ if(c.rk.length>40||c.rk.some(r=>r.gone))c.rk=c.rk.filter(r=>!r.gone);
+ /* weather: calm, a warning, then the gust or the squall */
+ const wx=c.wx;if(wx){wx.t-=dt;
+  if(wx.ph==='calm'){if(wx.t<=0&&up){wx.k=c.wk[wx.n++%c.wk.length];wx.ph='warn';wx.t=1.5;wx.dir=rnd()<.5?-1:1;sfx('ck_wx_warn');hintOnce('ckwx'+wx.k,CKWXT[wx.k])}}
+  else if(wx.ph==='warn'){if(wx.t<=0){wx.ph='on';wx.t=wx.k==='gust'?2.4:wx.k==='ice'?3.4:4;sfx('ck_'+wx.k)}}
+  else if(wx.t<=0){wx.ph='calm';wx.t=lerp(11,6,lv)+rnd()*3}}
+ c.hp=P.hp;
+ const done=!!gs.top&&P.on&&Math.abs(P.y-gs.top.y)<3;
+ if(done){poofAll();c.rk.forEach(r=>ckBreak(r,0));c.rk=[];c.wx=null;c.sum=2.6;c.shk=0;sfx('ck_summit')}
+ return done}
+/* the hero's poses on the climb (drawP takes them as it takes a scene's pose) */
+function ckPose(){
+ const c=gs.ck;if(!c||CUR.goal!=='climb'||cut||SCN||FG||mode!=='play')return null;
+ if(c.dead>0)return{rot:PI/2,y:-4,piv:14,legs:[.2,.3,-.3,.5],hand:[16,-30],back:[-14,-34],nw:1,shut:1,nb:1};
+ if(c.lie>0){const u=1-c.lie/c.lt;
+  if(c.big){const e=clamp((u-.72)/.28,0,1);return{rot:lerp(PI/2,0,ease(e)),y:lerp(-4,0,e),piv:14,legs:e>0?[-1.2*(1-e),1.5*(1-e),.5*(1-e),2.2*(1-e)]:[.25,.2,-.35,.6],hand:[lerp(18,6,e),lerp(-28,-26,e)],back:[-14,-32],nw:1,shut:u<.6?1:0,nb:1}}
+  return{rot:u*TAU,piv:20,sx:1,sy:.82,legs:[-1.3,1.9,-1.1,2],hand:[8,-24],back:[2,-22],nw:1,nb:1,air:1}}
+ if(c.man>0){const u=1-c.man/.34,e=ease(u);   /* hanging from the edge, then up and over on one knee */
+  return{y:lerp(40,0,e),hand:[9,lerp(-78,-34,e)],back:[3,lerp(-76,-30,e)],legs:u<.55?[.15,.3+Math.sin(u*20)*.3,-.2,.5]:[-1.2*(1-e)*2.2,1.5*(1-e)*2.2,.4*(1-e),1.8*(1-e)],lean:.22*(1-e),nw:1,nb:1,air:u<.55?1:0}}
+ if(c.face){const low=P.st<P.ms*.25||c.sl>0,s=Math.sin(c.ph),k=Math.cos(c.ph),hang=Math.sin(T*1.7);
+  const z={x:s*1.6+hang*.8,air:1,nb:1,nw:1,lean:-.04+hang*.015,hand:[10,-64-s*9],back:[5,-60+s*9],legs:[-.95-s*.45,1.5+s*.5,-.35+s*.45,1.0-s*.5]};
+  if(c.rk.some(r=>!r.gone&&r.s!=='perch'&&r.s!=='fly'&&r.y<P.y-50&&Math.abs(r.x-P.x)<90))z.lean=-.16;   /* looking up at a rock */
+  if(c.lg>0){z.rot=-.3;z.piv=50;z.legs=[.5,.3,.8,.5];z.hand=[16,-60];z.back=[-2,-66]}
+  if(low){const q=Math.sin(T*19),q2=Math.cos(T*23);z.hand=[11,-66];z.back=[-11+q2*3,-24+q*5];z.lean=.1;z.legs=[-.5+q*.55,1.1+q2*.5,.1-q*.55,.9-q2*.5];z.x+=q*1.2;z.y=4+q2}   /* one hand loose, the legs scrabbling */
+  if(c.at>0){const u=clamp(c.at/.3,0,1);z.nw=0;delete z.hand;z.ang=lerp(-2.3,.9,eOut(u));z.off=6*Math.sin(u*PI);z.lean=.1*u}
+  return z}
+ if(!P.on&&(c.air||c.kt>0)&&!P.act&&!P.sk0&&P.dash<=0&&P.y-c.fy>14){const q=Math.sin(T*17),q2=Math.cos(T*13),sp=c.no?-.55:c.kt>0?-.9+c.kt:-.3;   /* falling: on the back, arms and legs flailing */
+  return{rot:sp+q*.08,piv:34,air:1,nb:1,nw:1,hand:[9+q2*5,-60+q*9],back:[-9-q*5,-62+q2*9],legs:[-.6+q*.6,.8+q2*.5,.3-q*.6,.9-q2*.5]}}
+ if(c.shk>0&&P.on&&!P.mv&&!P.act&&!P.sk0&&!P.blk){const q=Math.sin(T*26),q2=Math.cos(T*31);   /* shaking out the arms on a ledge */
+  return{lean:.24,hand:[13+q*5,-17+q2*6],back:[-12+q2*5,-15+q*6],legs:[-.3,.5,.25,.5],nw:1,sy:.95+.03*Math.sin(T*6)}}
+ if(c.sum>0&&P.on&&!P.mv&&!P.act&&!P.sk0&&!P.blk){const e=eOut(clamp((2.6-c.sum)/.35,0,1));   /* on the summit: the weapon raised to the beacon */
+  return{ang:lerp(-.3,-1.57,e),hand:[lerp(4,7,e),lerp(-30,-50,e)],back:[-7,-24],legs:[-.25,.1,.3,.15],lean:-.06*e,sy:1+.03*e}}
+ return null}
+/* the rock face: one tile painted once and copied down the island, and the crest at the summit */
+let ckCv=null;   /* the two pictures of the rock face (kept outside gs so that the old ones can give their memory back) */
+function ckTile(){if(ckCv){kbFree(ckCv.a);kbFree(ckCv.b);ckCv=null}const A=mkCv(WW,300,1),B2=mkCv(WW,70),b0=mix(th.dirt[1],th.mt[1],.42),hi=mix(b0,'#ffffff',.16),lo=mix(b0,'#000000',.3),dk=mix(b0,'#000000',.5);
+ const R=(i,k)=>hsh(i,k+7.3);
+ const face=(h,cap)=>{g.fillStyle=b0;g.fillRect(0,cap?24:0,WW,h);
+  if(cap){g.beginPath();g.moveTo(0,70);for(let i=0;i<=20;i++)g.lineTo(i*40,i>=7&&i<=13?26:30+R(i,1)*20-(i%2)*6);g.lineTo(WW,70);g.closePath();g.fill();return}
+  /* slabs: big soft facets, then cracks, then small holds with a lit top and a shadow under them */
+  for(let i=0;i<26;i++){const x=R(i,2)*WW,y=R(i,3)*h,w=70+R(i,4)*150,hh=26+R(i,5)*60;g.fillStyle=i%3?'rgba(0,0,0,.07)':'rgba(255,255,255,.05)';for(const dy of[-h,0,h]){g.beginPath();g.moveTo(x,y+dy);g.lineTo(x+w*.6,y+dy-hh*.3);g.lineTo(x+w,y+dy+hh*.2);g.lineTo(x+w*.7,y+dy+hh);g.lineTo(x+w*.1,y+dy+hh*.8);g.closePath();g.fill()}}
+  g.strokeStyle=dk;g.lineCap='round';
+  for(let i=0;i<34;i++){let x=R(i,6)*WW,y=R(i,7)*h;g.globalAlpha=.25+R(i,8)*.3;g.lineWidth=1+R(i,9)*1.6;for(const dy of[-h,0,h]){let a=x,b=y+dy;g.beginPath();g.moveTo(a,b);for(let j=0;j<4;j++){a+=(R(i*5+j,10)-.5)*46;b+=10+R(i*5+j,11)*22;g.lineTo(a,b)}g.stroke()}}
+  g.globalAlpha=1;
+  for(let i=0;i<70;i++){const x=20+R(i,12)*(WW-40),y=R(i,13)*h,w=9+R(i,14)*12;for(const dy of[-h,0,h]){g.fillStyle=lo;g.fillRect(x-w/2,y+dy+1.5,w,3.2);g.fillStyle=hi;g.fillRect(x-w/2,y+dy-1.5,w,3)}}
+  g.fillStyle=lg(0,0,WW,0,'rgba(0,0,0,.34)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,.34)');g.fillRect(0,0,WW,h)};
+ onto(A[1],()=>face(300,0));onto(B2[1],()=>face(46,1));
+ ckCv={a:A[0],b:B2[0],k:groundCv,s:S,th}}
+function ckWall(){
+ const c=gs.ck;if(!c||CUR.goal!=='climb')return;
+ if(!ckCv||ckCv.k!==groundCv||ckCv.s!==S||ckCv.th!==th||ckCv.a.width<2)ckTile();
+ const top=c.top-8,y0=Math.max(top,camY-4),y1=Math.min(G,camY+H+4);if(y1<=y0)return;
+ g.save();g.beginPath();g.rect(0,y0,WW,y1-y0);g.clip();
+ for(let y=G-300*Math.ceil((G-y0)/300);y<y1;y+=300)blit(ckCv.a,0,y);
+ g.restore();
+ if(top-62<camY+H&&top>camY-8)blit(ckCv.b,0,top-69)}
+/* rocks, their warnings, the weather and the grip meter by the hero */
+function ckDraw(){
+ const c=gs.ck;if(!c||CUR.goal!=='climb')return;
+ for(const r of c.rk){if(r.gone||r.y>camY+H+40)continue;
+  if(r.s==='warn'||(r.s==='fall'&&r.sky)){const a=r.s==='warn'?.5+.5*Math.sin(T*22):1,yt=Math.max(r.y,camY);   /* the lane the rock comes down, and a mark at the top of the view */
+   if(r.y<P.y){g.fillStyle='rgba(255,60,60,'+(.07+.05*a).toFixed(3)+')';g.fillRect(r.x-r.r,yt,r.r*2,Math.min(camY+H,G)-yt)}
+   if(r.y<camY+10){g.fillStyle='rgba(255,70,70,'+(.6+.4*a).toFixed(2)+')';g.beginPath();g.moveTo(r.x-10,camY+6);g.lineTo(r.x+10,camY+6);g.lineTo(r.x,camY+22);g.closePath();g.fill();g.strokeStyle='#2a0808';g.lineWidth=1.4;g.stroke()}}
+  if(r.y<camY-30)continue;
+  const wob=r.s==='warn'&&!r.sky?Math.sin(T*40)*2.2:0;g.save();g.translate(r.x+wob,r.y);g.rotate(r.a+(wob?wob*.05:0));
+  g.fillStyle='#6f6258';g.beginPath();for(let i=0;i<7;i++){const an=i/7*TAU,q=r.r*(.78+hsh(i,r.sd)*.3);i?g.lineTo(Math.cos(an)*q,Math.sin(an)*q):g.moveTo(Math.cos(an)*q,Math.sin(an)*q)}g.closePath();g.fill();g.strokeStyle='#2c2420';g.lineWidth=1.6;g.stroke();
+  g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.arc(-r.r*.25,-r.r*.3,r.r*.38,0,TAU);g.fill();g.restore();
+  if(r.s==='warn'&&!r.sky){g.strokeStyle='#ff4646';g.lineWidth=2;g.globalAlpha=.5+.5*Math.sin(T*22);circ(r.x,r.y,r.r+5);g.stroke();g.globalAlpha=1}}
+ /* weather: streaks in one path */
+ const wx=c.wx;if(wx&&wx.ph!=='calm'){const a=wx.ph==='warn'?.35*(1-wx.t/1.5):.75,gu=wx.k==='gust',n=gu?16:wx.k==='ice'?30:38;
+  g.strokeStyle=gu?'rgba(255,255,255,'+(a*.7).toFixed(2)+')':wx.k==='ice'?'rgba(215,240,255,'+a.toFixed(2)+')':'rgba(150,190,235,'+(a*.8).toFixed(2)+')';g.lineWidth=gu?1.6:wx.k==='ice'?2:1.2;g.beginPath();
+  for(let i=0;i<n;i++){const u=hsh(i,3.1),v=hsh(i,8.7);
+   if(gu){const x=(((u*W+T*(wx.ph==='on'?520:200)*wx.dir*(.7+v*.6))%W)+W)%W,y=camY+v*H;g.moveTo(x,y);g.lineTo(x-wx.dir*(30+u*40),y+Math.sin(T*3+i)*2)}
+   else{const y=camY+((v*H+T*(wx.k==='ice'?330:560)*(.8+u*.4))%H),x=u*W+(wx.k==='ice'?Math.sin(T*4+i)*8:0);g.moveTo(x,y);g.lineTo(x-(wx.k==='ice'?2:3),y+(wx.k==='ice'?4:13))}}
+  g.stroke();
+  if(wx.ph==='on'&&!gu){g.fillStyle=wx.k==='ice'?'rgba(200,235,255,.07)':'rgba(60,90,140,.08)';g.fillRect(0,camY,W,H)}}
+ /* the grip meter: stamina beside the climber, since the bar decides the climb */
+ if(c.face&&mode==='play'){const u=clamp(P.st/P.ms,0,1),x=P.x-P.f*26,y=P.y-66,low=u<.25;
+  g.fillStyle='rgba(8,4,16,.75)';rr(x-3.5,y-1,7,36,3.5);g.fill();
+  if(!low||Math.floor(T*8)%2){g.fillStyle=low?'#ff5a5a':u<.5?'#ffd24a':'#7dff9b';rr(x-2.5,y+34*(1-u),5,Math.max(2,34*u),2.5);g.fill()}}}
 function towerPlats(){
+ if(CUR.goal==='climb')return ckPlats();
  const l=[],n=11;let x=140+rnd()*80;
  for(let i=0;i<n;i++){const last=i===n-1,w=last?240:112+rnd()*36;x=last?280:clamp(x+(i%2?1:-1)*(180+rnd()*120),40,WW-40-w);
   const p=mkPlat({x,y:G-80-i*78,w});
@@ -9033,9 +9258,9 @@ function setupStage(s,def){
  if(k>0){if(k>(SAVE.best|0)){SAVE.best=k;save()}if(k>=5)unlockRace('wolfkin')}
  th=TH[CUR.th]||TH.meadow;FG=null;
  if(g0==='boss'){WW=800;PL=BASE[0].map(mkPlat);const hp=Math.round(3100*HPMUL);B={x:620,y:G-34,base:G-34,hp,mh:hp,ph:1,s:'intro',t:1.8,f:-1,guard:0,sb:0,combo:0,kind:'',stuck:0,sc:1,last:''}}
- else if(g0==='mini'){WW=1000;PL=ARENA.map(mkPlat);enemies.push(mk(CUR.mini,WW-230,G,{tm:1.6}))}
+ else if(g0==='oq')oqSetup(s);else if(g0==='mini'){WW=1000;PL=ARENA.map(mkPlat);enemies.push(mk(CUR.mini,WW-230,G,{tm:1.6}))}
  else if(g0==='climb'){WW=800;PL=towerPlats();const tp=PL[PL.length-1];gs.top={x:tp.x+tp.w/2,y:tp.y,x1:tp.x+tp.w};
-  defList(CUR).forEach((t,i)=>{const p=PL[1+((i*2+1)%(PL.length-2))],o=EN[t].fly?mk(t,100+rnd()*600,p.y-90-rnd()*60):mk(t,p.x+p.w/2,p.y);elite(o,eliteChance());enemies.push(o)});
+  ckSetup();
   chests.push({x:tp.x+70,y:tp.y,vy:0,open:0,item:chestItem()})}
  else{WW=(g0==='survive'||g0==='rest')?1000:1600;PL=(WW===1000?ARENA:LAY[(s*5)%LAY.length]).map(mkPlat);if(s>=3&&g0!=='rest')specialPlats(s);
   if(g0==='rest')CUR.shop=CUR.shop||mkShop(s);
@@ -9046,7 +9271,7 @@ function setupStage(s,def){
    placeSnipers();
    if(g0==='goblin')enemies.push(mk('tgob',WW*.6,G,{esc:34}));
    if(CUR.chest)spawnChest()}}
- if(CUR.forge&&g0!=='boss'&&g0!=='mini'&&g0!=='climb'&&g0!=='chase')gs.fx=g0==='rest'?WW/2+200:WW-340;else CUR.forge=false;
+ if(CUR.forge&&g0!=='boss'&&g0!=='mini'&&g0!=='climb'&&g0!=='chase')gs.fx=g0==='rest'?WW/2+200:WW-340;else CUR.forge=false;hnLedge();
  /* a timed mid-island event on 40% of the islands that have no hazard (water does not count) (never on a chase, climb, rest stop, mini boss or the castle). Rolled on arrival, so a continued island may roll again */
  gs.ev=null;if(s>=2&&(!CUR.haz||CUR.haz==='flood')&&['clear','survive','totems','goblin'].includes(g0)&&rnd()<.4){const ks=['gust','bolts'].concat(PL.length>=2?['ledges']:[]);gs.ev={k:ks[Math.floor(rnd()*ks.length)],t:9,ph:0,on:0,dir:1,w:0,list:null}}
  lagHp=1;dirty=true;initAmb();startCut('arrive')}
@@ -9080,7 +9305,7 @@ function totemClock(dt){
  gs.tw=gs.tw0;gs.late=1;sfx('sw5_totem_call');for(const e of enemies)if(e.t==='totem'&&!e.dead){ring(e.x,e.y-40,80,'#c58bff');spark(e.x,e.y-50,'#c58bff',12)}
  if(enemies.filter(e=>!e.dead&&e.t!=='totem').length<8)edgeWave(2+(CUR.s>10?1:0),'#c58bff');
  say('Too slow! The totems called reinforcements',2.6)}
-function goalStep(dt){
+function goalStep(dt){if(CUR.goal==='oq')return oqGoal(dt);
  NTOT=0;for(const e of enemies)if(e.t==='totem'&&!e.dead)NTOT++;
  if(CUR.goal==='chase'&&GX0>0)for(const o of chests.concat(mats,drops,cleared?[P]:[]))if(o.y>H+40){o.x=Math.min(WW-150,GX0+170);o.y=G-150;o.vy=0;o.on=false}   /* a chest, iron, wood or a dagger that falls where the island crumbled (and you, once it is won) comes back on solid ground ahead of the edge */
  if(B||cleared)return;
@@ -9098,7 +9323,7 @@ function goalStep(dt){
    if(P.y>H+40){P.hp-=22*P.red;ST.taken+=22*P.red;SS.taken+=22*P.red;hurtV=.4;sfx('hero_hurt',{v:.85});if(P.hp<=0&&!lastStand()){P.hp=0;mode='lose';return}
     P.x=Math.min(WW-60,GX0+170);P.y=G-150;P.vy=0;P.hurt=1.4;P.ivx=0;spark(P.x,P.y,'#ffffff',16);say('You fell! Keep running',2)}}
   if(P.x>WW-150){done=true;poofAll()}}
- else if(g0==='climb')done=!!gs.top&&P.on&&Math.abs(P.y-gs.top.y)<3,done&&poofAll();
+ else if(g0==='climb')done=ckGoal(dt);
  else done=!enemies.some(e=>!e.dead);
  if(done)clearStage()}
 function exitStep(){
@@ -9123,11 +9348,11 @@ function evStep(dt){
   if(e.t<=0){e.t=11;const xs=[clamp(P.x,30,WW-30)];let n=0;while(xs.length<4&&n++<60){const x=60+rnd()*(WW-120);if(xs.every(q=>Math.abs(q-x)>110))xs.push(x)}
    for(const x of xs)zones.push({bolt:1,x,r:44,t:1.05,m:1.05,d:12/DIFM[DIFF]});sfx('thunder_warn',{x:xs[0]});hintOnce('ev','Lightning! Step out of the marked spots')}}
  else if(e.k==='ledges'){
-  if(e.ph===0&&e.t<=0){e.ph=1;e.w=1.5;e.list=PL.filter(p=>!p.dead&&!p.sn);for(const p of e.list)p.warn=1.5;sfx('ledge_warn');hintOnce('ev','The ledges are crumbling! They come back after a few seconds')}
+  if(e.ph===0&&e.t<=0){e.ph=1;e.w=1.5;e.list=PL.filter(p=>!p.dead&&!p.sn&&!p.hnF);for(const p of e.list)p.warn=1.5;sfx('ledge_warn');hintOnce('ev','The ledges are crumbling! They come back after a few seconds')}
   else if(e.ph===1){e.w-=dt;if(e.w<=0){sfx('ledge_crumble');sw5BP=sw5F;for(const p of e.list)if(!p.dead){p.ct=0;breakPlat(p,4)}e.ph=0;e.t=13-1.5;e.list=null}}}}   /* 13 s from one crumble to the next, the 1.5 s glow included */
 function hazStep(dt){
  const h=CUR.haz;if(h==='flood')wtStep(dt);if(!h||cleared)return;
- if(h==='lightning'){hz.t-=dt;if(hz.t<=0){hz.t=2.4+rnd()*1.8;zones.push({bolt:1,x:clamp(rnd()<.45?P.x:P.x+(rnd()-.5)*420,30,WW-30),r:44,t:1.05,m:1.05,d:12/DIFM[DIFF]});sfx('thunder_warn',{x:zones[zones.length-1].x})}}
+ if(h==='lightning'){hz.t-=dt;if(hz.t<=0){hz.t=(2.4+rnd()*1.8)*(CUR.goal==='climb'?CKBOLT:1);zones.push({bolt:1,x:clamp(rnd()<.45?P.x:P.x+(rnd()-.5)*420,30,WW-30),r:44,t:1.05,m:1.05,d:12/DIFM[DIFF]});sfx('thunder_warn',{x:zones[zones.length-1].x})}}
  else if(h==='wind'){hz.t-=dt;if(hz.t<=0){if(hz.g>0){hz.g=0;hz.t=3.4+rnd()*2}else{hz.g=1;hz.dir=rnd()<.5?-1:1;hz.t=2.6;sfx('wind_gust',{x:P.x-hz.dir*300,v:.8});hintOnce('wind','A gust! It pushes you while you are in the air')}}}}
 /* ---------- water: flooded islands (the 'flood' hazard) ----------
    The sea floor is the ground. The surface (wtLv) lies 70 above it, so a hero standing on the ground is fully under water while the low ledges (y 285-290) stay dry.
@@ -9144,13 +9369,13 @@ HAZ.lagoon='flood';HZN.flood='The ground lies under water, so hold W to swim up 
 AMB.wtSpray={n:34,vx:[-16,-6],vy:[-8,4],c:'#effcff',s:[1,2],a:.45};
 const wtArmTx='Under water, wearing any armor piece makes you a further 15% slower.';
 /* the surface y on this island, or null when it has no water (the Admin tab or an old save may build odd islands: only the four fighting goals flood) */
-const wtY=()=>CUR.haz==='flood'&&wtGoals.includes(CUR.goal)&&mode!=='title'?wtLv:null;
+const wtY=()=>oqIn()?OQ_LV:CUR.haz==='flood'&&wtGoals.includes(CUR.goal)&&mode!=='title'?wtLv:null;
 /* is o in the water: the hero from the waist down (24 above the feet), a walking foe by its body, anything else (a flyer, a shot, a chest, iron) by its own point */
 function wtIn(o){const y=wtY();if(y===null||!o||!(o.x>-10&&o.x<WW+10))return false;return(o===P?o.y-24:EN[o.t]&&!FLY[o.t]?o.y-18*(o.sc||1):o.y)>y}
 const wtAirMax=()=>P&&P.fish?Infinity:12;
 const wtArm=()=>Object.keys(AR).some(worn);
 /* the hero's walking speed factor: in the water 0.75 (the sea race 1.3), times 0.85 more with any armor on */
-const wtSpd=()=>wtIn(P)?(P.fish?1.3:.75)*(wtArm()?.85:1):1;
+const wtSpd=()=>wtIn(P)?(oqIn()?oqSpd():P.fish?1.3:.75)*(wtArm()?.85:1):1;
 /* the cape floats and the legs kick (drawP) */
 const wtSw=()=>!!P.wtSw&&wtY()!==null;
 let wtCur=null,wtBub=[];
@@ -9209,6 +9434,257 @@ function wtStep(dt){
   if(a.wtW!==undefined)wtSplash(a.x,160,w,.35);a.wtW=w}
  /* chests, iron, wood, dropped daggers and the hero's own shots splash too */
  for(const l of [chests,mats,drops,knives])for(const o of l){const w=wtIn(o);if(w!==!!o.wtW){if(o.wtW!==undefined){wtSplash(o.x,Math.abs(o.vy||0)+60,w,.45);if(w)sfx('water_splash_in',{v:.25,x:o.x})}o.wtW=w}}}
+/* the switch of the ocean side quest: 0 = in the file but never offered (its three bosses are still placeholders). Set OQ_ON=1 when the crab,
+   the sea serpent and the Hydra are built; a test switches it on with window.__oqOn=1 */
+var OQ_ON=0;function oqLive(){return !!(OQ_ON||window.__oqOn)}
+/* ---------- the ocean side quest (oq): three sea levels that end with the Trident. This block is the skeleton: rules, way in and out, clock, pillars ----------
+   Offered once in a run, on Hard and God only, as a third card at the route choice after isle 11. Taking it plays three ocean levels in a row
+   (the crab 4:00, the sea serpent 4:30, the Hydra 5:30) and then returns to the same route choice: the isle count does not advance (the levels carry s:10).
+   Rules that hold ONLY in the ocean (oqIn()); flooded lagoons keep every number they had:
+     the whole level is under water (wtY() gives a surface far above the screen), so the jump key swims up, there is no double jump and no air to run out of;
+     swimming is 40% slower than running (OQ_SPD), any armour piece 15% more (wtSpd), swings are 15% slower (OQ_SWING); the sea race is exempt from both
+     slow-downs, keeps its 30% more speed and 20% more damage, and has no clock (OQ_FISHFREE); the bow and the thrown shield do 40% less (OQ_WEAK);
+     no heavy attack in the air (dzAir returns false: R is the ordinary heavy swing); the dash is a swim boost (OQ_DASH of a dash's speed for OQ_DASHT of its time).
+   Pillars stand in every level. The hide key (H) beside one hides the hero behind it: attacks flagged "hide" miss, the hero cannot attack, and the same key
+   or any move key leaves at once. Every boss attack is an oqWarn(): its warning, its hit test in x and y, and block / parry / hide are decided in oqResolve only.
+   When the clock runs out (OQ_OUT 'ashore') the hero is washed ashore with OQ_ASHORE of max health, the quest is closed for this run and the run goes on.
+   Bosses register with oqBoss(key,{...}); the three in this block are plain placeholders. The full list of hooks is in HOOKS.md of the kit folder work/oq.
+   Saved: SAVE.oq bit flags (1 crab beaten once, 2 serpent, 4 Hydra). Run checkpoint: r.oq (quest tried in this run), cur.oq (level), cur.oqOut (washed ashore). */
+const OQ_AT=11,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
+ OQ_SPD=.6,OQ_SWING=.85,OQ_WEAK=.6,OQ_DASH=.45,OQ_DASHF=.65,OQ_DASHT=1.4,   /* swim speed, swing speed, bow and thrown shield, dash speed (sea race: OQ_DASHF), dash time */
+ OQ_GOD=1.25,   /* health of every target on God, times the Hard number */
+ OQ_ASHORE=.25,   /* the share of max health left when washed ashore */
+ OQ_LV=-600,OQ_TOP=100,OQ_WW=1000,   /* the surface (far above the screen), the highest the hero's feet can swim, the width of a level */
+ OQ_HIDR=40,OQ_HQ=1.1,OQ_HMIN=2.8,OQ_WMIN=.45,   /* reach to a pillar's middle; how long a press of the hide key waits for a swing to end; the shortest warning of a "hide" attack (the longest heavy swing, 1.3 s under water, then 1.4 s of swimming for the slowest hero) and of any attack, in seconds */
+ OQ_SPL=4,OQ_SPOWN=20,OQ_NEXT=3.2;   /* skill points for level 1 and 2; for the Hydra when the trident is already owned; seconds before the dive to the next level */
+let OQ_OUT='ashore',OQ_FISHFREE=1;   /* THE two switches of the clock. OQ_OUT: what happens when it runs out, 'ashore' (washed ashore, the run goes on) or 'lose' (drowned: a defeat). OQ_FISHFREE 1: the sea race has no clock, because it cannot drown */
+TH.oqSea={sky:['#2a9cc4','#0f5a8c','#07264f'],mt:['#0e4a76','#0a3a60'],hill:['#0a3d5e','#082c48'],gr:['#5c6048','#8a8a62','#c4bd8a'],dirt:['#5e5c48','#20242c'],leaf:['#0e4a52','#14606a','#1f7a80'],trunk:'#123a4a',amb:'oqMote',orb:'#c8f0ff',cl:'#1f7fae',fl:0,
+ oqStone:['#9fb4b8','#6f8a94','#3f5a6a']};   /* no `wt` field: the lagoon's drowned columns would look like the pillars you can hide behind */
+TH.oqShore=Object.assign({},TH.lagoon,{wt:null,amb:'wtSpray'});
+TNAMES.oqSea=['The Drowned Deep','The Serpent Trench','The Hydra\'s Abyss','The Pale Shore'];   /* level 1, 2, 3 and the shore you are washed up on; never a random theme */
+GOALS.oq='Slay the beast of the deep';
+AMB.oqMote={n:30,vx:[-6,6],vy:[-14,-4],c:'#cfefff',s:[1,2],a:.35};
+EN.oqt={hp:60,sp:0,fly:1,nm:'Sea beast'};FLY.oqt=1;   /* the type of every hit target of the quest; its health comes from oqTgt, never from mk() and HPMUL */
+const OQB={},OQSC={},OQPOSE={};let oqErr='',oqPadOn=null,oqPilC=null;
+/* is the hero in the ocean right now (not on the shore after the clock ran out) */
+const oqIn=()=>CUR.goal==='oq'&&!CUR.oqOut&&mode!=='title';
+/* the four rule factors. oqSpd: swim speed against running; oqSwing: swing speed; oqWeak: damage of arrows and the thrown shield; oqDash: on top of the lagoon's dash factor */
+const oqSpd=()=>oqIn()?(P.fish?1.3:OQ_SPD):1,oqSwing=()=>oqIn()&&!P.fish?OQ_SWING:1,oqWeak=()=>oqIn()?OQ_WEAK:1,oqDash=()=>oqIn()?(P.fish?OQ_DASHF/1.3:OQ_DASH/.75):1;
+const oqHid=()=>!!P.oqHid&&oqIn();
+/* the hide key as the player bound it; a player who had given H to another action has to choose one in the Settings tab */
+const oqHK=()=>{const k=sgKey('h');return k==='no key'?'The hide key (choose one in Settings)':k};
+/* register a boss (key 'crab', 'serp' or 'hydra') and its defeat scene; an underwater attack pose for weapon w, attack k ('L' or 'H') */
+function oqBoss(key,obj){OQB[key]=obj;return obj}
+function oqScene(key,fn){OQSC[key]=fn}
+function oqPose(w,k,fn){OQPOSE[w+k]=fn}
+const oqDef=L=>({s:OQ_AT-1,kind:'oq',goal:'oq',th:'oqSea',name:TNAMES.oqSea[L-1],haz:'',chest:false,forge:false,oq:L});
+/* the route choice after isle OQ_AT: a third card, on Hard and God, until the quest has been tried in this run. Added outside the ROUTE cache */
+const oqOffer=s=>oqLive()&&s===OQ_AT&&wv===OQ_AT&&DIFF>=OQ_DIFF&&mode==='play'&&!P.oqR&&CUR.goal!=='oq';
+const oqRO0=routeOpts;routeOpts=function(s){const o=oqRO0(s);return oqOffer(s)?o.concat([oqDef(1)]):o};
+const oqTag=d=>d.oqOut?'The shore':'Side quest · Hard and God only';
+const oqClk=t=>{const s=Math.ceil(t);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+function oqDesc(d){if(d.oqOut)return'Washed ashore.';
+ return'Dive into the ocean and beat three sea beasts in a row: a crab in '+oqClk(OQ_LIM[0])+', a sea serpent in '+oqClk(OQ_LIM[1])+' and a three-headed Hydra in '+oqClk(OQ_LIM[2])+', before you drown. The Hydra holds the Trident'+(SAVE.wf[6]?' (you own it: '+OQ_SPOWN+' skill points instead)':'')+'. Run out of time and you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% health. One try in a run; afterwards the journey goes on from here.'+(OQ_FISHFREE&&P&&P.fish?' The sea race cannot drown: no time limit for you.':'')}
+/* endCut: a quest level keeps the island number; and its journey is always the dive */
+const oqS=w=>NEXT&&NEXT.oq?NEXT.s:w,oqJn=()=>CUR.goal==='oq'&&!CUR.oqOut?'oqDive':undefined;
+/* the touch pad's Hide button shows only in the ocean */
+function oqPad(){const on=oqIn();if(on===oqPadOn)return;oqPadOn=on;const b=document.querySelector('#pad button[data-k="h"]');if(b)b.style.display=on?'':'none'}
+oqPad();
+/* ----- a level: called by setupStage for the goal 'oq' ----- */
+function oqSetup(s){
+ WW=OQ_WW;PL=[];P.oqHid=0;P.oqHq=0;P.oqR=1;gs.oqW=[];gs.oqDr=[];gs.oqPil=[];gs.oqParts=0;gs.oqB=null;gs.oqT=Infinity;
+ if(CUR.oqOut){CUR.th='oqShore';th=TH.oqShore;return}
+ const L=CUR.oq=clamp(CUR.oq|0,1,3),key=OQ_KEYS[L-1],def=OQB[key],b=gs.oqB={key,def,L,nm:def.nm,tg:[],st:{},t:0,dead:0,won:0,gone:0};
+ if(def.W)WW=def.W;
+ gs.oqPil=(def.pil||[200,500,800]).map(x=>({x,w:44}));
+ gs.oqT0=def.lim||OQ_LIM[L-1];gs.oqT=OQ_FISHFREE&&P.fish?Infinity:gs.oqT0;
+ try{def.setup(b)}catch(e){oqErr=String(e&&e.stack||e)}}
+/* a hit target of boss b: every weapon, skill, arrow and shield hits it like any foe. q = {x,y,r,hp,touch}: hp is the HARD number (God: times OQ_GOD);
+   r the radius (the game's hit tests only know "big or not": r up to 22 is a normal foe, more is a big one). The boss moves it by writing o.oqx, o.oqy;
+   stuns, pulls and pushes leave it alone. o.inv=1 makes it untouchable (a sleeping head). touch:1 = touching it hurts like any foe (hiding does not help) */
+function oqTgt(b,q){const r=q.r||22,hp=Math.max(1,Math.round(q.hp*(DIFF>=3?OQ_GOD:1))),
+ o={t:'oqt',oq:b,x:q.x,y:q.y,oqx:q.x,oqy:q.y,oqr:r,oqi:b.tg.length,oqTch:q.touch?1:0,vy:0,hp,mh:hp,f:-1,s:'idle',tm:0,guard:0,a:0,cd:0,on:false,d:0,sc:Math.max(1,r/22),mini:0,ph:1,phz:0,stuck:0,reach:50+r,ng:.6,boss:1};
+ b.tg.push(o);enemies.push(o);return o}
+/* upE for a target: burn and bleed still tick, its place is the boss's */
+function oqUpE(o,dt){o.px=o.x;o.cd-=dt;if(o.hf>0)o.hf-=dt;if(o.af>0)o.af-=dt;if(o.wp>0)o.wp-=dt;if(o.ch>0)o.ch-=dt;dots(o,dt);if(o.dead)return;
+ o.x=o.oqx;o.y=o.oqy;o.s='idle';o.f=P.x>o.x?1:-1}
+/* kill() for a target: the boss hears of it (def.down), and when its last target is gone the boss is beaten */
+function oqKill(o){if(o.dead)return;const b=o.oq;o.dead=1;o.hp=0;ST.kills++;SS.kills++;spark(o.x,o.y,'#ffd24a',14);ring(o.x,o.y,70,'#bfeaff');sfx('oq_target_down',{x:o.x});
+ if(b!==gs.oqB||b.dead)return;
+ try{if(b.def.down)b.def.down(b,o)}catch(e){oqErr=String(e&&e.stack||e)}
+ if(b.tg.every(q=>q.dead))oqEnd(b)}
+/* the boss is beaten: its attacks stop, its defeat scene plays (if one is registered and scenes are on), then oqWin */
+function oqEnd(b){b.dead=1;gs.oqW=[];eshots=[];zones=[];shake=Math.max(shake,18);flash=Math.max(flash,.4);hst=Math.max(hst,.12);sfx('oq_boss_down');
+ let s=null;if(OQSC[b.key]&&!noScene())try{s=OQSC[b.key](b)}catch(e){oqErr=String(e&&e.stack||e);s=null}
+ if(s){Object.assign(s,{k:'oq',o:null,here:()=>gs.oqB===b,over:()=>false,end(){b.won=1}});if(scPlay(s))return}
+ b.won=1}
+/* ----- warned attacks -----
+   oqWarn(kind,shape,t): kind 'w' blue (can be blocked and parried), 'r' red (cannot), 's' purple (special, cannot). shape = {x,y,r} a circle or {x,y,w,h} a
+   box (x,y its top left), in world units, plus: d damage (before DMUL: times 10 on Hard and God), pc the least share of max health it takes, unb (default:
+   true unless blue), hide (default: same as unb): hiding behind a pillar makes it miss, cost stamina a block costs (12), on(w,res) called when it goes off
+   (res 0 missed, 1 hurt, 2 parried, 3 blocked, 4 hidden). t = seconds of warning (at least OQ_WMIN; OQ_HMIN for a hide attack, so that the slowest
+   hero reaches a pillar). The shape may be moved while it warns (w.x, w.y). Returns the warning w; w.t counts down, w.m is the whole time */
+function oqWarn(kind,shape,t){const k=TELC[kind]?kind:'r',unb=shape.unb!==undefined?!!shape.unb:k!=='w',hide=shape.hide!==undefined?!!shape.hide:unb;
+ t=Math.max(+t||0,hide?OQ_HMIN:OQ_WMIN);
+ const w=Object.assign({},shape,{k,unb,hide,t,m:t,done:0,fl:0,res:0});(gs.oqW||(gs.oqW=[])).push(w);sfx(k==='w'?'oq_warn_blue':k==='s'?'oq_warn_purple':'oq_warn_red',{x:w.r?w.x:w.x+w.w/2});return w}
+/* does shape w cover the hero (a box 20 wide and 52 tall over the feet) */
+function oqOn(w){if(w.r){const dx=Math.max(0,Math.abs(P.x-w.x)-10),dy=Math.max(0,Math.abs(P.y-26-w.y)-26);return dx*dx+dy*dy<w.r*w.r}
+ return P.x+10>w.x&&P.x-10<w.x+w.w&&P.y>w.y&&P.y-52<w.y+w.h}
+/* THE place where an attack of the ocean meets the hero: hidden, parried, blocked or hurt (through hurtP, so every protection of the hero holds) */
+function oqResolve(w){
+ if(mode!=='play'||cut||!oqOn(w))return 0;
+ if(w.hide&&oqHid()){pops.push({x:P.x,y:P.y-70,t:'Hidden',l:.8,c:'#bfeaff'});sfx('oq_hide_miss',{x:P.x});return 4}
+ if(P.hurt>0||qfSafeOn())return 0;
+ if(!w.unb&&P.blk&&P.bt<=pwin()){parryFx(P.x+P.f*14,P.y-30);return 2}
+ if(!w.unb&&P.blk&&!trWard()){P.st-=(w.cost||12)*sm();spark(P.x+P.f*14,P.y-30,'#8fdcff',8);shake=Math.max(shake,4);
+  if(P.st<=0){P.st=0;P.blk=0;P.stun=.9;pops.push({x:P.x,y:P.y-66,t:'Guard broken!',l:1,c:'#ff8a3d'})}
+  sfx(P.blk?'hero_block':'guard_break',{x:P.x});return 3}
+ hurtP(w.d||0,w.pc);return 1}
+function oqWarnStep(dt){const l=gs.oqW;if(!l||!l.length)return;
+ for(const w of l){if(w.done){w.fl-=dt;continue}w.t-=dt;if(w.t<=0){w.done=1;w.fl=.22;w.res=oqResolve(w);sfx('oq_attack_lands',{x:w.r?w.x:w.x+w.w/2});if(w.on)try{w.on(w,w.res)}catch(e){oqErr=String(e&&e.stack||e)}}}
+ if(l.some(w=>w.done&&w.fl<=0))gs.oqW=l.filter(w=>!w.done||w.fl>0)}
+function oqWarnDraw(){const l=gs.oqW;if(!l||!l.length)return;const ga=g.globalAlpha;
+ for(const w of l){const u=w.done?1:clamp(1-w.t/w.m,0,1),c=TELC[w.k];g.fillStyle=c;g.strokeStyle=c;g.lineWidth=2;
+  if(w.r){g.globalAlpha=w.done?.55*clamp(w.fl/.22,0,1):.1+.16*u;circ(w.x,w.y,w.r);g.fill();if(!w.done){g.globalAlpha=.85;g.stroke();g.globalAlpha=.3;circ(w.x,w.y,w.r*u);g.fill()}}
+  else{g.globalAlpha=w.done?.55*clamp(w.fl/.22,0,1):.12+.2*u;g.fillRect(w.x,w.y,w.w,w.h);if(!w.done){g.globalAlpha=.85;g.strokeRect(w.x,w.y,w.w,w.h);g.globalAlpha=.9;g.fillRect(w.x,w.y+w.h-4,w.w*u,4)}}}
+ g.globalAlpha=ga}
+/* ----- pillars and hiding ----- */
+const oqNear=()=>(gs.oqPil||[]).find(p=>Math.abs(P.x-p.x)<OQ_HIDR)||null;
+function oqUnhide(){if(!P.oqHid)return;P.oqHid=0;sfx('oq_unhide',{x:P.x})}
+/* the hero's update in the ocean: the hide key, no attack while hidden, the ceiling, the longer and slower dash */
+const oqUpP0=upP;upP=function(dt){
+ oqPad();if(!oqIn()){if(P.oqHid)P.oqHid=0;return oqUpP0(dt)}
+ if(D.h>0){tap('h');
+  if(P.oqHid)oqUnhide();
+  else if(oqNear())P.oqHq=OQ_HQ;   /* asked for: it happens now, or as soon as the swing, skill or dash in progress is over */
+  else{sfx('ui_deny',{v:.5});pops.push({x:P.x,y:P.y-70,t:'No pillar here',l:.8,c:'#bfeaff'})}}
+ if(P.oqHq>0){P.oqHq-=dt;const p=oqNear();
+  if(!p)P.oqHq=0;
+  else if(!P.act&&!P.sk0&&!(P.stun>0)&&!(P.dash>0)){P.oqHq=0;P.oqHid=1;P.oqPx=p.x;P.blk=0;P.ivx=0;P.bqDr=0;P.bqCh=0;D.a=D.d=D.s=D.w=D.c=0;sfx('oq_hide',{x:p.x});wtBubble(P.x,P.y-30,4,20)}}
+ if(P.oqHid&&(D.a>0||D.d>0||D.s>0||D.w>0||D.c>0))oqUnhide();   /* a move key pressed anew leaves at once; one that was already held when hiding began does not */
+ let kk=null;if(P.oqHid){kk=[K.e,K.r,K.g,K.q,K.x,K.a,K.d,K.w,K.s];K.e=K.r=K.g=K.q=K.x=K.a=K.d=K.w=K.s=0;D.e=D.r=D.g=D.q=D.x=0}   /* hidden: the attack keys and held move keys are not there for this step */
+ const d0=P.dash>0;
+ try{oqUpP0(dt)}finally{if(kk){K.e=kk[0];K.r=kk[1];K.g=kk[2];K.q=kk[3];K.x=kk[4];K.a=kk[5];K.d=kk[6];K.w=kk[7];K.s=kk[8]}}
+ if(!oqIn())return;
+ if(P.oqHid){P.x+=(P.oqPx-P.x)*Math.min(1,dt*12);P.ivx=0}
+ if(P.y<OQ_TOP){P.y=OQ_TOP;if(P.vy<0)P.vy=0}
+ if(!d0&&P.dash>0){P.dash*=OQ_DASHT;if(P.phantom||P.vamp)P.hurt=Math.max(P.hurt,P.dash+.06);sfx('oq_swim_boost',{x:P.x});wtBubble(P.x,P.y-30,6,24)}
+ if(P.dash>0&&rnd()<dt*40)wtBubble(P.x-P.dd*12,P.y-30,1,22)};
+/* an attack pose under water: a registered oqPose(w,k,fn) gets the land pose and returns the one to draw */
+const oqSP0=swingPose;swingPose=function(){const sp=oqSP0();if(oqIn()){const f=OQPOSE[P.w+P.act];if(f)try{return f(sp)||sp}catch(e){oqErr=String(e&&e.stack||e)}}return sp};
+/* ----- the clock, the two outcomes, the reward ----- */
+/* the goal step of an ocean level (from goalStep, before anything else of it) */
+function oqGoal(dt){
+ if(CUR.oqOut){if(!cleared){cleared=true;exit=true}return}
+ const b=gs.oqB;
+ if(cleared){if(b)b.gone=1;if(CUR.oq<3){exit=false;gs.oqNx=(gs.oqNx===undefined?1.2:gs.oqNx)-dt;if(gs.oqNx<=0)oqDive(CUR.oq+1)}return}
+ if(!b)return;
+ if(b.won){oqWin(b.key);return}
+ if(b.dead)return;
+ if(!b.t&&!hint.oqh){hint.oqh=1;after(4.4,()=>{if(oqIn()&&!cleared)say(oqHK()+' beside a pillar hides you from the red attacks that cannot be blocked',4)})}
+ if(gs.oqT!==Infinity){const t0=gs.oqT;gs.oqT=Math.max(0,t0-dt);
+  for(const m of [60,30,10])if(t0>m&&gs.oqT<=m){say(m+' seconds of air left!',2.2);sfx('oq_clock_warn')}
+  if(gs.oqT>0&&gs.oqT<10&&Math.ceil(gs.oqT)<Math.ceil(t0))sfx('oq_clock_tick',{p:1+.04*(10-Math.ceil(gs.oqT))});
+  if(gs.oqT<=0){oqFail();return}}
+ b.t+=dt;try{b.def.ai(b,dt)}catch(e){oqErr=String(e&&e.stack||e)}
+ for(const o of b.tg)if(!o.dead){o.x=o.oqx;o.y=o.oqy}   /* where the boss put its targets holds at once */
+ oqWarnStep(dt);oqDropStep(dt)}
+/* the clock ran out. 'ashore': nearly drowned, the same stage becomes a shore, the quest is closed for this run and the run goes on. 'lose': a defeat */
+function oqFail(){
+ if(!oqIn()||cleared)return;
+ if(OQ_OUT==='lose'){P.hp=0;mode='lose';sfx('oq_drown');return}
+ CUR.oqOut=1;CUR.th='oqShore';CUR.name=TNAMES.oqSea[3];th=TH.oqShore;dirty=true;initAmb();
+ clearEnemies();eshots=[];zones=[];knives=[];pw=[];timers=[];gs.oqW=[];gs.oqDr=[];gs.oqPil=[];gs.oqB=null;gs.oqT=Infinity;wtBub=[];
+ P.oqHid=0;P.shOut=null;P.act='';P.sk0='';P.hk=0;P.dash=0;P.blk=0;P.stun=0;P.lock=null;P.wtSw=0;P.x=130;P.y=G;P.vy=0;P.ivx=0;P.on=true;P.f=1;P.hurt=1.2;cam=0;
+ P.hp=Math.max(1,Math.round(P.mh*OQ_ASHORE));P.lh=0;
+ cleared=true;exit=true;BOFF=null;rightStones();flash=.7;fade=1;sfx('oq_ashore');
+ say('The sea throws you back ashore, nearly drowned. The deep is closed for this run: walk on to the right',5);
+ saveRun()}
+/* boss `key` is beaten (from oqGoal, after its scene). Levels 1 and 2: healed, OQ_SPL skill points, then the dive to the next. The Hydra: the island's
+   usual reward (clearStage) and the trident */
+function oqWin(key){const b=gs.oqB;if(!b||b.key!==key||cleared||!oqIn())return;const L=b.L;
+ b.dead=1;b.won=0;b.gone=1;for(const o of b.tg)o.dead=1;gs.oqW=[];eshots=[];zones=[];P.oqHid=0;
+ SAVE.oq=(SAVE.oq|0)|(1<<(L-1));
+ if(L<3){cleared=true;exit=false;BOFF=null;heal();gainSP(OQ_SPL,true);gs.oqNx=OQ_NEXT;save();say(b.nm+' is beaten! You are healed. Deeper now...',3);saveRun();return}
+ for(const d of gs.oqDr)oqTake(d);gs.oqDr=[];
+ clearStage();oqGive()}
+/* the dive from a beaten level to the next: the next level is set up at once and the dive journey plays (as endCut does after a walk off an island) */
+function oqDive(L){const jf=CUR,d=oqDef(L);setupStage(d.s,d);jnBegin(jf,'oqDive')}
+/* the final unlock: the trident, or skill points for a player who already owns it */
+function oqGive(){SAVE.oq=(SAVE.oq|0)|4;
+ if(!SAVE.wf[6]){SAVE.wf[6]=1;sfx('weapon_unlock',{v:.75});say('The three parts join: the Trident is yours! Carry it from the Inventory in the camp',5)}
+ else{gainSP(OQ_SPOWN,true);say('The Hydra falls again. You already own the Trident: +'+OQ_SPOWN+' skill points',4.4)}
+ save();saveRun()}
+/* a part of the trident (0 the shaft's back, 1 the middle, 2 the head) drops at x,y, sinks to the sea floor and is picked up by touching it */
+function oqDrop(part,x,y){(gs.oqDr||(gs.oqDr=[])).push({p:clamp(part|0,0,2),x:clamp(x,40,WW-40),y,a:0});sfx('oq_part_drop',{x})}
+function oqTake(d){gs.oqParts=(gs.oqParts|0)|(1<<d.p);const n=[1,2,4].filter(q=>gs.oqParts&q).length;pops.push({x:P.x,y:P.y-76,t:'Trident part '+n+' of 3',l:1.4,c:'#8fe6d8'});spark(d.x,d.y,'#8fe6d8',10);sfx('oq_part_get',{x:d.x})}
+function oqDropStep(dt){const l=gs.oqDr;if(!l||!l.length)return;let n=0;
+ for(const d of l){d.a+=dt;if(d.y<G-14)d.y=Math.min(G-14,d.y+70*dt);if(Math.abs(P.x-d.x)<30&&Math.abs(P.y-26-d.y)<44){oqTake(d);d.got=1;n++}}
+ if(n)gs.oqDr=l.filter(d=>!d.got)}
+/* ----- saving ----- */
+const oqSnap=()=>P&&P.oqR?1:0;
+function oqResume(r){P.oqR=r.oq||CUR.goal==='oq'?1:0}
+/* cleanDef: an ocean level is rebuilt from the level number and the shore flag only */
+function oqClean(c,d){if(c.goal!=='oq')return;const L=clamp(c.oq|0,1,3),out=c.oqOut?1:0;
+ Object.assign(d,{kind:'oq',th:out?'oqShore':'oqSea',name:TNAMES.oqSea[out?3:L-1],haz:'',tall:false,chest:false,forge:false,oq:L});if(out)d.oqOut=1}
+/* ----- drawing ----- */
+function oqPilCv(){if(oqPilC&&oqPilC.s===S&&oqPilC.gc===groundCv)return oqPilC.c;if(oqPilC)oqPilC.c.width=oqPilC.c.height=0;const p=mkCv(64,G-20);   /* painted again with every repaint of the island's layers (a new groundCv), so a browser that lost its pictures gets this one back too */
+
+ onto(p[1],()=>{const c=TH.oqSea.oqStone,h=G-20;g.fillStyle=lg(10,0,54,0,c[1],c[0],c[1],c[2]);g.beginPath();g.moveTo(12,h);g.lineTo(12,14);g.lineTo(20,6);g.lineTo(30,12);g.lineTo(40,2);g.lineTo(52,10);g.lineTo(52,h);g.closePath();g.fill();
+  g.strokeStyle='rgba(10,30,50,.55)';g.lineWidth=1.5;g.stroke();
+  g.fillStyle='rgba(10,30,50,.28)';for(let y=44;y<h-10;y+=58)g.fillRect(12,y,40,3);
+  g.fillStyle=c[2];g.fillRect(6,h-12,52,12);g.fillStyle=c[1];g.fillRect(6,h-12,52,3);
+  g.strokeStyle='#2a8a66';g.lineWidth=2.4;g.lineCap='round';for(const q of [[16,h-12,-6,-40],[46,h-12,7,-58],[30,120,-9,-26]]){g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[0]+q[2]*2,q[1]+q[3]*.5,q[0]+q[2],q[1]+q[3]);g.stroke()}});
+ oqPilC={s:S,gc:groundCv,c:p[0]};return p[0]}
+function oqPilDraw(p){if(p.x>cam-60&&p.x<cam+W+60)blit(oqPilCv(),p.x-32,20)}
+function oqBoth(k){const b=gs.oqB;if(b&&!b.gone&&b.def.draw){g.save();try{b.def.draw(b,k)}catch(e){oqErr=String(e&&e.stack||e)}g.restore();g.globalAlpha=1}}
+/* behind the foes and the hero (in place of wtBack): shafts of light, the boss's back layer, the pillars */
+function oqBack(){
+ g.fillStyle='rgba(190,235,255,.06)';for(let i=0;i<5;i++){const x=cam*.5+i*230+Math.sin(T*.4+i*1.7)*22-80,w=46+hsh(i,5)*50;g.beginPath();g.moveTo(x,-10);g.lineTo(x+w,-10);g.lineTo(x+w-120,G+4);g.lineTo(x-150,G+4);g.closePath();g.fill()}
+ oqBoth('bk');
+ const hp=oqHid()?P.oqPx:null;for(const p of gs.oqPil||[])if(p.x!==hp)oqPilDraw(p)}
+/* in front of everything in the world (in place of wtFront): the pillar the hero hides behind, the boss's front layer, parts, warnings, bubbles, the blue of the deep */
+function oqFront(){
+ const dt=Math.min(DT,.05);
+ if(oqHid()){const p=(gs.oqPil||[]).find(q=>q.x===P.oqPx);if(p){oqPilDraw(p);g.fillStyle='#bfeaff';g.font='bold 11px '+FB;g.textAlign='center';g.fillText('Hidden',p.x,Math.max(24,P.y-74))}}
+ oqBoth('fr');
+ for(const d of gs.oqDr||[]){const y=d.y+Math.sin(d.a*3)*3;halo(d.x,y,22,'#8fe6d8',.7);g.save();g.translate(d.x,y);g.rotate(-.5);g.strokeStyle='#e8fbff';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(-9,0);g.lineTo(9,0);if(d.p===2){g.moveTo(9,-6);g.lineTo(15,-6);g.moveTo(9,0);g.lineTo(17,0);g.moveTo(9,6);g.lineTo(15,6);g.moveTo(9,-6);g.lineTo(9,6)}g.stroke();g.restore()}
+ oqWarnDraw();
+ if(wtBub.length){let n=0;g.strokeStyle='rgba(232,250,255,.7)';g.lineWidth=1;g.beginPath();
+  for(const q of wtBub){q.y+=q.vy*dt;q.ph+=dt*5;if(q.y<-30)continue;wtBub[n++]=q;const x=q.x+Math.sin(q.ph)*2;if(x>cam-10&&x<cam+W+10){g.moveTo(x+q.r,q.y);g.arc(x,q.y,q.r,0,TAU)}}
+  wtBub.length=n;g.stroke()}
+ g.fillStyle='rgba(16,96,150,.16)';g.fillRect(cam-12,-40,W+24,H+80)}
+/* the top right box of the HUD in the ocean: the boss, its health, the clock. True: drawn */
+function oqHud(){if(!oqIn())return false;const b=gs.oqB;if(!b||(cleared&&b.L>=3))return false;
+ let hp=0,mh=0;for(const o of b.tg){mh+=o.mh;if(!o.dead)hp+=Math.max(0,o.hp)}const v=mh?clamp(hp/mh,0,1):0,t=gs.oqT,fin=t===Infinity;lagHp=Math.max(v,lagHp-HDT*.25);
+ box(W-448,8,440,62);g.textAlign='left';g.font='700 14px '+FD;g.fillStyle='#ffffff';g.fillText(b.nm,W-438,26);
+ g.textAlign='right';g.font='700 15px '+FD;g.fillStyle=fin||t>60?'#ffd24a':t>30?'#ff9a3d':(Math.sin(T*10)>0?'#ff4d5e':'#ffffff');g.fillText(cleared?'Beaten':fin?'No time limit':oqClk(t),W-18,26);
+ const bx=W-438,bw=420;g.fillStyle='rgba(8,4,16,.8)';rr(bx-1,33,bw+2,14,7);g.fill();
+ if(lagHp>0){g.fillStyle='#ffffff';rr(bx,34,Math.max(12,bw*lagHp),12,6);g.fill()}
+ if(v>0){g.fillStyle=lg(0,34,0,46,'#5fe0d0','#0f7a8c');rr(bx,34,Math.max(12,bw*v),12,6);g.fill();g.fillStyle='rgba(255,255,255,.25)';rr(bx+3,35,Math.max(1,bw*v-6),4,2);g.fill()}
+ if(b.def.bar)try{b.def.bar(b,bx,34,bw,12)}catch(e){oqErr=String(e&&e.stack||e)}
+ g.font='11px '+FB;g.textAlign='left';g.fillStyle='#d8c8ff';g.fillText('Level '+b.L+' of 3'+(b.L===3?'  ·  trident parts '+[1,2,4].filter(q=>gs.oqParts&q).length+' of 3':''),W-438,62);
+ g.textAlign='right';g.fillStyle='#ffd24a';g.fillText(cleared?'Diving deeper...':fin?'The sea race cannot drown':'Beat it before you drown  ·  '+(sgKey('h')==='no key'?'Hide: no key set':sgKey('h')+' at a pillar: hide'),W-18,62);
+ return true}
+/* the dive between levels: a short fall through the water. Never picked at random: endCut and oqDive ask for it by name */
+jnDef('oqDive',{pick:()=>0,dur:3.2,start(s){},step(s,dt){jnAt(s,'a',.05,'oq_dive')},
+ draw(s){const u=s.u,c=TH.oqSea.sky;g.fillStyle=lg(0,-H*1.2*u,0,H*2.2-H*1.2*u,'#c8f0ff',c[0],c[1],c[2],'#041428');g.fillRect(0,0,W,H);
+  g.strokeStyle='rgba(232,250,255,.6)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<28;i++){const h=hsh(i,7),x=h*W+Math.sin(s.t*2+i)*8,y=(1-((s.t*(.3+h*.35)+hsh(i,9))%1))*(H+40)-20,r=1.5+hsh(i,3)*3;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.stroke();
+  jnHero(W/2+Math.sin(s.t*1.6)*10,110+jnE(u)*220,{on:false,vy:140,sh:false})}});
+/* ----- three placeholder bosses: a plain target each (the Hydra: three), one blue attack that can be parried and one red wave to hide from.
+   The real crab, serpent and Hydra replace them with oqBoss(key,{...}) from their own blocks ----- */
+function oqPh(nm,hps,col,pts){return{nm,pil:[200,500,800],
+ setup(b){b.st.cd=3;b.st.n=0;hps.forEach((hp,i)=>oqTgt(b,{x:WW-pts[i][0],y:G-pts[i][1],r:30,hp}))},
+ ai(b,dt){const st=b.st;for(const o of b.tg)if(!o.dead)o.oqy=G-pts[o.oqi][1]+Math.sin(b.t*1.4+o.oqi*2)*10;
+  st.cd-=dt;if(st.cd>0)return;st.cd=5;
+  if(st.n++%3===2)oqWarn('r',{x:0,y:0,w:WW,h:G+10,pc:.25,d:1},OQ_HMIN);   /* a red wave over the whole level: hide */
+  else oqWarn('w',{x:P.x,y:P.y-26,r:56,pc:.1,d:1},1.2)},   /* a blue burst where the hero is: swim out of it, block or parry */
+ draw(b,k){if(k!=='bk')return;for(const o of b.tg){if(o.dead)continue;const r=o.oqr;g.fillStyle=o.hf>0?'#ffffff':col;g.strokeStyle='#04121e';g.lineWidth=2;circ(o.x,o.y,r);g.fill();g.stroke();
+   g.fillStyle='#04121e';circ(o.x-10,o.y-6,4);g.fill();circ(o.x+10,o.y-6,4);g.fill();g.fillRect(o.x-9,o.y+9,18,3)}},
+ down(b,o){if(b.key==='hydra')oqDrop(o.oqi,o.x,o.y)}}}
+oqBoss('crab',oqPh('The Crab (placeholder)',[1800],'#e0704a',[[230,60]]));
+oqBoss('serp',oqPh('The Sea Serpent (placeholder)',[2100],'#4ac49a',[[230,150]]));
+oqBoss('hydra',oqPh('The Hydra (placeholder)',[800,900,1000],'#9a7ae0',[[300,200],[220,120],[140,240]]));
 /* sound: a counter bumped once a step (platStep runs every step of play), so several ledges breaking or coming back in the same step make one sound */
 let sw5F=0,sw5BP=-1,sw5LR=-1,sw5TS=-1;
 function platStep(dt){sw5F++;
@@ -9306,7 +9782,7 @@ function wtCache(){
    for(let i=0;i<48;i++){const x=r()*300,yy=2+r()*10,rx=5+r()*12,ry=1.4+r()*2.4,ro=(r()-.5)*.3;for(const o of [-300,0,300]){g.beginPath();g.ellipse(x+o,yy,rx,ry,ro,0,TAU);g.stroke()}}});C.ca=p[0]}}
 /* the surface's height at x: two slow waves */
 const wtWave=x=>wtLv+1.5*Math.sin(x*.035+T*2.1)+1.1*Math.sin(x*.083-T*2.9);
-function wtBack(){
+function wtBack(){if(oqIn())return oqBack();
  const y=wtLv,a=Math.max(-6,cam-20),b=Math.min(WW+6,cam+W+20),d=G+4-y;if(b<=a)return;wtCache();const C=wtC;
  g.fillStyle=C.gb;g.fillRect(a,y+2,b-a,d-2);
  g.save();g.beginPath();g.rect(a,y,b-a,d);g.clip();g.globalCompositeOperation='lighter';
@@ -9314,7 +9790,7 @@ function wtBack(){
  g.globalAlpha=.6+.2*Math.sin(T*.6);const off=(T*9)%600;for(let x=off+Math.floor((a-off)/600)*600;x<b;x+=600)g.drawImage(C.sh,x,y,600,d);
  g.globalAlpha=.42;for(const q of [[13,0],[-9,3]]){const o=((T*q[0])%300+300)%300;for(let x=o+Math.floor((a-o)/300)*300;x<b;x+=300)g.drawImage(C.ca,x,G-10+q[1],300,14)}
  g.restore()}
-function wtFront(){
+function wtFront(){if(oqIn())return oqFront();
  const y=wtLv,a=Math.max(-6,cam-20),b=Math.min(WW+6,cam+W+20),dt=Math.min(DT,.05);wtCache();const C=wtC;
  /* in a cut-scene upP does not run: the hop on or off the island still splashes */
  if(cut){const w=wtIn(P);if(w!==!!P.wtWet){P.wtWet=w;wtSplash(P.x,320,w,1);sfx(w?'water_splash_in':'water_splash_out',{x:P.x})}P.wtSw=w?1:0}
@@ -9457,7 +9933,7 @@ const stable=v=>JSON.stringify(v,(k,x)=>x&&typeof x==='object'&&!Array.isArray(x
 const clone=v=>JSON.parse(JSON.stringify(v));
 
 /* ---------- the run checkpoint ---------- */
-function runSnap(st){return{v:1,t:Date.now(),s:wv-1,st,tier:TIER,cur:clone(CUR),p:{hp:Math.round(P.hp),sp:P.sp,spf:P.spf||0,bd:Math.round((P.bd||0)*1000)/1000,bdOn:P.bdOn?1:0,w:P.w,sk:Object.assign({},P.sk),bo:Object.assign({},P.bo),en:Object.assign({},P.en||{})},ST:Object.assign({},ST),co:0,fu:gs&&gs.fu?1:0}}
+function runSnap(st){return{v:1,t:Date.now(),s:wv-1,st,tier:TIER,cur:clone(CUR),p:{hp:Math.round(P.hp),sp:P.sp,spf:P.spf||0,bd:Math.round((P.bd||0)*1000)/1000,bdOn:P.bdOn?1:0,w:P.w,sk:Object.assign({},P.sk),bo:Object.assign({},P.bo),en:Object.assign({},P.en||{})},ST:Object.assign({},ST),co:0,fu:gs&&gs.fu?1:0,oq:oqSnap()}}
 function writeRun(){if(SLEEP)return;try{localStorage.setItem(rKey(SLOT),JSON.stringify({rt:RT,run:RUN}))}catch(e){}cloudPush();wsPush()}
 /* an island in progress is saved as it was when you arrived; a cleared island is saved as it is now */
 function saveRun(manual){
@@ -9478,7 +9954,7 @@ function cleanDef(r){
  const c=r.cur,goal=c.goal,mini=goal==='mini'?c.mini:'';
  const kind=goal==='boss'?'boss':goal==='mini'?'mini':goal==='rest'?'rest':(c.kind==='elite'?'elite':'normal'),th=goal==='boss'?'castle':goal==='mini'?MTH[mini]:c.th;
  const d={s:Math.floor(r.s),kind,goal,th,name:NAMES.has(c.name)?c.name:(goal==='boss'?"Carmine's Castle":goal==='mini'?MNM[mini]:(TNAMES[th]||TNAMES.meadow)[0]),haz:goal!=='rest'&&HZN[c.haz]?c.haz:'',tall:goal==='climb',chest:!!c.chest,forge:!!c.forge};
- if(mini)d.mini=mini;
+ if(mini)d.mini=mini;oqClean(c,d);
  if(Array.isArray(c.shop))d.shop=c.shop.slice(0,4).filter(it=>it&&(it.k==='boon'?!!BOONS[it.id]:it.k==='armor'?!!AR[it.id]:it.k==='gear'&&okItem(it.id))).map(it=>({k:it.k,id:it.id,cost:clamp(it.cost|0,1,99),sold:it.sold?1:0}));
  return d}
 const runWhere=r=>r.st==='w'?'Endless mode, first isle':(r.s>NS?'Endless isle '+(r.s-NS):'Isle '+(r.s+1)+' of '+(NS+1))+', '+cleanDef(r).name;
@@ -9492,7 +9968,7 @@ function resumeRun(){
  if(r.ST)for(const k in ST)if(Number.isFinite(+r.ST[k]))ST[k]=Math.max(0,+r.ST[k]);
  stats();P.hp=P.mh;P.st=P.ms;
  if(r.st==='w'){wv=NS+1;startEndless();P.bd=clamp(+r.p.bd||0,0,1);return}   /* the blood bar goes on into the endless isles, as without quitting */
- const d=cleanDef(r);setupStage(d.s,d);qfSafe();gs.fu=r.fu?1:0;
+ const d=cleanDef(r);setupStage(d.s,d);qfSafe();gs.fu=r.fu?1:0;oqResume(r);
  P.hp=clamp(+r.p.hp||P.mh,1,P.mh);
  P.bd=clamp(+r.p.bd||0,0,1);P.bdOn=r.p.bdOn&&P.bd>0?1:0;   /* the vampire's blood bar: empty in a run saved before it existed */
  if(r.st==='b'&&d.goal!=='rest'&&d.goal!=='boss'){
@@ -9516,7 +9992,7 @@ function mergeSave(b){
  if(b.shs&&typeof b.shs==='object')for(const k in b.shs)if(SH[k])a.shs[k]=clamp(Math.max(a.shs[k]|0,b.shs[k]|0),0,5);
  a.perks.forEach(k=>{if(!a.pl[k])a.pl[k]=1});
  a.tier=clamp(Math.max(a.tier|0,b.tier|0),0,5);a.best=Math.max(a.best|0,b.best|0);
- if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5,6])if(b.wf[k])a.wf[k]=1;a.gk=Math.max(a.gk|0,b.gk|0);if(a.gk>=50&&!a.races.includes('goblin'))a.races.push('goblin');a.fiN=clamp(Math.max(a.fiN|0,b.fiN|0),0,999);if(a.fiN>=3&&!a.races.includes('fish'))a.races.push('fish');
+ if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5,6])if(b.wf[k])a.wf[k]=1;a.gk=Math.max(a.gk|0,b.gk|0);if(a.gk>=50&&!a.races.includes('goblin'))a.races.push('goblin');a.fiN=clamp(Math.max(a.fiN|0,b.fiN|0),0,999);a.oq=((a.oq|0)|(b.oq|0))&7;if(a.fiN>=3&&!a.races.includes('fish'))a.races.push('fish');
  if((+b.t||0)>(+a.t||0)){
   if(Array.isArray(b.aw))a.aw=b.aw.filter((k,i,l)=>AR[k]&&a.ar[k]&&l.indexOf(k)===i);
   if(Array.isArray(b.wl))a.wl=b.wl.slice(0,2);if(b.mat&&typeof b.mat==='object')a.mat={iron:b.mat.iron|0,wood:b.mat.wood|0};
@@ -9932,6 +10408,227 @@ function drawMats(){mats.forEach(m=>{const by=m.on?Math.sin(m.a)*2.2:0;
   halo(m.x,m.y-8,18,m.k==='iron'?'#c8dcff':'#ffbe6e',.55);
   matIcon(m.k,m.x,m.y-2+by,1)})}
 
+/* ================= hn: forge ledge, forge and chest scenes, Q throw poses ================= */
+/* ---------- 1. the forge's own ledge on a flooded island ----------
+   On a flooded island the ground is the sea floor, so the forge gets a dry ledge of its own (y 286, or the height of a low ledge it joins): it never moves,
+   crumbles, bounces or breaks (breakPlat and the crumbling-ledges event skip a ledge with hnF). Nothing is saved: resumeRun builds the island again with
+   setupStage, so the ledge is made again from the island's definition and a checkpoint from before this change continues as well.
+   gs.hnFy is the height of the forge's floor; without it (every other island) the forge stands on the ground. */
+const HNLX=72,HNLW=216;   /* the ledge runs from 72 left of the anvil to 144 right of it (the bellows end at +133) */
+const hnFy=()=>gs&&gs.hnFy!==undefined?gs.hnFy:G;
+/* is the hero standing on the forge's floor (the E prompt and the E key ask this) */
+const hnAtF=()=>gs.hnFy===undefined?P.y>=G-5:P.on&&Math.abs(P.y-gs.hnFy)<3;
+function hnLedge(){
+ if(gs.fx===undefined||CUR.haz!=='flood'||!wtGoals.includes(CUR.goal))return;
+ /* slide the forge sideways until its furnace and chimney (x+26..x+108, 120 tall) stand clear of every ledge above (a moving one counts where it rests) */
+ const hit=x=>PL.some(p=>p.y<270&&p.x0<x+108&&p.x0+p.w>x+26);
+ let x=gs.fx;for(let d=0;d<=260;d+=5){if(!hit(gs.fx-d)){x=gs.fx-d;break}if(gs.fx+d<=WW-200&&!hit(gs.fx+d)){x=gs.fx+d;break}}
+ /* a moving ledge above that would sway into the chimney stays at rest on this island */
+ for(const p of PL)if(p.mvx&&p.y<270&&p.x0-p.amp-4<x+108&&p.x0+p.w+p.amp+4>x+26){p.mvx=0;p.x=p.x0}
+ const x0=x-HNLX,low=PL.filter(p=>p.y>=270&&p.x<x0+HNLW&&p.x+p.w>x0);
+ /* a low ledge it overlaps becomes a plain one at rest, and the forge's ledge takes its height so the two read as one */
+ for(const p of low){p.mvx=0;p.cr=0;p.bo=0;p.x=p.x0}
+ gs.fx=x;gs.hnFy=low.length?low[0].y:wtLv-14;
+ PL.push({x:x0,y:gs.hnFy,w:HNLW,dead:0,warn:0,x0,hnF:1})}
+/* ---------- 2 and 3. the forge: poses with human arms, and smooth motion ----------
+   The hero's pose at the forge is one object in the form a scene uses (see PZ): drawP takes it through hnPose(). A hand that works on a prop is given in
+   world coordinates, turned into body coordinates through the lean and the bend of the knees, and then held within HNR of its shoulder (an arm is 16.6 long):
+   when the work is further away the body moves (it leans, bends its knees, rises on its toes, steps), never the arm.
+   Motion: each tap of Space drives a spring (f.hnS: 1 = tool drawn back, 0 = tool on the work) so a blow has a strike, a rebound and a lift that overshoots
+   a little, and taps in a row join without a jump. f.hnK is the kick of the last tap (the body gives), f.hnH the heat of a row of taps (glow and sparks grow),
+   f.hnD the bar as it is shown (it glides to f.p). None of this touches f.p, f.sw or f.n: the rule and the number of taps are as before. */
+const HNR=15.9,HNSF=[2.9,-38.6],HNSB=[-3.9,-38.9];   /* reach of an arm; front and back shoulder in body units */
+const HNSTAND={x:0,y:0,lean:0,legs:[0,0,0,0],ang:-.3,off:0,hand:[13.6,-37.2],back:[-3.9,-25.7]};   /* the hero as he stands at rest, in pose form */
+const HNWK=[-.46,.3,.4,.12];   /* the wide stance of somebody at work */
+const HNBOW={y:52,sc:.86,s0:48,sa:6};   /* enhancing the bow: its middle stands 52 above the floor in the vise, the wax runs 6 up and down around 48 */
+const HNOFF=[0,-59,-15,0,3.5,-9,-57];   /* on the whetstone: how far each weapon is pushed along its line so the edge meets the stone (the daggers 3.5, not 11: the arm stayed short and the hero steps closer instead) */
+let HNO=null;   /* the pose that fades out after the forge is left: {t, from} */
+const hnHip=l=>{const e=(t,k)=>11*Math.cos(t)+14*Math.cos(t+k);return(25-Math.max(e(l[0],l[1]),e(l[2],l[3])))*.9};
+/* a point of the world in the body units of pose z (the body is mirrored when the hero faces left) */
+function hnBody(wx,wy,z){const X=(wx-P.x-z.x)*P.f,Y=wy-P.y-z.y,c=Math.cos(z.lean),s=Math.sin(z.lean);return[c*X+s*Y,-s*X+c*Y-hnHip(z.legs)]}
+/* hold a hand within reach of its shoulder */
+function hnLim(h,sh){const dx=h[0]-sh[0],dy=h[1]-sh[1],d=Math.hypot(dx,dy);return d>HNR?[sh[0]+dx/d*HNR,sh[1]+dy/d*HNR]:h}
+const hnL2=(a,b,u)=>[lerp(a[0],b[0],u),lerp(a[1],b[1],u)];
+/* where drawP puts the weapon hand of a pose that names none */
+function hnNat(z){const aa=clamp(z.ang,-2.8,1.8)*.7+.35,hs=clamp(z.off,-10,15);return[3.9+Math.cos(aa)*9.8+Math.cos(z.ang)*hs,-38.6+Math.sin(aa)*9.8+Math.sin(z.ang)*hs]}
+/* the weapon in the hand is put away for a moment: on the back or at the belt (not a trident that is flying) */
+const hnStw=z=>{z.nw=1;if(!(P.w===6&&trGone())){z.hnSt=1;z.fcSt=1}return z};
+/* blend two poses; a hand that one of them leaves to drawP is left to drawP */
+function hnMix(a,b,u){if(u<=0)return a;if(u>=1)return b;
+ const z={x:lerp(a.x,b.x,u),y:lerp(a.y,b.y,u),lean:lerp(a.lean,b.lean,u),legs:a.legs.map((v,i)=>lerp(v,b.legs[i],u)),ang:lerp(a.ang,b.ang,u),off:lerp(a.off,b.off,u)};
+ if(a.hand&&b.hand)z.hand=hnL2(a.hand,b.hand,u);else if(b.hand&&b.nw){z.hand=hnL2(hnNat(a),b.hand,u);z.nw=1}else if(b.hand&&u>.5)z.hand=b.hand;if(a.back&&b.back)z.back=hnL2(a.back,b.back,u);else if(b.back)z.back=hnL2(HNSTAND.back,b.back,u);
+ if((u>.5?b:a).nw)z.nw=1;if(b.hnSt)z.hnSt=1;if(b.fcSt)z.fcSt=1;return z}
+/* which stage of carving the bow: 0 the knife, 1 bending over steam, 2 stringing */
+const hnCarve=f=>f.p<.6?0:f.p<.85?1:2;
+/* the tool in the hand while a bow is carved: the knife only while carving, bare hands to bend and string it */
+const hnTool=()=>FG&&hnCarve(FG)?'':'knife';
+/* where the hero stands for each job (the old spots, but 6 closer to the anvil, 8 closer to the bow's vise and 7.5 closer to the stone with the daggers) */
+function hnTx(f,x){const k=f.kind;return k==='forge'?(!f.hot&&!(f.done>0)?x+14:x-40):k==='string'?x-22:k==='temper'&&f.w===4?x-38.5:x-46}
+/* where the hero is put when a job starts: where he stands (he walks the rest), or on the spot at once when scenes are off */
+const hnX0=()=>noScene()?gs.fx-46:clamp(P.x,gs.fx-56,gs.fx+56);
+/* the working pose of this moment, before the blend from standing */
+function hnWork(f){
+ const k=f.kind,x=gs.fx,Y=hnFy(),s=clamp(f.hnS,-.2,1.25),e=1-clamp(s,0,1),kk=f.hnK,z={x:0,y:0,off:0};
+ const put=(wx,wy,sh)=>hnLim(hnBody(wx,wy,z),sh);
+ if(k==='forge'&&!f.hot){/* tongs in the fire: a push with each pump of the bellows */
+  z.lean=.12+.07*kk;z.legs=[-.3,.2+.2*kk,.25,.08+.15*kk];z.ang=.42;z.hand=hnLim([12+2.5*kk,-31+1.5*kk],HNSF)}
+ else if(k==='forge'){/* the hammer: lifted over the shoulder, brought down on the steel, the knees give under the blow */
+  z.lean=.08+.17*e+.04*kk;z.legs=[-.5,.3+.3*kk,.42,.12+.22*kk];
+  const aw=lerp(.5,-2.05,s),hs=put(x-3-25*Math.cos(.5),Y-31-25*Math.sin(.5),HNSF);
+  z.hand=hnLim(hnL2(hs,[6.5,-49.5],clamp(s,-.2,1.2)),HNSF);z.ang=aw-z.lean}
+ else if(k==='carve'){const st=hnCarve(f);
+  if(st===0){/* the knife is pushed along the stave, the free hand holds its end down */
+   z.lean=.15+.1*e;z.legs=[-.5,.3+.12*e,.42,.12];z.ang=.18-z.lean;z.back=put(x-29,Y-36,HNSB);
+   z.hand=put(lerp(x-5,x-23,clamp(s,-.1,1.1))-27*Math.cos(.18),Y-36.5-27*Math.sin(.18),HNSF)}
+  else if(st===1){/* both hands press the stave down over the steam, the weight of the body behind them */
+   z.lean=.26+.06*kk;z.legs=[-.55,.5+.2*kk,.45,.3+.15*kk];z.ang=.5;z.nw=1;z.hand=put(x-21,Y-35.5+2*kk,HNSF);z.back=put(x-29,Y-35.5+2*kk,HNSB)}
+  else{/* the string is looped over the tip and pulled tight */
+   z.lean=.2-.06*e;z.legs=HNWK.slice();z.ang=.3;z.nw=1;z.hand=put(x-27-5*e,Y-36-7*e,HNSF);z.back=put(x-30,Y-34.5,HNSB)}}
+ else if(k==='temper'){/* the blade on the turning stone: the hero leans into it, the hands tremble with the wheel */
+  z.lean=.15+.05*e+.02*kk;z.legs=[-.46,.3+.1*kk,.4,.12];z.ang=.13+Math.sin(T*46)*.012*(1+2*e);z.off=HNOFF[f.w]+2*e}
+ else{/* wax on the bowstring: short strokes up and down, the knees and the toes do the rest; the free hand steadies the bow */
+  const w=clamp(f.hnW,-1.15,1.15),up=Math.max(0,-w),dn=Math.max(0,w);
+  z.y=-2.5*up;z.lean=.1+.03*dn;z.legs=[-.18-.1*dn,.12+.5*dn,.2,.1+.5*dn];z.ang=-.3;
+  z.hand=put(x-8.2,Y-HNBOW.s0+HNBOW.sa*w,HNSF);z.back=put(x-8,Y-36.5,HNSB)}
+ return z}
+/* once a step of the forge, first thing: springs, heat, the bar as shown, and the pose */
+function hnFgTick(f,dt){
+ if(f.hnS===undefined){f.hnS=1;f.hnV=0;f.hnK=0;f.hnH=0;f.hnD=f.p;f.hnQ=0;f.hnT=9;f.hnIn=0;f.hnN=f.n;f.hnW=0;f.hnWv=0;f.hnDn=0;f.hnSk=f.kind==='carve'?hnCarve(f):0;f.hnWz=null;f.hnSf=null;f.hnSu=0;f.hnZ=null;f.hnFrom=null;HNO=null}
+ dt=Math.min(dt,.034);
+ if(f.n!==f.hnN){f.hnN=f.n;f.hnT=0;f.hnK=1;f.hnH=Math.min(1,f.hnH+.14);
+  /* a row of taps: more sparks fly from the work the hotter the row */
+  const pt=hnSpot(f),m=Math.round(7*f.hnH*f.hnH);for(let i=0;i<m;i++)fx.push({x:pt[0]+(rnd()-.5)*8,y:pt[1],vx:(rnd()-.5)*260,vy:-90-rnd()*220,l:.3+rnd()*.3,c:pt[2],s:2.4,rd:1,gl:1,nog:1})}
+ else f.hnT+=dt;
+ /* the tool: a stiff spring down onto the work for 0.04 s after a tap, then a softer one back up that overshoots a little */
+ {const dn=f.hnT<.04,k=dn?2600:330,c=dn?78:20;f.hnV+=((dn?0:1)-f.hnS)*k*dt-f.hnV*c*dt;f.hnS=clamp(f.hnS+f.hnV*dt,-.25,1.3)}
+ {const tg=f.n%2?1:-1;f.hnWv+=(tg-f.hnW)*420*dt-f.hnWv*30*dt;f.hnW=clamp(f.hnW+f.hnWv*dt,-1.2,1.2)}   /* the wax goes up on one tap and down on the next */
+ f.hnK*=Math.exp(-dt*9);f.hnH=Math.max(0,f.hnH-dt*.45);
+ f.hnD+=(f.p-f.hnD)*(1-Math.exp(-dt*16));if(Math.abs(f.p-f.hnD)<.002)f.hnD=f.p;
+ f.hnQ+=(clamp(f.sw/.18,0,1)-f.hnQ)*(1-Math.exp(-dt*45));
+ /* standing at the station: the working pose comes in over 0.22 s; when the work is done the hero straightens up over 0.35 s and watches */
+ if(P.mv)f.hnIn=0;else f.hnIn=Math.min(1,f.hnIn+dt/.22);
+ if(f.done>0){if(!f.hnFrom)f.hnFrom=f.hnZ||HNSTAND;f.hnDn=Math.min(1,f.hnDn+dt/.35);
+  f.hnZ=hnMix(f.hnFrom,Object.assign({},HNSTAND,{lean:-.05,hand:[10.5,-31],ang:f.enh?.9:-.3,nw:f.enh||f.kind==='carve'?1:0}),ease(f.hnDn))}
+ else{/* a new stage of the job (the bow: carve, bend, string) takes over from the last pose in 0.18 s */
+  const sk=f.kind==='carve'?hnCarve(f):0;let z=hnWork(f);
+  if(sk!==f.hnSk){f.hnSk=sk;if(f.hnWz){f.hnSf=f.hnWz;f.hnSu=0}}
+  if(f.hnSf){f.hnSu+=dt/.18;if(f.hnSu>=1)f.hnSf=null;else z=hnMix(f.hnSf,z,ease(f.hnSu))}f.hnWz=z;
+  f.hnZ=hnMix(HNSTAND,z,noScene()?1:ease(f.hnIn))}
+ f.hnGs=gs;HNF=f}
+let HNF=null;   /* the forge job of the last step: when FG is gone but this is not, the forge was just left */
+/* the point the work happens at, and the colour of its sparks */
+function hnSpot(f){const x=gs.fx,Y=hnFy(),k=f.kind;return k==='forge'?(f.hot?[x-2,Y-30,'#ffd24a']:[x+67,Y-18,'#ffb040']):k==='carve'?[x-8,Y-35,'#f0d6a8']:k==='temper'?[x-2,Y-33,'#bfe9ff']:[x-6,Y-HNBOW.s0,'#fff3b0']}
+/* the bar, the work piece and the pulse of a tap as they are shown */
+const hnP=f=>f.hnD===undefined?f.p:f.hnD,hnQv=f=>f.hnQ===undefined?clamp(f.sw/.18,0,1):f.hnQ;
+/* drawn over the forge, under the bar: the glow of a row of taps */
+function hnFgOver(f,done){if(done||!(f.hnH>0))return;const pt=hnSpot(f),h=f.hnH;halo(pt[0],pt[1],16+46*h,pt[2],.55*h*h+.1*h*(f.hnQ||0))}
+/* an enhanced weapon rising from the forge: its new glow comes in over the time it hangs there instead of switching on */
+function hnEnW(x0,w,f,dn,off){const en=(P.en&&P.en[w])|0;
+ if(!(f.done>0)||!en){weapon2(x0,0,0,w,off||0,2);return}
+ const u=ease(clamp(1-f.done/dn,0,1)*1.15),ga=g.globalAlpha;weapon2(x0,0,0,w,0,2,en-1);if(u>0){g.globalAlpha=ga*u;weapon2(x0,0,0,w,0,2,en);g.globalAlpha=ga}}
+/* the pose drawP uses: at the forge, for 0.22 s after it (the hero straightens up, then takes the weapon in hand again), and at a chest */
+function hnPose(){
+ if(cut||SCN||mode!=='play')return null;
+ if(FG){if(P.mv)return null;if(!FG.hnZ)hnFgTick(FG,0);return FG.hnZ}
+ hnLeft();if(HNO)return hnMix(HNO.from,HNO.to,ease(HNO.t/.22));
+ return hnChPose()}
+/* the forge was just left (FG is gone, the job of the last step is not): start the fade of its pose. Asked by the next draw and by the next step, whichever comes first */
+function hnLeft(){if(!HNF||FG)return;const z=HNF.hnZ,ok=HNF.hnGs===gs;HNF=null;if(z&&ok&&!noScene()){const s=STOW[P.w];HNO={t:0,from:z,to:hnStw(Object.assign({},HNSTAND,{hand:hnLim([s.x,s.y],HNSF)}))}}}
+/* once a step of play (from upP): notices that the forge was left and runs the fade of its pose. A move, a jump or a blow ends the fade at once */
+function hnAfter(dt){
+ hnLeft();
+ if(HNO){HNO.t+=dt;if(P.mv||!P.on||P.act||P.sk0||P.dash>0||P.blk||P.hurt>0)HNO=null;else if(HNO.t>=.22){HNO=null;P.wsw=.3}}}
+/* ---------- 5. chests: the hero kneels, puts both hands on the lid and lifts it ----------
+   E by a chest starts it as before. It takes HNCH.end s and the hero cannot act meanwhile (hnBusy makes upP treat it like a stun, the world goes on).
+   The chest gives what it holds at HNCH.give s, when the lid comes up (openChest, unchanged). A blow, a stun or losing the floor ends it: before the lid is
+   up the chest stays shut and can be opened again. Enter finishes it at once. With scenes off, in the air, in the water or on another level than the chest
+   it opens at once as it always did. P.hnCh = {ch, t, tk (damage taken so far), got}; on the chest: hnL the lid as drawn 0..1, hnM 1 = hinge on the left of the screen, hnK what rises. */
+const HNCH={kneel:.22,give:.34,lid:.28,rise:.62,end:.9,d:34};
+const HNKNEEL=[-1.35,1.9,.35,2.3];
+/* what will come out of the chest, for the picture only: 'sp' skill points, 'sh' a shield, 'perk', 'relic' (the rule itself is openChest's) */
+function hnChKind(ch){const it=ch.item;return!it||(it.startsWith('sh:')?SAVE.shs[it.slice(3)]:(SAVE.perks.includes(it)||SAVE.relics.includes(it)))?'sp':it.startsWith('sh:')?'sh':PK[it]?'perk':'relic'}
+function hnChGive(ch){ch.hnK=hnChKind(ch);ch.open=.01;openChest(ch)}
+function hnChest(ch){
+ if(noScene()||!P.on||Math.abs(P.y-ch.y)>3||wtIn(P)){hnChGive(ch);return}
+ if(Math.abs(ch.x-P.x)>2)P.f=ch.x>P.x?1:-1;ch.hnM=P.f>0?1:0;P.hnCh={ch,t:0,tk:ST.taken,got:0};P.act='';P.blk=0;P.mv=false;P.ivx=0;sfx('hn_chest_kneel',{x:ch.x})}
+/* true while the hero's hands are busy with a chest; also runs the fade after the forge. Called once a step of play, from upP */
+function hnBusy(dt){
+ hnAfter(dt);if(P.hnQt<1)P.hnQt+=dt;const c=P.hnCh;if(!c)return false;const ch=c.ch;
+ if(!chests.includes(ch)){P.hnCh=null;return false}
+ if(ST.taken>c.tk||P.stun>0||!P.on||Math.abs(P.y-ch.y)>3){/* a blow: the lid drops shut again if it was not up yet */
+  P.hnCh=null;if(!c.got){ch.hnL=undefined;sfx('hn_chest_drop',{x:ch.x})}else ch.hnL=undefined;return false}
+ if(tap('enter')){if(!c.got)hnChGive(ch);ch.hnL=undefined;P.hnCh=null;return false}
+ const t0=c.t;c.t+=dt;
+ if(c.t<HNCH.give){const tx=clamp(ch.x-P.f*HNCH.d,30,WW-30);P.x+=(tx-P.x)*(1-Math.exp(-dt*16))}   /* a short shuffle to arm's length from the chest */
+ if(t0<HNCH.kneel&&c.t>=HNCH.kneel)sfx('hn_chest_grip',{x:ch.x});
+ if(!c.got&&c.t>=HNCH.give){c.got=1;sfx('hn_chest_lift',{x:ch.x});hnChGive(ch)}
+ if(c.got){const u=clamp((c.t-HNCH.give)/HNCH.lid,0,1);ch.hnL=eOut(u)+.07*Math.sin(u*PI)*(1-u)}   /* the lid swings up and settles */
+ else ch.hnL=c.t>HNCH.kneel?.025+.02*Math.sin(c.t*70):0;   /* it rattles under the hands first */
+ if(c.t>=HNCH.end){P.hnCh=null;ch.hnL=undefined;P.wsw=.3;return false}
+ return true}
+/* the lid as drawn, 0 shut to 1 open */
+const hnLid=ch=>ch.hnL!==undefined?ch.hnL:ch.open?Math.min(1,ch.open*3):0;
+/* the free edge of the lid, in the world */
+function hnLidPt(ch,k){const a=hnLid(ch)*1.3,m=ch.hnM?-1:1;return[ch.x+m*(-16+k*Math.cos(a)),ch.y-16-k*Math.sin(a)-2]}
+function hnChPose(){
+ const c=P.hnCh;if(!c||!chests.includes(c.ch))return null;
+ const t=c.t,ch=c.ch,z={x:0,y:0,off:0,ang:.6,lean:.34,legs:HNKNEEL};
+ /* both hands on the free edge of the lid; they follow it up until it swings clear, then come back to the knees */
+ const up=clamp((t-HNCH.give)/.2,0,1),lo=clamp((t-HNCH.give-.2)/.1,0,1);z.lean=.34-.2*ease(up);
+ let a=hnLim(hnBody(...hnLidPt(ch,30),z),HNSF),b=hnLim(hnBody(...hnLidPt(ch,24),z),HNSB);
+ if(lo>0){a=hnL2(a,[13,-33],ease(lo));b=hnL2(b,[4,-27],ease(lo))}
+ z.hand=a;z.back=b;hnStw(z);
+ const st=hnStw(Object.assign({},HNSTAND,{hand:hnLim([STOW[P.w].x,STOW[P.w].y],HNSF)}));
+ return t<HNCH.kneel?hnMix(HNSTAND,z,ease(t/HNCH.kneel)):t<HNCH.rise?z:hnMix(z,st,ease((t-HNCH.rise)/(HNCH.end-HNCH.rise)))}
+const HNCC={sp:'#fff3b0',sh:'#8fdcff',perk:'#ffd24a',relic:'#c58bff'};
+/* drawn with the chest (in its own coordinates): light fans out of the opening and what it held rises and fades */
+function hnChFx(ch){
+ const o=ch.open;if(!o||o>1.25||!ch.hnK)return;const c=HNCC[ch.hnK],ga=g.globalAlpha,u=clamp(o/.7,0,1),fd=clamp((1.25-o)/.35,0,1);
+ g.globalCompositeOperation='lighter';g.fillStyle=c;
+ for(let i=0;i<5;i++){const a=-PI/2+(i-2)*.3+Math.sin(T*2+i)*.04,l=(26+12*(i%2))*eOut(u),w=.07;g.globalAlpha=ga*.2*fd*(1-.5*u);g.beginPath();g.moveTo(-9+i*4.5,-15);g.lineTo(Math.cos(a-w)*l+(i-2)*5,-15+Math.sin(a-w)*l);g.lineTo(Math.cos(a+w)*l+(i-2)*5,-15+Math.sin(a+w)*l);g.closePath();g.fill()}
+ g.globalCompositeOperation='source-over';g.globalAlpha=ga*fd;
+ const y=-18-30*eOut(u)+Math.sin(T*5)*1.2;halo(0,y,15+5*Math.sin(T*6),c,.8);
+ if(ch.hnK==='sp'){g.fillStyle='#ffffff';for(let i=0;i<3;i++)star4((i-1)*9,y+(i===1?-4:2),4.2,T*3+i)}
+ else{g.fillStyle=c;star4(0,y,8.5,T*2.4);g.fillStyle='#ffffff';star4(0,y,4,-T*2.4)}
+ g.globalAlpha=ga}
+/* ---------- 4. Q throws: the body throws, the dagger spins, a pick-up shows ----------
+   The knife or dagger still leaves in the very step Q is pressed (throwQ is unchanged but for one call), so the pose starts at the release: the free arm
+   is drawn cocked behind the head in that step, whips forward in HNQ.whip s, follows through and comes back to rest; the body leans into it.
+   Only the free arm and the lean are touched: legs, weapon arm, swings and skills go on as they were. P.hnQt = time since the throw, P.hnQd = 0 knife,
+   1 dagger, 2 a dagger caught or picked up. */
+const HNQ=[{whip:.05,hold:.11,end:.25,cock:[-9,-49],out:[11,-35.5],low:[8.5,-28],lean:.16},
+ {whip:.07,hold:.14,end:.3,cock:[-11.5,-47.5],out:[11.4,-36.5],low:[9.5,-27],lean:.24},
+ {whip:.07,hold:.1,end:.22,cock:[-3.9,-25.7],out:[5.5,-26],low:[5.5,-26],lean:.1}];
+const HNQH=[0,0];   /* the free hand of this frame, body units (filled by hnQarm, read by drawP's hook) */
+function hnQ(k){P.hnQt=0;P.hnQd=k}
+const hnQon=()=>P.hnQt!==undefined&&P.hnQt<HNQ[P.hnQd|0].end&&!P.sk0&&!P.act&&!P.blk&&!FG&&!cut&&!SCN&&!PZ&&mode==='play';
+/* true while a throw is shown; fills HNQH */
+function hnQarm(){
+ if(!hnQon())return false;const q=HNQ[P.hnQd|0],t=P.hnQt,rest=HNSTAND.back;let h;
+ if(t<q.whip)h=hnL2(q.cock,q.out,eOut(t/q.whip));
+ else if(t<q.hold)h=hnL2(q.out,q.low,ease((t-q.whip)/(q.hold-q.whip)));
+ else h=hnL2(q.low,rest,ease((t-q.hold)/(q.end-q.hold)));
+ h=hnLim(h,HNSB);HNQH[0]=h[0];HNQH[1]=h[1];return true}
+/* the lean of the body into the throw: back a little at the release, forward through it, then upright */
+function hnQlean(){if(!hnQon())return 0;const q=HNQ[P.hnQd|0],t=P.hnQt;return t<q.whip?lerp(-.08,q.lean,t/q.whip):q.lean*(1-ease((t-q.whip)/(q.end-q.whip)))}
+/* a thrown dagger: it turns end over end (k.a, as every thrown thing does), three fading copies and a violet streak trail it, a white rim keeps it readable on any ground */
+function hnDag(k){
+ const va=Math.atan2(k.vy||0,k.vx),d=k.vx<0?-1:1,ga=g.globalAlpha;
+ g.save();g.rotate(va);g.fillStyle='#c58bff';for(let i=0;i<4;i++){g.globalAlpha=ga*(.4-.09*i);g.fillRect(-12-i*11,-1.6+i*.2,11,3.2-i*.4)}g.restore();
+ const blade=()=>{g.beginPath();g.moveTo(-4,-2.9);g.lineTo(15,0);g.lineTo(-4,2.9);g.closePath()};
+ for(let i=3;i>0;i--){g.save();g.translate(-Math.cos(va)*i*9,-Math.sin(va)*i*9);g.rotate((k.a-i*.55)*d);g.globalAlpha=ga*(.34-.09*i);g.fillStyle='#d9b8ff';blade();g.fill();g.fillRect(-13,-1.6,9,3.2);g.restore()}
+ g.globalAlpha=ga;halo(0,0,15,'#c58bff',.8);g.rotate(k.a*d);
+ g.lineJoin='round';g.strokeStyle='#ffffff';g.lineWidth=2.2;blade();g.stroke();g.strokeRect(-13,-1.6,7,3.2);
+ g.fillStyle='#e8f0ff';blade();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.8,2.6,9.6);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2);
+ return true}
+/* a dagger lying on the ground: a small arrow bobs over it so it is found again */
+function hnDrop(d){if(!d.on)return;const y=d.y-24+Math.sin(T*6)*2.5;g.fillStyle='#e9d4ff';g.strokeStyle='#3a1c5a';g.lineWidth=1.2;g.beginPath();g.moveTo(d.x-5,y-5);g.lineTo(d.x+5,y-5);g.lineTo(d.x,y+2);g.closePath();g.fill();g.stroke()}
+/* a dagger comes back to the hand (walked over, or pulled out of a foe): a ring where it was, sparks that fly to the hero, a ring at the hand, the free hand takes it */
+function hnPick(d){
+ const hx=P.x+P.f*6,hy=P.y-28,dx=hx-d.x,dy=hy-(d.y-6);
+ rings.push({x:d.x,y:d.y-6,l:.25,m:.25,R:30,c:'#c58bff'},{x:hx,y:hy,l:.3,m:.3,R:22,c:'#ffffff'});
+ for(let i=0;i<7;i++){const l=.16+i*.02;fx.push({x:d.x+(rnd()-.5)*8,y:d.y-6+(rnd()-.5)*8,vx:dx/l,vy:dy/l-600*l/2,l,c:i%2?'#ffffff':'#c58bff',s:3,rd:1,gl:1,nog:1})}
+ hnQ(2);sfx('hn_dagger_catch',{x:hx})}
 /* ---------- the forge and its minigame: hammer with Space until the bar is full ---------- */
 /* enh: instead of making a weapon, enhance one you carry for +10% damage until the run ends. Each forge does this once.
    Four different jobs, each with its own station and animation:
@@ -9945,7 +10642,7 @@ function forgeHint(f){const k=f.kind;return k==='forge'?(f.hot?'Hammer it! Tap S
 function startForge(w,enh){
  if(!CUR.forge||FG||(enh?!canEnh(w):!canForge(w)))return;
  const kind=enh?(w===3?'string':'temper'):(w===3?'carve':'forge');
- FG={w,p:0,t:0,sw:0,n:0,done:0,enh:enh?1:0,kind,hot:0,wa:0,cv:null,hv:null};P.x=gs.fx-46;P.y=G;P.f=1;P.vy=0;P.on=true;P.act='';P.sk0='';P.hk=0;P.blk=0;P.dash=0;P.mv=false;P.ivx=0;for(const k in D)D[k]=0;
+ FG={w,p:0,t:0,sw:0,n:0,done:0,enh:enh?1:0,kind,hot:0,wa:0,cv:null,hv:null};P.x=hnX0();P.y=hnFy();P.f=1;P.vy=0;P.on=true;P.act='';P.sk0='';P.hk=0;P.blk=0;P.dash=0;P.mv=false;P.ivx=0;for(const k in D)D[k]=0;
  say({forge:'Heat the steel first: pump the bellows! Tap Space as fast as you can',carve:'Carve the bow from the wood! Tap Space as fast as you can',temper:(w===6?'Grind its tines keener':'Grind a keener edge')+' on the whetstone! Tap Space as fast as you can',string:'Wax the string and oil the limbs! Tap Space as fast as you can'}[kind],3.4)}
 const steamPuff=(x,y,n)=>{for(let i=0;i<n;i++)fx.push({x:x+(rnd()-.5)*36,y:y-rnd()*8,vx:(rnd()-.5)*46,vy:-50-rnd()*90,l:.8+rnd()*.7,c:'rgba(232,238,246,.5)',s:8+rnd()*11,rd:1,nog:1})};
 /* sound: one per tap of Space in the forge minigame, by job and stage (called once the bar has moved, before the steel turns white hot) */
@@ -9955,9 +10652,9 @@ function sw5Forge(f,k){const p=f.p;
  else if(k==='forge')sfx('forge_hammer',{v:.75+.25*p,p:.9+.25*p});
  else sfx(k==='temper'?'sw5_grind':'sw5_wax',{p:.9+.3*p})}
 function forgeStep(dt){
- const f=FG,k=f.kind,x=gs.fx;f.t+=dt;if(f.sw>0)f.sw-=dt;f.wa+=dt*(k==='temper'?5+22*f.p+30*Math.max(0,f.sw)/.18:0);
+ const G=hnFy(),f=FG,k=f.kind,x=gs.fx;f.t+=dt;hnFgTick(f,dt);if(f.sw>0)f.sw-=dt;f.wa+=dt*(k==='temper'?5+22*f.p+30*Math.max(0,f.sw)/.18:0);
  /* you step to the furnace to heat the steel, to the anvil to hammer it, and close to the bench to wax a bow */
- {const tx=k==='forge'&&!f.hot&&!(f.done>0)?x+14:(k==='string'?x-30:x-46),d=tx-P.x;P.mv=Math.abs(d)>2;if(P.mv){P.x+=sgn(d)*Math.min(Math.abs(d),170*dt);P.wt+=dt*14;P.f=d>0?1:-1}else{P.x=tx;P.f=1}}
+ {const tx=hnTx(f,x),d=tx-P.x;P.mv=Math.abs(d)>2;if(P.mv){P.x+=sgn(d)*Math.min(Math.abs(d),170*dt);P.wt+=dt*14;P.f=d>0?1:-1}else{P.x=tx;P.f=1}}
  if(f.done>0){f.done-=dt;if(rnd()<dt*30)fx.push({x:x+(rnd()-.5)*70,y:G-60-rnd()*50,vx:(rnd()-.5)*80,vy:-60-rnd()*80,l:.7,c:f.enh?['#8fdcff','#ffffff','#c8f0ff'][Math.floor(rnd()*3)]:(k==='carve'?['#9dff7a','#ffffff','#ffe9a0'][Math.floor(rnd()*3)]:['#ffd24a','#ffffff','#ff9a3a'][Math.floor(rnd()*3)]),s:4,rd:1,gl:1,nog:1});if(f.done<=0)FG=null;return}
  if(tap('tab')){FG=null;sfx('ui_close');say('You put your tools down. Nothing was used up',2.6);return}
  let hit=tap('w');if(tap('e'))hit=true;if(tap('enter'))hit=true;
@@ -9981,8 +10678,8 @@ function forgeStep(dt){
    for(let i=0;i<11+Math.floor(8*f.p);i++)fx.push({x:x-2+rnd()*4,y:G-33,vx:130+rnd()*330,vy:-170+rnd()*190,l:.25+rnd()*.35,c:['#ffffff','#ffe9a0','#8fdcff','#ffd24a'][Math.floor(rnd()*4)],s:2+rnd()*2,rd:1,gl:1});
    if(f.n%4===0)steamPuff(x-2,G-8,1)}
   else{/* a stroke of wax: the string hums and flecks of wax fall */
-   for(let i=0;i<5;i++)fx.push({x:x-7+(rnd()-.5)*4,y:G-62+(rnd()-.5)*44,vx:(rnd()-.5)*50,vy:10+rnd()*40,l:.5+rnd()*.4,c:rnd()<.6?'#ffe9a0':'#fff8d8',s:2+rnd()*1.5,rd:1,gl:1,nog:1});
-   rings.push({x:x-7,y:G-62,l:.16,m:.16,R:12+10*f.p,c:'#9dff7a'})}}
+   for(let i=0;i<5;i++)fx.push({x:x-7+(rnd()-.5)*4,y:G-HNBOW.s0+(rnd()-.5)*26,vx:(rnd()-.5)*50,vy:10+rnd()*40,l:.5+rnd()*.4,c:rnd()<.6?'#ffe9a0':'#fff8d8',s:2+rnd()*1.5,rd:1,gl:1,nog:1});
+   rings.push({x:x-7,y:G-HNBOW.s0,l:.16,m:.16,R:12+10*f.p,c:'#9dff7a'})}}
  else f.p=Math.max(f.hot?.3:0,f.p-.12*dt);
  if(f.p>=1&&f.enh){P.en[f.w]=(P.en[f.w]|0)+1;gs.fu=1;stats();f.done=2.4;sfx('forge_enhance');flash=.35;shake=k==='string'?5:10;ring(x,G-44,130,k==='string'?'#9dff7a':'#8fdcff');ring(x,G-44,80,'#ffffff');
   say((k==='string'?'Waxed and strung tight: the ':'Honed: the ')+WP[f.w].n+' deals +'+P.en[f.w]*10+'% damage until this run ends. Glow stage '+enhSt(P.en[f.w])+' of 5',4);saveRun()}
@@ -9998,7 +10695,7 @@ function forgePic(f){
  f.cv=mk();f.hv=mk();f.cs=S;const o0=g;g=f.cv.getContext('2d');try{g.setTransform(S,0,0,S,34*S,28*S);g.scale(.62,.62);weapon2(f.w===3?0:-24,0,0,f.w,0,2)}finally{g=o0}}
 function drawForgeProp(){
  if(!CUR.forge||gs.fx===undefined)return;
- const x=gs.fx,f=FG,k=f?f.kind:'',q=f?clamp(f.sw/.18,0,1):0,blow=k==='forge'&&!f.hot&&!(f.done>0)?q:0,fl=(.75+.25*Math.sin(T*13)+(f?.2:0))*(1+.55*blow),ink='#14101c';
+ const G=hnFy(),x=gs.fx,f=FG,k=f?f.kind:'',q=f?hnQv(f):0,blow=k==='forge'&&!f.hot&&!(f.done>0)?q:0,fl=(.75+.25*Math.sin(T*13)+(f?.2:0))*(1+.55*blow),ink='#14101c';
  g.lineJoin='round';g.strokeStyle=ink;g.lineWidth=1.4;
  g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(x+40,G+2,82,6,0,0,TAU);g.fill();
  /* bellows beside the furnace: it squeezes with every pump */
@@ -10013,7 +10710,7 @@ function drawForgeProp(){
  halo(x+67,G-18,70+30*blow,'#ff8c32',Math.min(1,.5*fl));
  if(blow>0){g.fillStyle='#ffb040';g.beginPath();g.moveTo(x+62,G-100);g.quadraticCurveTo(x+60,G-112-10*blow,x+67,G-118-16*blow);g.quadraticCurveTo(x+74,G-112-10*blow,x+72,G-100);g.closePath();g.fill();halo(x+67,G-106,22,'#ffb040',.7*blow)}
  for(let i=0;i<3;i++){const u=((T*.35+i/3)%1);g.fillStyle='rgba(200,200,210,'+(.35*(1-u)).toFixed(2)+')';circ(x+67+Math.sin(T+i*2)*6*u,G-104-u*46,5+u*9);g.fill()}
- const done=f&&f.done>0,p=f?f.p:0;
+ const done=f&&f.done>0,p=f?hnP(f):0;
  if(k==='carve'||k==='string'){/* workbench; shavings pile up under it while a bow is carved */
   g.fillStyle='#8a5a2c';g.beginPath();g.moveTo(x-24,G);g.lineTo(x-19,G-24);g.lineTo(x-14,G-24);g.lineTo(x-16,G);g.closePath();g.fill();g.stroke();g.beginPath();g.moveTo(x+12,G);g.lineTo(x+10,G-24);g.lineTo(x+15,G-24);g.lineTo(x+20,G);g.closePath();g.fill();g.stroke();
   g.fillStyle=lg(0,G-30,0,G-23,'#c98a4a','#8a5a2c');rr(x-28,G-30,54,7,2);g.fill();g.stroke();
@@ -10049,20 +10746,20 @@ function drawForgeProp(){
     if(str>0){g.strokeStyle='rgba(245,245,245,'+str.toFixed(2)+')';g.lineWidth=1;g.beginPath();g.moveTo(x-30,G-33);g.lineTo(x+26,G-33);g.stroke();g.fillStyle='#caa24a';g.globalAlpha=str;g.fillRect(x-32,G-35,3,4);g.fillRect(x+25,G-35,3,4);g.globalAlpha=1}g.lineCap='butt'}
    else{g.save();g.translate(x-2,G-30-lift);halo(0,-6,70,'#b8ff9a',.7);g.rotate(-.5+Math.sin(T*3)*.06);weapon2(0,0,0,3,0,2);g.restore()}}
   else if(k==='string'){/* the bow stands in the vise: its string hums at each stroke and the limbs take on a sheen */
-   g.save();g.translate(x-2,G-66-lift);if(done){halo(0,0,70,'#b8ff9a',.7);g.rotate(Math.sin(T*3)*.06)}g.scale(.92,.92);
-   weapon2(0,0,0,3,done?0:-Math.abs(Math.sin(T*70))*5*q,2);
+   g.save();g.translate(x-2,G-HNBOW.y-lift);if(done){halo(0,0,70,'#b8ff9a',.7);g.rotate(Math.sin(T*3)*.06)}g.scale(HNBOW.sc,HNBOW.sc);
+   hnEnW(0,3,f,dn,done?0:-Math.abs(Math.sin(T*70))*5*q);
    g.strokeStyle='rgba(255,244,190,'+(.85*(done?1:p)).toFixed(2)+')';g.lineWidth=1.3;g.lineCap='round';g.beginPath();g.moveTo(-4,-29);g.bezierCurveTo(13.4,-21,13.4,21,-4,29);g.stroke();
    {const u=(T*.8)%1;g.fillStyle='rgba(255,255,255,'+(.9*(done?1:p)*(1-u)).toFixed(2)+')';const t=u,bx=(1-t)*(1-t)*(1-t)*-4+3*(1-t)*(1-t)*t*13.4+3*(1-t)*t*t*13.4+t*t*t*-4,by=(1-t)*(1-t)*(1-t)*-29+3*(1-t)*(1-t)*t*-21+3*(1-t)*t*t*21+t*t*t*29;circ(bx,by,1.8);g.fill()}
    g.restore();g.lineCap='butt'}
   else if(done){/* a honed blade rises from the stone, a cold light running along it */
-   g.save();g.translate(x-2,G-34-lift);halo(0,-6,70,'#8fdcff',.75);g.rotate(-.5+Math.sin(T*3)*.06);weapon2(-24,0,0,w,0,2);
+   g.save();g.translate(x-2,G-34-lift);halo(0,-6,70,'#8fdcff',.75);g.rotate(-.5+Math.sin(T*3)*.06);hnEnW(-24,w,f,dn);
    {const L=w===1||w===6?80:w===4?26:w===5?60:w===2?58:52,u=(T*1.1)%1;halo(-24+L*u,0,12,'#ffffff',.9*(1-u))}g.restore()}
-  if(!done){const bw=120,bx=x-bw/2,by=G-132;g.fillStyle='rgba(8,4,16,.8)';rr(bx-3,by-3,bw+6,16,8);g.fill();g.fillStyle=k==='temper'?lg(bx,0,bx+bw,0,'#5aa8e8','#e8f6ff'):(k==='string'||k==='carve'?lg(bx,0,bx+bw,0,'#6ac84a','#e0ffc0'):lg(bx,0,bx+bw,0,'#ff8a2a','#ffe9a0'));rr(bx,by,Math.max(10,bw*p),10,5);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.2;rr(bx-3,by-3,bw+6,16,8);g.stroke();
+  hnFgOver(f,done);if(!done){const bw=120,bx=x-bw/2,by=G-132;g.fillStyle='rgba(8,4,16,.8)';rr(bx-3,by-3,bw+6,16,8);g.fill();g.fillStyle=k==='temper'?lg(bx,0,bx+bw,0,'#5aa8e8','#e8f6ff'):(k==='string'||k==='carve'?lg(bx,0,bx+bw,0,'#6ac84a','#e0ffc0'):lg(bx,0,bx+bw,0,'#ff8a2a','#ffe9a0'));rr(bx,by,Math.max(10,bw*p),10,5);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.2;rr(bx-3,by-3,bw+6,16,8);g.stroke();
    if(k==='forge'){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(bx+bw*.3-.6,by-2,1.2,14)}
    g.font='bold 12px '+FB;g.textAlign='center';g.strokeStyle='#000000';g.lineWidth=3;g.fillStyle='#ffffff';const t=FTTL[k]+WP[w].n;g.strokeText(t,x,by-10);g.fillText(t,x,by-10);
-   if(Math.sin(T*10)>-.3){const t2=sgTx(forgeHint(f));g.fillStyle='#ffd24a';g.strokeText(t2,x,by+30);g.fillText(t2,x,by+30)}
+   {g.globalAlpha=.72+.28*Math.sin(T*6);const t2=sgTx(forgeHint(f));g.fillStyle='#ffd24a';g.strokeText(t2,x,by+30);g.fillText(t2,x,by+30);g.globalAlpha=1}
    g.font='10px '+FB;g.fillStyle='#e8e0f4';g.strokeText(sgKey('tab')+' stops',x,by+44);g.fillText(sgKey('tab')+' stops',x,by+44)}}
- else if(mode==='play'&&!cut&&cleared&&Math.abs(P.x-x)<56&&P.y>=G-5)prompt(x,G-82,'E  forge')}
+ else if(mode==='play'&&!cut&&cleared&&Math.abs(P.x-x)<56&&hnAtF())prompt(x,G-82,'E  forge')}
 function renderForge(){
  $('fgm').textContent='You have '+SAVE.mat.iron+' iron and '+SAVE.mat.wood+' wood. Knights drop iron and goblins drop wood: walk over it to pick it up. A weapon you forge is yours for good, in every run. You carry two weapons at a time and choose them in the Inventory.';
  $('fge').textContent=gs.fu?'This forge has done its work for this run. Find another one to enhance again.':'Each forge can hone one of the weapons you carry: +10% damage with it until this run ends. It costs nothing, and it adds up from forge to forge. The weapon glows brighter each time, in five stages.';
@@ -10213,7 +10910,7 @@ function drawKnife(k){
  if(k.orb){halo(k.x,k.y,17,'#ff3b5c',.9);g.globalAlpha=.4;g.fillStyle='#ff3b5c';circ(k.x-k.vx*.03,k.y-(k.vy||0)*.03,4.4);g.fill();circ(k.x-k.vx*.06,k.y-(k.vy||0)*.06,3);g.fill();g.globalAlpha=1;g.fillStyle='#ff3b5c';circ(k.x,k.y,5.6);g.fill();g.fillStyle='#ffd0d8';circ(k.x-1.4,k.y-1.4,2.2);g.fill();return}
  g.save();g.translate(k.x,k.y);
  if(k.ar){g.rotate(Math.atan2(k.vy||0,k.vx));g.fillStyle=lg(-74,0,-14,0,hexA(k.c,0),hexA(k.c,.75));g.beginPath();g.moveTo(-74,0);g.lineTo(-14,-2.6);g.lineTo(-14,2.6);g.closePath();g.fill();halo(8,0,k.pierce?18:11,k.c,.75);if(k.pierce){g.fillStyle=lg(-130,0,-14,0,hexA(k.c,0),hexA(k.c,.55));g.fillRect(-130,-4,116,8);g.strokeStyle='#ffffff';g.lineWidth=1.2;for(let i=0;i<3;i++){g.globalAlpha=.7-.2*i;g.beginPath();g.ellipse(-22-i*22,0,2.4+i,6+i*3.4,0,0,TAU);g.stroke()}g.globalAlpha=1}g.fillStyle=k.c;g.fillRect(-16,-1.2,30,2.4);g.fillStyle='#ffffff';g.beginPath();g.moveTo(14,-4);g.lineTo(22,0);g.lineTo(14,4);g.closePath();g.fill()}
- else if(k.dag){g.rotate(Math.atan2(k.vy||0,k.vx));halo(4,0,11,'#c58bff',.7);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-4,-2.6);g.lineTo(14,0);g.lineTo(-4,2.6);g.closePath();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.5,2.4,9);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2)}
+ else if(k.dag&&hnDag(k)){}else if(k.dag){g.rotate(Math.atan2(k.vy||0,k.vx));halo(4,0,11,'#c58bff',.7);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-4,-2.6);g.lineTo(14,0);g.lineTo(-4,2.6);g.closePath();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.5,2.4,9);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2)}
  else{const va=Math.atan2(k.vy||0,k.vx);g.save();g.rotate(va);g.fillStyle=lg(-44,0,-4,0,'rgba(232,240,255,0)','rgba(232,240,255,.6)');g.beginPath();g.moveTo(-44,0);g.lineTo(-4,-2.4);g.lineTo(-4,2.4);g.closePath();g.fill();g.restore();halo(0,0,8,'#dfe8ff',.6);g.rotate(k.a);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-9,0);g.lineTo(0,-4);g.lineTo(9,0);g.lineTo(0,4);g.closePath();g.fill();g.fillStyle='#8e9ab0';g.fillRect(-2,-1,4,2);g.fillStyle='#ffffff';star4(6,0,3,k.a)}
  g.restore()}
 /* where a blow lands: a long cut of light across the hit, a star, a shock ring and shards thrown outwards */
@@ -10390,12 +11087,12 @@ const img=u=>u?'<img class="ic" alt="" src="'+u+'">':'<span class="ic"></span>';
 const card=(ic,tag,title,desc,btns,cls)=>'<div class="card '+(cls||'')+'">'+img(ic)+'<div class="tx"><span class="tg">'+tag+'</span><b>'+title+'</b><small>'+sgTx(desc)+'</small>'+(btns?'<div class="bt">'+btns+'</div>':'')+'</div></div>';
 const slot=(lab,ic,name)=>'<div class="slot'+(name?'':' em')+'">'+img(ic)+'<span><small>'+lab+'</small><b>'+(name||'Empty')+'</b></span></div>';
 const row=(h,d,b)=>'<div class="r"><span>'+h+'<br><small>'+d+'</small></span><span class="bt">'+b+'</span></div>';
-const isleKey=d=>d.goal+(d.kind==='elite'?'!':''),isleTag=d=>(d.kind==='boss'?'The castle':d.kind==='mini'?'Mini boss':d.kind==='rest'?'Rest stop':d.kind==='elite'?'Elite island':'Island')+(d.s>NS?' · endless '+(d.s-NS):' · isle '+(d.s+1));
-function isleDesc(d){
+const isleKey=d=>d.goal+(d.kind==='elite'?'!':''),isleTag=d=>d.oq?oqTag(d):(d.kind==='boss'?'The castle':d.kind==='mini'?'Mini boss':d.kind==='rest'?'Rest stop':d.kind==='elite'?'Elite island':'Island')+(d.s>NS?' · endless '+(d.s-NS):' · isle '+(d.s+1));
+function isleDesc(d){if(d.oq)return oqDesc(d);
  if(d.kind==='boss')return'The final duel with Count Carmine.';
  if(d.kind==='mini')return EN[d.mini].nm+' guards this island alone. Beating a mini boss drops a chest.';
  if(d.kind==='rest')return'No fighting. You are healed to full, a merchant sells boons, armor and gear for skill points, and there is a forge. No boon reward here.';
- return GOALS[d.goal]+'.'+(d.kind==='elite'?' Many foes carry a power, and the reward is bigger: more skill points and a chest for certain.':'')+(d.tall?' A tall island of moving, crumbling and bouncy ledges, with a chest at the top.':'')+(d.goal==='goblin'?' Catch it and it drops a chest.':'')+(d.goal==='totems'?' While a totem stands a clock runs, and when it ends they call reinforcements. Break them all in time for 3 extra skill points.':'')+(d.forge?' Has a forge.':'')+(d.haz?' Hazard: '+HZN[d.haz][0].toLowerCase()+HZN[d.haz].slice(1)+'.':'')+(d.chest&&d.kind!=='elite'&&!d.tall?' Has a chest.':'')}
+ return GOALS[d.goal]+'.'+(d.kind==='elite'?' Many foes carry a power, and the reward is bigger: more skill points and a chest for certain.':'')+(d.tall?' A tall rock face to climb, with ledges to rest on and a chest at the top.':'')+(d.goal==='goblin'?' Catch it and it drops a chest.':'')+(d.goal==='totems'?' While a totem stands a clock runs, and when it ends they call reinforcements. Break them all in time for 3 extra skill points.':'')+(d.forge?' Has a forge.':'')+(d.haz?' Hazard: '+HZN[d.haz][0].toLowerCase()+HZN[d.haz].slice(1)+'.':'')+(d.chest&&d.kind!=='elite'&&!d.tall?' Has a chest.':'')}
 function armorDesc(k){const a=AR[k],v=SAVE.race==='vampire',h=v&&k!=='legs'?.5:1,n=x=>+(x*h).toFixed(1);
  const fx=k==='helm'?'A protection spell: once per island, a blow that would kill you leaves you at 1 health and untouchable for '+n(2)+(h<1?' second.':' seconds.'):k==='chest'?'Foes that hit you, or that you block, take '+n(8+4*SAVE.tl)+' damage. Parries return double.':k==='legs'?'Gives you a third relic slot.':'Landing from a high jump deals '+n(12)+' damage to the foes around you.';
  return fx+' '+n(armPr(k)*100)+'% less damage taken'+(v?'. Vampires are not slowed by armor on land'+(k==='legs'?'.':', but this piece works at half strength for them.'):', and you move '+Math.round(a.sl*100)+'% slower.')+' '+wtArmTx}
@@ -10784,7 +11481,7 @@ function hud(k){
  g.fillStyle='#ffd24a';g.fillText((fists()?'Fists':WP[P.w].n)+(sh?' + '+SH[sh].n:'')+'   SP '+P.sp,16,ty);
  const nb=Object.values(P.bo).reduce((a,b)=>a+b,0),tags=(SAVE.race!=='human'?[RC[SAVE.race].n]:[]).concat(P.pk.map(k=>PK[k].n),nb?['Boons '+nb]:[]);if(tags.length){g.fillStyle='#d8c8ff';g.font='10px '+FB;g.fillText(tags.join(' + '),16,ty+13)}
  }else if(k===1){   /* top right: boss bar, mini boss bar or stage label */
- const M=B?null:enemies.find(e=>e.mini&&!e.dead);
+ if(oqHud())return;const M=B?null:enemies.find(e=>e.mini&&!e.dead);
  if(B||M){const o=B||M,nm=B?'Count Carmine, the Velvet Vampire':EN[M.t].nm,np=B?3:MB[M.t].ph,v=clamp(o.hp/o.mh,0,1);
   lagHp=Math.max(v,lagHp-HDT*.25);
   box(W-448,8,440,50);g.textAlign='left';g.font='700 14px '+FD;g.fillStyle='#ffffff';g.fillText(nm,W-438,26);
@@ -11039,7 +11736,7 @@ function drawWin(){
 function drawWorld(){
  const crumb=GX0>0;if(crumb){g.save();g.beginPath();g.rect(GX0,-2000,WW+900-GX0,4000);g.clip()}
  if(decorCv)blit(decorCv,0,G-222);
- if(th.ar){brazier(46);brazier(WW-46)}
+ ckWall();if(th.ar){brazier(46);brazier(WW-46)}
  PL.forEach(p=>{if(!(p.dead>1.5)&&p.x+p.w>cam-40&&p.x<cam+W+40){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(p.x+p.w/2,G+3,p.w*.45,4,0,0,TAU);g.fill()}});
  if(groundCv)blit(groundCv,-24,G-14);
  if(grassCv)drawGrass(grassCv,G,0);if(wtY()!==null)wtBack();
@@ -11054,7 +11751,7 @@ function drawWorld(){
  runProps();drawForgeProp();
  chests.forEach(drawChest);drawMats();
  drops.forEach(d=>{g.save();g.translate(d.x,d.y-5);g.rotate(1.2);g.fillStyle='#e8f0ff';g.fillRect(0,-1.4,12,2.8);g.fillStyle='#caa24a';g.fillRect(-2,-4,2.4,8);g.fillStyle='#3a2414';g.fillRect(-8,-1.6,6,3.2);g.restore();
-  halo(d.x,d.y-6,16,'#c58bff',.6+.3*Math.sin(T*6))});
+  halo(d.x,d.y-6,16,'#c58bff',.6+.3*Math.sin(T*6));hnDrop(d)});
  zones.forEach(drawZone);for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,q=b.r*Math.min(1,.25+.95*(1-(1-u)*(1-u)));g.fillStyle='rgba('+rgbOf(b.c).join(',')+','+(.42*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(b.x,b.y,q,q*.2,0,0,TAU);g.fill()}
  ghosts.forEach(o=>{g.save();g.globalAlpha=clamp(o.dl/.45,0,1);g.translate(0,-(1-o.dl/.45)*30);drawE(o);g.restore()});
  enemies.forEach(o=>{if(!FLY[o.t]&&!o.dead)drawE(o)});
@@ -11071,7 +11768,7 @@ function drawWorld(){
  if(P.shOut&&(cut||SCN||FG))P.shOut=null;   /* the thrown shield is back on the arm when a scene, the forge or the walk to the next island holds the game still, not frozen in the air */
  if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true)}
  pw.forEach(w=>{if(w.dz)return dzDrawW(w);const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
- eshots.forEach(drawShot);
+ eshots.forEach(drawShot);ckDraw();
  g.globalCompositeOperation='lighter';
  rings.forEach(r=>{const u=1-r.l/r.m;g.globalAlpha=Math.max(0,r.l/r.m);g.strokeStyle=r.c;g.lineWidth=5*(1-u)+1;g.beginPath();g.ellipse(r.x,r.y,r.R*u,r.R*u*.5,0,0,TAU);g.stroke();if(r.R>=85){g.globalAlpha*=.65;g.lineWidth=3*(1-u)+.8;g.beginPath();g.ellipse(r.x,r.y,r.R*u*.62,r.R*u*.31,0,0,TAU);g.stroke()}});
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
@@ -11087,7 +11784,7 @@ function drawWorld(){
  g.globalAlpha=1;
  if(mode==='play'&&!cut){
   const ch=chests.find(c=>!c.open&&Math.abs(P.x-c.x)<46&&Math.abs(P.y-c.y)<52);
-  if(ch)prompt(ch.x,ch.y-34,'E  open');
+  if(P.hnCh){}else if(ch)prompt(ch.x,ch.y-34,'E  open');
   else if(P.dg<2){const t=allFoes().find(o=>o.stuck>0&&Math.abs(o.x-P.x)<64&&Math.abs(cy(o)-(P.y-26))<80);if(t)prompt(t.x,cy(t)-60*(t.sc||1),'E  pull dagger')}}}
 let VIG=null;
 /* edge darkening and the red low-health warning are painted once and copied each frame */
@@ -11200,7 +11897,7 @@ function step(dt){
   else z.fl-=dt;
   return!z.done||z.fl>0});
  chests.forEach(c=>{const sw6v=c.vy;land(c,dt);if(c.on&&sw6v>60)sw6one('chest_land',{x:c.x,v:clamp(sw6v/500,.5,1)});if(c.open)c.open+=dt});
- drops=drops.filter(d=>{const sw6v=d.vy;land(d,dt);if(d.on&&sw6v>60)sw6one('dagger_drop',{x:d.x,v:clamp(sw6v/450,.4,.9)});if(P.dg<2&&Math.abs(P.x-d.x)<26&&Math.abs(P.y-d.y)<44){P.dg++;sw6one('dagger_pickup');spark(d.x,d.y-6,'#c58bff',8);pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'});return false}return true});
+ drops=drops.filter(d=>{const sw6v=d.vy;land(d,dt);if(d.on&&sw6v>60)sw6one('dagger_drop',{x:d.x,v:clamp(sw6v/450,.4,.9)});if(P.dg<2&&Math.abs(P.x-d.x)<26&&Math.abs(P.y-d.y)<44){P.dg++;hnPick(d);sw6one('dagger_pickup');spark(d.x,d.y-6,'#c58bff',8);pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'});return false}return true});
  PL.forEach(p=>{if(p.dead>0){p.dead-=dt;if(p.dead<=0){p.dead=0;if(sw5LR!==sw5F){sw5LR=sw5F;sfx('sw5_ledge_return',{x:p.x+p.w/2,v:.6})}}}if(p.warn>0)p.warn-=dt});
  const lt=later;later=[];lt.forEach(f=>f());
  if(mode!=='play'||SCN)return;   /* a scene that began during this tick holds the goal, the hazards and the exit too, as it holds everything else */
