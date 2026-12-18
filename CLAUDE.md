@@ -40,7 +40,11 @@ The camp's Settings tab (its ids still say `sound`: `tb-sound`, `tab-sound`, `mt
 - A text that names a key must show the player's own key. In a new string use `sgKey('e')` (gives "E", "Space", "Left click"). Texts that pass through `say()`, `prompt()` or `card()` are translated from today's letters by `sgTx`. The `<kbd>` chips of the How to play text are rewritten by `sgHelp`.
 - Other features add their own switches to the tab by pushing a row into `SGROWS`, and keep device preferences with `sgGet(name, fallback)` / `sgSet(name, value)`.
 
+## Cached layers
+The ground, the ledges, the scenery, the sky and the hills are painted once per island into off-screen canvases (`mkCv`, `buildCaches`) and only copied each frame. To have them painted again, set `dirty=true`; do not call `buildCaches()` yourself. The `kb` block next to `groundCv` gives the old layers' memory back before new ones are painted (`kbDrop`), and looks once a second whether the layers still hold their paint (`kbWatch`), so a browser that lost them cannot leave the play field black.
+
 ## Run it locally
 - `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.
 - To run a second copy that must not touch your saves: `PORT=5402 CC_SAVES=/some/other/folder python3 -I count-carmine/server.py`.
 - Tests: `count-carmine-tests/kit/suite-run.sh count-carmine/index.html` (a Mac with Google Chrome). The kit's tools find their own folder, so they run from any copy of the project. `kit/base.html` is a snapshot of the game for the tools; refresh it from `count-carmine/index.html` before building on it.
+- Speed: `run.sh` draws in software, so its timings say little about real play. `count-carmine-tests/kit/run-gpu.sh` is the same tool with the Mac's graphics card switched on; `kit/gpu-frames.js` times single frames with it.
