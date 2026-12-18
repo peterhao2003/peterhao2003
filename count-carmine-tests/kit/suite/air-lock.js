@@ -1,4 +1,6 @@
 /* air: lock-on by height (bow and the aerial shield throw), throws that bounce off ledges */
+/* The bow was reworked after this test was written: it has a quiver and a light shot leaves when the key is let go.
+   So every shot here fills the quiver and taps the key (press, 0.03 s, let go) instead of holding it. */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -29,7 +31,7 @@ try{
  rec('bow: the higher of two flyers first; V goes on by hand through the list, and the hand pick is kept',first===bat2&&second===bat&&kept===bat&&third===z&&P.lock===bat2,{a:first&&first.x,b:second&&second.x,c:third&&third.x});
  setup(3,{gr:1});hang=0;z=foe('zombie',480,G);bat=foe('bat',640,G-60);run(.05);
  rec('bow on the floor: no lock (as before), arrows fly straight',P.lock===null,{t:P.lock&&P.lock.t});
- press('e');run(.6);rel('e');rec('bow on the floor: the arrow is not locked and flew level',lost(z)>0&&lost(bat)===0,{z:lost(z),bat:lost(bat)});
+ P.bqN=9;press('e');run(.03);rel('e');run(.6);rel('e');rec('bow on the floor: the arrow is not locked and flew level',lost(z)>0&&lost(bat)===0,{z:lost(z),bat:lost(bat)});
  /* dzLock: mouse aim = no lock at all */
  setup(3);hang=1;bat=foe('bat',640,G-60);SG.aim=true;const aimOn=sgAim();run(.05);
  rec('mouse aim: dzLock() is false and the bow locks nothing',aimOn&&dzLock()===false&&P.lock===null,{aimOn,l:dzLock()});SG.aim=false;
@@ -38,18 +40,18 @@ try{
   rec('dzLock() false turns every lock off: bow and aerial shield',a===null&&s&&!s.tg&&!s.dz&&s.vy===0,{a:!!a,tg:s&&!!s.tg})}
 
  /* ---- locked arrows and ledges ---- */
- setup(3,{PL:[led(470,G-100,90)]});hang=1;z=foe('zombie',620,G);run(.05);let ks=new Set(),mb=0,dmgA=0;press('e');
+ setup(3,{PL:[led(470,G-100,90)]});hang=1;z=foe('zombie',620,G);run(.05);let ks=new Set(),mb=0,dmgA=0;P.bqN=9;press('e');run(.03);rel('e');
  run(1.5,()=>{knives.forEach(k=>{if(k.ar){ks.add(k);mb=Math.max(mb,k.dzb|0);dmgA=k.d}});if(ks.size)rel('e');if(ks.size&&!knives.length)return true});rel('e');
  const nA=ks.size,ric=snd.filter(n=>n==='dz_arrow_ricochet').length;
  rec('a locked arrow does not pass a ledge: it bounces and still reaches the locked foe',P.lock===z&&mb>=1&&mb<=2&&lost(z)>0,{mb,lost:lost(z),nA});
  rec('the arrow\'s damage is the one written on the arrow',Math.abs(lost(z)%dmgA)<.02||Math.abs(lost(z)%dmgA-dmgA)<.02,{lost:lost(z),d:dmgA,nA});
  /* same shot on the base's rule: without a lock the arrow is not stopped by ledges */
- setup(3,{gr:1,PL:[led(470,G-45,90)]});hang=0;z=foe('zombie',620,G);run(.05);press('e');run(.7);rel('e');
+ setup(3,{gr:1,PL:[led(470,G-45,90)]});hang=0;z=foe('zombie',620,G);run(.05);P.bqN=9;press('e');run(.03);rel('e');run(.7);rel('e');
  rec('an arrow that is not locked (shot from the floor) passes ledges as before',P.lock===null&&lost(z)>0&&!snd.includes('dz_arrow_ricochet'),{lost:lost(z)});
  /* a foe walled in: at most two bounces, the third ledge breaks the arrow */
  const box=()=>{const l=[led(540,G-92,130)];for(let i=0;i<5;i++){l.push(led(540,G-18*(i+1),14),led(656,G-18*(i+1),14))}return l};
  setup(3,{PL:box()});hang=1;z=foe('zombie',605,G);run(.05);ks=new Set();mb=0;press('r');   /* heavy: one piercing arrow... R in the air is the Sky Shot, so use E */
- rel('r');P.sk0='';P.acd=3;press('e');run(2,()=>{knives.forEach(k=>{if(k.ar&&!k.sky){ks.add(k);mb=Math.max(mb,k.dzb|0)}});if(ks.size)rel('e');if(ks.size&&!knives.length)return true});rel('e');
+ rel('r');P.sk0='';P.acd=3;P.bqN=9;press('e');run(.03);rel('e');run(2,()=>{knives.forEach(k=>{if(k.ar&&!k.sky){ks.add(k);mb=Math.max(mb,k.dzb|0)}});if(ks.size)rel('e');if(ks.size&&!knives.length)return true});rel('e');
  rec('a walled-in foe: a locked arrow bounces at most twice, then breaks',ks.size>0&&mb===2&&lost(z)===0&&knives.length===0&&snd.includes('dz_arrow_break'),{n:ks.size,mb,lost:lost(z),kn:knives.length});
  /* piercing kept after a bounce: a heavy arrow made by hand as strike() makes it */
  setup(3,{PL:[led(470,G-100,90)]});hang=1;z=foe('zombie',620,G);z2=foe('zombie',634,G);run(.05);

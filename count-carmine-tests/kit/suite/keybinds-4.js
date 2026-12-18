@@ -59,14 +59,15 @@ try{
  rec('help: E chip says Left click, the lock-on row is hidden',chipE.includes('Left click')&&chipE.includes('Right click')&&getComputedStyle(vli).display==='none'&&document.querySelector('#pad button[data-k="v"]').style.display==='none'&&$('helptx').textContent.includes('25% for a mini boss'),{chipE});
  openMenu('sound');rec('the binding list shows the automatic clicks and marks lock-on as off',/Left click/.test(document.querySelector('[data-sgk="e:0"]').closest('.r').textContent)&&/off with mouse aim/.test(document.querySelector('[data-sgk="v:0"]').closest('.r').textContent),{});closeMenu();keys();
  /* aiming: a target up and to the right */
- const shot=(w,fire,wait,tx,ty,px,py)=>{st(w);if(w===0){SAVE.shs={thr:1};SAVE.she='thr';P.shcd=0}const z=dummy(P.x+tx,G+ty),h=hold(z,P.x+tx,G+ty);h();pt(P.x+px,G+py);run(.05,h);fire();run(wait,h);keys();mu(window,0);mu(window,2);return z};
+ const shot=(w,fire,wait,tx,ty,px,py)=>{st(w);if(w===0){SAVE.shs={thr:1};SAVE.she='thr';P.shcd=0}const z=dummy(P.x+tx,G+ty),h=hold(z,P.x+tx,G+ty);h();pt(P.x+px,G+py);run(.05,h);fire();if(w===3){run(.03,h);mu(window,0)}   /* the bow shoots when the button is let go (held, it draws) */
+  run(wait,h);keys();mu(window,0);mu(window,2);return z};
  const TX=190,TY=-150;   /* the zombie's feet; its middle is about 28 higher */
  const mid=z=>cy(z)-G;
  let z=shot(3,()=>md(cv,0),.9,TX,TY,TX,TY-28);rec('bow, light: arrows fly to the pointer up right and hit',z.hp<z.mh,{hp:z.hp});
  z=shot(3,()=>md(cv,0),.9,TX,TY,TX,-28);rec('bow: with the pointer level they miss the same target',z.hp===z.mh,{});
  z=shot(3,()=>md(cv,2),1.5,TX,TY,TX,TY-28);rec('bow, heavy: flies to the pointer and hits',z.hp<z.mh,{hp:z.hp});
  z=shot(3,()=>md(cv,0),.9,-TX,TY,-TX,TY-28);rec('bow: up left as well (the hero turns)',z.hp<z.mh&&P.f===-1,{hp:z.hp,f:P.f});
- st(3);pt(P.x+TX,G+TY-28);run(.05);md(cv,0);let ar=null;run(.6,()=>{if(!ar&&knives.length)ar=knives.slice()});mu(window,0);
+ st(3);pt(P.x+TX,G+TY-28);run(.05);md(cv,0);run(.03);mu(window,0);let ar=null;run(.6,()=>{if(!ar&&knives.length)ar=knives.slice()});mu(window,0);
  {const k=ar&&ar[0],want=Math.atan2(TY-28+35,TX-18),sp=k?Math.hypot(k.vx,k.vy):0;rec('arrow: same speed as before, no lock, angle to the pointer',!!k&&Math.abs(sp-WP[3].L.sp)<1&&!k.lk&&Math.abs((ar.reduce((s,q)=>s+Math.atan2(q.vy,q.vx),0)/ar.length)-want)<.03,{sp,want,n:ar&&ar.length})}
  z=shot(0,()=>press('q'),.8,TX,TY,TX,TY-28);rec('knife: flies to the pointer and hits',z.hp<z.mh,{hp:z.hp});
  z=shot(0,()=>press('q'),.8,TX,TY,TX,-28);rec('knife: pointer level, it misses that target',z.hp===z.mh,{});
@@ -75,7 +76,7 @@ try{
  z=shot(0,()=>press('x'),.25,TX,TY,TX,-28);rec('shield: pointer level, it flies level and misses',z.hp===z.mh&&P.shOut&&Math.abs(P.shOut.y-(P.y-28))<3,{});run(2);
  z=shot(6,()=>press('q'),.9,TX,TY,TX,TY-28);rec('trident: flies to the pointer and hits',z.hp<z.mh,{hp:z.hp});run(2);
  /* straight down is allowed too, nothing goes through his back */
- st(3);pt(P.x-6,G-200);P.f=1;run(.05);md(cv,0);ar=null;run(.3,()=>{if(!ar&&knives.length)ar=knives.slice()});mu(window,0);rec('pointer just behind him inside the dead zone: the arrows leave ahead',!!ar&&ar.reduce((s,q)=>s+q.vx,0)>=0&&ar[0].vy<0,{v:ar&&[ar[0].vx,ar[0].vy]});
+ st(3);pt(P.x-6,G-200);P.f=1;run(.05);md(cv,0);run(.03);mu(window,0);ar=null;run(.3,()=>{if(!ar&&knives.length)ar=knives.slice()});mu(window,0);rec('pointer just behind him inside the dead zone: the arrows leave ahead',!!ar&&ar.reduce((s,q)=>s+q.vx,0)>=0&&ar[0].vy<0,{v:ar&&[ar[0].vx,ar[0].vy]});
  /* lock-on */
  st(3);const zl=dummy(P.x+150,G);P.y=G-160;P.on=false;P.vy=0;leave();
  SG.aim=false;run(.02);const lk0=P.lock;SG.aim=true;run(.02);rec('no lock-on: in the air with the bow nothing is locked (it is in keys mode)',lk0===zl&&P.lock===null,{lk0:!!lk0,lk:!!P.lock});
