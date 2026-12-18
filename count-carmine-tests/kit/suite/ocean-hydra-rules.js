@@ -1,0 +1,74 @@
+(function(){
+const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
+function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{
+ window.__noCamp=1;const DT=1/120;
+ const fresh=(d,pre)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=d||0;DIFF=d||0;if(pre)pre();cleanSave();save();startPlay();cut=null};
+ const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+ const def=(s,goal,t,haz)=>({s,kind:'normal',goal:goal||'clear',th:t||'meadow',name:'Test',haz:haz||'',chest:false,forge:false});
+ const stage=(s,goal,d,t,pre,haz)=>{fresh(d,pre);keys();setupStage(s,def(s,goal,t,haz));cut=null;gs.ev=null;enemies=[];zones=[];eshots=[];chests=[];P.x=400;P.y=G;P.on=true;P.vy=0;P.hp=P.mh;P.st=P.ms};
+ /* ocean level L on difficulty d (2 Hard, 3 God); quiet:1 keeps the boss from attacking */
+ const ocean=(L,d,pre,quiet)=>{fresh(d===undefined?2:d,pre);keys();setupStage(OQ_AT-1,oqDef(L));cut=null;P.x=400;P.y=G;P.on=true;P.vy=0;P.hp=P.mh;P.st=P.ms;if(quiet&&gs.oqB)gs.oqB.st.cd=1e9;return gs.oqB};
+ const run=(sec,each)=>{let t=0;while(t<sec){if(each&&each(t)===true)break;step(DT);t+=DT}return t};
+ const near=(a,b,e)=>Math.abs(a-b)<=(e===undefined?.011:e);
+ /* the Hydra: its level, its three heads, the stages, the parts, the scheduler's three rules, the damage caps */
+ window.__oqOn=1;
+ const MID={sk:{mig:3,end:2,vit:2},bo:{might:1},en:1};
+ const mid=(d,w)=>{const b=ocean(3,d,()=>{SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1};SAVE.wl=[w||0]});P.w=w||0;Object.assign(P.sk,MID.sk);P.bo=Object.assign({},MID.bo);P.en={[w||0]:MID.en};stats();P.crit=0;P.hp=P.mh;P.st=P.ms;return b};
+ const kill=o=>{o.hp=1;hurtFoe(o,5,'X')};
+ let b=ocean(3,2),st=b.st;
+ rec('registered over the placeholder: name, width 960, pillars 165/470/790, limit 5:30',b.nm==='The Hydra'&&WW===960&&gs.oqPil.map(p=>p.x).join()==='165,470,790'&&gs.oqT0===330,{nm:b.nm,WW});
+ {let far=0;for(let x=10;x<=WW-10;x+=5)far=Math.max(far,Math.min(...gs.oqPil.map(p=>Math.abs(p.x-x))));rec('every x of the level is within 170 px of a pillar',far<=170,{far});
+  const slow=272*.6*.85*.7,sw=Math.max(...WP.map(w=>w.H.t))/.85;out.data.reach={far,slow,sw,need:sw+(far-OQ_HIDR+4)/slow};
+  rec('the slowest hero ends the longest heavy swing and reaches a pillar inside the hide warning ('+OQH.A.hide.t+' s)',sw+(far-OQ_HIDR+4)/slow<OQH.A.hide.t,{far,slow,sw})}
+ rec('exactly three targets, 800 / 900 / 1,000 on Hard, heads 2 and 3 asleep (inv)',b.tg.length===3&&b.tg.map(o=>o.mh).join()==='800,900,1000'&&b.tg.map(o=>o.inv|0).join()==='0,1,1'&&b.tg.every(o=>!o.oqTch),{});
+ rec('only the awake head can be hit: the sleepers are not among the foes',foes().includes(b.tg[0])&&!foes().includes(b.tg[1])&&!foes().includes(b.tg[2]),{});
+ b=ocean(3,3);rec('God: 1,000 / 1,125 / 1,250',b.tg.map(o=>o.mh).join()==='1000,1125,1250',{m:b.tg.map(o=>o.mh)});
+ /* quiet */
+ b=ocean(3,2,null,1);run(20);rec('quiet (b.st.cd=1e9): no attack in 20 s',gs.oqW.length===0,{n:gs.oqW.length});
+ /* stages and parts */
+ b=ocean(3,2);st=b.st;P.x=200;run(.2);
+ rec('heads follow oqx/oqy: head 1 rests in reach of the middle pillar',Math.abs(b.tg[0].x-540)<12&&Math.abs(b.tg[0].y-(G-66))<14,{x:b.tg[0].x,y:b.tg[0].y});
+ st.cd=0;run(.05);const w0=gs.oqW[0];rec('stage 1: the Biter attacks first with a blue bite',st.stg===1&&w0&&w0.k==='w'&&st.hd[0].a&&st.hd[0].a.f==='bite',{});
+ kill(b.tg[0]);
+ rec('head 1 beaten: part 0 drops, its own warning is taken back, stage 2, head 2 awake, head 3 asleep',gs.oqDr.length===1&&gs.oqDr[0].p===0&&!gs.oqW.includes(w0)&&st.stg===2&&b.tg[1].inv===0&&b.tg[2].inv===1&&st.hd[0].m===2&&st.hd[1].m===1&&!b.dead,{dr:gs.oqDr,stg:st.stg});
+ rec('the waking head waits '+OQH.WAKE+' s before it attacks',st.cd>=OQH.WAKE-.01,{cd:st.cd});
+ kill(b.tg[1]);rec('head 2 beaten: part 1, stage 3, head 3 awake',gs.oqDr.some(d=>d.p===1)&&st.stg===3&&b.tg[2].inv===0&&!b.dead,{});
+ run(.1);kill(b.tg[2]);run(.2);
+ rec('head 3 beaten: part 2, all three parts counted, the Hydra is beaten and the level cleared',gs.oqParts===7&&cleared&&SAVE.wf[6]===1,{p:gs.oqParts,cleared});
+ /* the scheduler, per stage, Hard and God: every warning's go-off time is logged */
+ for(const d of [2,3])for(const sg of [1,2,3]){
+  b=mid(d,0);st=b.st;for(let i=0;i<sg-1;i++)kill(b.tg[i]);gs.oqDr=[];P.x=430;
+  const L=[],seen=new Set(),hs=new Set(),starts=[];let bad='',maxPc=0,maxHide=0,hp0=P.mh;
+  run(150,()=>{P.hp=P.mh;hp0=P.hp;P.x=430+Math.sin(b.t*.3)*120;
+   for(const h of st.hd)if(h.a)hs.add(h.i);
+   for(const w of gs.oqW){if(!seen.has(w)){seen.add(w);starts.push({t:b.t,hide:w.hide,k:w.k,n:gs.oqW.filter(q=>!q.done&&q!==w).length});
+     if(w.hide&&w.unb&&gs.oqW.some(q=>!q.done&&q!==w))bad+=' hide started with a live warning at '+b.t.toFixed(1)}
+    if(w.done&&!w.oqhT){w.oqhT=b.t;L.push({t:b.t,k:w.k,hide:w.hide,unb:w.unb,m:w.m})}}});
+  L.sort((p,q)=>p.t-q.t);let minGap=9,minBlue=9,minHide=99,lastHide=-99;
+  for(let i=1;i<L.length;i++){const g0=L[i].t-L[i-1].t;if(!L[i].unb&&!L[i-1].unb)minBlue=Math.min(minBlue,g0);else minGap=Math.min(minGap,g0)}
+  for(const q of L)if(q.hide){minHide=Math.min(minHide,q.t-lastHide);lastHide=q.t;
+   /* nothing else goes off from its start until HAFT + the shortest warning after it */
+   if(L.some(v=>v!==q&&v.t>q.t-q.m+.02&&v.t<q.t+OQH.HAFT+.9))bad+=' something went off around the hide attack of '+q.t.toFixed(1)}
+  const nh=L.filter(q=>q.hide).length;
+  out.data[DIFN[d]+' stage '+sg]={n:L.length,hides:nh,minGap:+minGap.toFixed(2),minBlue:+minBlue.toFixed(2),minHide:+minHide.toFixed(1),heads:[...hs].join('')};
+  rec(DIFN[d]+', stage '+sg+': '+sg+' head(s) attack; two attacks never go off within '+OQH.LAND+' s unless both are blue (then '+OQH.A.volley.gap+' s); hide attacks alone and at least '+OQH.HGAP+' s apart',
+   hs.size===sg&&L.length>20&&nh>=3&&minGap>=OQH.LAND-.02&&minBlue>=OQH.A.volley.gap-.02&&minHide>=OQH.HGAP&&!bad&&L.every(q=>!q.hide||q.m>=OQ_HMIN),{bad,minGap,minBlue,minHide,nh,hs:[...hs],n:L.length})}
+ /* damage caps on the mid-journey hero: each attack taken in full */
+ {const caps={};
+  for(const k of Object.keys(OQH.A)){b=mid(2,0);st=b.st;st.cd=1e9;if(k==='wbite'||k==='bolt'){kill(b.tg[0]);st.cd=1e9}
+   const h=k==='wbite'?st.hd[0]:k==='bolt'?(kill(b.tg[1]),st.cd=1e9,st.hd[1]):st.hd[0];
+   P.x=430;P.y=G;P.hurt=0;P.hp=P.mh;oqhGo(b,h,k);let lo=0;run(OQH.A[k].t+2.4,()=>{P.x=430;P.y=G;P.vy=0;if(P.hp<P.mh){lo=Math.max(lo,(P.mh-P.hp)/P.mh);P.hp=P.mh;P.hurt=0}});caps[k]=+lo.toFixed(3)}
+  out.data.caps=caps;
+  rec('each attack takes exactly its share of max health; ordinary at most 30%, the hide attack at most 45%',Object.keys(OQH.A).every(k=>near(caps[k],OQH.A[k].pc,.004)&&caps[k]<=(k==='hide'?.45:.3)),caps)}
+ /* bite and bash end where the neck ends */
+ b=mid(2,0);st=b.st;st.cd=1e9;P.x=60;P.y=G;oqhGo(b,st.hd[0],'bite');{const w=gs.oqW[0];run(1.5,()=>{P.x=60;P.y=G});rec('a hero far to the left is out of the bite\'s reach ('+OQH.RCH+' px from the shoulder)',w.done&&w.res===0&&P.hp===P.mh&&w.x>200,{x:w.x,res:w.res})}
+ /* a parried bite dazes the head */
+ b=mid(2,0);st=b.st;st.cd=1e9;P.x=494;P.y=G;oqhGo(b,st.hd[0],'bite');{const w=gs.oqW[0];run(2,()=>{P.x=494;P.y=G;if(!w.done&&w.t<.1&&!K.f)press('f');return !!w.done});rel('f');
+  rec('a parried bite hurts nobody and dazes the head for '+OQH.DAZE+' s (no attack from it meanwhile)',w.res===2&&P.hp===P.mh&&st.hd[0].daze>OQH.DAZE-.3,{res:w.res,daze:st.hd[0].daze});
+  st.cd=0;run(1);rec('a dazed head does not attack',gs.oqW.filter(q=>!q.done).length===0,{});run(1.6);rec('and attacks again when the daze is over',gs.oqW.some(q=>!q.done),{})}
+ /* an unknown sound name is silent and harmless */
+ {let ok=1;try{sfx('oqh_no_such_sound',{x:1})}catch(e){ok=0}rec('sfx with an unknown oqh_ name does not throw',ok,{})}
+ out.data.oqErr=oqErr||undefined;rec('no error inside an oq hook',!oqErr,oqErr);
+}catch(e){rec('threw',false,String(e&&e.stack||e))}
+finish()})();
