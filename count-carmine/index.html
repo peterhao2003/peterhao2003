@@ -1664,7 +1664,7 @@ function jnStep(dt){const s=cut,d=JN[s.jn];SS.time-=dt;s.t+=dt;   /* the trip do
  s.u=clamp(s.t/s.dur,0,1);try{if(d.step)d.step(s,dt)}catch(e){scErr=String(e&&e.stack||e);s.t=s.dur}   /* an error ends the trip (scErr, as for scenes) */
  if(cut===s&&(s.t>=s.dur||tap('enter')))jnEnd(s)}
 /* the journey is over (or skipped): the usual arrival; the castle road already ends inside the hall */
-function jnEnd(s){cut=null;sfx('jn_arrive');startCut('arrive');if(JN[s.jn].castle){endCut();fade=0;flash=1}}
+function jnEnd(s){kbJn(s);cut=null;sfx('jn_arrive');startCut('arrive');if(JN[s.jn].castle){endCut();fade=0;flash=1}}
 function jnDraw(){
  const s=cut,d=JN[s.jn];g.save();try{d.draw(s)}catch(e){scErr=String(e&&e.stack||e);s.t=Math.max(s.t,s.dur)}g.restore();g.globalAlpha=1;g.globalCompositeOperation='source-over';
  jnCard(s);
@@ -5190,7 +5190,7 @@ function colCv(c){let v=COLM[c];if(!v){const k=rgbOf(c).join(',');v=document.cre
 function pillar(x,y,w,h,c,a){if(!(w>0&&h>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation;g.globalAlpha=al*(a===undefined?1:a);g.globalCompositeOperation='lighter';g.drawImage(colCv(c),x-w/2,y-h,w,h);g.globalAlpha=al;g.globalCompositeOperation=op}
 function glow(){}
 function noGlow(){}
-function mkCv(w,h,opq){const c=document.createElement('canvas');c.width=Math.ceil(w*S);c.height=Math.ceil(h*S);const x=opq?c.getContext('2d',{alpha:false}):c.getContext('2d');x.scale(S,S);c.lw=c.width/S;c.lh=c.height/S;return[c,x]}
+function mkCv(w,h,opq){const c=document.createElement('canvas');c.width=Math.ceil(w*S);c.height=Math.ceil(h*S);const x=opq?c.getContext('2d',{alpha:false}):c.getContext('2d');c.lw=c.width/S;c.lh=c.height/S;return kbCv(c,x,opq)}
 function blit(c,x,y){g.drawImage(c,x,y,c.lw,c.lh)}
 function onto(x,fn){const o=g;g=x;try{fn()}finally{g=o}}
 function archPath(x,y,w,h){g.beginPath();g.moveTo(x-w/2,y+h);g.lineTo(x-w/2,y+w/2);g.arc(x,y+w/2,w/2,PI,0);g.lineTo(x+w/2,y+h);g.closePath()}
@@ -5199,6 +5199,63 @@ function fit(){const r=cv.clientWidth||W,s=clamp(Math.round(r*(window.devicePixe
 
 /* ---------- cached layers: ground, platforms, scenery, castle ---------- */
 let groundCv=null,decorCv=null,castleCv=null;
+/* ---------- kb: cached layers can never stay black ----------
+   The ground, the ledges, the scenery, the sky and the hills are painted once into pictures (mkCv) and only copied each frame. A browser can
+   leave such a picture empty in two ways, and the game never noticed, so the island stayed black behind the things that are drawn live:
+   (1) it refuses the memory for a new picture when too many old ones are still alive (the old layers of every island visited and every
+       journey were only forgotten, never given back, about 35 MB an island at full sharpness), and then every drawing into it does nothing;
+   (2) it throws the contents of all pictures away (the graphics driver restarts, the computer sleeps, a tab is brought back).
+   So: kbDrop gives the memory of the old layers back before new ones are painted, kbCv keeps mkCv from failing, and kbWatch looks once a
+   second (never per frame) whether the layers still hold their paint and has them painted again if not. Nothing here uses rnd(). */
+const KBMAX=16384,KBAREA=16777216;   /* a picture wider, taller or larger than this is refused by some browsers (phones, Safari) */
+let kbL=[],kbT=0,kbI=0,kbAll=0,kbP=null,kbBad=0,kbLost=0,kbBadT=-99,kbTry=0,kbErr=0,kbHeals=0;
+/* give a picture's memory back at once (a picture of size 1 can still be drawn without an error) */
+function kbFree(c){if(c&&c.getContext&&c.width>1){if(c.an)kbFree(c.an.c);c.width=c.height=1}}
+const kbEv=()=>{kbLost=1;kbT=-9};
+/* the end of mkCv: a picture the browser would not make, or one over the safe size, is noted (kbWatch then asks for a smaller scale), and
+   painting into it must not throw: it goes to a stand-in instead */
+function kbCv(c,x,opq){c.kbO=opq?1:0;
+ if(!x||c.width>KBMAX||c.height>KBMAX||c.width*c.height>KBAREA)kbBad=1;
+ if(!x){const d=document.createElement('canvas');d.width=d.height=1;x=d.getContext('2d')}
+ x.scale(S,S);if(c.addEventListener){c.addEventListener('contextlost',kbEv);c.addEventListener('contextrestored',kbEv)}
+ return[c,x]}
+/* the layers of the island that are painted once and are alive now */
+function kbLayers(){const a=[groundCv,decorCv,castleCv,grassCv];if(BGC)for(const k in BGC){const v=BGC[k];a.push(v&&v.cv||v)}
+ for(const c of CSL)a.push(c);for(const p of PL)a.push(p.cv,p.gv);for(const p of stones)a.push(p.cv,p.gv);return a.filter(c=>c&&c.getContext)}
+/* does a layer hold paint? 1 yes, 0 no, -1 cannot tell. Its top left pixel is copied into a 1 pixel picture and read there (reading the layer
+   itself could make the browser move it out of the graphics card). A see-through layer gets a mark there first: 2% black on one pixel, under
+   whatever is painted. An opaque one (the sky) is known by its own colour, once it has been seen painted */
+function kbLook(c){try{const x=c.getContext('2d');if(!x||(x.isContextLost&&x.isContextLost()))return 0;
+  if(!c.kbO&&!c.kbM){c.kbM=1;x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='destination-over';x.fillStyle='rgba(0,0,0,.02)';x.fillRect(0,0,1,1);x.restore()}
+  if(!kbP){const q=document.createElement('canvas');q.width=q.height=1;kbP=q.getContext('2d',{willReadFrequently:true})}
+  kbP.clearRect(0,0,1,1);kbP.drawImage(c,0,0,1,1,0,0,1,1);const d=kbP.getImageData(0,0,1,1).data;
+  return c.kbO?(d[0]+d[1]+d[2]>0?1:c.kbOk?0:-1):d[3]>0?1:0}catch(e){return-1}}
+/* once a second: remember the layers (so that kbDrop can give them back), look at one of them in turn, or at all of them after an island was
+   painted, the page came back or the browser reported lost pictures */
+function kbWatch(){kbT=T;const a=kbLayers();for(const c of a)if(!c.kbK){c.kbK=1;kbL.push(c)}
+ let bad=kbLost?2:kbBad?1:0;const full=kbAll&&!dirty&&(BGC||th.castle);
+ if(!bad&&!dirty)for(let i=0,n=full?a.length:Math.min(1,a.length);i<n&&!bad;i++){const c=a[kbI++%a.length],r=kbLook(c);if(r===0)bad=c.kbOk?2:1;else if(r>0)c.kbOk=1}
+ if(full){kbAll=0;if(!bad)kbTry=0}
+ if(bad)kbHeal(bad===1)}
+/* paint everything again, at most every 2 s; den: a picture could not be made at all. The first time the memory given back by kbDrop may be
+   enough; if it fails again the pictures are made half a step less sharp, as the game already does when the frame rate cannot be held */
+function kbHeal(den){if(T>=kbBadT&&T-kbBadT<2){kbAll=1;return}
+ if(kbTry>6){if(T>=kbBadT&&T-kbBadT<30)return;kbTry=0}
+ kbBadT=T;kbLost=0;kbBad=0;kbHeals++;
+ if(den&&kbTry++>0&&S>1){SCAP=Math.max(1,S-.5);fit()}
+ dirty=true;
+ /* the other pictures that are painted once */
+ if(VIG){kbFree(VIG.l);kbFree(VIG.r);kbFree(VIG.red);VIG=null}if(DRK){kbFree(DRK.c);DRK=null}if(wtC){kbFree(wtC.sh);kbFree(wtC.ca);wtC=null}if(TLC){kbFree(TLC.c);TLC=null}
+ hudC.forEach(p=>kbFree(p[0]));hudS=0;for(const k in HALO)delete HALO[k];for(const k in COLM)delete COLM[k];if(FG)FG.cs=0}
+/* before an island's layers are painted: the old ones give their memory back */
+function kbDrop(){for(const c of kbLayers())kbFree(c);for(const c of kbL)kbFree(c);kbL=[];kbI=0;kbAll=1;kbT=Math.min(kbT,T-.7)}
+/* paints the layers; a painting that fails is tried again on the next frames (three times) instead of never */
+function kbBuild(){kbDrop();try{buildCaches();kbErr=0}catch(e){dirty=++kbErr<4;if(!dirty)kbErr=0}}
+/* a journey is over: the pictures it kept in its own state (s.lay and the like, one level deep) give their memory back */
+function kbJn(s){try{const one=v=>{if(v&&v.getContext){kbFree(v);return 1}};
+  for(const k in s){const v=s[k];if(k==='from'||k==='to'||k==='th'||!v||typeof v!=='object'||one(v))continue;for(const j in v){const u=v[j];if(u&&typeof u==='object'&&!one(u)&&Array.isArray(u))one(u[0])}}}catch(e){}}
+if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden){kbAll=1;kbT=-9}});
+if(typeof addEventListener==='function')addEventListener('pageshow',()=>{kbAll=1;kbT=-9});
 const stoneTh=()=>!!(th.ar||th.castle);
 function buildCaches(){dirty=false;buildGround();decorCv=null;castleCv=null;BGC=null;CSL=[];grassCv=stoneTh()?null:mkGrass(0,WW);if(th.castle)buildCastle();else if(!th.ar)buildDecor();PL.forEach(p=>{p.cv=null;p.gv=null});stones.forEach(p=>{p.cv=null;p.gv=null})}
 function grassCap(x0,x1,r){
@@ -10772,7 +10829,7 @@ function hudLayer(){
 function draw(){
  /* wiping the whole canvas first lets the browser drop any frame it has not shown yet, so drawing faster than the screen costs little */
  g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';g.clearRect(0,0,cv.width,cv.height);g.setTransform(S,0,0,S,0,0);
- if(dirty)buildCaches();
+ if(T-kbT>1||T<kbT)kbWatch();if(dirty)kbBuild();
  if(mode==='win'){drawWin();camP=cam;return}
  if(jnOn()){jnDraw();camP=cam;return}
  g.save();
