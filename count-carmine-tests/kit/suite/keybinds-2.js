@@ -53,8 +53,8 @@ try{
  mode='title';TS.view='how';renderTitle();const tk=[...$('title').querySelectorAll('.how kbd')].map(e=>e.textContent).join(' ');
  rec('title panel chips show the new keys',tk===want,{tk});
  /* camp cards (weapon texts) */
- const c1=card('','','',WP[3].info,'');rec('weapon text in a card',c1.includes(sgKey('e')+' fires two arrows, '+sgKey('r')+' a piercing shot')&&c1.includes('Hold '+sgKey('g')+':'),{c1:c1.slice(0,300)});
- rec('weapon table itself is untouched',WP[3].info.includes('E fires two arrows, R a piercing shot'),{});
+ const c1=card('','','',WP[3].info,'');rec('weapon text in a card',c1.includes('Tap '+sgKey('e')+' to loose up to 3 arrows')&&c1.includes('; '+sgKey('r')+' fires up to 2 slow piercing arrows'),{c1:c1.slice(0,300)});
+ rec('weapon table itself is untouched',WP[3].info.includes('Tap E to loose up to 3 arrows')&&WP[3].info.includes('; R fires up to 2 slow piercing arrows'),{});
  /* long names */
  sgBind('enter',0,'mouse4');rec('long key name is shortened on the skip label',sgSkip()==='MB5 skips',{s:sgSkip()});
  sgBind('e',0,'<');rec('a key like < is named in words',sgKey('e')==='Less-than'&&SG.tiny.e==='<',{k:sgKey('e')});

@@ -46,7 +46,7 @@ try{
   trail2:{k:'trail',v:n=>{stage(7);S('trail',n);P.w=1;stats();safe();P.dcd=0;P.dash=0;ground(300);P.f=1;const o=foe('skeleton',360);o.hp=o.mh=1e6;o.guard=0;hl=[];press('c');step(DT);rel('c');run(.4);return hl.filter(h=>h.k==='L').reduce((s,h)=>s+h.a,0)},want:[5,7.5,10],txt:['+5','+7.5','+10']},
   /* Splitting Shots: count the extra projectiles in units of one full-damage projectile */
   split:{v:n=>{stage(7);S('split',n);P.w=0;stats();P.sk.kni=0;knives=[];throwQ();return knives.reduce((s,k)=>s+k.d,0)/6},want:[1,1.5,2],txt:['one extra projectile','half damage','full damage']},
-  split2:{k:'split',v:n=>{stage(7);S('split',n);P.w=3;stats();P.lock=null;knives=[];strike('L');return knives.reduce((s,k)=>s+k.d,0)/WP[3].L.d},want:[1,1.5,2]},
+  split2:{k:'split',v:n=>{stage(7);S('split',n);P.w=3;stats();P.lock=null;knives=[];P.bqN=9;strike('L');return knives.reduce((s,k)=>s+k.d,0)/WP[3].L.d},want:[.65,.65,.65]}   /* the reworked bow: a tap deals 0.65 and a light shot lets at most 3 arrows fly, so every copy past the first adds nothing to it */,
   split3:{k:'split',v:n=>{stage(7);SAVE.race='vampire';P.w=5;S('split',n);P.sk.kni=0;knives=[];throwQ();const r=knives.reduce((s,k)=>s+k.d,0)/7;SAVE.race='human';stats();return r},want:[1,1.5,2]},
   /* Cloud Boots: the boon's air jumps, each counted as (its launch speed / a full air jump's)^2, i.e. by height */
   hop:{v:n=>{stage(7);S('hop',n);const base=2;let h=0;keys();ground(400);press('w');step(DT);rel('w');step(DT);
