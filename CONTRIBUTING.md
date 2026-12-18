@@ -76,7 +76,7 @@ The tests need a Mac with Google Chrome and `python3`. From the project folder:
 count-carmine-tests/kit/suite-run.sh count-carmine/index.html
 ```
 
-That runs every test in `count-carmine-tests/kit/suite/` on the game and prints one line per test. One check in `minis-usage` plays long random fights and fails now and then on any version; a failure anywhere else is real.
+That runs every test in `count-carmine-tests/kit/suite/` on the game and prints one line per test. A few checks play long random fights (`sniper`, `count-new-moves`) and fail very rarely on any version: run that one file again with `kit/run.sh` before you believe a single failure. A failure that repeats is real.
 
 The other tools in `count-carmine-tests/kit/` are described in its `README.txt`: `run.sh` runs one test, `film.sh` and `shot.sh` take pictures of the game. `base.html` there is a snapshot of the game that the tools use when you name no page.
 

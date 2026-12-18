@@ -14,8 +14,7 @@ FILES
   shot.sh <script.js> <out.png> [page.html]  screenshot of the whole page, HTML menus included (camp, admin, title). See example-shot.js.
   smoke.js, example-test.js                  a minimal test, and an example with the usual helpers (fresh, stage, foe, run, mini, castle).
   suite/                                     30 tests that pass on base.html today (boons, sniper, parry, stay, shield, gameplay, the bosses' moves,
-                                             18 bug-fix tests ...): they must keep passing on your page (minis-usage has one check that fails at random
-                                             now and then on every version: the archmage's 45 s fights).
+                                             18 bug-fix tests ...): they must keep passing on your page (a check in sniper or count-new-moves fails very rarely at random on any version: run that file again alone before you believe a single failure).
   suite-run.sh <page.html> [dir]             runs the whole suite on a page, 8 tests at a time, and prints one line per test.
   recovered/                                 older test files for reference only (many are stale).
   server.py, start-game.command              READ-ONLY copies of the game's local helper (only save-file work needs them).

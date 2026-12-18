@@ -19,6 +19,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #stage:fullscreen #view{width:min(100vw,calc(100vh*1.7778))}
 #view{position:relative;width:100%;container-type:inline-size}
 #c{width:100%;max-width:100%;display:block;aspect-ratio:16/9;border:3px solid var(--bd);border-radius:10px;touch-action:none;background:#17112a;box-sizing:border-box;outline:none}
+#stage{position:relative}
 #contrib{position:absolute;right:0;top:100%;margin-top:3px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:10px;line-height:1.2;letter-spacing:.04em;color:var(--fg);opacity:.9}
 #contrib div{display:flex;gap:5px}
 #contrib a{color:inherit;text-decoration:none;display:block;border-radius:50%}
@@ -207,7 +208,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #pad button{font:inherit;font-size:14px;padding:11px 12px;border:2px solid var(--bd);border-radius:12px;background:var(--btn);color:var(--fg);touch-action:none;user-select:none;-webkit-user-select:none}
 @media (pointer:coarse){#pad{display:flex}}
 </style>
-<div id="stage"><div id="view"><canvas id="c" width="800" height="450" tabindex="0" aria-label="Count Carmine sword action game"></canvas><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div>
+<div id="stage"><div id="view"><canvas id="c" width="800" height="450" tabindex="0" aria-label="Count Carmine sword action game"></canvas>
 <div id="title" hidden></div>
 <div id="menu" hidden>
 <div id="mhead"><h2>Camp</h2><div id="tabs" role="tablist" aria-label="Camp sections"><button id="tb-next" data-tab="next" role="tab" hidden>Next island</button><button id="tb-shop" data-tab="shop" role="tab" hidden>Merchant</button><button id="tb-forge" data-tab="forge" role="tab" hidden>Forge</button><button id="tb-inv" data-tab="inv" role="tab">Inventory</button><button id="tb-skills" data-tab="skills" role="tab">Skills</button><button id="tb-race" data-tab="race" role="tab">Race</button><button id="tb-run" data-tab="run" role="tab">Run</button><button id="tb-save" data-tab="save" role="tab">Save</button><button id="tb-sound" data-tab="sound" role="tab">Settings</button><button id="tb-admin" data-tab="admin" role="tab">Admin</button></div></div>
@@ -230,8 +231,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <h3>Save code <span class="nt">A backup you carry by hand</span></h3><p class="info">Make a code on one device, paste it into this box on another and load it. Loading a code adds its unlocks to that device and never removes anything.</p>
 <textarea id="sv-code" rows="3" spellcheck="false" autocomplete="off" aria-label="Save code"></textarea>
 <div class="bt"><button id="sv-make">Make a code</button><button id="sv-copy">Copy</button><button id="sv-load">Load this code</button></div><p class="info" id="sv-msg" role="status"></p></div>
-<div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div></div>
-<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul><ul><li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li><li>Mouse aim (camp, Settings tab, Control): the hero faces and aims at the mouse pointer, left click is the light attack and right click the heavy attack, walking stays on the keys, and there is no lock-on.</li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
+<div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div></div>
+<div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Controls</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>move</span></li><li><span class="k"><kbd>W</kbd></span><span>jump (again in the air to double jump)</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through platforms</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open chests and pull daggers out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack (in the air: an Air Smash, or a Sky Shot with the bow, every 4 s)</span></li><li><span class="k"><kbd>F</kbd></span><span>block (tap it as a hit lands to parry; a missed parry means no parry for 1 s, but you can still block)</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw knives (with daggers: a dagger; with the trident: the trident itself; with Carmine's rapier, as a vampire: blood orbs)</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield (with the sword, spear or trident; again 3 s after a throw)</span></li><li><span class="k"><kbd>G</kbd></span><span>weapon skill (keep it held for a longer, stronger version with a long recharge)</span></li><li><span class="k"><kbd>V</kbd></span><span>change bow lock-on (the bow locks on only in the air or from above)</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>swap between the two weapons you carry</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off (so does the Sound button under the game)</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li></ul><ul><li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li><li>Mouse aim (camp, Settings tab, Control): the hero faces and aims at the mouse pointer, left click is the light attack and right click the heavy attack, walking stays on the keys, and there is no lock-on.</li></ul></div><div class="hw"><h4>Weapons and the forge</h4><ul><li>You start with the sword; the others are made at a forge from iron (knights drop it) and wood (goblins drop it) and kept for good.</li><li>Each forge can also enhance a carried weapon for the rest of the run.</li><li>The trident takes 14 iron and 8 wood. <b>Q</b> throws it through every foe in its way, even through a raised guard (not a boss's), and it flies back to your hand, ready again 4 s after the throw.</li><li>Its <b>G</b> raises a bubble that blocks every attack for 2 s; hold <b>G</b> to swell the bubble and burst it as a wave.</li><li>In the water, rain, wind or lightning every trident hit deals 25% more.</li><li>Each weapon has its own Air Smash (heavy attack in the air): the axe sends a shockwave along the ground, the sword a slice, the spear lets you vault onto it and stamp a second time, and the daggers are thrown down and snap back into your hands. The rapier, the bow and the trident keep theirs.</li><li>A Throwing Shield thrown in the air locks onto a foe (flying foes first, then the highest one) and bounces off ledges up to 3 times on its way.</li><li>In the air the bow locks onto flying foes first, then the highest one. Locked arrows bounce off ledges up to 2 times.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you take one of three boons and choose where to go next, and a short journey takes you there.</li><li>While an island still has foes on it, the camp only lets you spend skill points; clear the island to change weapons, armor, perks, relics or race.</li><li>The main menu keeps four separate saves, and each can have a password.</li><li>The game saves by itself every minute and at every island. The camp's Save tab has the password, sync, save codes and the frame-rate setting, and its Sound tab the volume and every sound of the game.</li><li>On the public web page your progress is kept in this browser on this device. Clearing the browser's data removes it; the save code in the camp's Save tab keeps a copy or moves it.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li>The game asks for a difficulty each time you start a new run:<ul><li><b>Easy</b></li><li><b>Normal</b>: foes deal 4 times the damage and have 2.4 times the health</li><li><b>Hard</b>: 10 times the damage and 6 times the health, and foes drop 40% less iron and wood</li><li><b>God</b>: Hard with 10 times the health as well</li></ul></li><li>To change it for a saved run, open Camp on the title screen and go to the Run tab.</li><li>Count Carmine drops his rapier only when you beat him on Hard or God.</li></ul></div><div class="hw"><h4>Taking damage</h4><ul><li>Touching a foe hurts: 5 to 15% of your health, 15% for a mini boss and 20 to 30% for Count Carmine, unless your dash makes you untouchable.</li><li>The heaviest boss attacks always take at least a share of your health, however tough you are: 25% for a mini boss, and 30 to 40% for Count Carmine. The Iron Heart relic makes these shares a quarter smaller.</li><li>For 0.7 s after you arrive on an island nothing can hurt you; a pale shimmer around the hero shows it.</li></ul></div><div class="hw"><h4>Fighting bosses</h4><ul><li>In the Count's hall and on a mini boss island a platform breaks the moment you land on it, so dodge by jumping and moving instead.</li><li>A glowing circle on the ground means jump or step out of it; a glowing circle up in the air means keep your feet on the ground or get out from under it.</li><li>A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.</li><li>Count Carmine's attacks hit harder and reach further in each new phase.</li><li>Mini bosses and the Count watch how you fight: stay in the air or on the ledges too long and they answer with a move that reaches you there and hurts 25% more, so fight them from the floor.</li><li>Use the same heavy blow or skill three times in a row and a mini boss sidesteps it.</li><li>Every weapon has its own finishing move for a beaten boss, and every boss has its own way of finishing you.</li></ul></div><div class="hw"><h4>Water</h4><ul><li>From isle 4 on, an island may be flooded. Under water you swim: you move 25% slower (15% slower still in any armor) and your dash is 25% shorter.</li><li>Tap <b>W</b> for a swim stroke, hold <b>W</b> to rise and float with your head out, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s of it, full again 2 s after your head comes out (swim up, or climb onto a ledge). With none left you lose 8% of your max health every second.</li></ul></div><div class="hw"><h4>Blood and unlocks</h4><ul><li>A vampire's blows fill a blood bar under the health bar. When it is full, or your health is below 20%, the blood flows back as health.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk at home in the water.</li></ul></div></div></details></div>
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="v">Lock</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
 /* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers.
@@ -1195,7 +1196,7 @@ function cleanSave(){
 oldGear(SAVE);delete SAVE.pl.thorns;cleanForge();
 for(const k in SAVE.ar)if(!AR[k]||!SAVE.ar[k])delete SAVE.ar[k];else SAVE.ar[k]=1;
 SAVE.aw=SAVE.aw.filter((k,i,a)=>AR[k]&&SAVE.ar[k]&&a.indexOf(k)===i);SAVE.tl=clamp(SAVE.tl|0,1,5);cleanArmLv();
-SAVE.perks=SAVE.perks.filter(k=>PK[k]);SAVE.relics=SAVE.relics.filter(k=>RL[k]);
+SAVE.perks=SAVE.perks.filter(k=>PK[k]);for(const k in SAVE.pl)SAVE.pl[k]=clamp(SAVE.pl[k]|0,1,5);SAVE.relics=SAVE.relics.filter(k=>RL[k]);
 SAVE.pe=SAVE.pe.filter(k=>SAVE.perks.includes(k)).slice(0,2);SAVE.eq=SAVE.eq.filter(k=>SAVE.relics.includes(k)).slice(0,relCap());
 for(const k in SAVE.shs)if(!SH[k])delete SAVE.shs[k];else SAVE.shs[k]=clamp(SAVE.shs[k]|0,0,5);
 if(SAVE.she!==''&&(!SH[SAVE.she]||!SAVE.shs[SAVE.she]))SAVE.she=Object.keys(SH).find(k=>SAVE.shs[k])||'';
@@ -1206,9 +1207,93 @@ cleanSave();
 /* ---------- state ---------- */
 let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[];
 let newPerk='',newRace='',newWeap=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
-function say(t,s){msg={t:sgTx(t),l:s,m:s}}
+/* ---------- qf: banners that wait their turn, floating texts that stay on screen, the safe moment after an arrival ----------
+   One banner is on screen at a time (msg). A new one used to replace it at once, so long lines were gone before they could be read.
+   Now a banner stays for its reading time (QFRD0 s + QFRD1 s per character, never longer than its own time) and the next one waits in qfQ.
+   Kinds (qfKind): 0 an ordinary line: waits. 1 a warning that needs an answer now (every hintOnce, and QF1): shown at once; after another
+   warning it waits at most QFURG s. 2 the answer to a key press (QF2, every line of the forge): shown at once. 3 a boss's new phase:
+   shown at once. 4 a fight that is over (QF4): shown at once and nothing older comes back. An ordinary line, a phase line or an end line
+   that was pushed aside before it could be read comes back afterwards for the rest of its reading time; a warning or an answer does
+   not (it was only true for that moment). A line that begins with the banner on screen is the same line said in full, and replaces it.
+   Tests (noScene) keep the old rule, the newest line wins at once, unless they set window.__qfQ */
+const QFRD0=1.2,QFRD1=.045,QFURG=2,QFWAIT=8,QFWAIT1=4,QFSAFE=.7,
+ QF1=/^(Bat tide|Guard broken|Second Wind|The Warded Helm|You fell|Too slow)/,
+ QF2=/^(Sound o|You put your tools|White hot|Waxed and|Honed:|Carved and|Forged and)/,QF3=/^(Blood Shield:|Eclipse:)/,
+ QF4=/ is defeated!|^(Count Carmine falls|Island cleared|Summit reached|Rest stop|Run loaded)/;
+let qfQ=[],qfFG=0,qfPN=null,qfFT=0,qfFN=0;   /* the banners that wait; raised when the fonts change (text sizes are measured again); the mini bosses' phase lines; a repaint is booked */
+const qfBanOn=()=>!noScene()||!!window.__qfQ;
+function qfKind(t){if(QF4.test(t))return 4;if(FG||QF2.test(t))return 2;if(QF3.test(t))return 3;if(QF1.test(t))return 1;
+ if(!qfPN){qfPN={};for(const k in MB)(MB[k].pn||[]).forEach(x=>{if(x)qfPN[x]=1})}return qfPN[t]?3:0}
+const qfNeed=m=>Math.min(m.m,QFRD0+QFRD1*m.t.length),qfRead=m=>!(m.l>0)||m.m-m.l>=(m.qfP===1?Math.min(QFURG,qfNeed(m)):qfNeed(m));
+function qfShow(o){msg={t:o.t,l:o.s,m:o.s,qfP:o.p,qfK:o.k}}
+function qfBanClr(){qfQ.length=0;msg={t:'',l:0,m:1}}
+function qfUnhint(o){if(o.k&&hint[o.k]===1)delete hint[o.k]}   /* a hint that was never shown may come again */
+/* t is the text as shown (keys already translated), s its seconds; u=1 a warning, k the hint it belongs to */
+function qfSay(t,s,u,k){
+ if(!qfBanOn()){msg={t,l:s,m:s};return}
+ const p=Math.max(u|0,qfKind(t)),o={t,s,p,k,w:0},live=msg.l>0&&!!msg.t;
+ if(p===4){qfQ.forEach(qfUnhint);qfQ.length=0;qfShow(o);return}
+ if(!live||t.indexOf(msg.t)===0){qfShow(o);return}
+ if(!p)for(const q of qfQ)if(!q.p&&t.indexOf(q.t)===0){q.t=t;q.s=s;return}
+ const rd=qfRead(msg);
+ if(p&&!(p===1&&msg.qfP===1&&!rd)){   /* jumps the queue; the line it pushes aside comes back for what was left of its reading time */
+  if(!rd){const c=msg.qfP|0;if(c===1||c===2)qfUnhint({k:msg.qfK});else qfQ.unshift({t:msg.t,s:Math.min(msg.l,Math.max(QFRD0,qfNeed(msg)-(msg.m-msg.l))),p:c,w:0})}
+  qfShow(o);if(qfQ.length>4)qfUnhint(qfQ.pop());return}
+ if(rd){qfShow(o);return}
+ if(p){let i=0;while(i<qfQ.length&&qfQ[i].p===1)i++;qfQ.splice(i,0,o)}else qfQ.push(o);
+ if(qfQ.length>4)qfUnhint(qfQ.pop())}
+/* once a frame while the game runs: the banner's time, then the banners that wait (not during a scene: scEnd gives the banner its time back) */
+function qfBanT(dt){msg.l-=dt;if(!qfQ.length||SCN)return;
+ for(let i=qfQ.length-1;i>=0;i--){const o=qfQ[i];if((o.w+=dt)>(o.p===1?QFWAIT1:QFWAIT)){qfUnhint(o);qfQ.splice(i,1)}}
+ if(qfQ.length&&(msg.qfP===1&&qfQ[0].p!==1?!(msg.l>0)||msg.m-msg.l>=qfNeed(msg):qfRead(msg)))qfShow(qfQ.shift())}
+/* the banner's lines: one, or two when it is wider than 664 px (broken after a full stop or a colon if that keeps both halves in);
+   only a line that is still too wide gets a smaller font. Measured once per banner (kept on msg) and again when the fonts change */
+function qfBanLay(){const m=msg;if(m.qfL&&m.qfG===qfFG&&m.qfT===m.t)return m.qfL;
+ g.font='700 17px '+FD;let a=[m.t],w=g.measureText(m.t).width,fs=17;
+ if(w>664){let best=1e9,bi=-1;for(let i=m.t.indexOf(' ');i>0;i=m.t.indexOf(' ',i+1)){const c=m.t[i-1],x=Math.max(g.measureText(m.t.slice(0,i)).width,g.measureText(m.t.slice(i+1)).width),sc=x>664?x+1e4:x-(c==='.'||c===':'||c==='!'?120:c===','?50:0);if(sc<best){best=sc;bi=i}}
+  if(bi>0){a=[m.t.slice(0,bi),m.t.slice(bi+1)];w=Math.max(g.measureText(a[0]).width,g.measureText(a[1]).width)}
+  if(w>664){fs=Math.max(11,Math.floor(17*664/w));g.font='700 '+fs+'px '+FD;w=Math.min(664,Math.max(g.measureText(a[0]).width,a[1]?g.measureText(a[1]).width:0))}}
+ m.qfG=qfFG;m.qfT=m.t;return m.qfL={a,w:w+36,fs}}
+function qfBanDraw(){const L=qfBanLay(),n=L.a.length,h=n>1?54:32;
+ g.globalAlpha=clamp(msg.l/.4,0,1);g.textAlign='center';g.font='700 '+L.fs+'px '+FD;
+ g.fillStyle='rgba(18,10,34,.82)';rr(W/2-L.w/2,152,L.w,h,16);g.fill();g.strokeStyle='rgba(255,210,74,.6)';g.lineWidth=1.2;g.stroke();g.fillStyle='#ffffff';
+ for(let i=0;i<n;i++)g.fillText(L.a[i],W/2,Math.round(168+L.fs*.35)+i*22,L.w-24);
+ g.globalAlpha=1}
+/* floating texts: kept inside the screen, and two texts in the same place are set one above the other, the newer on top (numbers are left as they are).
+   The width of a text is measured once and kept on it */
+function qfPops(){const n=pops.length;if(!n)return;const x0=cam+6,x1=cam+W-6,yt=camY+30;
+ for(let i=0;i<n;i++){const p=pops[i];
+  if(p.qfG!==qfFG){g.font='bold '+(p.big?19:14)+'px '+FB;p.qfW=g.measureText(p.t).width/2;p.qfG=qfFG;p.qfS=/[a-z]/i.test(p.t)?1:0}
+  if(p.qfW*2<x1-x0)p.x=clamp(p.x,x0+p.qfW,x1-p.qfW);else p.x=cam+W/2;
+  if(p.qfS)for(let r=0;r<3;r++){let hit=0;const y=p.y-clamp(1-p.l/(p.big?1:.8),0,1)*34;
+   for(let j=0;j<i;j++){const q=pops[j];if(!q.qfS)continue;const yq=q.y-clamp(1-q.l/(q.big?1:.8),0,1)*34;
+    if(Math.abs(p.x-q.x)<p.qfW+q.qfW+6&&Math.abs(y-yq)<16){p.y+=yq-16-y;hit=1;break}}
+   if(!hit)break}
+  if(p.y-34<yt)p.y=yt+34}}
+/* the web fonts have arrived: everything that was painted once with the stand-in font is painted again */
+function qfFont(){qfFG++;if(!(T>0))return;qfFN=0;qfHeal()}
+/* kbHeal does nothing within 2 s (of the game's clock) of its last time: then it is asked again, a few times at most */
+function qfHeal(){const n=kbHeals;kbHeal(false);if(kbHeals===n&&!qfFT&&qfFN++<5)qfFT=setTimeout(()=>{qfFT=0;qfHeal()},2100)}
+try{if(document.fonts&&document.fonts.addEventListener)document.fonts.addEventListener('loadingdone',qfFont)}catch(e){}
+/* no blow lands for QFSAFE s after the hero has arrived on an island (a foe may stand right where the walk-in ends), and after a run is
+   loaded. Kept in gs, which every island makes anew, and counted on the island's clock. Never set by setupStage itself */
+function qfSafe(){gs.qfArr=SS.time+QFSAFE}
+const qfSafeOn=()=>gs.qfArr>SS.time;
+function qfArrive(){qfBanClr();qfSafe();sfx('qf_safe',{x:P.x})}
+/* a soft pale shimmer around the hero while that lasts */
+function qfShim(){if(mode!=='play'||cut||!(gs.qfArr>SS.time))return;const u=clamp((gs.qfArr-SS.time)/QFSAFE,0,1),y=P.y-32,a=T*9;
+ g.lineWidth=2;g.strokeStyle='rgba(255,240,190,'+(.55*u).toFixed(2)+')';g.beginPath();g.ellipse(P.x,y,21+(1-u)*7,38+(1-u)*7,0,0,TAU);g.stroke();
+ g.lineWidth=3;g.strokeStyle='rgba(255,255,255,'+(.8*u).toFixed(2)+')';g.beginPath();g.ellipse(P.x,y,21+(1-u)*7,38+(1-u)*7,0,a,a+1.1);g.stroke();g.beginPath();g.ellipse(P.x,y,21+(1-u)*7,38+(1-u)*7,0,a+PI,a+PI+1.1);g.stroke()}
+/* a link that was clicked with the mouse gives the keyboard back to the game (Enter would open it again) */
+function qfBlur(e){if(e.detail>0)try{e.currentTarget.blur()}catch(x){}}
+/* the game on a plain web page: not started by start-game.command (no save file) and not inside Claude (no sync) */
+const qfWeb=()=>{const c=window.claude;return!(c&&typeof c.use==='function')&&!onThisMac()},
+ QFSVH='Where your progress is kept',
+ QFSVTX='Your progress is kept in this browser, on this device. It does not belong to an account, and another browser or another device does not see it. If you clear this browser\'s data (history, cookies or site data), your progress is removed with it. To keep a copy, or to move your progress to another browser or device, use the save code below: make a code, keep it somewhere safe, and load it wherever you want to play.';
+function qfSvTx(){if(!qfWeb())return;$('sv-h').textContent=QFSVH;$('sv-cl').textContent=QFSVTX;$('sv-sync').hidden=true}   /* nothing to sync with here: the button (greyed out anyway) is put away, as it is when there is no save file */
+function say(t,s){qfSay(sgTx(t),s)}
 let ptHM=null;   /* the banner of the last hint. In hint (cleared on every island, like SS.time): ptT when the last hint was (or will be) shown, 'pt '+k until when hint k waits its turn */
-function hintOnce(k,t){if(hint[k])return;const now=SS?SS.time:0,q='pt '+k;if(hint[q]>now)return;
+function hintOnce(k,t){if(hint[k])return;if(qfBanOn()){hint[k]=1;qfSay(sgTx(t),2.6,1,k);return}const now=SS?SS.time:0,q='pt '+k;if(hint[q]>now)return;
  const d=ptHM===msg&&hint.ptT!==undefined?hint.ptT+1.4-now:0;
  if(d>0&&d<=4.2){hint.ptT+=1.4;hint[q]=now+d+.05;after(d,()=>{if(mode==='play'&&!hint[k]){hint[k]=1;say(t,2.6);ptHM=msg}});return}   /* seen only once shown: if the timers are wiped (a new phase, a boss down) a later call shows it */
  hint[k]=1;say(t,2.6);ptHM=msg;hint.ptT=now}
@@ -1265,7 +1350,7 @@ function stats(){
  P.mh=Math.round(hp);P.ms=Math.round(st);P.mul=mul;P.spd=sp;P.rg=regen;P.sr=sr;P.red=red;P.kd=1.1-P.sk.kni*.07;P.cdm=(R('chrono')?.7:1)*(1-.2*bn('thrift'));
  P.hp=Math.min(P.hp,P.mh);P.st=Math.min(P.st,P.ms)}
 function clearAll(){mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
-function init(){
+function init(){qfBanClr();
  SAVE.perks.forEach(k=>{if(!SAVE.pl[k])SAVE.pl[k]=1});
  P={x:180,y:G,vy:0,on:true,hp:100,st:100,f:1,act:'',sk0:'',e:0,did:0,hurt:0,blk:0,bt:0,stun:0,drop:0,lh:9,kt:0,w:0,wt:0,vyp:0,cds:[0,0,0,0,0,0,0],sp:0,hs:[],en:{},wsw:0,
   dash:0,dd:1,dsp:0,dcd:0,lock:null,aim:0,jc:0,dg:2,dgt:0,shOut:null,swUsed:0,hlUsed:0,dk:0,camp:0,hc:0,lt:0,mv:false,aid:0,hk:0,ht:0,hn:0,hf:0,gh:0,cdt:[0,0,0,0,0,0,0],spf:0,bo:{},ivx:0,lust:0,cbn:0,cbt:0,cmb:0,hv:-1,sv:0,shc:false,sb:false,lat:9,jt:9,flip:0,ln:0,
@@ -1463,7 +1548,7 @@ const frz=()=>P.frost?1.2:0;
    (touching a foe, the heaviest boss attacks); a health relic makes that share smaller (P.pcr). iv = how long you are untouchable after it */
 function hurtP(d,pc,iv){
  if(trWard())return;   /* the trident's Tidal Aegis blocks every hit */
- if(P.hurt>0||cut||mode!=='play'||(B&&B.s==='dying')||SCN)return;
+ if(P.hurt>0||qfSafeOn()||cut||mode!=='play'||(B&&B.s==='dying')||SCN)return;
  let x=d*P.red*DMUL;if(pc)x=Math.max(x,pc*P.mh*(P.pcr||1));x*=P.hk?.5:1;P.hp-=x;impact(P.x,P.y-30,'#ff4d6d',1);ST.taken+=x;SS.taken+=x;P.hurt=iv||.7;{const q=Math.min(1,x/P.mh*3);sfx('hero_hurt',{v:.5+.5*q,p:1.08-.28*q})}P.lh=0;shake=Math.max(shake,9);hurtV=.35;if(pc&&d>0&&B)sw4Laugh();spark(P.x,P.y-30,'#ff4d6d',12);
  if(P.hp<=0&&!lastStand()){P.hp=0;if(!scExe())mode='lose'}}
 /* a killing blow can be survived once per island by the Second Wind perk, and once more by the Warded Helm */
@@ -1619,7 +1704,7 @@ function parryPull(){let b=null,bd=460;for(const o of foes()){if(o===B||o.mini||
 function parryFx(x,y){P.pok=1;sfx('hero_parry',{x});impact(x,y,'#ffffff',1,0);impact(x,y,'#8fdcff',1,PI/2);streak(x-46,y-30,x+46,y+30,'#8fdcff',6,.24);streak(x+46,y-30,x-46,y+30,'#ffffff',5,.24);if(bo('shock'))sfx('sw2_parry_wave'),pw.push({x:P.x,vx:430,d:18*bm('shock'),l:.8,hit:[]},{x:P.x,vx:-430,d:18*bm('shock'),l:.8,hit:[]});if(bo('yank'))parryPull();P.st=Math.min(P.ms,P.st+20);spark(x,y,'#ffffff',24);ring(x,y,50,'#ffffff');shake=Math.max(shake,10);flash=Math.max(flash,.14);hst=Math.max(hst,.05);pops.push({x:P.x,y:P.y-66,t:'PARRY!',l:.9,c:'#ffffff',big:1})}
 /* returns 0 miss, 1 hit, 2 parried, 3 blocked */
 function foeHit(o,dm,cost,reach,opt){
- if(P.hurt>0||cut||mode!=='play')return 0;
+ if(P.hurt>0||qfSafeOn()||cut||mode!=='play')return 0;
  if(!(Math.abs(P.x-o.x)<reach&&(P.x-o.x)*o.f>-10&&Math.abs(P.y-fy(o))<45))return 0;
  const unb=opt&&opt.unb;
  if(!unb&&P.blk&&P.bt<=pwin()){parryFx((P.x+o.x)/2,P.y-30);if(P.th)defer(()=>hurtFoe(o,P.th*2,'X'));return 2}
@@ -1654,7 +1739,7 @@ function upCut(dt){
 function endCut(){
  const k=cut.kind;cut=null;
  if(k==='leave'){const jf=CUR;setupStage(wv,NEXT||undefined);jnBegin(jf);return}
- stones=[];P.x=th.castle?80:70;P.y=G;P.vy=0;P.on=true;P.jc=0;P.mv=false;P.hurt=0;P.wsw=.3;arrived();
+ stones=[];P.x=th.castle?80:70;P.y=G;P.vy=0;P.on=true;P.jc=0;P.mv=false;P.hurt=0;P.wsw=.3;qfArrive();arrived();
  const g0=CUR.goal;
  if(g0==='boss')say('Count Carmine rises from his throne',2.8),sfx('boss_intro',{x:B?B.x:P.x});
  else if(g0==='mini')say(EN[CUR.mini].nm+' blocks the way!',3),sfx('mini_roar',{x:(enemies.find(e=>e.mini)||P).x,k:CUR.mini});
@@ -3969,9 +4054,9 @@ function jnBanner(s,x,y,w,l,p){
 function autoFace(){if(sgAim())return;if(K.a||K.d)return;let b=null,bd=170;foes().forEach(o=>{const d=Math.abs(o.x-P.x);if(d<bd&&Math.abs(cy(o)-(P.y-26))<90){bd=d;b=o}});if(b&&(b.x-P.x)*P.f<0)P.f=b.x>P.x?1:-1}
 /* the bow only locks on while you are in the air, or onto foes that stand below you; from the ground arrows fly straight */
 function updLock(){if(sgAim()){P.lock=null;tap('v');return}
- const l=foes().filter(o=>!(o.d>0)&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&Math.abs(o.x-P.x)<700&&(!P.on||P.y<fy(o)-30)).sort((a,b)=>Math.abs(a.x-P.x)-Math.abs(b.x-P.x));
- if(tap('v')&&P.lock&&l.length>1)sfx('ui_pick',{v:.4,p:1.3}),P.lock=l[(l.indexOf(P.lock)+1)%l.length];
- else if(!P.lock||!l.includes(P.lock))P.lock=l[0]||null}
+ const rp=dzRepick(),l=(dzLock()?foes():[]).filter(o=>!(o.d>0)&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&Math.abs(o.x-P.x)<700&&(!P.on||P.y<fy(o)-30)).sort(dzCmp);
+ if(tap('v')&&P.lock&&l.length>1)sfx('ui_pick',{v:.4,p:1.3}),P.lock=P.dzMan=l[(l.indexOf(P.lock)+1)%l.length];
+ else if(!P.lock||!l.includes(P.lock)||rp)P.lock=l[0]||null}
 function aimAng(){if(sgAim())return sgElev(16,-30);let b=null,bd=520;foes().forEach(o=>{const dx=(o.x-P.x)*P.f;if(dx>20&&dx<bd&&!(o.t==='wraith'&&o.phz)&&!warded(o)){bd=dx;b=o}});
  return b?clamp(Math.atan2(cy(b)-(P.y-30),Math.abs(b.x-P.x)),-.6,.6):0}
 function dropDagger(x,y){drops.push({x:clamp(x,24,WW-24),y:Math.min(y,G-2),vy:-140,on:false})}
@@ -4125,7 +4210,7 @@ const SHCD=3,SHRET=.6;
 function throwShield(){
  if(P.shOut||P.shcd>0)return;
  if(shK()!=='thr'){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'Needs the Throwing Shield with sword, spear, trident or bare fists',l:1.2,c:'#8fdcff'});return}
- const L=shL(),v=620*(P.sheath?1.3:1);P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,tr:0,rng:300+40*L,d:12+4*L,stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};sfx('shield_throw');P.shcd=SHCD;sgShield()}
+ const L=shL(),v=620*(P.sheath?1.3:1);P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,tr:0,rng:300+40*L,d:12+4*L,stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};dzShThrow(P.shOut);sfx('shield_throw');P.shcd=SHCD;sgShield()}
 /* the thrown shield no longer passes through foes: it bounces from one to the nearest other (more bounces at higher levels), then flies back */
 const shBounces=L=>L>=5?4:L>=3?3:2;
 /* ---------- sounds of the hero's swings and skills (1.5.0) ----------
@@ -4168,6 +4253,160 @@ function smashLand(){sfx('air_smash',{p:.8});
  const x=P.x;shake=Math.max(shake,18);hst=Math.max(hst,.08);flash=Math.max(flash,.18);blast(x,135,'#ff2d55',P.y);
  foes().forEach(o=>{if(Math.abs(o.x-x)<135+((o.sc||1)>1?14:0)&&Math.abs(fy(o)-P.y)<70&&hurtFoe(o,26,'Q'))stun(o,.7)});
  if(P.y>G-130)pw.push({x,vx:430,d:12,l:.7,hit:[]},{x,vx:-430,d:12,l:.7,hit:[]})}
+/* ---------- air moves (prefix dz): lock-on that picks by height, throws that bounce off ledges, and four downslams of their own ---------- */
+/* is lock-on allowed at all? Every lock-on path asks here (the bow's lock and the aerial shield throw), so one switch turns it off.
+   Mouse aim has no lock-on: shots and throws fly to the pointer */
+function dzLock(){return !sgAim()}
+/* the order of lock-on: flying foes first, then the higher one (feet in bands of DZBAND, so foes on one floor tie), then the nearer one */
+const DZBAND=24,dzFlies=o=>!!FLY[o.t]||(o===B&&fy(o)<G-40);
+function dzCmp(a,b){const fa=dzFlies(a)?0:1,fb=dzFlies(b)?0:1;if(fa!==fb)return fa-fb;const ha=Math.round(fy(a)/DZBAND),hb=Math.round(fy(b)/DZBAND);if(ha!==hb)return ha-hb;
+ return Math.hypot(a.x-P.x,cy(a)-(P.y-28))-Math.hypot(b.x-P.x,cy(b)-(P.y-28))}
+/* the bow picks again each time you leave the floor, unless you chose the foe yourself with V */
+function dzRepick(){const t=P.dzOn&&!P.on;P.dzOn=P.on;return t&&P.lock!==P.dzMan}
+/* ledges are solid for locked throws: where the path x0,y0 -> x1,y1 first meets a ledge (a slab DZTH thick under its top), or null.
+   sd: 1 = met an end of the ledge, 2 = met its top or underside. The point returned lies just outside the slab */
+const DZTH=18,DZSHB=3,DZARB=2;   /* the shield bounces off ledges at most 3 times, a locked arrow at most twice */
+function dzPlatHit(x0,y0,x1,y1){let bp=null,bt=2,bs=0;const dx=x1-x0,dy=y1-y0;
+ for(const p of PL){if(p.dead)continue;const ax=p.x-4,bx=p.x+p.w+4,ay=p.y,by=p.y+DZTH;
+  if(x0>ax&&x0<bx&&y0>ay&&y0<by)continue;   /* thrown from inside the rock: it is let out */
+  if(Math.max(x0,x1)<ax||Math.min(x0,x1)>bx||Math.max(y0,y1)<ay||Math.min(y0,y1)>by)continue;
+  let t0=0,t1=1,sd=0;
+  if(dx){let ta=(ax-x0)/dx,tb=(bx-x0)/dx;if(ta>tb){const q=ta;ta=tb;tb=q}if(ta>t0){t0=ta;sd=1}if(tb<t1)t1=tb}
+  if(dy){let ta=(ay-y0)/dy,tb=(by-y0)/dy;if(ta>tb){const q=ta;ta=tb;tb=q}if(ta>t0){t0=ta;sd=2}if(tb<t1)t1=tb}
+  if(sd&&t0<=t1&&t0<bt){bt=t0;bp=p;bs=sd}}
+ if(!bp)return null;const h={p:bp,sd:bs,x:x0+dx*bt,y:y0+dy*bt};
+ if(bs===2)h.y=dy>0?bp.y-2:bp.y+DZTH+2;else h.x=dx>0?bp.x-6:bp.x+bp.w+6;return h}
+/* after a bounce the throw goes round the ledge: along it to the end that makes the shorter way to the target tx,ty, round the corner if the
+   target is on the other side, and only then at the target again */
+function dzWay(o,h,tx,ty){const p=h.p,l=p.x-24,r=p.x+p.w+24,up=p.y-12,dn=p.y+DZTH+12,tUp=ty<p.y+DZTH/2;
+ let ex=h.sd===1?(h.x<p.x+p.w/2?l:r):(Math.abs(h.x-l)+Math.abs(tx-l)<=Math.abs(h.x-r)+Math.abs(tx-r)?l:r);if(ex<14)ex=r;else if(ex>WW-14)ex=l;
+ if(h.sd===2){const y1=h.y<p.y?up:dn;o.dzw=[{x:ex,y:y1}];if(tUp!==(y1===up))o.dzw.push({x:ex,y:tUp?up:dn})}
+ else o.dzw=[{x:ex,y:tUp?up:dn}]}
+/* steer o at its next waypoint with speed sp; false when the last one is reached (o.dzw is then null) */
+function dzWayGo(o,sp,dt){for(;;){const w=o.dzw[0],dx=w.x-o.x,dy=w.y-o.y,d=Math.hypot(dx,dy);
+  if(d>sp*dt+6){o.vx=dx/d*sp;o.vy=dy/d*sp;return true}
+  o.dzw.shift();if(!o.dzw.length){o.dzw=null;return false}}}
+/* a locked arrow (k.ar with k.lk, not a deflected sniper shot, not the Sky Shot) meets ledges: two bounces, the third ledge breaks it.
+   Damage, piercing and everything else stay as strike() made them. false = the arrow is gone */
+function dzArrow(k,dt){const sp=Math.hypot(k.vx,k.vy)||1,t=k.lk&&!k.lk.dead&&foes().includes(k.lk)?k.lk:null;
+ if(k.dzw&&!dzWayGo(k,sp,dt)&&t){const a=Math.atan2(cy(t)-k.y,t.x-k.x);k.vx=Math.cos(a)*sp;k.vy=Math.sin(a)*sp}
+ const h=dzPlatHit(k.x,k.y,k.x+k.vx*dt,k.y+k.vy*dt);if(!h)return true;
+ spark(h.x,h.y,k.c||'#dfe8ff',6);
+ if((k.dzb|0)>=DZARB){sfx('dz_arrow_break',{x:h.x,v:.5});return false}
+ k.dzb=(k.dzb|0)+1;k.x=h.x;k.y=h.y;dzWay(k,h,t?t.x:h.x+k.vx,t?cy(t):h.y+k.vy);dzWayGo(k,sp,dt);
+ sfx('dz_arrow_ricochet',{x:h.x,v:.6});rings.push({x:h.x,y:h.y,l:.16,m:.16,R:16,c:k.c||'#dfe8ff'});return true}
+/* the aerial shield throw: thrown off the floor the shield locks onto a foe (dzCmp) within its reach and turns you to it; from the floor,
+   or with nobody in reach, it flies exactly as before */
+function dzShThrow(s){if(P.on||!dzLock())return;const R=s.rng+80,t=foes().filter(o=>!(o.d>0)&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&Math.hypot(o.x-P.x,cy(o)-(P.y-28))<R).sort(dzCmp)[0];if(!t)return;
+ P.f=t.x>=P.x?1:-1;s.x=P.x+P.f*18;s.dz=1;s.dzb=0;s.tg=s.dzt=t;s.rng=R*1.6;sfx('dz_shield_lock',{x:t.x,v:.6})}
+/* one step of the shield's flight out. A locked one cannot pass a ledge: it bounces along it toward the target, DZSHB times, then turns back */
+function dzShMove(s,dt){
+ if(s.dz&&!s.ret){if(s.tg!==s.dzt){s.dzt=s.tg;s.dzw=null}   /* a new target after a hit: the old way round a ledge is void */
+  if(s.dzw)dzWayGo(s,s.sp,dt);
+  const h=dzPlatHit(s.x,s.y,s.x+s.vx*dt,s.y+s.vy*dt);
+  if(h){s.x=h.x;s.y=h.y;s.tr+=s.sp*dt;spark(h.x,h.y,'#dff0ff',8);rings.push({x:h.x,y:h.y,l:.2,m:.2,R:22,c:'#8fdcff'});sfx('dz_shield_ricochet',{x:h.x});
+   if(s.dzb>=DZSHB){s.ret=1;s.dzw=null;return}
+   s.dzb++;const t=s.tg;dzWay(s,h,t?t.x:h.x+s.vx,t?cy(t):h.y+s.vy);dzWayGo(s,s.sp,dt);return}}
+ s.x+=s.vx*dt;s.y+=s.vy*dt;s.tr+=s.sp*dt}
+/* the red lock-on mark, as the bow draws it */
+function dzMark(o){const s=o===B?46:24*(o.sc||1),y=cy(o);g.strokeStyle='#ff2a2a';g.lineWidth=2.6;g.globalAlpha=.7+.3*Math.sin(T*10);glow('#ff2a2a',8);
+ circ(o.x,y,s+3);g.stroke();for(const a of [-1,1])for(const b of [-1,1]){g.beginPath();g.moveTo(o.x+a*(s+8),y+b*(s+8)-b*10);g.lineTo(o.x+a*(s+8),y+b*(s+8));g.lineTo(o.x+a*(s+8)-a*10,y+b*(s+8));g.stroke()}noGlow();g.globalAlpha=1}
+
+/* every air attack (R off the floor with stamina and the recharge ready) starts HERE and nowhere else. false = refused: R is then the
+   ordinary heavy swing, as it is while the air attack recharges */
+function dzAir(){const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];
+ if(P.w===5&&P.vamp){P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});return true}   /* the Count's jump smash */
+ P.sk0=P.w===3?'skyshot':'plunge';sw2Air();P.fst=fists();   /* Air Smash, or the bow's Sky Shot */
+ P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':P.w===2?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';return true}
+/* The four downslams. Each is today's Air Smash, untouched (plungeCut on the way down, plungeLand where you land, same cost and recharge),
+   plus one part of its own that adds at most DZX of the smash's damage to a foe. P.dzk says which (none on flooded islands, with the
+   rapier, the trident or bare fists), P.dzs how far it is; P.sk0 stays 'plunge' all the way.
+   ax  ONE shockwave runs along the floor to both sides        sw  a slice flies forward along the floor
+   dg  both daggers are thrown down first, the palm smashes the floor, the daggers snap back (P.dg never changes: none can be lost)
+   sp  the spear stays planted, you vault onto it and stamp down with both legs: a second, wider burst */
+const DZX=.25,DZAXV=560,DZAXL=.55,DZSWT=.1,DZSWV=640,DZSWR=300,DZDGT=.14,DZSPT=.42,DZSPW=1.2,DZSPH=76;
+/* the extra part's blow. Three bonuses would lift it over its share and are taken out again: a staggered foe takes 1.6 times any blow (and the
+   landing has just staggered it), the combo boon has grown with the smash's own hits (P.dzc is what it was when the dive began), and the
+   bonus for blows from the air does not count for the landing it is measured against */
+const dzCb=()=>bo('combo')?1+bm('combo')*Math.min(.4,.04*(P.cbn||0)):1;
+function dzAdd(o,fr,k){const n=P.cbn,r=hurtFoe(o,P.dzd*fr/(o.s==='stagger'?1.6:1)*(P.dzc||1)/dzCb()/(P.airD&&!P.on?1+P.airD:1),k);P.cbn=n;return r}   /* and it does not count as a hit of the combo */
+/* on the way down: the daggers leave the hands once, faster than you fall, and stick in the floor ahead of you */
+function dzDive(){if(P.dzk!=='dg'||P.dzs)return;P.dzs=1;P.dzd=plungeHit().d;const n=Math.min(2,P.dg);sfx('dz_dagger_throw',{x:P.x});
+ for(let i=0;i<n;i++)knives.push({dz:'dg',x:P.x+P.f*(8+i*6),y:P.y-24,vx:P.f*(60+i*150),vy:2100,a:0,d:0,dzf:DZX/n,k:'K',hit:[],tr:0,dzst:0})}
+/* right after plungeLand */
+function dzLanded(){const k=P.dzk;if(!k)return;P.dzd=plungeHit().d;P.dzx=P.x;P.dzy=P.y;
+ if(k==='ax'){let xl=10,xr=WW-10;if(P.y<G-4){const p=PL.find(q=>!q.dead&&Math.abs(q.y-P.y)<3&&P.x>q.x-8&&P.x<q.x+q.w+8);if(p){xl=p.x-6;xr=p.x+p.w+6}}   /* on a ledge the wave ends at its ends */
+  pw.push({dz:1,x:P.x,y:P.y,R:0,vx:0,l:DZAXL,m:DZAXL,dzl:xl,dzr:xr,d:0,hit:[]});sfx('dz_axe_wave',{x:P.x})}
+ else if(k==='sp'){if(!P.on){P.dzk='';return}P.dzs=1;sfx('dz_spear_vault',{x:P.x})}   /* thrown up by a bouncy ledge: no vault, the smash ends as before */
+ else if(k==='sw')P.dzs=1;
+ else{P.dzs=2;sfx('dz_palm_smash',{x:P.x})}}
+/* after the landing, each tick: true when the move is over */
+function dzAfter(dt){const k=P.dzk,e=P.e;
+ if(k==='sw'){if(P.dzs===1&&e>=DZSWT){P.dzs=2;const f=P.f,x=P.on?P.x:P.dzx;knives.push({dz:'sl',x:x+f*24,y:P.dzy-20,vx:f*DZSWV,vy:0,a:0,d:0,k:'K',hit:[],tr:0});sfx('dz_sword_slice',{x});spark(x+f*30,P.dzy-24,'#bfe4ff',8)}return e>=.32}
+ if(k==='dg'){if(P.dzs===2&&e>=DZDGT){P.dzs=3;const hx=P.x+P.f*8,hy=P.y-24;for(const q of knives)if(q.dz==='dg'){streak(q.x,q.y-6,hx,hy,'#c58bff',4,.16);spark(q.x,q.y-4,'#c58bff',4)}
+   knives=knives.filter(q=>q.dz!=='dg');sfx('dz_dagger_snap',{x:P.x});spark(hx,hy,'#c58bff',8)}return e>=.28}
+ if(k==='sp'&&P.dzs){if(P.dzs===1&&(e>=DZSPT||!P.on)){P.dzs=2;dzStomp();if(!P.on)return true}return e>=DZSPT+.2}   /* the floor gave way under the vault: the stamp lands at once */
+ return e>=.26}
+function dzStomp(){const h=plungeHit(),r=h.r*DZSPW,x=P.x,y=P.y;sfx('dz_spear_stomp',{x});shake=Math.max(shake,11);hst=Math.max(hst,.05);blast(x,r,h.col,y);ring(x,y-4,r,'#ffe45e');ring(x,y-4,r*.5,'#ffffff');debris(x,y,th.dirt[0],12);cracks.push({x,y,l:3});
+ foes().forEach(o=>{if(Math.abs(o.x-x)<r+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(fy(o)-y)<70&&dzAdd(o,DZX,'Q'))stun(o,.7)})}
+/* the axe's shockwave: one object, its two fronts at x-R and x+R; every foe on that floor is struck once */
+function dzWave(w,dt){w.R+=DZAXV*dt;w.l-=dt;const a=Math.max(w.dzl,w.x-w.R),b=Math.min(w.dzr,w.x+w.R);
+ if(rnd()<dt*90){debris(a,w.y,th.dirt[0],1);debris(b,w.y,th.dirt[0],1)}
+ for(const o of foes()){if(w.hit.includes(o)||o.x<a-16||o.x>b+16||Math.abs(fy(o)-w.y)>40)continue;w.hit.push(o);
+  if(dzAdd(o,DZX,'Q')){stun(o,.5);if(o!==B&&!o.mini&&!o.dead&&o.t!=='totem'&&!FLY[o.t])o.x=clamp(o.x+(o.x>=w.x?18:-18),20,WW-20)}}
+ return w.l>0}
+function dzDrawW(w){const al=clamp(w.l/(w.m*.45),0,1);
+ for(const d of [-1,1]){const x=w.x+d*w.R;g.globalAlpha=al*.3;g.fillStyle='#ffe0a0';g.fillRect(Math.min(w.x,clamp(x,w.dzl,w.dzr)),w.y-3,Math.abs(clamp(x,w.dzl,w.dzr)-w.x),3);
+  if(x<w.dzl||x>w.dzr)continue;g.save();g.translate(x,w.y);g.scale(d*1.7,1.7);
+  g.globalAlpha=al;g.fillStyle=lg(0,-44,0,0,'#fff0c8','#ffa040');g.beginPath();g.moveTo(-18,0);g.quadraticCurveTo(-4,-44,14,-30);g.quadraticCurveTo(6,-14,20,0);g.closePath();g.fill();
+  g.globalAlpha=al*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(-12,0,30,5,0,0,TAU);g.fill();
+  g.globalAlpha=al*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(-34,0);g.quadraticCurveTo(-26,-24,-14,-16);g.quadraticCurveTo(-18,-8,-10,0);g.closePath();g.fill();g.restore()}
+ g.globalAlpha=1}
+/* the sword's slice and the thrown daggers live in knives[] with a dz mark (so scenes park them and a new island clears them) */
+function dzKnife(k,dt){
+ if(k.dz==='sl'){k.x+=k.vx*dt;k.tr+=Math.abs(k.vx)*dt;if(rnd()<dt*50)debris(k.x,k.y+20,th.dirt[0],1);
+  for(const o of foes()){if(k.hit.includes(o)||(o.t==='wraith'&&o.phz))continue;
+   if(Math.abs(o.x-k.x)<26+((o.sc||1)>1?12*(o.sc-1):0)&&Math.abs(fy(o)-k.y-20)<48){k.hit.push(o);if(dzAdd(o,DZX,'K'))spark(o.x,cy(o),'#bfe4ff',6)}}
+  return k.tr<DZSWR&&k.x>10&&k.x<WW-10}
+ if(P.sk0!=='plunge'||P.dzk!=='dg')return false;   /* the move ended another way: they are in the hands again */
+ if(k.dzst)return true;
+ const y0=k.y;k.x+=k.vx*dt;k.y+=k.vy*dt;
+ for(const o of foes()){if(k.hit.includes(o)||(o.t==='wraith'&&o.phz))continue;
+  if(Math.abs(o.x-k.x)<20+((o.sc||1)>1?10:0)&&cy(o)>y0-28&&cy(o)<k.y+28){k.hit.push(o);if(dzAdd(o,k.dzf,'K'))spark(k.x,cy(o),'#c58bff',5)}}
+ let ly=k.y>=G?G:0;if(!ly)for(const p of PL)if(!p.dead&&k.x>p.x-4&&k.x<p.x+p.w+4&&y0<=p.y+1&&k.y>=p.y){ly=p.y;break}
+ if(ly){k.y=ly;k.dzst=1;spark(k.x,ly-4,'#c58bff',5);sfx('dz_dagger_stick',{x:k.x,v:.6})}
+ return true}
+function dzDrawK(k){
+ if(k.dz==='sl'){const d=sgn(k.vx),al=clamp((1-k.tr/DZSWR)*4,0,1),an=d>0?0:PI;g.globalAlpha=al;halo(k.x,k.y-6,36,'#59b8ff',.7);
+  for(let n=2;n>=0;n--){g.globalAlpha=al*(n?.3:1);crescent(k.x-d*(20+n*14),k.y-8,28,an-1.15,an+1.15,n?'#59b8ff':'#bfe4ff',1.3,.5)}g.globalAlpha=1;return}
+ g.save();if(k.dzst){g.translate(k.x,k.y-9);g.rotate(PI/2-sgn(k.vx)*.22)}else{g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy,k.vx));g.fillStyle='rgba(197,139,255,.45)';g.fillRect(-46,-1.5,42,3)}
+ halo(4,0,11,'#c58bff',.7);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-4,-2.6);g.lineTo(14,0);g.lineTo(-4,2.6);g.closePath();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.5,2.4,9);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2);g.restore()}
+/* the poses of the new downslams, given to drawP the way a scene gives a pose (one object, filled in again each frame) */
+const DZP={nb:1},DZLG=[0,0,0,0],DZHD=[0,0],DZBK=[0,0];
+function dzLegs(a,b,c,d){DZLG[0]=a;DZLG[1]=b;DZLG[2]=c;DZLG[3]=d;DZP.legs=DZLG}
+function dzHands(hx,hy,bx,by){DZHD[0]=hx;DZHD[1]=hy;DZP.hand=DZHD;DZBK[0]=bx;DZBK[1]=by;DZP.back=DZBK}
+function dzPose(){
+ if(!P.dzk||P.sk0!=='plunge'||cut||SCN||FG||mode!=='play')return null;
+ const k=P.dzk,e=P.e,z=DZP;z.x=0;z.y=0;z.lean=0;z.air=P.on?0:1;z.nw=0;z.legs=null;z.hand=null;z.back=null;z.ang=undefined;z.off=0;
+ if(k==='dg'){
+  if(!P.did){if(!P.dzs)return null;z.nw=1;z.lean=.42;dzLegs(-.95,1.5,.45,1.25);dzHands(12,-20,5,-17);return z}   /* diving, both hands flung down */
+  if(e<DZDGT){const u=clamp(e/.05,0,1);z.nw=1;z.lean=.5;dzLegs(-1.2,1.5,.5,2.2);dzHands(15,lerp(-18,-9,u),-9,-24);return z}   /* on one knee, the palm on the floor */
+  const u=clamp((e-DZDGT)/.12,0,1);z.lean=lerp(.5,.1,u);dzLegs(lerp(-1.2,-.3,u),lerp(1.5,.3,u),lerp(.5,.3,u),lerp(2.2,.2,u));z.ang=lerp(1.1,-.3,u);return z}
+ if(k==='sp'){if(!P.did||!P.dzs)return null;const f=P.f,H=DZSPH;z.air=1;z.nw=1;
+  if(e<.16){const u=eOut(e/.16);z.x=f*12*u;z.y=-H*u;z.lean=.3;dzLegs(-1.1,1.7,-.2,1.6);dzHands(8,-10,-2,-30);return z}   /* swinging up the shaft */
+  if(e<.28){z.x=f*12;z.y=-H;z.lean=.3;dzLegs(-1.25,2,-.95,1.8);dzHands(6,-7,0,-9);return z}   /* crouched on its butt */
+  if(e<DZSPT){const u=(e-.28)/(DZSPT-.28),v=u<.4?u/.4:(u-.4)/.6;z.x=f*12*(1-u);z.y=u<.4?-H-18*eOut(v):-(H+18)*(1-v*v);z.lean=0;   /* a hop, then straight down, legs first */
+   if(u<.4)dzLegs(-1,1.6,-.7,1.5);else dzLegs(-.14,.04,.14,.04);dzHands(9,-58,-9,-58);return z}
+  const u=clamp((e-DZSPT)/.2,0,1);z.air=0;z.nw=e<DZSPT+.1?1:0;z.lean=lerp(.3,.05,u);dzLegs(lerp(-.9,-.2,u),lerp(1.6,.2,u),lerp(.6,.2,u),lerp(1.4,.1,u));
+  if(z.nw)dzHands(12,-32,-6,-24);else z.ang=lerp(-1.3,-.3,u);return z}
+ if(k==='sw'){if(!P.did||e<DZSWT-.04)return null;const u=clamp((e-DZSWT+.04)/.12,0,1);z.lean=.22;dzLegs(-.7,.35,.55,.5);z.ang=lerp(1.2,-1.5,ease(u));z.off=6;return z}   /* the rising cut that sends the slice */
+ return null}
+/* drawn over the world: the planted spear, and the mark on the foe the flying shield is locked onto */
+function dzDraw(){
+ if(P.dzk==='sp'&&P.dzs&&P.sk0==='plunge'&&P.e<DZSPT+.1&&!cut&&!SCN){const x=P.x+P.f*12,y=P.y;g.save();g.beginPath();g.rect(x-40,y-150,80,150);g.clip();
+  weapon2(x,y-62,PI/2+Math.sin(P.e*50)*.06*Math.max(0,1-P.e/.2),1,0,2,(P.en&&P.en[1])|0);g.restore()}
+ const s=P.shOut;if(s&&s.dz&&!s.ret&&s.tg&&foes().includes(s.tg))dzMark(s.tg)}
+
 /* heavy in the air (R), every ACD seconds. Melee weapons: Air Smash, a dive that bursts the ground where you land, wider and harder with the axe,
    smallest with daggers and bare fists. The bow: Sky Shot, a heavy arrow down at the ground ahead that bursts where it lands.
    A vampire holding Carmine's rapier keeps the Count's own jump smash instead, with the same recharge (since 1.3.3; it had none before) */
@@ -4287,8 +4526,7 @@ function upP(dt){
   if(D.e>0||D.r>0||D.g>0||D.q>0)autoFace();
   if(P.w===6)trKeys();   /* Q throws the trident; while it flies E, R, G and Q only say so */
   if(D.e>0&&P.st>=w.L.s){tap('e');swingStart('L');P.st-=w.L.s}
-  else if(D.r>0&&!P.on&&P.w===5&&P.vamp&&!(P.acd>0)&&P.st>=w.H.s){tap('r');P.st-=w.H.s;P.acd=ACD;P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[]}   /* the Count's jump smash */
-  else if(D.r>0&&!P.on&&!(P.acd>0)&&P.st>=w.H.s){tap('r');P.st-=w.H.s;P.acd=ACD;P.sk0=P.w===3?'skyshot':'plunge';sw2Air();P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];P.fst=fists()}   /* heavy in the air: Air Smash, or the bow's Sky Shot */
+  else if(D.r>0&&!P.on&&!(P.acd>0)&&P.st>=w.H.s&&dzAir()){tap('r')}   /* heavy in the air: Air Smash, the bow's Sky Shot or the Count's jump smash: all start in dzAir */
   else if(D.r>0&&P.st>=w.H.s){tap('r');swingStart('H');P.st-=w.H.s}
   else if(D.q>0&&(P.w===4||(P.w===5&&P.vamp)?P.kt<=0:!(P.ktk>0))){tap('q');throwQ()}
   else if(D.g>0&&fists()){tap('g');sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'Shadow Step needs a dagger in hand',l:1.2,c:'#c58bff'})}
@@ -4351,9 +4589,9 @@ function upP(dt){
    if(!P.did){P.vy=Math.max(P.vy,980);if(ld){P.did=1;P.e=0;smashLand()}else if(P.e>1.6)heldEnd()}
    else if(P.e>=.28)heldEnd()}
   else if(s==='plunge'){/* Air Smash: a short hang with the weapon raised, then straight down; it bursts the ground where you land */
-   if(!P.did){if(P.e<.09)P.vy=Math.min(P.vy,-30);else{P.vy=Math.max(P.vy,1150);plungeCut()}
-    if(ld&&P.e>=.09){P.did=1;P.e=0;plungeLand()}else if(P.e>1.8)heldEnd()}
-   else if(P.e>=.26)heldEnd()}
+   if(!P.did){if(P.e<.09)P.vy=Math.min(P.vy,-30);else{P.vy=Math.max(P.vy,1150);plungeCut();dzDive()}
+    if(ld&&P.e>=.09){P.did=1;P.e=0;plungeLand();dzLanded()}else if(P.e>1.8)heldEnd()}
+   else if(dzAfter(dt))heldEnd()}
   else if(s==='aegis')trSkill(dt);   /* the trident: Tidal Aegis, held Tidal Burst */
    else if(s==='skyshot'){/* Sky Shot: you hang for a moment and loose a heavy arrow down at the ground in front of you */
    if(P.e<.22&&!P.on)P.vy=Math.min(P.vy,20);
@@ -4366,7 +4604,7 @@ function upP(dt){
  if(P.shOut){const s=P.shOut;s.a+=dt*18;
   if(!s.ret){const fo=foes(),can=q=>!s.hit.includes(q)&&!(q.t==='wraith'&&q.phz);
    if(s.tg){if(!fo.includes(s.tg))s.ret=1;else{const dx=s.tg.x-s.x,dy=cy(s.tg)-s.y,d=Math.hypot(dx,dy)||1;s.vx=dx/d*s.sp;s.vy=dy/d*s.sp}}
-   s.x+=s.vx*dt;s.y+=s.vy*dt;s.tr+=s.sp*dt;
+   dzShMove(s,dt);
    const o=fo.find(q=>can(q)&&Math.abs(q.x-s.x)<24+10*((q.sc||1)-1)&&Math.abs(cy(q)-s.y)<34*(q.sc||1));
    if(o){s.hit.push(o);sfx('shield_bounce',{x:s.x});if(hurtFoe(o,s.d,'T')&&s.stun)stun(o,.6);spark(s.x,s.y,'#dff0ff',10);rings.push({x:s.x,y:s.y,l:.2,m:.2,R:26,c:'#8fdcff'});shake=Math.max(shake,3);
     const ds=q=>Math.hypot(q.x-s.x,cy(q)-s.y),nx=s.b>0?foes().filter(q=>can(q)&&!warded(q)&&ds(q)<400).sort((a,b)=>ds(a)-ds(b))[0]:null;
@@ -5885,7 +6123,7 @@ function fiPic(){g.save();
 /* the hero: about four and a half heads tall, with real hips, knees, shoulders and elbows. Feet stay planted: the hips sink as the legs spread */
 function drawP(){
  /* while camp is being made the hero drops whatever they were doing: no blink, no skill pose, no swing */
- const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&P.scKO)||null;   /* a scene's pose (PZ) */
+ const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&P.scKO)||dzPose()||null;   /* a scene's pose (PZ) */
  if(P.hurt>0&&Math.floor(T*20)%2&&!P.sk0&&P.dash<=0&&!cut&&!camp&&!(pz&&pz.nb))return;
  const w=FG?0:P.w,air=pz?!!pz.air:!P.on,mv=!pz&&P.mv&&P.on,sk=shK(),vp=P.vamp,ph=P.wt,vy=clamp(P.vy/420,-1,1),k0=camp||pz?'':P.sk0;
  /* bat form: a vampire's dash, and the Bat Swarm of Carmine's rapier */
@@ -9254,7 +9492,7 @@ function resumeRun(){
  if(r.ST)for(const k in ST)if(Number.isFinite(+r.ST[k]))ST[k]=Math.max(0,+r.ST[k]);
  stats();P.hp=P.mh;P.st=P.ms;
  if(r.st==='w'){wv=NS+1;startEndless();P.bd=clamp(+r.p.bd||0,0,1);return}   /* the blood bar goes on into the endless isles, as without quitting */
- const d=cleanDef(r);setupStage(d.s,d);gs.fu=r.fu?1:0;
+ const d=cleanDef(r);setupStage(d.s,d);qfSafe();gs.fu=r.fu?1:0;
  P.hp=clamp(+r.p.hp||P.mh,1,P.mh);
  P.bd=clamp(+r.p.bd||0,0,1);P.bdOn=r.p.bdOn&&P.bd>0?1:0;   /* the vampire's blood bar: empty in a run saved before it existed */
  if(r.st==='b'&&d.goal!=='rest'&&d.goal!=='boss'){
@@ -9652,6 +9890,7 @@ function renderSave(){
  const fm=CL.file||CL.local||CL.state==='wait'&&onThisMac();
  $('sv-h').textContent=fm?'Save file':'Sync between your devices';$('sv-sync').textContent=fm?'Save to the file now':'Sync now';$('sv-sync').hidden=!!CL.local;
  $('sv-cl').textContent=CL.local?'No save file here. If an older game window is still open, close it. Then double-click start-game.command, and your progress is also kept in a JSON file. The save code below works everywhere.':fm?{wait:'Looking for the save file…',sync:'Writing the save file…',ok:'Saved at '+clock(CL.last)+' to '+CL.file+'/save'+SLOT+'.json.',err:'The save file could not be written just now. Your progress is still saved in this browser. If the window that started the game was closed, or Claude started the game and that chat has ended, double-click start-game.command again.',bad:'save'+SLOT+'.json in '+CL.file+' cannot be read: it may have been changed by hand. The game will not write over it. Fix it, or move it out of that folder, then press "Save to the file now". Your progress is still saved in this browser.',off:'The save file is not available just now.'}[CL.state]+(CL.state!=='ok'||!CL.note||CL.note.n!==SLOT?'':{took:' The file had been changed outside the game, so the game now uses it as it is.',kept:' The file had been changed outside the game while this save was in use, so the game combined it with its own progress (that way things can be added, not taken away). The changed file is kept in the "old" folder.',gone:' This save was deleted in another browser, so it is empty here too.'}[CL.note.k])+(CL.state==='bad'||!CL.file?'':' The game keeps this file up to date by itself and reads it back if the browser loses its data. Save names and passwords are not in it.'):{wait:'Connecting to your Claude account…',sync:'Syncing…',ok:'Synced with your Claude account at '+clock(CL.last)+'.',err:'The sync service could not be reached just now. Your progress is still saved on this device. Try again in a moment.',off:'Sync is not available in this view. It needs the game opened inside Claude while you are signed in. The save code below works everywhere.'}[CL.state]+' Unlocks, upgrades, races, Peril levels and your saved run follow your Claude account: open the game on another device with the same account and it loads them. Nothing unlocked is ever removed by a sync.';
+ qfSvTx();
  const lk=slotLocked(SLOT);
  $('sl-i').textContent='You are playing "'+slotName(SLOT)+'" (save '+SLOT+' of 4). '+(lk?'It has a password, which is asked for to open, change or delete this save.':'It has no password. Set one and it will be asked for to open, change or delete this save.')+' Use a password you do not use anywhere else: this is a simple game lock, not real security, and a forgotten password cannot be recovered. Other saves are opened from the main menu.';
  $('sl-old').hidden=!lk;$('sl-off').hidden=!lk;
@@ -9969,6 +10208,7 @@ function trDraw(){
   for(const d of [-1,1])trCurl(x+d*R,y,d,26+34*a,a)}
  trTw=0}
 function drawKnife(k){
+ if(k.dz)return dzDrawK(k);
  if(k.cres){const an=Math.atan2(k.vy||0,k.vx)+(k.back?PI:0),d=k.back?-1:1,ga=g.globalAlpha;halo(k.x,k.y,24,'#ff5d7a',.8);for(let n=4;n>=0;n--){g.globalAlpha=ga*(n>2?.12:n?.25:1);crescent(k.x-k.vx*.02*n-Math.cos(an)*13*d,k.y,19,an-1.25,an+1.25,n?'#ff3b5c':'#ff7a92',1,.5)}g.globalAlpha=ga;return}
  if(k.orb){halo(k.x,k.y,17,'#ff3b5c',.9);g.globalAlpha=.4;g.fillStyle='#ff3b5c';circ(k.x-k.vx*.03,k.y-(k.vy||0)*.03,4.4);g.fill();circ(k.x-k.vx*.06,k.y-(k.vy||0)*.06,3);g.fill();g.globalAlpha=1;g.fillStyle='#ff3b5c';circ(k.x,k.y,5.6);g.fill();g.fillStyle='#ffd0d8';circ(k.x-1.4,k.y-1.4,2.2);g.fill();return}
  g.save();g.translate(k.x,k.y);
@@ -10215,7 +10455,7 @@ function render(){
    return card(icon('shield',k,L),'Shield · level '+L+' of 5',SH[k].n,SH[k].d+' '+shInfo(k,L),'<button data-she="'+k+'" class="'+(eq?'on':'')+'">'+(eq?'Unequip':'Equip')+'</button><button data-shu="'+k+'"'+(L>=5||P.sp<pcost(L)?' disabled':'')+'>'+(L>=5?'Max level':'Upgrade ('+pcost(L)+' SP)')+'</button>',eq?'eq':'')}).join('')+'</div>':none);
   h+='<h3>Armor <span class="nt">'+oA.length+' of '+ars.length+'</span></h3>'+(oA.length?'<p class="info">You have '+SAVE.mat.iron+' iron. Worn now: '+(+(P.apr*100).toFixed(1))+'% less damage taken'+(P.apr>=ARCAP?' (the most armor can give)':'')+(SAVE.race==='vampire'?', and no slowing on land because you are a vampire.':', '+Math.round(P.asl*100)+'% slower.')+'</p><div class="cards">'+oA.map(k=>{const on=worn(k);
    const lv=armLv(k);return card(icon('armor',k),AR[k].slot+' · level '+lv+' of '+ARUP,AR[k].n,armorDesc(k)+(lv<ARUP?' Each upgrade adds 5 points of protection.':''),'<button data-arw="'+k+'" class="'+(on?'on':'')+'">'+(on?'Take off':'Wear')+'</button><button data-aru="'+k+'"'+(lv>=ARUP||SAVE.mat.iron<ARCOST?' disabled':'')+'>'+(lv>=ARUP?'Max level':'Upgrade ('+ARCOST+' iron)')+'</button>',on?'eq':'')}).join('')+'</div>':'<p class="none">None yet. The merchant on rest stops sells armor.</p>');
-  h+='<h3>Perks <span class="nt">'+oP.length+' of '+pks.length+', '+P.pk.length+' of 2 slots used</span></h3>'+(oP.length?'<div class="cards">'+oP.map(id=>{const L=P.pls[id]||1,eq=P.pk.includes(id);
+  h+='<h3>Perks <span class="nt">'+oP.length+' of '+pks.length+', '+P.pk.length+' of 2 slots used</span></h3>'+(oP.length?'<div class="cards">'+oP.map(id=>{const L=(P.pls[id]|0)||1,eq=P.pk.includes(id);
    return card(icon('perk',id),'Perk · level '+L+' of 5',PK[id].n,PK[id].d,'<button data-p="'+id+'" class="'+(eq?'on':'')+'"'+(!eq&&P.pk.length>=2?' disabled':'')+'>'+(eq?'Unequip':'Equip')+'</button><button data-pu="'+id+'"'+(P.sp<pcost(L)||L>=5?' disabled':'')+'>'+(L>=5?'Max level':'Upgrade ('+pcost(L)+' SP)')+'</button>',eq?'eq':'')}).join('')+'</div>':none);
   h+='<h3>Relics <span class="nt">'+oR.length+' of '+rls.length+', '+P.eq.length+' of '+relCap()+' slots used</span></h3>'+(oR.length?'<div class="cards">'+oR.map(id=>{const eq=P.eq.includes(id);
    return card(icon('relic',id),'Relic',RL[id].n,RL[id].d,'<button data-r="'+id+'" class="'+(eq?'on':'')+'"'+(!eq&&P.eq.length>=relCap()?' disabled':'')+'>'+(eq?'Unequip':'Equip')+'</button>',eq?'eq':'')}).join('')+'</div>':none);
@@ -10567,7 +10807,7 @@ function hud(k){
   g.fillStyle='rgba(18,10,34,.7)';rr(x0+82,H-40,76,32,6);g.fill();g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.stroke();matIcon('iron',x0+95,H-27,.7);matIcon('wood',x0+95,H-12,.62);
   g.fillStyle='#ffffff';g.font='bold 10px '+FB;g.textAlign='left';g.fillText('Iron '+SAVE.mat.iron,x0+106,H-27);g.fillText('Wood '+SAVE.mat.wood,x0+106,H-13)}
  }else if(k===3){g.font='bold 10px '+FB;g.textAlign='left';g.strokeStyle='rgba(0,0,0,.7)';g.lineWidth=2.5;g.fillStyle=FPS>=200?'#7dff9b':'#ffffff';const ft=FPS+' fps';g.strokeText(ft,6,H-7);g.fillText(ft,6,H-7)}
- else if(k===4){g.globalAlpha=Math.min(1,msg.l/.4);g.textAlign='center';g.font='700 17px '+FD;let tw=g.measureText(msg.t).width+36,fs=17;if(tw>700){fs=Math.max(11,Math.floor(17*664/(tw-36)));g.font='700 '+fs+'px '+FD;tw=Math.min(700,g.measureText(msg.t).width+36)}   /* a banner wider than its 720 px strip gets a smaller font */
+ else if(k===4){if(msg.t)return qfBanDraw();g.globalAlpha=Math.min(1,msg.l/.4);g.textAlign='center';g.font='700 17px '+FD;let tw=g.measureText(msg.t).width+36,fs=17;if(tw>700){fs=Math.max(11,Math.floor(17*664/(tw-36)));g.font='700 '+fs+'px '+FD;tw=Math.min(700,g.measureText(msg.t).width+36)}   /* a banner wider than its 720 px strip gets a smaller font */
   g.fillStyle='rgba(18,10,34,.82)';rr(W/2-tw/2,152,tw,32,16);g.fill();g.strokeStyle='rgba(255,210,74,.6)';g.lineWidth=1.2;g.stroke();g.fillStyle='#ffffff';g.fillText(msg.t,W/2,Math.round(168+fs*.35),tw-24);g.globalAlpha=1}
  else if(k===5){g.globalAlpha=Math.min(1,svT);g.font='bold 11px '+FB;g.textAlign='right';g.strokeStyle='#000000';g.lineWidth=3;g.fillStyle='#7dff9b';g.strokeText('Game saved',W-12,H-12);g.fillText('Game saved',W-12,H-12);g.globalAlpha=1}}
 /* ---------- the title scene: the hero faces the Count under a blood moon, and the game's name is written across the sky ---------- */
@@ -10588,7 +10828,7 @@ function spaced(t,x,y,sp){const ch=Array.from(t),ws=ch.map(c=>g.measureText(c).w
 const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757'}],CONTRIB_HOME='https://github.com/peterhao2003/peterhao2003';
 /* every picture and the "Contributors:" text open the project's GitHub repository (CONTRIB_HOME) in a new tab; the name of each person is the tooltip */
 (()=>{const box=$('cl'),lab=$('cl-t');if(!box)return;
- const link=t=>{const a=document.createElement('a');a.href=CONTRIB_HOME;a.target='_blank';a.rel='noopener noreferrer';a.title=t;return a};
+ const link=t=>{const a=document.createElement('a');a.href=CONTRIB_HOME;a.target='_blank';a.rel='noopener noreferrer';a.title=t;a.addEventListener('click',qfBlur);return a};
  const dot=p=>{const i=document.createElement('i');i.textContent=p.n[0].toUpperCase();i.style.background=p.c;return i};
  if(lab){const a=link('Count Carmine on GitHub');a.textContent=lab.textContent;lab.replaceWith(a);a.id='cl-t'}
  for(const p of CONTRIB){
@@ -10821,16 +11061,16 @@ function drawWorld(){
  if(B&&!B.scGone)drawB();
  drawCamp(0);if(SCN)scDraw('bk');
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ&&PZ.x||0),P.y+2,15,4,0,0,TAU);g.fill();
- drawP();
+ drawP();qfShim();
  drawCamp(1);if(SCN)scDraw('fr');
  if(P.hk&&P.sk0){const bw=46,bx=P.x-bw/2,by=P.y-98;g.fillStyle='rgba(8,4,16,.75)';rr(bx-1,by-1,bw+2,7,3.5);g.fill();g.fillStyle=WP[P.w].lc;rr(bx,by,Math.max(5,bw*clamp(P.hf,0,1)),5,2.5);g.fill()}
  enemies.forEach(o=>{if(FLY[o.t]&&!o.dead)drawE(o)});
  if(P.w===3&&P.lock&&foes().includes(P.lock)){const o=P.lock,s=o===B?46:24*(o.sc||1),y=cy(o);g.strokeStyle='#ff2a2a';g.lineWidth=2.6;g.globalAlpha=.7+.3*Math.sin(T*10);glow('#ff2a2a',8);
   circ(o.x,y,s+3);g.stroke();[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{g.beginPath();g.moveTo(o.x+a*(s+8),y+b*(s+8)-b*10);g.lineTo(o.x+a*(s+8),y+b*(s+8));g.lineTo(o.x+a*(s+8)-a*10,y+b*(s+8));g.stroke()});noGlow();g.globalAlpha=1}
- knives.forEach(drawKnife);trDraw();
+ knives.forEach(drawKnife);trDraw();dzDraw();
  if(P.shOut&&(cut||SCN||FG))P.shOut=null;   /* the thrown shield is back on the arm when a scene, the forge or the walk to the next island holds the game still, not frozen in the air */
  if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true)}
- pw.forEach(w=>{const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
+ pw.forEach(w=>{if(w.dz)return dzDrawW(w);const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
  eshots.forEach(drawShot);
  g.globalCompositeOperation='lighter';
  rings.forEach(r=>{const u=1-r.l/r.m;g.globalAlpha=Math.max(0,r.l/r.m);g.strokeStyle=r.c;g.lineWidth=5*(1-u)+1;g.beginPath();g.ellipse(r.x,r.y,r.R*u,r.R*u*.5,0,0,TAU);g.stroke();if(r.R>=85){g.globalAlpha*=.65;g.lineWidth=3*(1-u)+.8;g.beginPath();g.ellipse(r.x,r.y,r.R*u*.62,r.R*u*.31,0,0,TAU);g.stroke()}});
@@ -10843,7 +11083,7 @@ function drawWorld(){
  drawBursts();drawStreaks();
  drawBlasts();if(wtY()!==null){wtFront();pwTideFront()}
  bolts.forEach(b=>{g.globalAlpha=clamp(b.l/.22,0,1);g.strokeStyle='#ffffff';glow('#ffe14a',16);g.lineWidth=3;g.lineJoin='round';g.beginPath();let x=b.x+hsh(1,b.sd)*60-30;const y0=b.y0===undefined?-10:b.y0;g.moveTo(x,y0);const n=8;for(let i=1;i<=n;i++){const u=i/n;x=lerp(x,b.x,.35)+(i<n?(hsh(i,b.sd)-.5)*36:0);g.lineTo(i===n?b.x:x,y0+(b.y-y0)*u)}g.strokeStyle='#ffe14a';g.lineWidth=10;g.globalAlpha*=.35;g.stroke();g.globalAlpha/=.35;g.strokeStyle='#ffffff';g.lineWidth=3;g.stroke();halo(b.x,b.y,44,'#ffe14a',.8);g.globalAlpha=1});
- pops.forEach(p=>{const m=p.big?1:.8,u=clamp(1-p.l/m,0,1);g.globalAlpha=Math.min(1,p.l*2.5);g.fillStyle=p.c;g.strokeStyle='#000000';g.lineWidth=3;g.font='bold '+(p.big?19:14)+'px '+FB;g.textAlign='center';g.strokeText(p.t,p.x,p.y-u*34);g.fillText(p.t,p.x,p.y-u*34)});
+ qfPops();pops.forEach(p=>{const m=p.big?1:.8,u=clamp(1-p.l/m,0,1);g.globalAlpha=Math.min(1,p.l*2.5);g.fillStyle=p.c;g.strokeStyle='#000000';g.lineWidth=3;g.font='bold '+(p.big?19:14)+'px '+FB;g.textAlign='center';g.strokeText(p.t,p.x,p.y-u*34);g.fillText(p.t,p.x,p.y-u*34)});
  g.globalAlpha=1;
  if(mode==='play'&&!cut){
   const ch=chests.find(c=>!c.open&&Math.abs(P.x-c.x)<46&&Math.abs(P.y-c.y)<52);
@@ -10864,11 +11104,11 @@ function drawFront(){
  if(flash>0){g.fillStyle='rgba(255,255,255,'+Math.min(.8,flash).toFixed(2)+')';g.fillRect(0,0,W,H)}
  if(fade>0){g.fillStyle='rgba(10,5,25,'+Math.min(1,fade).toFixed(2)+')';g.fillRect(0,0,W,H)}}
 /* the HUD is redrawn 30 times a second into six small pictures (status, island or boss bar, weapons, frame rate, message, save notice); a frame only copies them */
-const HUDP=[[0,0,264,156],[344,0,456,76],[316,400,252,52],[0,428,96,24],[40,148,720,40],[676,420,124,32]];
+const HUDP=[[0,0,264,156],[344,0,456,76],[316,400,252,52],[0,428,96,24],[40,148,720,62],[676,420,124,32]];
 let hudC=[],hudOn=[],hudT=-1,hudS=0,HDT=0,shx=0,shy=0,shT=0;
 function hudLayer(){
  if(hudS!==S){hudC=HUDP.map(r=>mkCv(r[2],r[3]));hudS=S;hudT=-1}
- if(hudT<0||T-hudT>=1/30||T<hudT){HDT=hudT<0?0:Math.min(.1,T-hudT);hudT=T;hudOn=[1,1,mode==='play',1,msg.l>0,svT>0];
+ if(hudT<0||T-hudT>=1/30||T<hudT){HDT=hudT<0?0:Math.min(.1,T-hudT);hudT=T;hudOn=[1,1,mode==='play',1,msg.l>0&&mode!=='lose',svT>0];
   HUDP.forEach((r,i)=>{if(!hudOn[i])return;const x=hudC[i][1];x.setTransform(S,0,0,S,-r[0]*S,-r[1]*S);x.clearRect(r[0],r[1],r[2],r[3]);x.globalAlpha=1;onto(x,()=>hud(i))})}
  HUDP.forEach((r,i)=>{if(hudOn[i])g.drawImage(hudC[i][0],r[0],r[1],r[2],r[3])})}
 function draw(){sgCur();
@@ -10906,7 +11146,9 @@ function step(dt){
   if(o.dead&&o.loot>0){if(o.y>H){P.dg=Math.min(2,P.dg+o.loot);sfx('dagger_pickup');pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'})}else for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0}
   return!o.dead});
  knives=knives.filter(k=>{
-  if(k.lk&&!k.lk.dead&&foes().includes(k.lk)){const sp=Math.hypot(k.vx,k.vy),ta=Math.atan2(cy(k.lk)-k.y,k.lk.x-k.x);let ca=Math.atan2(k.vy,k.vx);const d=((ta-ca+PI*3)%TAU)-PI;ca+=d*Math.min(1,dt*5);k.vx=Math.cos(ca)*sp;k.vy=Math.sin(ca)*sp}
+  if(k.dz)return dzKnife(k,dt);
+  if(k.lk&&!k.dzw&&!k.lk.dead&&foes().includes(k.lk)){const sp=Math.hypot(k.vx,k.vy),ta=Math.atan2(cy(k.lk)-k.y,k.lk.x-k.x);let ca=Math.atan2(k.vy,k.vx);const d=((ta-ca+PI*3)%TAU)-PI;ca+=d*Math.min(1,dt*5);k.vx=Math.cos(ca)*sp;k.vy=Math.sin(ca)*sp}
+  if(k.ar&&k.lk&&!k.dfl&&!k.sky&&!dzArrow(k,dt))return false;
   k.x+=k.vx*dt;k.y+=(k.vy||0)*dt;k.a+=dt*20;k.tr+=Math.hypot(k.vx,k.vy||0)*dt;
   if(k.sky){let ly=k.y>=G-2?G:0;if(!ly)for(const p of PL)if(!p.dead&&k.vy>0&&k.x>p.x-4&&k.x<p.x+p.w+4&&k.y>=p.y&&k.y-k.vy*dt<=p.y+2){ly=p.y;break}if(ly){skyBurst(k.x,ly,null);return false}}
   /* crescents of the rapier turn back at the end of their reach, strike again and are caught */
@@ -10921,7 +11163,7 @@ function step(dt){
     if(k.dag){if(ok&&!o.dead&&o.hp>0){sfx('dagger_stick',{x:o.x});o.stuck=(o.stuck||0)+1;o.bl=6;o.bld=(4+P.sk.kni*.6)*o.stuck}else dropDagger(k.x,k.y);return false}
     if(!k.pierce)return false}}
   return true});
- pw=pw.filter(w=>{w.x+=w.vx*dt;w.l-=dt;if(rnd()<dt*70)debris(w.x,G,th.dirt[0],1);
+ pw=pw.filter(w=>{if(w.dz)return dzWave(w,dt);w.x+=w.vx*dt;w.l-=dt;if(rnd()<dt*70)debris(w.x,G,th.dirt[0],1);
   foes().forEach(o=>{if(!w.hit.includes(o)&&Math.abs(o.x-w.x)<28&&fy(o)>G-30){w.hit.push(o);if(hurtFoe(o,w.d,'Q'))stun(o,.8)}});
   return w.l>0&&w.x>0&&w.x<WW});
  eshots=eshots.filter(a=>{
@@ -10993,7 +11235,7 @@ function frame(ts){
  else if(mode==='play'){
   if(!cut&&!FG&&!SCN){if(tap('tab'))toggleMenu();else if(tap('i'))toggleMenu('inv')}
   if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=3;i++)if(tap(''+i)){if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else pickRoute(i-1);break}
-  if(!menuOpen){if(hst>0)hst-=dt;else step(dt);msg.l-=dt}}
+  if(!menuOpen){if(hst>0)hst-=dt;else step(dt);qfBanT(dt)}}
  else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
   if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){sfx('ui_start');startEndless()}else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
  if(mode!==lastMode){if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);
