@@ -1656,6 +1656,36 @@ function scCtx(o){
  const cnt=o===B,ps=cnt?1:o.sc||1,h=cnt?92:(o.t==='golem'?58:(ES[o.t]&&ES[o.t].wide?62:58))*ps,y=cnt?G:o.y;
  return{o,cnt,t:cnt?'count':o.t,col:cnt?'#ff2846':(MB[o.t]?MB[o.t].col:'#ffd24a'),f:o.f||1,x:o.x,y,top:(cnt?B.y+34:o.y)-h,h,hw:(cnt?24:20)*ps,
   px:o.x,py:o.y,pf:cnt?1:o.f||1,ps,hx:P.x,hy:P.y,hf:P.f,w:fists()?'fists':P.w,pt:[],gh:[]}}
+/* ---------- rm: the Count's remains. The owner: "also when count dies, i still need his body after the finisher and it slowly disingrats" ----------
+   At the end of the Count's finisher his body is handed over: the scene's body() draws it as the scene left it (whole, in world units), and a skipped
+   finisher gives his picture where he fell. rmTake paints it once into a picture of its own (the world box x,y,w,h) and cuts that into grains of RM.g
+   world units. While he is dying (B.s 'dying') rmStep chars it a little, then crumbles it from the top down, grain by grain, into ash and embers that
+   drift up, and rmDraw draws it in drawB's place. The last grain goes before his dying ends, so nothing of him is left when the Victory screen comes.
+   A finisher played out gives him RM.t seconds for that; a skipped one keeps the 2.4 s of old. A finisher without body() keeps its own ending, and
+   without scenes (tests) or with B.s set by hand B.rm stays null and drawB's old fade is used */
+const RM={t:3.6,g:2.5,still:.17,go:.66};   /* seconds of dying with a body; grain size; the share of that time it lies still, the share it crumbles */
+function rmTake(c,draw,sec){
+ const q=Math.max(1,S),x0=Math.round(c.x-240),y0=Math.round(Math.min(c.top,c.y-c.h)-170),w=480,h=Math.round(c.y+24)-y0;
+ const cv=document.createElement('canvas');cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const x=cv.getContext('2d');
+ const o0=g;g=x;try{x.setTransform(q,0,0,q,-x0*q,-y0*q);draw()}catch(e){scErr=String(e&&e.stack||e)}finally{g=o0;x.setTransform(1,0,0,1,0,0)}
+ const cs=Math.max(2,Math.round(RM.g*q)),W2=cv.width,H2=cv.height,d=x.getImageData(0,0,W2,H2).data,gr=[];let top=1e9,bot=-1e9;
+ for(let gy=0;gy<H2;gy+=cs)for(let gx=0;gx<W2;gx+=cs){let n=0,m=0,r=0,gg=0,b=0;
+  for(let yy=gy;yy<Math.min(H2,gy+cs);yy++)for(let xx=gx;xx<Math.min(W2,gx+cs);xx++){const i=(yy*W2+xx)*4;m++;if(d[i+3]>48){n++;r+=d[i];gg+=d[i+1];b+=d[i+2]}}
+  if(n>=m*.3){gr.push({x:gx,y:gy,c:'rgb('+Math.round(r/n*.55+14)+','+Math.round(gg/n*.5+10)+','+Math.round(b/n*.5+14)+')'});top=Math.min(top,gy);bot=Math.max(bot,gy)}
+  else x.clearRect(gx,gy,cs,cs)}   /* a grain too thin to crumble goes at once (a faint edge would never go) */
+ const t0=sec*RM.still,sp=sec*RM.go;for(const k of gr)k.t=t0+sp*(.58*(k.y-top)/Math.max(1,bot-top)+.42*rnd());gr.sort((a,b)=>a.t-b.t);
+ B.rm={cv,x:x0,y:y0,w,h,q,cs,gr,i:0,t:0,d:sec,ash:[],hot:[]};B.t=sec;B.scGone=1}
+function rmStep(dt){const r=B.rm,x=r.cv.getContext('2d'),q=r.q;r.t+=dt;
+ if(r.t<r.d*RM.still+.3){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(24,8,16,'+Math.min(1,dt*.6).toFixed(4)+')';x.fillRect(0,0,r.cv.width,r.cv.height);x.globalCompositeOperation='source-over'}   /* it chars */
+ while(r.i<r.gr.length&&r.gr[r.i].t<=r.t){const k=r.gr[r.i++],wx=r.x+(k.x+r.cs/2)/q,wy=r.y+(k.y+r.cs/2)/q;x.clearRect(k.x,k.y,r.cs,r.cs);r.hot.push({x:wx,y:wy,t:r.t});
+  if(rnd()<.5)r.ash.push({x:wx,y:wy,vx:(rnd()-.5)*24,vy:-10-rnd()*30,l:.6+rnd()*.9,m:0,s:1+rnd()*1.5,c:k.c,e:rnd()<.25})}
+ for(const a of r.ash){a.m+=dt;a.vy-=12*dt;a.vx+=Math.sin(a.m*4+a.y*.07)*10*dt;a.x+=a.vx*dt;a.y+=a.vy*dt}
+ r.ash=r.ash.filter(a=>a.m<a.l);r.hot=r.hot.filter(h=>r.t-h.t<.22)}
+function rmDraw(){const r=B.rm,e=RM.g*.6;g.save();g.drawImage(r.cv,r.x,r.y,r.w,r.h);
+ g.globalCompositeOperation='lighter';g.fillStyle='#ff5a3c';for(const h of r.hot){g.globalAlpha=.6*(1-(r.t-h.t)/.22);g.fillRect(h.x-e,h.y-e,e*2,e*2)}   /* the edge glows where it crumbles */
+ g.fillStyle='#ff3b5c';for(const a of r.ash)if(a.e){g.globalAlpha=1-a.m/a.l;g.fillRect(a.x-a.s/2,a.y-a.s/2,a.s,a.s)}
+ g.globalCompositeOperation='source-over';for(const a of r.ash)if(!a.e){g.globalAlpha=.85*(1-a.m/a.l);g.fillStyle=a.c;g.fillRect(a.x-a.s/2,a.y-a.s/2,a.s,a.s)}
+ g.restore()}
 /* the hero's finishing move (from kill() for a mini boss, from check() for the Count). True: a scene took over */
 function scFin(o){
  if(SCN)return SCN.o===o&&SCN.k==='fin';
@@ -1664,7 +1694,7 @@ function scFin(o){
  try{s=(FIN[c.w]||FIN.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
  Object.assign(s,{k:'fin',o,c,here:()=>cnt?B===o:enemies.includes(o),over:()=>false,
   end(skip){o.scD=1;
-   if(cnt){B.scGone=skip?0:1;return}   /* his death already ran in check(): the dying sequence and the win follow. Cut to pieces, he is not drawn again */
+   if(cnt){if(skip)rmTake(c,()=>scPic(c,1,0,0,0),2.4);else if(s.body)rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},RM.t);else B.scGone=1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
    o.inv=inv;const n=ghosts.length,kx=o.x,ky=o.y;o.x=x0;o.y=y0;kill(o);o.x=kx;o.y=ky;
    if(!skip)ghosts=ghosts.filter((q,i)=>i<n||!q.scD)}});   /* the pieces are gone: no whole ghost of him rises */
  scSnap(c);if(cnt)B.scGone=1;else o.inv=1;   /* the scene draws him from now on */
@@ -5564,7 +5594,7 @@ function caHawkUp(dt){const s=B.s;B.ng=.4;B.x=B.cahx;   /* touching him does not
  B.t-=dt;if(B.t<=0){B.base=Math.min(G-34,B.base+620*dt);if(B.base>=G-34){B.s='recover';B.t=.8;B.ng=.6}}B.y=B.base}   /* he hangs a moment at the top, then glides back down */
 function upB(dt){
  if(B.hf>0)B.hf-=dt;if(B.ch>0)B.ch-=dt;
- if(B.s==='dying'){B.t-=dt;if(rnd()<dt*14){spark(B.x+(rnd()-.5)*60,B.y+(rnd()-.5)*70,'#ff3b5c',10);shake=Math.max(shake,6)}if(B.t<=0){mode='win';fx=[]}return}
+ if(B.s==='dying'){if(B.rm)rmStep(dt);B.t-=dt;if(!B.rm&&rnd()<dt*14){spark(B.x+(rnd()-.5)*60,B.y+(rnd()-.5)*70,'#ff3b5c',10);shake=Math.max(shake,6)}if(B.t<=0){mode='win';fx=[];B.rm=null}return}
  dots(B,dt);if(B.s==='dying')return;
  const s0=B.s;
  caTrack(dt);
@@ -7972,7 +8002,8 @@ FIN[2]=c=>{
   /* after the blow, the two halves: they stand for the slow beat while the seam opens, then part (and drop into the floor, break up or turn to bats) */
   if(t>=TI){const hg=ease((t-TI)/(TQ-TI)),op=clamp((t-TQ)/.28,0,1),sk=clamp((t-TQ-.08)/.36,0,1),sq=1-.06*(1-clamp((t-TI)/.2,0,1));
    const sl=eOut((t-TI)/.09);gap=4*sl+1.5*hg+4*op;
-   for(const v of hv){v.rot=v.s*(.05*hg+.3*op*op);v.dx=-f*v.s*gap+(t<TQ?Math.sin(t*60+v.s)*.5*hg:0);v.dy=ty+(cnt?5:0)+(v.s>0?5*sl:0)+(gol||cnt?0:(c.h+24)*sk*sk);v.sy=sq;v.a=cnt?1-clamp((t-TQ-.12)/.14,0,1):1}}   /* the front half slips down the cut */
+   for(const v of hv){v.rot=v.s*(.05*hg+.3*op*op);v.dx=-f*v.s*gap+(t<TQ?Math.sin(t*60+v.s)*.5*hg:0);v.dy=ty+(cnt?5:0)+(v.s>0?5*sl:0)+(gol||cnt?0:(c.h+24)*sk*sk);v.sy=sq;v.a=1}}   /* the Count's halves stay while his bats burst out of them: they crumble after the scene (rm) */
+     /* the front half slips down the cut */
   /* the hero: u the distance from the boss's centre, y the feet */
   let u,y,pz;
   if(t<.25){const e=eOut(t/.22),uh=(c.x-c.hx)*f,mv=Math.abs(uh-ub)>20&&e<1;u=lerp(uh,ub,e);y=lerp(c.hy,Yh,e);pz={legs:mv?DSH:EAS,air:y<Yh-2?1:0,ang:lerp(-.3,.3,e),lean:mv?-.12:0,back:[0,-34]}}
@@ -8058,6 +8089,8 @@ FIN[2]=c=>{
  beats.sort((a,b)=>a[0]-b[0]);
  return{d:D,beats,
   go(){P.x=M0;P.y=Ye;P.on=true;P.vy=0;P.dash=0;P.f=f;SCN.fx=(X(ub)+c.x)/2;SCN.fy=Yh-62;upd(0)},
+  body(){if(!pcs)return faPic(c,Object.assign({},q,{a:1}));   /* the Count's remains, handed over at the end (rm): his two halves where they lie */
+   for(const p of pcs){if(p.free)continue;const M=faM(c,hv[p.s>0?0:1]);g.save();g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.drawImage(p.r.cv,p.r.x0,p.r.y0,p.r.bw,p.r.bh);g.restore()}},
   tick(dt){const t=SCN.t;scTick(c,dt);for(const p of pt)p.l=Math.min(p.l,D-t-.05);
    if(t>TH+.08&&t<TR&&gl.length<40&&rnd()<dt*55)gl.push({a:rnd()*TAU,r:26+rnd()*44,t0:t,d:.28+rnd()*.18,w:rnd()<.35});   /* light gathering on the blade */
    for(let i=gl.length-1;i>=0;i--)if(t-gl[i].t0>=gl[i].d)gl.splice(i,1);
@@ -8082,7 +8115,7 @@ FIN[2]=c=>{
    else if(t<TI+.12)faPic(c,{dx:hv[0].dx,dy:hv[0].dy,pv:hv[1].pv,rot:0,sy:hv[0].sy,a:1,wh:1-(t-TI)/.12});   /* the white flash of the blow, the halves still as one */
    else{for(const p of pcs){if(p.free)continue;const v=hv[p.s>0?0:1];if(!(v.a>0))continue;const M=faM(c,v);g.save();
      if(!cnt){g.beginPath();g.rect(cam-W,Yb+1-3000,W*3,3000);g.clip()}   /* nothing of a half shows below the floor: it drops into the split */
-     g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.globalAlpha*=v.a*fa;g.drawImage(p.r.cv,p.r.x0,p.r.y0,p.r.bw,p.r.bh);g.restore()}
+     g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.globalAlpha*=v.a*(cnt?1:fa);g.drawImage(p.r.cv,p.r.x0,p.r.y0,p.r.bw,p.r.bh);g.restore()}
     for(const p of pcs)if(p.free){g.save();g.globalAlpha*=fa;g.translate(p.x,p.y);g.scale(c.pf,1);g.rotate(p.rt+p.a);g.scale(ps,ps);g.drawImage(p.r.cv,p.r.x0-p.r.cx,p.r.y0-p.r.cy,p.r.bw,p.r.bh);g.restore()}}
    if(core){const k=clamp((t-TI)/1.2,0,1),cc=mix(gc,'#6c727a',k);g.save();g.globalAlpha*=fa;halo(core.x,core.y,26*(1-k)+4,gc,.8*(1-k));g.fillStyle=cc;g.strokeStyle='#14181c';g.lineWidth=1.2;circ(core.x,core.y,8);g.fill();g.stroke();
     g.fillStyle='rgba(255,255,255,'+(.7*(1-k)).toFixed(2)+')';circ(core.x+Math.cos(core.a)*3,core.y+Math.sin(core.a)*3,2.2);g.fill();g.restore()}
@@ -8264,7 +8297,8 @@ FIN[3]=c=>{
   [2.45,()=>{lift=SCN.t;fig={p:m.spots.map(s=>fbPt(c,s,bt)),h:fbPt(c,m.heart,bt)};let cx=0,cy=0;for(const q of fig.p){cx+=q.x;cy+=q.y}fig.cx=cx/N;fig.cy=cy/N;
    fig.tx=fig.cx-f*70;fig.ty=Math.min(camY,0)-40;sfx('fin_bow_count_lift',{x:X})}],
   [2.45,3.4,u=>{SCN.fy=tgt(-1).y-50*ease(u);SCN.z=lerp(1.22,1.1,ease(u))}],
-  [2.5,2.9,u=>{bt.gr=.85*ease(u)}],[2.9,3.5,u=>{bt.a=1-u}],
+  [2.5,2.9,u=>{bt.gr=.85*ease(u)}],   /* grey, he stays hanging: he crumbles after the scene (rm) */
+  
   [3.35,()=>{sfx('fin_bow_count_away',{x:X});flash=Math.max(flash,.1)}],
   [3.4,()=>{fall=arr.map(q=>{const p=fbPt(c,q.p,bt);return{x:p.x,y:p.y,a:q.a+bt.rot*fbF(c),s:q.s,vx:(rnd()-.5)*40,vy:-40,va:(rnd()-.5)*6}});arr.length=0}],
   [3.65,()=>sfx('fin_end')]);
@@ -8287,6 +8321,7 @@ FIN[3]=c=>{
   if(sh.m0!==undefined&&t<tE+.4){const u=clamp((t-th-.05)/.2,0,1),a=t>tP?lf:1;fbRet(H.x,H.y,u,14,8,u>0?'#ffffff':LC,(u>0?.95:.4)*a);if(u>0)halo(H.x,H.y,14,LC,.5*a)}};
  return{d,beats,
   go(){P.x=xe;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=f;SCN.fx=(X+xs)/2;SCN.fy=Yb-70;pose(0)},
+  body(){fbPic(c,Object.assign({},bt,{a:1,pic:null,dx:0}))},   /* the Count's remains, handed over at the end (rm) */
   tick(dt){scTick(c,dt);const t=SCN.t;pose(t);jolt=Math.max(0,jolt-dt);bt.dx=jd*jolt/.06*2;bt.wh=Math.max(0,bt.wh-dt/.04);
    for(const q of props){q.vy+=700*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=q.va*dt;q.l-=dt}
    if(fall)for(const q of fall){if(q.y<Yb-2){q.vy+=800*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=q.va*dt}else{q.y=Yb-2;q.vy=0}}},
@@ -8631,9 +8666,11 @@ FIN[0]=c=>{
   [3.12,()=>{sfx('fin_end');const h=PZ;if(h)spark(P.x+h.x,P.y+h.y-44,'#ffffff',6)}]);
  return{d:3.45,beats,
   go(){P.x=ex;P.y=Ye;P.on=true;P.vy=0;P.dash=0;SCN.fx=X;SCN.fy=top+hb*.55},
+  body(){if(pcs)scPcs(c,pcs,1)},   /* the Count's remains, handed over at the end (rm) */
   tick(dt){scTick(c,dt);if(pcs)scPcsStep(c,pcs,dt);jolt=Math.max(0,jolt-dt)},
   bk(){
-   if(pcs){scPcs(c,pcs,1-clamp((SCN.t-2.9)/.5,0,1));const u=SCN.t-ap;for(const l of LN)scSlit(l,len,1-clamp((u-.22)/.3,0,1),u<.25?'#ffffff':c.col,u<.25?2:3)}
+   if(pcs){scPcs(c,pcs,c.cnt?1:1-clamp((SCN.t-2.9)/.5,0,1));const u=SCN.t-ap;   /* the Count's pieces stay: they crumble after the scene (rm) */
+   for(const l of LN)scSlit(l,len,1-clamp((u-.22)/.3,0,1),u<.25?'#ffffff':c.col,u<.25?2:3)}
    else{const still=SCN.t>t1+.2,tr=still?0:Math.sin(T*70)*1.2;scPic(c,1,jd*jolt*40+tr,0,0);
     for(let k=0;k<4;k++)if(cut[k]!==undefined){const u=SCN.t-cut[k],gl=still?.3+.7*clamp((SCN.t-(t1+.3+k*.12))/.1,0,1)*(1-clamp((SCN.t-(t1+.42+k*.12))/.3,0,1)*.6):0;
      scSlit(LN[k],len,Math.max(1-u/.3,.22,gl),still&&gl>.5?'#ffffff':sw,still?1.4:2.4)}}
@@ -13232,7 +13269,7 @@ function drawWorld(){
  zones.forEach(drawZone);for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,q=b.r*Math.min(1,.25+.95*(1-(1-u)*(1-u)));g.fillStyle='rgba('+rgbOf(b.c).join(',')+','+(.42*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(b.x,b.y,q,q*.2,0,0,TAU);g.fill()}
  ghosts.forEach(o=>{g.save();g.globalAlpha=clamp(o.dl/.45,0,1);g.translate(0,-(1-o.dl/.45)*30);drawE(o);g.restore()});
  enemies.forEach(o=>{if(!FLY[o.t]&&!o.dead)drawE(o)});
- if(B&&!B.scGone)drawB();
+ if(B&&!B.scGone)drawB();else if(B&&B.rm)rmDraw();
  drawCamp(0);if(SCN)scDraw('bk');
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ&&PZ.x||0),P.y+2,15,4,0,0,TAU);g.fill();
  drawP();qfShim();
