@@ -6243,7 +6243,12 @@ const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:
    nw     1: no weapon in the hand (dropped, thrown or put away)
    pal    0..1 pallor: the skin drains to a grey white (blood drained)
    shut   1: eyes closed
-   nb     1: no blinking while hurt (scenes nearly always want it) */
+   nb     1: no blinking while hurt (scenes nearly always want it)
+   crown  1: a gold crown on the helmet (the Victory screen) */
+/* the crown of pz.crown, on top of the helmet; hy = the middle of the head, in body units */
+function pzCrown(hy){g.save();g.lineJoin='round';g.fillStyle=lg(0,hy-15,0,hy-6,'#fff0a0','#ffd24a','#c8962a');g.strokeStyle=OL;g.lineWidth=1.1;
+ g.beginPath();g.moveTo(-4.2,hy-6.6);g.lineTo(-5.4,hy-13);g.lineTo(-2.2,hy-10);g.lineTo(.9,hy-14.6);g.lineTo(4,hy-10);g.lineTo(7.2,hy-13);g.lineTo(6,hy-6.6);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#ff5d7a';circ(.9,hy-8.6,1.2);g.fill();g.fillStyle='#8fdcff';circ(-2.4,hy-8.3,.8);g.fill();circ(4.2,hy-8.3,.8);g.fill();g.restore()}
 function scPZ(pz){
  g.translate((pz.x||0)*(pz.f||P.f),pz.y||0);
  if(pz.rot){const v=-(pz.piv===undefined?30:pz.piv);g.translate(0,v);g.rotate(pz.rot);g.translate(0,-v)}
@@ -6526,6 +6531,7 @@ function drawP(){
   g.fillStyle=lg(-12,hy-14,0,hy-6,'#ff5a3a','#ffb020');g.beginPath();g.moveTo(1.4,hy-7.6);g.quadraticCurveTo(-5,hy-15.6-lift*.3,-12.4-cs*.42,hy-9+cw-lift*.5);g.quadraticCurveTo(-8-cs*.25,hy-8.8+cw*.5,-5.2,hy-6);g.quadraticCurveTo(-2,hy-8.6,1.4,hy-7.6);g.closePath();g.fill();g.stroke();
   g.strokeStyle='rgba(255,255,255,.45)';g.lineWidth=1;g.beginPath();g.moveTo(-.4,hy-8.8);g.quadraticCurveTo(-5,hy-13.4-lift*.3,-10-cs*.36,hy-9.6+cw-lift*.5);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3;
   if(P.fish)fiCrest(hy,cs,lift);if(P.wolf){g.fillStyle='#7a7e90';for(const s of [-1,1]){g.beginPath();g.moveTo(.9+s*2.4,hy-6.6);g.lineTo(.9+s*6.4,hy-15);g.lineTo(.9+s*7.2,hy-4.8);g.closePath();g.fill();g.stroke()}}}
+ if(pz&&pz.crown)pzCrown(hy);
  if(pz&&pz.xbEg)xbEye(hy,pz.xbEg);
  if(shFront)drawShield(sk,shX,shY,-.08,sk==='lng'?.78:.84);
  /* motion blur: faint copies of the weapon trail behind a fast swing */
@@ -13146,23 +13152,22 @@ function panel(title,lines){
  g.fillStyle='rgba(18,10,34,.92)';rr(90,86,620,276,14);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke();g.strokeStyle='rgba(255,93,122,.6)';g.lineWidth=1;rr(96,92,608,264,10);g.stroke();
  g.textAlign='center';g.fillStyle='#ffd24a';g.font='900 36px '+FD;glow('#ff3b5c',12);g.fillText(title,W/2,140);noGlow();
  g.fillStyle='#ffffff';g.font='14px '+FB;lines.forEach((l,i)=>g.fillText(l,W/2,178+i*24))}
+const WINX=390,WINS=1.55;   /* where the seated hero's feet are on the Victory screen, and the hero's size there */
 function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
  const sv=B;B=null;castleLive();B=sv;
  g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10);
- /* hero seated on the throne */
- g.save();g.translate(400,G-44);g.lineJoin='round';g.strokeStyle=OL;g.lineWidth=1.4;
- g.fillStyle=lg(-30,-40,-6,0,'#8c1230','#d62e4f');g.beginPath();g.moveTo(-9,-36);g.lineTo(-22,6);g.lineTo(22,6);g.lineTo(9,-36);g.closePath();g.fill();g.stroke();
- g.fillStyle='#1f2e66';rr(-12,-6,24,9,3);g.fill();g.stroke();rr(-12,0,8,20,3);g.fill();g.stroke();rr(4,0,8,20,3);g.fill();g.stroke();g.fillStyle='#3a2414';rr(-13,18,11,6,2);g.fill();rr(3,18,11,6,2);g.fill();
- g.fillStyle=lg(0,-40,0,-6,'#4a7af0','#2548a8');rr(-10,-38,20,34,6);g.fill();g.stroke();g.fillStyle='#ffd24a';g.beginPath();g.moveTo(0,-30);g.lineTo(4,-24);g.lineTo(0,-18);g.lineTo(-4,-24);g.closePath();g.fill();
- g.fillStyle='#ffd7b5';circ(0,-48,9.5);g.fill();g.stroke();g.fillStyle='#1a1024';circ(-3.5,-48,1.2);g.fill();circ(3.5,-48,1.2);g.fill();g.beginPath();g.arc(0,-45,3.2,.2,PI-.2);g.stroke();
- g.fillStyle='#ffd24a';g.beginPath();g.moveTo(-9,-55);g.lineTo(-9,-64);g.lineTo(-4.5,-59);g.lineTo(0,-66);g.lineTo(4.5,-59);g.lineTo(9,-64);g.lineTo(9,-55);g.closePath();g.fill();g.stroke();g.fillStyle='#ff5d7a';circ(0,-58,1.6);g.fill();
- g.restore();
- g.save();g.translate(430,G-52);g.rotate(1.25+Math.sin(T*2)*.02);weapon2(0,0,0,P?P.w:0,0,2);g.restore();
+ /* the hero seated on the throne: the hero's own drawing (race, armor, cape, the weapon in hand with its forge glow, the other weapon and a
+    shield slung on the back) in a seated pose, crowned. The owner asked for it to match "your current character's armor race and more"
+    (it was a fixed figure, the weapon laid point down beside it, so a trident stood on its head). The spear stands on its butt on the step,
+    the trident on the step below (held at the shoulder, so its head stays under the title), the bow is held in front, every other weapon upright on the knee. A trident still in flight is drawn back in hand */
+ if(P){const w=P.w,p0=PZ,tO=P.trO,tW=P.trW;PZ={legs:[-1.5,1.5,-1.38,1.42],lean:-.06,ang:w===3?0:-1.48,hand:w===6?[12,-39]:w===3?[13,-30]:[13,-22],back:[7,-28],crown:1,nb:1};
+  P.trO=null;P.trW=0;try{jnHero(WINX,G-26,{f:1,sc:WINS,sh:false})}finally{PZ=p0;P.trO=tO;P.trW=tW}}
  halo(400,G-70,220,'#ffd264',.4);
  fx.forEach(p=>{g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s||4,(p.s||4)*.6)});
  box(14,60,262,268);g.textAlign='left';g.fillStyle='#ffd24a';g.font='700 15px '+FD;g.fillText('Run statistics',28,84);g.fillStyle='#ffffff';g.font='13px '+FB;
- [['Time',fmt(ST.time)],['Enemies defeated',ST.kills],['Damage dealt',Math.round(ST.dealt)],['Damage taken',Math.round(ST.taken)],['Chests opened',ST.chests],['Skill points earned',ST.sp],['Weapon',WP[P.w].n],['Perks',P.pk.length?P.pk.map(k=>PK[k].n).join(', '):'none'],['Relics',P.eq.length?P.eq.map(k=>RL[k].n).join(', '):'none']].forEach((r,i)=>g.fillText(r[0]+': '+r[1],28,110+i*24,236));
+ const shw=SAVE.she&&shOwn(SAVE.she)?SH[SAVE.she].n:'',arw=Object.keys(AR).filter(worn).map(k=>AR[k].slot);
+ [['Time',fmt(ST.time)],['Enemies defeated',ST.kills],['Damage dealt',Math.round(ST.dealt)],['Damage taken',Math.round(ST.taken)],['Chests opened',ST.chests],['Skill points earned',ST.sp],['Race',(RC[SAVE.race]||RC.human).n],['Weapon',WP[P.w].n+(shw?' + '+shw:'')],['Armor',arw.length?arw.join(', '):'none'],['Perks',P.pk.length?P.pk.map(k=>PK[k].n).join(', '):'none'],['Relics',P.eq.length?P.eq.map(k=>RL[k].n).join(', '):'none']].forEach((r,i)=>g.fillText(r[0]+': '+r[1],28,110+i*21,236));
  g.textAlign='center';g.fillStyle='#ffd24a';g.font='900 40px '+FD;glow('#ff3b5c',14);g.lineWidth=5;g.strokeStyle='#1a0d2a';g.strokeText('VICTORY',W/2,108);g.fillText('VICTORY',W/2,108);noGlow();
  const pill=(t,y)=>{g.font='700 14px '+FD;const tw=g.measureText(t).width+32;g.fillStyle='rgba(18,10,34,.88)';rr(W/2-tw/2,y,tw,26,13);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.4;g.stroke();g.fillStyle='#ffd24a';g.fillText(t,W/2,y+18)};
  let py=H-66;
