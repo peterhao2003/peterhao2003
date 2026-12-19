@@ -1,4 +1,4 @@
-/* the enhanced Trident's glow (trEnhB, trEnhF): it grows with every stage, it is the sea's teal and not the sword's blue,
+/* the enhanced Trident's glow (trEnhB, trEnhF): it grows with every stage, it is the sea's teal and not the sword's blue, nothing of it shines past the points,
    the head stays readable at stage 5 (the gaps between the tines stay darker than the tines), stage 0 draws no glow,
    it stays cheap, and the hero with a glowing trident draws without an error in every pose */
 (function(){
@@ -16,6 +16,10 @@ try{
  rec('every stage glows more than the one before (1 to 5)',GL.slice(2).every((q,i)=>q.sum>GL[i+1].sum*1.08)&&GL[1].sum>0,GL.map(q=>q.sum));
  const sw=glow(0,5);out.data.sword=sw;
  rec('the glow is the sea\'s teal (hue 150-190) and at least 20 degrees away from the sword\'s blue',GL[5].hue>=150&&GL[5].hue<=190&&Math.abs(sw.hue-GL[5].hue)>=20,{trident:GL[5].hue,sword:sw.hue});
+ /* nothing of the glow shines past the points (the owner asked): no added light right of the centre tip + 6 px, at any stage or moment */
+ {const TIP=60-TRGR+77+31.6,X0=Math.ceil(TIP+6),past=[];for(const en of [1,2,3,4,5])for(let k=0;k<24;k++){const tt=.37+k*.431,a=shot(6,0,tt),b=shot(6,en,tt);let p=0;
+   for(let i=0;i<a.length;i+=4){if((i/4)%300<X0)continue;const m=Math.abs(b[i]-a[i])+Math.abs(b[i+1]-a[i+1])+Math.abs(b[i+2]-a[i+2]);if(m>=24)p++}if(p)past.push([en,+tt.toFixed(2),p])}
+  rec('nothing of the glow shines past the points, at any stage or moment',!past.length,past.slice(0,6))}
  /* the head stays readable at stage 5, at every moment of the glow's pulse: the three tines stand out from the gaps between them
     (the old gold glow filled the gaps with light) */
  const HX=60-TRGR+77,HY=60,px=(d,x,y)=>{const i=(Math.round(y)*300+Math.round(x))*4;return [d[i],d[i+1],d[i+2]]};
