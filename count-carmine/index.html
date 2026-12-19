@@ -2043,13 +2043,19 @@ jnDef('forest',{pick:(f,t)=>JNF.TH.includes(t.th)?2:0,dur:6.2,
   s.trunk=jnLayer(s,'trunk',64,H+12,()=>{const x=32,dk=mix(c.trunk,'#000000',.55);g.fillStyle=lg(x-30,0,x+30,0,dk,mix(c.trunk,'#000000',.35),dk);g.beginPath();g.moveTo(x-26,H);g.quadraticCurveTo(x-18,H*.5,x-22,0);g.lineTo(x+22,0);g.quadraticCurveTo(x+16,H*.5,x+30,H);g.closePath();g.fill();
    g.strokeStyle=hexA(mix(c.trunk,'#000000',.7),.7);g.lineWidth=2;for(let k=0;k<6;k++){g.beginPath();g.moveTo(x-12+k*5,40+k*50);g.lineTo(x-10+k*5,90+k*50);g.stroke()}});
   s.bush=jnLayer(s,'bush',1700,52,()=>{const q=jnR(23);g.fillStyle=mix(lf[0],'#000000',.6);for(let i=0;i<9;i++){const x=q()*1700,w=50+q()*40,h=26+q()*20;g.beginPath();for(const ox of [-1700,0,1700]){el(x+ox,52,w,h);el(x+ox+40,56,40,22)}g.fill()}});
-  s.sign=jnLayer(s,'sign',190,110,()=>{
-   g.font='700 11px '+FD;const n1=s.to.name,n2=s.from.name||'',w1=Math.min(150,g.measureText(n1).width+22),w2=Math.min(130,g.measureText(n2).width+18);
+  /* the signpost: the way on (the next island) points right, the way back (the island just left) points left in smaller letters. Each board
+     is as long as its own name in its own letters, and the picture is as wide as both boards, so no name is cut (sign-fit.js). The drawing
+     keeps its post at x 95; s.signX is where the post stands in the picture, so the post stays at world x 820 */
+  {const n1=s.to.name||'',n2=s.from.name&&s.from.name!==n1?s.from.name:'',F1='700 11px '+FD,F2='700 9px '+FD,MX=230,
+    tw=(t,f)=>{g.save();g.font=f;const w=g.measureText(t).width;g.restore();return Math.ceil(w)},
+    w1=Math.min(MX,tw(n1,F1)+22),w2=n2?Math.min(MX,tw(n2,F2)+18):0,L=n2?w2+14:12;
+   s.signX=L;
+  s.sign=jnLayer(s,'sign',L+w1+14,110,()=>{g.translate(L-95,0);
    g.fillStyle='#4a2c16';g.fillRect(91,14,8,96);g.fillStyle='#7a4e2a';g.fillRect(92,14,5,96);
    const board=(x,y,w,d,txt,f)=>{g.fillStyle='#3a2210';g.beginPath();g.moveTo(x,y-1);g.lineTo(x+d*w,y-1);g.lineTo(x+d*(w+10),y+9);g.lineTo(x+d*w,y+19);g.lineTo(x,y+19);g.closePath();g.fill();
     g.fillStyle=lg(0,y,0,y+18,'#c89a62','#9a6a3a');g.beginPath();g.moveTo(x,y+1);g.lineTo(x+d*(w-1),y+1);g.lineTo(x+d*(w+7),y+9);g.lineTo(x+d*(w-1),y+17);g.lineTo(x,y+17);g.closePath();g.fill();
     g.fillStyle='#3a2210';g.font=f;g.textAlign='center';g.fillText(txt,x+d*w/2,y+13,w-8)};
-   board(95,18,w1,1,n1,'700 11px '+FD);if(n2&&n2!==n1)board(95,42,w2,-1,n2,'700 9px '+FD)});
+   board(95,18,w1,1,n1,F1);if(n2)board(95,42,w2,-1,n2,F2)})}
   if(lf)for(let i=0;i<16;i++)s.lv.push({x:rnd()*W,y:rnd()*H,vy:28+rnd()*22,p:rnd()*6,sz:3+rnd()*2.5,c:lf[i%3]});
   if(s.dark)for(let i=0;i<20;i++)s.ff.push({x:rnd()*W,y:170+rnd()*200,p:rnd()*6,q:rnd()*6});
   s.pjBf=[];if(!s.dark){const bc=s.to.th==='meadow'?['#ffe14a','#ff8ab0','#ffffff','#b08aff']:['#ffb040','#ffe14a','#ffffff','#ff7a4a'];for(let i=0;i<7;i++)s.pjBf.push({x:330+i*150+rnd()*90,y:GY-14-rnd()*40,p:rnd()*6,c:bc[i%4],ft:-1})}},
@@ -2065,7 +2071,7 @@ jnDef('forest',{pick:(f,t)=>JNF.TH.includes(t.th)?2:0,dur:6.2,
   jnTile(s.far,-cx*.22,112);
   jnTile(s.mid,-cx*.55,32);
   jnTile(s.path,-cx,GY-46);g.fillStyle=mix(c.gr[0],'#000000',.25);g.fillRect(0,GY+62,W,H-GY-62);
-  blit(s.sign,pjX(820-cx-95),GY-112);
+  blit(s.sign,pjX(820-cx-s.signX),GY-112);
   jnAnimal(s,a.x-cx,GY-6,a);   /* the owl rises off its stump inside jnAnimal (a.y) */
   jnHero(hx-cx,GY,{f:1,mv:true,wt:s.wt,sc:1.25});
   pjFlies(s,cx,hx);
