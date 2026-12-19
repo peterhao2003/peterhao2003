@@ -12,7 +12,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 
 
-## Controls
+## Controls (Can customise key binds in settings) 
 
 | Key | What it does |
 | --- | --- |
@@ -54,7 +54,8 @@ The game keeps four separate saves, and each can have a password. It saves by it
 
 ## Contributors
 
-peterhao2003, YuYu9372 and Claude, shown under the game. Want to help build it? See `CONTRIBUTING.md`.
+peterhao2003, YuYu9372 and Claude, shown under the game. Big thanks to brody and louis for playing the game and bug testing. Thank You YuYu9372 for improving the game in various ways.
+Want to help build it? See `CONTRIBUTING.md`.
 
 ## License
 
