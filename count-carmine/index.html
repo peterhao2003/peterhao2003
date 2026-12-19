@@ -1859,25 +1859,26 @@ function jnSky(s){
   if(c.orb){const x=610,y=92;halo(x,y,150,c.orb,.55);halo(x,y,70,c.orb,.6);g.fillStyle=c.orb;circ(x,y,dark?22:30);g.fill();
    if(dark){g.fillStyle='rgba(0,0,0,.12)';circ(x-7,y-4,6);g.fill();circ(x+6,y+7,4);g.fill()}}}),0,0)}
 /* a floating island: flat grass top at y=top across x 0..w, a rock body tapering to a tip below; dir = the side its edge faces
-   (1 right, -1 left); c = TH colours. Trees for green themes, glowing spires for the rest */
-function jnIsle(w,top,seed,dir,c){
- const r=jnR(seed),dk=c.dirt,gr=c.gr,tip=top+170+r()*60,tx=w*(.45+r()*.1);
+   (1 right, -1 left); c = TH colours. Trees for green themes, glowing spires for the rest. dens (default 1): how many times the usual
+   stones, roots, flowers and trees, for a wide island; at 1 the picture is exactly as before */
+function jnIsle(w,top,seed,dir,c,dens){
+ dens=dens||1;const r=jnR(seed),dk=c.dirt,gr=c.gr,tip=top+170+r()*60,tx=w*(.45+r()*.1);
  const pts=[];for(let i=0;i<=14;i++){const u=i/14;pts.push([u*w,top+10+(tip-top-10)*Math.pow(Math.sin(PI*u),.75)*(1-.25*Math.abs(u-tx/w))+(i%14?(r()-.5)*16:0)])}
  g.fillStyle=lg(0,top,0,tip,dk[0],dk[1],mix(dk[1],'#000000',.35));g.beginPath();g.moveTo(0,top);pts.forEach(p=>g.lineTo(p[0],p[1]));g.lineTo(w,top);g.closePath();g.fill();
  g.save();g.clip();g.strokeStyle=hexA(mix(dk[1],'#000000',.4),.45);g.lineWidth=2;
  for(let k=0;k<5;k++){const y=top+26+k*26;g.beginPath();g.moveTo(0,y);for(let x=0;x<=w;x+=40)g.lineTo(x,y+Math.sin(x*.05+k*2)*5);g.stroke()}
- g.fillStyle=hexA(mix(dk[0],'#ffffff',.25),.35);for(let k=0;k<26;k++){const x=r()*w,y=top+18+r()*(tip-top)*.7;g.beginPath();g.ellipse(x,y,4+r()*8,2+r()*3,0,0,TAU);g.fill()}
+ g.fillStyle=hexA(mix(dk[0],'#ffffff',.25),.35);for(let k=0;k<Math.round(26*dens);k++){const x=r()*w,y=top+18+r()*(tip-top)*.7;g.beginPath();g.ellipse(x,y,4+r()*8,2+r()*3,0,0,TAU);g.fill()}
  g.fillStyle=lg(dir>0?w:0,0,dir>0?w-60:60,0,'rgba(255,255,255,.14)','rgba(255,255,255,0)');g.fillRect(0,top,w,tip-top);g.restore();
  /* hanging roots */
- g.strokeStyle=mix(c.trunk||dk[1],'#000000',.2);g.lineWidth=1.6;for(let k=0;k<9;k++){const x=20+r()*(w-40),l=14+r()*30;g.beginPath();g.moveTo(x,top+12);g.quadraticCurveTo(x+(r()-.5)*14,top+12+l*.6,x+(r()-.5)*10,top+12+l);g.stroke()}
+ g.strokeStyle=mix(c.trunk||dk[1],'#000000',.2);g.lineWidth=1.6;for(let k=0;k<Math.round(9*dens);k++){const x=20+r()*(w-40),l=14+r()*30;g.beginPath();g.moveTo(x,top+12);g.quadraticCurveTo(x+(r()-.5)*14,top+12+l*.6,x+(r()-.5)*10,top+12+l);g.stroke()}
  /* the grass cap with a scalloped lip and blades */
  g.fillStyle=gr[0];g.beginPath();g.moveTo(-4,top-3);g.lineTo(w+4,top-3);for(let x=w+4;x>=-4;x-=12)g.quadraticCurveTo(x-6,top+16+r()*5,x-12,top+9);g.closePath();g.fill();
  g.fillStyle=gr[1];g.fillRect(-4,top-4,w+8,8);g.fillStyle=gr[2];g.fillRect(-4,top-4,w+8,2.5);
  g.fillStyle=gr[1];for(let x=0;x<w;x+=5){const h=3+r()*6;g.beginPath();g.moveTo(x,top-3);g.lineTo(x+1.5+r(),top-3-h);g.lineTo(x+3.5,top-3);g.fill()}
- if(c.fl){const fc=['#ffffff','#ffe14a','#ff8ab0','#b08aff'];for(let k=0;k<14;k++){g.fillStyle=fc[k%4];circ(r()*w,top-4-r()*4,1.8);g.fill()}}
+ if(c.fl){const fc=['#ffffff','#ffe14a','#ff8ab0','#b08aff'];for(let k=0;k<Math.round(14*dens);k++){g.fillStyle=fc[k%4];circ(r()*w,top-4-r()*4,1.8);g.fill()}}
  /* what grows on top: trees (never in front of the bridge end), else rock spires with glowing tips */
  const t0=th;th=c;try{
-  const n=3+Math.floor(r()*2);for(let k=0;k<n;k++){const x=dir>0?20+r()*(w-130):110+r()*(w-130),sc=.7+r()*.45;
+  const n=Math.round((3+Math.floor(r()*2))*dens);for(let k=0;k<n;k++){const x=dir>0?20+r()*(w-130):110+r()*(w-130),sc=.7+r()*.45;
    if(c.leaf){g.save();g.translate(0,top);tree(x,sc,r);g.restore()}
    else{const h=50+r()*70;g.fillStyle=lg(x-10,0,x+10,0,mix(c.mt[0],'#000000',.1),c.mt[1]);g.beginPath();g.moveTo(x-12,top);g.lineTo(x-3,top-h);g.lineTo(x+3,top-h+6);g.lineTo(x+12,top);g.closePath();g.fill();
     if(c.glow){halo(x,top-h,22,c.glow,.8);g.fillStyle=c.glow;circ(x-1,top-h+2,2.6);g.fill()}}}
@@ -2172,7 +2173,9 @@ function pjHall(s,C){return jnLayer(s,'pjhall',C.DW,C.DH,()=>{const X=C.DX,F=-22
  g.strokeStyle='rgba(232,194,122,.7)';g.beginPath();g.moveTo(X-3,F);g.lineTo(X-21,-180);g.moveTo(X+3,F);g.lineTo(X+21,-180);g.stroke();
  g.fillStyle='rgba(70,12,24,.8)';g.beginPath();g.moveTo(X-5,F);g.lineTo(X-5,F-17);g.lineTo(X,F-23);g.lineTo(X+5,F-17);g.lineTo(X+5,F);g.closePath();g.fill();g.fillRect(X-7,F-7,14,4);
  halo(X,-290,26,'#ffe08a',.8);g.strokeStyle='rgba(60,24,10,.7)';g.beginPath();g.moveTo(X,-316);g.lineTo(X,-294);g.moveTo(X-10,-290);g.quadraticCurveTo(X,-284,X+10,-290);g.stroke();g.fillStyle='#fff4d0';for(const d of [-10,0,10])g.fillRect(X+d-.8,d?-294:-290,1.6,3)})}
-const JNC={S0:520,S1:880,SY:-180,DX:1040,DW:92,DH:136,TOR:[30,150,270,390,500,610,700,790,975,1105]};
+const JNC={S0:520,S1:880,SY:-180,DX:1040,DW:92,DH:136,TOR:[30,150,270,390,500,619,709,799,975,1105]};   /* the stair's torches stand in the middle of a step */
+/* the top of what the hero walks on at x: the causeway's deck, a step's nose, the landing (the torch posts stand on it) */
+const jnCtop=x=>x<JNC.S0?-2:x<JNC.S1?-9*(Math.floor((x-JNC.S0)/18)+1)-2:JNC.SY-2;
 const jnCy=x=>x<=JNC.S0?0:x>=JNC.S1?JNC.SY:JNC.SY*(x-JNC.S0)/(JNC.S1-JNC.S0);
 const pjCy=x=>jnCy(x)-4.5*clamp((x-JNC.S0+20)/20,0,1)*clamp((JNC.S1+10-x)/12,0,1);   /* the height of the road at x */
 jnDef('castle',{castle:1,pick:()=>1,dur:8.3,out:'255,240,214',
@@ -2218,10 +2221,10 @@ jnDef('castle',{castle:1,pick:()=>1,dur:8.3,out:'255,240,214',
    /* step noses and the deck edge */
    g.fillStyle=SL;g.fillRect(-340,-2,JNC.S0+340,4);for(let i=0;i<20;i++){g.fillRect(JNC.S0+i*18,-i*9-11,18,3)}
    g.fillStyle=SD;g.fillRect(-340,2,JNC.S0+340,14);
-   /* the torch posts along the road (their fire is drawn each frame) */
-   for(const x of JNC.TOR.slice(0,8)){const y=jnCy(x);g.fillStyle='#2a2232';g.fillRect(x-2.5,y-46,5,30);g.fillStyle='#4a3a2a';g.fillRect(x-5,y-48,10,4)}});
+   /* the torch posts along the road, each standing on the deck or on its step with a stone foot (their fire is drawn each frame) */
+   for(const x of JNC.TOR.slice(0,8)){const y=jnCy(x),b=jnCtop(x);g.fillStyle='#2a2232';g.fillRect(x-2.5,y-46,5,b-y+46);g.fillRect(x-4.5,b-4,9,4);g.fillStyle='#4a3a2a';g.fillRect(x-5,y-48,10,4)}});
   /* the parapet behind the road: merlons along the causeway, a sloped wall up the stair */
-  s.par=jnLayer(s,'par',1240,120,()=>{g.translate(340,100);g.fillStyle='#3a3448';g.fillRect(-340,-20,JNC.S0+340,20);merl(-340,JNC.S0,-20,12,14);
+  s.par=jnLayer(s,'par',1240,230,()=>{g.translate(340,210);   /* world y -210..20: the sloped wall reaches y -200 at the top of the stair */g.fillStyle='#3a3448';g.fillRect(-340,-20,JNC.S0+340,20);merl(-340,JNC.S0,-20,12,14);
    g.beginPath();g.moveTo(JNC.S0,0);g.lineTo(JNC.S0,-20);g.lineTo(JNC.S1,JNC.SY-20);g.lineTo(JNC.S1,JNC.SY);g.closePath();g.fill()});
   const mt='#1c0a16';
   s.mt=jnLayer(s,'mt',1100,220,()=>{const q=jnR(4);g.fillStyle='#2a0e1c';g.beginPath();g.moveTo(0,220);for(let x=0;x<=1100;x+=40)g.lineTo(x,120-Math.abs(Math.sin(x*.0114+.5))*80-q()*20);g.lineTo(1100,220);g.closePath();g.fill();
@@ -2260,7 +2263,7 @@ jnDef('castle',{castle:1,pick:()=>1,dur:8.3,out:'255,240,214',
   /* light spilling out over the landing and down the stair */
   if(da>0){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=da;halo(C.DX,-230,150,'#ff9a3c',.7);halo(C.DX,-190,90,'#ffd27a',.6);
    g.translate(C.DX,-250);for(let i=0;i<5;i++){g.save();g.rotate(PI*.5+.25+i*.16+Math.sin(s.t*1.5+i)*.02);pillar(0,0,26+i*6,-420,'#ffb860',.22);g.restore()}g.restore()}
-  jnPart(s.par,-340,-100,v);
+  jnPart(s.par,-340,-210,v);
   pjParts(s.road,-340,-240,v,[[-340,-52,522,330],[518,-145,707,330],[703,-232,904,330]]);
   /* banners on the castle wall, rippling in the wind */
   for(const [x,y,w,l,p] of [[945,-420,24,118,0],[1135,-420,24,118,1.3],[915,-548,18,80,2.1],[1290,-588,20,86,.7]])jnBanner(s,x,y,w,l,p);
@@ -3912,7 +3915,7 @@ sfxDef({
    Screen units. The boat is drawn in its own units (origin at its centre, x toward the bow), placed at screen (BX,BY) with a bob and a roll;
    the hero and the helmsman are drawn inside that transform, so they ride every bob and roll. The boat and the island are drawn close up, then
    under a slow zoom out (1.4 to 1.05) that takes in both; the sky and the clouds are not zoomed (they fill the screen) ---- */
-const JCF={BX:300,BY:300,HX:38,SX:46,IL0:560,IL1:372,IT:310,IW:250};
+const JCF={BX:300,BY:300,HX:38,SX:46,IL0:560,IL1:372,IT:310,IW:600};   /* IW: the island runs on past the right edge of the view, as big as the island fought on (the owner asked) */
 /* the top of the hull (the gunwale) at boat x: a crescent, swept up at the bow (right) and a little at the stern */
 const jcFg=x=>-12-(x>30?Math.pow((x-30)/44,2)*22:0)-(x<-40?Math.pow((-40-x)/26,2)*6:0);
 const jcFk=x=>-12+30*Math.pow(Math.sin(PI*clamp((x+68)/142,0,1)),.7);   /* its keel */
@@ -3963,7 +3966,7 @@ jnDef('jcFerry',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='highsky'
   s.far=jnLayer(s,'far',1400,170,()=>{for(const [x,y,k,sd] of [[120,40,.26,5],[640,70,.2,9],[1040,30,.3,13]]){g.save();g.translate(x,y);g.scale(k,k);jnIsle(300,30,sd,1,c);g.restore()}
    g.globalCompositeOperation='source-atop';g.fillStyle=hexA(haze,.5);g.fillRect(0,0,1400,170)});
   /* the destination, rising out of the clouds: its edge faces the boat */
-  s.isl=jnLayer(s,'isl',JCF.IW+20,420,()=>{g.translate(10,0);jnIsle(JCF.IW,130,Math.floor(s.rd*1e4)+3,-1,c)});
+  s.isl=jnLayer(s,'isl',JCF.IW+20,420,()=>{g.translate(10,0);jnIsle(JCF.IW,130,Math.floor(s.rd*1e4)+3,-1,c,2.2)});
   /* the hull: planks with lighter seams, a gold trim, the low rail along the bow and the mast's foot */
   const WOOD=c.trunk||'#6b4428';
   s.hull=jnLayer(s,'hull',170,90,()=>{g.translate(80,50);const top=[],bot=[];for(let x=-68;x<=76;x+=4){top.push([x,jcFg(x)]);bot.push([x,jcFk(x)])}
