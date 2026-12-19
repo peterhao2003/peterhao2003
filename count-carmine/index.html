@@ -12831,16 +12831,16 @@ function hud(k){
  const thr=SAVE.she==='thr'&&shOwn('thr')&&(P.w<2||P.w===6||fists()),rows=(thr?7:6)-hdNoAir();if(hdOn())return hdBars();
  box(8,8,244,34+rows*17);
  g.font='bold 11px '+FB;g.textAlign='left';
- const lbl=(t,y)=>{g.fillStyle='#ffffff';g.fillText(t,16,y)};
+ const lbl=(t,y,bx)=>{g.fillStyle='#ffffff';g.fillText(t,16,y,(bx||84)-20)};   /* a label is squeezed to fit in front of its bar (at 84, or bx); one that fits is drawn as before */
  lbl('Health',23);hbar(84,14,160,11,P.hp/P.mh,'#ff7a90','#d1103a');if(P.vamp)bdHud();
  lbl('Stamina',40);hbar(84,32,160,9,P.st/P.ms,P.st<20?'#ffb36b':'#ffe98a',P.st<20?'#ff7a2a':'#f0b400');
  if(P.w===6){lbl(trGone()?'In flight':'Trident'+sgH('q'),57);hbar(84,49,160,8,trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1),'#bff8ee','#2fb8a8')}
  else if(P.w===4){lbl('Daggers '+P.dg+'/2',57);hbar(84,49,160,8,P.dg/2,'#e0c0ff','#9a5fd0')}
  else{lbl(P.w===5&&P.vamp?'Orbs'+sgH('q'):'Knife'+sgH('q'),57);hbar(84,49,160,8,P.w===5&&P.vamp?1-P.kt/(P.ktM||P.kd):1-clamp((P.ktk||0)/(P.ktkM||P.kd+4),0,1),'#e8f0ff','#9fb4e0')}
- lbl((WP[P.w].hb||WP[P.w].ab)+sgH('g'),74);hbar(108,66,136,8,fists()?0:1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),'#ffd09a','#ff8a2a');
+ lbl((WP[P.w].hb||WP[P.w].ab)+sgH('g'),74,108);hbar(108,66,136,8,fists()?0:1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),'#ffd09a','#ff8a2a');
  if(P.cds[P.w]>.05){g.font='bold 9px '+FB;g.textAlign='right';g.fillStyle='#ffffff';g.fillText(Math.ceil(P.cds[P.w])+'s',241,73.5);g.textAlign='left';g.font='bold 11px '+FB}
  lbl('Dash'+sgH('c'),91);hbar(84,83,160,8,1-P.dcd/P.dcdM,'#cfe8ff','#5aa8e8');
- if(!hdNoAir()){const rv=P.w===5&&P.vamp;lbl(P.w===3?'Sky shot'+sgH('r'):rv?'Jump smash'+sgH('r'):'Air smash'+sgH('r'),108);hbar(108,100,136,8,1-clamp((P.acd||0)/ACD,0,1),'#d8f5c8','#5fbf4a')}
+ if(!hdNoAir()){const rv=P.w===5&&P.vamp;lbl(P.w===3?'Sky shot'+sgH('r'):rv?'Jump smash'+sgH('r'):'Air smash'+sgH('r'),108,108);hbar(108,100,136,8,1-clamp((P.acd||0)/ACD,0,1),'#d8f5c8','#5fbf4a')}
  let ty=125-17*hdNoAir();
  if(thr){lbl('Shield'+sgH('x'),ty);hbar(84,ty-8,160,8,P.shOut?0:1-clamp((P.shcd||0)/SHCD,0,1),'#bfe0ff','#3a6ad0');ty+=17}
  const sh=shK()||(P.shOut?'thr':'');
