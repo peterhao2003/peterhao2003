@@ -44,6 +44,19 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  {setup({w:6});const fo={x:500,y:200,vx:0,vy:0};P.trO=fo;const D0=drawP,W2=weapon2;let inHand=0;drawP=function(){const r=D0.apply(this,arguments);return r};
   weapon2=function(x,y,ang,w){if(w===6)inHand++;return W2.apply(this,arguments)};try{draw1()}finally{drawP=D0;weapon2=W2}
   rec('a trident still flying at the end is drawn in the hand, and the flight is kept',inHand>=1&&P.trO===fo,{inHand,kept:P.trO===fo});P.trO=null}
+ /* 5b. the screen comes up a moment after the killing blow, with the hero frozen in whatever he was doing: mid-dash, mid-swing, in a
+    double jump's flip, just hurt, walking, guarding. The Count's own fall brings the screen (as in play, which also clears the fight's sparks),
+    and the hero on the throne is the same picture as a hero who stood still for as long */
+ {const DT1=1/120,keys=()=>{for(const q in D)D[q]=0;for(const q in K)K[q]=0};
+  const fight=w=>{setup({w});mode='play';keys();P.x=300;P.y=G;P.on=true;P.vy=0;P.f=1;P.hp=P.mh;B.s='idle';B.t=99;B.x=650;enemies=[];zones=[];eshots=[];for(let i=0;i<60;i++)step(DT1)};
+  const run=s=>{for(let t=0;t<s;t+=DT1){B.s='idle';B.t=99;P.hp=P.mh;step(DT1)}};
+  const fall=()=>{keys();B.s='dying';B.t=1e-4;for(let i=0;i<3&&mode!=='win';i++)step(DT1);T=100;for(let i=0;i<30;i++)draw1();
+   const d=px(),o=[];for(let y=Math.round(118*k);y<Math.round(372*k);y++)for(let x=Math.round(290*k);x<Math.round(490*k);x++){const i=(y*cv.width+x)*4;o.push(d[i],d[i+1],d[i+2])}return o};
+  const ST={dash:[.04,()=>{press('c');run(.04);rel('c')}],'second swing':[.35,()=>{press('e');run(.05);rel('e');run(.25);press('e');run(.05);rel('e')}],
+   'double-jump flip':[.26,()=>{press('w');run(.12);rel('w');run(.08);press('w');run(.06);rel('w')}],hurt:[.05,()=>{hurtP(5);run(.05)}],walking:[.4,()=>{K.d=1;run(.4)}],guard:[.25,()=>{K.f=1;run(.25)}]};
+  const bad={};let wn=0;for(const w of [1,6])for(const nm in ST){fight(w);run(ST[nm][0]);const a=fall();wn+=mode==='win';fight(w);ST[nm][1]();const b=fall();wn+=mode==='win';
+   let n=0;for(let i=0;i<a.length;i+=3)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>40)n++;if(n)bad['w'+w+' '+nm]=n}
+  rec('a hero frozen mid-dash, mid-swing, flipping, hurt, walking or guarding sits on the throne exactly like a resting one',!Object.keys(bad).length&&wn===24,{bad,wn})}
  /* 6. the panel names race, weapon with shield, and armor; all its lines fit in its box */
  {setup({w:6,race:'vampire',ar:['helm','chest'],she:'lng'});const F0=CanvasRenderingContext2D.prototype.fillText,tx=[];CanvasRenderingContext2D.prototype.fillText=function(t,x,y){tx.push([String(t),Math.round(y)]);return F0.apply(this,arguments)};
   try{draw1()}finally{CanvasRenderingContext2D.prototype.fillText=F0}
