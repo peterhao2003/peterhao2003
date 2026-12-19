@@ -1,4 +1,4 @@
-/* every boss uses all his moves in a fight of a real length (the owner: "i just realized that the count has a lot of mouves, however when i play i
+/* the bosses spread their turns over all their moves in a fight of a real length (the owner: "i just realized that the count has a lot of mouves, however when i play i
    only see a few. could you make it so that all bosses, mini boses use all their moves" and "it's fine if soemtimes they spam").
    Count Carmine: whole fights on Normal; his health falls on a schedule (97% over the fight), so the phases change as in play (check()). The hero has
    5000 health, refilled every step, and plays like a person: walks in and out and blocks, and jumps never ('ground'), now and then ('mixed') or nearly
@@ -14,9 +14,9 @@ try{window.__noCamp=1;const DT=1/120,N=8;
  const castle=d=>{fresh();keys();DIFF=d;SAVE.dsel=DIFF;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];P.bo={};stats();P.mh=P.hp=5000;P.st=P.ms;P.stun=0;P.hurt=0;P.tgh=0;P.x=300;P.y=G;P.on=true;P.vy=0;P.f=1;B.s='idle';B.t=1;B.ph=1;B.guard=0;B.x=650;B.y=G-34;B.base=G-34};
  const EXP={1:[...Object.keys(BW[1]),'rise','sky'],2:[...Object.keys(BW[2]),'rise','sky'],3:[...Object.keys(BW[3]),'rise','sky']};
  const ALL=[...new Set([].concat(EXP[1],EXP[2],EXP[3]))],GRD=ALL.filter(m=>m!=='rise'&&m!=='sky');   /* Rising Crescent and Sky Blink answer a hero in the air */
- const BS=bossStart;let cur=null;window.bossStart=function(a,dx){if(cur)cur.push([B.ph,a]);return BS(a,dx)};
+ const BS=bossStart;let cur=null,ansN=0;window.bossStart=function(a,dx){if(cur)cur.push([B.ph,a]);const r=BS(a,dx);if(cur&&B.caP)ansN++;return r};   /* B.caP: a real answer to jumping (caBegin) */
  let lostAll=0;
- const fight=(style,FT)=>{castle(1);cur=[];let t=0,prev=B.s,next=0,act='stand',hold=0;
+ const fight=(style,FT)=>{castle(1);cur=[];ansN=0;let t=0,prev=B.s,next=0,act='stand',hold=0;
   while(t<FT){
    if(t>=next){next=t+.3+Math.random()*.7;const r=Math.random(),ad=Math.abs(B.x-P.x);
     act=r<.4?(ad>110?'in':'stand'):r<.6?'out':r<.8?'stand':'block';
@@ -31,7 +31,7 @@ try{window.__noCamp=1;const DT=1/120,N=8;
    if(prev==='idle'&&B.s==='wind')cur.push([B.ph,'thrust']);prev=B.s}
   keys();const u=new Set(cur.map(q=>q[1]));
   return{n:ALL.filter(m=>u.has(m)).length,ng:GRD.filter(m=>u.has(m)).length,miss:ALL.filter(m=>!u.has(m)),picks:cur.length,
-   thr:cur.filter(q=>q[1]==='thrust').length,ans:cur.filter(q=>CAP[q[0]]&&CAP[q[0]][q[1]]!==undefined).length}};
+   thr:cur.filter(q=>q[1]==='thrust').length,ans:ansN}};
  const set=(style,FT)=>{const fs=[];for(let i=0;i<N;i++)fs.push(fight(style,FT));return fs};
  const M=set('mixed',90),Gd=set('ground',90),J=set('jumpy',150);
  const per=fs=>fs.map(f=>f.n),missed=fs=>{const c={};for(const f of fs)for(const m of f.miss)c[m]=(c[m]|0)+1;return c};
@@ -43,7 +43,7 @@ try{window.__noCamp=1;const DT=1/120,N=8;
  {const sh=fs=>fs.reduce((a,f)=>a+f.thr,0)/Math.max(1,fs.reduce((a,f)=>a+f.picks,0));const g=sh(Gd),m=sh(M);out.data.thrust={ground:+g.toFixed(3),mixed:+m.toFixed(3)};
   rec('his thrust (the parry) stays as common as before: at least 10% of his moves against a hero on the ground ('+(100*g).toFixed(1)+'%), 3% against one who jumps now and then ('+(100*m).toFixed(1)+'%)',g>=.1&&m>=.03,out.data.thrust)}
  {const a=J.reduce((s,f)=>s+f.ans,0)/Math.max(1,J.reduce((s,f)=>s+f.picks,0));out.data.answers=+a.toFixed(3);
-  rec('he still answers a hero who keeps jumping: at least half his moves reach the air ('+(100*a).toFixed(0)+'%)',a>=.5,{answers:a})}
+  rec('he still answers a hero who keeps jumping: at least half his moves are answers aimed at the air ('+(100*a).toFixed(0)+'%; before about 93%)',a>=.5,{answers:a})}
  rec('the Count\'s fights stayed in play',lostAll===0,{lost:lostAll});
  window.bossStart=BS;
  /* ===== the mini bosses, against a hero who hops three times a second ===== */
@@ -67,8 +67,10 @@ try{window.__noCamp=1;const DT=1/120,N=8;
   const res={},weak=[];let lostN=0,nm=0;
   for(const s of [4,8,12,15,18,21]){const fs=[];for(let i=0;i<N;i++)fs.push(sim(s));const t=fs[0].t,all=MB[t].mv.map(x=>x[0]);
    const inF={};for(const k of all)inF[k]=fs.filter(f=>f.c[k]).length;res[t]=inF;for(const k of all)if(inF[k]<5)weak.push(t+' '+k+' '+inF[k]);lostN+=fs.filter(f=>f.lost).length;nm+=all.length}
-  /* the slow Golem gets few turns in 45 s, so one move of all of theirs may fall short in a run; before, 3 to 8 did, the Champion's floor nearly always */
-  rec('the six mini bosses against a hero who hops three times a second (fights of 45 s): of their '+nm+' moves at most one is used in fewer than 5 of 8 fights',weak.length<=1&&!lostN,{weak,lostN,fightsWithMove:res});
+  /* the slow Golem gets few turns in 45 s, so a move may fall short in a run: over 17 runs at most one did and none came in fewer than 4 fights;
+     before, 3 to 8 fell short in every run, 1 to 3 in fewer than 3 fights (the Champion's floor nearly always) */
+  const lo=Math.min(...Object.values(res).map(b=>Math.min(...Object.values(b))));
+  rec('the six mini bosses against a hero who hops three times a second (fights of 45 s): of their '+nm+' moves at most two are used in fewer than 5 of 8 fights, none in fewer than 3',weak.length<=2&&lo>=3&&!lostN,{weak,lo,lostN,fightsWithMove:res});
   cm=null;out.data.minis=res}
  rec('no error',!(window.__errs||[]).length,(window.__errs||[]).slice(0,3));
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();

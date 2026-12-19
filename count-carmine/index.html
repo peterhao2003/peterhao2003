@@ -5366,8 +5366,8 @@ const bpc=()=>[0,.3,.35,.4][B.ph]||.3;
 function smashJump(){B.s='sm2';B.u=0;B.sx0=B.x;B.tx=clamp(P.x,50,WW-50);B.ft=[0,.62,.54,.46][B.ph];B.svx=0;B.svy=0;B.base=G-34;mkZone(B.tx,br(120),B.ft,bd(20),BRED,bpc());B.smz=zones[zones.length-1]}
 /* every move of his gets its turn (the owner: "the count has a lot of moves, however when i play i only see a few. could you make it so that all
    bosses, mini bosses use all their moves" and "it's fine if soemtimes they spam"). As the mini bosses do (ai2Pick): a move he has not shown yet
-   in this fight comes first, then one he has not used in this round, and a new round starts once every move of his phase has had its turn, so a new
-   phase opens with the moves it brings. The thrust keeps its share of the table: it is the parry, and a parried thrust breaks the Blood Shield.
+   in this fight comes first (the moves a new phase brings before older ones he has not shown), then one he has not used in this round, and a new
+   round starts once every move of his phase has had its turn. The thrust keeps its share of the table: it is the parry, and a parried thrust breaks the Blood Shield.
    His answers to a hero who keeps jumping (caPick) come at most AI2CAP in a row, as the mini bosses' do, and only one at a time while he still has
    moves you have not seen; then one of his other moves.
    B.mu: the moves shown in this fight, B.dk: those of this round (caShow, when a move really starts), B.caR: answers in a row */
@@ -5390,7 +5390,8 @@ function bossPick(){
  let sum=0;for(const k in tb)sum+=tb[k];
  if(tb.thrust>0&&rnd()*sum<tb.thrust)return'thrust';   /* the thrust: as often as the table says */
  const ks=Object.keys(tb).filter(k=>k!=='thrust'&&tb[k]>0);if(!ks.length)return'thrust';
- const f=ks.filter(k=>!mu[k]),l=ks.filter(k=>!dk[k]),pool=f.length?f:l.length?l:ks;   /* not shown yet in this fight, else not yet in this round, else any */
+ const f0=ks.filter(k=>!mu[k]),fn=B.ph>1?f0.filter(k=>!(k in BW[B.ph-1])):[],f=fn.length?fn:f0,l=ks.filter(k=>!dk[k]),pool=f.length?f:l.length?l:ks;
+   /* not shown yet in this fight (those this phase brings first), else not yet in this round, else any */
  let s2=0;for(const k of pool)s2+=tb[k];let r=rnd()*s2;for(const k of pool){r-=tb[k];if(r<=0)return k}
  return pool[pool.length-1]}
 function bossStart(a,dx){
