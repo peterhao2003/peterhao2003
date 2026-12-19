@@ -56,8 +56,9 @@ try{
 segs.onRock=(segs.onRock||0)+(gs.ck.face?1:0)})}
   window.__oqOn=1;
   for(const L of [1,3]){setupStage(OQ_AT-1,oqDef(L));cut=null;fade=0;P.w=6;P.en={6:5};stats();P.x=400;P.y=G-90;keep();
-   part('sea',()=>{play(.4);press('e');play(.2);rel('e');play(.4)});
-   part('pillar',()=>{const p=gs.oqPil&&gs.oqPil[0];if(p){P.x=p.x;P.oqHq=1;play(.5);segs.hid=(segs.hid||0)+(P.oqHid?1:0)}})}
+   const park=()=>{const b=gs.oqB;if(b&&b.st)b.st.cd=1e9};park();   /* the boss waits: what it does must not decide the test */
+   part('sea',()=>{play(.4,park);press('e');play(.2,park);rel('e');play(.4,park)});
+   part('pillar',()=>{const p=gs.oqPil&&gs.oqPil[0];if(p){P.x=p.x;P.oqHq=1;play(.5,park);segs.hid=(segs.hid||0)+(P.oqHid?1:0)}})}
  }finally{window.__oqOn=0;trEnhF=F1}
  out.data.segs=segs;const errs=(window.__errs||[]).slice(e0);
  rec('no error in '+frames+' frames with the glowing trident: standing, walking, both attacks, the skill, blocking, the throw, in the air, on the back, on a climb\'s rock, in the sea, behind a pillar',errs.length===0&&frames>300,errs.slice(0,3));
