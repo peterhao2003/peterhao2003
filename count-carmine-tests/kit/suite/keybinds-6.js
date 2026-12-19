@@ -35,7 +35,7 @@ else try{
  const c=document.createElement('div');c.innerHTML=card('','','',WP[3].info+' Press E next to the foe.','');rec('a card with such keys holds no stray markup',!c.querySelector('img,script')&&c.querySelectorAll('*').length===document.createRange().createContextualFragment(card('','','','x','')).querySelectorAll('*').length&&/Tap Less-than to loose up to 3 arrows.*; Greater-than fires up to 2 slow piercing arrows/.test(c.textContent),{t:c.textContent.slice(0,200)});
  closeMenu();
  const chips=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent);rec('How to play chips show them as text',chips.includes('Less-than')&&!$('helptx').querySelector('img,script'),{chips});
- const hud=(()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{window.hud(0)}finally{g.fillText=f}return L})();rec('HUD names the key itself',hud.some(t=>/\(>\)$/.test(t)),{hud});
+ const hud=(()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';window.hud(0)}finally{g.fillText=f}return L})();rec('HUD names the key itself',hud.some(t=>/\(>\)$/.test(t)),{hud});
  /* a list item of How to play that has no key chip is left alone (the integrator's sentence) */
  const ul=document.createElement('ul');ul.innerHTML="<li>You can change every key in the camp's Settings tab, also to a mouse button. The keys shown here are always your own.</li>";$('helptx').querySelector('.hw').appendChild(ul);const s0=ul.innerHTML;
  sgBind('q',0,'p');sgBind('g',0,'u');sgSet('ctl','mouse');sgMode();const s1=ul.innerHTML,d1=getComputedStyle(ul.firstChild).display;sgSet('ctl','keys');sgMode();sgReset();
