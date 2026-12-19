@@ -4496,12 +4496,16 @@ function dzFx(q){const a=q.l/q.m,u=1-a;
  if(q.k==='snap'){const v=eOut(clamp(u/.6,0,1)),x=lerp(q.x0,q.x1,v),y=lerp(q.y0,q.y1,v),t=Math.max(0,v-.35),xt=lerp(q.x0,q.x1,t),yt=lerp(q.y0,q.y1,t);
   g.globalAlpha=a;g.lineCap='round';g.strokeStyle='#c58bff';g.lineWidth=7;g.beginPath();g.moveTo(xt,yt);g.lineTo(x,y);g.stroke();g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.moveTo(xt,yt);g.lineTo(x,y);g.stroke();
   halo(x,y,18,'#c58bff',a);g.globalAlpha=1;return}
- if(q.k==='rose'){const sp=Math.pow(a,1.5),R=20+110*eOut(u);g.globalAlpha=sp;g.fillStyle='#ff3b5c';g.beginPath();g.moveTo(q.x-4,q.y);g.lineTo(q.x,q.y-150);g.lineTo(q.x+4,q.y);g.closePath();g.fill();
-  g.fillStyle='#ffe8ee';g.beginPath();g.moveTo(q.x-1.5,q.y);g.lineTo(q.x,q.y-120);g.lineTo(q.x+1.5,q.y);g.closePath();g.fill();
-  halo(q.x,q.y-6,40,'#ff3b5c',sp);g.globalAlpha=sp;g.fillStyle='#ffffff';star4(q.x,q.y-6,22*(.5+.5*a),u*1.2);
-  g.globalAlpha=a;g.strokeStyle='#ff5d7a';g.lineWidth=2;g.beginPath();g.ellipse(q.x,q.y-2,R,R*.2,0,0,TAU);g.stroke();
-  for(let i=0;i<10;i++){const th=-PI*(.08+.84*i/9),v=130+30*(i%3),px=q.x+Math.cos(th)*v*u,py=Math.min(q.y-2,q.y-8+Math.sin(th)*v*u+170*u*u);
-   g.save();g.translate(px,py);g.rotate(i+u*9);g.fillStyle=i%2?'#ff7a92':'#e0305a';g.beginPath();g.ellipse(0,0,4.5,2.6,0,0,TAU);g.fill();g.restore()}
+ if(q.k==='rose'){const sp=Math.pow(a,1.5),R=24+150*eOut(u),h=190*eOut(Math.min(1,u*5)),pa=Math.min(1,a*2),bd=g.createLinearGradient(0,q.y,0,q.y-h);   /* the needle shoots up in a tenth of a second */
+  bd.addColorStop(0,'rgba(255,59,92,.55)');bd.addColorStop(1,'rgba(255,59,92,0)');g.globalAlpha=sp;g.fillStyle=bd;g.fillRect(q.x-10,q.y-h,20,h);
+  g.fillStyle='#ff3b5c';g.beginPath();g.moveTo(q.x-6,q.y);g.lineTo(q.x,q.y-h);g.lineTo(q.x+6,q.y);g.closePath();g.fill();
+  g.fillStyle='#ffe8ee';g.beginPath();g.moveTo(q.x-2,q.y);g.lineTo(q.x,q.y-h*.85);g.lineTo(q.x+2,q.y);g.closePath();g.fill();
+  halo(q.x,q.y-6,44,'#ff3b5c',sp);g.globalAlpha=sp;g.fillStyle='#ffffff';star4(q.x,q.y-6,24*(.5+.5*a),u*1.2);
+  g.globalAlpha=a;g.strokeStyle='#ff5d7a';g.lineWidth=3*a+1;g.beginPath();g.ellipse(q.x,q.y-2,R,R*.2,0,0,TAU);g.stroke();
+  g.strokeStyle='#ffffff';g.lineWidth=1.5*a;g.beginPath();g.ellipse(q.x,q.y-2,R*.6,R*.12,0,0,TAU);g.stroke();
+  g.globalAlpha=pa;g.lineWidth=1;g.strokeStyle='#8a1030';   /* petals, rimmed dark so they read on a pale sky */
+  for(let i=0;i<14;i++){const th=-PI*(.06+.88*i/13),v=150+35*(i%3),px=q.x+Math.cos(th)*v*u,py=Math.min(q.y-3,q.y-8+Math.sin(th)*v*u+170*u*u);
+   g.save();g.translate(px,py);g.rotate(i+u*9);g.fillStyle=i%2?'#ff7a92':'#e0305a';g.beginPath();g.ellipse(0,0,7,4,0,0,TAU);g.fill();g.stroke();g.restore()}
   g.globalAlpha=1}}
 /* drawn over the world: the planted spear, and the mark on the foe the flying shield is locked onto */
 function dzDraw(){
