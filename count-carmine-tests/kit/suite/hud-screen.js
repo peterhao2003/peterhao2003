@@ -24,20 +24,21 @@ try{window.__noCamp=1;window.__oqOn=1;
  [...document.querySelectorAll('#sg-game button')].filter(b=>/^Simple$/.test(b.textContent))[0].click();rec('and back to Simple',hdOn()===true,{});closeMenu();
  row.set('garbage');rec('an unknown value means Simple',hdOn()===true&&sgGet('hud')==='simple',{});
  /* 2. top left */
- set('full');let F=look(0);set('simple');let S=look(0);
+ set('full');let F=look(0);set('simple');SG.fine=true;let S=look(0);
  rec('full detail: the labels with their keys',['Health','Stamina','Knife (Q)','Dash (C)','Air smash (R)'].every(t=>F.tx.includes(t))&&F.tx.some(t=>/SP \d/.test(t))&&F.ic.length===0,{tx:F.tx});
- rec('simple: no words at all, four icons',S.tx.length===0&&S.ic.map(i=>i.gl).join()==='sk,da,air,th',{tx:S.tx,ic:S.ic});
+ rec('simple: no words but the key under each of its four icons (with a mouse)',S.tx.join()===['g','c','r','q'].map(a=>SG.tiny[a]).join()&&S.ic.map(i=>i.gl).join()==='sk,da,air,th',{tx:S.tx,ic:S.ic});
+  {SG.fine=false;const T=look(0);SG.fine=true;rec('simple on a touch screen: no words at all',T.tx.length===0&&T.ic.length===4,{tx:T.tx})}
  rec('simple: every icon is ready (1) on arrival',S.ic.every(i=>i.v===1),{ic:S.ic});
  rec('one colour per meaning',S.ic[0].c===HDC.sk&&S.ic[1].c===HDC.da&&S.ic[2].c===HDC.air&&S.ic[3].c===HDC.th&&new Set(S.ic.map(i=>i.c)).size===4,{});
  P.dcd=P.dcdM;P.acd=ACD/2;P.cds[P.w]=WP[P.w].cd*P.cdm;P.ktk=(P.ktkM||P.kd+4)/4;S=look(0);
  rec('an icon empties when used and fills as it recharges',S.ic[1].v===0&&Math.abs(S.ic[2].v-.5)<1e-9&&S.ic[0].v<.01&&Math.abs(S.ic[3].v-.75)<.01,{ic:S.ic});
- rec('icons stay inside the cached picture',S.ic.every(i=>i.x+11<=HUDP[0][2]&&i.y+11<=HUDP[0][3]),{});
+ rec('icons, their ready rings and their keys stay inside the cached picture',S.ic.every(i=>i.x-HDIR-9>=0&&i.x+HDIR+9<=HUDP[0][2]&&i.y+HDIR+16<=HUDP[0][3]),{});
  /* colours of the bars are the same in both modes */
  {const hb=m=>{set(m);const L=[],h0=window.hbar;window.hbar=function(x,y,w,h,v,c0,c1){L.push([c0,c1,v]);return h0.apply(this,arguments)};try{hud(0)}finally{window.hbar=h0}return L};
   P.hp=P.mh*.5;P.st=P.ms*.5;const a=hb('full'),b=hb('simple');rec('health and stamina have the same colours and values in both modes',JSON.stringify(a.slice(0,2))===JSON.stringify(b.slice(0,2))&&b.length===2&&b[0][0]===HDC.hp[0]&&b[1][1]===HDC.st[1]&&b[0][2]===.5,{a:a.slice(0,2),b})}
  /* the thrown shield */
  isle({},()=>{SAVE.shs.thr=1;SAVE.she='thr'});stats();set('simple');S=look(0);set('full');F=look(0);
- rec('with a Throwing Shield: a fifth icon, and the Shield row in full',S.ic.map(i=>i.gl).join()==='sk,da,air,th,sh'&&S.ic[4].c===HDC.th&&F.tx.includes('Shield (X)'),{ic:S.ic.map(i=>i.gl),tx:F.tx});
+ rec('with a Throwing Shield: a fifth icon, and the Shield row in full',S.ic.map(i=>i.gl).join()==='sk,da,air,th,sh'&&S.ic[4].c===HDC.sh&&new Set(S.ic.map(i=>i.c)).size===5&&F.tx.includes('Shield (X)'),{ic:S.ic.map(i=>i.gl),tx:F.tx});
  P.shcd=SHCD;set('simple');S=look(0);rec('the shield icon is empty right after a throw',S.ic[4].v===0,{});
  /* vampire and bow */
  isle({},()=>{SAVE.races=['vampire'];SAVE.race='vampire'});set('simple');S=look(0);rec('a vampire keeps the blood bar in simple',P.vamp&&S.bd===1,{bd:S.bd});
