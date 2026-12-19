@@ -44,14 +44,14 @@ try{
  run(.5,cnt);tapE();run(.2,cnt);rec('the text shows again after a second',np===2,{np});
  /* ---- draw ---- */
  const shotAt=(hd,pre)=>{stage();pre&&pre();knives=[];const s0=P.st;press('e');run(hd);rel('e');let k=null,tt=0;run(.5,()=>{tt+=DT;if(knives.length){k=knives.map(x=>({d:x.d,v:Math.hypot(x.vx,x.vy),lk:x.lk,bq:x.bq}));return true}});return {k,st:s0-P.st,tt,n:P.bqN}};
- let r=shotAt(0);rec('tap: 2 arrows of 0.65 x 7 = 4.55, speed 820, 5 stamina, 2 arrows paid',r.k&&r.k.length===2&&near(r.k[0].d,4.55,1e-6)&&near(r.k[0].v,820,.01)&&near(r.st,5,.6)&&r.n===3,r);
+ let r=shotAt(0);rec('tap: 2 arrows of 7 / 1.65 x 1.25 = 5.303 (a full draw is 65% more), speed 820, 5 stamina, 2 arrows paid',r.k&&r.k.length===2&&near(r.k[0].d,5.30303,1e-4)&&near(r.k[0].v,820,.01)&&near(r.st,5,.6)&&r.n===3,r);
  out.data.tapDelay=r.tt;rec('tap: the arrow leaves about 0.1 s after the key, as before',r.tt<.14,{tt:r.tt});
- r=shotAt(.4);rec('0.4 s: between the two, rising evenly from 0.12 s on (6.23)',r.k&&near(r.k[0].d,7*(.65+.6*(.4-.12)/.68),.06),r);
- r=shotAt(.1);rec('a slow tap (0.1 s) is still exactly a tap',r.k&&near(r.k[0].d,4.55,1e-6),r);
- r=shotAt(.46);rec('half way (0.46 s): 0.95 x 7 = 6.65',r.k&&near(r.k[0].d,6.65,.06),r);
+ r=shotAt(.4);rec('0.4 s: between the two, rising evenly from 0.12 s on (6.72)',r.k&&near(r.k[0].d,7*(1.25/1.65+(1.25-1.25/1.65)*(.4-.12)/.68),.06),r);
+ r=shotAt(.1);rec('a slow tap (0.1 s) is still exactly a tap',r.k&&near(r.k[0].d,5.30303,1e-4),r);
+ r=shotAt(.46);rec('half way (0.46 s): 1.004 x 7 = 7.03',r.k&&near(r.k[0].d,7.0265,.06),r);
  r=shotAt(.8);rec('full draw (0.8 s): 1.25 x 7 = 8.75, arrows 25% faster',r.k&&near(r.k[0].d,8.75,.02)&&near(r.k[0].v,1025,6),r);
  r=shotAt(2);rec('held 2 s: still 8.75, leaves at once on release',r.k&&near(r.k[0].d,8.75,1e-6)&&r.tt<.03,r);
- r=shotAt(.4,()=>{P.aspd=2});rec('attack speed does not shorten the draw',r.k&&near(r.k[0].d,7*(.65+.6*(.4-.12)/.68),.06),r);
+ r=shotAt(.4,()=>{P.aspd=2});rec('attack speed does not shorten the draw',r.k&&near(r.k[0].d,7*(1.25/1.65+(1.25-1.25/1.65)*(.4-.12)/.68),.06),r);
  stage();press('e');run(.5);rec('no arrow and no stamina while E is held',knives.length===0&&P.bqN===5&&P.st===P.ms&&P.bqDr>0,{dr:P.bqDr});
  const x0=P.x;K.d=1;run(.3);K.d=0;rec('walking while drawing',P.x>x0+10&&P.bqDr>0,{dx:P.x-x0});press('w');run(.1);rel('w');rec('jumping while drawing',!P.on&&P.bqDr>0,{on:P.on,dr:P.bqDr});run(1);rel('e');run(.3);rec('then the release shoots at full draw',knives.length===2&&near(knives[0].d,8.75,1e-6),{n:knives.length});
  /* cancels */
