@@ -42,7 +42,7 @@ function kill(w,o){o=o||{};localStorage.clear();readSave(1);cleanSave();SAVE.rac
  const b0=B.rm?opq(B.rm.cv):null,r={fin,k:window.__finK,d:r2(d),rest,pre,crk:cracks.length-ck,end:r2(t),rm:!!B.rm,b0,box:B.rm?wbox(B.rm,b0):null,px:r2(P.x),ww:WW,gone:B.scGone,ash:0,t:0};
  /* the dying: the body, the crumble, the win */
  let b1=null,b2=null,last=null;
- while(mode==='play'&&r.t<6){if(B.rm){r.ash=Math.max(r.ash,B.rm.ash.length);if(!b1&&B.rm.t>=.3)b1=opq(B.rm.cv);if(!b2&&B.rm.t>=B.rm.d*.5)b2=opq(B.rm.cv);if(B.t<1.5*DT)last=opq(B.rm.cv)}tick(1);r.t+=DT}
+ while(mode==='play'&&r.t<6){if(B.rm){r.ash=Math.max(r.ash,B.rm.ash.length);if(!b1&&B.rm.t>=.3)b1=opq(B.rm.cv);if(!b2&&B.rm.t>=B.rm.d*.6)b2=opq(B.rm.cv);if(B.t<1.5*DT)last=opq(B.rm.cv)}tick(1);r.t+=DT}
  Object.assign(r,{t:r2(r.t),b1,b2,last,mode,rmAfter:!!B.rm,err:scErr});window.__noCamp=1;return r}
 /* a mini boss (or the golem) on its own island with weapon w, killed with scenes on: the scene runs its full length without an error */
 function mini(tp,w){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;save();startPlay();cut=null;keys();
@@ -60,7 +60,7 @@ try{
   const nm=WN[w]+(o.hx?' (hero right)':o.wall?' (near the '+sd+' wall)':o.pin?' (pinned to the '+sd+' wall)':''),r=kill(w,o);R[nm]=r;
   rec(nm+': the '+WN[w]+' finisher plays its full length, and at its end his body is handed over whole (a body of pixels, none cut off at the edges of its picture)',
    r.fin&&r.k===String(w)&&Math.abs(r.end-r.d)<.03&&r.rm&&r.b0&&r.b0.n>N(w)&&r.b0.edge>=2&&r.err==='',r);
-  rec(nm+': it lies still at first, then crumbles to ash (half way less than 70% is left, ash drifts), and nothing of it is left at the win',
+  rec(nm+': it lies still at first, then crumbles to ash (60% of the way through less than 70% is left: a lying body keeps most of its grains low, and the crumble\n    goes from the top down; ash drifts), and nothing of it is left at the win',
    r.b1&&r.b1.n>=r.b0.n*.97&&r.b2&&r.b2.n<r.b0.n*.7&&r.ash>=20&&r.last&&r.last.n===0,{b0:r.b0,b1:r.b1,b2:r.b2,last:r.last,ash:r.ash});
   rec(nm+': the Victory screen comes 3.6 s after the scene, and the remains are gone then',r.mode==='win'&&Math.abs(r.t-3.6)<.03&&!r.rmAfter,{t:r.t,mode:r.mode});
   if(LY[w]){const b=r.box;
