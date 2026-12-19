@@ -74,8 +74,8 @@ try{
    has&&near(sp[0],6,1e-6)&&near(sp[1],3,1e-6)&&near(sp[2],0,1e-6)&&near(sp[3],0,1e-6)&&near(wide,17,1e-6)&&near(tight,11,1e-6),out.data.reticle)}
  /* 9: the texts */
  {const html=(document.getElementById('helptx')||{}).innerHTML||'',sh=hdShort('w',3).join(' ');   /* the help page only: the page as a whole also holds this test */
-  rec('texts: the help page, the weapon info and the short line say a full draw hits 65% harder; "almost twice as hard" is gone',
-   /full draw hits 65% harder than a tap, and its arrows fly close together/.test(html)&&!/almost twice as hard/.test(html)&&/65% harder/.test(WP[3].info)&&/65%/.test(sh),{help:/65% harder than a tap/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
+  rec('texts: the help page and the weapon info say a full draw hits 65% harder, the short line (no numbers there) says hold E for tight shots; "almost twice as hard" is gone',
+   /full draw hits 65% harder than a tap, and its arrows fly close together/.test(html)&&!/almost twice as hard/.test(html)&&/65% harder/.test(WP[3].info)&&/hold \S+ for tight shots/.test(sh)&&!/\d/.test(hdShort('w',3)[0]),{help:/65% harder than a tap/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();
