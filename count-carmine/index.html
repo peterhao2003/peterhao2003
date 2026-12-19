@@ -9192,6 +9192,11 @@ function mkShop(s){const ids=rollBoons(2),gear=pickItem(),c=5+Math.floor(Math.mi
    reach, knocks rocks away and knocks arrows out of the air. A rock knocked away hurts the foes it meets. Swings from a ledge knock rocks away too.
    Dying before the summit never ends the run: the climb starts again at the bottom (ckReset). */
 const CKDR=.05,CKCATCH=.15,CKF0=120,CKFD=1/1000,CKH=.6,CKHITST=.2,CKWARN=.9,CKWET=1.4,CKICE=1.7,CKUP=52,CKDN=90,CKSD=100,CKGUST=45,CKROCK=14;
+/* the top of the rock face (ckRim): level with the summit ledge across it, then dropping away beside it, CKSH eased in over 30 px and CKSL for every
+   pixel further out, so it reads as the mountain's top and not as a shelf to stand on. Nothing of the rock is above it. A hanging hero's feet stay
+   CKHAND under it, so the hands are on the rim; under the summit ledge, reaching it with the climb key held is the pull-up onto the summit */
+const CKHAND=70,CKSH=14,CKSL=.06;
+function ckRim(x){const t=gs.top,c=gs.ck;if(!t||!c)return -1e9;const a=2*t.x-t.x1-6,b=t.x1+6,d=x<a?a-x:x>b?x-b:0;if(!d)return c.top;const u=Math.min(d/30,1);return c.top+CKSH*u*u*(3-2*u)+CKSL*d}
 const CKWX={meadow:['gust','rain'],highsky:['gust'],snow:['ice','gust'],storm:['rain','gust'],night:['rain','gust']};
 const CKWXT={gust:'A gust is coming! It pushes you along the rock',rain:'Rain is coming! Wet holds drain your stamina faster',ice:'An icy squall is coming! Frozen holds drain your stamina much faster'};
 /* how hard this climb is, 0..1: the island number, the difficulty and the Peril tier */
@@ -9261,7 +9266,7 @@ function ckUp(dt){
   const top=Math.abs(P.y-c.top)<3&&P.on;if(!K.w)c.hold=0;   /* after a pull-up W must be let go once before it grabs the rock again: a ledge is a stop */
   if(free&&!P.blk&&K.w&&!c.hold&&!top&&P.st>0){
    if(P.on){c.face=1;c.go=1;P.on=false;P.y-=2;sfx('ck_grab')}
-   else if(!c.no&&c.kt<=0&&P.vy>=0&&P.st>=P.ms*CKCATCH&&P.y<G-20&&P.y>c.top+4){c.face=1;c.go=1;P.st-=P.ms*CKCATCH;c.sl=.35;shake=Math.max(shake,4);spark(P.x,P.y-56,'#e8d8b8',6);sfx('ck_catch')}}
+   else if(!c.no&&c.kt<=0&&P.vy>=0&&P.st>=P.ms*CKCATCH&&P.y<G-20&&P.y>ckRim(P.x)+CKHAND+4){c.face=1;c.go=1;P.st-=P.ms*CKCATCH;c.sl=.35;shake=Math.max(shake,4);spark(P.x,P.y-56,'#e8d8b8',6);sfx('ck_catch')}}
   else if(free&&P.on&&D.s>0&&P.y<G-4&&!top){tap('s');c.face=1;c.go=1;P.on=false;P.y+=3;c.dn=.25;sfx('ck_grab',{p:.9})}
   D.w=0;   /* never a jump on the climb */
   if(!c.face)return false}
@@ -9275,7 +9280,7 @@ function ckUp(dt){
  if(c.at>0){ux*=.4;uy*=.4}
  P.x+=ux*CKSD*sp*dt;P.y+=uy*(uy<0?CKUP:CKDN)*sp*dt;if(ux)P.f=ux;sgFace(true);
  if(on&&wx.k==='gust')P.x+=wx.dir*CKGUST*dt;
- P.x=clamp(P.x,30,WW-30);if(P.y<c.top)P.y=c.top;
+ P.x=clamp(P.x,30,WW-30);{const cl=ckRim(P.x)+CKHAND;if(P.y<cl)P.y=cl}   /* the hands stop at the top of the rock: there is no rock above it */
  const mvd=Math.abs(ux)*CKSD*dt+Math.abs(P.y-py);if(mvd>0){const p0=Math.floor(c.ph/PI);c.ph+=mvd/13;if(Math.floor(c.ph/PI)>p0){sfx('ck_hold',{v:.35,p:.9+rnd()*.2});if(rnd()<.6)fx.push({x:P.x+P.f*6,y:P.y-58,vx:(rnd()-.5)*30,vy:30+rnd()*40,l:.4,c:'#b8a890',s:2.5,rd:1})}}
  /* the one-handed strike; every other attack needs both hands */
  if(c.at>0){c.at+=dt;if(!c.did&&c.at>=.11){c.did=1;ckHit()}
@@ -9285,9 +9290,9 @@ function ckUp(dt){
  else if(!stn&&D.e>0){const w=WP[P.w];if(P.st>=w.L.s){tap('e');P.st-=w.L.s;c.at=.001;c.did=0;sfx('ck_swipe')}else sw1NoSt('e')}
  for(const k of['r','g','q','x'])if(D[k]>0){D[k]=0;if(!(c.deny>T)){c.deny=T+1.5;sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-80,t:'One hand is on the rock: only '+sgKey('e')+' strikes',l:1.2,c:'#ffd24a'})}}
  D.w=0;if(D.s>0)D.s=0;
- /* the ground, and the ledges: reaching one from below is a pull-up, from above a step down */
+ /* the ground, and the ledges: reaching one from below is a pull-up, from above a step down. The summit ledge is pulled onto as soon as the hands are on its rim */
  if(P.y>=G){P.y=G;c.face=0;P.on=true;c.fy=G;return true}
- if(!(c.dn>0))for(const p of PL)if(!p.dead&&P.x>p.x-6&&P.x<p.x+p.w+6&&((py>p.y&&P.y<=p.y)||(py<p.y&&P.y>=p.y)||(P.y<=c.top&&p.y===c.top))){
+ if(!(c.dn>0))for(const p of PL)if(!p.dead&&P.x>p.x-6&&P.x<p.x+p.w+6&&((py>p.y&&P.y<=p.y)||(py<p.y&&P.y>=p.y)||(P.y<=c.top&&p.y===c.top)||(p.y===c.top&&uy<0&&P.y<=c.top+CKHAND+.5))){
   const up=py>=p.y;P.y=p.y;P.on=true;c.face=0;c.fy=p.y;c.at=0;if(up){c.man=.34;c.hold=1;sfx('ck_mantle')}else c.shk=P.st<P.ms*.7?1.3:0;return true}
  /* the grip: stamina drains, faster on wet or frozen holds */
  P.st-=P.ms*CKDR*(wet?(wx.k==='ice'?CKICE:CKWET):1)*dt;
@@ -9336,8 +9341,8 @@ function ckPose(){
  if(c.lie>0){const u=1-c.lie/c.lt;
   if(c.big){const e=clamp((u-.72)/.28,0,1);return{rot:lerp(PI/2,0,ease(e)),y:lerp(-4,0,e),piv:14,legs:e>0?[-1.2*(1-e),1.5*(1-e),.5*(1-e),2.2*(1-e)]:[.25,.2,-.35,.6],hand:[lerp(18,6,e),lerp(-28,-26,e)],back:[-14,-32],nw:1,shut:u<.6?1:0,nb:1}}
   return{rot:u*TAU,piv:20,sx:1,sy:.82,legs:[-1.3,1.9,-1.1,2],hand:[8,-24],back:[2,-22],nw:1,nb:1,air:1}}
- if(c.man>0){const u=1-c.man/.34,e=ease(u);   /* hanging from the edge, then up and over on one knee */
-  return{y:lerp(40,0,e),hand:[9,lerp(-78,-34,e)],back:[3,lerp(-76,-30,e)],legs:u<.55?[.15,.3+Math.sin(u*20)*.3,-.2,.5]:[-1.2*(1-e)*2.2,1.5*(1-e)*2.2,.4*(1-e),1.8*(1-e)],lean:.22*(1-e),nw:1,nb:1,air:u<.55?1:0}}
+ if(c.man>0){const u=1-c.man/.34,e=ease(u),sm=Math.abs(P.y-c.top)<3;   /* hanging from the edge, then up and over on one knee. Onto the summit it starts where the hero hung, with both hands on the rim, as there is no rock above it */
+  return{y:lerp(sm?CKHAND:40,0,e),hand:[9,lerp(sm?-CKHAND:-78,-34,e)],back:[3,lerp(sm?2-CKHAND:-76,-30,e)],legs:u<.55?[.15,.3+Math.sin(u*20)*.3,-.2,.5]:[-1.2*(1-e)*2.2,1.5*(1-e)*2.2,.4*(1-e),1.8*(1-e)],lean:.22*(1-e),nw:1,nb:1,air:u<.55?1:0}}
  if(c.face){const low=P.st<P.ms*.25||c.sl>0,s=Math.sin(c.ph),k=Math.cos(c.ph),hang=Math.sin(T*1.7);
   const z={x:s*1.6+hang*.8,air:1,nb:1,nw:1,lean:-.04+hang*.015,hand:[10,-64-s*9],back:[5,-60+s*9],legs:[-.95-s*.45,1.5+s*.5,-.35+s*.45,1.0-s*.5]};
   if(c.rk.some(r=>!r.gone&&r.s!=='perch'&&r.s!=='fly'&&r.y<P.y-50&&Math.abs(r.x-P.x)<90))z.lean=-.16;   /* looking up at a rock */
@@ -9352,12 +9357,11 @@ function ckPose(){
  if(c.sum>0&&P.on&&!P.mv&&!P.act&&!P.sk0&&!P.blk){const e=eOut(clamp((2.6-c.sum)/.35,0,1));   /* on the summit: the weapon raised to the beacon */
   return{ang:lerp(-.3,-1.57,e),hand:[lerp(4,7,e),lerp(-30,-50,e)],back:[-7,-24],legs:[-.25,.1,.3,.15],lean:-.06*e,sy:1+.03*e}}
  return null}
-/* the rock face: one tile painted once and copied down the island, and the crest at the summit */
-let ckCv=null;   /* the two pictures of the rock face (kept outside gs so that the old ones can give their memory back) */
-function ckTile(){if(ckCv){kbFree(ckCv.a);kbFree(ckCv.b);ckCv=null}const A=mkCv(WW,300,1),B2=mkCv(WW,70),b0=mix(th.dirt[1],th.mt[1],.42),hi=mix(b0,'#ffffff',.16),lo=mix(b0,'#000000',.3),dk=mix(b0,'#000000',.5);
+/* the rock face: one tile painted once and copied down the island, cut off at the rim (ckRim) */
+let ckCv=null;   /* the picture of the rock face (kept outside gs so that the old one can give its memory back) */
+function ckTile(){if(ckCv){kbFree(ckCv.a);ckCv=null}const A=mkCv(WW,300,1),b0=mix(th.dirt[1],th.mt[1],.42),hi=mix(b0,'#ffffff',.16),lo=mix(b0,'#000000',.3),dk=mix(b0,'#000000',.5);
  const R=(i,k)=>hsh(i,k+7.3);
- const face=(h,cap)=>{g.fillStyle=b0;g.fillRect(0,cap?24:0,WW,h);
-  if(cap){g.beginPath();g.moveTo(0,70);for(let i=0;i<=20;i++)g.lineTo(i*40,i>=7&&i<=13?26:30+R(i,1)*20-(i%2)*6);g.lineTo(WW,70);g.closePath();g.fill();return}
+ const face=h=>{g.fillStyle=b0;g.fillRect(0,0,WW,h);
   /* slabs: big soft facets, then cracks, then small holds with a lit top and a shadow under them */
   for(let i=0;i<26;i++){const x=R(i,2)*WW,y=R(i,3)*h,w=70+R(i,4)*150,hh=26+R(i,5)*60;g.fillStyle=i%3?'rgba(0,0,0,.07)':'rgba(255,255,255,.05)';for(const dy of[-h,0,h]){g.beginPath();g.moveTo(x,y+dy);g.lineTo(x+w*.6,y+dy-hh*.3);g.lineTo(x+w,y+dy+hh*.2);g.lineTo(x+w*.7,y+dy+hh);g.lineTo(x+w*.1,y+dy+hh*.8);g.closePath();g.fill()}}
   g.strokeStyle=dk;g.lineCap='round';
@@ -9365,16 +9369,19 @@ function ckTile(){if(ckCv){kbFree(ckCv.a);kbFree(ckCv.b);ckCv=null}const A=mkCv(
   g.globalAlpha=1;
   for(let i=0;i<70;i++){const x=20+R(i,12)*(WW-40),y=R(i,13)*h,w=9+R(i,14)*12;for(const dy of[-h,0,h]){g.fillStyle=lo;g.fillRect(x-w/2,y+dy+1.5,w,3.2);g.fillStyle=hi;g.fillRect(x-w/2,y+dy-1.5,w,3)}}
   g.fillStyle=lg(0,0,WW,0,'rgba(0,0,0,.34)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,0)','rgba(0,0,0,.34)');g.fillRect(0,0,WW,h)};
- onto(A[1],()=>face(300,0));onto(B2[1],()=>face(46,1));
- ckCv={a:A[0],b:B2[0],k:groundCv,s:S,th}}
+ onto(A[1],()=>face(300));
+ ckCv={a:A[0],k:groundCv,s:S,th,hi,dk}}
 function ckWall(){
  const c=gs.ck;if(!c||CUR.goal!=='climb')return;
  if(!ckCv||ckCv.k!==groundCv||ckCv.s!==S||ckCv.th!==th||ckCv.a.width<2)ckTile();
- const top=c.top-8,y0=Math.max(top,camY-4),y1=Math.min(G,camY+H+4);if(y1<=y0)return;
- g.save();g.beginPath();g.rect(0,y0,WW,y1-y0);g.clip();
- for(let y=G-300*Math.ceil((G-y0)/300);y<y1;y+=300)blit(ckCv.a,0,y);
- g.restore();
- if(top-62<camY+H&&top>camY-8)blit(ckCv.b,0,top-69)}
+ const top=c.top,y0=Math.max(top,camY-4),y1=Math.min(G,camY+H+4);if(y1<=y0)return;
+  /* the rim's points, once per island: ckRim, a little ragged where it drops beside the summit ledge (the rag only goes down, never above ckRim) */
+  if(!c.rim){c.rim=[];for(let x=0;x<=WW;x+=20){const d=ckRim(x)-top;c.rim.push([x,top+d+(d>.5?Math.min(d/CKSH,1)*(1.5+5*hsh(x,4.1)):0)])}}
+  g.save();g.beginPath();g.moveTo(0,y1);for(const q of c.rim)g.lineTo(q[0],Math.max(q[1],y0));g.lineTo(WW,y1);g.closePath();g.clip();
+  for(let y=G-300*Math.ceil((G-y0)/300);y<y1;y+=300)blit(ckCv.a,0,y);
+  g.restore();
+  /* the rim's edge: a shadow under it and a lit line on it */
+  if(top<camY+H+10&&top+60>camY){g.save();g.lineJoin='round';g.lineCap='round';for(const [dy,col,a,lw] of [[5,ckCv.dk,.4,3],[1.2,ckCv.hi,.95,2.4]]){g.beginPath();c.rim.forEach((q,i)=>i?g.lineTo(q[0],q[1]+dy):g.moveTo(q[0],q[1]+dy));g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=lw;g.stroke()}g.restore()}}
 /* rocks, their warnings, the weather and the grip meter by the hero */
 function ckDraw(){
  const c=gs.ck;if(!c||CUR.goal!=='climb')return;
