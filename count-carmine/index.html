@@ -12731,7 +12731,7 @@ $('ad-pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
    Simple draws through the same six cached pictures (HUDP, hudLayer): health and stamina as two bars, one row of round cooldown icons
    without words (skill, dash, air attack, throw, and the thrown shield while one is carried), the isle number and the goal, the weapon slots.
    HDC: one colour per meaning, taken from the bars of the full HUD (the throw has one colour here whatever is thrown) */
-const HDC={hp:['#ff7a90','#d1103a'],st:['#ffe98a','#f0b400'],stLow:['#ffb36b','#ff7a2a'],sk:'#ff9a3d',da:'#6fb8f0',air:'#7fd066',th:'#c79bff'};
+const HDC={hp:['#ff7a90','#d1103a'],st:['#ffe98a','#f0b400'],stLow:['#ffb36b','#ff7a2a'],sk:'#ff9a3d',da:'#6fb8f0',air:'#7fd066',th:'#c79bff',sh:'#d6deeb'};
 const hdOn=()=>sgGet('hud','simple')!=='full';
 SGROWS.push({label:'Screen',kind:'choice',note:'Simple shows health, stamina, round cooldown icons and the goal. Full detail adds every label, key and number.',opts:[['simple','Simple'],['full','Full detail']],get:()=>hdOn()?'simple':'full',set:v=>{sgSet('hud',v==='full'?'full':'simple');hudT=-1;if(menuOpen)render()}});
 /* the ocean has no air attack: neither mode shows it there */
@@ -12749,25 +12749,65 @@ function hdCd(a){
  if(P.w===6)return trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1);
  if(P.w===4)return clamp(P.dg/2,0,1);
  return P.w===5&&P.vamp?clamp(1-P.kt/(P.ktM||P.kd),0,1):1-clamp((P.ktk||0)/(P.ktkM||P.kd+4),0,1)}
-/* the small pictures inside the icons, drawn around 0,0 within 5 px */
+/* the small pictures inside the icons, drawn around 0,0 within about 5 px (hdIcon draws them HDGS times larger). The skill, the throw and
+   the air attack change with what is in hand (hdVar), so an icon always shows what its key does now */
+const HDGS=1.45,HDIR=13,HDX3=[-3.8,0,3.8],HDK={sk:'g',da:'c',air:'r',th:'q',sh:'x'};
 const HDG={
  sk(){g.beginPath();for(let i=0;i<8;i++){const a=-PI/2+i*PI/4,r=i%2?2:5.6;g.lineTo(Math.cos(a)*r,Math.sin(a)*r)}g.closePath();g.fill()},
  da(){g.beginPath();g.moveTo(-5,-4.2);g.lineTo(-.6,0);g.lineTo(-5,4.2);g.moveTo(.4,-4.2);g.lineTo(4.8,0);g.lineTo(.4,4.2);g.stroke()},
- air(){g.beginPath();g.moveTo(0,-5.2);g.lineTo(0,3.6);g.moveTo(-4,.4);g.lineTo(0,4.8);g.lineTo(4,.4);g.stroke()},
+ /* the weapon skills: Whirl Slash, Lunge, Quake Slam, Arrow Rain, Shadow Step, the rapier's crescents, Tidal Aegis */
+ sk0(){g.beginPath();g.arc(0,0,4.6,-PI*.5,PI*1.05);g.stroke();g.beginPath();g.moveTo(-6.3,-1);g.lineTo(-4.2,-3.4);g.lineTo(-2.7,-.4);g.closePath();g.fill();g.beginPath();g.arc(0,0,1.5,0,TAU);g.fill()},
+ sk1(){g.beginPath();g.moveTo(-5.4,0);g.lineTo(1.6,0);g.moveTo(-5.4,-3.2);g.lineTo(-2.4,-3.2);g.moveTo(-5.4,3.2);g.lineTo(-2.4,3.2);g.stroke();g.beginPath();g.moveTo(1,-2.8);g.lineTo(5.9,0);g.lineTo(1,2.8);g.closePath();g.fill()},
+ sk2(){g.beginPath();g.moveTo(-5.6,4.4);g.lineTo(5.6,4.4);g.moveTo(0,4.4);g.lineTo(-1.3,2);g.lineTo(.9,.4);g.lineTo(-.4,-1.4);g.moveTo(-3,2.4);g.lineTo(-5.2,-1.4);g.moveTo(3,2.4);g.lineTo(5.2,-1.4);g.moveTo(0,-3);g.lineTo(0,-5.8);g.stroke()},
+ sk3(){g.beginPath();for(const x of HDX3){const y=x?-1:.8;g.moveTo(x,y-4.6);g.lineTo(x,y+2)}g.stroke();g.beginPath();for(const x of HDX3){const y=x?-1:.8;g.moveTo(x-1.6,y+1.2);g.lineTo(x,y+4.2);g.lineTo(x+1.6,y+1.2)}g.fill()},
+ sk4(){g.beginPath();g.arc(3,0,2.4,0,TAU);g.fill();g.beginPath();g.moveTo(-5.6,0);g.lineTo(-4,0);g.moveTo(-2.6,0);g.lineTo(-1,0);g.moveTo(-4.6,-3.2);g.lineTo(-3,-3.2);g.moveTo(-4.6,3.2);g.lineTo(-3,3.2);g.stroke()},
+ sk5(){g.beginPath();g.arc(-2.6,0,4.4,-1.05,1.05);g.moveTo(1.6+4.4*Math.cos(-1.05),4.4*Math.sin(-1.05));g.arc(1.6,0,4.4,-1.05,1.05);g.stroke()},
+ sk6(){g.beginPath();g.moveTo(-5.4,2.6);g.quadraticCurveTo(-2.7,-1.8,0,2.6);g.quadraticCurveTo(2.7,7,5.4,2.6);g.moveTo(-5.4,-2.6);g.quadraticCurveTo(-2.7,-7,0,-2.6);g.quadraticCurveTo(2.7,1.8,5.4,-2.6);g.stroke()},
+ /* air: the Air Smash dives onto the ground, the bow's Sky Shot fires down ahead, the Count's jump smash bursts where it lands */
+ air(){g.beginPath();g.moveTo(0,-5.4);g.lineTo(0,2.2);g.moveTo(-3.4,-1);g.lineTo(0,2.6);g.lineTo(3.4,-1);g.moveTo(-5.2,5);g.lineTo(5.2,5);g.stroke()},
+ airS(){g.beginPath();g.moveTo(-4.6,-4.6);g.lineTo(2.2,2.2);g.moveTo(-.4,3.4);g.lineTo(3.4,3.4);g.lineTo(3.4,-.4);g.moveTo(-4.4,5.4);g.lineTo(4.6,5.4);g.stroke()},
+ airJ(){g.beginPath();g.moveTo(0,-5.6);g.lineTo(0,1.2);g.moveTo(-3,-1.6);g.lineTo(0,1.6);g.lineTo(3,-1.6);g.moveTo(-1.8,3.4);g.lineTo(-4.8,5.4);g.moveTo(1.8,3.4);g.lineTo(4.8,5.4);g.moveTo(0,3.8);g.lineTo(0,6);g.stroke()},
+ /* the throw: a knife, both daggers (a thrown one shows faint until it is back in hand), the trident, the vampire's blood orbs */
  th(){g.beginPath();g.moveTo(5.2,-5.2);g.lineTo(1.6,.4);g.lineTo(-.4,-1.6);g.closePath();g.fill();g.beginPath();g.moveTo(-2.6,-.4);g.lineTo(.4,2.6);g.moveTo(-1,1);g.lineTo(-4.6,4.6);g.stroke()},
- sh(){g.beginPath();g.moveTo(-4.4,-4.6);g.lineTo(4.4,-4.6);g.lineTo(4.4,0);g.quadraticCurveTo(4,3.8,0,5.4);g.quadraticCurveTo(-4,3.8,-4.4,0);g.closePath();g.fill()}};
-/* one round icon: full of its colour when ready, otherwise dark with a slice that grows as it comes back */
+ thD(){const n=P.dg|0,a=g.globalAlpha;for(let i=0;i<2;i++){g.globalAlpha=a*(i<n?1:.3);const o=i?2.7:-2.7;g.beginPath();g.moveTo(o,-5.8);g.lineTo(o+1.5,-1.4);g.lineTo(o-1.5,-1.4);g.closePath();g.fill();g.beginPath();g.moveTo(o-2.2,-.8);g.lineTo(o+2.2,-.8);g.moveTo(o,-.8);g.lineTo(o,4.8);g.stroke()}g.globalAlpha=a},
+ thT(){g.beginPath();g.moveTo(0,5.8);g.lineTo(0,-5);g.moveTo(-3.8,-4.4);g.quadraticCurveTo(-3.8,-1.2,0,-1.2);g.quadraticCurveTo(3.8,-1.2,3.8,-4.4);g.stroke();g.beginPath();for(const x of HDX3){const y=x?-4.4:-5;g.moveTo(x-1.4,y+.4);g.lineTo(x,y-1.8);g.lineTo(x+1.4,y+.4)}g.fill()},
+ thO(){g.beginPath();for(const q of HDO3){g.moveTo(q[0]+1.9,q[1]);g.arc(q[0],q[1],1.9,0,TAU)}g.fill()},
+ /* the throwing shield, with the arc of its flight out and back */
+ sh(){g.beginPath();g.moveTo(-3.6,-4.2);g.lineTo(3.2,-4.2);g.lineTo(3.2,-.4);g.quadraticCurveTo(2.9,3,-.2,4.4);g.quadraticCurveTo(-3.3,3,-3.6,-.4);g.closePath();g.fill();g.beginPath();g.arc(-.2,0,6.4,-PI*.42,PI*.3);g.stroke();g.beginPath();g.moveTo(4.6,2.2);g.lineTo(5.9,5.2);g.lineTo(2.6,4.7);g.closePath();g.fill()}};
+const HDO3=[[0,-3],[-2.9,2],[2.9,2]];
+const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+P.w):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':'air'):gl;
+/* key letters under the icons wherever there is a mouse, and so most likely a keyboard; none on a touch screen */
+const hdKeys=()=>sgFine();
+/* the seconds still to wait, by the same timers as hdCd (0 where it waits for nothing that counts down: daggers to pick up, a trident in flight) */
+function hdLeft(a){
+ if(a==='sk')return fists()?0:P.cds[P.w]||0;
+ if(a==='da')return P.dcd||0;
+ if(a==='air')return P.acd||0;
+ if(a==='sh')return P.shOut?0:P.shcd||0;
+ if(P.w===6)return trGone()?0:P.trQ||0;
+ if(P.w===4)return 0;
+ return P.w===5&&P.vamp?P.kt||0:P.ktk||0}
+/* one round icon: full of its colour when ready, otherwise dark with a slice that grows as it comes back and the seconds left on it;
+   a ring flashes out from it when it is ready again, and its key is written under it. The daggers' icon is ready while one is in hand.
+   The ring is kept per picture (a weapon swap shows another picture and flashes nothing) and forgotten on every new island (gs) */
+let HDR={},HDRg=null;
 function hdIcon(x,y,v,c,gl){
- g.fillStyle='rgba(8,4,16,.78)';circ(x,y,10.5);g.fill();
- const rdy=v>=.999;
- if(rdy){g.fillStyle=c;circ(x,y,9);g.fill();g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.arc(x,y,9,PI*1.05,PI*1.95);g.closePath();g.fill()}
- else{if(v>0){g.globalAlpha=.6;g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.arc(x,y,9,-PI/2,-PI/2+TAU*v);g.closePath();g.fill();g.globalAlpha=1}
-  g.strokeStyle=c;g.globalAlpha=.75;g.lineWidth=1.3;circ(x,y,9);g.stroke();g.globalAlpha=1}
- g.save();g.translate(x,y);g.fillStyle=g.strokeStyle=rdy?'#160c22':'#ffffff';g.globalAlpha=rdy?1:.8;g.lineWidth=1.8;g.lineCap='round';g.lineJoin='round';HDG[gl]();g.restore()}
-/* top left in simple: health, stamina (the vampire's blood bar between them), the icon row */
+ if(HDRg!==gs){HDR={};HDRg=gs}
+ const R=HDIR,vr=hdVar(gl),dg=gl==='th'&&P.w===4,rdy=dg?v>0:v>=.999,st=HDR[vr]||(HDR[vr]={r:rdy,t:-9});
+ if(rdy&&!st.r)st.t=T;st.r=rdy;
+ g.fillStyle='rgba(8,4,16,.82)';circ(x,y,R+1.8);g.fill();
+ if(rdy){g.fillStyle=c;circ(x,y,R);g.fill();g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.arc(x,y,R,PI*1.05,PI*1.95);g.closePath();g.fill()}
+ else{if(v>0&&!dg){g.globalAlpha=.45;g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.arc(x,y,R,-PI/2,-PI/2+TAU*v);g.closePath();g.fill();g.globalAlpha=1}
+  g.strokeStyle=c;g.lineWidth=1.6;circ(x,y,R-.6);g.stroke()}
+ const left=rdy?0:hdLeft(gl);
+ g.save();g.translate(x,y);g.scale(HDGS,HDGS);g.fillStyle=g.strokeStyle=rdy?'#160c22':'#ffffff';g.globalAlpha=rdy?1:left>.05?.3:.75;g.lineWidth=1.5;g.lineCap='round';g.lineJoin='round';(HDG[vr]||HDG[gl])();g.restore();g.globalAlpha=1;
+ if(left>.05){const s=''+Math.ceil(left);g.font='bold 13px '+FB;g.textAlign='center';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='rgba(8,4,16,.9)';g.strokeText(s,x,y+4.6);g.fillStyle='#ffffff';g.fillText(s,x,y+4.6);g.textAlign='left'}
+ if(T>=st.t&&T-st.t<.4){const u=(T-st.t)/.4;g.globalAlpha=1-u;g.strokeStyle=c;g.lineWidth=2.4*(1-u)+.6;circ(x,y,R+2+7*u);g.stroke();g.globalAlpha=1}
+ if(hdKeys()){const k=SG.tiny[HDK[gl]];if(k){g.font='bold 9px '+FB;g.textAlign='center';g.fillStyle='rgba(240,232,255,.92)';g.fillText(k,x,y+R+12.5,30);g.textAlign='left'}}}
+/* top left in simple: health, stamina (the vampire's blood bar between them), the icon row with the keys under it */
 function hdBars(){
  const thr=SAVE.she==='thr'&&shOwn('thr')&&(P.w<2||P.w===6||fists()),L=['sk','da'];if(!hdNoAir())L.push('air');L.push('th');if(thr)L.push('sh');
- g.fillStyle='rgba(18,10,34,.5)';rr(6,7,186,62,9);g.fill();
+ g.fillStyle='rgba(18,10,34,.5)';rr(6,7,186,hdKeys()?85:73,9);g.fill();
  /* a heart and a bolt mark the two bars */
  g.fillStyle=HDC.hp[0];g.beginPath();g.moveTo(15,23.6);g.bezierCurveTo(8.6,19,10.4,13.6,15,16.6);g.bezierCurveTo(19.6,13.6,21.4,19,15,23.6);g.fill();
  hbar(24,14,160,11,P.hp/P.mh,HDC.hp[0],HDC.hp[1]);
@@ -12775,7 +12815,7 @@ function hdBars(){
  const low=P.st<20,sc=low?HDC.stLow:HDC.st;
  if(!P.vamp){g.fillStyle=sc[0];g.beginPath();g.moveTo(16.6,31);g.lineTo(11.8,37.2);g.lineTo(14.8,37.2);g.lineTo(13.4,42);g.lineTo(18.2,35.6);g.lineTo(15.2,35.6);g.closePath();g.fill()}
  hbar(24,33,160,8,P.st/P.ms,sc[0],sc[1]);
- for(let i=0;i<L.length;i++)hdIcon(34+i*25,55.5,hdCd(L[i]),L[i]==='sh'?HDC.th:HDC[L[i]],L[i])}
+ for(let i=0;i<L.length;i++)hdIcon(26+i*34,60,hdCd(L[i]),HDC[L[i]],L[i])}
 /* top right in simple, on an island without a boss: the isle's number and the goal */
 function hdIsle(){
  const t=wv>NS+1?'Endless isle '+depth():'Isle '+wv,gl=goalLine();
