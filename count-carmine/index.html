@@ -1661,20 +1661,29 @@ function scCtx(o){
    finisher gives his picture where he fell. rmTake paints it once into a picture of its own (the world box x,y,w,h) and cuts that into grains of RM.g
    world units. While he is dying (B.s 'dying') rmStep chars it a little, then crumbles it from the top down, grain by grain, into ash and embers that
    drift up, and rmDraw draws it in drawB's place. The last grain goes before his dying ends, so nothing of him is left when the Victory screen comes.
-   A finisher played out gives him RM.t seconds for that; a skipped one keeps the 2.4 s of old. A finisher without body() keeps its own ending, and
-   without scenes (tests) or with B.s set by hand B.rm stays null and drawB's old fade is used */
+   A finisher played out gives him RM.t seconds for that; a skipped one keeps the 2.4 s of old, and hands over his picture where he fell, or once he
+   has come to rest (the scene's rest) its body() as he lies, so nothing stands back up. Every weapon's finisher has a body(): the sword leaves
+   his pieces, the axe his halves, the bow and the trident a grey husk standing or hanging, the daggers a grey husk once his bats have left, the rapier
+   him with the hole through him, and the spear and the fists lay him flat on his back (rmNb takes his blade away). If the hand-over fails (an error,
+   nothing drawn) drawB's old fade is used, as it is without scenes (tests) or with B.s set by hand: then B.rm stays null. A finisher without body()
+   (FIN.gen) fades him itself */
 const RM={t:3.6,g:2.5,still:.17,go:.66};   /* seconds of dying with a body; grain size; the share of that time it lies still, the share it crumbles */
 function rmTake(c,draw,sec){
  const q=Math.max(1,S),x0=Math.round(c.x-240),y0=Math.round(Math.min(c.top,c.y-c.h)-170),w=480,h=Math.round(c.y+24)-y0;
  const cv=document.createElement('canvas');cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const x=cv.getContext('2d');
- const o0=g;g=x;try{x.setTransform(q,0,0,q,-x0*q,-y0*q);draw()}catch(e){scErr=String(e&&e.stack||e)}finally{g=o0;x.setTransform(1,0,0,1,0,0)}
+ const o0=g;g=x;let ok=1;try{x.setTransform(q,0,0,q,-x0*q,-y0*q);draw()}catch(e){scErr=String(e&&e.stack||e);ok=0}finally{g=o0;x.setTransform(1,0,0,1,0,0)}
  const cs=Math.max(2,Math.round(RM.g*q)),W2=cv.width,H2=cv.height,d=x.getImageData(0,0,W2,H2).data,gr=[];let top=1e9,bot=-1e9;
  for(let gy=0;gy<H2;gy+=cs)for(let gx=0;gx<W2;gx+=cs){let n=0,m=0,r=0,gg=0,b=0;
   for(let yy=gy;yy<Math.min(H2,gy+cs);yy++)for(let xx=gx;xx<Math.min(W2,gx+cs);xx++){const i=(yy*W2+xx)*4;m++;if(d[i+3]>48){n++;r+=d[i];gg+=d[i+1];b+=d[i+2]}}
   if(n>=m*.3){gr.push({x:gx,y:gy,c:'rgb('+Math.round(r/n*.55+14)+','+Math.round(gg/n*.5+10)+','+Math.round(b/n*.5+14)+')'});top=Math.min(top,gy);bot=Math.max(bot,gy)}
   else x.clearRect(gx,gy,cs,cs)}   /* a grain too thin to crumble goes at once (a faint edge would never go) */
+ if(!ok||!gr.length)return false;   /* nothing to crumble: the caller keeps the old ending */
  const t0=sec*RM.still,sp=sec*RM.go;for(const k of gr)k.t=t0+sp*(.58*(k.y-top)/Math.max(1,bot-top)+.42*rnd());gr.sort((a,b)=>a.t-b.t);
- B.rm={cv,x:x0,y:y0,w,h,q,cs,gr,i:0,t:0,d:sec,ash:[],hot:[]};B.t=sec;B.scGone=1}
+ B.rm={cv,x:x0,y:y0,w,h,q,cs,gr,i:0,t:0,d:sec,ash:[],hot:[]};B.t=sec;B.scGone=1;return true}
+/* a copy of the Count's picture p without his blade (the strip faCnt cuts for nob, on the side he faces: s<0 mirrored). A finisher that lays him flat
+   uses it, as a blade standing up out of a lying body reads as a candle. Its own fill: faCnt's cut paints with whatever drawB left behind */
+function rmNb(p,s){const k=p.cv.width/p.w,cv=document.createElement('canvas');cv.width=p.cv.width;cv.height=p.cv.height;const x=cv.getContext('2d');x.drawImage(p.cv,0,0);
+ x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle='#000000';x.fillRect(((s<0?-63:19)-p.ox)*k,(-24-p.oy)*k,44*k,12*k);return{cv,ox:p.ox,oy:p.oy,w:p.w,h:p.h}}
 function rmStep(dt){const r=B.rm,x=r.cv.getContext('2d'),q=r.q;r.t+=dt;
  if(r.t<r.d*RM.still+.3){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(24,8,16,'+Math.min(1,dt*.6).toFixed(4)+')';x.fillRect(0,0,r.cv.width,r.cv.height);x.globalCompositeOperation='source-over'}   /* it chars */
  while(r.i<r.gr.length&&r.gr[r.i].t<=r.t){const k=r.gr[r.i++],wx=r.x+(k.x+r.cs/2)/q,wy=r.y+(k.y+r.cs/2)/q;x.clearRect(k.x,k.y,r.cs,r.cs);r.hot.push({x:wx,y:wy,t:r.t});
@@ -1694,7 +1703,8 @@ function scFin(o){
  try{s=(FIN[c.w]||FIN.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
  Object.assign(s,{k:'fin',o,c,here:()=>cnt?B===o:enemies.includes(o),over:()=>false,
   end(skip){o.scD=1;
-   if(cnt){if(skip)rmTake(c,()=>scPic(c,1,0,0,0),2.4);else if(s.body)rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},RM.t);else B.scGone=1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
+   if(cnt){const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest));   /* played out, or skipped once he has come to rest (s.rest): his body as the scene left it */
+    const ok=lie?rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t):skip?rmTake(c,()=>scPic(c,1,0,0,0),2.4):false;if(!ok)B.scGone=skip||s.body?0:1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
    o.inv=inv;const n=ghosts.length,kx=o.x,ky=o.y;o.x=x0;o.y=y0;kill(o);o.x=kx;o.y=ky;
    if(!skip)ghosts=ghosts.filter((q,i)=>i<n||!q.scD)}});   /* the pieces are gone: no whole ghost of him rises */
  scSnap(c);if(cnt)B.scGone=1;else o.inv=1;   /* the scene draws him from now on */
@@ -7537,7 +7547,6 @@ FIN[5]=c=>{
    [2.1,2.5,u=>{q.rot=.35*ease(u);q.pv=[0,-20]}],
    [2.15,2.55,u=>at(xa,Object.assign({},SET,{nw:1,fcSt:1,hand:null,ang:-.3,lean:-.06+.31*Math.sin(PI*u)}))],
    [2.5,()=>{pet=SCN.t;sfx('fin_count_petals',{x:X})}],
-   [2.55,3.2,u=>{q.a=1-ease(u)}],
    [3.65,()=>sfx('fin_end')]);
  }else{
   if(gol)beats.push([1.95,()=>tink([-5,-28])],[2.05,()=>tink([6.5,-34])],[2.15,()=>tink([-8,-20])],
@@ -7560,6 +7569,7 @@ FIN[5]=c=>{
  function land(sh,snd){const t=fcPt(c,bd.cr,q),x=clamp(t.x,X-140,X+140);debris(x,Yb,th&&th.dirt?th.dirt[0]:'#8a7a6a',gol?14:8);ring(x,Yb,gol?80:50,'#ffffff');shake=Math.max(shake,sh);
   if(gol)for(let i=0;i<6;i++)scPart(c,{k:'dust',x:x+(rnd()-.5)*90,y:Yb-6,vx:(rnd()-.5)*160,vy:-10-rnd()*20,s:12+rnd()*8,c:'#b8ae9c',l:.7});sfx(snd,{x})}
  return{d,beats,
+  rest:2.55,body(){fcPic(c,Object.assign({},q,{a:1,hole:hole>0?{x:bd.tg[0],y:bd.tg[1],r:hole,w:hw}:null}))},   /* the Count, the hole through him, handed over to rm */
   go(){P.x=xe;P.y=Yb;P.f=f;P.on=true;P.vy=0;P.dash=0;SCN.fx=(xs+X)/2;SCN.fy=Yb-55},
   tick(dt){scTick(c,dt);const t=SCN.t;
    if(cnt){c.py=lerp(y0,G-34,ease(clamp(t/.3,0,1)))+(t<1.4?2*Math.sin(t*TAU):2*Math.sin(1.4*TAU));c.y=G}
@@ -7568,9 +7578,9 @@ FIN[5]=c=>{
    if(pet>0){const n=Math.min(40,Math.round(40*clamp((t-pet)/.6,0,1)));c.fcN=c.fcN||0;while(c.fcN<n){c.fcN++;const p=fcPt(c,[(rnd()-.5)*40,-62+rnd()*92],q),r=rnd();
      scPart(c,{k:'petal',x:p.x,y:p.y,vx:(rnd()-.5)*70+c.pf*20,vy:-20-rnd()*50,s:3+rnd()*1.6,c:r<.45?deep:r<.8?col:'#ffffff',l:Math.min(1.5+rnd()*.5,d-.4-t)})}}},
   bk(){const t=SCN.t;
-   if(cnt&&q.a>0){g.globalAlpha=.25*q.a;g.fillStyle='#000000';g.beginPath();g.ellipse(c.px,G+2,20,5,0,0,TAU);g.fill();g.globalAlpha=1}
+   if(cnt&&q.a>0){g.globalAlpha=.25*q.a*(1-clamp((t-3.4)/.6,0,1));g.fillStyle='#000000';g.beginPath();g.ellipse(c.px,G+2,20,5,0,0,TAU);g.fill();g.globalAlpha=1}
    /* the light behind it, which only the hole lets through */
-   if(hole>0){const h=TG(),r=hole*c.ps;halo(h.x,h.y,r*1.5,cnt?'#ffb0c0':'#dfe8ff',.75*q.a)}
+   if(hole>0){const h=TG(),r=hole*c.ps;halo(h.x,h.y,r*1.5,cnt?'#ffb0c0':'#dfe8ff',.75*q.a*(cnt?1-ease(clamp((t-2.55)/.65,0,1)):1))}
    const disc=gol?{x:1,y:-26,r:6.4,c:'#4c5a64',a:clamp((t-1.6)/.45,0,1)}:null;
    fcPic(c,Object.assign({},q,{hole:hole>0?{x:bd.tg[0],y:bd.tg[1],r:hole,w:hw}:null,disc}));
    /* the golem's light runs out of the back of the hole as glowing sand, into a small glowing mound that fades */
@@ -7711,7 +7721,6 @@ FIN[6]=c=>{
    /* still hanging in the air he washes to grey and crumbles to ash, which the spreading water carries away */
    [2,2.4,u=>{grey=ease(u)}],
    [2.4,()=>sfx('fin_count_ash',{x:X})],
-   [2.4,3,u=>{q.a=1-ease(u)}],
    [3.65,()=>sfx('fin_end')]);
  }
  const FLY={f,ang:-1.2,rot:1.25,lean:0,legs:fcTRAIL,air:1,back:[-12,-34]};
@@ -7729,6 +7738,7 @@ FIN[6]=c=>{
  const back=()=>{for(const k in keep)P[k]=keep[k]};
  beats.push([d-.001,back]);
  return{d,beats,last:back,
+  rest:2.42,body(){fcPic(c,Object.assign({},q,{a:1,tint:'#6a6470',ta:.85}))},   /* the Count, grey, handed over to rm (the shadow is not his body) */
   go(){for(const k of TRK)if(k in P){keep[k]=P[k];P[k]=k==='trO'?null:0}P.x=xe;P.y=Yb;P.f=f;P.on=true;P.vy=0;P.dash=0;SCN.fx=(xs+X)/2;SCN.fy=Yb-(cnt?80:110)},
   tick(dt){scTick(c,dt);const t=SCN.t;
    if(cnt){c.py=lerp(y0,G-34,ease(clamp(t/.3,0,1)))-(c.fcR||0);c.y=G;
@@ -7741,7 +7751,7 @@ FIN[6]=c=>{
    if(c.fcV&&t<1.7)c.fcV=null},
   bk(){const t=SCN.t;
    if(dim>0){g.fillStyle='rgba(6,10,28,'+dim.toFixed(3)+')';g.fillRect(cam-60,camY-60,W+120,H+120)}
-   if(cnt&&q.a>0){g.globalAlpha=.25*q.a*clamp(1-(c.fcR||0)/40,.4,1);g.fillStyle='#000000';g.beginPath();g.ellipse(c.px,G+2,20,5,0,0,TAU);g.fill();g.globalAlpha=1}
+   if(cnt&&q.a>0){g.globalAlpha=.25*q.a*clamp(1-(c.fcR||0)/40,.4,1)*(1-clamp((t-3.4)/.6,0,1));g.fillStyle='#000000';g.beginPath();g.ellipse(c.px,G+2,20,5,0,0,TAU);g.fill();g.globalAlpha=1}
    /* the water: the wave racing out both ways, the geyser, the spout, the spreading flood */
    if(wave>0&&t-wave<.35){const u=(t-wave)/.35,R=lerp(40,120,eOut(u));g.globalAlpha=1-u;crescent(xs,Yb,R,-1.35,-.05,TL,.3,.4);crescent(xs,Yb,R,PI+1.35,PI+.05,TL,.3,.4);g.globalAlpha=1}
    if(gey>0&&t-gey<.4){const u=(t-gey)/.4,a=1-u*u,h=150*eOut(Math.min(1,u*3));pillar(xs,Yb,40,h,TL,.8*a);pillar(xs,Yb,12,h,'#ffffff',.9*a)}
@@ -7842,8 +7852,10 @@ FIN[1]=c=>{
   :cnt?[[4,-27],[2,-12],[8,-30],[2,-4],[-6,-28],[3,3],[1,-22],[2,-9],[7,-28],[1,-15],[2,-26],[4,-33]]
   :[[2,-30-tl],[1,-19],[5,-34-tl],[3,-13],[-w2+3.4,-32-tl],[3,-8],[1,-28-tl],[0,-21],[4,-33-tl],[2,-16],[0,-30-tl],[3.5,-23-tl]];
  const HT=gol?[1,-26]:cnt?[0,-31.6]:[1,-26-tl],RB=cnt?12:gol?36:c.hw*.8;   /* the pierce point, and how far past it the spear comes out */
+ /* the Count comes off the spear at the rip-out (TS) and lands flat on his back by TL: SCP is the point of him that flies, spFall works out where */
+ const TS=3.55,TL=3.85,SCP=[0,-10];
  const jit=JT.map((t,i)=>(hsh(i,7)-.5)*.08),ty=(cnt?G-34:Yb)-c.py,q={a:1},st=[],lan=[];
- let jt=-9,jw=0,jk=-1,par=-9,angP=0,hP=null,dR=0,A0=0,h=null,lit=-1,gone=0,mt=0,last=null;
+ let jt=-9,jw=0,jk=-1,par=-9,angP=0,hP=null,dR=0,A0=0,h=null,lit=-1,gone=0,mt=0,last=null,rq=null,fs=null,nbp=null;
  const hero=(xo,pose)=>{PZ=Object.assign({x:M0+f*xo-P.x,y:Yb-P.y,f,nb:1},pose);return PZ};
  const STR=[-.6,.3,.5,.6],LUN=[-1,.9,.75,.05],EAS=[-.15,.15,.2,.1],LOW=[-1.05,1.45,.95,1.55],CK=[-.6,.3,.5,.9];
  const hb=(ang,off)=>{const aa=clamp(ang,-2.8,1.8)*.7+.35;return[3.9+Math.cos(aa)*9.8+Math.cos(ang)*off,-38.6+Math.sin(aa)*9.8+Math.sin(ang)*off]};
@@ -7873,10 +7885,18 @@ FIN[1]=c=>{
    if(!hP){hP=hb(angP,28);const h0=faHand(PZ);dR=Math.hypot(HW[0]-h0.x,HW[1]-h0.y);A0=Math.atan2(h0.dy,h0.dx)}
    const lg=t<3.55?faL(LUN,LOW,e):faL(LOW,EAS,ease(clamp((t-3.55)/.3,0,1)));
    pz=hero(lerp(34,10,e)*(1-e5),{legs:lg,ang:lerp(lerp(angP,-1.2,e),-1.57,e5),hand:faL(faL(hP,[8,-50],e),[7,-22],e5),back:faL([-4,-33],[-2,-22],e),lean:lerp(lerp(.28,-.1,e),0,e5),rot:.1*(1-e)});
-   /* he rides the spear: the ruby stays on it and he hangs over it as it rises */
-   const hh=faHand(pz),Q=[hh.x+hh.dx*dR,hh.y+hh.dy*dR];q.pv=HT;q.rot=-(pz.ang-angP)*.45*(1-e5);const p0=faPt(faM(c,q),HT);q.dx+=Q[0]-p0[0];q.dy+=Q[1]-p0[1];
-   q.a=1-clamp((t-2.9)/.65,0,1);last=Q}
+   /* he rides the spear: the ruby stays on it and he hangs over it as it rises. At the rip-out (TS) he comes off it, without his blade (a blade standing
+      up out of a lying body reads as a candle), and falls toward where he stood, flat on his back by TL, his feet toward the hero, his cape cut off at the floor */
+   const hh=faHand(pz),Q=[hh.x+hh.dx*dR,hh.y+hh.dy*dR];
+   if(t<TS||!rq){q.pv=HT;q.rot=-(pz.ang-angP)*.45*(1-e5);const p0=faPt(faM(c,q),HT);q.dx+=Q[0]-p0[0];q.dy+=Q[1]-p0[1];last=Q;rq={dx:q.dx,dy:q.dy,rot:q.rot,pv:q.pv}}
+   if(t>=TS&&rq){if(!fs)fs=spFall(rq);const u=clamp((t-TS)/(TL-TS),0,1);q.pic=nbp||(nbp=rmNb(c.pic,1));q.pv=SCP;q.rot=lerp(fs.r0,fs.r1,ease(u));q.clip=Yb+1;q.dx=q.dy=0;
+    const p0=faPt(faM(c,q),SCP);q.dx=lerp(fs.s[0],fs.e[0],u)-p0[0];q.dy=lerp(fs.s[1],fs.e[1],u*u)-18*Math.sin(PI*u)-p0[1]}}
   h=faHand(pz)};
+ /* where he flies from (the point SCP as he hangs on the spear) and to: lying on his back with his back heel on the floor at xf, his body (100 units of it
+    from the heel) toward where he stood; short of room before the wall he comes in closer, then leans on it */
+ const spFall=r=>{let xf=c.x-46*f;const rm=f>0?WW-30-xf:xf-30;if(rm<100)xf-=f*Math.min(39,100-rm);
+  const r1=-Math.asin(clamp((f>0?WW-30-xf:xf-30)/100,0,1)),qe={pv:[-8,34],rot:r1,dx:0,dy:0},h0=faPt(faM(c,qe),[-8,34]);qe.dx=xf-h0[0];qe.dy=Yb-h0[1];
+  return{s:faPt(faM(c,Object.assign({},q,r,{sy:1,sx:1})),SCP),r0:r.rot,r1,e:faPt(faM(c,qe),SCP)}};
  const jab=k=>{const t=SCN.t;jt=t;jw=!gol&&k%3===2&&!(cnt&&k<3);jk=k;const Mp=faM(c,q),p=faPt(Mp,JP[k]),a=Math.atan2(h.dy,h.dx),x=c.x;
   if(cnt&&k<3){par=t;const tp=tip(107);impact(tp[0],tp[1],'#ffffff',0,0);impact(tp[0],tp[1],SP,0,PI/2);streak(tp[0]-30,tp[1]-20,tp[0]+30,tp[1]+20,'#ffffff',5,.22);streak(tp[0]+30,tp[1]-20,tp[0]-30,tp[1]+20,SP,4,.22);
    spark(tp[0],tp[1],'#ffffff',6);shake=Math.max(shake,3);sfx('fin_spear_parried',{x,p:1+k*.05});return}
@@ -7893,13 +7913,14 @@ FIN[1]=c=>{
   [2.2,()=>{shake=Math.max(shake,12);sfx(cnt?'fin_spear_raise':'fin_spear_answer',{x:c.x});if(cnt){SCN.z=1.12;SCN.fy-=40}}]);
  if(cnt)beats.push([2.9,()=>sfx('fin_count_motes',{x:c.x})],[2.9,3.55,()=>{if(SCN.t-mt<.12)return;mt=SCN.t;const Mp=faM(c,q);
    for(let i=0;i<6;i++){const p=faPt(Mp,[(rnd()-.5)*30,-rnd()*80+20]);scPart(c,{k:'mote',x:p[0],y:p[1],vx:(rnd()-.5)*30,vy:-60-rnd()*70,s:2.5+rnd()*2,c:rnd()<.5?'#ff2d55':'#ff2846',l:1+rnd()*.5,fa:1})}}],
-  [3.55,()=>{SCN.z=1.1;SCN.fy+=30}],[3.65,()=>sfx('fin_end')],[3.75,()=>{sfx('fin_spear_plant',{x:M0});const b=PZ;if(b)debris(P.x+b.x+f*7,Yb,th.dirt[0],4)}]);
+  [3.55,()=>{SCN.z=1.1;SCN.fy+=30}],[TS,()=>sfx('fin_spear_rip',{x:c.x})],[TL,()=>{const p=faPt(faM(c,q),SCP);shake=Math.max(shake,10);debris(p[0],Yb,th.dirt[0],10);sfx('fin_fist_body',{x:p[0]})}],[3.65,()=>sfx('fin_end')],[3.75,()=>{sfx('fin_spear_plant',{x:M0});const b=PZ;if(b)debris(P.x+b.x+f*7,Yb,th.dirt[0],4)}]);
  else beats.push([2.55,()=>{sfx('fin_spear_rip',{x:c.x});SCN.z=1.15;SCN.fx=(M0+c.x)/2;SCN.fy=Yb-60}],
   [2.57,()=>{gone=1;const Mp=faM(c,q),p=faPt(Mp,HT);for(const s of st){const w=faPt(Mp,JP[s.k]);spark(w[0],w[1],SP,2)}spark(p[0],p[1],SP,8);ring(p[0],p[1],50,SP);
    if(gol){for(let i=0;i<6;i++)cracks.push({x:c.x+(i-2.5)*c.hw*.5,y:Yb,l:2.2});debris(c.x-c.hw,Yb,th.dirt[0],8);debris(c.x+c.hw,Yb,th.dirt[0],8);shake=Math.max(shake,12);sfx('fin_spear_sink',{x:c.x})}}],
   [2.85,()=>{sfx('fin_spear_plant',{x:M0});debris(M0+f*7,Yb,th.dirt[0],4)}],
   [3,()=>{if(gol)return;const x=c.x-f*c.h*.55;debris(x,Yb,th.dirt[0],10);ring(x,Yb-2,60,'#ffffff');shake=Math.max(shake,8);sfx('fin_boss_fall',{x})}],[3.05,()=>sfx('fin_end')]);
  return{d:D,beats,
+  rest:TL,body(){faPic(c,Object.assign({},q,{a:1}))},   /* the Count lying where he fell, handed over to rm */
   go(){P.x=M0;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=f;SCN.fx=(M0+c.x)/2;SCN.fy=Yb-60;upd(0)},
   tick(dt){scTick(c,dt);for(const p of c.pt){if(p.fa)p.vy*=Math.pow(.45,dt);p.l=Math.min(p.l,D-SCN.t-.05)}},   /* every particle has faded before the hand-off */
   bk(){const t=SCN.t;if(t>=1.9&&t<2.3){g.globalAlpha=.35*(1-clamp((t-2.15)/.15,0,1));g.fillStyle='#000000';g.fillRect(cam-W,-H,W*3,H*4);g.globalAlpha=1}
@@ -7908,12 +7929,12 @@ FIN[1]=c=>{
    if(gol)q.ov=a=>{g.lineCap='round';if(t>=2.2&&t<2.45){g.globalAlpha=a*(1-clamp((t-2.35)/.1,0,1));g.globalCompositeOperation='lighter';g.strokeStyle=gc;g.lineWidth=1.8;g.beginPath();g.moveTo(-10,-36);g.lineTo(-4,-28);g.lineTo(-8,-20);g.moveTo(8,-38);g.lineTo(5,-30);g.stroke();g.globalCompositeOperation='source-over';g.globalAlpha=a}
     if(t>=2.4){g.fillStyle=mix(gc,'#3a4046',ease(clamp((t-2.4)/.5,0,1)));circ(1,-26,5.6);g.fill()}};
    /* run through: from the entry point on, the body is drawn again over the spear (what it holds out toward the hero stays behind the hero) */
-   const pr=t>=1.93&&(cnt?t<3.6:t<2.62);
+   const pr=t>=1.93&&(cnt?t<TS:t<2.62);
    if(pr&&h){const E=cnt&&last?last:HW;g.save();faClip([E[0]-h.dx*RB,E[1]-h.dy*RB],Math.atan2(h.dy,h.dx),400);faPic(c,q);g.restore()}
    if(pr&&h){const RBp=[HW[0]+h.dx*RB,HW[1]+h.dy*RB];faFar(h,(cnt&&last)?[last[0]+h.dx*RB,last[1]+h.dy*RB]:RBp,1)}
    /* the jab stars ride the picture; in the answer they light up one by one and throw a thin line into the wound */
    if(!gone&&t<(cnt?3.5:9))for(const s of st){const p=faPt(Mp,JP[s.k]),u=t-s.t,an=t>=2.22&&!cnt?clamp((t-2.22-s.k*.0275)/.03,0,1):0;let a=Math.max(.3,1-u/.6*.7)+.7*an;
-     if(cnt)a*=q.a;g.globalAlpha=Math.min(1,a);halo(p[0],p[1],7+5*an,SP,.6);g.fillStyle=an>0?'#ffffff':SP;star4(p[0],p[1],3+1.5*an,.3+s.k);
+     if(cnt)a*=1-clamp((t-2.9)/.65,0,1);g.globalAlpha=Math.min(1,a);halo(p[0],p[1],7+5*an,SP,.6);g.fillStyle=an>0?'#ffffff':SP;star4(p[0],p[1],3+1.5*an,.3+s.k);
      if(an>0){g.strokeStyle=SP;g.lineWidth=1.2;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(lerp(p[0],HW[0],an),lerp(p[1],HW[1],an));g.stroke()}g.globalAlpha=1}
    for(const l of lan){const u=(t-l.t)/.15;if(u<1){g.globalAlpha=.55*(1-u);thrustFx(l.x,l.y,l.ca,l.sa,60,SP,l.id);g.globalAlpha=1}}
    /* the ruled line, from the back hand through the wound to the edge of the screen */
@@ -8089,7 +8110,7 @@ FIN[2]=c=>{
  beats.sort((a,b)=>a[0]-b[0]);
  return{d:D,beats,
   go(){P.x=M0;P.y=Ye;P.on=true;P.vy=0;P.dash=0;P.f=f;SCN.fx=(X(ub)+c.x)/2;SCN.fy=Yh-62;upd(0)},
-  body(){if(!pcs)return faPic(c,Object.assign({},q,{a:1}));   /* the Count's remains, handed over at the end (rm): his two halves where they lie */
+  rest:3.9,body(){if(!pcs)return faPic(c,Object.assign({},q,{a:1}));   /* the Count's remains, handed over at the end (rm): his two halves where they lie */
    for(const p of pcs){if(p.free)continue;const M=faM(c,hv[p.s>0?0:1]);g.save();g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.drawImage(p.r.cv,p.r.x0,p.r.y0,p.r.bw,p.r.bh);g.restore()}},
   tick(dt){const t=SCN.t;scTick(c,dt);for(const p of pt)p.l=Math.min(p.l,D-t-.05);
    if(t>TH+.08&&t<TR&&gl.length<40&&rnd()<dt*55)gl.push({a:rnd()*TAU,r:26+rnd()*44,t0:t,d:.28+rnd()*.18,w:rnd()<.35});   /* light gathering on the blade */
@@ -8321,7 +8342,7 @@ FIN[3]=c=>{
   if(sh.m0!==undefined&&t<tE+.4){const u=clamp((t-th-.05)/.2,0,1),a=t>tP?lf:1;fbRet(H.x,H.y,u,14,8,u>0?'#ffffff':LC,(u>0?.95:.4)*a);if(u>0)halo(H.x,H.y,14,LC,.5*a)}};
  return{d,beats,
   go(){P.x=xe;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=f;SCN.fx=(X+xs)/2;SCN.fy=Yb-70;pose(0)},
-  body(){fbPic(c,Object.assign({},bt,{a:1,pic:null,dx:0}))},   /* the Count's remains, handed over at the end (rm) */
+  rest:3,body(){fbPic(c,Object.assign({},bt,{a:1,pic:null,dx:0}))},   /* the Count's remains, handed over at the end (rm) */
   tick(dt){scTick(c,dt);const t=SCN.t;pose(t);jolt=Math.max(0,jolt-dt);bt.dx=jd*jolt/.06*2;bt.wh=Math.max(0,bt.wh-dt/.04);
    for(const q of props){q.vy+=700*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=q.va*dt;q.l-=dt}
    if(fall)for(const q of fall){if(q.y<Yb-2){q.vy+=800*dt;q.x+=q.vx*dt;q.y+=q.vy*dt;q.a+=q.va*dt}else{q.y=Yb-2;q.vy=0}}},
@@ -8392,13 +8413,14 @@ FIN[4]=c=>{
   [tX+.02,()=>{snap=SCN.t;const h=H();impact(h.x,h.y,'#ffffff',1,.78,1.3);impact(h.x,h.y,PC,1,-.78,1.3);ring(h.x,h.y,90,PC);spark(h.x,h.y,'#ffffff',16);spark(h.x,h.y,PC,10);
    streak(h.x-40,h.y-40,h.x+40,h.y+40,'#ffffff',6,.25);streak(h.x+40,h.y-40,h.x-40,h.y+40,PC,6,.25);flash=Math.max(flash,cnt?.3:.25);shake=Math.max(shake,12);sfx('fin_dag_cross',{x:X});if(gol)cg=SCN.t}]);
  if(cnt)beats.push([2.1,()=>{sfx('fin_dag_count_bats',{x:X});const P0=st.filter(Boolean);for(let i=0;i<16;i++){const s=P0[i%P0.length],h=H(),p={x:lerp(h.x,s.x,.35),y:lerp(h.y,s.y,.35)},a=Math.atan2(p.y-h.y,p.x-h.x)+(rnd()-.5)*.8,v=120+rnd()*160;
-   bats.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,pop:2.6+rnd()*.3,a:rnd()*TAU})}}],[2.1,2.6,u=>{bt.a=1-u}],[3.65,()=>sfx('fin_end')]);
+   bats.push({x:p.x,y:p.y,vx:Math.cos(a)*v,vy:Math.sin(a)*v-40,pop:2.6+rnd()*.3,a:rnd()*TAU})}}],[2.1,2.6,u=>{bt.gr=ease(u)}],[3.65,()=>sfx('fin_end')]);
  else if(gol)beats.push([2.2,2.9,u=>{bt.pv=[13,0];bt.rot=.38*ease(u);bt.dy=6*ease(u)}],[2.3,()=>sfx('fin_dag_slump',{x:X})],[2.9,()=>{shake=Math.max(shake,8);debris(X,Yb,'#8a9098',8)}],
   ...[0,1,2,3].map(i=>[2.25+i*.15,()=>{const q=fbPt(c,m.spots[i],bt);for(let j=0;j<2;j++)scPart(c,{k:'dust',x:q.x,y:q.y,vx:(rnd()-.5)*40,vy:-30-rnd()*30,s:12+rnd()*6,c:'#5a3a8a',l:.9})}]),
   [2.75,3,u=>{bt.a=1-u}],[3,()=>sfx('fin_end')]);
  else beats.push([2.1,2.32,u=>{bt.sy=1-.65*ease(u);bt.rot=.25*ease(u)}],[2.32,2.5,u=>{bt.sy=.35+.05*Math.sin(u*PI)}],
   [2.2,()=>{sfx('fin_dag_drop',{x:X});debris(X,Yb,th.dirt[0],8);ring(X,Yb-4,50,'#5a3a8a');shake=Math.max(shake,6)}],[2.6,2.95,u=>{bt.a=1-u}],[2.95,()=>sfx('fin_end')]);
  return{d,beats,
+  rest:2.62,body(){fbPic(c,Object.assign({},bt,{a:1}))},   /* the Count, a grey husk once his bats have left, handed over to rm */
   go(){P.x=xe;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=-f;SCN.fx=X;SCN.fy=H().y+20;hero(0)},
   tick(dt){const t=SCN.t;scTick(c,dt);hero(t);jolt=Math.max(0,jolt-dt);bt.wh=Math.max(0,bt.wh-dt/.04);
    for(const q of glow.keys())if(glow[q]>0)glow[q]=Math.min(1,glow[q]+dt*4);
@@ -8434,21 +8456,30 @@ function fbTake(){
 /* ===== FIN.fists, bare fists (both daggers thrown): "Return to Sender". Inside its guard, six punches march the boss back across the floor; a
    crouch with a glowing fist, then an uppercut launches it straight off the top of the screen and tears the thrown daggers free. The hero turns
    his back, catches both daggers as they fall, and the boss crashes down flat behind him with stars circling its head. The golem's head is
-   punched off instead: it rolls to the hero's feet and the headless body topples backwards. The Count is launched into the dark of the vault and
-   never comes back: only his empty cape drifts down. The daggers come back to the hero's hand when the scene plays or is skipped by Enter (their
+   punched off instead: it rolls to the hero's feet and the headless body topples backwards. The Count is launched into the dark of the vault,
+   hits it and falls back down: he lands on his feet, topples backwards like a felled tree and lies there, and his bats leave him (his remains: rm). The daggers come back to the hero's hand when the scene plays or is skipped by Enter (their
    records are cleared as recall() does); with noScene() nothing changes. 3.4 s (the golem 3.5 s, the Count 4 s) ===== */
 FIN.fists=c=>{
  const m=fbMap(c),cnt=c.cnt,gol=c.t==='golem',X=c.x,Yb=c.y,o=c.o,LT='#f4f0ff',HV='#ffd9a0';
  let f=c.hx<X?1:-1;if(X-f*(c.hw+20)<30||X-f*(c.hw+20)>WW-30)f=-f;
  const xs=clamp(X-f*(c.hw+20),30,WW-30),per=gol?3:9,room=f>0?WW-30-(X+c.hw+40):X-c.hw-40-30,mar=clamp(Math.min(per*6,room),0,per*6),sp=mar/6;
  const turn=!gol&&!cnt,xe=xs+f*(mar-12),fe=turn?-f:f,L=Math.max(0,c.hw-8),d=gol?3.5:cnt?4:3.4,tU=1.53,tO=1.65;
+ /* the Count comes back down: up into the dark of the vault (hidden from 2.1 s), then feet first from 2.6 s. On his feet at CL, he topples backwards about
+    his back heel like a felled tree and lies flat from CF on, his back away from the hero (mirrored while out of sight if he faced away), his cape under
+    him cut off at the floor (cPic). Lying he reaches 94 units past his heel (cX), and may come up to 12 short of the hall's edge (no wall is drawn at 30):
+    short of that room he comes down up to cS closer to the hero (unseen, from the vault), his heel never nearer than 36 to where the hero ends (xe), and
+    pinned to the wall he comes to rest leaning on it */
+ const CL=2.84,CF=3.12,cM=c.f===-f?1:-1,cX=X+f*(mar+8),cR=f>0?WW-12-cX:cX-12,cS=clamp(94-cR,0,Math.max(0,f*(cX-xe)-36)),cA=Math.asin(clamp((cR+cS)/94,0,1));
+ const cPic=tr=>{g.save();g.beginPath();g.rect(cam-W,Yb+1-3000,W*3,3000);g.clip();fbPic(c,tr);g.restore()};
+ /* he comes back from the vault without his blade (rmNb) */
+ const cNb=()=>c.fbNb||(c.fbNb=rmNb(scSnap(c),c.f));
  /* the punches: time, hand (h front, b back), kind, target of the fist (hero units) */
  const PU=[[.15,'h','jab',[24,-46]],[.3,'h','jab',[24,-46]],[.45,'b','jab',[26,-44]],[.66,'h','body',[22,-28]],[.84,'b','body',[22,-28]],[1.02,'b','over',[24,-44]]];
  const GH=[11,-42],GB=[6,-46],bt={dx:0,dy:0,rot:0,sy:1,a:1},dag=[];
  /* the boss's stuck daggers are drawn by the scene (they tear free at the uppercut), so its picture is taken without them */
  const nst=o.stuck||0;{const k=o.stuck;o.stuck=0;if(!cnt&&o.sv)o.sv.t=-9;try{scSnap(c)}finally{o.stuck=k}}
  const HC=[.5,-46.5];   /* the golem's head block: the cut-off strip above its jaw is drawn and turned about it */
- let first=1,up=-1,taken=0,loose=[],head=null,body=null,cape=null,starT=-1,dust=0;
+ let first=1,up=-1,taken=0,loose=[],head=null,body=null,starT=-1,dust=0;
  const shv=t=>{let s=0;for(const p of PU)s+=sp*ease(clamp((t-p[0]-.05)/.1,0,1));return s};
  const fist=(t,k)=>{let r=k==='h'?GH:GB;for(const p of PU){if(p[1]!==k)continue;const u=t-p[0];
    if(p[2]==='over'&&u>-.08&&u<0)r=[lerp(r[0],2,ease((u+.08)/.08)),lerp(r[1],-56,ease((u+.08)/.08))];
@@ -8484,17 +8515,22 @@ FIN.fists=c=>{
   [2.95,()=>{const x=fbPt(c,[-13,-30],Object.assign({},bt,{pv:[-13,0]})).x;shake=Math.max(shake,16);debris(x,Yb,'#8a9098',16);spark(x,Yb-6,'#ffffff',8);ring(x,Yb-6,110,'#ffffff');cracks.push({x,y:Yb,l:2,big:1});sfx('fin_fist_golem_fall',{x});bt.dark=1}],
   [2.95,3.2,u=>{bt.a=1-u}],[3.15,()=>sfx('fin_end')]);
  else beats.push([2.45,()=>{sfx('fin_fist_count_vault',{x:X});for(let i=0;i<8;i++)scPart(c,{k:i%2?'dust':'chunk',x:X+(rnd()-.5)*120,y:Math.min(camY,0)+10+rnd()*30,vx:(rnd()-.5)*30,vy:40+rnd()*60,s:i%2?10:2+rnd()*2,c:'#8a8690',l:1.2})}],
-  [2.55,()=>{const ln=fbPt(c,[-12,0],{});const pcs=scCut(c,[{x:ln.x,y:ln.y,a:PI/2}]);const bk=pcs.find(p=>p.cx*(c.f<0?-1:1)<-12)||pcs[0];
-   const h=fbHp();cape={p:bk,x:h.x+fe*36,y0:Math.min(camY,0)-10,t:SCN.t};sfx('fin_fist_count_cape',{x:X})}],
-  [3.3,()=>{if(!cape)return;for(let i=0;i<3;i++)scPart(c,{k:'bat',x:cape.x+(rnd()-.5)*30,y:Yb-10,vx:(rnd()-.5)*200,vy:-90-rnd()*80,l:1,va:0})}],[3.65,()=>sfx('fin_end')]);
+  [2.6,()=>sfx('fin_fist_count_cape',{x:X})],
+  [CL,()=>{const x=fbPt(c,[-8,m.ft],bt).x;shake=Math.max(shake,8);debris(x,Yb,th.dirt[0],8);sfx('fin_fist_body',{x})}],
+  [CF,()=>{const p=fbPt(c,[0,-12],bt);if(cA<1.2){shake=Math.max(shake,6);debris(p.x,Yb,th.dirt[0],6);sfx('fin_fist_body',{x:p.x});return}   /* tipped onto the wall: a thud */
+   shake=Math.max(shake,14);debris(p.x,Yb,th.dirt[0],16);ring(p.x,Yb-4,100,'#ffffff');cracks.push({x:p.x,y:Yb,l:2,big:1});sfx('fin_fist_crash',{x:p.x})}],
+  [3.3,()=>{const p=fbPt(c,[0,-12],bt);for(let i=0;i<5;i++)scPart(c,{k:'bat',x:p.x+(rnd()-.5)*40,y:p.y-4,vx:(rnd()-.5)*200,vy:-90-rnd()*80,l:1,va:0})}],[3.65,()=>sfx('fin_end')]);
  /* where the boss is: shoved by the punches, swaying, launched, falling back flat */
  const boss=t=>{bt.dx=f*shv(t);const hk=bt.hit!==undefined&&t-bt.hit<.1?Math.sin((t-bt.hit)/.1*PI):0;bt.rot=0;bt.dy=cnt?Math.sin(T*3)*2:0;bt.pv=null;
   if(t<1.2)bt.rot=hk*(bt.kd>0?.12:-.1);else if(t<tO)bt.rot=Math.sin(T*9)*.03;
   if(gol)return;
-  if(t>=tO){const u=t-tO;if(cnt){bt.dy=-340*eOut(Math.min(1,u/.35));bt.rot=-.5*Math.min(1,u/.35);return}
+  if(t>=tO){const u=t-tO;if(cnt){if(t<2.6){bt.dy=-340*eOut(Math.min(1,u/.35));bt.rot=-.5*Math.min(1,u/.35);return}
+    const gy=Yb-c.py-m.ft*c.ps,v=clamp((t-2.6)/(CL-2.6),0,1),w=clamp((t-CL)/(CF-CL),0,1);bt.m=cM;bt.pv=[-8,m.ft];bt.pic=cNb();bt.dx-=f*cS;
+    bt.dy=gy-420*(1-v*v);bt.rot=t<CL?lerp(-.5,-.08,v):-.08-(cA-.08)*w*w;return}
    if(t<2.3){bt.dy=-1400*u;bt.rot=1.2*u;return}
    bt.pv=[0,-20];const v=clamp((t-2.3)/.15,0,1),ly=-(m.ft+20)*c.ps+9*c.ps;bt.rot=-PI/2;bt.dy=ly-1100*.15*(1-v)}};
  return{d,beats,
+  rest:CF,body(){cPic(Object.assign({},bt,{a:1}))},   /* the Count lying where he fell, handed over to rm */
   /* the thrown daggers' records are cleared at once (as recall() does): the scene draws them where they were until the uppercut tears them free */
   go(){P.x=xe;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=fe;SCN.fx=(xs+X)/2;SCN.fy=Yb-50;loose=fbTake().filter(q=>q.o!==o);taken=1;P.dg=0;hero(0);boss(0)},
   /* skipped (Enter, or noScene() turned on during it): the daggers are back in hand all the same; noScene() from the start plays no scene (the old path) */
@@ -8503,12 +8539,11 @@ FIN.fists=c=>{
   tick(dt){const t=SCN.t;if(first){first=0;if(up<0)loose=loose.concat(fbTake().filter(q=>q.o!==o));else fbTake()}scTick(c,dt);hero(t);if(!gol||t<2.6)boss(t);if(!cnt&&!gol)SCN.fx=lerp(SCN.fx,(fbHp().x+X+bt.dx)/2,Math.min(1,dt*6));
    if(head){const h=head,u=t-h.t;if(u<.9){h.vy=-900;h.y+=h.vy*dt;h.x+=0}
     else if(t<2.5){h.x=lerp(X+bt.dx,fbHp().x,.45);h.y=Math.min(camY,0)-40+(t-2.3)*700}
-    else{const v=clamp((t-2.5)/.35,0,1),x0=lerp(X+bt.dx,fbHp().x,.45),r=6*c.ps,x1=fbHp().x+f*(8+r);h.x=lerp(x0,x1,eOut(v));h.y=Yb-r-(v<.4?14*Math.sin(v/.4*PI):0);h.a=-f*(h.x-x0)/r}}
-   if(cape){const u=clamp((t-cape.t)/.75,0,1);cape.y=lerp(cape.y0,Yb-1,u);cape.sw=Math.sin((t-cape.t)*TAU*1.2)*(1-u)}},
+    else{const v=clamp((t-2.5)/.35,0,1),x0=lerp(X+bt.dx,fbHp().x,.45),r=6*c.ps,x1=fbHp().x+f*(8+r);h.x=lerp(x0,x1,eOut(v));h.y=Yb-r-(v<.4?14*Math.sin(v/.4*PI):0);h.a=-f*(h.x-x0)/r}}},
   bk(){const t=SCN.t;
    if(gol&&head){const p=body;fbIn(c,Object.assign({},bt,{pv:[-13,0]}),()=>{g.globalAlpha*=bt.a;g.save();g.translate(p.cx,p.cy);g.drawImage(p.cv,p.x0-p.cx,p.y0-p.cy,p.bw,p.bh);g.restore();
      const fl=bt.dark?0:Math.abs(Math.sin(T*25));g.fillStyle=bt.dark?'#6c727a':mix('#6c727a',m.core,fl);circ(m.heart[0],m.heart[1],4.6);g.fill()})}
-   else if(!(cnt&&t>2.1))fbPic(c,bt);
+   else if(cnt&&t>=2.6)cPic(bt);else if(!(cnt&&t>2.1))fbPic(c,bt);
    /* daggers still stuck in it until the uppercut */
    for(const q of loose)fbDag(q.x,q.y,q.a||0,1.2);
    if(up<0&&nst)fbIn(c,bt,()=>{for(let i=0;i<nst;i++)fbDag(cnt?-4+i*8:-3+i*7,cnt?-12:-27,-.9+i*.5,1/c.ps*1.2)});
@@ -8518,10 +8553,7 @@ FIN.fists=c=>{
    for(const q of dag){if(t>=q.t1)continue;const u=clamp((t-q.t0)/(q.t1-q.t0),0,1);if(t<q.t0)continue;const h=fbHp(),x1=h.x+h.f*12,y1=h.y-56,ap=Yb-210,
     x=lerp(q.x0,x1,u),y=(1-u)*(1-u)*q.y0+2*u*(1-u)*(2*ap-(q.y0+y1)/2)+u*u*y1;fbDag(x,y,q.a+q.sp*(t-q.t0),1.3);if(Math.abs(u-.5)<.06){g.fillStyle='#ffffff';star4(x,y,5,T*4)}}
    if(starT>=0&&t-starT<.35){const x=X+bt.dx,y=Math.max(0,camY)+8,u=(t-starT)/.35;halo(x,y,18*(1-u),'#ffffff',1-u);g.fillStyle='#ffffff';g.globalAlpha=1-u;star4(x,y,6*(1-u*.5),T*3);g.globalAlpha=1}
-   if(head){const h=head,p=h.p,F=fbF(c);g.save();g.translate(h.x,h.y);g.rotate(h.a);g.scale(F*c.ps,c.ps);g.globalAlpha*=bt.a;g.drawImage(p.cv,p.x0-HC[0],p.y0-HC[1],p.bw,p.bh);g.restore()}
-   /* the empty cape: its bottom edge at cape.y, swinging as it falls, flattened once down */
-   if(cape){const p=cape.p,u=clamp((t-cape.t)/.75,0,1),a=1-clamp((t-3.4)/.3,0,1);if(a>0){g.save();g.translate(cape.x+cape.sw*20,cape.y);g.rotate(cape.sw*.3);g.scale(1,u>=1?lerp(1,.3,clamp((t-cape.t-.75)/.12,0,1)):1);
-    g.globalAlpha*=a;g.drawImage(p.cv,p.x0-p.cx-p.bw*0,-p.bh,p.bw,p.bh);g.restore()}}}}};
+   if(head){const h=head,p=h.p,F=fbF(c);g.save();g.translate(h.x,h.y);g.rotate(h.a);g.scale(F*c.ps,c.ps);g.globalAlpha*=bt.a;g.drawImage(p.cv,p.x0-HC[0],p.y0-HC[1],p.bw,p.bh);g.restore()}}}};
 
 /* the sounds of these three finishers (recipe format: see the comment above SFX) */
 sfxDef({
@@ -8666,7 +8698,7 @@ FIN[0]=c=>{
   [3.12,()=>{sfx('fin_end');const h=PZ;if(h)spark(P.x+h.x,P.y+h.y-44,'#ffffff',6)}]);
  return{d:3.45,beats,
   go(){P.x=ex;P.y=Ye;P.on=true;P.vy=0;P.dash=0;SCN.fx=X;SCN.fy=top+hb*.55},
-  body(){if(pcs)scPcs(c,pcs,1)},   /* the Count's remains, handed over at the end (rm) */
+  rest:3.2,body(){if(pcs)scPcs(c,pcs,1)},   /* the Count's remains, handed over at the end (rm) */
   tick(dt){scTick(c,dt);if(pcs)scPcsStep(c,pcs,dt);jolt=Math.max(0,jolt-dt)},
   bk(){
    if(pcs){scPcs(c,pcs,c.cnt?1:1-clamp((SCN.t-2.9)/.5,0,1));const u=SCN.t-ap;   /* the Count's pieces stay: they crumble after the scene (rm) */
