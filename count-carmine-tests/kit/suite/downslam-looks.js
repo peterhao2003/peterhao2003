@@ -61,10 +61,10 @@ try{
  const at=(wx,wy)=>{const r0=cv.getBoundingClientRect();return {clientX:r0.left+(wx-cam)*r0.width/800,clientY:r0.top+(wy-camY)*r0.height/450}};
  const rclick=()=>{const p=at(P.x+60,P.y-30);cv.dispatchEvent(new MouseEvent('mousedown',Object.assign({button:2,bubbles:true,cancelable:true},p)));fr();window.dispatchEvent(new MouseEvent('mouseup',Object.assign({button:2,bubbles:true},p)));fr()};
  const air=()=>{P.x=400;P.y=G-230;P.on=false;P.vy=0;P.st=P.ms};
- const vamp=()=>{setup(5);SAVE.race='vampire';stats();P.w=5;P.vamp=1;air()};
- {vamp();press('r');fr();rel('r');const k1=P.sk0;run(ACD+1);air();mouseOn();const aim=SG.aim;rclick();const m1=P.sk0,a1=P.acd;run(1.2);air();rclick();const m2=P.sk0;
+ const vamp=()=>{setup(5);SAVE.race='vampire';stats();P.w=5;air()};   /* the flag comes from the saved race (stats), not forced */
+ {vamp();const vf=P.vamp;press('r');fr();rel('r');const k1=P.sk0;run(ACD+1);air();mouseOn();const aim=SG.aim;rclick();const m1=P.sk0,a1=P.acd;run(1.2);air();rclick();const m2=P.sk0;
   run(ACD+.3);air();rclick();const m3=P.sk0;mouseOff();
-  rec('a vampire\'s rapier: R in the air starts the Count\'s jump smash',k1==='smash',{k1});
+  rec('a vampire\'s rapier: the saved race alone makes the hero a vampire, and R in the air starts the Count\'s jump smash',vf===true&&k1==='smash',{vf,k1});
   rec('a vampire\'s rapier: a right click in the air (mouse aim) starts it too, and recharges for ACD',aim&&m1==='smash'&&Math.abs(a1-ACD)<.1,{aim,m1,a1});
   rec('a vampire\'s rapier: not while it recharges, and again once it has',m2!=='smash'&&m3==='smash',{m2,m3})}
  {setup(5);air();mouseOn();rclick();const sk=P.sk0,r=P.dzr;mouseOff();rec('any other hero\'s rapier: a right click in the air is the Air Smash with the rapier\'s look',sk==='plunge'&&r===true,{sk,dzr:r})}
