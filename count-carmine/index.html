@@ -5823,7 +5823,47 @@ if(typeof document.addEventListener==='function')document.addEventListener('visi
 if(typeof addEventListener==='function')addEventListener('pageshow',()=>{kbAll=1;kbT=-9});
 const stoneTh=()=>!!(th.ar||th.castle);
 function buildCaches(){dirty=false;buildGround();decorCv=null;castleCv=null;BGC=null;CSL=[];grassCv=stoneTh()?null:mkGrass(0,WW);if(th.castle)buildCastle();else if(!th.ar)buildDecor();PL.forEach(p=>{p.cv=null;p.gv=null});stones.forEach(p=>{p.cv=null;p.gv=null})}
-function grassCap(x0,x1,r){
+/* ---------- a flooded island (water on it; the ocean paints its own floor in the oqv block) has sand in place of the grass cap and sea grass
+   in place of grass: wet sand with sea grass in clumps on the sea floor, dry sand with sparse beach grass on the ledges above the surface, sand run
+   down the ledges' rock in place of the vines, and sandy islets under the lagoon's palms. Fixed colours, so any theme that floods gets them ---------- */
+const wtSand=()=>wtY()!==null&&!oqIn();
+const SND={wet:['#e6d6a2','#c9b17c','#9a8458'],dry:['#f8efcc','#e5d29e','#c0a672'],sea:['#1d7454','#2e9466','#74c892'],dune:['#7e9c50','#a9ba62','#dcd98e']};
+/* the sand cap: the grass cap's top edge and extent, a gentler wavy lower edge, grains, ripples on the sea floor, a few pebbles and shells */
+function sandCap(x0,x1,r,dry){const c=dry?SND.dry:SND.wet,w=x1-x0;
+ g.fillStyle=lg(0,-4,0,15,c[0],c[1],c[2]);g.beginPath();g.moveTo(x0,-3);g.lineTo(x1,-3);g.lineTo(x1,9);
+ for(let xx=x1;xx>x0;xx-=16){const d=2+r()*5;g.quadraticCurveTo(xx-8,9+d,Math.max(x0,xx-16),9)}
+ g.closePath();g.fill();
+ g.fillStyle=dry?'rgba(255,255,255,.55)':'rgba(255,255,240,.4)';g.fillRect(x0,-3,w,1.6);
+ for(let i=0;i<w/3;i++){g.fillStyle=r()<.5?'rgba(110,84,40,.28)':'rgba(255,255,236,.4)';g.fillRect(x0+r()*w,-1+r()*10,1,1)}
+ if(!dry){g.strokeStyle='rgba(120,94,52,.32)';g.lineWidth=1;for(let i=0;i<w/26;i++){const x=x0+r()*w,y=1+r()*6,l=7+r()*10;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x+l/2,y-2,x+l,y);g.stroke()}}
+ for(let i=0;i<w/(dry?110:70);i++){const x=x0+8+r()*(w-16),k=r();
+  if(k<.45){g.fillStyle=r()<.5?'#8a8676':'#a8a290';g.beginPath();g.ellipse(x,-1,2+r()*2.5,1.5+r()*1.4,0,PI,TAU);g.fill()}   /* a pebble */
+  else if(k<.8){const R=2.4+r()*1.6;g.fillStyle=r()<.5?'#fbf1dc':'#f2c79a';g.beginPath();g.moveTo(x-R,1);g.arc(x,1,R,PI,TAU);g.closePath();g.fill();
+   g.strokeStyle='rgba(120,84,50,.55)';g.lineWidth=.7;g.beginPath();for(let q=-1;q<=1;q++){g.moveTo(x,1);g.lineTo(x+q*R*.5,1-R*.85)}g.stroke()}   /* a shell */
+  else{g.fillStyle='#f3e6cf';g.beginPath();g.ellipse(x,1,2.6,1.5,r()-.5,0,TAU);g.fill()}}}
+/* under a sandy ledge's rim (in place of the vines): sand run down the rock in streaks, and dry grass blades hanging over both ends */
+function sandSpill(w,r){
+ for(let i=0;i<2+w/70;i++){const x=6+r()*(w-12),l=6+r()*12,ww=2+r()*3;g.fillStyle=lg(0,8,0,9+l,hexA(SND.dry[1],.75),hexA(SND.dry[2],0));
+  g.beginPath();g.moveTo(x-ww,8);g.quadraticCurveTo(x-ww*.4,8+l*.6,x,8+l);g.quadraticCurveTo(x+ww*.4,8+l*.6,x+ww,8);g.closePath();g.fill()}
+ g.strokeStyle=SND.dune[1];g.lineWidth=1.1;g.lineCap='round';g.beginPath();
+ for(const ex of [0,w])for(let j=0;j<3;j++){const s=ex?1:-1,x=ex-s*(2+r()*10),l=6+r()*9;g.moveTo(x,7);g.quadraticCurveTo(x+s*4,8+l*.3,x+s*(3+r()*4),7+l)}
+ g.stroke();g.lineCap='butt'}
+/* the strip that sways (drawGrass): sea grass in clumps with sand between them on the sea floor; dry: a few tufts of pale beach grass */
+function sandGrass(x0,x1,dry){
+ const pair=mkCv(x1-x0,GH);
+ onto(pair[1],()=>{g.translate(-x0,GH-2);g.lineCap='round';
+  if(dry){const c=SND.dune;
+   for(let cx=Math.floor(x0/30)*30;cx<x1+30;cx+=30){const q=hsh(cx,31),x=cx+hsh(cx,32)*18,n=4+Math.floor(hsh(cx,33)*4);if(q<.25||x<x0+3||x>x1-3)continue;
+    for(let j=0;j<n;j++){const u=j/(n-1)*2-1,h=7+hsh(cx+j,34)*10*(1-Math.abs(u)*.45),dx=u*(5+hsh(cx,35)*4);
+     g.strokeStyle=c[(j+Math.floor(q*3))%3];g.lineWidth=1.2;g.beginPath();g.moveTo(x+u*1.5,1);g.quadraticCurveTo(x+dx*.35,-h*.55,x+dx,-h);g.stroke()}}}
+  else{const c=SND.sea;
+   for(let k=0;k<3;k++){g.strokeStyle=c[k];g.lineWidth=k===2?1.6:2.3;g.beginPath();
+    for(let x=Math.ceil(x0/3)*3;x<x1;x+=3){const ce=Math.floor(x/56),q=hsh(ce,41),cx=(ce+.2+q*.6)*56,hw=8+q*12;if(Math.abs(x-cx)>hw)continue;
+     const v=hsh(x,42);if(Math.floor(v*3)!==k)continue;const f=1-Math.abs(x-cx)/hw*.55,h=(9+hsh(x,43)*12)*f,sw=(v-.5)*9;
+     g.moveTo(x,1);g.bezierCurveTo(x+sw*.5,-h*.3,x-sw*.4,-h*.65,x+sw*.6,-h)}
+    g.stroke()}}});
+ return pair[0]}
+function grassCap(x0,x1,r,dry){if(wtSand())return sandCap(x0,x1,r,dry);
  g.fillStyle=lg(0,-4,0,14,th.gr[1],th.gr[0]);g.beginPath();g.moveTo(x0,-3);g.lineTo(x1,-3);g.lineTo(x1,8);
  for(let xx=x1;xx>x0;xx-=11){const d=4+r()*6;g.quadraticCurveTo(xx-5.5,8+d,Math.max(x0,xx-11),8)}
  g.closePath();g.fill();g.fillStyle=hexA(th.gr[2],.85);g.fillRect(x0,-3,x1-x0,2.5)}
@@ -5860,8 +5900,9 @@ function rockCv(w,seed,small){
   g.closePath();g.fillStyle=lg(0,0,0,hh,th.dirt[0],th.dirt[1]);g.fill();
   g.save();g.clip();rockTex(w,hh,r);g.fillStyle='rgba(0,0,0,.16)';g.fillRect(w*.62,0,w*.5,hh);g.fillStyle='rgba(255,255,255,.06)';g.fillRect(0,0,w*.2,hh);g.restore();
   if(stone)slabCap(-6,w+6);
-  else{grassCap(-6,w+6,r);
-   for(let i=0;i<2+w/90;i++){const vx=10+r()*(w-20),vl=10+r()*16;g.strokeStyle=th.gr[0];g.lineWidth=1.5;g.beginPath();g.moveTo(vx,9);g.quadraticCurveTo(vx+3,9+vl*.5,vx-2,9+vl);g.stroke();g.fillStyle=th.gr[1];circ(vx-2,9+vl,2.2);g.fill();circ(vx+2,9+vl*.5,1.9);g.fill()}}});
+  else{grassCap(-6,w+6,r,1);
+   if(wtSand())sandSpill(w,r);
+   else for(let i=0;i<2+w/90;i++){const vx=10+r()*(w-20),vl=10+r()*16;g.strokeStyle=th.gr[0];g.lineWidth=1.5;g.beginPath();g.moveTo(vx,9);g.quadraticCurveTo(vx+3,9+vl*.5,vx-2,9+vl);g.stroke();g.fillStyle=th.gr[1];circ(vx-2,9+vl,2.2);g.fill();circ(vx+2,9+vl*.5,1.9);g.fill()}}});
  return pair[0]}
 function tree(x,s,r){
  const hh=(70+r()*50)*s,tw=7*s,c=th.leaf;
@@ -5899,7 +5940,7 @@ function buildCastle(){
 
 /* ---------- animated grass: drawn once into a strip, then swayed by shearing narrow slices of it, so a frame does no path work ---------- */
 const GH=24,GSL=16;let grassCv=null;
-function mkGrass(x0,x1){
+function mkGrass(x0,x1,dry){if(wtSand())return sandGrass(x0,x1,dry);
  const pair=mkCv(x1-x0,GH);
  onto(pair[1],()=>{g.translate(-x0,GH-2);const xs=Math.ceil(x0/4)*4;g.lineCap='round';
   for(let k=0;k<3;k++){g.strokeStyle=th.gr[k];g.lineWidth=1.5;g.beginPath();
@@ -5992,7 +6033,7 @@ function drawPlat(p,small){
  if(!p.cv)p.cv=rockCv(p.w,(p.x*7+p.y*3)|0,small);
  g.globalAlpha=p.dead>0?clamp(1-p.dead/1.5,0,1):1;
  blit(p.cv,p.x-12+(p.ct>0?(rnd()-.5)*3:0),p.y-12);
- if(!stoneTh()&&!(p.dead>0)){if(!p.gv)p.gv=mkGrass(p.x-4,p.x+p.w+4);drawGrass(p.gv,p.y,p.x-4)}
+ if(!stoneTh()&&!(p.dead>0)){if(!p.gv)p.gv=mkGrass(p.x-4,p.x+p.w+4,1);drawGrass(p.gv,p.y,p.x-4)}
  if(p.warn>0){g.globalAlpha=.35+.3*Math.sin(T*30);g.fillStyle='#ff2a2a';rr(p.x-6,p.y-4,p.w+12,16,6);g.fill()}
  g.globalAlpha=1;platDeco(p)}
 function brazier(x){
@@ -10850,7 +10891,7 @@ const oqvBG0=buildGround;buildGround=function(){if(!oqvSea())return oqvBG0();
   else{for(let i=0;i<WW/64;i++){const x=r()*WW,w=22+r()*26;g.fillStyle=r()<.5?c.stone[1]:c.stone[2];g.beginPath();g.moveTo(x,-2);g.lineTo(x+w,-2);g.lineTo(x+w-2,6+r()*3);g.lineTo(x+2,7);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x+1,-2,w-2,1.6)}   /* paving slabs of the drowned hall */
    for(let i=0;i<5;i++){const x=60+r()*(WW-120);g.strokeStyle='#7fe0d0';g.lineWidth=1.6;g.globalAlpha=.8;g.beginPath();g.moveTo(x,1);g.lineTo(x,6);g.moveTo(x-3,1);g.lineTo(x-3,3.4);g.lineTo(x+3,3.4);g.lineTo(x+3,1);g.stroke();g.globalAlpha=1}}})};
 /* the grass strip becomes tufts of sea grass (drawGrass sways them as it sways grass) */
-const oqvMG0=mkGrass;mkGrass=function(x0,x1){if(!oqvSea())return oqvMG0(x0,x1);
+const oqvMG0=mkGrass;mkGrass=function(x0,x1,dry){if(!oqvSea())return oqvMG0(x0,x1,dry);
  const L=oqvLv(),c=OQVP[L],pair=mkCv(x1-x0,GH),gap=L===3?170:L===2?52:84;
  onto(pair[1],()=>{g.translate(-x0,GH-2);g.lineCap='round';
   for(let k=0;k<3;k++){g.strokeStyle=c.weed[k];g.lineWidth=2;g.beginPath();
@@ -11278,7 +11319,9 @@ function wtCol(x,s,r,c,wl,h,brk,lean){
 function wtPalm(x,s,r,wl){
  const top=wl-24*s,dir=r()<.5?-1:1;
  g.fillStyle=lg(0,top,0,2,th.dirt[0],th.dirt[1]);g.beginPath();g.moveTo(x-48*s,2);g.quadraticCurveTo(x-42*s,top+12,x-14*s,top);g.lineTo(x+16*s,top+3);g.quadraticCurveTo(x+44*s,top+14,x+50*s,2);g.closePath();g.fill();
- g.fillStyle='rgba(16,60,56,.3)';g.fillRect(x-46*s,wl,96*s,-wl);g.fillStyle=th.gr[1];g.beginPath();g.ellipse(x,top+2,28*s,6*s,0,0,TAU);g.fill();g.fillStyle=th.gr[2];g.beginPath();g.ellipse(x-6*s,top,14*s,2.4*s,0,0,TAU);g.fill();
+ const sd=wtSand();if(sd){g.save();g.clip();g.fillStyle=lg(0,top,0,wl+3,SND.dry[0],SND.dry[1],SND.wet[2]);g.fillRect(x-50*s,top-4,100*s,wl+7-top);g.fillStyle='rgba(90,70,40,.35)';g.fillRect(x-50*s,wl-3,100*s,4);g.restore()}
+ g.fillStyle='rgba(16,60,56,.3)';g.fillRect(x-46*s,wl,96*s,-wl);g.fillStyle=sd?SND.dry[1]:th.gr[1];g.beginPath();g.ellipse(x,top+2,28*s,6*s,0,0,TAU);g.fill();g.fillStyle=sd?SND.dry[0]:th.gr[2];g.beginPath();g.ellipse(x-6*s,top,14*s,2.4*s,0,0,TAU);g.fill();
+ if(sd){g.lineWidth=1.2;g.lineCap='round';for(const ox of [-20,14,24]){const bx=x+ox*s;for(let j=0;j<5;j++){const u=j/4*2-1,h=(6+hsh(ox*7+j,x)*7)*s;g.strokeStyle=SND.dune[j%3];g.beginPath();g.moveTo(bx+u*1.5,top+2);g.quadraticCurveTo(bx+u*2*s,top+2-h*.55,bx+u*5*s,top+2-h);g.stroke()}}g.lineCap='butt'}
  const tx=x+dir*26*s,ty=top-76*s;g.strokeStyle=th.trunk;g.lineWidth=6*s;g.lineCap='round';g.beginPath();g.moveTo(x,top+3);g.quadraticCurveTo(x+dir*2*s,top-42*s,tx,ty);g.stroke();
  g.strokeStyle='rgba(40,24,10,.45)';g.lineWidth=1.2;for(let j=1;j<7;j++){const u=j/7,px=lerp(x,tx,u*u)+dir*2*s*u,py=lerp(top+3,ty,u);g.beginPath();g.moveTo(px-3*s,py);g.lineTo(px+3*s,py-1.5*s);g.stroke()}
  for(let j=0;j<7;j++){const an=-PI/2+(j-3)*.52+(r()-.5)*.2,L=(36+r()*14)*s,ex=tx+Math.cos(an)*L,ey=ty+Math.sin(an)*L*.5+L*.42;
@@ -13332,7 +13375,8 @@ function drawWorld(){
  ckWall();if(th.ar){brazier(46);brazier(WW-46)}
  PL.forEach(p=>{if(!(p.dead>1.5)&&p.x+p.w>cam-40&&p.x<cam+W+40){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(p.x+p.w/2,G+3,p.w*.45,4,0,0,TAU);g.fill()}});
  if(groundCv)blit(groundCv,-24,G-14);
- if(grassCv)drawGrass(grassCv,G,0);if(wtY()!==null)wtBack();
+ /* on a flooded island the sea grass stands in front of the deep water layer, or it would not show */
+ const sd=wtSand();if(grassCv&&!sd)drawGrass(grassCv,G,0);if(wtY()!==null)wtBack();if(grassCv&&sd)drawGrass(grassCv,G,0);
  cracks.forEach(k=>{g.globalAlpha=Math.min(1,k.l);g.strokeStyle='#1c100a';g.lineWidth=k.big?4:2.6;g.lineJoin='round';const s=k.big?1.7:1;g.beginPath();
   g.moveTo(k.x,k.y);g.lineTo(k.x-22*s,k.y+7);g.lineTo(k.x-44*s,k.y+3);g.lineTo(k.x-60*s,k.y+9);g.moveTo(k.x,k.y);g.lineTo(k.x+26*s,k.y+8);g.lineTo(k.x+48*s,k.y+2);g.lineTo(k.x+66*s,k.y+8);g.moveTo(k.x,k.y);g.lineTo(k.x-6*s,k.y+12);g.moveTo(k.x-22*s,k.y+7);g.lineTo(k.x-28*s,k.y+13);g.stroke();
   if(k.big){g.fillStyle='rgba(20,10,6,.55)';g.beginPath();g.ellipse(k.x,k.y+3,34,6,0,0,TAU);g.fill()}g.globalAlpha=1});
