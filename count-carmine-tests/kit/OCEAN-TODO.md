@@ -4,14 +4,15 @@ The quest is in `count-carmine/index.html` with its frame (`oq`) and its three b
 
 ## Before `OQ_ON=1`
 
-- The look of the sea: the levels still use land scenery in sea colours (trees, the sun). They need a sea floor of their own.
-- The hero: a swim pose, a trail for the swim boost, the attack poses under water for every weapon (`oqPose`), and a dive between the levels instead of the plain placeholder.
-- The trident parts: the frame draws a plain white line over the Hydra's part pictures; a part dropped by the last head hangs in the water during the defeat scene; there is no picture of the parts in the HUD box and no scene in which the trident is put together.
-- The HUD row "Air smash" is still shown in the ocean, where there is no air attack.
-- A boss vanishes the moment its defeat scene ends, because the frame stops drawing it at the win.
-- The help sentences below go into the How to play text (`#helptx`, a section "The ocean quest").
-- Sounds: several warnings in one step ask for the same sound several times (the crab's bubbles ask five times).
-- The trident is still forgeable; the owner asked that it be won only by the quest (players who forged one keep it).
+Done since the bosses: the sea's own scenery for each level, the dives (way in, level to level, washed ashore), the beaten boss staying until the dive, the trident parts' pictures and joining scene, one warning sound per step, the swim pose, the swim boost, the hide pose and the attack poses under water for every weapon, no air-attack row in the ocean, and the forge rule (while the quest is live the forge does not offer the Trident to a player who does not own one).
+
+Still open:
+- The whole quest played once more with scenes on, on the final page (`kit/work/quest/f-quest.js` and `f-out.js` of the integrator), and the three budget robots run alone.
+- The help sentences below go into the How to play text (`#helptx`, a section "The ocean quest"), and the sentence "The trident takes 14 iron and 8 wood" and `WP[6].info` must stop speaking of forging.
+- A player on Easy or Normal cannot get a Trident at all once the quest is live (the quest is offered on Hard and God only). The owner's call.
+- The joining scene plays after the reward is given, because `ocean-hydra-scene.js` wants the level cleared when the defeat scene ends. A player who skips the defeat scene gets no joining scene.
+- The bosses have no beaten look of their own: the `oqv` block holds back their fade in the picture (`OQVHOLD`).
+- The skills keep their land poses in the water, and the dive scenes use the land poses.
 
 ## Help sentences from the builders
 

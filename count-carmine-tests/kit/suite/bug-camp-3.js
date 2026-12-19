@@ -13,7 +13,7 @@ try{
  /* bare fists (both daggers thrown) use the shield: shK() allows fists(), X throws the Throwing Shield.
     The HUD still hides the "Shield (X)" row, and the camp's shield slot says it needs a sword or spear */
  fresh();clearIsle();SAVE.wf[4]=1;SAVE.wl=[0,4];SAVE.shs.thr=1;SAVE.she='thr';P.w=4;P.dg=0;stats();
- const hudText=()=>{const txt=[];const of=g.fillText;g.fillText=function(t){txt.push(String(t));return of.apply(this,arguments)};try{hud(0)}finally{g.fillText=of}return txt};
+ const hudText=()=>{const txt=[];const of=g.fillText;g.fillText=function(t){txt.push(String(t));return of.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';hud(0)}finally{g.fillText=of}return txt};
  const t1=hudText();const inUse=shK()==='thr';
  P.shOut=null;throwShield();const thrown=!!P.shOut;
  const t2=hudText();P.shOut=null;

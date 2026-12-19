@@ -23,7 +23,7 @@ try{
  const chips0=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
  rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V I Tab 1 2 O Enter',{chips0});
  stage(5,'clear');
- const hudTx=()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{hud(0)}finally{g.fillText=f}return L};
+ const hudTx=()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';hud(0)}finally{g.fillText=f}return L};
  const h0=hudTx();rec('default HUD labels',h0.includes('Knife (Q)')&&h0.includes('Dash (C)')&&h0.includes('Air smash (R)')&&h0.some(t=>/ \(G\)$/.test(t)),{h0});
  rec('default goal line and skip label',/Tab opens the camp$/.test(goalLine())&&sgSkip()==='Enter skips'&&SNTX().includes('Press O at any time'),{g:goalLine()});
  /* every literal of the game file that names a key */
