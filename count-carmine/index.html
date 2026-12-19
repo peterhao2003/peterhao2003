@@ -5994,12 +5994,13 @@ function trHead(){if(trHP)return trHP;const p=new Path2D();
 function trEnhB(st,k,gr,bz){const sy=trSY(),a0=g.globalAlpha;
  g.save();g.translate(77,0);g.scale(1,sy);g.lineJoin='round';g.strokeStyle=TRC.t;
  /* light that follows the head's outline: a wide soft pass and a narrow bright one (the weapon is drawn over their inner half) */
- if(st>3){g.globalAlpha=a0*(st>4?.16:.1);g.lineWidth=9+6*gr;g.stroke(trHead())}g.globalAlpha=a0*(.1+.14*k);g.lineWidth=3+4.2*gr;g.stroke(trHead());g.globalAlpha=a0*(.28+.32*k);g.strokeStyle=st>2?TRC.a:TRC.t;g.lineWidth=1.4+1.3*gr;g.stroke(trHead());
- /* stage 5: the tide ring, a slow pulse round the head */
- if(bz)for(const o of TRO2){const p=(T*.55+o)%1;g.globalAlpha=a0*Math.min(1,bz*1.6)*(1-p);g.strokeStyle=o?TRC.f:TRC.a;g.lineWidth=2.2*(1-p)+.6;g.beginPath();g.ellipse(17,0,12+18*p,10+13*p,0,0,TAU);g.stroke()}
+ if(st>3){g.globalAlpha=a0*(st>4?.26:.11);g.lineWidth=7+4*gr;g.stroke(trHead())}g.globalAlpha=a0*(.1+.14*k);g.lineWidth=3+4.2*gr;g.stroke(trHead());g.globalAlpha=a0*(.28+.32*k);g.strokeStyle=st>2?TRC.a:TRC.t;g.lineWidth=1.4+1.3*gr;g.stroke(trHead());
+ /* stage 5: the tide ring, a slow pulse round the head; it widens sideways and ends at the points, never past them */
+ if(bz)for(const o of TRO2){const p=(T*.55+o)%1;g.globalAlpha=a0*Math.min(1,bz*1.6)*(1-p);g.strokeStyle=o?TRC.f:TRC.a;g.lineWidth=2.2*(1-p)+.6;g.beginPath();g.ellipse(15,0,8+8*p,10+15*p,0,0,TAU);g.stroke()}
  g.restore();g.globalAlpha=a0;halo(72,0,(5+1.5*Math.sin(T*4))*gr,TRC.t,.7*k);
- /* from stage 2 a soft light behind the head; at stage 5 it swells with the blaze */
- if(st>1)halo(94,0,(10+5*st)*(bz?1+.18*bz:1),TRC.t,(st>4?.42:st>3?.3:st>2?.2:.12)*k*(bz?.8+.4*bz:1))}
+ /* from stage 2 a soft light behind the head, in its middle: it ends at the points and never shines past them (the owner asked);
+    at stage 5 it swells a little with the blaze */
+ if(st>1)halo(80,0,Math.min(27,9+3.6*st)*(bz?1+.05*bz:1),TRC.t,(st>4?.5:st>3?.36:st>2?.24:.15)*k*(bz?.85+.3*bz:1))}
 function trEnhF(st,k,gr,mk,u,u2,al){
  const sy=trSY(),tp=TRTP;g.save();g.translate(77,0);g.scale(1,sy);g.lineJoin='round';g.lineCap='round';
  /* the edges of the tines catch the light */
@@ -6016,8 +6017,8 @@ function trEnhF(st,k,gr,mk,u,u2,al){
  g.strokeStyle=TRC.a;g.lineWidth=1.1;for(let i=0;i<Math.min(4,st);i++){const x=28+i*7;g.globalAlpha=al*k*(.55+.45*Math.sin(T*4-i*.8));g.beginPath();g.moveTo(x-2.2,.9);g.quadraticCurveTo(x-1.1,-2,x,0);g.quadraticCurveTo(x+1.1,2,x+2.2,-.9);g.stroke()}g.globalAlpha=al;
  /* stage 2: a current winds up the shaft (two from stage 4) */
  if(st>1)for(let w=0;w<(st>3?2:1);w++){g.beginPath();for(let i=0;i<=22;i++){const x=lerp(-9,66,i/22);g.lineTo(x,(1.5+.5*gr)*Math.sin(x*.2-T*7+w*PI)*(w?.7:1))}g.strokeStyle=w?TRC.f:TRC.t;g.globalAlpha=al*k*(w?.45:.6);g.lineWidth=w?.7:1;g.stroke()}g.globalAlpha=al;
- /* stage 3: bubbles leave the points (more with each stage); foam at stage 5 */
- const n=Math.round(7*mk);g.strokeStyle=TRC.f;g.lineWidth=.7;for(let i=0;i<n;i++){const t=(T*.75+hsh(i,7))%1,q=tp[i%3],r=(.8+1.1*hsh(i,9))*(1-.35*t);g.globalAlpha=al*k*(1-t);g.beginPath();g.arc(77+q[0]+2+t*(10+8*hsh(i,2)),(q[1]+(hsh(i,4)-.5)*5+(i%2?-1:1)*t*7)*sy,r,0,TAU);g.stroke()}g.globalAlpha=al;
+ /* stage 3: bubbles leave the points (more with each stage) and drift off to the sides, not out past the points */
+ const n=Math.round(7*mk);g.strokeStyle=TRC.f;g.lineWidth=.7;for(let i=0;i<n;i++){const t=(T*.75+hsh(i,7))%1,q=tp[i%3],r=(.8+1.1*hsh(i,9))*(1-.35*t);g.globalAlpha=al*k*(1-t);g.beginPath();g.arc(77+q[0]-1+t*(2.5+2.5*hsh(i,2)),(q[1]+(hsh(i,4)-.5)*5+(i%2?-1:1)*t*10)*sy,r,0,TAU);g.stroke()}g.globalAlpha=al;
  /* a star on each point, larger with each stage */
  g.fillStyle=TRC.f;for(const q of tp){const tw=.6+.4*Math.sin(T*9+q[1]);g.globalAlpha=al*k*tw;star4(77+q[0]+.6,q[1]*sy,(1.8+.45*st)*tw,T*2+q[1])}g.globalAlpha=al}
 const TRGR=12;   /* the trident is held this much nearer its middle (the owner asked, 1.6.1) */
