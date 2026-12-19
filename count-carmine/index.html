@@ -1220,7 +1220,7 @@ SAVE.tier=clamp(SAVE.tier|0,0,5);SAVE.tsel=clamp(SAVE.tsel|0,0,SAVE.tier);SAVE.d
 cleanSave();
 
 /* ---------- state ---------- */
-let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[];
+let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[],dzfx=[];
 let newPerk='',newRace='',newWeap=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
 /* ---------- qf: banners that wait their turn, floating texts that stay on screen, the safe moment after an arrival ----------
    One banner is on screen at a time (msg). A new one used to replace it at once, so long lines were gone before they could be read.
@@ -1364,7 +1364,7 @@ function stats(){
   P.th=worn('chest')?(8+4*SAVE.tl)*vh:0;P.boots=worn('boots')?vh:0;P.helm=worn('helm')?2*vh:0}
  P.mh=Math.round(hp);P.ms=Math.round(st);P.mul=mul;P.spd=sp;P.rg=regen;P.sr=sr;P.red=red;P.kd=1.1-P.sk.kni*.07;P.cdm=(R('chrono')?.7:1)*(1-.2*bn('thrift'));
  P.hp=Math.min(P.hp,P.mh);P.st=Math.min(P.st,P.ms)}
-function clearAll(){mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
+function clearAll(){dzfx=[];mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
 function init(){qfBanClr();
  SAVE.perks.forEach(k=>{if(!SAVE.pl[k])SAVE.pl[k]=1});
  P={x:180,y:G,vy:0,on:true,hp:100,st:100,f:1,act:'',sk0:'',e:0,did:0,hurt:0,blk:0,bt:0,stun:0,drop:0,lh:9,kt:0,w:0,wt:0,vyp:0,cds:[0,0,0,0,0,0,0],sp:0,hs:[],en:{},wsw:0,
@@ -4378,13 +4378,15 @@ function dzMark(o){const s=o===B?46:24*(o.sc||1),y=cy(o);g.strokeStyle='#ff2a2a'
 
 /* every air attack (R off the floor with stamina and the recharge ready) starts HERE and nowhere else. false = refused: R is then the
    ordinary heavy swing, as it is while the air attack recharges */
-function dzAir(){if(oqIn())return false;const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];
+function dzAir(){if(oqIn())return false;const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];P.dzr=0;
  if(P.w===5&&P.vamp){P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});return true}   /* the Count's jump smash */
  P.sk0=P.w===3?'skyshot':'plunge';sw2Air();P.fst=fists();   /* Air Smash, or the bow's Sky Shot */
- P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':P.w===2?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';return true}
+ P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':P.w===2?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';P.dzx0=P.x;P.dzy0=P.y;P.dzr=P.w===5&&P.sk0==='plunge'&&wtY()===null;return true}
 /* The four downslams. Each is today's Air Smash, untouched (plungeCut on the way down, plungeLand where you land, same cost and recharge),
    plus one part of its own that adds at most DZX of the smash's damage to a foe. P.dzk says which (none on flooded islands, with the
-   rapier, the trident or bare fists), P.dzs how far it is; P.sk0 stays 'plunge' all the way.
+   rapier, the trident or bare fists), P.dzs how far it is; P.sk0 stays 'plunge' all the way. A vampire's rapier does the Count's jump smash
+   instead (it always has); any other hero's rapier gets a look of its own on the plain Air Smash (P.dzr: the needle, drawn by dzDraw and dzFx),
+   looks only, no part that hits.
    ax  ONE shockwave runs along the floor to both sides        sw  a slice flies forward along the floor
    dg  both daggers are thrown down first, the palm smashes the floor, the daggers snap back (P.dg never changes: none can be lost)
    sp  the spear stays planted, you vault onto it and stamp down with both legs: a second, wider burst */
@@ -4398,16 +4400,16 @@ function dzAdd(o,fr,k){const n=P.cbn,r=hurtFoe(o,P.dzd*fr/(o.s==='stagger'?1.6:1
 function dzDive(){if(P.dzk!=='dg'||P.dzs)return;P.dzs=1;P.dzd=plungeHit().d;const n=Math.min(2,P.dg);sfx('dz_dagger_throw',{x:P.x});
  for(let i=0;i<n;i++)knives.push({dz:'dg',x:P.x+P.f*(8+i*6),y:P.y-24,vx:P.f*(60+i*150),vy:2100,a:0,d:0,dzf:DZX/n,k:'K',hit:[],tr:0,dzst:0})}
 /* right after plungeLand */
-function dzLanded(){const k=P.dzk;if(!k)return;P.dzd=plungeHit().d;P.dzx=P.x;P.dzy=P.y;
+function dzLanded(){const k=P.dzk;if(P.dzr&&P.w===5)dzfx.push({k:'rose',x:P.x,y:P.y,f:P.f,l:.6,m:.6});if(!k)return;P.dzd=plungeHit().d;P.dzx=P.x;P.dzy=P.y;
  if(k==='ax'){let xl=10,xr=WW-10;if(P.y<G-4){const p=PL.find(q=>!q.dead&&Math.abs(q.y-P.y)<3&&P.x>q.x-8&&P.x<q.x+q.w+8);if(p){xl=p.x-6;xr=p.x+p.w+6}}   /* on a ledge the wave ends at its ends */
   pw.push({dz:1,x:P.x,y:P.y,R:0,vx:0,l:DZAXL,m:DZAXL,dzl:xl,dzr:xr,d:0,hit:[]});sfx('dz_axe_wave',{x:P.x})}
  else if(k==='sp'){if(!P.on){P.dzk='';return}P.dzs=1;sfx('dz_spear_vault',{x:P.x})}   /* thrown up by a bouncy ledge: no vault, the smash ends as before */
  else if(k==='sw')P.dzs=1;
- else{P.dzs=2;sfx('dz_palm_smash',{x:P.x})}}
+ else{P.dzs=2;sfx('dz_palm_smash',{x:P.x});dzfx.push({k:'palm',x:P.x+P.f*14,y:P.y,f:P.f,l:.5,m:.5})}}
 /* after the landing, each tick: true when the move is over */
 function dzAfter(dt){const k=P.dzk,e=P.e;
- if(k==='sw'){if(P.dzs===1&&e>=DZSWT){P.dzs=2;const f=P.f,x=P.on?P.x:P.dzx;knives.push({dz:'sl',x:x+f*24,y:P.dzy-20,vx:f*DZSWV,vy:0,a:0,d:0,k:'K',hit:[],tr:0});sfx('dz_sword_slice',{x});spark(x+f*30,P.dzy-24,'#bfe4ff',8)}return e>=.32}
- if(k==='dg'){if(P.dzs===2&&e>=DZDGT){P.dzs=3;const hx=P.x+P.f*8,hy=P.y-24;for(const q of knives)if(q.dz==='dg'){streak(q.x,q.y-6,hx,hy,'#c58bff',4,.16);spark(q.x,q.y-4,'#c58bff',4)}
+ if(k==='sw'){if(P.dzs===1&&e>=DZSWT){P.dzs=2;const f=P.f,x=P.on?P.x:P.dzx;knives.push({dz:'sl',x:x+f*24,y:P.dzy-20,vx:f*DZSWV,vy:0,a:0,d:0,k:'K',hit:[],tr:0,fe:dzEnds(x,P.dzy)});sfx('dz_sword_slice',{x});spark(x+f*30,P.dzy-24,'#bfe4ff',8)}return e>=.32}
+ if(k==='dg'){if(P.dzs===2&&e>=DZDGT){P.dzs=3;const hx=P.x+P.f*8,hy=P.y-24;for(const q of knives)if(q.dz==='dg'){streak(q.x,q.y-6,hx,hy,'#c58bff',7,.22);spark(q.x,q.y-4,'#c58bff',4);dzfx.push({k:'snap',x0:q.x,y0:q.y-8,x1:hx,y1:hy,l:.24,m:.24})}
    knives=knives.filter(q=>q.dz!=='dg');sfx('dz_dagger_snap',{x:P.x});spark(hx,hy,'#c58bff',8)}return e>=.28}
  if(k==='sp'&&P.dzs){if(P.dzs===1&&(e>=DZSPT||!P.on)){P.dzs=2;dzStomp();if(!P.on)return true}return e>=DZSPT+.2}   /* the floor gave way under the vault: the stamp lands at once */
  return e>=.26}
@@ -4428,23 +4430,30 @@ function dzDrawW(w){const al=clamp(w.l/(w.m*.45),0,1);
  g.globalAlpha=1}
 /* the sword's slice and the thrown daggers live in knives[] with a dz mark (so scenes park them and a new island clears them) */
 function dzKnife(k,dt){
- if(k.dz==='sl'){k.x+=k.vx*dt;k.tr+=Math.abs(k.vx)*dt;if(rnd()<dt*50)debris(k.x,k.y+20,th.dirt[0],1);
+ if(k.dz==='sl'){k.x+=k.vx*dt;k.tr+=Math.abs(k.vx)*dt;if(rnd()<dt*50&&dzOnF(k,k.x))debris(k.x,k.y+20,th.dirt[0],1);
   for(const o of foes()){if(k.hit.includes(o)||(o.t==='wraith'&&o.phz))continue;
    if(Math.abs(o.x-k.x)<26+((o.sc||1)>1?12*(o.sc-1):0)&&Math.abs(fy(o)-k.y-20)<48){k.hit.push(o);if(dzAdd(o,DZX,'K'))spark(o.x,cy(o),'#bfe4ff',6)}}
-  return k.tr<DZSWR&&k.x>10&&k.x<WW-10}
+  if(k.tr<DZSWR&&k.x>10&&k.x<WW-10)return true;dzfx.push({k:'scar',x0:dzOnF(k,k.x-sgn(k.vx)*k.tr,1),x1:dzOnF(k,k.x,1),y:k.y+20,l:.5,m:.5});return false}
  if(P.sk0!=='plunge'||P.dzk!=='dg')return false;   /* the move ended another way: they are in the hands again */
  if(k.dzst)return true;
  const y0=k.y;k.x+=k.vx*dt;k.y+=k.vy*dt;
  for(const o of foes()){if(k.hit.includes(o)||(o.t==='wraith'&&o.phz))continue;
   if(Math.abs(o.x-k.x)<20+((o.sc||1)>1?10:0)&&cy(o)>y0-28&&cy(o)<k.y+28){k.hit.push(o);if(dzAdd(o,k.dzf,'K'))spark(k.x,cy(o),'#c58bff',5)}}
  let ly=k.y>=G?G:0;if(!ly)for(const p of PL)if(!p.dead&&k.x>p.x-4&&k.x<p.x+p.w+4&&y0<=p.y+1&&k.y>=p.y){ly=p.y;break}
- if(ly){k.y=ly;k.dzst=1;spark(k.x,ly-4,'#c58bff',5);sfx('dz_dagger_stick',{x:k.x,v:.6})}
+ if(ly){k.y=ly;k.dzst=1;dzfx.push({k:'pin',x:k.x,y:ly,l:.5,m:.5});spark(k.x,ly-4,'#c58bff',5);sfx('dz_dagger_stick',{x:k.x,v:.6})}
  return true}
+/* The owner: "make sword downslam slice more clear" and "you also forgot custom dagger downslam". The slice is a tall blade of light with a dark rim
+   (it reads on a pale sky too) that cuts a line along the floor; the thrown daggers are drawn 1.7 times as big with a long trail. Drawing only:
+   where they hit and for how much is dzKnife's, unchanged */
 function dzDrawK(k){
- if(k.dz==='sl'){const d=sgn(k.vx),al=clamp((1-k.tr/DZSWR)*4,0,1),an=d>0?0:PI;g.globalAlpha=al;halo(k.x,k.y-6,36,'#59b8ff',.7);
-  for(let n=2;n>=0;n--){g.globalAlpha=al*(n?.3:1);crescent(k.x-d*(20+n*14),k.y-8,28,an-1.15,an+1.15,n?'#59b8ff':'#bfe4ff',1.3,.5)}g.globalAlpha=1;return}
- g.save();if(k.dzst){g.translate(k.x,k.y-9);g.rotate(PI/2-sgn(k.vx)*.22)}else{g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy,k.vx));g.fillStyle='rgba(197,139,255,.45)';g.fillRect(-46,-1.5,42,3)}
- halo(4,0,11,'#c58bff',.7);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-4,-2.6);g.lineTo(14,0);g.lineTo(-4,2.6);g.closePath();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.5,2.4,9);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2);g.restore()}
+ if(k.dz==='sl'){const d=sgn(k.vx),al=clamp((1-k.tr/DZSWR)*4,0,1),an=d>0?0:PI,cx=k.x-d*22,cy=k.y-22,R=40,ys=1.15;
+  dzCut(dzOnF(k,k.x-d*k.tr,1),dzOnF(k,k.x,1),k.y+20,1);
+  g.globalAlpha=al;halo(k.x-d*6,cy,62,'#59b8ff',.9);
+  for(let n=3;n>=1;n--){g.globalAlpha=al*[0,.4,.24,.12][n];crescent(cx-d*n*17,cy,R,an-1.2,an+1.2,'#59b8ff',ys,.5)}
+  g.globalAlpha=al*.75;g.strokeStyle='#0e3460';g.lineWidth=4.5;g.lineCap='round';g.beginPath();for(let i=0;i<=16;i++){const a=lerp(an-1.18,an+1.18,i/16);g.lineTo(cx+Math.cos(a)*(R+2.5),cy+Math.sin(a)*(R+2.5)*ys)}g.stroke();
+  g.globalAlpha=al;crescent(cx,cy,R,an-1.2,an+1.2,'#bfe4ff',ys,.5);g.globalAlpha=1;return}
+ g.save();if(k.dzst){g.translate(k.x,k.y-15);g.rotate(PI/2-sgn(k.vx)*.22)}else{g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy,k.vx));g.fillStyle='rgba(197,139,255,.7)';g.fillRect(-100,-2.5,90,5);g.fillStyle='rgba(255,255,255,.75)';g.fillRect(-64,-1,54,2)}
+ g.scale(1.7,1.7);halo(4,0,13,'#c58bff',.9);g.fillStyle='#e8f0ff';g.beginPath();g.moveTo(-4,-2.6);g.lineTo(14,0);g.lineTo(-4,2.6);g.closePath();g.fill();g.fillStyle='#caa24a';g.fillRect(-6,-4.5,2.4,9);g.fillStyle='#3a2414';g.fillRect(-13,-1.6,7,3.2);g.restore()}
 /* the poses of the new downslams, given to drawP the way a scene gives a pose (one object, filled in again each frame) */
 const DZP={nb:1},DZLG=[0,0,0,0],DZHD=[0,0],DZBK=[0,0];
 function dzLegs(a,b,c,d){DZLG[0]=a;DZLG[1]=b;DZLG[2]=c;DZLG[3]=d;DZP.legs=DZLG}
@@ -4465,8 +4474,42 @@ function dzPose(){
   if(z.nw)dzHands(12,-32,-6,-24);else z.ang=lerp(-1.3,-.3,u);return z}
  if(k==='sw'){if(!P.did||e<DZSWT-.04)return null;const u=clamp((e-DZSWT+.04)/.12,0,1);z.lean=.22;dzLegs(-.7,.35,.55,.5);z.ang=lerp(1.2,-1.5,ease(u));z.off=6;return z}   /* the rising cut that sends the slice */
  return null}
+/* the ends of the floor at (x,y): the hall's, or the ledge's it stands on (found as the axe's wave finds them) */
+function dzEnds(x,y){let xl=10,xr=WW-10;if(y<G-4){const p=PL.find(q=>!q.dead&&Math.abs(q.y-y)<3&&x>q.x-8&&x<q.x+q.w+8);if(p){xl=p.x-6;xr=p.x+p.w+6}}return[xl,xr]}
+/* the slice k's floor: with c, x held to its ends; without, whether x is on it */
+function dzOnF(k,x,c){const e=k.fe;if(!e)return c?x:true;return c?clamp(x,e[0],e[1]):x>=e[0]&&x<=e[1]}
+/* the cut a sword's slice leaves along the floor at y, from x0 (faint) to x1 (bright), a = how much of it is left */
+function dzCut(x0,x1,y,a){if(!(a>0)||Math.abs(x1-x0)<2)return;const q=g.createLinearGradient(x0,0,x1,0);q.addColorStop(0,'rgba(191,228,255,0)');q.addColorStop(1,'rgba(236,248,255,1)');
+ g.globalAlpha=a*.55;g.fillStyle='#0e3460';g.fillRect(Math.min(x0,x1),y-1,Math.abs(x1-x0),2);g.globalAlpha=a;g.fillStyle=q;g.fillRect(Math.min(x0,x1),y-4,Math.abs(x1-x0),3);g.globalAlpha=1}
+/* the downslams' marks (dzfx: pushed by their moves, aged in the main loop, emptied with the island), so each shows outside the Air Smash's burst:
+   scar: the slice's cut fading; pin: a stuck dagger's light; palm: the palm on the floor, a violet ring running out along it; snap: a dagger flying
+   back to the hand; rose: the owner asked "what happened to rapier downslaom": the jump smash is still the vampire's (the Count's own), and every
+   other hero's rapier now marks its Air Smash: a needle of light out of the floor, a glint, petals and a thin ring */
+function dzFx(q){const a=q.l/q.m,u=1-a;
+ if(q.k==='scar'){dzCut(q.x0,q.x1,q.y,a);return}
+ if(q.k==='pin'){const h=50*(.6+.4*a),gr=g.createLinearGradient(0,q.y,0,q.y-h);gr.addColorStop(0,'rgba(224,200,255,.95)');gr.addColorStop(1,'rgba(197,139,255,0)');
+  g.globalAlpha=a;g.fillStyle=gr;g.fillRect(q.x-4,q.y-h,8,h);g.strokeStyle='#c58bff';g.lineWidth=2;g.beginPath();g.ellipse(q.x,q.y,8+22*u,(8+22*u)*.25,0,0,TAU);g.stroke();g.globalAlpha=1;return}
+ if(q.k==='palm'){const R=18+170*eOut(u);g.globalAlpha=a;g.strokeStyle='#c58bff';g.lineWidth=5*a+1;g.beginPath();g.ellipse(q.x,q.y-2,R,R*.2,0,0,TAU);g.stroke();
+  g.strokeStyle='#ffffff';g.lineWidth=2*a;g.beginPath();g.ellipse(q.x,q.y-2,R*.62,R*.124,0,0,TAU);g.stroke();
+  if(u<.4){const b=1-u/.4;halo(q.x,q.y-6,46,'#c58bff',b);g.globalAlpha=b;g.fillStyle='#f4ecff';g.beginPath();g.ellipse(q.x,q.y-4,9,4,0,0,TAU);g.fill();for(let i=0;i<4;i++)g.fillRect(q.x-7+i*4.4,q.y-14,2.4,9)}   /* a hand print */
+  g.globalAlpha=1;return}
+ if(q.k==='snap'){const v=eOut(clamp(u/.6,0,1)),x=lerp(q.x0,q.x1,v),y=lerp(q.y0,q.y1,v),t=Math.max(0,v-.35),xt=lerp(q.x0,q.x1,t),yt=lerp(q.y0,q.y1,t);
+  g.globalAlpha=a;g.lineCap='round';g.strokeStyle='#c58bff';g.lineWidth=7;g.beginPath();g.moveTo(xt,yt);g.lineTo(x,y);g.stroke();g.strokeStyle='#ffffff';g.lineWidth=2.5;g.beginPath();g.moveTo(xt,yt);g.lineTo(x,y);g.stroke();
+  halo(x,y,18,'#c58bff',a);g.globalAlpha=1;return}
+ if(q.k==='rose'){const sp=Math.pow(a,1.5),R=20+110*eOut(u);g.globalAlpha=sp;g.fillStyle='#ff3b5c';g.beginPath();g.moveTo(q.x-4,q.y);g.lineTo(q.x,q.y-150);g.lineTo(q.x+4,q.y);g.closePath();g.fill();
+  g.fillStyle='#ffe8ee';g.beginPath();g.moveTo(q.x-1.5,q.y);g.lineTo(q.x,q.y-120);g.lineTo(q.x+1.5,q.y);g.closePath();g.fill();
+  halo(q.x,q.y-6,40,'#ff3b5c',sp);g.globalAlpha=sp;g.fillStyle='#ffffff';star4(q.x,q.y-6,22*(.5+.5*a),u*1.2);
+  g.globalAlpha=a;g.strokeStyle='#ff5d7a';g.lineWidth=2;g.beginPath();g.ellipse(q.x,q.y-2,R,R*.2,0,0,TAU);g.stroke();
+  for(let i=0;i<10;i++){const th=-PI*(.08+.84*i/9),v=130+30*(i%3),px=q.x+Math.cos(th)*v*u,py=Math.min(q.y-2,q.y-8+Math.sin(th)*v*u+170*u*u);
+   g.save();g.translate(px,py);g.rotate(i+u*9);g.fillStyle=i%2?'#ff7a92':'#e0305a';g.beginPath();g.ellipse(0,0,4.5,2.6,0,0,TAU);g.fill();g.restore()}
+  g.globalAlpha=1}}
 /* drawn over the world: the planted spear, and the mark on the foe the flying shield is locked onto */
 function dzDraw(){
+ if(!cut&&!SCN){
+  if(P.dzr&&P.w===5&&P.sk0==='plunge'&&!P.did&&P.e>=.09){const x0=P.dzx0,y0=P.dzy0,x1=P.x+P.f*3,y1=P.y+8,q=g.createLinearGradient(x0,y0,x1,y1);   /* the rapier dives point first: a needle of light behind it */
+   q.addColorStop(0,'rgba(255,59,92,0)');q.addColorStop(1,'rgba(255,59,92,.95)');g.strokeStyle=q;g.lineCap='round';g.lineWidth=4;g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.stroke();
+   g.strokeStyle='rgba(255,236,240,.9)';g.lineWidth=1.4;g.beginPath();g.moveTo(lerp(x0,x1,.5),lerp(y0,y1,.5));g.lineTo(x1,y1);g.stroke();halo(x1,y1,16,'#ff3b5c',.9)}
+  for(const q of dzfx)dzFx(q)}
  if(P.dzk==='sp'&&P.dzs&&P.sk0==='plunge'&&P.e<DZSPT+.1&&!cut&&!SCN){const x=P.x+P.f*12,y=P.y;g.save();g.beginPath();g.rect(x-40,y-150,80,150);g.clip();
   weapon2(x,y-62,PI/2+Math.sin(P.e*50)*.06*Math.max(0,1-P.e/.2),1,0,2,(P.en&&P.en[1])|0);g.restore()}
  const s=P.shOut;if(s&&s.dz&&!s.ret&&s.tg&&foes().includes(s.tg))dzMark(s.tg)}
@@ -13489,7 +13532,7 @@ function frame(ts){
  const tc=clamp(P.x-W/2,0,Math.max(0,WW-W));   /* the camera stays on the island during the cutscene too: there are no stepping stones beyond its edges any more */
  cam+=(tc-cam)*Math.min(1,dt*8);camY+=((CUR.tall&&mode==='play'?Math.min(0,P.y-270):0)-camY)*Math.min(1,dt*6);
  for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.l-=dt;if(p.l<=0){fx.splice(i,1);continue}if(!p.nog)p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
- ghosts=ghosts.filter(o=>(o.dl-=dt)>0);bursts=bursts.filter(b=>(b.l-=dt)>0);pops=pops.filter(p=>(p.l-=dt)>0);cracks=cracks.filter(k=>(k.l-=dt)>0);rings=rings.filter(r=>(r.l-=dt)>0);bolts=bolts.filter(b=>(b.l-=dt)>0);fxStep(dt);
+ ghosts=ghosts.filter(o=>(o.dl-=dt)>0);bursts=bursts.filter(b=>(b.l-=dt)>0);pops=pops.filter(p=>(p.l-=dt)>0);cracks=cracks.filter(k=>(k.l-=dt)>0);dzfx=dzfx.filter(q=>(q.l-=dt)>0);rings=rings.filter(r=>(r.l-=dt)>0);bolts=bolts.filter(b=>(b.l-=dt)>0);fxStep(dt);
  shake*=Math.pow(.85,dt*60);flash=Math.max(0,flash-dt*1.8);hurtV=Math.max(0,hurtV-dt);fade=Math.max(0,fade-dt*1.6);
  draw();
  for(const k in D)if(D[k]>0)D[k]-=dt}
