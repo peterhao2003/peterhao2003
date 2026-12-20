@@ -989,12 +989,14 @@ addEventListener('mousedown',e=>{if(!SG.cap)return;if(!sgCapOK()){SG.cap=null;re
 /* the click (or menu) that the captured button would cause is swallowed */
 for(const v of ['click','auxclick','contextmenu','mouseup'])addEventListener(v,e=>{if(e.button===SG.swb&&sgNow()-SG.sw<500){e.preventDefault();e.stopImmediatePropagation();if(v==='mouseup')SG.sw=Math.min(SG.sw,sgNow()-400)}},true);
 /* mouse buttons in play. Wherever a click on the game is Enter (scenes, the forge, the end screens) it stays Enter and presses nothing else.
-   sgHot: a bound button that acted in the last 1.2 s is in the middle of a fight, so its next click does not skip the scene or the end screen that just began */
+   sgHot: a bound button that acted in the last 1.2 s is in the middle of a fight, so its next click does not skip the scene or the end screen that just began.
+   sgBurst: a click that comes within 1.2 s of such a click is still that burst, so it keeps the guard going: a player who goes on clicking after the
+   killing blow sees the whole finisher (before, it was cut short 1.2 s in). A click after a pause, or Enter, still skips */
 const sgMB=n=>{const a=SG.aim&&(n===0||n===2)?(n?'r':'e'):alias['mouse'+n];return SGA[a]?a:''};
-const sgHot=e=>!!e&&e.pointerType==='mouse'&&!!sgMB(e.button)&&sgNow()-SG.mt<1200;
+const sgBurst=()=>sgNow()-SG.mt<1200,sgHot=e=>!!e&&e.pointerType==='mouse'&&!!sgMB(e.button)&&sgBurst();
 function sgSound(){snSet(!SN.on);if(mode==='play'&&!menuOpen)say(SN.on?'Sound on':'Sound off',1.2)}
 cv.addEventListener('mousedown',e=>{const a=sgMB(e.button);if(!a||sgNow()-SG.tt<1000)return;if(e.button)e.preventDefault();
- if(mode!=='play'||menuOpen||FG||SCN)return;SG.mt=sgNow();SG.mh[e.button]=a;if(a==='o')sgSound();else press(a)});
+ if(mode!=='play'||menuOpen||FG||SCN){if(sgBurst())SG.mt=sgNow();return}SG.mt=sgNow();SG.mh[e.button]=a;if(a==='o')sgSound();else press(a)});
 addEventListener('mouseup',e=>{const a=SG.mh[e.button];if(a){SG.mh[e.button]='';rel(a)}if(e.button>2&&sgMB(e.button))e.preventDefault()});
 cv.addEventListener('contextmenu',e=>{if(SG.nm||SG.aim)e.preventDefault()});
 function sgDrop(){for(const b in SG.mh){const a=SG.mh[b];if(a){SG.mh[b]='';rel(a)}}}
