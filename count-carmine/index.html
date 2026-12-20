@@ -6084,9 +6084,10 @@ function mdTower(x,s){const w=16*s,h=100*s,c=mix(th.dirt[0],'#3a3e4a',.5),d=mix(
    measured), so none can pass for one: nothing glows (th.glow belongs to the braziers and the boss), nothing is in the boss's colour, no rocks
    in the golem's quarry (it throws boulders), no skulls, graves or figures in the necromancer's marsh (skull shots, zombies), no figures in the
    observatory (the archmage calls soldiers), nothing white on the duelist's bridge (white warnings), no weapons in the warlord's crater (thrown
-   axes). All of it is dark, from the arena's own stone colours; props stand at most MDH tall; the landmark stands under the high ledge,
-   clear of its rock (a ledge's rock hangs at most 51 px under its top), so nothing seems to stand on a ledge or hold one up (the willow
-   may pass behind it, as trees do, but stays 10 px under its top); and nothing stands near a brazier. Own seeds (wv*61+29,
+   axes). All of it is dark, from the arena's own stone colours; props stand at most MDH tall (they may pass behind a low ledge's rock, as on
+   the normal islands, but never show above its top); the landmark stands under the high ledge, clear of its rock (a ledge's rock hangs at
+   most 51 px under its top), so it never seems to stand on the ledge or hold it up (the willow may pass behind it, as trees do, but stays
+   10 px under its top); and nothing stands near a brazier. Own seeds (wv*61+29,
    wv*67+31), never rnd. arOn() is the switch. */
 const ARP={volcano:[['basalt',30],['char',24],['shrub',22],['rock',24]],arcane:[['sphere',20],['books',26],['colstub',30],['lectern',24]],
  quarry:[['tools',24],['beam',22],['rope',18],['barrow',18],['qfence',18]],grave:[['reeds',32],['mstump',22],['ifence',24],['roots',22]],
