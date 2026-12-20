@@ -25,6 +25,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
    r.zb=Math.max(r.zb,zones.filter(z=>z.bolt).length);if(!P.sk0&&r.end===null){r.end=t;break}}
   keys();r.acd=P.acd;r.sk0=P.sk0;return r};
  const share=()=>plungeHit().d*DZX*P.mul,cutD=()=>plungeHit().d*.5*P.mul;
+ const own=(n,f)=>{try{f()}catch(e){rec(n,0,'missing before step 3c: '+String(e&&e.message||e))}};   /* a check that calls step 3c's own functions straight: on an older build it fails alone */
 
  /* 1. the whole move, 120 px up, a foe right under the hero, one 40 px past the burst, one 130 px away */
  reset(7);const fU=foe(511),fN=foe(551),fF=foe(640);const R1=air(3,()=>{fU.x=511;fN.x=551;fF.x=640});out.data.full=R1;const t=srTip(SA.ang,SA.off);
@@ -60,12 +61,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('high above a ledge: the bolt ends on the ledge',!!R5.bolt&&R5.bolt.y===L.y,{bolt:R5.bolt})}
  /* 5b. the floor, called straight: over a pit there is none, and the bolt runs off the bottom with no burst; dropping through a ledge it
     bursts on the ground below; at a ledge's end the burst stays on the ledge */
- {reset(7,{x:WW+60});const fl=srFloor(P.x,P.y);bolts=[];blasts=[];srDiveBolt();const b=bolts.find(q=>q.hd);
-  rec('over a pit (no ground under the hero): no floor, and the bolt runs off the bottom with no burst',fl===null&&!!b&&b.y>H&&!blasts.some(q=>q.c===AUC[7][0]),{fl,b})}
- {reset(7,{y:G-170});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];P.drop=.3;bolts=[];blasts=[];srDiveBolt();const bl=blasts.filter(q=>q.c===AUC[7][0]);P.drop=0;
-  rec('dropping through a ledge (held down): the burst is on the ground below, where the hero will land',bl.length===1&&bl[0].y===G,{bl})}
- {reset(7,{y:G-170,x:604});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];bolts=[];blasts=[];srDiveBolt();const bl=blasts.filter(q=>q.c===AUC[7][0]);
-  rec('at a ledge\'s end the burst stays on the ledge (the spike is past its end)',bl.length===1&&bl[0].y===L.y&&bl[0].x<=L.x+L.w+1e-6&&604+srTip(SA.ang,SA.off)[0]>L.x+L.w,{bl})}
+ own('over a pit (no ground under the hero): no floor, and the bolt runs off the bottom with no burst',()=>{reset(7,{x:WW+60});const fl=srFloor(P.x,P.y);bolts=[];blasts=[];srDiveBolt();const b=bolts.find(q=>q.hd);
+  rec('over a pit (no ground under the hero): no floor, and the bolt runs off the bottom with no burst',fl===null&&!!b&&b.y>H&&!blasts.some(q=>q.c===AUC[7][0]),{fl,b})});
+ own('dropping through a ledge (held down): the burst is on the ground below, where the hero will land',()=>{reset(7,{y:G-170});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];P.drop=.3;bolts=[];blasts=[];try{srDiveBolt()}finally{P.drop=0}const bl=blasts.filter(q=>q.c===AUC[7][0]);
+  rec('dropping through a ledge (held down): the burst is on the ground below, where the hero will land',bl.length===1&&bl[0].y===G,{bl})});
+ own('at a ledge\'s end the burst stays on the ledge (the spike is past its end)',()=>{reset(7,{y:G-170,x:604});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];bolts=[];blasts=[];srDiveBolt();const bl=blasts.filter(q=>q.c===AUC[7][0]);
+  rec('at a ledge\'s end the burst stays on the ledge (the spike is past its end)',bl.length===1&&bl[0].y===L.y&&bl[0].x<=L.x+L.w+1e-6&&604+srTip(SA.ang,SA.off)[0]>L.x+L.w,{bl})});
  /* 6. on a flooded island: the plain Air Smash */
  const flood=f=>{const hz=CUR.haz;try{CUR.haz='flood';return f()}finally{CUR.haz=hz}};   /* a real flood (its water stands at wtLv) */
  {reset(7);let R6=flood(()=>{if(wtY()===null)throw new Error('the flood did not take');return air(2.5)});
