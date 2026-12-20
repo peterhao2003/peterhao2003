@@ -9733,8 +9733,8 @@ function srCntFin(c){
    if(t>=TL)q.rot=r1*(1-.05*Math.sin(PI*clamp((t-TL)/.22,0,1)))}};   /* its knees give, it falls and bounces once */
  const updH=t=>{if(!H0)return;
   if(t<TH){const v=clamp((t-T1)/(TH-T1),0,1);H.x=lerp(H0[0],hx0,v);H.y=lerp(H0[1],Yb-11*ps,v)-90*Math.sin(PI*v);H.a=d*3*PI*v}   /* it flies, a turn and a half */
-  else{const u=clamp((t-TH)/(HR-TH),0,1),e=eOut(u);H.x=lerp(hx0,hx1,e);H.a=d*PI*(3+e);H.y=Yb-(10.75+6*Math.abs(Math.sin(H.a)))*ps-(u<.45?12*Math.sin(PI*u/.45):0)}};
-   /* it lands on its crown, hops and rolls half a turn to rest upright on the cut */
+  else{const u=clamp((t-TH)/(HR-TH),0,1),e=eOut(u);H.x=lerp(hx0,hx1,e);H.a=d*PI*(3+e);H.y=Yb-(10.75+9*Math.abs(Math.sin(H.a)))*ps-(u<.45?12*Math.sin(PI*u/.45):0)}};
+   /* it lands on its crown, hops and rolls half a turn to rest upright on the cut (on its side it stands higher: the collar is 40 wide) */
  const bodyAt=(qq,a)=>{if(!bp)return;const M=faM(c,qq);g.save();if(qq.clip!==undefined){g.beginPath();g.rect(cam-W,qq.clip-3000,W*3,3000);g.clip()}
   g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.globalAlpha*=a;g.drawImage(bp.cv,bp.x0,bp.y0,bp.bw,bp.bh);
   if(qq.wh>0){g.globalAlpha*=Math.min(1,qq.wh);g.drawImage(faWh(bp),bp.x0,bp.y0,bp.bw,bp.bh)}g.restore()};
@@ -9762,7 +9762,7 @@ function srCntFin(c){
   [TH,()=>{debris(hx0,Yb,th.dirt[0],4);spark(hx0,Yb-6,C[2],6);sfx('fin_dag_drop',{x:hx0})}],
   [TH+.03,()=>sfx('fin_bow_land',{x:hx0,v:.7})],
   [TB,()=>{const s=stump();for(let i=0;i<4;i++)scPart(c,{k:'bat',x:s[0]+(rnd()-.5)*10,y:s[1],vx:d*(30+rnd()*120),vy:-70-rnd()*120,l:.9+rnd()*.3,va:0});sfx('fin_count_bats',{x:X,v:.45})}],
-  [TL,()=>{const x0=xb,x1=xb-hs*L;for(let i=0;i<4;i++)debris(lerp(x0,x1,i/3),Yb,th.dirt[0],5);ring(lerp(x0,x1,.5),Yb-2,70,'#ffffff');shake=Math.max(shake,12);sfx('fin_boss_fall',{x:X})}],
+  [TL,()=>{const x0=xb,x1=xb+hs*L*Math.sin(r1);for(let i=0;i<4;i++)debris(lerp(x0,x1,i/3),Yb,th.dirt[0],5);ring(lerp(x0,x1,.5),Yb-2,70,'#ffffff');shake=Math.max(shake,12);sfx('fin_boss_fall',{x:X})}],
   [TL+.3,TL+.85,u=>{const e=ease(u);scHero(xE,Yb,{f:fh,lean:lerp(.06,0,e),ang:.5,legs:LS});faAim(PZ,FL);PZ.ang=lerp(PZ.ang,-1.92,e)}],   /* then it goes up on the shoulder */
   [TL+.85,D,u=>scHero(xE,Yb,{f:fh,ang:-1.92,lean:0,legs:LS})],
   [TL+.55,()=>sfx('fin_axe_shoulder',{x:xE})],[3.6,()=>sfx('fin_end')]];
