@@ -5,13 +5,18 @@
    2. A walk for each of the 7 weapons at 60 a second: a light attack while starting to run, heavy, skill, knife or dagger or trident throw,
       shield throw, block, an air swing, an air heavy (Air Smash, downslam, Sky Shot), a double jump, a dash from standing and one while running.
    3. A hit-stop in the middle of a blend; a pose made by hand (PZ); drawing twice in a frame; drawing outside frame(); making camp (which
-      frame() plays without step()); dashes in water. */
+      frame() plays without step()); dashes in water.
+   Sections 1-3 test the smoothing alone (LGA=0). 4. The ledge moves (LGA): a push-off, a step off an edge, a drop through a ledge, a soft
+      landing. A trip over one ledge at 120 a second, and for each of the 7 weapons at 60 with attacks, double jumps, dashes and an air heavy
+      inside the moves, played with LGA=0 and LGA=1 (PSM=1 both): the same way, the moves seen and visible, exactly as before outside them,
+      no snap, their lengths, their dust; ended by a walk and by making camp; none in water. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let ts=1e6,HZ=120;const fr=()=>{ts+=1000/HZ;frame(ts)};
  const lg=()=>P.psm&&P.psm.lg?P.psm.lg.d.slice():null,an=()=>P.psm&&P.psm.an?P.psm.an.d[0]:null;
- const start=w=>{localStorage.clear();readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6])SAVE.wf[q]=1;SAVE.she='thr';SAVE.shs={thr:3};readRun(1);save();startPlay();cut=null;
+ const start=w=>{LGA=0;localStorage.clear();   /* LGA=0: sections 1-3 test the smoothing alone; section 4 turns the ledge moves on */
+  readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6])SAVE.wf[q]=1;SAVE.she='thr';SAVE.shs={thr:3};readRun(1);save();startPlay();cut=null;
   setupStage(3,{s:3,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];PL=[];fade=0;P.x=300;P.y=G;P.on=true;   /* PL=[]: flat ground, so both walks go the same way (the ledges are new each time) */
   P.vy=0;gs.ev=null;for(const k in K)K[k]=0;if(w!==undefined){P.w=w;stats();P.hp=P.mh;P.st=P.ms}
   T=100;ts=1e6;last=ts;delete P.psm};   /* the same clock in every walk (the weapon at rest sways with T; ts and last: every frame's step is the same to the last digit), and no blend left from the walk before */
@@ -19,7 +24,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* a row per frame; dr: the hero was drawn in it (psm hands out a new array each time it runs: not while the hero blinks after a hit or a slam) */
  const run=sec=>{for(let n=0;n<Math.round(sec*HZ);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an,dr=!!L&&L.d!==pd;pd=L?L.d:null;
    rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128 */
-    fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0)});if(hook)hook(ii,rows);ii++}};
+    fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0),
+    lgv:P.lg?P.lg.m:'',du:fx.reduce((a,f)=>a+(f.lgd?1:0),0),ct:cut?1:0});   /* lgv: the ledge move running (LGA), du: its dust in the air, ct: a walk holds the game */if(hook)hook(ii,rows);ii++}};
  const walk=(on,h)=>{HZ=120;PSM=on;start();rows=[];ii=0;pd=null;hook=h||null;
   run(.4);press('d');run(.5);press('w');run(.15);rel('w');run(.9);rel('d');run(.5);press('e');run(.08);rel('e');run(.6);press('w');run(.15);rel('w');run(1.0);
   for(const k in K)K[k]=0;PSM=1;hook=null;return rows};
@@ -139,6 +145,96 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   const fl=wet(0),oc=wet(1);
   rec('no stride in water: dashing on a flooded island and in the ocean keeps the swimmer\'s legs',fl.wd>5&&fl.dh===0&&oc.wd>5&&oc.dh===0,{flood:fl,ocean:oc})}
  catch(e){window.__oqOn=0;rec('no stride in water: dashing on a flooded island and in the ocean keeps the swimmer\'s legs',false,String(e&&e.stack||e))}
+ /* ---- 4. ledge moves (LGA) ---- */
+ const LM=['to','wo','dp','ls'],isL=m=>LM.includes(m);
+ const walkL=(on,w,hz,combo)=>{HZ=hz;PSM=1;start(w);LGA=on;rows=[];ii=0;pd=null;hook=null;cur='';const L=mkPlat({x:520,y:G-92,w:170});PL=[L];
+  const act=(k,h,lb)=>{if(lb)cur=lb;press(k);run(h);rel(k)},full=()=>{P.st=P.ms;P.acd=0;P.dcd=0;if(P.cds)P.cds[P.w]=0;P.kt=0;P.ktk=0},
+   until=(f,mx)=>{let n=0;while(!f()&&n<(mx||Math.round(4*hz))){run(1/hz);n++}},
+   place=(x,top,lb)=>{for(const k in K)K[k]=0;cur=lb;P.x=x;P.y=top?L.y:G;P.on=true;P.vy=0;full();run(.3)},onL=()=>P.on&&P.y<G-5,down=()=>P.on&&P.y>=G-1;
+  place(L.x-80,0,'a');press('d');run(.1);act('w',.12);until(onL);run(.2);until(()=>!P.on);until(()=>P.on);run(.3);rel('d');run(.3);   /* onto the ledge (a soft landing), off its far edge, down to the ground */
+  place(L.x+L.w+60,0,'b');press('a');until(()=>P.x<=L.x+L.w+45);act('w',.12);until(onL);run(.1);rel('a');run(.4);act('s',.05);until(down);run(.4);   /* back onto it from the right; a drop through it with S */
+  place(300,0,'c');act('w',.1);until(()=>P.vy>=0);act('w',.08);until(()=>P.on);run(.3);   /* a jump in place, a double jump at its top */
+  if(combo){
+   place(300,0,'d');act('w',.06);act('e',.05);until(()=>P.on);run(.4);   /* a light attack inside a push-off */
+   place(300,0,'e');act('w',.06);act('w',.05);until(()=>P.on);run(.4);   /* a double jump inside a push-off */
+   place(L.x+30,1,'f');press('d');until(()=>P.x>L.x+L.w-12);act('e',.05);until(down);rel('d');run(.4);   /* walking off the edge in an attack */
+   place(L.x+L.w-40,1,'g');press('d');run(.05);full();act('c',.05);until(down);rel('d');run(.4);   /* a dash off the edge */
+   place(L.x+60,1,'h');act('s',.05);run(.05);full();act('r',.05);until(()=>down()&&!P.sk0&&!P.act);run(.5);   /* an air heavy inside a drop */
+   place(L.x+60,1,'i');act('s',.05);run(.04);full();act('c',.05);until(down);run(.4);   /* an air dash inside a drop */
+   place(L.x-80,0,'j');press('d');run(.1);act('w',.12);until(onL);full();act('e',.05);rel('d');run(.5);   /* an attack inside a soft landing */
+   place(L.x-80,0,'k');press('d');run(.1);act('w',.12);until(onL);act('w',.1);rel('d');until(()=>P.on);run(.4)}   /* a jump inside a soft landing */
+  for(const k in K)K[k]=0;LGA=1;return rows};
+ /* off and on frame by frame. Tainted: a frame in a move, PSMT (+1.5 frames) after one, or in a blend begun in such a stretch (its pose was
+    shaped by the move); everywhere else the legs must be exactly as before. Speed: between two drawn frames in a row in the tainted stretches */
+ const cmpL=(a,b,hz)=>{const bw=PSMT+1.5/hz;let taint=-1e9,pv=null,path=null,lgOff=null,exact=null,anBad=null,nEx=0,nT=0,spd=0,spdAt='';const vis={},seenM=new Set();
+  for(let i=0;i<b.length;i++){const o=a[i],n=b[i];
+   if(!path&&(!o||o.x!==n.x||o.y!==n.y||o.dr!==n.dr||(o.fl&64)!==(n.fl&64)))path={i,off:o,on:n};
+   if(!lgOff&&o&&(o.lgv||isL(o.lm)||o.du))lgOff={i,off:o};
+   if(!o||!n.dr||!o.dr)continue;const p=pv;pv=n;seenM.add(n.lm);
+   if(!anBad&&Math.abs(o.an-n.an)>1e-9)anBad={i,off:o,on:n};
+   if(isL(n.lm)){taint=Math.max(taint,n.c+bw);vis[n.lm]=Math.max(vis[n.lm]||0,dmax(o.lg,n.lg))}else if(p&&n.lm!==p.lm&&n.c<taint)taint=Math.max(taint,n.c+bw);
+   if(!(n.c<taint)){nEx++;if(!exact&&dmax(o.lg,n.lg)>1e-9)exact={i,off:o,on:n}}
+   else{nT++;if(p&&p.i===n.i-1&&n.lm!=='pz'&&p.lm!=='pz'){const v=dmax(p.lg,n.lg)*hz;if(v>spd){spd=v;spdAt=p.lm+'>'+n.lm+' @'+n.i+' '+n.cur}}}}
+  for(const k in vis)vis[k]=+vis[k].toFixed(2);return{path,lgOff,exact,anBad,nEx,nT,spd:+spd.toFixed(1),spdAt,vis,seen:[...seenM]}};
+ /* how many frames in a row a move runs from its start, in one part of the walk */
+ const runLen=(rows,lb,m)=>{let n=0,st=false;for(const r of rows){if(r.cur!==lb)continue;if(r.lm===m){st=true;n++}else if(st)break}return n};
+ {const off=walkL(0,0,120,0),on=walkL(1,0,120,0),R=cmpL(off,on,120);out.data.ledge120={nEx:R.nEx,nT:R.nT,spd:R.spd,spdAt:R.spdAt,vis:R.vis,seen:R.seen};
+  rec('ledge trip at 120 a second: with LGA=1 the hero pushes off (to), steps off the edge (wo), drops through the ledge (dp) and lands softly (ls); with LGA=0 none of it, and no move is even started',LM.every(m=>R.seen.includes(m))&&!R.lgOff,{seen:R.seen,lgOff:R.lgOff});
+  rec('ledge trip at 120 a second: the hero goes the same way with and without (only the drawing changes), and the weapon is exactly as before in every frame',!R.path&&!R.anBad,{path:R.path,anBad:R.anBad});
+  rec('ledge trip at 120 a second: each move changes the legs visibly (0.3 rad or more), and outside the moves and their blends the legs are exactly as before',LM.every(m=>R.vis[m]>=.3)&&!R.exact&&R.nEx>300,{vis:R.vis,exact:R.exact,nEx:R.nEx});
+  rec('ledge trip at 120 a second: in and around the moves the legs never move faster than 25 radians a second',R.spd<=25&&R.nT>50,{spd:R.spd,at:R.spdAt,nT:R.nT});
+  const len={to:runLen(on,'c','to'),ls:runLen(on,'a','ls'),wo:runLen(on,'a','wo'),dp:runLen(on,'b','dp')};out.data.ledgeLen=len;
+  rec('each move lasts its time (LGT) when nothing cuts it short: push-off 0.16 s, soft landing 0.18 s, step off 0.2 s, drop 0.22 s',LM.every(m=>Math.abs(len[m]-LGT[m]*120)<=1),{len,want:Object.fromEntries(LM.map(m=>[m,LGT[m]*120]))});
+  const fi=on.findIndex(r=>r.cur==='c'&&r.lm==='to'),li=on.findIndex(r=>r.cur==='a'&&r.lm==='ls'),dTo=fi>0?on[fi].du-on[fi-1].du:-1,dLs=li>0?on[li].du-on[li-1].du:-1;
+  rec('a push-off raises 5 puffs of dust and a soft landing 4; with LGA=0 none',dTo===5&&dLs===4&&off.every(r=>!r.du),{dTo,dLs,offDust:off.some(r=>r.du)})}
+ {const W={};let path=null,exact=null,anBad=null,lgOff=null,nEx=0,spd=0,spdAt='',seen=new Set();
+  const miss=[];for(let w=0;w<7;w++){const a=walkL(0,w,60,1),b=walkL(1,w,60,1),R=cmpL(a,b,60);W[WN[w]]={spd:R.spd,at:R.spdAt,vis:R.vis};R.seen.forEach(m=>seen.add(m));nEx+=R.nEx;LM.forEach(m=>{if(!R.seen.includes(m))miss.push(WN[w]+':'+m)});
+   {const AIR=['plunge','smash','skyshot'],seg=lb=>b.filter(r=>r.cur===lb),any=(lb,f)=>seg(lb).some(f),lmAt=(lb,m)=>seg(lb).findIndex(r=>r.lm===m);   /* each weapon really made each part of its walk */
+    const did={a:any('a',r=>r.lm==='ls')&&any('a',r=>r.lm==='wo'),b:any('b',r=>r.lm==='dp'),c:any('c',r=>r.lm==='to')&&any('c',r=>r.fl&32),d:any('d',r=>r.lm==='to')&&any('d',r=>r.act==='L'),
+     e:any('e',r=>r.lm==='to')&&any('e',r=>r.fl&32),f:any('f',r=>r.act==='L')&&any('f',r=>!(r.fl&64)),g:any('g',r=>r.fl&2)&&any('g',r=>!(r.fl&64)),h:any('h',r=>r.lm==='dp')&&any('h',r=>AIR.includes(r.sk0)),
+     i:any('i',r=>r.lm==='dp')&&any('i',r=>r.fl&2),j:any('j',r=>r.lm==='ls')&&any('j',r=>r.act==='L'),k:lmAt('k','ls')>=0&&seg('k').some((r,x)=>x>lmAt('k','ls')&&r.lm==='to')};
+    for(const k in did)if(!did[k])miss.push(WN[w]+':'+k)}
+   if(R.spd>spd){spd=R.spd;spdAt=WN[w]+': '+R.spdAt}
+   for(const [k,v] of [['path',R.path],['exact',R.exact],['anBad',R.anBad],['lgOff',R.lgOff]])if(v){const z={w:WN[w],at:v};if(k==='path'&&!path)path=z;if(k==='exact'&&!exact)exact=z;if(k==='anBad'&&!anBad)anBad=z;if(k==='lgOff'&&!lgOff)lgOff=z}}
+  out.data.ledgeW=W;
+  rec('every weapon, with attacks, double jumps, dashes and an air heavy inside the moves: all four moves seen with each weapon (LGA=1) and each part of the walk really made (the attack, the somersault, the dash, the air heavy), none started with LGA=0',!miss.length&&!lgOff,{miss,seen:[...seen],lgOff});
+  rec('every weapon: the hero goes the same way with and without, and the weapon is exactly as before in every frame',!path&&!anBad,{path,anBad});
+  rec('every weapon: outside the moves and their blends the legs are exactly as before',!exact&&nEx>2000,exact||{nEx});
+  rec('every weapon: in and around the moves the legs never move faster than 30 radians a second (into or out of an attack, a somersault, a dash or an air heavy too)',spd<=30,{spd,at:spdAt,W})}
+ /* a walk ends a move (step() clears it: upP, which counts it down, does not run in a walk), and none is started in one */
+ {HZ=60;PSM=1;start(0);LGA=1;rows=[];ii=0;pd=null;hook=null;cur='walk';press('w');run(.05);rel('w');const had=P.lg?P.lg.m:'';
+  startCut('leave');const c0=ii;run(.05);const gone=P.lg===null;run(1.5);const inCut=rows.slice(c0).filter(r=>r.ct);
+  rec('a push-off is ended by the walk off the island, and no ledge move runs or is drawn during the walk',had==='to'&&gone&&inCut.length>30&&inCut.every(r=>!r.lgv&&!isL(r.lm)),{had,gone,n:inCut.length,bad:inCut.find(r=>r.lgv||isL(r.lm))});
+  cut=null;LGA=1}
+ /* a walk's hop ends in a short landing bend (P.lt=.1 in upCut, which counts it down): it used to stay bent all the way to the exit */
+ {HZ=60;PSM=1;start(0);LGA=1;rows=[];ii=0;pd=null;hook=null;cur='hop';const L=mkPlat({x:520,y:G-92,w:170});PL=[L];P.x=L.x+L.w-30;P.y=L.y;P.on=true;P.vy=0;run(.3);
+  startCut('leave');const c0=ii;let n=0;while(cut&&n<600){run(1/60);n++}const wk=rows.slice(c0).filter(r=>r.ct),cr=wk.filter(r=>r.lm==='cr').length,ran=wk.filter(r=>r.lm==='run').length,hop=wk.some(r=>r.lm==='air');
+  rec('a walk off the island that hops down from a ledge bends the legs on landing for 0.1 s, then runs (the bend no longer stays for the rest of the walk)',hop&&cr>=3&&cr<=8&&ran>60,{hop,cr,ran,n:wk.length});cut=null;LGA=1}
+ /* making camp ends a move too (camp is played without step()); camp is drawn exactly as before, and so is the hero after it */
+ {const campL=(on,kind)=>{HZ=60;PSM=1;start(0);LGA=on;rows=[];ii=0;pd=null;hook=null;cur='camp';const L=mkPlat({x:520,y:G-92,w:170});PL=[L];
+   P.x=L.x-80;press('d');run(.1);press('w');run(.12);rel('w');let n=0;while(!(P.on&&P.y<G-5)&&n<240){run(1/60);n++}
+   const had=P.lg?P.lg.m:'';window.__noCamp=0;try{openMenu()}finally{window.__noCamp=1}const c0=ii,camped=campBusy();run(1.3);const c1=ii;closeMenu();const gone=P.lg===null;run(.6);LGA=1;return{rows,c0,c1,had,camped,gone}};
+  let bad=null,n=0,ok=true;const info={};
+  for(const kind of ['ls']){const A=campL(0,kind),B=campL(1,kind);info[kind]={had:B.had,camped:A.camped&&B.camped,gone:B.gone};if(B.had!==kind||!A.camped||!B.camped||!B.gone)ok=false;
+   for(let i=A.c0;i<A.rows.length;i++){const o=A.rows[i],q=B.rows[i];if(!o||!q||!o.dr||!q.dr)continue;n++;if(!bad&&(dmax(o.lg,q.lg)>1e-9||Math.abs(o.an-q.an)>1e-9||isL(q.lm)))bad={kind,i,off:o,on:q}}}
+  rec('making camp in a soft landing ends it: camp, the open menu and the hero after it are drawn exactly as with LGA=0',ok&&!bad&&n>100,bad||{ok,n,info})}
+ /* the menu opened in the air is a plain pause (camp needs the ground): the push-off holds still while it is open, and goes on after */
+ {HZ=60;PSM=1;start(0);LGA=1;rows=[];ii=0;pd=null;hook=null;cur='pause';press('w');run(2/60);rel('w');const t0=P.lg?P.lg.t:-1;
+  window.__noCamp=0;try{openMenu()}finally{window.__noCamp=1}const camped=campBusy(),c0=ii;run(.5);const held=rows.slice(c0).filter(r=>r.dr),t1=P.lg?P.lg.t:-1;closeMenu();const c1=ii;run(.6);LGA=1;
+  const still=held.length>20&&held.every(r=>r.lm==='to'&&dmax(r.lg,held[0].lg)<1e-12),after=rows.slice(c1),nTo=after.filter(r=>r.lm==='to').length,left=Math.round(t1*60);
+  rec('a menu opened in a push-off (a plain pause: no camp in the air) holds the move still, and it ends on time after',!camped&&still&&t1===t0&&Math.abs(nTo-left)<=1&&after.some(r=>r.lm==='air'),{camped,still,n:held.length,t0,t1,nTo,left})}
+ /* none in water: jumps, a walk off a ledge into a flood, strokes and dashes; and in the ocean */
+ try{const wetL=ocean=>{HZ=60;PSM=1;window.__oqOn=ocean?1:0;start(0);LGA=1;
+    if(ocean){setupStage(OQ_AT-1,oqDef(1));cut=null;P.x=400;P.y=G-100;P.on=false;P.vy=0;gs.oqB.st.cd=1e9;OQPV.T=-1}
+    else{setupStage(5,{s:5,kind:'normal',goal:'clear',th:'lagoon',name:'T',haz:'flood',chest:false,forge:false});cut=null;gs.ev=null;enemies=[];const y=wtY();PL=[mkPlat({x:300,y:(y===null?G:y)-40,w:150})];P.x=330;P.y=PL[0].y;P.on=true;P.vy=0}
+    rows=[];ii=0;pd=null;cur='wet';hook=ocean?()=>{if(gs.oqB)gs.oqB.st.cd=1e9}:null;
+    run(.3);if(!ocean){press('d');run(1.2);rel('d');run(.6)}
+    for(let k=0;k<3;k++){press('w');run(.1);rel('w');run(.5);P.dcd=0;P.st=P.ms;press('c');run(.05);rel('c');run(.4)}
+    hook=null;window.__oqOn=0;LGA=1;const wd=rows.filter(r=>r.dr&&(r.fl&128));return{wd:wd.length,lg:wd.filter(r=>isL(r.lm)).length,dry:rows.filter(r=>!(r.fl&128)&&isL(r.lm)).length}};
+  const fl=wetL(0),oc=wetL(1);out.data.wetL={flood:fl,ocean:oc};
+  rec('no ledge move in water: jumping, walking off a ledge into a flood, strokes and dashes, and in the ocean',fl.wd>30&&fl.lg===0&&oc.wd>30&&oc.lg===0,{flood:fl,ocean:oc})}
+ catch(e){window.__oqOn=0;LGA=1;rec('no ledge move in water: jumping, walking off a ledge into a flood, strokes and dashes, and in the ocean',false,String(e&&e.stack||e))}
+ rec('LGA is on, and the moves last 0.16, 0.2, 0.22 and 0.18 s',LGA===1&&LGT.to===.16&&LGT.wo===.2&&LGT.dp===.22&&LGT.ls===.18,{LGA,LGT});
  /* the switch */
  rec('PSM, PSMT, PSMD, FRD and PSC exist; PSMT is 0.09 s; outside drawing the flags are down',typeof PSM==='number'&&PSMT===.09&&PSMD===0&&FRD===0&&typeof PSC==='number',{PSM,PSMT,PSMD,FRD,PSC:typeof PSC});
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
