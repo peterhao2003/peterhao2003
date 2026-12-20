@@ -5950,12 +5950,12 @@ function mkGrass(x0,x1,dry){if(wtSand())return sandGrass(x0,x1,dry);
     g.fillStyle=['#ffd24a','#ff7aa8','#ffffff','#b08aff'][Math.floor(r*400)%4];circ(x,fy0,2.4);g.fill();g.fillStyle='#fff6c0';circ(x,fy0,.9);g.fill()}}});
  return pair[0]}
 /* the swaying itself is redone 30 times a second into a small picture per strip; the frames in between copy that picture */
-function drawGrass(c,y,ox){
+function drawGrass(c,y,ox,ln){
  const v0=Math.max(0,cam-40-ox),v1=Math.min(c.lw,cam+W+40-ox);if(v1<=v0)return;
  let a=c.an;if(!a){const p=mkCv(Math.min(c.lw,W+96)+GSL+8,GH);a=c.an={c:p[0],x:p[1],t:-9,r0:0,w:0}}
  if(T-a.t>=1/30||T<a.t||v0<a.r0||v1>a.r0+a.w){a.t=T;const r0=Math.floor(Math.max(0,cam-48-ox)/GSL)*GSL,r1=Math.min(c.lw,cam+W+48-ox),x=a.x;a.r0=r0;a.w=r1-r0;
   x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,a.c.width,a.c.height);
-  for(let r=r0;r<r1;r+=GSL){const w=Math.min(GSL,c.lw-r),sh=Math.sin(T*1.8+(ox+r)*.03)*.17;x.setTransform(S,0,-sh*S,S,sh*(GH-2)*S,0);x.drawImage(c,Math.round(r*S),0,Math.round(w*S),c.height,r-r0+4,0,w,c.lh)}}
+  for(let r=r0;r<r1;r+=GSL){const w=Math.min(GSL,c.lw-r),sh=Math.sin(T*1.8+(ox+r)*.03)*.17+(ln||0);x.setTransform(S,0,-sh*S,S,sh*(GH-2)*S,0);x.drawImage(c,Math.round(r*S),0,Math.round(w*S),c.height,r-r0+4,0,w,c.lh)}}
  g.drawImage(a.c,0,0,Math.round((a.w+8)*S),a.c.height,ox+a.r0-4,y-(GH-2),a.w+8,a.c.lh)}
 
 /* ---------- backgrounds ---------- */
@@ -5979,10 +5979,11 @@ function buildBg(){
    g.fillStyle=th.orb;circ(ox,oy,R);g.fill();
    if(th.moon||th.big){g.fillStyle='rgba(0,0,0,.08)';g.beginPath();el(ox-R*.3,oy-R*.2,R*.22,R*.22);el(ox+R*.25,oy+R*.3,R*.15,R*.15);el(ox+R*.1,oy-R*.45,R*.1,R*.1);g.fill()}}
   ridgeU(th.mt[0],268,70,1.3,mix(th.mt[0],th.sky[2],.6),u0,u1);
-  ridgeU(th.mt[1],300,52,4.1,mix(th.mt[1],th.sky[2],.45),u0,u1)});
+  ridgeU(th.mt[1],300,52,4.1,mix(th.mt[1],th.sky[2],.45),u0,u1);
+  if(ckIsle())ckFar(u0,u1)});
  {const pair=mkCv(96,48);onto(pair[1],()=>cloud(46,24,1,th.cl,mix(th.cl,th.sky[0],.35)));b.cloud=pair[0]}
  if(th.ar){const pair=mkCv(W,G-230);onto(pair[1],()=>{g.fillStyle=lg(0,0,0,G-230,hexA(th.glow,0),hexA(th.glow,.36));g.fillRect(0,0,W,G-230)});b.haze=pair[0]}
- else for(let n=0;n<2;n++)b['h'+n]=strip(n?.5:.32,n?312:272,n?H-312:92,0,(u0,u1)=>{g.fillStyle=lg(0,290,0,410,th.hill[n],mix(th.hill[n],'#000000',.28));g.beginPath();g.moveTo(u0,H);
+ else if(!ckIsle())for(let n=0;n<2;n++)b['h'+n]=strip(n?.5:.32,n?312:272,n?H-312:92,0,(u0,u1)=>{g.fillStyle=lg(0,290,0,410,th.hill[n],mix(th.hill[n],'#000000',.28));g.beginPath();g.moveTo(u0,H);
    for(let u=u0;u<=u1+16;u+=16)g.lineTo(u,(n?338:308)+Math.sin((u+n*160)*.011+n*2)*(n?16:26)+Math.sin(u*.031)*6);g.lineTo(u1+16,H);g.closePath();g.fill()})}
 function clouds(){const c=BGC.cloud;g.globalAlpha=th.ar?.45:.92;
  for(let k=0;k<7;k++){const par=.1+hsh(k,6)*.25,s=.6+hsh(k,7)*.9,x=(((k*230+T*(5+k*2)-cam*par)%1100)+1100)%1100-150;g.drawImage(c,x-46*s,36+hsh(k,8)*170-24*s,c.lw*s,c.lh*s)}g.globalAlpha=1}
@@ -6024,16 +6025,18 @@ function drawBg(){
  blitStrip(BGC.far);
  if(th.stars)for(let i=0;i<16;i++){g.fillStyle='rgba(255,255,255,'+(.25+.6*Math.abs(Math.sin(T*1.5+i*2.4))).toFixed(2)+')';g.fillRect(hsh(i,11)*W,hsh(i,12)*240,2,2)}
  if(th.ar)ruins();else isles();
- clouds();
- if(th.ar)blit(BGC.haze,0,250);else{blitStrip(BGC.h0);blitStrip(BGC.h1)}}
+ clouds();if(ckIsle())ckBirds();
+ if(th.ar)blit(BGC.haze,0,250);else if(BGC.h0){blitStrip(BGC.h0);blitStrip(BGC.h1)}}
 
 /* ---------- world props ---------- */
 function drawPlat(p,small){
  if(p.dead>1.5||p.x+p.w<cam-40||p.x>cam+W+40)return;
- if(!p.cv)p.cv=rockCv(p.w,(p.x*7+p.y*3)|0,small);
+ const ck=!small&&ckIsle();   /* on a climb island: the mountain's own stone (the ck block) */
+ if(!p.cv)p.cv=ck?ckLedge(p):rockCv(p.w,(p.x*7+p.y*3)|0,small);
  g.globalAlpha=p.dead>0?clamp(1-p.dead/1.5,0,1):1;
- blit(p.cv,p.x-12+(p.ct>0?(rnd()-.5)*3:0),p.y-12);
- if(!stoneTh()&&!(p.dead>0)){if(!p.gv)p.gv=mkGrass(p.x-4,p.x+p.w+4,1);drawGrass(p.gv,p.y,p.x-4)}
+ const pc=p.cv;blit(pc,(pc.dx===undefined?p.x-12:pc.dx)+(p.ct>0?(rnd()-.5)*3:0),pc.dy===undefined?p.y-12:pc.dy);
+ if(!stoneTh()&&!(p.dead>0)){if(!p.gv)p.gv=ck?ckTuft(p):mkGrass(p.x-4,p.x+p.w+4,1);drawGrass(p.gv,p.y,p.x-4,ck?ckLean():0)}
+ if(ck)ckLedgeWx(p);
  if(p.warn>0){g.globalAlpha=.35+.3*Math.sin(T*30);g.fillStyle='#ff2a2a';rr(p.x-6,p.y-4,p.w+12,16,6);g.fill()}
  g.globalAlpha=1;platDeco(p)}
 function brazier(x){
@@ -9483,6 +9486,7 @@ function ckBreak(r,loud){r.gone=1;debris(r.x,r.y,'#8a7a68',5);for(let i=0;i<5;i+
 const CKBOLT=1.6;   /* on a climb island the lightning hazard waits this much longer between strikes */
 function ckUp(dt){
  const c=gs.ck;if(!c||CUR.goal!=='climb')return false;
+ ckWxLook(c,dt);   /* the squalls' marks on the ledges (drawing only) */
  if(c.dead>0||c.lie>0||c.man>0){   /* lying after a fall, waiting for the restart, or pulling up onto a ledge: no control */
   if(c.dead>0&&!P.on){land(P,dt,false);return true}   /* the body falls to the ledge or the ground below */
   if(c.lie>0){c.lie-=dt;if(!c.big)P.x=clamp(P.x+P.f*130*dt,30,WW-30)}
@@ -9588,7 +9592,7 @@ function ckPose(){
  return null}
 /* the rock face: one tile painted once and copied down the island, cut off at the rim (ckRim) */
 let ckCv=null;   /* the picture of the rock face (kept outside gs so that the old one can give its memory back) */
-function ckTile(){if(ckCv){kbFree(ckCv.a);ckCv=null}const A=mkCv(WW,300,1),b0=mix(th.dirt[1],th.mt[1],.42),hi=mix(b0,'#ffffff',.16),lo=mix(b0,'#000000',.3),dk=mix(b0,'#000000',.5);
+function ckTile(){if(ckCv){kbFree(ckCv.a);ckCv=null}const A=mkCv(WW,300,1),{b0,hi,lo,dk}=ckStone();
  const R=(i,k)=>hsh(i,k+7.3);
  const face=h=>{g.fillStyle=b0;g.fillRect(0,0,WW,h);
   /* slabs: big soft facets, then cracks, then small holds with a lit top and a shadow under them */
@@ -9605,12 +9609,199 @@ function ckWall(){
  if(!ckCv||ckCv.k!==groundCv||ckCv.s!==S||ckCv.th!==th||ckCv.a.width<2)ckTile();
  const top=c.top,y0=Math.max(top,camY-4),y1=Math.min(G,camY+H+4);if(y1<=y0)return;
   /* the rim's points, once per island: ckRim, a little ragged where it drops beside the summit ledge (the rag only goes down, never above ckRim) */
-  if(!c.rim){c.rim=[];for(let x=0;x<=WW;x+=20){const d=ckRim(x)-top;c.rim.push([x,top+d+(d>.5?Math.min(d/CKSH,1)*(1.5+5*hsh(x,4.1)):0)])}}
+  ckRimPts();
   g.save();g.beginPath();g.moveTo(0,y1);for(const q of c.rim)g.lineTo(q[0],Math.max(q[1],y0));g.lineTo(WW,y1);g.closePath();g.clip();
   for(let y=G-300*Math.ceil((G-y0)/300);y<y1;y+=300)blit(ckCv.a,0,y);
   g.restore();
   /* the rim's edge: a shadow under it and a lit line on it */
   if(top<camY+H+10&&top+60>camY){g.save();g.lineJoin='round';g.lineCap='round';for(const [dy,col,a,lw] of [[5,ckCv.dk,.4,3],[1.2,ckCv.hi,.95,2.4]]){g.beginPath();c.rim.forEach((q,i)=>i?g.lineTo(q[0],q[1]+dy):g.moveTo(q[0],q[1]+dy));g.strokeStyle=col;g.globalAlpha=a;g.lineWidth=lw;g.stroke()}g.restore()}}
+/* ---------- the mountain's look: its ledges, its top and the weather on both (prefix ck) ----------
+   The rest ledges are slabs of the face's own stone (ckStone: the colours ckTile paints the face with) jutting from the face: a lit top, a
+   chipped front lip, a shallow underside running back into the face and the shadow the slab casts on it. No dirt and no grass cap (the owner:
+   "where is the dirt comming from so remove it and use full rocks or other things"). What lies or grows on them is the island's weather as its
+   particles show it (ckWxK): moss and small flowers (pollen), moss and fallen leaves (leaves), moss and glowing mushrooms (fireflies), wet
+   stone with puddles (rain), a snow cap with icicles (snow).
+   The climb's squalls show on the ledges while they blow and for a while after: ckWxLook eases the marks in step (wet, ice, gu with its
+   direction gd) and ckLedgeWx draws them from those numbers and the moment only: rain wets the stone (darker, a wet shine, drops falling from
+   the lip), an icy squall frosts it and grows icicles, a gust bends the tufts (drawGrass's lean) and blows bits off the tops.
+   The summit (the last ledge) is the top of the face itself: the rock's lit edge with turf, snow or wet turf on it, stones through the turf,
+   a cairn under the beacon's fire basket (runProps) and a pennant in the wind (ckFlag). Beside the summit only a thin band of the same weather
+   hugs the rim, at most CKCAP above or under it: the mountain still ends at the rim (the owner: "make it so that the moutain just end right
+   there"), and nothing stands beside the summit. Behind it, a sea of clouds with far peaks (ckFar, in the far sky strip) and two soaring birds
+   (ckBirds), seen only from up there. Drawing only: the ledges, the rim and every climb rule are as before */
+const CKCAP=6;
+function ckIsle(){return CUR.goal==='climb'}
+function ckStone(){const b0=mix(th.dirt[1],th.mt[1],.42);return{b0,hi:mix(b0,'#ffffff',.16),lo:mix(b0,'#000000',.3),dk:mix(b0,'#000000',.5)}}
+function ckWxK(){const a=th.amb;return a==='snow'?'snow':a==='rain'?'wet':a==='leaves'?'leaf':a==='fireflies'?'glow':'moss'}
+/* the squalls' marks, eased in step (ckUp): wet after rain, ice after an icy squall, gu while a gust blows (gd: its direction) */
+function ckWxLook(c,dt){const w=c.wx,on=w&&w.ph==='on'?w.k:'';
+ c.wet=clamp((c.wet||0)+(on==='rain'?dt/1.4:-dt/7),0,1);c.ice=clamp((c.ice||0)+(on==='ice'?dt/1.8:-dt/11),0,1);
+ c.gu=clamp((c.gu||0)+(on==='gust'?dt/.5:-dt/.8),0,1);if(on==='gust')c.gd=w.dir}
+function ckLean(){const c=gs.ck;return c?(c.gu||0)*(c.gd||1)*.5:0}
+/* the rim's points (once per island), and its height at any x */
+function ckRimPts(){const c=gs.ck,top=c.top;if(!c.rim){c.rim=[];for(let x=0;x<=WW;x+=20){const d=ckRim(x)-top;c.rim.push([x,top+d+(d>.5?Math.min(d/CKSH,1)*(1.5+5*hsh(x,4.1)):0)])}}return c.rim}
+function ckRimY(x){const q=ckRimPts(),i=clamp(Math.floor(x/20),0,q.length-2),u=clamp((x-q[i][0])/20,0,1);return lerp(q[i][1],q[i+1][1],u)}
+/* a ledge's picture (drawPlat): the summit has its own */
+function ckLedge(p){return gs.top&&gs.ck&&p.y===gs.top.y?ckSummit(p):ckSlab(p.w,(p.x*7+p.y*3)|0)}
+/* a rest ledge: 12 px of margin left and above, as rockCv, so drawPlat places it the same way; .lip: how low its front lip reaches */
+function ckSlab(w,seed){
+ const pair=mkCv(w+24,80),st=ckStone(),k=ckWxK(),wt=k==='wet';
+ onto(pair[1],()=>{g.translate(12,12);const r=RNG(seed|0);
+  const b=wt?mix(st.b0,'#141c2c',.25):st.b0,tp=mix(b,'#ffffff',wt?.36:.46),fr=mix(b,'#ffffff',wt?.17:.23),un=mix(b,'#000000',.2),ln=mix(b,'#000000',.45);
+  const lip=12+r()*3,dep=lip+12+r()*9;pair[0].lip=lip;
+  /* the shadow the slab casts on the face under it */
+  g.fillStyle=lg(0,lip-2,0,dep+28,'rgba(0,0,0,.5)','rgba(0,0,0,0)');g.beginPath();g.moveTo(0,lip-2);g.lineTo(w,lip-2);g.lineTo(w*.92,dep+28);g.lineTo(w*.08,dep+28);g.closePath();g.fill();
+  /* the underside: shallow facets running back into the face */
+  const n=Math.max(3,Math.round(w/30)),pts=[];
+  for(let i=0;i<=n;i++){const u=i/n,e=i===0||i===n;pts.push([w*u+(e?0:(r()-.5)*9),e?lip+1:lip+(dep-lip)*(.5+.5*Math.sin(PI*u))*(.7+r()*.5)])}
+  g.fillStyle=lg(0,lip,0,dep,un,mix(un,st.dk,.5));g.beginPath();g.moveTo(2,lip);pts.forEach(q=>g.lineTo(q[0],q[1]));g.lineTo(w-2,lip);g.closePath();g.fill();
+  g.strokeStyle=hexA(ln,.55);g.lineWidth=1;g.beginPath();for(let i=1;i<n;i++){g.moveTo(pts[i][0],pts[i][1]);g.lineTo(pts[i][0]+(r()-.5)*10,lip+1)}g.stroke();
+  /* the front lip: chamfered ends, a chipped lower edge, two strata and a few cracks */
+  const lp=[[w+3,1],[w+2,lip-3],[w-2,lip+1]];for(let x=w-6;x>6;x-=8+r()*9)lp.push([x,lip+(r()-.35)*2.6]);lp.push([2,lip+1],[-2,lip-3],[-3,1]);
+  g.fillStyle=lg(0,1,0,lip+1,fr,mix(fr,'#000000',.2));g.beginPath();g.moveTo(-3,1);lp.forEach(q=>g.lineTo(q[0],q[1]));g.closePath();g.fill();
+  g.strokeStyle=hexA(st.dk,.85);g.lineWidth=1.3;g.lineJoin='round';g.beginPath();lp.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+  g.strokeStyle=hexA(ln,.42);g.lineWidth=1;g.beginPath();
+  for(let j=1;j<=2;j++){const y=1+j*(lip-1)/3+(r()-.5);g.moveTo(-1,y);for(let x=12;x<=w;x+=12)g.lineTo(x,y+(r()-.5)*1.4)}
+  for(let i=0;i<w/38;i++){const x=8+r()*(w-16);g.moveTo(x,1.5);g.lineTo(x+(r()-.5)*4,4+r()*(lip-5))}
+  g.stroke();
+  /* the top, seen a little from above: a lit band with a bright front edge, grit on it */
+  const bk=[[-1.5,-2]];for(let x=5;x<w-3;x+=9+r()*9)bk.push([x,-2.2-r()*1.3]);bk.push([w+1.5,-2]);
+  g.fillStyle=tp;g.beginPath();g.moveTo(-3,1.5);bk.forEach(q=>g.lineTo(q[0],q[1]));g.lineTo(w+3,1.5);g.closePath();g.fill();
+  g.strokeStyle=hexA(st.dk,.6);g.lineWidth=1;g.beginPath();g.moveTo(-3,1.5);bk.forEach(q=>g.lineTo(q[0],q[1]-.5));g.lineTo(w+3,1.5);g.stroke();
+  g.fillStyle=hexA(mix(tp,'#ffffff',.6),.9);g.fillRect(-2,.6,w+4,1.6);
+  for(let i=0;i<w/16;i++){g.fillStyle=r()<.5?hexA(ln,.35):'rgba(255,255,255,.18)';g.fillRect(r()*w,-1.5+r()*2.5,1+r()*2,1)}
+  ckDress(k,w,lip,r)});
+ return pair[0]}
+/* what the island's weather leaves on a ledge's top */
+function ckDress(k,w,lip,r){
+ if(k==='snow'){   /* a snow cap, rounded over the lip, snow in the cracks, icicles under the lip */
+  g.fillStyle=lg(0,-8,0,6,'#ffffff','#e4eef8','#c8d8ea');g.beginPath();g.moveTo(-4,2.5);g.lineTo(-4,-4);
+  for(let x=-4;x<w+4;x+=7)g.quadraticCurveTo(x+3.5,-7-r()*2.5,Math.min(x+7,w+4),-4);
+  g.lineTo(w+4,2.5);for(let x=w+4;x>-4;x-=6)g.quadraticCurveTo(x-3,5+r()*3,Math.max(x-6,-4),2.5);g.closePath();g.fill();
+  g.fillStyle='rgba(255,255,255,.9)';for(let i=0;i<w/14;i++)g.fillRect(r()*w,4+r()*(lip-4),1.4,1.4);
+  g.fillStyle='rgba(225,242,255,.92)';for(let i=0;i<2+w/40;i++){const x=6+r()*(w-12),l=4+r()*7;g.beginPath();g.moveTo(x-1.8,lip-.5);g.lineTo(x+1.8,lip-.5);g.lineTo(x+.2,lip+l);g.closePath();g.fill()}
+  return}
+ /* moss in cushions along the top, hanging over the lip here and there */
+ const mc=k==='wet'?[mix(th.gr[0],'#000000',.3),mix(th.gr[0],'#000000',.08),th.gr[1]]:[mix(th.gr[0],'#000000',.1),th.gr[1],th.gr[2]];
+ for(let x=-2;x<w;){const len=8+r()*22;
+  if(r()<(k==='wet'?.4:.5)){
+   g.fillStyle=mc[0];g.beginPath();for(let q=x;q<Math.min(x+len,w);q+=4)el(q+2,-1,3+r()*2,2+r());g.fill();
+   if(r()<.5){g.beginPath();for(let q=x+2;q<Math.min(x+len,w)-2;q+=5){const l=2+r()*4;el(q,2+l*.5,1.6,l*.5)}g.fill()}
+   g.fillStyle=mc[1];g.beginPath();for(let q=x;q<Math.min(x+len,w);q+=5)el(q+2,-2,2+r()*1.5,1.2+r()*.6);g.fill();
+   g.fillStyle=hexA(mc[2],.8);for(let q=x;q<Math.min(x+len,w);q+=6)g.fillRect(q+1+r()*2,-3.2,1.2,1)}
+  x+=len+6+r()*14}
+ if(k==='moss'&&th.fl)for(let i=0;i<1+w/50;i++){const x=6+r()*(w-12);g.fillStyle=['#ffd24a','#ff7aa8','#ffffff','#b08aff'][Math.floor(r()*4)];circ(x,-2.6,1.4);g.fill();g.fillStyle='#fff6c0';circ(x,-2.6,.5);g.fill()}
+ if(k==='leaf')for(let i=0;i<3+w/22;i++){const x=r()*w,y=-2+r()*3.5;g.fillStyle=th.leaf[Math.floor(r()*3)];g.beginPath();g.ellipse(x,y,2.8,1.3,r()*PI,0,TAU);g.fill()}
+ if(k==='glow')for(let i=0;i<1+w/60;i++)ckShroom(8+r()*(w-16),-1,2.5+r()*2);
+ if(k==='wet'){for(let i=0;i<1+w/70;i++){const x=10+r()*(w-20),pw=6+r()*10;g.fillStyle=hexA(mix(th.sky[2],'#ffffff',.25),.55);g.beginPath();g.ellipse(x,-.6,pw,1.1,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x-pw*.4,-1.2,pw*.5,.6)}
+  for(let i=0;i<w/18;i++){g.fillStyle='rgba(8,14,26,.22)';g.fillRect(r()*w,2,1.2+r(),lip-3)}}}
+/* a small mushroom with a glowing cap, standing at x,y */
+function ckShroom(x,y,h){g.fillStyle=radg(x,y-h,0,7,'rgba(160,255,220,.45)','rgba(160,255,220,0)');g.fillRect(x-7,y-h-7,14,14);
+ g.fillStyle='#e8e0d0';g.fillRect(x-.5,y-h,1,h);g.fillStyle='#9fffe0';g.beginPath();g.ellipse(x,y-h,2.4,1.4,0,PI,TAU);g.fill()}
+/* the summit: one picture the width of the island from 64 above the summit to 64 under it (.dx, .dy: where drawPlat puts it) */
+function ckSummit(p){
+ const top=p.y,X0=-12,Y0=top-64,pair=mkCv(WW+24,128),st=ckStone(),k=ckWxK(),bx=gs.top.x+40,x0=p.x-6,x1=p.x+p.w+6;
+ pair[0].dx=X0;pair[0].dy=Y0;
+ onto(pair[1],()=>{g.translate(-X0,-Y0);const r=RNG(977+(p.x|0)+(top|0));
+  ckRimBand(k,r);
+  /* the rock's lit edge under the summit, with a shadow under its chipped front where the face goes on */
+  g.fillStyle=lg(0,top-2,0,top+9,mix(st.b0,'#ffffff',.3),mix(st.b0,'#ffffff',.08));g.beginPath();g.moveTo(x0-4,top+2);g.lineTo(x0,top-2);g.lineTo(x1,top-2);g.lineTo(x1+4,top+2);
+  for(let x=x1;x>x0;x-=7+r()*8)g.lineTo(x,top+7+r()*3);g.closePath();g.fill();
+  g.fillStyle=lg(0,top+7,0,top+16,'rgba(0,0,0,.28)','rgba(0,0,0,0)');g.fillRect(x0,top+7,x1-x0,9);
+  if(k==='snow'){   /* deep snow, drifted against the cairn and at both ends */
+   g.fillStyle=lg(0,top-10,0,top+7,'#ffffff','#e2ecf6','#c6d6e8');g.beginPath();g.moveTo(x0-6,top+3);g.lineTo(x0-6,top-4);
+   for(let x=x0-6;x<x1+6;x+=8)g.quadraticCurveTo(x+4,top-8-r()*3,Math.min(x+8,x1+6),top-5);
+   g.lineTo(x1+6,top+3);for(let x=x1+6;x>x0-6;x-=7)g.quadraticCurveTo(x-3.5,top+7+r()*3,Math.max(x-7,x0-6),top+3);g.closePath();g.fill();
+   g.fillStyle='#f6faff';g.beginPath();el(bx,top-4,19,6);el(x0+12,top-4,13,4.5);el(x1-12,top-4,12,4);g.fill();
+   g.fillStyle='rgba(255,255,255,.95)';for(let i=0;i<(x1-x0)/9;i++)g.fillRect(x0+r()*(x1-x0),top-7+r()*6,1.2,1.2)}
+  else{   /* turf, stones through it, and what the weather adds */
+   const gc=k==='wet'?[mix(th.gr[0],'#000000',.3),mix(th.gr[1],'#000000',.25),th.gr[1]]:th.gr;
+   g.fillStyle=lg(0,top-4,0,top+7,gc[1],gc[0]);g.beginPath();g.moveTo(x0,top-3);g.lineTo(x1,top-3);g.lineTo(x1,top+3);
+   for(let x=x1;x>x0;x-=9)g.quadraticCurveTo(x-4.5,top+4+r()*4,Math.max(x0,x-9),top+3);g.closePath();g.fill();
+   g.fillStyle=hexA(gc[2],.85);g.fillRect(x0,top-3,x1-x0,2);
+   for(let i=0;i<5+(x1-x0)/40;i++){const x=x0+6+r()*(x1-x0-12),rw=2.5+r()*3.5,y=top+3+r()*2;g.fillStyle=mix(st.b0,'#ffffff',.2+r()*.15);g.beginPath();g.ellipse(x,y,rw,rw*.6,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.25)';g.fillRect(x-rw*.5,y-rw*.45,rw*.6,.8)}
+   if(k==='moss')for(let i=0;i<4+(x1-x0)/30;i++){const x=x0+8+r()*(x1-x0-16),y=top-3+r()*2;
+    if(r()<.45){g.fillStyle='#ffffff';for(let j=0;j<5;j++){const a=j/5*TAU;circ(x+Math.cos(a)*1.6,y+Math.sin(a)*1.6,1.1);g.fill()}g.fillStyle='#ffd24a';circ(x,y,.8);g.fill()}   /* edelweiss */
+    else if(th.fl){g.fillStyle=['#ffd24a','#ff7aa8','#b08aff'][Math.floor(r()*3)];circ(x,y,1.3);g.fill()}}
+   if(k==='leaf')for(let i=0;i<8+(x1-x0)/14;i++){const x=x0+r()*(x1-x0),y=top-3+r()*4;g.fillStyle=th.leaf[Math.floor(r()*3)];g.beginPath();g.ellipse(x,y,2.8,1.3,r()*PI,0,TAU);g.fill()}
+   if(k==='glow')for(const u of [.08,.36,.93])ckShroom(x0+(x1-x0)*u+(r()-.5)*6,top-2,3+r()*2);
+   if(k==='wet')for(let i=0;i<3;i++){const x=x0+20+r()*(x1-x0-40),pw=7+r()*9;g.fillStyle=hexA(mix(th.sky[2],'#ffffff',.25),.55);g.beginPath();g.ellipse(x,top-1.4,pw,1.2,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.5)';g.fillRect(x-pw*.4,-2+top,pw*.5,.6)}}
+  /* a boulder at each end of the summit */
+  for(const [x,s] of [[x0+12,1],[x1-14,.8]]){g.fillStyle=lg(0,top-11*s,0,top,mix(st.b0,'#ffffff',.3),mix(st.b0,'#000000',.15));g.beginPath();g.moveTo(x-9*s,top);g.lineTo(x-7*s,top-6*s);g.lineTo(x-2*s,top-10*s);g.lineTo(x+5*s,top-9*s);g.lineTo(x+9*s,top-3*s);g.lineTo(x+9*s,top);g.closePath();g.fill();
+   g.strokeStyle=hexA(st.dk,.6);g.lineWidth=1;g.stroke();g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.moveTo(x-6*s,top-6*s);g.lineTo(x-2*s,top-9*s);g.lineTo(x+1*s,top-5*s);g.closePath();g.fill();
+   if(k==='snow'){g.fillStyle='#f6faff';g.beginPath();g.ellipse(x,top-9*s,7*s,2.4*s,0,0,TAU);g.fill()}}
+  ckCairn(bx,top,st,k,r)});
+ return pair[0]}
+/* the weather's band along the rim beside the summit: never more than CKCAP above or under the rim, and nothing standing on it */
+function ckRimBand(k,r){
+ if(k==='snow'){
+  const up=x=>ckRimY(x)-2.2-1.6*(.5+.5*Math.sin(x*.11+1.3))*(.6+.4*Math.sin(x*.031)),dn=x=>ckRimY(x)+3+1.8*(.5+.5*Math.sin(x*.17+2.1));
+  g.fillStyle=lg(0,gs.top.y-4,0,gs.top.y+40,'#ffffff','#dce8f4');g.beginPath();for(let x=0;x<=WW;x+=4)x?g.lineTo(x,up(x)):g.moveTo(x,up(x));for(let x=WW;x>=0;x-=4)g.lineTo(x,dn(x));g.closePath();g.fill();
+  g.strokeStyle='rgba(70,100,140,.28)';g.lineWidth=1.2;g.beginPath();for(let x=0;x<=WW;x+=4)x?g.lineTo(x,dn(x)+.3):g.moveTo(x,dn(x)+.3);g.stroke();return}
+ if(k==='wet'){g.fillStyle='rgba(10,18,32,.24)';g.beginPath();for(let x=0;x<=WW;x+=4)x?g.lineTo(x,ckRimY(x)+.5):g.moveTo(x,ckRimY(x)+.5);for(let x=WW;x>=0;x-=4)g.lineTo(x,ckRimY(x)+4);g.closePath();g.fill();
+  g.strokeStyle='rgba(225,238,255,.5)';g.lineWidth=1;g.beginPath();for(let x=0;x<=WW;x+=4)x?g.lineTo(x,ckRimY(x)-.2):g.moveTo(x,ckRimY(x)-.2);g.stroke()}
+ /* moss and lichen in patches, with a few short tufts */
+ const st=ckStone(),m=k==='wet'?[mix(th.gr[0],'#000000',.3),mix(th.gr[0],'#000000',.1)]:[mix(th.gr[0],st.b0,.3),mix(th.gr[1],st.b0,.2)];
+ for(let x=4;x<WW;x+=10){if(hsh(Math.floor(x/30),7.7)<.45)continue;const y=ckRimY(x)+.8,rw=3+hsh(x,7.8)*3,rh=1.4+hsh(x,7.9);
+  g.fillStyle=m[0];g.beginPath();g.ellipse(x,y,rw,rh,0,0,TAU);g.fill();g.fillStyle=m[1];g.beginPath();g.ellipse(x-1,y-.5,rw*.6,rh*.6,0,0,TAU);g.fill()}
+ g.strokeStyle=k==='wet'?m[1]:th.gr[1];g.lineWidth=1.1;g.lineCap='round';g.beginPath();
+ for(let x=24;x<WW;x+=46){if(hsh(x,8.1)<.5)continue;const y=ckRimY(x)+.5;for(let j=-1;j<=1;j++){g.moveTo(x+j*1.6,y);g.lineTo(x+j*2.6,y-3-hsh(x+j,8.2)*2)}}
+ g.stroke();g.lineCap='butt';
+ if(k==='leaf')for(let x=30;x<WW;x+=70){g.fillStyle=th.leaf[Math.floor(hsh(x,8.3)*3)];g.beginPath();g.ellipse(x+hsh(x,8.4)*30,ckRimY(x)+1,2.6,1.2,hsh(x,8.5)*PI,0,TAU);g.fill()}}
+/* the cairn the beacon's fire basket stands on (runProps draws the basket at 38..50 above the summit) */
+function ckCairn(x,y,st,k,r){const ws=[26,22,18,15,12],hs=[9,8,8,7,6];let yy=y+1;
+ for(let i=0;i<5;i++){const w=ws[i],h=hs[i],cx=x+(r()-.5)*3,cy=yy-h/2;yy-=h;
+  g.fillStyle=lg(0,cy-h/2,0,cy+h/2,mix(st.b0,'#ffffff',.36),mix(st.b0,'#000000',.1));g.beginPath();g.ellipse(cx,cy,w/2,h/2+.6,0,0,TAU);g.fill();
+  g.strokeStyle=hexA(st.dk,.85);g.lineWidth=1;g.stroke();
+  g.fillStyle='rgba(255,255,255,.22)';g.beginPath();g.ellipse(cx-w*.12,cy-h*.22,w*.28,h*.18,0,0,TAU);g.fill();
+  if(k==='snow'){g.fillStyle='#f4f9ff';g.beginPath();g.ellipse(cx,cy-h*.36,w*.32,h*.15,0,0,TAU);g.fill()}
+  else if(k!=='wet'&&r()<.5){g.fillStyle=hexA(th.gr[1],.8);g.beginPath();g.ellipse(cx+w*.2,cy+h*.2,w*.12,h*.16,0,0,TAU);g.fill()}}}
+/* the tufts that sway on a ledge (drawPlat draws them with drawGrass): a few on a rest ledge, a turf of them on the summit, frosted stalks on snow */
+function ckTuft(p){
+ const k=ckWxK(),sm=!!(gs.top&&p.y===gs.top.y),x0=p.x-4,x1=p.x+p.w+4,pair=mkCv(x1-x0,GH);
+ onto(pair[1],()=>{g.translate(-x0,GH-2);g.lineCap='round';
+  const cell=sm?18:34,skip=k==='snow'?.72:sm?.12:.45,c=k==='snow'?['#b8c8d6','#dce8f2','#ffffff']:k==='wet'?[mix(th.gr[0],'#000000',.2),th.gr[0],th.gr[1]]:th.gr,sd=p.y*.37;
+  for(let cx=Math.floor(x0/cell)*cell;cx<x1+cell;cx+=cell){const q=hsh(cx+sd,91),x=cx+hsh(cx+sd,92)*cell*.7;if(q<skip||x<x0+4||x>x1-4)continue;
+   const n=3+Math.floor(hsh(cx+sd,93)*4);
+   for(let j=0;j<n;j++){const u=j/(n-1)*2-1,h=(k==='snow'?5:6)+hsh(cx+j+sd,94)*(sm?9:7)*(1-Math.abs(u)*.4),dx=u*(3+hsh(cx+sd,95)*3);
+    g.strokeStyle=c[(j+Math.floor(q*3))%3];g.lineWidth=k==='snow'?1:1.3;g.beginPath();g.moveTo(x+u*1.2,1);g.quadraticCurveTo(x+dx*.3,-h*.55,x+dx,-h);g.stroke()}}});
+ return pair[0]}
+/* the squalls on a rest ledge, drawn from the marks and the moment only (two draws of one moment are the same picture) */
+function ckLedgeWx(p){const c=gs.ck;if(!c||p.dead||(gs.top&&p.y===gs.top.y)||p.y<camY-30||p.y>camY+H+60)return;
+ const k=ckWxK(),wet=Math.max(c.wet||0,k==='wet'?.5:0),ice=c.ice||0,gu=c.gu||0,lip=p.cv&&p.cv.lip||11,x0=p.x,w=p.w,y=p.y;
+ if(wet>.01){g.fillStyle='rgba(16,24,42,'+(.3*wet).toFixed(3)+')';g.fillRect(x0+1,y-2,w-2,lip+1);
+  g.fillStyle='rgba(225,238,255,'+(.8*wet).toFixed(3)+')';g.fillRect(x0+3,y+.6,w-6,1.3);g.fillStyle='rgba(225,238,255,'+(.3*wet).toFixed(3)+')';g.fillRect(x0+4,y+lip*.55,w-8,1);
+  const n=2+Math.round(w/26*wet);g.fillStyle='rgba(205,228,255,'+(.95*Math.min(1,wet*1.6)).toFixed(3)+')';
+  for(let i=0;i<n;i++){const dx=6+hsh(x0+i*13,61)*(w-12),ph=(T*(.9+hsh(i,62)*.5)+hsh(x0+i,63))%1;
+   if(ph<.3){const s=ph/.3;g.beginPath();g.ellipse(x0+dx,y+lip+.5+s*1.6,1.3+s*.5,1.2+s*1.2,0,0,TAU);g.fill()}   /* a drop gathering under the lip */
+   else{const s=(ph-.3)/.7;g.globalAlpha=1-s;g.fillRect(x0+dx-.8,y+lip+3+s*s*44,1.6,4);g.globalAlpha=1}}}
+ if(ice>.01){g.fillStyle='rgba(236,248,255,'+(.62*ice).toFixed(3)+')';g.fillRect(x0,y-3,w,3.4);
+  g.fillStyle='rgba(222,242,255,'+(.9*Math.min(1,ice*1.8)).toFixed(3)+')';const m=2+Math.floor(w/24);
+  for(let j=0;j<m;j++){const dx=5+hsh(x0+j*7,71)*(w-10),l=(3+hsh(x0+j,72)*10)*ice;g.beginPath();g.moveTo(x0+dx-1.7,y+lip-1);g.lineTo(x0+dx+1.7,y+lip-1);g.lineTo(x0+dx+.2,y+lip-1+l);g.closePath();g.fill()}}
+ if(gu>.01){const d=c.gd||1;g.fillStyle=k==='snow'?'#ffffff':k==='leaf'?th.leaf[1]:k==='wet'?'#9fb4c8':mix(th.gr[2],'#e8dcc0',.4);
+  for(let i=0;i<8;i++){const u=(T*1.7+hsh(x0+i,81))%1;g.globalAlpha=gu*(1-u);g.fillRect(x0+4+hsh(x0+i*3,82)*(w-8)+d*u*96,y-3-u*16+Math.sin(u*10+i)*3,3,1.7)}g.globalAlpha=1}}
+/* the pennant on the summit: it streams the way a gust blows, and flutters faster */
+function ckFlag(){const t=gs.top,c=gs.ck;if(!t)return;
+ const x=t.x-90,y=t.y,gu=c?c.gu||0:0,d=c&&gu>.05?c.gd||1:1,L=24,A=1.6+gu*3,sp=5+gu*10,yt=y-64,wv=s=>Math.sin(T*sp-s*4.2)*A*s;
+ g.strokeStyle='#3a2a1c';g.lineWidth=2;g.beginPath();g.moveTo(x,y+1);g.lineTo(x,y-66);g.stroke();g.fillStyle='#caa24a';circ(x,y-67,2.2);g.fill();
+ g.fillStyle='#c8143a';g.strokeStyle='#4a0a18';g.lineWidth=1;g.beginPath();g.moveTo(x,yt);
+ for(let i=1;i<=6;i++){const s=i/6;g.lineTo(x+d*s*L,yt+wv(s)+s*6)}
+ for(let i=5;i>=0;i--){const s=i/6;g.lineTo(x+d*s*L,yt+12-s*6+wv(s))}
+ g.closePath();g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(d>0?x:x-3,yt,3,12)}
+/* behind the summit, in the far sky strip (screen units): far peaks standing out of a sea of clouds */
+function ckFar(u0,u1){
+ for(let i=0;i<3;i++){const cx=u0+(u1-u0)*(.18+i*.31)+hsh(i,51)*40,hw=90+hsh(i,52)*70,ty=150+hsh(i,53)*50,by=300,f=.45+i*.1;
+  g.fillStyle=mix(th.mt[1],th.sky[2],f);g.beginPath();g.moveTo(cx-hw,by);g.lineTo(cx-hw*.45,ty+(by-ty)*.45);g.lineTo(cx-hw*.12,ty+8);g.lineTo(cx,ty);g.lineTo(cx+hw*.18,ty+14);g.lineTo(cx+hw*.5,ty+(by-ty)*.5);g.lineTo(cx+hw,by);g.closePath();g.fill();
+  g.fillStyle='rgba(0,0,0,.1)';g.beginPath();g.moveTo(cx,ty);g.lineTo(cx+hw*.18,ty+14);g.lineTo(cx+hw*.5,ty+(by-ty)*.5);g.lineTo(cx+hw,by);g.lineTo(cx+hw*.1,by);g.closePath();g.fill();
+  g.fillStyle=mix('#ffffff',th.sky[2],.3);g.beginPath();g.moveTo(cx-hw*.12-6,ty+20);g.lineTo(cx-hw*.12,ty+8);g.lineTo(cx,ty);g.lineTo(cx+hw*.18,ty+14);g.lineTo(cx+hw*.24,ty+26);g.lineTo(cx+hw*.1,ty+20);g.lineTo(cx+2,ty+28);g.lineTo(cx-hw*.06,ty+22);g.closePath();g.fill()}
+ for(const [y,a,c] of [[256,13,mix(th.cl,th.sky[0],.3)],[248,9,mix(th.cl,th.sky[2],.25)]]){g.fillStyle=c;g.beginPath();g.moveTo(u0,H);
+  for(let u=u0;u<=u1+24;u+=24){const v=u+a*31;g.quadraticCurveTo(u+12,y-a*(.6+.4*Math.sin(v*.07))-6,u+24,y+Math.sin(v*.023)*4)}
+  g.lineTo(u1+24,H);g.closePath();g.fill()}}
+/* two birds soaring high over the summit (screen units, behind the rock) */
+function ckBirds(){g.strokeStyle=hexA(mix(th.mt[1],'#000000',.55),.75);g.lineWidth=1.4;g.lineCap='round';
+ for(let i=0;i<2;i++){const a=T*(.22+i*.07)+i*2.4,x=400+Math.cos(a)*(170+i*60),y=118+i*30+Math.sin(a)*22,fl=.5+.5*Math.sin(T*(3+i)+i),s=i?4:5.5;
+  g.beginPath();g.moveTo(x-s*2,y-s*(.3+fl*.5));g.quadraticCurveTo(x-s,y-s*.9*fl-1,x,y);g.quadraticCurveTo(x+s,y-s*.9*fl-1,x+s*2,y-s*(.3+fl*.5));g.stroke()}
+ g.lineCap='butt'}
 /* rocks, their warnings, the weather and the grip meter by the hero */
 function ckDraw(){
  const c=gs.ck;if(!c||CUR.goal!=='climb')return;
@@ -11226,10 +11417,10 @@ function runProps(){
   g.fillStyle='#ff8a3a';g.beginPath();g.moveTo(fx0-10,G-5);g.quadraticCurveTo(fx0-11,G-22,fx0+f*.5,G-36-f);g.quadraticCurveTo(fx0+11,G-22,fx0+10,G-5);g.closePath();g.fill();g.fillStyle='#fff3c0';g.beginPath();g.moveTo(fx0-4,G-5);g.quadraticCurveTo(fx0-4,G-14,fx0+f*.3,G-21);g.quadraticCurveTo(fx0+4,G-14,fx0+4,G-5);g.closePath();g.fill();
   if(mode==='play'&&!cut&&Math.abs(P.x-x)<50&&P.y>=G-5)prompt(x-26,G-64,'E  trade')}
  if(gs.top){const b=gs.top,bx=b.x+40,f=Math.sin(T*10)*3;
-  g.fillStyle='#4a4050';g.fillRect(bx-3,b.y-40,6,40);g.beginPath();g.moveTo(bx-14,b.y-50);g.lineTo(bx+14,b.y-50);g.lineTo(bx+8,b.y-38);g.lineTo(bx-8,b.y-38);g.closePath();g.fill();
+  g.fillStyle='#4a4050';g.beginPath();g.moveTo(bx-14,b.y-50);   /* the fire basket, on the cairn (ckCairn) */g.lineTo(bx+14,b.y-50);g.lineTo(bx+8,b.y-38);g.lineTo(bx-8,b.y-38);g.closePath();g.fill();
   g.globalCompositeOperation='lighter';g.fillStyle=lg(0,b.y-340,0,b.y-50,'rgba(255,220,120,0)','rgba(255,220,120,.28)');g.fillRect(bx-12,b.y-340,24,290);g.fillStyle=radg(bx,b.y-58,2,54,'rgba(255,200,90,.55)','rgba(255,200,90,0)');g.fillRect(bx-54,b.y-112,108,108);g.globalCompositeOperation='source-over';
   g.fillStyle='#ffd24a';g.beginPath();g.moveTo(bx-9,b.y-50);g.quadraticCurveTo(bx-10,b.y-64,bx+f*.5,b.y-78-f);g.quadraticCurveTo(bx+10,b.y-64,bx+9,b.y-50);g.closePath();g.fill();
-}}
+  ckFlag()}}
 /* ---------- drawing the water: a deep layer behind the foes and the hero (wtBack), a light one in front of them (wtFront) ----------
    What never changes is drawn once per island and scale (wtC): both depth gradients, the light shafts, the caustic net, the lit band under the surface.
    A frame fills two rectangles and one wavy path, copies a few pictures and moves the bubbles */
@@ -13373,7 +13564,7 @@ function drawWorld(){
  const crumb=GX0>0;if(crumb){g.save();g.beginPath();g.rect(GX0,-2000,WW+900-GX0,4000);g.clip()}
  if(decorCv)blit(decorCv,0,G-222);
  ckWall();if(th.ar){brazier(46);brazier(WW-46)}
- PL.forEach(p=>{if(!(p.dead>1.5)&&p.x+p.w>cam-40&&p.x<cam+W+40){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(p.x+p.w/2,G+3,p.w*.45,4,0,0,TAU);g.fill()}});
+ if(!ckIsle())PL.forEach(p=>{if(!(p.dead>1.5)&&p.x+p.w>cam-40&&p.x<cam+W+40){g.fillStyle='rgba(0,0,0,.12)';g.beginPath();g.ellipse(p.x+p.w/2,G+3,p.w*.45,4,0,0,TAU);g.fill()}});
  if(groundCv)blit(groundCv,-24,G-14);
  /* on a flooded island the sea grass stands in front of the deep water layer, or it would not show */
  const sd=wtSand();if(grassCv&&!sd)drawGrass(grassCv,G,0);if(wtY()!==null)wtBack();if(grassCv&&sd)drawGrass(grassCv,G,0);
