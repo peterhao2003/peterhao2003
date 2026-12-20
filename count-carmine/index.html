@@ -1033,6 +1033,13 @@ cv.addEventListener('mousemove',sgMove);cv.addEventListener('mouseenter',sgMove)
 cv.addEventListener('mouseleave',()=>{SG.pin=false});addEventListener('blur',()=>{SG.pin=false});
 /* upP, right after the walk keys set the facing: the pointer's side wins. free = the hero is not dashing, stunned or inside a skill.
    Inside the dead zone the last side holds, so a walk key does not turn him there */
+/* the Velvet Waltz's step swing (P.wzA = the swing's P.aid) keeps facing the foe it stepped behind: until that swing ends neither a walk key
+   nor the pointer turns the hero, or the thrust would go into the air behind him. With mouse aim the hold also ends when the pointer, after
+   being on the far side (P.wzB), comes over to the foe's side: the player has moved it there. Only a real move does that: the camera scrolls
+   after the step in the step's own direction, which carries the pointer the other way. Called by upP in place of the walk keys and sgFace,
+   and once by the step itself, so a pointer already on the far side then counts as being there */
+function wzHold(){if(!P.wzA)return false;if(P.act!=='L'||P.aid!==P.wzA){P.wzA=0;return false}
+ if(SG.aim&&SG.pin){const dx=(SG.px+cam-P.x)*P.f;if(dx<-SGDZ)P.wzB=1;else if(P.wzB&&dx>SGDZ){P.wzA=0;return false}}return true}
 function sgFace(free){if(!SG.aim)return;if(!SG.pin){SG.f=0;return}if(!free)return;const dx=SG.px+cam-P.x;if(dx>SGDZ)SG.f=1;else if(dx<-SGDZ)SG.f=-1;if(SG.f)P.f=SG.f}
 /* how far up or down the pointer is, as an angle from the hero's facing side (-PI/2 up .. PI/2 down), measured from the hand (ox ahead, oy up).
    The hero turns to the pointer's side first; a pointer in the dead zone behind him counts as ahead, so nothing leaves through his back */
@@ -4319,7 +4326,7 @@ function swingStart(k){P.act=k;P.e=0;P.did=0;P.aid++;P.fst=fists();P.air=!P.on;c
  P.shc=sh;P.sb=sh&&P.sv===2;sw2Swing(k);
  /* Velvet Waltz: a vampire with the rapier steps behind the nearest foe for the third thrust */
  if(k==='L'&&P.w===5&&P.vamp&&P.sv===2){const t=foes().filter(o=>(o.x-P.x)*P.f>-20&&Math.abs(o.x-P.x)<230&&Math.abs(cy(o)-(P.y-26))<60&&!(o.t==='wraith'&&o.phz)).sort((p,q)=>Math.abs(p.x-P.x)-Math.abs(q.x-P.x))[0];
-  if(t){const sd=P.x<t.x?1:-1;sfx('hero_dash_bat',{v:.8,p:1.15});spark(P.x,P.y-30,'#7a2a7a',10);streak(P.x,P.y-30,clamp(t.x+sd*52,30,WW-30),P.y-30,'#ff2d55',7,.24);P.x=clamp(t.x+sd*52,30,WW-30);P.f=-sd;P.hurt=Math.max(P.hurt,.15);spark(P.x,P.y-30,'#ff2d55',10)}}}
+  if(t){const sd=P.x<t.x?1:-1;sfx('hero_dash_bat',{v:.8,p:1.15});spark(P.x,P.y-30,'#7a2a7a',10);streak(P.x,P.y-30,clamp(t.x+sd*52,30,WW-30),P.y-30,'#ff2d55',7,.24);P.x=clamp(t.x+sd*52,30,WW-30);P.f=-sd;P.wzA=P.aid;P.wzB=0;wzHold();P.hurt=Math.max(P.hurt,.15);spark(P.x,P.y-30,'#ff2d55',10)}}}
 /* with Carmine's rapier a vampire's dash is his blink: you vanish and reappear further on, cutting whatever stood between */
 function blink(){
  const x0=P.x,x1=clamp(P.x+P.dd*(190+12*P.sk.swi),30,WW-30);P.dash=0;P.hurt=Math.max(P.hurt,.3);P.tgh=.5;
@@ -4774,7 +4781,7 @@ function upP(dt){
   if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st<dco&&D.c>0)sw1NoSt('c');
  const free=!busy&&P.dash<=0,dir=free?(K.d?1:0)-(K.a?1:0):0,spd=P.spd*(shK()==='lng'?.8:1);
  {const tv=free?dir*(P.blk?95:P.act?130:spd):0;if(CUR.haz==='ice'&&P.on)P.ivx+=(tv-P.ivx)*Math.min(1,dt*2.4);else P.ivx=tv;if(free)P.x+=P.ivx*wtSpd()*dt}
- if(dir)P.f=dir;sgFace(free);P.mv=dir!==0;
+ if(!wzHold()){if(dir)P.f=dir;sgFace(free)}P.mv=dir!==0;
  if(P.dash>0){P.dash-=dt;P.x+=P.dd*P.dsp*dt;
   for(let i=tk60(P,dt);i>0;i--)oqpNoFx()||fx.push({x:P.x-8,y:P.y-56,vx:0,vy:0,l:.15,c:P.vamp?'#5a1040':(P.phantom?'#c58bff':'#9fd6ff'),s:16,hh:46,nog:1,gl:!P.vamp,sf:1});
   if(P.w===1||bo('trail'))foes().forEach(o=>{if(!P.hs.includes(o)&&(o.x-P.x)*P.dd>-10&&(o.x-P.x)*P.dd<50&&Math.abs(cy(o)-(P.y-26))<55){P.hs.push(o);hurtFoe(o,P.w===1?9+5*bm('trail'):9*bm('trail'),'L')}})}
