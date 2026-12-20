@@ -7,7 +7,7 @@
    pit) sending it home; a raised guard broken; an elite shield glancing it off (no stun, nothing stuck); the Count vanishing with it in him
    letting it drop where it was; a new island, a walk and a finisher bringing it home (the finisher the axe's, not the fists'); a weapon change
    leaving it where it is; fists meanwhile, the daggers' own blow for blow (damage, the tick each lands and ends, stamina) with no lightning; no
-   Thunderbolt and no shield without it; nothing started during the wind-up; a catch in mid-punch ending as a punch; the hand drawn empty
+   Thunderbolt and no shield without it; nothing started during the wind-up, a weapon change waiting for the throw; a catch in mid-punch ending as a punch; the hand drawn empty
    (standing, blocking, dashing, punching, the other weapon in hand) while the axe is drawn in the world; the HUD; and on every tick one known
    state, a finite place, and a foe it is stuck in still in the fight. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
@@ -120,5 +120,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* 26: Q on the very first tick of a new island (the island's check comes first, so the throw is not lost) */
  own('26',()=>{fresh();reset(7);flat();P.srQ=0;q();tk(1);const r={w:+(P.srW||0).toFixed(3),s:S()};run(.3);r.s2=S();rec('26. Q on the very first tick of a new island throws',r.w>0&&r.s2==='fly',r)});
- rec('27. on every tick: one known state, a finite place, and a foe it is stuck in still in the fight',!bad.length,bad);
+ own('27',()=>{reset(7);q();tk(1);D['2']=.15;tk(1);const r={w1:P.w,ww:+(P.srW||0).toFixed(3)};let i=0;while(P.srW>0&&i++<30)tk(1);r.s0=S();tk(1);r.w2=P.w;r.s2=S();keys();
+  rec('27. 1 or 2 pressed while it is wound up waits: the axe leaves its own hands, then the weapon changes',r.w1===7&&r.ww>0&&r.s0==='fly'&&r.w2===2&&r.s2==='fly',r)});
+ rec('28. on every tick: one known state, a finite place, and a foe it is stuck in still in the fight',!bad.length,bad);
 }catch(e){rec('no error',false,{err:String(e&&e.stack||e)})}finish()})();
