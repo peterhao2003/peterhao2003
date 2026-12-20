@@ -25,7 +25,7 @@ try{
  const edge=(m,d)=>{let s=0,n=0;const P2=(X,y)=>{const i=(y*CW+X)*4;return i};for(let y=4;y<CH-4;y++)for(let X=0;X<CW;X++){const i=y*CW+X;if(!m[i])continue;
    if(!m[i-CW]&&m[i+CW]&&!m[i-3*CW]){s+=Math.abs(d[P2(X,y+1)]-d[P2(X,y-3)])+Math.abs(d[P2(X,y+1)+1]-d[P2(X,y-3)+1])+Math.abs(d[P2(X,y+1)+2]-d[P2(X,y-3)+2]);n++}
    if(!m[i+CW]&&m[i-CW]&&!m[i+3*CW]){s+=Math.abs(d[P2(X,y-1)]-d[P2(X,y+3)])+Math.abs(d[P2(X,y-1)+1]-d[P2(X,y+3)+1])+Math.abs(d[P2(X,y-1)+2]-d[P2(X,y+3)+2]);n++}}return n?s/n:0};
- const NM=['sword','spear','axe','bow','daggers','rapier'],HUE=[205,51,27,104,0,349],TIP=[57,107,67,12.5,32,66];
+ const HB=800,NM=['sword','spear','axe','bow','daggers','rapier'],HUE=[205,51,27,104,0,349],TIP=[57,107,67,12.5,32,66];
  const CP=CanvasRenderingContext2D.prototype,names=['fill','stroke','drawImage','fillRect'],orig={};let calls=0;
  for(let w=0;w<6;w++){const n=NM[w],GL=[0,1,2,3,4,5].map(en=>glow(w,en));out.data[n]={sum:GL.map(q=>q.sum),hue:GL.map(q=>q.hue)};
   rec(n+': stage 0 adds no light',GL[0].sum===0,GL[0]);
@@ -51,15 +51,25 @@ try{
  {const g0=glow(4,5,1.234,{cnt:0});rec('no dagger in hand: no glow at all',g0.sum===0,g0);
   const a=shot(4,0,1.234,{cnt:1}),b=shot(4,5,1.234,{cnt:1});let low=0;for(let i=0;i<a.length;i+=4){const py=Math.floor(i/4/CW);if(py>60+7&&df(a,b,i)>=24)low++}
   rec('one dagger in hand: no glow where the thrown one was',low===0,{low})}
+ /* the daggers' heartbeat (stage 4 and up): at a beat (T .98, 1.15) their top edges flush red, at rest (T 1.06) they don't */
+ {const red=(tt,st)=>{const d=shot(4,st,tt);let s=0;for(const dy of [-5,6])for(let j=1;j<6;j++){const u=j/6,m=1-u,px=Math.round(60+m*m*2+2*m*u*18+u*u*32),py=Math.round(60+m*m*(dy-3)+2*m*u*(dy-6)+u*u*(dy+1));
+   for(let oy=-1;oy<=1;oy++){const i=((py+oy)*CW+px)*4;s+=d[i]-(d[i+1]+d[i+2])/2}}return Math.round(s)};
+  const R={};for(const st of [3,4,5])R[st]={beat1:red(.9818,st),beat2:red(1.1455,st),rest:red(1.0636,st)};out.data.heart=R;
+  rec('the daggers\' edges beat like a heart at stages 4 and 5: redder at both beats than at rest',[4,5].every(st=>R[st].beat1>R[st].rest+HB&&R[st].beat2>R[st].rest+HB*.6),R)}
  /* the Trident keeps its own glow, drawn once by its own code */
- {let nb=0,nf=0,na=0;const B0=trEnhB,F0=trEnhF,A0=auOut;trEnhB=function(){nb++;return B0.apply(this,arguments)};trEnhF=function(){nf++;return F0.apply(this,arguments)};auOut=function(){na++;return A0.apply(this,arguments)};
-  try{shot(6,5)}finally{trEnhB=B0;trEnhF=F0;auOut=A0}rec('the Trident keeps its own glow code (once each, none of the new outline light)',nb===1&&nf===1&&na===0,{nb,nf,na})}
+ {let nb=0,nf=0,na=0;const B0=trEnhB,F0=trEnhF,A0=typeof auOut==='function'?auOut:null;trEnhB=function(){nb++;return B0.apply(this,arguments)};trEnhF=function(){nf++;return F0.apply(this,arguments)};if(A0)auOut=function(){na++;return A0.apply(this,arguments)};
+  try{shot(6,5)}finally{trEnhB=B0;trEnhF=F0;if(A0)auOut=A0}rec('the Trident keeps its own glow code (once each, none of the new outline light)',nb===1&&nf===1&&na===0,{nb,nf,na})}
  /* every weapon at stage 5 in play: walking, both attacks, the skill, a block, in the air, stowed on the back */
- {const e0=(window.__errs||[]).length,keep=()=>{P.hp=P.mh;P.st=P.ms;enemies=[];eshots=[]};let frames=0;
-  const play=(sec,fn)=>{for(let t=0;t<sec;t+=1/60){if(fn)fn();step(1/60);draw();frames++;keep()}};
+ {const e0=(window.__errs||[]).length,keep=()=>{P.hp=P.mh;P.st=P.ms;enemies=[];eshots=[]};let frames=0,cur=-1,lit=0;
+  /* a frame counts when the held weapon's aura drew in it (enhFront for it at stage 5) */
+  const play=(sec,fn)=>{for(let t=0;t<sec;t+=1/60){if(fn)fn();step(1/60);let on=0;const EF=enhFront;enhFront=function(w2,en){if(w2===cur&&en>0)on=1;return EF.apply(this,arguments)};try{draw()}finally{enhFront=EF}lit+=on;frames++;keep()}};
+  const parts={},part=(nm,fn)=>{const l0=lit;fn();parts[NM[cur]+', '+nm]=lit-l0};
   for(let w=0;w<6;w++){setupStage(6,{s:6,kind:'normal',goal:'clear',th:'night',name:'T',haz:'',chest:false,forge:false});cut=null;fade=0;keep();P.x=400;P.y=G;P.on=true;
-   SAVE.wl=[w,(w+3)%6];P.en={[w]:5,[(w+3)%6]:5};P.w=w;stats();P.dg=2;
-   play(.2);press('d');play(.3);rel('d');press('e');play(.25);rel('e');play(.3);press('r');play(.3);rel('r');play(.5);press('g');play(.3);rel('g');play(.5);press('f');play(.2);rel('f');P.y=G-120;P.on=false;P.vy=0;play(.4)}
+   SAVE.wl=[w,(w+3)%6];P.en={[w]:5,[(w+3)%6]:5};P.w=w;stats();P.dg=2;cur=w;
+   play(.2);part('walking',()=>{press('d');play(.3);rel('d')});part('light attack',()=>{press('e');play(.25);rel('e');play(.3)});part('heavy attack',()=>{press('r');play(.3);rel('r');play(.5)});
+   part('skill',()=>{press('g');play(.3);rel('g');play(.5)});part('block',()=>{press('f');play(.2);rel('f')});part('in the air',()=>{P.y=G-120;P.on=false;P.vy=0;play(.4)})}
+  out.data.parts=parts;const none=Object.keys(parts).filter(q=>!parts[q]);
+  rec('every weapon\'s aura draws in every pose: walking, both attacks, the skill, a block, in the air',!none.length&&Object.keys(parts).length===36,{none,parts})
   const errs=(window.__errs||[]).slice(e0);rec('every weapon at stage 5 plays and draws without an error ('+frames+' frames)',!errs.length&&frames>0,errs.slice(0,3))}
 }catch(e){rec('no error',false,String(e&&e.stack||e))}
 finish()})();

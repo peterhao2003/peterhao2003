@@ -6533,7 +6533,7 @@ function enhFront(w,en,off,cnt,bb,bq){
   const b=Math.round((bb||0)*4)/4,tx=-5-b,ty=31-b*.4,cx=15+b*.25,ns=-5-off;
   g.globalAlpha=al*.45*k;g.strokeStyle=c[0];g.lineWidth=3.4;g.beginPath();g.moveTo(tx,-ty);g.lineTo(ns,0);g.lineTo(tx,ty);g.stroke();g.globalAlpha=al;g.strokeStyle=c[1];g.lineWidth=1.3;g.stroke();
   g.strokeStyle=c[0];g.lineWidth=1;g.globalAlpha=al*.85*k;g.beginPath();g.moveTo(tx+1.4,-ty+3);g.bezierCurveTo(cx-2.4,-20,cx-2.4,20,tx+1.4,ty-3);g.stroke();g.globalAlpha=al;
-  halo(tx,-ty,Math.min(6,4*gr),c[0],.9*k);halo(tx,ty,Math.min(6,4*gr),c[0],.9*k);
+  halo(tx,-ty,Math.min(6,3+2*gr),c[0],.9*k);halo(tx,ty,Math.min(6,3+2*gr),c[0],.9*k);   /* the tips: lit from stage 1, never past 6 px */
   if(st>2)halo(ns+(tx-ns)*Math.abs(u*2-1),(u*2-1)*ty,5,c[1],.9*(1-Math.abs(u*2-1))*k);if(st>4)halo(ns+(tx-ns)*Math.abs(u2*2-1),(u2*2-1)*ty,6,'#ffffff',.9*(1-Math.abs(u2*2-1)));
   if(off>0&&(!bq||BQV.n>0))halo(38-off,0,9*gr,c[0],.9*k);   /* the arrowhead glows, when an arrow is nocked (a drawn bow with an empty quiver has none) */
   const limb=(a,z)=>{const L=[];for(let i=0;i<=8;i++){const q=auBow(lerp(a,z,i/8),b);L.push(q[0],q[1])}return L};
