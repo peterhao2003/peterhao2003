@@ -1173,10 +1173,11 @@ function cleanArmLv(){const al={};for(const k in AR)if(SAVE.ar[k]&&armLv(k))al[k
 /* forging: you start with the sword only; the other weapons are made at a forge from iron and wood, and you carry two at a time */
 const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,wood:3},6:{iron:14,wood:8}};   /* 6: the trident */
 /* Storm's Rage (weapon 7), the secret thunder axe. It is never forged (it has no FORGE row): it is found, by being struck by the storm's lightning
-   with every other weapon already yours (srStruck). SR_ON=0 keeps it out of the game: never forged (so never carried, no card, nothing in the lists)
-   whatever a save says; a test switches it on with window.__srOn=1. axeW(w) is "the axe, or Storm's Rage", and where it has no row of its own in
+   with every other weapon already yours (srStruck). It is in the game since step 6b (SR_ON=1). SR_ON=0 takes it out again: never forged (so never
+   carried, no card, nothing in the lists) whatever a save says, the save keeping its flag; window.__srOn=1 switches it on in a test whatever
+   SR_ON says. axeW(w) is "the axe, or Storm's Rage", and where it has no row of its own in
    a weapon table it uses the axe's (X[7]=X[2] after each table) */
-var SR_ON=0;function srLive(){return !!(SR_ON||window.__srOn)}
+var SR_ON=1;function srLive(){return !!(SR_ON||window.__srOn)}
 const axeW=w=>w===2||w===7,wpN=()=>WP.length-(srLive()?0:1);   /* wpN: the weapons the camp counts */
 const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
 /* Storm's Rage at rest is held in both hands (the owner: "two-handed, the axe about 70 degrees from the bottom of the chest to the top, on the

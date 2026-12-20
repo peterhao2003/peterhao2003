@@ -1,10 +1,10 @@
 /* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its air attack since 3c, its throw since 4a, its other moves still the axe's).
-   Off, as players have it: never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
-   in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): its black
+   Off (SR_ON=0, which takes it out of the game again; players have it on since step 6b): never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
+   in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (SR_ON=1, as players have it since step 6b): its black
    card, that names nothing until it is owned (step 6a, checked in storms-rage-unlock.js); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
    guard), draws at every aura stage and on both HUDs, has an icon, lies on the Victory steps, a mini boss can be finished with it, the swim
    poses know it, and it survives a save and a resumed run. */
-(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+(function(){const out={steps:[],data:{}};const SR0=SR_ON,srSet=v=>{window.__srOn=v;SR_ON=v};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const DT=1/60;
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
@@ -18,7 +18,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  const owned=h=>{const m=h.match(/(\d+) of (\d+) owned/);return m?[+m[1],+m[2]]:null};
 
  /* A. switched off */
- window.__srOn=0;fresh(ALL,[7,2]);
+ srSet(0);fresh(ALL,[7,2]);
  rec('off: the weapon table has an eighth weapon, Storm\'s Rage, and its switch is off',WP.length===8&&WP[7].n==="Storm's Rage"&&!srLive(),{n:WP.length,live:srLive()});
  rec('off: a save that owns it keeps the flag (nothing lost), but it is not forged, not carried and not in hand',SAVE.wf[7]===1&&!forged(7)&&!carried().includes(7)&&P.w!==7,{wf:SAVE.wf,c:carried(),w:P.w});
  let h=camp();const o1=owned(h);out.data.off=o1;
@@ -34,7 +34,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  rec('off: the admin gives every other weapon, but not this one (alone or with "everything")',!SAVE.wf[7]&&SAVE.wf[5]===1&&SAVE.wf[6]===1,{a1,a2,wf:SAVE.wf});
 
  /* B. switched on, not owned yet */
- window.__srOn=1;fresh({1:1,2:1},[2,0]);h=camp();const o2=owned(h);out.data.onLocked=o2;
+ srSet(1);fresh({1:1,2:1},[2,0]);h=camp();const o2=owned(h);out.data.onLocked=o2;
  rec('on, not owned: its black card, that tells nothing (???, obtain unknown), its name nowhere a player sees, 8 weapons counted',/Obtain: unknown/.test(h)&&!NAME.test(h)&&!!o2&&o2[1]===8,{o2});
  rec('on, not owned: not carried',!carried().includes(7),carried());
  rec('on: the admin picker lists it',ADT.wp.ids().includes('7'));
@@ -81,10 +81,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  /* carried second, so a new run would start with the sword: only a resumed run has it in hand, and these skill points */
  fresh(ALL,[0,7]);P.w=7;P.sp=1234;const rs=runSnap('b');RUN=JSON.parse(JSON.stringify(rs));resumeRun();menuOpen=false;$('menu').hidden=true;cut=null;
  rec('on: a resumed run keeps it in hand',P.w===7&&P.sp===1234,{w:P.w,sp:P.sp,ok:okRun(rs)});
- window.__srOn=0;RUN=JSON.parse(JSON.stringify(rs));resumeRun();menuOpen=false;$('menu').hidden=true;cut=null;window.__srOn=1;
+ srSet(0);RUN=JSON.parse(JSON.stringify(rs));resumeRun();menuOpen=false;$('menu').hidden=true;cut=null;srSet(1);
  rec('off: that run resumes with another weapon in hand',P.sp===1234&&P.w===0,{w:P.w,sp:P.sp});
 
  /* H. switched off again: a save that owns and carries it plays without it */
- window.__srOn=0;fresh(ALL,[7,0]);rec('switched off again: not in hand, and the save still owns it',P.w!==7&&SAVE.wf[7]===1,{w:P.w,wf:SAVE.wf});
+ srSet(0);fresh(ALL,[7,0]);rec('switched off again: not in hand, and the save still owns it',P.w!==7&&SAVE.wf[7]===1,{w:P.w,wf:SAVE.wf});
  rec('no error',!(window.__errs||[]).length,window.__errs);
-}catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();
+}catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;SR_ON=SR0;finish()})();
