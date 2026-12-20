@@ -89,7 +89,8 @@ try{
  {const r=kill(0,{off:1});out.data.off=r;
   rec('without scenes (every other test): no remains, drawB\'s old fade, the win after 2.4 s',!r.fin&&!r.rm&&r.mode==='win'&&Math.abs(r.t-2.4)<.03,r)}
  {kill(0,{off:1});mode='play';B.s='dying';B.t=1e-4;B.rm=null;step(DT);rec('B.s set to dying by hand (as win-hero.js does): the win comes at once',mode==='win',{mode})}
- /* the scenes changed for him are shared with the mini bosses and the golem: those still play to their end and fade before their own death runs */
+ /* the scenes changed for him are shared with the mini bosses and the golem: those still play to their end before their own death runs (their remains:
+    mini-remains.js) */
  const MN={};
  for(const tp of ['duelist','golem'])for(const w of WS){const r=mini(tp,w);MN[tp+' '+WN[w]]=r;
   rec('the '+tp+' killed with the '+WN[w]+': its finisher plays its full length without an error, and it dies',r.st&&r.k===String(w)&&r.d>0&&Math.abs(r.dur-r.d)<.03&&r.dead&&r.err===''&&!r.rm,r)}
