@@ -6432,54 +6432,138 @@ function drawAmb(){
 /* ================= drawing: weapons, hero, enemies, boss ================= */
 const OL='#161020';
 function steel(y0,y1){return lg(0,y0,0,y1,'#f4f8ff','#b9c4d4','#6e7a8c')}
-/* a wavering flame of colour around a straight blade, drawn behind it */
-function bladeAura(x0,x1,hw,col,k,gr){
- const n=10,al=g.globalAlpha;gr=gr||1;   /* gr: how far the flame reaches, 1 = the usual size */
- for(const ps of [0,1]){const ex=(ps?1.3:3.6)*gr;g.beginPath();
-  for(let i=0;i<=n;i++){const t=i/n,wv=(Math.sin(T*9+i*1.7+ps*2)*1.5+Math.sin(T*14+i*2.9)*.8)*gr;g.lineTo(lerp(x0,x1,t),-(hw+ex+wv*(ps?.45:1))*(1-.5*t*t))}
-  g.lineTo(x1+((ps?3:7.5)+Math.sin(T*11+ps)*1.6)*gr,0);
-  for(let i=n;i>=0;i--){const t=i/n,wv=(Math.sin(T*9+i*2.1+1+ps*2)*1.5+Math.sin(T*13+i*2.3)*.8)*gr;g.lineTo(lerp(x0,x1,t),(hw+ex+wv*(ps?.45:1))*(1-.5*t*t))}
-  g.closePath();g.globalAlpha=al*(ps?.5:.34)*k;g.fillStyle=ps?mix(col,'#ffffff',.45):col;g.fill()}
- g.globalAlpha=al;halo((x0+x1)/2,0,(x1-x0)*.42,col,.4*k)}
-/* sparks that drift off a blade */
-function motes(x0,x1,col,n,k){const al=g.globalAlpha;g.fillStyle=col;for(let i=0;i<n;i++){const t=(T*.8+hsh(i,3))%1,sd=i%2?1:-1;g.globalAlpha=al*(1-t)*k;circ(lerp(x0,x1,hsh(i,5))+t*5,sd*(3+t*11),1.3*(1-t*.5));g.fill()}g.globalAlpha=al}
-/* a weapon enhanced at a forge looks the part: the sword burns with a blue aura, the spear's runes and bindings light up, the axe's runes blaze and molten cracks open in its blades,
-   the bow's string and inlay glow green, the daggers smoulder red, the rapier's edge runs crimson. en = how many times it was enhanced this run.
-   The glow grows with every enhancement, in five stages: 1 a dim glow, 2 brighter, 3 bright with a glint running along the weapon and the first sparks,
-   4 a strong, wide aura with more sparks, 5 (and anything beyond) blazing, with a pulsing outer blaze. ENK = brightness, ENG = size, ENF = how lit the markings are, ENM = sparks */
+/* a weapon enhanced at a forge looks the part: each has an aura of its own (below; the Trident's in trEnhB and trEnhF). en = how many times it was
+   enhanced this run. The aura grows with every enhancement, in five stages: 1 a dim glow, 2 brighter with a current along the weapon, 3 bright with
+   a glint running out to the tip and the first sparks, 4 a strong, wide glow with a flourish of the weapon's own, 5 (and anything beyond) blazing,
+   with a pulsing ring. ENK = brightness, ENG = size, ENF = how lit the markings are, ENM = sparks */
 const enhSt=en=>clamp(en|0,0,5),ENK=[0,.4,.6,.78,.9,1],ENG=[1,.45,.72,1,1.28,1.55],ENF=[1,.45,.75,1,1,1],ENM=[0,0,0,.6,1,1.7];
-function enhBack(w,en,cnt){
- const st=enhSt(en),k=ENK[st],gr=ENG[st],bz=st>4?.5+.22*Math.sin(T*7):0;   /* bz: the outer blaze of the last stage */
- if(w===0){if(bz)for(const x of [16,34,52])halo(x,0,19,'#59b8ff',bz);bladeAura(5,57,3.6,'#59b8ff',k,gr)}
- else if(w===1){if(bz)for(const x of [80,97])halo(x,0,19,'#ffe45e',bz);bladeAura(76,107,6,'#ffe45e',k*.8,gr)}
- else if(w===2){const pu=.75+.25*Math.sin(T*6),hr=30*(.5+.5*gr);halo(46,-16,hr,'#ff8a2a',.7*k*pu);halo(46,16,hr,'#ff8a2a',.7*k*pu);if(bz)halo(46,0,48,'#ff8a2a',bz*.8)}
- else if(w===3){for(const y of [-19,0,19])halo(y?1:7,y,13*(.5+.5*gr),'#9dff7a',.55*k);if(bz){halo(-2,-21,17,'#9dff7a',bz);halo(-2,21,17,'#9dff7a',bz);halo(7,0,17,'#9dff7a',bz*.8)}}
- else if(w===4){const n=cnt===undefined?2:cnt;if(n>=1){g.save();g.translate(0,-5);g.rotate(-.05);if(bz)halo(18,0,14,'#ff3030',bz);bladeAura(2,32,2.6,'#ff3030',k,gr);g.restore()}if(n>=2){g.save();g.translate(0,6);g.rotate(.02);if(bz)halo(18,0,14,'#ff3030',bz);bladeAura(2,32,2.6,'#ff3030',k,gr);g.restore()}}
- else if(w===6)trEnhB(st,k,gr,bz);
- else if(w===5){if(bz)for(const x of [16,36,56])halo(x,0,15,'#ff2d55',bz);bladeAura(4,66,1.6,'#ff2d55',k,gr)}}
-function enhFront(w,en,off,cnt){
- const st=enhSt(en),k=ENK[st],gr=ENG[st],mk=ENM[st],u=(T*.9)%1,u2=(u+.5)%1,al0=g.globalAlpha,al=al0*ENF[st];g.globalAlpha=al;g.lineCap='round';
- if(w===0){g.strokeStyle='#bfe6ff';g.lineWidth=1.6;g.beginPath();g.moveTo(8,0);g.lineTo(49,0);g.stroke();g.fillStyle='#e8f6ff';for(const x of [17,29,41]){g.beginPath();g.moveTo(x-2.4,0);g.lineTo(x,-1.7);g.lineTo(x+2.4,0);g.lineTo(x,1.7);g.closePath();g.fill()}
-  g.fillStyle='#59b8ff';circ(3,0,2);g.fill();halo(3,0,7,'#59b8ff',.9*k);if(st>2)halo(8+44*u,0,9,'#ffffff',.8*(1-u)*k);if(st>4)halo(8+44*u2,0,10,'#ffffff',.8*(1-u2));halo(57,0,(8+2*Math.sin(T*8))*gr,'#8fd4ff',.9*k);motes(10,54,'#bfe6ff',Math.round(5*mk),k)}
- else if(w===1){/* runes march up the shaft towards the head */
-  g.fillStyle='#ffe45e';g.fillRect(14,-2.4,4,4.8);g.fillRect(40,-2.4,3,4.8);halo(16,0,7,'#ffe45e',.8*k);halo(41.5,0,7,'#ffe45e',.8*k);
-  g.strokeStyle='#fff6c0';g.lineWidth=1.3;for(let i=0;i<6;i++){const x=22+i*8.4+(i>1?4:0),a=.35+.65*Math.max(0,Math.sin(T*5-i*.9));g.globalAlpha=al*a*k;g.beginPath();g.moveTo(x-1.6,-1.8);g.lineTo(x+1.2,0);g.lineTo(x-1.6,1.8);g.stroke()}g.globalAlpha=al;
-  g.strokeStyle='#fff6c0';g.lineWidth=1.4;g.beginPath();g.moveTo(80,0);g.lineTo(104,0);g.moveTo(86,-3.6);g.lineTo(91,0);g.lineTo(86,3.6);g.moveTo(93,-2.6);g.lineTo(97,0);g.lineTo(93,2.6);g.stroke();
-  halo(107,0,(9+2*Math.sin(T*8))*gr,'#ffe45e',.95*k);halo(70,5,6,'#ff5a5a',.7*k);if(st>4)halo(20+56*u,0,8,'#ffffff',.7*(1-u));if(st>2)motes(78,104,'#fff0a0',Math.round(4*mk),k)}
- else if(w===2){const pu=.7+.3*Math.sin(T*6);
-  for(const s of [-1,1]){g.strokeStyle='#ff8a2a';g.lineWidth=1.5;g.beginPath();g.moveTo(40,s*5);g.lineTo(42,s*9);g.lineTo(39.6,s*13);g.lineTo(42.6,s*17);g.lineTo(40.6,s*21.4);g.moveTo(51,s*5);g.lineTo(52.6,s*10);g.lineTo(50.6,s*14);g.lineTo(54,s*19.4);g.moveTo(42,s*9);g.lineTo(37,s*11.4);g.moveTo(52.6,s*10);g.lineTo(57,s*13);g.stroke();
-   g.strokeStyle='#fff0c8';g.lineWidth=.7;g.stroke();
-   g.globalAlpha=al*pu*k;g.strokeStyle='#ffb040';g.lineWidth=2.6;g.beginPath();g.moveTo(31,s*21.6);g.quadraticCurveTo(46,s*27.8,60.5,s*20.6);g.stroke();g.globalAlpha=al;
-   g.strokeStyle='#fff0c8';g.lineWidth=1.5;g.beginPath();g.moveTo(45.5,s*6.6);g.lineTo(45.5,s*14.6);g.moveTo(42.3,s*10);g.lineTo(45.5,s*13.4);g.lineTo(48.7,s*10);g.stroke();halo(45.5,s*10.5,10,'#ffa040',pu*k)}
-  halo(45.5,0,13*gr,'#ffa040',pu*k);g.fillStyle='#fff0c8';circ(45.5,0,1.6);g.fill();motes(34,60,'#ffb040',Math.round(6*mk),k)}
- else if(w===3){/* the string and the inlay of the limbs glow */
-  g.globalAlpha=al*.45*k;g.strokeStyle='#9dff7a';g.lineWidth=3.4;g.beginPath();g.moveTo(-5,-31);g.lineTo(-5-off,0);g.lineTo(-5,31);g.stroke();g.globalAlpha=al;g.strokeStyle='#eaffd8';g.lineWidth=1.3;g.stroke();
-  g.strokeStyle='#9dff7a';g.lineWidth=1;g.globalAlpha=al*.85*k;g.beginPath();g.moveTo(-3.6,-28);g.bezierCurveTo(12.6,-20,12.6,20,-3.6,28);g.stroke();g.globalAlpha=al;
-  halo(-5,-31,7*gr,'#9dff7a',.9*k);halo(-5,31,7*gr,'#9dff7a',.9*k);if(st>2)halo(-5-off,(u*2-1)*29*(off>0?.2:1),5,'#eaffd8',.9*(1-Math.abs(u*2-1))*k);if(st>4)halo(-5-off,(u2*2-1)*29*(off>0?.2:1),6,'#ffffff',.9*(1-Math.abs(u2*2-1)));
-  if(off>0)halo(38-off,0,9*gr,'#9dff7a',.9*k)}
- else if(w===4){const n=cnt===undefined?2:cnt;for(let i=0;i<n;i++){const dy=i?6:-5;g.strokeStyle='#ff5a5a';g.lineWidth=1.2;g.beginPath();g.moveTo(4,dy+2.4);g.quadraticCurveTo(17,dy+1.6,31,dy+.9);g.stroke();halo(31,dy+1,(6+Math.sin(T*9+i))*gr,'#ff3030',.9*k);if(st>4)halo(4+27*((u+i*.5)%1),dy+1.6,6,'#ffffff',.7*(1-(u+i*.5)%1))}if(n)motes(4,30,'#ff5a5a',Math.round(4*mk),k)}
- else if(w===6)trEnhF(st,k,gr,mk,u,u2,al);
- else if(w===5){g.strokeStyle='#ff2d55';g.lineWidth=1.8;g.beginPath();g.moveTo(7,1.1);g.lineTo(61,.4);g.stroke();g.strokeStyle='#ffd0d8';g.lineWidth=.7;g.stroke();halo(-10.6,0,8,'#ff2d55',.9*k);halo(66,0,(7+2*Math.sin(T*8))*gr,'#ff5d7a',.95*k);if(st>2)halo(8+54*u,0,8,'#ffffff',.7*(1-u)*k);if(st>4)halo(8+54*u2,0,9,'#ffffff',.7*(1-u2));motes(8,62,'#ff5d7a',Math.round(5*mk),k)}
+/* the forge auras of the sword, spear, axe, bow, daggers and rapier, made like the Trident's (the owner: "i love the trident aura. can you do
+   something similar for all weapons?"). Behind the weapon: light that follows the outline of its business end (a wide soft pass from stage 4,
+   a middle one and a narrow bright one), from stage 2 a soft light in its middle, and at stage 5 a ring that pulses out sideways and ends at
+   the tip. In front: its edges catch the light, and each stage adds a touch of its own: 2 a current along it, 3 a glint running out to the tip
+   and drifting sparks of its kind, 4 a flourish, 5 the ring and a star on each point. Nothing shines more than 6 px past the tip (the owner
+   asked that of the Trident), so the outlines of the light stop 2 px short of the points.
+   The stars on the points show from stage 1, growing with each stage.
+   AUC: each weapon's glow, light and flash colours. auPath: the outline of the light, made once (the bow's for each bend, the daggers' per blade) */
+const AUC=[['#59b8ff','#bfe6ff','#e8f6ff'],['#ffe45e','#fff6c0','#fffbe6'],['#ff8a2a','#ffb040','#fff0c8'],['#9dff7a','#eaffd8','#f6fff0'],['#ff3030','#ff5a5a','#ffe0e0'],['#ff2d55','#ff5d7a','#ffd0d8']],AUP={};
+/* a point on the bow's limb (t 0 to 1, top tip to bottom tip) for a bend b, as bqBow draws it */
+const auBow=(t,b)=>{const tx=-5-b,ty=31-b*.4,cx=15+b*.25,u=1-t;return[u*u*u*tx+3*u*u*t*cx+3*u*t*t*cx+t*t*t*tx,-ty*u*u*u-22*3*u*u*t+22*3*u*t*t+ty*t*t*t]};
+function auPath(w,a){const key=w+':'+a;if(AUP[key])return AUP[key];const p=new Path2D();
+ if(w===0){p.moveTo(5,-3.6);p.lineTo(46,-2.6);p.lineTo(55,0);p.lineTo(46,2.6);p.lineTo(5,3.6);p.closePath()}
+ else if(w===1){p.moveTo(75,0);p.lineTo(84,-7);p.lineTo(105,0);p.lineTo(84,7);p.closePath()}
+ else if(w===2){for(const s of [-1,1]){p.moveTo(38,s*2.6);p.quadraticCurveTo(37,s*11,27,s*17);p.quadraticCurveTo(28.6,s*21.6,33,s*23.6);p.quadraticCurveTo(46,s*30,60,s*22.6);p.quadraticCurveTo(63.4,s*20,63.6,s*16.4);p.quadraticCurveTo(54,s*11,53,s*2.6);p.closePath()}
+  p.moveTo(56,-2.6);p.lineTo(65,0);p.lineTo(56,2.6)}
+ else if(w===3){for(let i=0;i<=20;i++){const q=auBow(.03+.94*i/20,a);if(i)p.lineTo(q[0],q[1]);else p.moveTo(q[0],q[1])}}
+ else if(w===4){const dy=a;p.moveTo(2,dy-3);p.quadraticCurveTo(18,dy-6,30,dy+.8);p.quadraticCurveTo(16,dy+2,2,dy+3);p.closePath()}
+ else if(w===5){p.moveTo(4,-1.9);p.lineTo(56,-1);p.lineTo(64,0);p.lineTo(56,1);p.lineTo(4,1.9);p.closePath()}
+ return AUP[key]=p}
+/* the light that follows an outline (as trEnhB's); wf narrows it (the two daggers lie close, the rapier is thin) */
+function auOut(p,st,k,gr,c,wf){const a0=g.globalAlpha;wf=wf||1;g.lineJoin='round';g.lineCap='round';g.strokeStyle=c[0];
+ if(st>3){g.globalAlpha=a0*(st>4?.26:.11);g.lineWidth=(7+4*gr)*wf;g.stroke(p)}
+ g.globalAlpha=a0*(.1+.14*k);g.lineWidth=(3+4.2*gr)*wf;g.stroke(p);g.globalAlpha=a0*(.28+.32*k);g.strokeStyle=st>2?c[1]:c[0];g.lineWidth=1.4+1.3*gr;g.stroke(p);g.globalAlpha=a0}
+/* stage 5: two rings pulse out from (x,y), from rx0,ry0 to rx1,ry1, fading as they go */
+function auRing(x,y,rx0,rx1,ry0,ry1,bz,c){const a0=g.globalAlpha;for(const o of TRO2){const p=(T*.55+o)%1;g.globalAlpha=a0*Math.min(1,bz*1.6)*(1-p);g.strokeStyle=o?c[2]:c[1];g.lineWidth=2.2*(1-p)+.6;g.beginPath();g.ellipse(x,y,rx0+(rx1-rx0)*p,ry0+(ry1-ry0)*p,0,0,TAU);g.stroke()}g.globalAlpha=a0}
+/* the edges catch the light (as trEnhF's tines): lines through the points of each list */
+function auEdge(L,st,k,al,c){g.beginPath();for(const q of L){g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1])}
+ if(st>3){g.strokeStyle=c[1];g.globalAlpha=al*.5*k;g.lineWidth=2.4+.5*st;g.stroke()}g.strokeStyle=c[2];g.globalAlpha=al*(.4+.6*k);g.lineWidth=.8+.22*st;g.stroke();g.globalAlpha=al}
+/* stage 3: a glint runs out along each list of points (base to tip) */
+function auGlint(L,st,k,c){const v=(T*1.2)%1,e=v*v;for(const q of L){const n=q.length/2-1,f=e*n,i=Math.min(n-1,Math.floor(f)),r=f-i;halo(lerp(q[i*2],q[i*2+2],r),lerp(q[i*2+1],q[i*2+3],r),2.6+.4*st,c[2],.85*k*Math.sin(PI*v))}}
+/* stage 3: sparks of the weapon's kind leave the points of E and drift out to the sides and a little back, never forward past the tip.
+   kind: 0 snowflakes, 1 sunlit motes, 2 embers, 3 leaves, 4 drops of blood, 5 rose petals */
+function auDrift(E,n,kind,c,k,al){for(let i=0;i<n;i++){const t=(T*.75+hsh(i,7))%1,q=E[i%E.length],sd=q[1]?Math.sign(q[1]):i%2?1:-1,a=al*k*(1-t);if(a<=.01)continue;
+  const x=q[0]-1-t*(2.5+2.5*hsh(i,2)),y=q[1]+(hsh(i,4)-.5)*3+sd*t*(kind===4?3:9);g.globalAlpha=a;
+  if(kind===0){g.fillStyle=c[2];star4(x,y,1.1+.9*(1-t),T*2+i)}
+  else if(kind===1){g.fillStyle=c[1];circ(x,y,1.3*(1-.4*t));g.fill();g.fillStyle=c[2];circ(x,y,.55);g.fill()}
+  else if(kind===2){g.fillStyle=t<.4?c[2]:c[1];circ(x,y,1.2*(1-.5*t)+.3);g.fill()}
+  else if(kind===3){g.fillStyle=i%2?c[0]:c[1];g.beginPath();g.ellipse(x,y,2.1,.9,T*3+i,0,TAU);g.fill()}
+  else if(kind===4){const dx=q[0]-2-t*4,dy=q[1]+t*t*11;g.fillStyle=c[0];g.beginPath();g.moveTo(dx,dy-2);g.quadraticCurveTo(dx+1.2,dy,dx,dy+1);g.quadraticCurveTo(dx-1.2,dy,dx,dy-2);g.fill()}
+  else{g.fillStyle=i%2?c[0]:c[1];g.beginPath();g.ellipse(x,y,2.3,1.2,T*2.4+i*1.3,0,TAU);g.fill()}}g.globalAlpha=al}
+/* a star on each point, larger with each stage (as on the Trident's tines) */
+function auStar(L,st,k,al,c){g.fillStyle=c[2];for(const q of L){const tw=.6+.4*Math.sin(T*9+q[1]);g.globalAlpha=al*k*tw;star4(q[0]+.6,q[1],(1.8+.45*st)*tw,T*2+q[1])}g.globalAlpha=al}
+/* stage 2: a current along the weapon from x0 to x1 about the line y = y0 + (x - x0) * sl (two from stage 4); its shape: 0 a crystal zigzag,
+   1 a calm wave, 2 a flicker of heat, 4 a thread, 5 a thorned vine */
+function auCur(x0,x1,y0,sl,am,kind,st,k,al,c){for(let w=0;w<(st>3?2:1);w++){g.beginPath();
+  for(let i=0;i<=22;i++){const x=lerp(x0,x1,i/22),ph=x*.2-T*7+w*PI,v=kind===0?1-4*Math.abs(ph/TAU-Math.floor(ph/TAU+.5)):kind===2?Math.sin(ph)*.7+Math.sin(x*.53+T*13+w)*.3:Math.sin(ph);g.lineTo(x,y0+(x-x0)*sl+am*v*(w?.7:1))}
+  g.strokeStyle=w?c[2]:c[1];g.globalAlpha=al*k*(w?.45:.6);g.lineWidth=w?.7:1;g.stroke();
+  if(kind===5&&!w){g.beginPath();for(let i=1;i<6;i++){const x=lerp(x0,x1,i/6),y=y0+(x-x0)*sl+am*Math.sin(x*.2-T*7),s=i%2?-1:1;g.moveTo(x,y);g.lineTo(x+1.4,y+s*1.8)}g.strokeStyle=c[0];g.globalAlpha=al*k*.7;g.stroke()}}g.globalAlpha=al}
+function enhBack(w,en,cnt,bb){
+ const st=enhSt(en),k=ENK[st],gr=ENG[st],bz=st>4?.5+.22*Math.sin(T*7):0,c=AUC[w];   /* bz: the pulse of the last stage */
+ if(w===6)return trEnhB(st,k,gr,bz);
+ /* the soft light in the middle: weaker on the solid blades (mf), so the blade still reads at stage 5 */
+ const mid=(x,y,R,mf)=>{if(st>1)halo(x,y,R*(bz?1+.05*bz:1),c[0],(st>4?.42:st>3?.3:st>2?.2:.13)*mf*k*(bz?.85+.3*bz:1))};
+ if(w===0){auOut(auPath(0),st,k,gr,c);mid(32,0,Math.min(16,6+2.2*st),.6);if(bz)auRing(32,0,9,21,3,10,bz,c)}
+ else if(w===1){auOut(auPath(1),st,k,gr,c);mid(89,0,Math.min(13,5+1.8*st),.7);if(bz)auRing(90,0,5,13,7,16,bz,c)}
+ else if(w===2){auOut(auPath(2),st,k,gr,c);mid(45.5,0,Math.min(19,7+2.6*st),1);if(bz)auRing(45.5,0,4,13,9,27,bz,c)}
+ else if(w===3){const b=Math.round((bb||0)*4)/4,lp=auPath(3,b);auOut(lp,st,k,gr,c);mid(3-b,0,Math.min(13,5+1.8*st),.8);
+  /* stage 5: a ghost of the limb ripples in from it towards the string, fading */
+  if(bz){const a0=g.globalAlpha;for(const o of TRO2){const p=(T*.55+o)%1;g.save();g.translate(-p*11,0);g.scale(1,1-.12*p);g.globalAlpha=a0*Math.min(1,bz*1.6)*(1-p);g.strokeStyle=o?c[2]:c[1];g.lineWidth=2.2*(1-p)+.6;g.stroke(lp);g.restore()}g.globalAlpha=a0}}
+ else if(w===4){const n=Math.min(2,cnt===undefined?2:cnt);if(!n)return;for(let i=0;i<n;i++)auOut(auPath(4,i?6:-5),st,k,gr,c,.6);
+  /* one light and one ring for the pair (round the one blade left after a throw) */
+  const cy=n>1?.5:-5.6;mid(16,cy,Math.min(10,4+1.2*st),.6);if(bz)auRing(16,cy,5,12,n>1?6:2.5,n>1?13:7,bz,c)}
+ else if(w===5){auOut(auPath(5),st,k,gr,c,.8);mid(36,0,Math.min(16,6+2*st),.5);if(bz)auRing(35,0,11,24,2,7,bz,c)}}
+function enhFront(w,en,off,cnt,bb,bq){
+ const st=enhSt(en),k=ENK[st],gr=ENG[st],mk=ENM[st],u=(T*.9)%1,u2=(u+.5)%1,al0=g.globalAlpha,al=al0*ENF[st],c=AUC[w],nd=Math.round(7*mk);
+ if(w===6){g.globalAlpha=al;g.lineCap='round';trEnhF(st,k,gr,mk,u,u2,al);g.globalAlpha=al0;return}
+ g.globalAlpha=al;g.lineCap='round';g.lineJoin='round';
+ if(w===0){ /* the sword: frost. Its fuller and three diamonds shine, a crystal current runs along it, frost forms on its edges, snowflakes drift off */
+  g.strokeStyle=c[1];g.lineWidth=1.6;g.beginPath();g.moveTo(8,0);g.lineTo(49,0);g.stroke();g.fillStyle=c[2];for(const x of [17,29,41]){g.beginPath();g.moveTo(x-2.4,0);g.lineTo(x,-1.7);g.lineTo(x+2.4,0);g.lineTo(x,1.7);g.closePath();g.fill()}
+  g.fillStyle=c[0];circ(3,0,2);g.fill();halo(3,0,7,c[0],.9*k);
+  auEdge([[5,-3.6,46,-2.6,57,0],[5,3.6,46,2.6,57,0]],st,k,al,c);
+  if(st>1)auCur(8,50,0,0,1.5,0,st,k,al,c);
+  if(st>2){auGlint([[6,-3.4,46,-2.5,56,-.2],[6,3.4,46,2.5,56,.2]],st,k,c);auDrift([[18,-3.4],[30,-3.1],[42,-2.8],[18,3.4],[30,3.1],[42,2.8]],nd,0,c,k,al)}
+  if(st>3){g.strokeStyle=c[2];g.lineWidth=.7;for(let i=0;i<4;i++){const s=2.4*Math.max(0,Math.sin(T*2.6+i*1.7)),q=[[14,-3.5],[26,3.3],[37,-3],[47,2.3]][i];if(s<.3)continue;g.globalAlpha=al*k*Math.min(1,s/1.6);g.beginPath();for(let j=0;j<3;j++){const a=j*PI/3+.3;g.moveTo(q[0]-Math.cos(a)*s,q[1]-Math.sin(a)*s);g.lineTo(q[0]+Math.cos(a)*s,q[1]+Math.sin(a)*s)}g.stroke()}g.globalAlpha=al}
+  auStar([[57,0]],st,k,al,c)}
+ else if(w===1){ /* the spear: sunlight. Its bindings and runes glow and march up the shaft, a warm current rises along it, rays flicker from the head, motes drift off */
+  g.fillStyle=c[0];g.fillRect(14,-2.4,4,4.8);g.fillRect(40,-2.4,3,4.8);halo(16,0,7,c[0],.8*k);halo(41.5,0,7,c[0],.8*k);
+  g.strokeStyle=c[1];g.lineWidth=1.3;for(let i=0;i<6;i++){const x=22+i*8.4+(i>1?4:0),a=.35+.65*Math.max(0,Math.sin(T*5-i*.9));g.globalAlpha=al*a*k;g.beginPath();g.moveTo(x-1.6,-1.8);g.lineTo(x+1.2,0);g.lineTo(x-1.6,1.8);g.stroke()}g.globalAlpha=al;
+  g.strokeStyle=c[1];g.lineWidth=1.4;g.beginPath();g.moveTo(80,0);g.lineTo(104,0);g.moveTo(86,-3.6);g.lineTo(91,0);g.lineTo(86,3.6);g.moveTo(93,-2.6);g.lineTo(97,0);g.lineTo(93,2.6);g.stroke();halo(70,5,6,'#ff5a5a',.7*k);
+  auEdge([[75,0,84,-7,107,0],[75,0,84,7,107,0]],st,k,al,c);
+  if(st>1)auCur(-10,66,0,0,1.4,1,st,k,al,c);
+  if(st>2){auGlint([[76,-.8,84,-6.6,106,-.3],[76,.8,84,6.6,106,.3]],st,k,c);auDrift([[84,-7],[94,-4],[100,-2.4],[84,7],[94,4],[100,2.4]],nd,1,c,k,al)}
+  if(st>3){g.strokeStyle=c[2];g.lineWidth=1;for(let i=0;i<6;i++){const s=i<3?-1:1,a=s*(PI/2+(i%3-1)*.42),L=3+4*Math.max(0,Math.sin(T*6+i*1.3)),r=9;g.globalAlpha=al*k*.8;g.beginPath();g.moveTo(90+Math.cos(a)*r,Math.sin(a)*r);g.lineTo(90+Math.cos(a)*(r+L),Math.sin(a)*(r+L));g.stroke()}g.globalAlpha=al}
+  auStar([[107,0]],st,k,al,c)}
+ else if(w===2){ /* the axe: fire. Its runes blaze and molten cracks open in its blades, a heat current runs up the haft, flames lick its edges, embers drift off */
+  const pu=.7+.3*Math.sin(T*6);
+  for(const s of [-1,1]){g.strokeStyle=c[0];g.lineWidth=1.5;g.beginPath();g.moveTo(40,s*5);g.lineTo(42,s*9);g.lineTo(39.6,s*13);g.lineTo(42.6,s*17);g.lineTo(40.6,s*21.4);g.moveTo(51,s*5);g.lineTo(52.6,s*10);g.lineTo(50.6,s*14);g.lineTo(54,s*19.4);g.moveTo(42,s*9);g.lineTo(37,s*11.4);g.moveTo(52.6,s*10);g.lineTo(57,s*13);g.stroke();
+   g.strokeStyle=c[2];g.lineWidth=.7;g.stroke();
+   g.strokeStyle=c[2];g.lineWidth=1.5;g.beginPath();g.moveTo(45.5,s*6.6);g.lineTo(45.5,s*14.6);g.moveTo(42.3,s*10);g.lineTo(45.5,s*13.4);g.lineTo(48.7,s*10);g.stroke();halo(45.5,s*10.5,10,'#ffa040',pu*k)}
+  halo(45.5,0,13*gr,'#ffa040',pu*k);g.fillStyle=c[2];circ(45.5,0,1.6);g.fill();
+  const arc=s=>{const L=[];for(let i=0;i<=6;i++){const t=i/6,m=1-t;L.push(m*m*31+2*m*t*46+t*t*60.5,s*(m*m*21.6+2*m*t*27.8+t*t*20.6))}return L};
+  auEdge([arc(-1),arc(1),[56,-2.6,67,0,56,2.6]],st,k,al,c);
+  if(st>1)auCur(-10,34,0,0,1.3,2,st,k,al,c);
+  if(st>2){auGlint([arc(-1),arc(1)],st,k,c);auDrift([[36,-24.6],[46,-26.4],[55,-24],[36,24.6],[46,26.4],[55,24]],nd,2,c,k,al)}
+  if(st>3){for(const s of [-1,1]){const L=arc(s);for(let i=1;i<6;i++){const x=L[i*2],y=L[i*2+1],h=(2.6+3.6*Math.max(0,Math.sin(T*11+i*1.9+s)))*k;g.globalAlpha=al*.85*k;g.fillStyle=i%2?c[1]:c[0];g.beginPath();g.moveTo(x-1.8,y);g.quadraticCurveTo(x-1.4,y+s*h*.6,x+.4*Math.sin(T*9+i),y+s*h);g.quadraticCurveTo(x+1.4,y+s*h*.6,x+1.8,y);g.closePath();g.fill()}}g.globalAlpha=al}
+  auStar([[67,0],[63.6,-16.4],[63.6,16.4]],st,k,al,c)}
+ else if(w===3){ /* the bow: leaves. Its string and the inlay of its limbs glow, a vine winds along the limbs, wind runs down the string, leaves drift off */
+  const b=Math.round((bb||0)*4)/4,tx=-5-b,ty=31-b*.4,cx=15+b*.25,ns=-5-off;
+  g.globalAlpha=al*.45*k;g.strokeStyle=c[0];g.lineWidth=3.4;g.beginPath();g.moveTo(tx,-ty);g.lineTo(ns,0);g.lineTo(tx,ty);g.stroke();g.globalAlpha=al;g.strokeStyle=c[1];g.lineWidth=1.3;g.stroke();
+  g.strokeStyle=c[0];g.lineWidth=1;g.globalAlpha=al*.85*k;g.beginPath();g.moveTo(tx+1.4,-ty+3);g.bezierCurveTo(cx-2.4,-20,cx-2.4,20,tx+1.4,ty-3);g.stroke();g.globalAlpha=al;
+  halo(tx,-ty,Math.min(6,3+2*gr),c[0],.9*k);halo(tx,ty,Math.min(6,3+2*gr),c[0],.9*k);   /* the tips: lit from stage 1, never past 6 px */
+  if(st>2)halo(ns+(tx-ns)*Math.abs(u*2-1),(u*2-1)*ty,5,c[1],.9*(1-Math.abs(u*2-1))*k);if(st>4)halo(ns+(tx-ns)*Math.abs(u2*2-1),(u2*2-1)*ty,6,'#ffffff',.9*(1-Math.abs(u2*2-1)));
+  if(off>0&&(!bq||BQV.n>0))halo(38-off,0,9*gr,c[0],.9*k);   /* the arrowhead glows, when an arrow is nocked (a drawn bow with an empty quiver has none) */
+  const limb=(a,z)=>{const L=[];for(let i=0;i<=8;i++){const q=auBow(lerp(a,z,i/8),b);L.push(q[0],q[1])}return L};
+  auEdge([limb(.04,.96)],st,k,al,c);
+  if(st>1){for(let w2=0;w2<(st>3?2:1);w2++){g.beginPath();for(let i=0;i<=24;i++){const t=.06+.88*i/24,q=auBow(t,b),q2=auBow(Math.min(1,t+.01),b),dx=q2[0]-q[0],dy=q2[1]-q[1],d=Math.hypot(dx,dy)||1,v=1.8*Math.sin(t*28-T*7+w2*PI)*(w2?.7:1);g.lineTo(q[0]-dy/d*v,q[1]+dx/d*v)}
+    g.strokeStyle=w2?c[2]:c[1];g.globalAlpha=al*k*(w2?.45:.6);g.lineWidth=w2?.7:1;g.stroke()}g.globalAlpha=al}
+  if(st>2){auGlint([limb(.5,.04),limb(.5,.96)],st,k,c);const E=[.12,.3,.7,.88].map(t=>auBow(t,b));auDrift(E,nd,3,c,k,al)}
+  if(st>3){g.strokeStyle=c[2];g.lineWidth=.9;for(let i=0;i<4;i++){const v=(T*1.6+i/4)%1,s=i%2?1:-1,x0=lerp(tx,ns,v),y0=s*lerp(ty,0,v),x1=lerp(tx,ns,Math.min(1,v+.18)),y1=s*lerp(ty,0,Math.min(1,v+.18));g.globalAlpha=al*k*Math.sin(PI*v);g.beginPath();g.moveTo(x0-1.6,y0);g.lineTo(x1-1.6,y1);g.stroke()}g.globalAlpha=al}
+  auStar([[tx,-ty],[tx,ty]],st,k,al,c)}
+ else if(w===4){ /* the daggers: blood. Their edges run red, a crimson thread winds along each blade, the edges beat like a heart, drops fall from the points */
+  const n=Math.min(2,cnt===undefined?2:cnt);
+  for(let i=0;i<n;i++){const dy=i?6:-5,top=[];for(let j=0;j<=6;j++){const t=j/6,m=1-t;top.push(m*m*2+2*m*t*18+t*t*32,m*m*(dy-3)+2*m*t*(dy-6)+t*t*(dy+1))}
+   g.strokeStyle=c[1];g.lineWidth=1.2;g.beginPath();g.moveTo(4,dy+2.4);g.quadraticCurveTo(17,dy+1.6,31,dy+.9);g.stroke();halo(30,dy+.9,Math.min(6,(4+Math.sin(T*9+i))*gr),c[0],.9*k);
+   auEdge([top],st,k,al,c);
+   if(st>1)auCur(4,28,dy-.8,.06,1.1,4,st,k,al,c);
+   if(st>2){auGlint([top],st,k,c);auDrift([[31,dy+1],[22,dy-2.6],[12,dy-3.2]],Math.ceil(nd/2),4,c,k,al)}
+   if(st>3){/* a heartbeat: the edge swells red twice, then rests */const v=(T*1.1)%1,hb=Math.max(0,1-Math.abs(v-.08)*14)+Math.max(0,1-Math.abs(v-.26)*14)*.7;if(hb>0){g.beginPath();g.moveTo(top[0],top[1]);for(let j=2;j<top.length;j+=2)g.lineTo(top[j],top[j+1]);g.strokeStyle=c[0];g.globalAlpha=al*k*.7*hb;g.lineWidth=3;g.stroke();g.globalAlpha=al}}
+   auStar([[32,dy+1]],st,k,al,c)}}
+ else if(w===5){ /* the rapier: roses. Its crimson edge runs red, a thorned vine winds along the blade, roses bloom on it, petals drift off */
+  g.strokeStyle=c[0];g.lineWidth=1.8;g.beginPath();g.moveTo(7,1.1);g.lineTo(61,.4);g.stroke();g.strokeStyle=c[2];g.lineWidth=.7;g.stroke();halo(-10.6,0,8,c[0],.9*k);
+  auEdge([[4,-1.9,56,-1,66,0],[4,1.9,56,1,66,0]],st,k,al,c);
+  if(st>1)auCur(6,58,0,0,2.1,5,st,k,al,c);
+  if(st>2){auGlint([[5,-1.8,56,-.9,65,-.1],[5,1.8,56,.9,65,.1]],st,k,c);auDrift([[18,-2],[32,-1.7],[46,-1.3],[18,2],[32,1.7],[46,1.3]],nd,5,c,k,al)}
+  if(st>3){for(let i=0;i<3;i++){const x=16+i*15,y=2.1*Math.sin(x*.2-T*7),s=1.1+.5*Math.max(0,Math.sin(T*3+i*2));g.globalAlpha=al*k;g.fillStyle=c[0];for(let j=0;j<5;j++){const a=j*TAU/5+T;circ(x+Math.cos(a)*s,y+Math.sin(a)*s,s*.8);g.fill()}g.fillStyle=c[2];circ(x,y,s*.55);g.fill()}g.globalAlpha=al}
+  auStar([[66,0]],st,k,al,c)}
  g.globalAlpha=al0}
 /* the trident: a butt spike, a dark sea-wood shaft with cord wrapping, a bronze socket with a sea-glass bead, a crescent crossbar and three barbed tines.
    In a thrust the head turns (trTw), so the side tines swing past each other */
@@ -6550,7 +6634,8 @@ function trEnhF(st,k,gr,mk,u,u2,al){
 const TRGR=12;   /* the trident is held this much nearer its middle (the owner asked, 1.6.1) */
 function weapon2(x,y,ang,w,off,cnt,en){
  g.save();g.translate(x+(w===3?0:off),y);g.rotate(ang);g.lineJoin='round';if(w===6)g.translate(-TRGR,0);
- if(en)enhBack(w,en,cnt);
+ const bq=w===3&&en&&BQV.on,bb=bq?Math.max(0,off)*.2:0;   /* the bow drawn by bqBow, and its bend, for its aura */
+ if(en)enhBack(w,en,cnt,bb);
  if(w===0){ /* sword: leather grip, brass guard and pommel, fullered blade */
   g.fillStyle='#5a3a1e';g.fillRect(-10,-2,12,4);g.fillStyle='#3a2414';g.fillRect(-7,-2,2,4);g.fillRect(-3,-2,2,4);
   g.fillStyle='#caa24a';circ(-11,0,3.2);g.fill();g.beginPath();g.moveTo(1,-9);g.quadraticCurveTo(4,0,1,9);g.lineTo(5,9);g.quadraticCurveTo(7,0,5,-9);g.closePath();g.fill();
@@ -6595,7 +6680,7 @@ function weapon2(x,y,ang,w,off,cnt,en){
   g.fillStyle='#d9b84a';g.fillRect(36.6,-5,1.8,10);g.fillRect(52.6,-5,1.8,10);
   g.fillStyle='#ffa040';circ(45.5,0,2.7);g.fill();g.strokeStyle='#5a2a08';g.lineWidth=.8;g.stroke();g.fillStyle='#fff0c8';circ(44.7,-.8,.9);g.fill();
   g.fillStyle=steel(-3,3);g.beginPath();g.moveTo(56,-2.6);g.lineTo(67,0);g.lineTo(56,2.6);g.closePath();g.fill();g.strokeStyle='#22262e';g.lineWidth=.8;g.stroke()}
- if(en)enhFront(w,en,w===3?off:0,cnt);
+ if(en)enhFront(w,en,w===3?off:0,cnt,bb,bq);
  g.restore()}
 /* shields: the rim shows the level (iron, steel, silver, gilt, gold); level 5 shimmers */
 function drawShield(k,x,y,rot,s,glw,spk){
