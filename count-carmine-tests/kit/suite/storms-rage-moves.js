@@ -2,7 +2,7 @@
    blows in blue thunder. G raises the axe and thrusts it at the aim, and a bolt leaps from its spike: it strikes the first foe ahead (34, stunned)
    and leaves a foe behind alone; a foe at point-blank range too, with the spike kept above the ground; with no foe it runs on ahead into the
    ground, and stops at the island's end; with mouse aim it flies at the pointer; in the air the hero hangs
-   while casting. Holding G adds nothing yet (one bolt, the short recharge, no held skill). The axe still makes its Quake Slam. A light blow that
+   while casting. A tap is one bolt with the short recharge (held G, Thunderfall, is step 3b's test). The axe still makes its Quake Slam. A light blow that
    lands throws an arc of lightning at the foe; the heavy calls a bolt from the sky and bursts in blue, where the axe's bursts in orange. None of
    it is a storm zone (the weather's lightning is what counts towards finding the axe). Out of a pose made by hand both hands are on the haft at
    once. The HUD shows its own skill icon. */
@@ -42,10 +42,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 4. in the air the hero hangs while casting */
  reset(7,{on:false,y:G-160,vy:0});const y0=P.y;D.g=.15;let fired=null;run(.3,()=>{if(fired===null&&fb().length)fired=P.y-y0});
  rec('in the air the hero hangs while casting (falls less than 12 px before the bolt)',fired!==null&&fired<12,{fired});
- /* 5. holding G: one bolt, the short recharge, no held skill */
- reset(7);foe(520);D.g=.15;let nb=0,seen=new Set(),hk=0;run(2,()=>{K.g=1;for(const b of fb())if(b.hd&&!seen.has(b)){seen.add(b);nb++}if(P.hk)hk=1});keys();
+ /* 5. a tap (G let go at once): one bolt, the short recharge, no held skill (held G is Thunderfall since step 3b: storms-rage-held.js) */
+ reset(7);foe(520);D.g=.15;let nb=0,seen=new Set(),hk=0;run(2,()=>{for(const b of fb())if(b.hd&&!seen.has(b)){seen.add(b);nb++}if(P.hk)hk=1});keys();
  const pe=pops.filter(p=>/Earthshaker|Thunderfall/.test(p.t)).length;out.data.held={nb,hk,cdt:P.cdt[7],sk0:P.sk0,pe};
- rec('holding G adds nothing yet: one bolt, the short recharge, no held skill and its name never shown',nb===1&&!hk&&Math.abs(P.cdt[7]-WP[7].cd*P.cdm)<1e-9&&P.sk0===''&&!pe,out.data.held);
+ rec('a tap is one bolt with the short recharge: no held skill, its name never shown',nb===1&&!hk&&Math.abs(P.cdt[7]-WP[7].cd*P.cdm)<1e-9&&P.sk0===''&&!pe,out.data.held);
  /* 6. the axe still makes its Quake Slam */
  reset(2);D.g=.15;step(DT);const s2=P.sk0;run(.5);
  rec('the axe still makes its Quake Slam (and no bolt of Storm\'s Rage)',s2==='slam'&&cracks.some(k=>k.big)&&!fb().length,{s2,cr:cracks.length,fb:fb().length});
