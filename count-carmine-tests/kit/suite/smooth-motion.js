@@ -1,24 +1,30 @@
-/* smoother motion (psm): the hero's legs and the weapon at rest blend into a new state over PSMT instead of jumping in one frame.
-   One walk through the real game loop (frame() at 120 a second): stand, run, jump while running, land, stop, a light attack, a jump in place.
-   It is played twice, with PSM=0 (as before) and PSM=1, and the drawn legs (P.psm.lg.d) and weapon angle (P.psm.an.d) are compared frame by frame. */
+/* smoother motion (psm): the hero's legs and the weapon at rest blend into a new state over PSMT instead of jumping in one frame, and a dash
+   has a stride of its own. Every walk goes through the real game loop (frame()) and is played twice, with PSM=0 (as before) and PSM=1, (the hero's moves draw no random numbers, so both go
+   the same way: checked); the drawn legs (P.psm.lg.d) and weapon angle (P.psm.an.d) are compared frame by frame.
+   1. One walk at 120 frames a second: stand, run, jump while running, land, stop, a light attack, a jump in place.
+   2. A walk for each of the 7 weapons at 60 a second: a light attack while starting to run, heavy, skill, knife or dagger or trident throw,
+      shield throw, block, an air swing, an air heavy (Air Smash, downslam, Sky Shot), a double jump, a dash from standing and one while running.
+   3. A hit-stop in the middle of a blend; a pose made by hand (PZ); drawing twice in a frame; drawing outside frame(). */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
- let ts=1e6;const fr=()=>{ts+=1000/120;frame(ts)};
+ let ts=1e6,HZ=120;const fr=()=>{ts+=1000/HZ;frame(ts)};
  const lg=()=>P.psm&&P.psm.lg?P.psm.lg.d.slice():null,an=()=>P.psm&&P.psm.an?P.psm.an.d[0]:null;
- const start=()=>{localStorage.clear();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;
+ const start=w=>{localStorage.clear();readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6])SAVE.wf[q]=1;SAVE.she='thr';SAVE.shs={thr:3};readRun(1);save();startPlay();cut=null;
   setupStage(3,{s:3,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];PL=[];fade=0;P.x=300;P.y=G;P.on=true;   /* PL=[]: flat ground, so both walks go the same way (the ledges are new each time) */
-  P.vy=0;gs.ev=null;for(const k in K)K[k]=0;
-  T=100;last=ts;delete P.psm};   /* the same clock in every walk (the weapon at rest sways with T; last: the first frame is 1/120 s too), and no blend left from the walk before */
- /* the walk; hook(i) runs after frame i */
- const walk=(on,hook)=>{PSM=on;start();const rows=[];let i=0;
-  const run=(sec)=>{for(let n=0;n<Math.round(sec*120);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an;
-    rows.push({i,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y});if(hook)hook(i,rows);i++}};
+  P.vy=0;gs.ev=null;for(const k in K)K[k]=0;if(w!==undefined){P.w=w;stats();P.hp=P.mh;P.st=P.ms}
+  T=100;ts=1e6;last=ts;delete P.psm};   /* the same clock in every walk (the weapon at rest sways with T; ts and last: every frame's step is the same to the last digit), and no blend left from the walk before */
+ let rows=null,ii=0,hook=null,pd=null;
+ /* a row per frame; dr: the hero was drawn in it (psm hands out a new array each time it runs: not while the hero blinks after a hit or a slam) */
+ const run=sec=>{for(let n=0;n<Math.round(sec*HZ);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an,dr=!!L&&L.d!==pd;pd=L?L.d:null;
+   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr});if(hook)hook(ii,rows);ii++}};
+ const walk=(on,h)=>{HZ=120;PSM=on;start();rows=[];ii=0;pd=null;hook=h||null;
   run(.4);press('d');run(.5);press('w');run(.15);rel('w');run(.9);rel('d');run(.5);press('e');run(.08);rel('e');run(.6);press('w');run(.15);rel('w');run(1.0);
-  for(const k in K)K[k]=0;PSM=1;return rows};
- const off=walk(0),on=walk(1);
+  for(const k in K)K[k]=0;PSM=1;hook=null;return rows};
  const dmax=(p,q)=>Array.isArray(p)?Math.max(...p.map((v,j)=>Math.abs(q[j]-v))):Math.abs(q-p);
- const rest=m=>m&&m!=='a';
+ const rest=m=>m&&m!=='a'&&m!=='pz';
+ /* ---- 1. the walk at 120 a second ---- */
+ const off=walk(0),on=walk(1);
  /* fastest change between two frames, in radians a second; legs: all frames; weapon: frames at rest or coming back to rest (into an attack and
     during it the weapon moves as the attack says) */
  const fast=(rows,k)=>{let m=0,at='';for(let i=1;i<rows.length;i++){const a=rows[i-1],b=rows[i];if(a[k]==null||b[k]==null)continue;
@@ -35,24 +41,73 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   for(let i=0;i<on.length;i++){if(i>0&&(on[i].lm!==on[i-1].lm||on[i].am!==on[i-1].am))last=i;if(i-last<nb)continue;n++;
    if(dmax(on[i].lg,off[i].lg)>1e-9||Math.abs(on[i].an-off[i].an)>1e-9){bad={i,on:on[i],off:off[i]};break}}
   rec('0.1 s after each change of state the legs and the weapon are exactly as before (the run cycle keeps its full swing)',!bad&&n>300,bad||{n})}
- /* into an attack the weapon answers at once */
- {const k=on.findIndex((r,i)=>i>0&&r.am==='a'&&on[i-1].am!=='a');
-  rec('on the first frame of a light attack the weapon is where the attack puts it (no blend into it)',k>0&&Math.abs(on[k].an-off[k].an)<1e-9,{k,on:on[k]&&on[k].an,off:off[k]&&off[k].an})}
+ /* ---- 2. every weapon, every move ---- */
+ const walkW=(on,w)=>{HZ=60;PSM=on;start(w);rows=[];ii=0;pd=null;hook=null;
+  const act=(k,h)=>{press(k);run(h);rel(k)},full=()=>{P.st=P.ms;P.acd=0;P.dcd=0;if(P.cds)P.cds[P.w]=0;P.kt=0;P.ktk=0};
+  run(.3);press('d');run(.06);act('e',.05);run(.45);rel('d');run(.3);   /* a light attack while the legs blend into the run */
+  full();act('r',.35);run(.7);full();act('g',.05);run(1);full();act('q',.05);run(.6);full();act('x',.05);run(.6);act('f',.4);run(.3);
+  full();act('w',.12);run(.1);act('e',.05);run(.8);   /* an air swing */
+  full();act('w',.12);run(.15);full();act('r',.05);run(1.2);   /* an air heavy */
+  full();act('w',.1);run(.15);act('w',.08);run(1);   /* a double jump: the somersault */
+  full();act('c',.05);run(.5);press('d');run(.2);full();act('c',.05);run(.4);rel('d');run(.4);   /* dashes */
+  for(const k in K)K[k]=0;PSM=1;return rows};
+ const WN=['sword','spear','axe','bow','daggers','rapier','trident'],seen=new Set(),seenOff=new Set(),W={};let pathBad=null,actBad=null,pzBad=null,afterBad=null,stride=0,nAct=0,nPz=0,nAfter=0;
+ const BW=PSMT+1.5/60;   /* a blend lasts PSMT on its clock (PSC, which stands still in a hit-stop), plus the frame it starts on */
+ for(let w=0;w<7;w++){const a=walkW(0,w),b=walkW(1,w),d={onLg:0,offLg:0,onAn:0,offAn:0,at:''};
+  a.forEach(r=>seenOff.add(r.lm));b.forEach(r=>seen.add(r.lm));
+  let lc=-1e9,lf=null,lt=null,ldh=-1e9,pv=null,qv=null;   /* lc: the blend clock at the last change of state, lf and lt: the frames either side of it; ldh: the clock at the last frame of a dash; pv, qv: the last frames drawn */
+  for(let i=0;i<b.length;i++){const o=a[i],n=b[i];
+   if(!pathBad&&(!o||o.x!==n.x||o.y!==n.y||o.dr!==n.dr||(n.dr&&(o.am!==n.am||(n.lm!=='dh'&&o.lm!==n.lm)))))pathBad={w:WN[w],i,off:o,on:n};
+   if(!n.dr||!o.dr)continue;   /* the hero is not drawn in this frame: nothing to compare */
+   const p=pv,q=qv;pv=n;qv=o;
+   if(o.am==='a'||o.am==='pz'){nAct++;if(!actBad&&Math.abs(o.an-n.an)>1e-9)actBad={w:WN[w],i,off:o,on:n}}
+   if(o.lm==='pz'){nPz++;if(!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'in',off:o,on:n}}
+   if(p&&p.lm==='pz'&&n.lm!=='pz'&&n.lm!=='dh'&&!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'out',off:o,on:n};
+   if(p&&p.am==='pz'&&n.am!=='pz'&&!pzBad&&Math.abs(o.an-n.an)>1e-9)pzBad={w:WN[w],i,what:'weapon out',off:o,on:n};
+   if(n.lm==='dh'&&dmax(n.lg,[-.75,.35,.7,.5])<1e-9)stride++;
+   if(p&&(n.lm!==p.lm||n.am!==p.am)){lc=n.c;lf=p;lt=n}if(n.lm==='dh')ldh=n.c;
+   const inB=n.c-lc<BW;
+   /* how fast the pose moves at a change of state and through its blend, between two frames in a row (not into or out of a pose made by
+      hand; the weapon not into an attack) */
+   if(p&&p.i===n.i-1&&inB){const lgOk=lt.lm!=='pz'&&lf.lm!=='pz',anOk=rest(lt.am)&&lf.am!=='pz';
+    if(lgOk){const v=dmax(p.lg,n.lg)*60;if(v>d.onLg){d.onLg=v;d.at=lf.lm+'>'+lt.lm+' @'+i}if(n===lt)d.offLg=Math.max(d.offLg,dmax(q.lg,o.lg)*60)}
+    if(anOk){const v=Math.abs(n.an-p.an)*60;if(v>d.onAn){d.onAn=v;d.atA=lf.am+'>'+lt.am+' @'+i}if(n===lt)d.offAn=Math.max(d.offAn,Math.abs(o.an-q.an)*60)}}
+   /* after the blend, exactly as before (not in a dash's stride, which is new, nor in the blend out of it) */
+   if(!inB&&n.c-ldh>=BW&&n.lm!=='dh'){nAfter++;if(!afterBad&&(dmax(o.lg,n.lg)>1e-9||Math.abs(o.an-n.an)>1e-9))afterBad={w:WN[w],i,off:o,on:n}}}
+  for(const k of ['onLg','offLg','onAn','offAn'])d[k]=+d[k].toFixed(1);W[WN[w]]=d}
+ out.data.weapons=W;out.data.wmodes=[...seen];
+ const need=['idle','run','air','fl','cr','st','as','sm','pl','sk','dh','pz'];
+ rec('the weapon walks visit every state of the legs: standing, running, jump, somersault, landing, stance, air swing, Air Smash, downslam, Sky Shot, dash, a pose made by hand',need.every(m=>seen.has(m))&&!seenOff.has('dh'),{seen:[...seen],missing:need.filter(m=>!seen.has(m)),offDh:seenOff.has('dh')});
+ rec('with every weapon the hero goes the same way with and without: only the drawing changes',!pathBad,pathBad);
+ rec('every weapon: in every attack, skill, throw and block the weapon is exactly where the move puts it, from its first frame (no blend into a move)',!actBad&&nAct>200,actBad||{nAct});
+ rec('a pose made by hand (throws, downslams, the forge, climbing, scenes) is drawn exactly as before, going in and coming out',!pzBad&&nPz>0,pzBad||{nPz});
+ rec('every weapon: 0.1 s after each change of state the legs and the weapon are exactly as before',!afterBad&&nAfter>2000,afterBad||{nAfter});
+ /* a blend (smoothstep over PSMT) moves at most 1.5 x the distance / PSMT: 1.5 rad back from an Air Smash is 25 a second at its fastest,
+    where the same in one frame was 90 */
+ {const v=Object.values(W),onL=Math.max(...v.map(d=>d.onLg)),offL=Math.max(...v.map(d=>d.offLg)),onA=Math.max(...v.map(d=>d.onAn)),offA=Math.max(...v.map(d=>d.offAn));
+  rec('every weapon: at a change of state the legs move at most 30 radians a second with PSM=1 and the weapon going back to rest at most 35 (both jumped by more than 60 before)',onL<=30&&offL>60&&onA<=35&&offA>60,{onL,offL,onA,offA,W})}
+ rec('a dash takes its stride: the front leg reaching, the back one trailing',stride>=7,{stride});
+ /* ---- 3. a hit-stop, a pose made by hand, drawing twice, drawing outside the loop ---- */
+ /* a hit-stop holds the blend still, as it holds the rest of the game; it goes on after */
+ {let at=-1,held=0,moved=false,L0=null;
+  walk(1,(i,rs)=>{const r=rs[rs.length-1];if(at<0&&i>0&&rs[i-1].lm==='idle'&&r.lm==='run'){at=i;L0=r.lg;hst=.1}
+   else if(at>=0&&i>at&&!moved){if(dmax(r.lg,L0)<1e-12)held++;else moved=true}});
+  rec('a hit-stop in the middle of a blend holds the legs still for its length, and the blend goes on after it',at>0&&held>=11&&held<=13&&moved,{at,held,moved})}
+ /* a pose made by hand is drawn as made, and afterwards the hero's own pose at once */
+ {PSM=1;HZ=120;start();for(let n=0;n<20;n++)fr();const pz={legs:[-.9,1.4,.5,1.2],ang:1.1,nb:1};PZ=pz;fr();const inS=lg(),inA=an();PZ=null;fr();const outS=lg(),outA=an(),off1=P.psm.an.m;
+  rec('a scene pose (PZ) is drawn exactly as made; the frame after it, the hero\'s own pose exactly (no blend out of it)',dmax(inS,pz.legs)<1e-9&&Math.abs(inA-1.1)<1e-9&&dmax(outS,[0,0,0,0])<1e-9&&Math.abs(outA-1.1)>.5,{inS,inA,outS,outA,off1})}
  /* the same pose when the hero is drawn twice in a frame, and journey figures leave the hero's blend alone */
  {let twice=null,jn=null,seen=0;const want=[];
-  walk(1,(i,rows)=>{const r=rows[rows.length-1];if(i>0&&rows[i-1].lm!==r.lm)want.push(i);
+  walk(1,(i,rs)=>{const r=rs[rs.length-1];if(i>0&&rs[i-1].lm!==r.lm)want.push(i);
    if(want.length&&i===want[0]+3&&seen<3){seen++;want.shift();const s0=JSON.stringify(P.psm);
     FRD=1;try{draw()}finally{FRD=0}if(JSON.stringify(P.psm)!==s0&&!twice)twice={i,lm:r.lm};
     const s1=JSON.stringify(P.psm);jnHero(200,200,{mv:true,wt:1.3,on:false,vy:-300});if(JSON.stringify(P.psm)!==s1&&!jn)jn={i}}});
   rec('drawn twice in one frame the hero is drawn the same, and a journey figure drawn between leaves the blend alone',seen===3&&!twice&&!jn,{seen,twice,jn})}
  /* a picture drawn outside the game loop (tests, film scripts) shows the exact pose, even halfway through a blend */
- {let got=null;walk(1,(i,rows)=>{const r=rows[rows.length-1];if(got===null&&i>0&&rows[i-1].lm==='idle'&&r.lm==='run'){
+ {let got=null;walk(1,(i,rs)=>{const r=rs[rs.length-1];if(got===null&&i>0&&rs[i-1].lm==='idle'&&r.lm==='run'){
    const mid=P.psm.lg.f?1:0;draw();got={mid,eq:dmax(lg(),off[i].lg)<1e-9,f:P.psm.lg.f}}});
   rec('mid-blend, a draw() outside frame() shows the exact new pose and ends the blend',got&&got.mid===1&&got.eq&&got.f===null,got)}
- /* a scene pose is drawn as made, and the hero blends out of it */
- {PSM=1;start();for(let n=0;n<20;n++)fr();const pz={legs:[-.9,1.4,.5,1.2],ang:1.1,nb:1};PZ=pz;fr();const inS=lg(),inA=an();PZ=null;fr();const outS=lg();for(let n=0;n<20;n++)fr();const later=lg();
-  rec('a scene pose (PZ) is drawn exactly as made; afterwards the legs blend out of it and settle',dmax(inS,pz.legs)<1e-9&&Math.abs(inA-1.1)<1e-9&&dmax(outS,pz.legs)>0&&dmax(outS,later)>0&&dmax(later,[0,0,0,0])<1e-9,{inS,inA,outS,later})}
  /* the switch */
- rec('PSM, PSMT, PSMD and FRD exist; PSMT is 0.09 s; outside drawing the flags are down',typeof PSM==='number'&&PSMT===.09&&PSMD===0&&FRD===0,{PSM,PSMT,PSMD,FRD});
+ rec('PSM, PSMT, PSMD, FRD and PSC exist; PSMT is 0.09 s; outside drawing the flags are down',typeof PSM==='number'&&PSMT===.09&&PSMD===0&&FRD===0&&typeof PSC==='number',{PSM,PSMT,PSMD,FRD,PSC:typeof PSC});
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();
