@@ -69,7 +69,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  const ok2=(()=>{try{SAVE.wl=[7,0];if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0;g.setTransform(S,0,0,S,0,0);drawWin();mode='play';return true}catch(e){return String(e)}})();
  rec('the Victory screen lays it on the steps',ok2===true,ok2);
 
- /* F. a mini boss finished with it: the general finisher for now (FIN.gen) */
+ /* F. a mini boss finished with it: its own finisher since step 5a (FIN[7]; storms-rage-fin.js checks it) */
  fresh(ALL,[7,0]);const s4=+Object.keys(MINI).find(k=>MINI[k]==='warlord');setupStage(s4);cut=null;gs.ev=null;const mb=enemies.find(e=>e.mini);
  mb.x=500;mb.y=G;mb.s='idle';mb.tm=9;mb.inv=0;mb.guard=0;mb.esh=0;eshots=[];zones=[];P.x=440;P.y=G;P.on=true;P.vy=0;P.f=1;P.w=7;stats();
  scErr='';mb.hp=1;window.__noCamp=0;hurtFoe(mb,999,'H');const st=!!(SCN&&SCN.k==='fin');let t=0;while(SCN&&t<9){step(DT);T+=DT;draw();t+=DT}window.__noCamp=1;
