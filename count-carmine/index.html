@@ -1595,12 +1595,13 @@ const SRK={c:.14,f:.19,t:.42,r:420,d:34,s:1,e:16,er:56,off:6,tip:64,lo:.42,
 function srTip(a,off){const aa=clamp(a,-2.8,1.8)*.7+.35,L=off+SRK.tip;return[3.9+Math.cos(aa)*9.8+Math.cos(a)*L,-38.6+Math.sin(aa)*9.8+Math.sin(a)*L]}
 /* the bolt's angle, hero-relative (0 ahead, + down), from the shoulder; ex: foes already struck, aimed at only when there is no other. Standing,
    an aim level with the hero points down at most SRK.lo, or the spike would dip under the feet (a foe that close stands under the haft, and
-   srBoltFire strikes it there); an aim well below the feet (a foe under a ledge) has no such limit */
+   srBoltFire strikes it there). On a ledge an aim well below the feet (a foe under it) has no such limit; on the ground itself the limit always
+   holds (a pointer in the dirt would put the spike under the floor) */
 function srAim(ex){const sy=P.y-35;let a,ty=sy;
  if(sgAim()&&SG.pin){a=sgElev(13,-35);ty=SG.py+camY}
  else{let b=null,bd=1e9;for(const o of foes()){const dx=(o.x-P.x)*P.f,dy=cy(o)-sy;if(dx>8&&dx<SRK.r+60&&Math.abs(dy)<dx*1.4+30){const d=Math.hypot(dx,dy)+(ex&&ex.includes(o)?1e4:0);if(d<bd){bd=d;b=o}}}
   if(b){a=Math.atan2(cy(b)-sy,Math.max(24,(b.x-P.x)*P.f-13));ty=cy(b)}else a=.12}
- return clamp(a,-1.1,P.on&&ty<P.y+20?SRK.lo:1.1)}
+ return clamp(a,-1.1,P.on&&(P.y>=G-2||ty<P.y+20)?SRK.lo:1.1)}
 /* before each of Thunderfall's bolts: the held direction turns the hero; with none, and no foe within reach ahead but one behind, the hero turns to it */
 function srTurn(hd){if(hd){P.f=hd;return}if(sgAim())return;const fo=foes().filter(o=>Math.abs(o.x-P.x)>8&&Math.abs(o.x-P.x)<SRK.r+60&&Math.abs(cy(o)-(P.y-35))<Math.abs(o.x-P.x)*1.4+30);
  if(fo.length&&!fo.some(o=>(o.x-P.x)*P.f>0))P.f=-P.f}
@@ -1611,19 +1612,21 @@ function srBoltStep(ld,hd,dt){
  if(!P.did){P.srA=srAim(P.hk?P.hs:null);if(P.e>=SRK.f){P.did=1;srBoltFire(P.srA,P.hk)}}
  if(!P.hk){   /* the tap; G still held at 0.3 s: Thunderfall (skEnd pops its name and sets the long recharge) */
   if(P.e>=.3&&P.gh&&K.g)skEnd(.3);else if(P.e>=SRK.t)skEnd(SRK.t);
-  if(P.hk){P.hf=1;P.srA0=P.srA;P.e=0;P.did=0;srTurn(hd)}return}
- /* Thunderfall: SRK.hn more bolts, each raised from where the last one pointed; after the last, or as soon as G is let go after a bolt, the leap */
+  if(P.hk){P.hf=1;P.srA0=P.srA;P.e=0;P.did=0;if(P.srHit)P.hs.push(P.srHit);srTurn(hd)}return}   /* the tap's target counts as struck */
+ /* Thunderfall: SRK.hn more bolts, each raised from where the last one pointed, each at a foe not yet struck while there is one (P.hs); after the last,
+    or as soon as G is let go after a bolt, the leap */
  if(P.e>=SRK.hc){P.hn++;P.hf=1-P.hn/SRK.hn;if(P.hn>=SRK.hn||!K.g)return srJump();P.srA0=P.srA;P.e=0;P.did=0;srTurn(hd)}}
 /* Thunderfall's leap: up with the axe raised (SRK.jv), at the top a bolt from the sky strikes the axe and the hero hangs (SRK.ap), then the dive
    (SRK.dv) and the smash where it lands. Nothing landed on within 1.8 s (off the island): it ends, as the Jump Smash does. In water (a flood
-   or the ocean) there is no leap: the smash bursts where the hero is, without cracks */
+   or the ocean) there is no leap: the smash bursts where the hero is, without cracks; a dive that ends in water bursts there the same way */
 function srJump(){P.hf=0;P.e=0;P.did=0;
  if(oqIn()||wtIn(P)){P.srJ=4;srSmash(1);return}
  P.srJ=1;P.vy=-SRK.jv;P.on=false;sfx('swing_axe_heavy',{v:.8,p:.75});spark(P.x,P.y-6,AUC[7][1],12)}
 function srJumpStep(ld){
  if(P.srJ===1){if(P.vy>=0||P.e>=SRK.jt){P.srJ=2;P.e=0;const t=srTip(-2.55,-2),x=P.x+P.f*t[0],y=P.y+t[1];srBolt(x+P.f*20,Math.min(-10,y-460),x,y,{l:.24,w:1.2});sfx('thunder_strike',{x,v:.7});flash=Math.max(flash,.12)}}
  else if(P.srJ===2){P.vy=Math.min(P.vy,0);if(P.e>=SRK.ap){P.srJ=3;P.e=0}}
- else if(P.srJ===3){P.vy=Math.max(P.vy,SRK.dv);if(ld){P.srJ=4;P.e=0;srSmash(0)}else if(P.e>1.8)heldEnd()}
+ else if(P.srJ===3){if(oqIn()||wtIn(P)){P.srJ=4;P.e=0;srSmash(1);return}   /* dived into water: the wet smash there, not on the ground under it */
+  P.vy=Math.max(P.vy,SRK.dv);if(ld){P.srJ=4;P.e=0;srSmash(0)}else if(P.e>1.8)heldEnd()}
  else if(P.e>=SRK.ld)heldEnd()}
 /* the smash: a blue blast SRK.sr wide (SRK.sd as 'Q', and Quake Slam's daze), lightning bursting out of the blow, cracks, Quake Slam's two
    ground waves and its rule for the ledges around, and SRK.cn bolts striking along the cracks one after another, both ways, on the ground it
@@ -1646,8 +1649,9 @@ function srBoltFire(a,held){
  const t=srTip(a,SRK.off),x0=P.x+P.f*t[0],y0=P.y+t[1],ux=P.f*Math.cos(a),uy=Math.sin(a),bk=SRK.off+SRK.tip;
  let L=SRK.r,hit=null;if(y0>=G-2)L=0;else if(uy>.02)L=Math.min(L,(G-y0)/uy);   /* down to the ground */
  if(ux>0)L=Math.min(L,Math.max(0,(WW-10-x0)/ux));else if(ux<0)L=Math.min(L,Math.max(0,(GX0+10-x0)/ux));   /* not past the island's ends */
- for(const o of foes()){const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6;   /* along the haft too (bk back from the spike to the hand) */
-  if(al>-bk-rad&&al<L+rad&&sd<rad&&(!hit||al<hit.t))hit={o,t:al}}
+ for(const o of foes()){const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6,k=al+(held&&P.hs.includes(o)?1e6:0);   /* along the haft too (bk back from the spike to the hand); a held bolt passes over the foes already struck while there is another in its path */
+  if(al>-bk-rad&&al<L+rad&&sd<rad&&(!hit||k<hit.k))hit={o,t:al,k}}
+ P.srHit=hit?hit.o:null;
  const x1=hit?hit.o.x:x0+ux*L,y1=hit?cy(hit.o):y0+uy*L,C=AUC[7];   /* it ends on the foe it strikes */
  srBolt(x0,y0,x1,y1,{l:.3,w:1.25,hd:1});
  sfx('thunder_strike',{x:x1,v:.8});flash=Math.max(flash,.14);shake=Math.max(shake,10);hst=Math.max(hst,.05);

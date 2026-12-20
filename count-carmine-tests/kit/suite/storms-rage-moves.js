@@ -39,6 +39,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 3. mouse aim: at the pointer */
  reset(7);SG.aim=true;SG.pin=true;SG.px=P.x+200-cam;SG.py=P.y-35-200-camY;const want=Math.atan2(-200,187);D.g=.15;bo=null;run(.5,()=>{const b=fb().find(q=>q.hd);if(b&&!bo)bo=Object.assign({},b)});SG.aim=false;SG.pin=false;
  rec('with mouse aim the bolt flies at the pointer',!!bo&&Math.abs(ang(bo)-want)<.05,{bo,a:bo&&ang(bo),want});
+ /* 3b. mouse aim into the dirt just ahead, on the ground itself: the aim keeps its limit, so the bolt still starts above the ground (step 3b lifts
+    the limit only on a ledge, for a foe below it) */
+ reset(7);SG.aim=true;SG.pin=true;SG.px=P.x+100-cam;SG.py=G+50-camY;D.g=.15;bo=null;run(.5,()=>{const b=fb().find(q=>q.hd);if(b&&!bo)bo=Object.assign({},b)});SG.aim=false;SG.pin=false;
+ rec('with mouse aim into the dirt just ahead, the aim keeps its limit and the bolt starts above the ground',P.srA<=SRK.lo+1e-9&&!!bo&&bo.y0<G-2,{srA:P.srA,lo:SRK.lo,bo});
  /* 4. in the air the hero hangs while casting */
  reset(7,{on:false,y:G-160,vy:0});const y0=P.y;D.g=.15;let fired=null;run(.3,()=>{if(fired===null&&fb().length)fired=P.y-y0});
  rec('in the air the hero hangs while casting (falls less than 12 px before the bolt)',fired!==null&&fired<12,{fired});
