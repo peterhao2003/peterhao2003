@@ -6927,10 +6927,11 @@ function fiPic(){g.save();
    an attack or a skill back to rest). INTO an attack the weapon moves at once, so a strike still answers its key on the same frame. Only the hero
    drawn in the world blends (PSMD, set round drawWorld's drawP), and only in the game loop (FRD, set round frame's draw): journey figures,
    souls and afterimages are drawn as before, and a test or a picture that draws without frame() sees the exact pose. The clock is PSC, which
-   step() moves, so a blend waits through a hit-stop or a menu as the rest of the game does. A pose made by hand (pz: scenes, climbing, throws,
-   the forge, the chest, the downslams) is drawn exactly as made, going in and coming out. A dash has a stride of its own (dh), blended in and
-   out. PSM=0 switches all of it off (the picture is then the same as before, pixel for pixel) */
-var PSM=1,PSMD=0,FRD=0,PSC=0;const PSMT=.09;
+   frame() moves except in a hit-stop (PSH), so a blend holds still through a hit-stop as the rest of the game does, and runs on while the hero
+   makes camp (frame() runs that without step()). A pose made by hand (pz: scenes, climbing, throws, the forge, the chest, the downslams; and
+   making camp) is drawn exactly as made, going in and coming out. A dash has a stride of its own (dh), blended in and out, not in water.
+   PSM=0 switches all of it off (the picture is then the same as before, pixel for pixel) */
+var PSM=1,PSMD=0,FRD=0,PSC=0,PSH=0;const PSMT=.09;
 function psm(k,m,v,inn){if(!PSMD)return v;
  const q=P.psm||(P.psm={}),s=q[k];if(!s){q[k]={m,d:v,f:null,t:0};return v}
  if(s.m!==m){s.f=PSM&&inn&&FRD&&s.m!=='pz'?s.d:null;s.t=PSC-DT;s.m=m}   /* PSC-DT: this frame already moves one step; out of a pose made by hand, none */
@@ -6983,7 +6984,7 @@ function drawP(){
  P.ln=lerp(P.ln||0,lean,Math.min(1,DT*16));
  if(pz){if(pz.ang!==undefined)ang=pz.ang;else if(pz.limp)ang=lerp(ang,1.45,pz.limp);off=pz.off||0}
  /* legs: run cycle with knees, tuck in the air, deep bend on landing, wide stance in a swing */
- const crouch=P.lt>0&&!air?clamp(P.lt/.12,0,1):0,dh=PSM&&PSMD&&!pz&&P.dash>0&&!(air&&P.flip>0);let tf,kf,tb,kb;   /* dh: a dash's stride (smoother motion), not in a somersault */
+ const crouch=P.lt>0&&!air?clamp(P.lt/.12,0,1):0,dh=PSM&&PSMD&&!pz&&!CAMPA&&P.dash>0&&!(air&&P.flip>0)&&!wtSw()&&!oqpOn();let tf,kf,tb,kb;   /* dh: a dash's stride (smoother motion), not in a somersault, nor at camp (CAMPA lasts till its menu closes: the hero sits by the fire), nor in water */
  if(k0==='smash'||(k0==='plunge'&&!P.did)){tf=-.95;kf=1.5;tb=.45;kb=1.25}
  else if(k0==='plunge'){tf=-.6;kf=1.2;tb=.35;kb=1}
  else if(k0==='skyshot'){tf=-1.15;kf=.55;tb=.6;kb=1.1}
@@ -6995,9 +6996,9 @@ function drawP(){
  else{tf=-.46*st;kf=.3*st;tb=.4*st;kb=.12*st}
  if(pz){if(pz.legs)[tf,kf,tb,kb]=pz.legs;else if(pz.limp){const l=pz.limp;tf=lerp(tf,.1,l);kf=lerp(kf,.3,l);tb=lerp(tb,-.08,l);kb=lerp(kb,.4,l)}}
  /* smoother motion (psm): the legs, and the weapon at rest, blend into a new state */
- {const lm=pz?'pz':k0==='smash'||(k0==='plunge'&&!P.did)?'sm':k0==='plunge'?'pl':k0==='skyshot'?'sk':air&&sp&&P.air?'as':dh?'dh':crouch?'cr':air?(P.flip>0?'fl':'air'):mv?'run':st>0?'st':'idle',
-   L=psm('lg',lm,[tf,kf,tb,kb],!pz);tf=L[0];kf=L[1];tb=L[2];kb=L[3];
-   const am=pz?'pz':ang!==ang0?'a':air?'air':mv?'run':'idle';ang=psm('an',am,[ang],am!=='a'&&am!=='pz')[0]}
+ {const hm=pz||camp,lm=hm?'pz':k0==='smash'||(k0==='plunge'&&!P.did)?'sm':k0==='plunge'?'pl':k0==='skyshot'?'sk':air&&sp&&P.air?'as':dh?'dh':crouch?'cr':air?(P.flip>0?'fl':'air'):mv?'run':st>0?'st':'idle',
+   L=psm('lg',lm,[tf,kf,tb,kb],!hm);tf=L[0];kf=L[1];tb=L[2];kb=L[3];
+   const am=hm?'pz':ang!==ang0?'a':air?'air':mv?'run':'idle';ang=psm('an',am,[ang],am!=='a'&&am!=='pz')[0]}
  const LT=11,LS=14,ext=(t,k)=>LT*Math.cos(t)+LS*Math.cos(t+k),hipY=air?0:(LT+LS-Math.max(ext(tf,kf),ext(tb,kb)))*.9,bob=mv||air?0:Math.sin(T*2.6)*.7;
  let sy=1;if(P.dk>0)sy=.6;else if(crouch)sy=1-crouch*.1;else if(air&&P.jt<.14)sy=1+.12*(1-P.jt/.14);else if(air)sy=1+Math.abs(vy)*.03;
  const bs=spin?Math.cos(spin):1,bsx=(bs<0?-1:1)*Math.max(.3,Math.abs(bs));
@@ -14200,7 +14201,7 @@ function draw(){sgCur();
 
 /* ================= simulation step and loop ================= */
 function step(dt){
- PSC+=dt;ST.time+=dt;SS.time+=dt;   /* PSC: the smoother motion's clock (psm) */
+ ST.time+=dt;SS.time+=dt;
  if((SCN||cut||FG)&&P)P.shSp=0;   /* the Throwing Shield's spikes go in while a scene, a walk or the forge holds the game still: upP, which moves them, does not run then */
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
@@ -14305,7 +14306,7 @@ function frame(ts){
  else if(mode==='play'){
   if(!cut&&!FG&&!SCN){if(tap('tab'))toggleMenu();else if(tap('i'))toggleMenu('inv')}
   hdKey();if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=3;i++)if(tap(''+i)){if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else pickRoute(i-1);break}
-  if(!menuOpen){if(hst>0)hst-=dt;else step(dt);qfBanT(dt)}}
+  if(!menuOpen){if(hst>0){hst-=dt;PSH=1}else step(dt);qfBanT(dt)}}
  else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
   if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){sfx('ui_start');startEndless()}else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
  if(mode!==lastMode){if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);
@@ -14318,6 +14319,7 @@ function frame(ts){
  for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.l-=dt;if(p.l<=0){fx.splice(i,1);continue}if(!p.nog)p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
  ghosts=ghosts.filter(o=>(o.dl-=dt)>0);bursts=bursts.filter(b=>(b.l-=dt)>0);pops=pops.filter(p=>(p.l-=dt)>0);cracks=cracks.filter(k=>(k.l-=dt)>0);dzfx=dzfx.filter(q=>(q.l-=dt)>0);rings=rings.filter(r=>(r.l-=dt)>0);bolts=bolts.filter(b=>(b.l-=dt)>0);fxStep(dt);
  shake*=Math.pow(.85,dt*60);flash=Math.max(0,flash-dt*1.8);hurtV=Math.max(0,hurtV-dt);fade=Math.max(0,fade-dt*1.6);
+ if(!PSH)PSC+=dt;PSH=0;   /* psm's clock stands still in a hit-stop */
  FRD=1;try{draw()}finally{FRD=0}   /* psm: the hero blends only in the game loop */
  for(const k in D)if(D[k]>0)D[k]-=dt}
 function sched(){if(SLEEP)return;if(fastOK()){if(!mcOn){mcOn=true;MC.port2.postMessage(0)}}else if(!rafOn){rafOn=true;requestAnimationFrame(rafTick)}}
