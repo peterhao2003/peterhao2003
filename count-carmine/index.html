@@ -4188,7 +4188,9 @@ function trLoose(){
  const an=aimAng(),x=P.x+P.f*20,y=P.y-34;
  P.trO={x,y,vx:P.f*Math.cos(an)*TRV*trSh(),vy:Math.sin(an)*TRV*trSh(),sp:TRV*trSh(),tr:0,t:0,ret:0,hit:[],rh:[],d:TRD+2*P.sk.kni,hx:[]};P.trF=.24;
  sfx('tri_throw',{x});spark(x,y,'#bff8ee',8);if(fx.length<650)for(let i=0;i<6;i++)fx.push({x,y,vx:P.f*(120+rnd()*200),vy:-60-rnd()*120,l:.4+rnd()*.3,c:'#8ff0dc',s:2+rnd()*2,rd:1})}
-function trCatch(q){P.trO=null;if(q)return;sfx('tri_catch',{x:P.x});spark(P.x+P.f*8,P.y-34,'#8ff0dc',10);rings.push({x:P.x+P.f*8,y:P.y-34,l:.2,m:.2,R:26,c:'#bff8ee'})}
+function trCatch(q){P.trO=null;if(q)return;sfx('tri_catch',{x:P.x});spark(P.x+P.f*8,P.y-34,'#8ff0dc',10);rings.push({x:P.x+P.f*8,y:P.y-34,l:.2,m:.2,R:26,c:'#bff8ee'});
+ /* the water line splashes in the hand */
+ if(fx.length<640)for(let i=0;i<9;i++){const a=-PI/2+(rnd()-.5)*2.6,v=90+rnd()*160;fx.push({x:P.x+P.f*8,y:P.y-34,vx:Math.cos(a)*v,vy:Math.sin(a)*v,l:.35+rnd()*.3,c:rnd()<.5?'#effdff':'#8ff0dc',s:2+rnd()*2.5,rd:1})}}
 const trNear=(q,x,y)=>!(q.t==='wraith'&&q.phz)&&Math.abs(q.x-x)<20+10*((q.sc||1)-1)&&Math.abs(cy(q)-y)<30*(q.sc||1);
 /* the thrown trident goes through a raised guard (the guard stays up): "it pierces". Never for a mini boss or the Count */
 function pwThrowHit(q,d){const gd=q!==B&&!q.mini&&q.guard>0?q.guard:0;if(gd)q.guard=0;try{return trHit(q,d,'K')}finally{if(gd&&!q.dead&&!q.guard)q.guard=gd}}
@@ -4273,8 +4275,8 @@ function trStep(dt){
   if(o.t>4)trCatch(1);   /* failsafe: it never stays away */
   else if(!o.ret){o.x+=o.vx*dt;o.y+=o.vy*dt;o.tr+=o.sp*dt;
    for(const q of foes())if(!o.hit.includes(q)&&trNear(q,o.x,o.y)){o.hit.push(q);if(pwThrowHit(q,o.d))trPierce(q,o)}
-   if(o.tr>=TRR||o.x<Math.max(12,GX0+12)||o.x>WW-12||o.y>G-4||o.y<(CUR.tall?-1400:-30)){o.ret=1;sfx('tri_return',{x:o.x});rings.push({x:o.x,y:o.y,l:.22,m:.22,R:30,c:'#8ff0dc'});spark(o.x,o.y,'#e8fffb',6)}}
-  else{const dx=P.x-o.x,dy=(P.y-34)-o.y,d=Math.hypot(dx,dy)||1,s=Math.min(d,o.sp*1.2*dt);o.x+=dx/d*s;o.y+=dy/d*s;
+   if(o.tr>=TRR||o.x<Math.max(12,GX0+12)||o.x>WW-12||o.y>G-4||o.y<(CUR.tall?-1400:-30)){o.ret=1;o.rt=0;sfx('tri_return',{x:o.x});rings.push({x:o.x,y:o.y,l:.22,m:.22,R:30,c:'#8ff0dc'});spark(o.x,o.y,'#e8fffb',6)}}
+  else{o.rt=(o.rt||0)+dt;const dx=P.x-o.x,dy=(P.y-34)-o.y,d=Math.hypot(dx,dy)||1,s=Math.min(d,o.sp*1.2*dt);o.x+=dx/d*s;o.y+=dy/d*s;
    for(const q of foes())if(!o.rh.includes(q)&&trNear(q,o.x,o.y)){o.rh.push(q);if(pwThrowHit(q,o.d*TRB))trPierce(q,o)}
    if(Math.hypot(P.x-o.x,P.y-34-o.y)<30)trCatch()}
   if(P.trO)for(let i=tk60(o,dt);i>0;i--){o.hx.push(o.x,o.y);if(o.hx.length>16)o.hx.splice(0,2)}}
@@ -12896,6 +12898,24 @@ function pwTideFront(){if(!P||P.trGs!==gs||FG||cut||!P.trTd)return;g.lineCap='ro
  for(const t of P.trTd){if(t.fall||!(t.y>wtLv+10))continue;const a=t.f>0?t.f/.35:1,h=(34+8*Math.sin(T*9))*(t.f>0?.4+.6*a:1),x=t.x,y=t.y,d=t.d;
   halo(x,y-h*.55,h*1.25,'#e8fffb',.3*a);g.globalAlpha=.9*a;g.strokeStyle='#effdff';g.lineWidth=2.6;g.beginPath();g.moveTo(x-d*h*1.5,y-1);g.quadraticCurveTo(x-d*h*.7,y-h*.2,x-d*h*.25,y-h*.85);
   g.quadraticCurveTo(x+d*h*.2,y-h*1.18,x+d*h*.62,y-h*.78);g.quadraticCurveTo(x+d*h*.3,y-h*.8,x+d*h*.2,y-h*.52);g.stroke();g.globalAlpha=1}}
+/* the water line of the trident's return (the owner: "instead of just flying back there will be a line of water holding the back and pulling it
+   back to your hands"): it lashes out from the hand at TRLV px/s (o.rt counts from the turn), so it reaches the butt in under 0.1 s even on
+   a short return (off a wall or the ground), holds the butt, and a wave runs along it toward the hand while it draws the trident home. It shortens as the butt nears the hand and is gone before the catch. The butt is TRLB
+   behind o: the grip is drawn 46 behind it, the butt 37.5 behind the grip. Only drawn: the flight and the catch are as they were */
+const TRLV=3000,TRLB=83.5;
+function trLine(o,an){
+ const hx=P.x+P.f*8,hy=P.y-34,ca=Math.cos(an),sa=Math.sin(an),gap=Math.hypot(o.x-P.x,o.y-(P.y-34))-TRLB,f=clamp((gap-8)/30,0,1);if(f<=0)return;
+ const bx=o.x-ca*TRLB,by=o.y-sa*TRLB,k=Math.min(1,(o.rt||0)*TRLV/(Math.hypot(bx-hx,by-hy)||1)),ex=hx+(bx-hx)*k,ey=hy+(by-hy)*k,dx=ex-hx,dy=ey-hy,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,
+  wv=Math.max(1,L/62),A=Math.min(3.6,L*.05),N=Math.max(6,Math.round(L/7)),pt=(u,o2)=>{const w=A*Math.sin(PI*u)*Math.sin(TAU*u*wv+T*17)+(o2||0);return[hx+dx*u+nx*w,hy+dy*u+ny*w]},
+  path=o2=>{g.beginPath();for(let i=0;i<=N;i++){const q=pt(i/N,o2);if(i)g.lineTo(q[0],q[1]);else g.moveTo(q[0],q[1])}};
+ /* a rope of water: a soft glow, the teal body, and a light streak along its upper side */
+ g.lineCap=g.lineJoin='round';path();g.globalAlpha=.28*f;g.strokeStyle='#4fe0c8';g.lineWidth=10;g.stroke();g.globalAlpha=.78*f;g.lineWidth=4.6;g.stroke();
+ path(ny>0?-1.1:1.1);g.globalAlpha=.9*f;g.strokeStyle='#e8fffb';g.lineWidth=1.5;g.stroke();
+ /* drops shaken off the line */
+ g.fillStyle='#bff8ee';for(let i=0;i<6;i++){const l=(T*1.8+i*.37)%1,q=pt((i+.5)/6);g.globalAlpha=f*(1-l)*.9;circ(q[0],q[1]+3+l*14,1.9*(1-l)+.5);g.fill()}
+ /* the water holding the butt once the lash reaches it, and the glow in the hand */
+ if(k>=1){g.globalAlpha=.6*f;g.fillStyle='#4fe0c8';circ(ex,ey,4.6);g.fill();g.globalAlpha=f;g.strokeStyle='#e8fffb';g.lineWidth=1.4;g.beginPath();g.arc(ex,ey,6,T*14,T*14+3.6);g.stroke()}
+ g.globalAlpha=1;halo(hx,hy,12,'#4fe0c8',.6*f)}
 function trDraw(){
  if(!P||P.trGs!==gs||FG)return;trTw=0;
  if(cut||SCN){if(P.trO||P.trW>0||P.trA>0||P.trBu||(P.trTd&&P.trTd.length))trHome();return}   /* walking to the next island, or a scene: no flight or wave is left hanging in the air: it is back in hand, as scenes set the fight's shots aside */
@@ -12907,7 +12927,7 @@ function trDraw(){
  const o=P.trO;
  if(o){const an=o.ret?Math.atan2(o.y-(P.y-34),o.x-P.x):Math.atan2(o.vy,o.vx),h=o.hx;
   if(h.length>=4){g.lineCap='round';for(let i=2;i<h.length;i+=2){const u=i/h.length;g.globalAlpha=u*.65;g.strokeStyle=i>=h.length-4?'#e8fffb':'#4fe0c8';g.lineWidth=1+6*u;g.beginPath();g.moveTo(h[i-2],h[i-1]);g.lineTo(h[i],h[i+1]);g.stroke()}g.globalAlpha=1}
-  halo(o.x,o.y,32,'#4fe0c8',.55);weapon2(o.x-Math.cos(an)*46,o.y-Math.sin(an)*46,an,6,0,2,(P.en&&P.en[6])|0);halo(o.x+Math.cos(an)*60,o.y+Math.sin(an)*60,14,'#e8fffb',.8)}
+  if(o.ret)trLine(o,an);halo(o.x,o.y,32,'#4fe0c8',.55);weapon2(o.x-Math.cos(an)*46,o.y-Math.sin(an)*46,an,6,0,2,(P.en&&P.en[6])|0);halo(o.x+Math.cos(an)*60,o.y+Math.sin(an)*60,14,'#e8fffb',.8)}
  if(P.trA>0||P.trSw>0){const R0=trR(),x=P.x,y=P.y-30,fi=P.sk0==='aegis'&&!P.hk?clamp((P.e-.06)/.12,0,1):1,fo=P.trSw>0?1:clamp(P.trA/.35,0,1),a=Math.min(fi,fo);
   if(a>0){const R=R0*(.55+.45*fi)+Math.sin(T*7)*1.5,c=P.trSw||0;g.globalAlpha=a;
    g.fillStyle=radg(x,y,R*.3,R,'rgba(79,224,200,0)','rgba(79,224,200,'+(.12+.12*c).toFixed(2)+')','rgba(170,250,236,'+(.45+.2*c).toFixed(2)+')');circ(x,y,R);g.fill();
