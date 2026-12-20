@@ -3,7 +3,8 @@
    "make it so that the weapons are droped on the staors amd you sit straight looking with your hands on the chairs two side"): the hero drawing
    of the game itself (drawP) in a seated pose with a crown, every race and every weapon; nothing in the hand or slung on the back; each carried
    weapon lying on the steps where it would come to rest, never sunk into them, behind the statistics panel or in the title; the panel naming
-   race, shield and armor */
+   race, shield and armor. Seated like a king sitting back (the owner: "his arms look weird give him this pose", with a picture of a man on a
+   throne): a hand over the front end of each arm of the throne and both elbows bent outward, every race */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
@@ -65,8 +66,24 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* 3b. a hand rests on each arm of the throne (buildCastle: 358..372 and 428..442 wide, tops at G-70): the hero's own pixels there, every race */
  {const hs={};let ok=true;
   for(const race of RK){setup({race,w:race==='goblin'?3:6,o:2});T=50;draw1();const a=px();const J0=jnHero;jnHero=function(){};try{draw1()}finally{jnHero=J0}const b=px();
-   const h=[diff(a,b,358,372,G-68,G-52),diff(a,b,428,442,G-68,G-52)];hs[race]=h;if(h[0]<15||h[1]<15)ok=false}
+   const h=[diff(a,b,358,372,G-76,G-60),diff(a,b,428,442,G-76,G-60)];hs[race]=h;if(h[0]<15||h[1]<15)ok=false}
   out.data.hands=hs;rec('a hand rests on each arm of the throne, every race',ok,hs)}
+ /* 3e. the arms as they are drawn (arm2 strokes an upper arm 7.3 wide and a forearm 6.6 wide that meet at the elbow): two arms, each hand on top of
+    a throne arm's front end (358..372 or 428..442 wide, within 8 px of its top at G-70), each elbow at least 5 px outside the straight line from
+    shoulder to hand, on the side away from the body, every race (the first try, hands at 365 and 435, bent them only 2 px: still straight) */
+ {const C=CanvasRenderingContext2D.prototype,bad={},one={};
+  for(const race of RK){setup({race,w:race==='goblin'?3:6,o:2});T=50;const segs=[];let path=[],on=0;const M0=C.moveTo,L0=C.lineTo,S0=C.stroke,J0=jnHero;
+   const pt=(c,x,y)=>{const q=c.getTransform().transformPoint(new DOMPoint(x,y));return[q.x/S,q.y/S]};
+   C.moveTo=function(x,y){if(on)path=[pt(this,x,y)];return M0.apply(this,arguments)};C.lineTo=function(x,y){if(on)path.push(pt(this,x,y));return L0.apply(this,arguments)};
+   C.stroke=function(){const w=this.lineWidth;if(on&&path.length===2&&(Math.abs(w-7.3)<.01||Math.abs(w-6.6)<.01))segs.push({u:w>7,a:path[0],b:path[1]});return S0.apply(this,arguments)};
+   jnHero=function(){on=1;try{return J0.apply(this,arguments)}finally{on=0}};
+   try{draw1()}finally{C.moveTo=M0;C.lineTo=L0;C.stroke=S0;jnHero=J0}
+   const arms=[];for(const up of segs.filter(q=>q.u))for(const fo of segs.filter(q=>!q.u))if(Math.hypot(up.b[0]-fo.a[0],up.b[1]-fo.a[1])<.01&&!arms.some(m=>m.e===up.b))arms.push({s:up.a,e:up.b,h:fo.b});
+   const r=arms.map(m=>{const vx=m.h[0]-m.s[0],vy=m.h[1]-m.s[1],wx=m.e[0]-m.s[0],wy=m.e[1]-m.s[1],z=vx*wy-vy*wx,off=z/Math.hypot(vx,vy);
+    const onArm=(m.h[0]>=358&&m.h[0]<=372||m.h[0]>=428&&m.h[0]<=442)&&m.h[1]>=G-78&&m.h[1]<=G-62;return{h:m.h.map(v=>+v.toFixed(1)),out:+(off*-Math.sign(vx)).toFixed(1),onArm}});
+   if(race==='human')one.human=r;
+   const sides=r.map(q=>q.h[0]<400?'L':'R').sort().join('');if(r.length!==2||sides!=='LR'||!r.every(q=>q.onArm&&q.out>=5))bad[race]=r}
+  out.data.arms=one;rec('each hand lies over the front end of a throne arm and both elbows bend outward, every race',!Object.keys(bad).length,bad)}
  /* 3c. nothing of the hero or the weapons (glowing at a high stage) reaches into the title */
  {setup({w:6,o:2,en:{6:30,2:30},race:'vampire',ar:['helm']});const J0=jnHero,A0=window.winArms;draw1();const a=px();jnHero=function(){};if(A0)winArms=function(){};try{draw1()}finally{jnHero=J0;if(A0)winArms=A0}const b=px();
   const n=diff(a,b,285,515,66,114);rec('nothing of the hero or the glowing weapons reaches into the VICTORY title',n===0,{n})}
