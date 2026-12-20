@@ -5,7 +5,8 @@
    key of the page's storage is the same after it, finished or skipped, even after a minute in it, when the autosave would have run), leaves a
    saved run to Continue, counts a step only for its own move and only once, never refuses a move (recharges and stamina), can be left at every
    step and in the middle of a move (Enter, the camp key, the Skip button), names the player's keys (or the touch pad's buttons), draws its
-   card in both HUD modes, and starts by itself at a new save's first Begin, then goes on to the run (step 2) */
+   card in both HUD modes, and starts by itself at an empty save's first Begin, then goes on to the run (step 2; tutorial-first.js clicks
+   through a real first visit) */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 const HUD0=sgGet('hud','simple');
@@ -148,7 +149,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  rec('28 opened from the menu\'s button first, the first Begin does not start it again',!TUT&&mode==='play'&&CUR.goal!=='tut',{tut:!!TUT,mode});
  toTitle();
  newSave();SAVE.mat.iron=3;save();delete slotOf(SLOT).ask;beginNew();const v29=TS.view;titleAct({t:'first-skip'});titleAct({dgo:1});
- rec('29 an old save from before that panel (it has been saved) gets the panel, but not the tutorial',v29==='first'&&!TUT&&mode==='play'&&CUR.goal!=='tut',{v29,tut:!!TUT,mode});
+ rec('29 a save with things in it (as an old save from before that panel has: here some iron) gets the panel, but not the tutorial',v29==='first'&&!TUT&&mode==='play'&&CUR.goal!=='tut',{v29,tut:!!TUT,mode});
+ toTitle();
+ newSave();openMenu('race');const rb=$('menu').querySelector('button[data-race="human"]');if(rb)rb.click();const t31=SAVE.t;$('go').click();beginNew();titleAct({t:'first-skip'});titleAct({dgo:1});
+ rec('31 a newcomer who picked a race in the camp first (which saves the save) still gets it',!!rb&&t31>0&&!menuOpen&&!!TUT&&TUT.then===1,{rb:!!rb,t31,menu:menuOpen,tut:!!TUT});
+ tutLeave(1);toTitle();
+ newSave();beginNew();titleAct({t:'first-skip'});titleAct({t:'back'});SAVE.mat.wood=2;beginNew();const v32=TS.view;titleAct({dgo:1});
+ rec('32 the save is looked at again at the difficulty: given something in between (here wood, as a save code read in would), no tutorial',v32==='diff'&&!TUT&&mode==='play'&&CUR.goal!=='tut',{v32,tut:!!TUT,mode});
  toTitle();
  newSave();beginNew();titleAct({t:'first-set',pw2:'test-only'});const v30=TS.view;titleAct({dgo:2});
  rec('30 giving the save a password at that panel starts the tutorial too',v30==='diff'&&!!TUT&&TUT.then===1&&DIFF===2,{v30,tut:!!TUT,DIFF});
