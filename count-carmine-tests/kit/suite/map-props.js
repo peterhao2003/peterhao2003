@@ -1,8 +1,8 @@
 /* more details on every map (the owner: "add more details to all maps"). Each of the 8 normal themes gets a landmark behind its trees (a
    windmill, a ruined arch, a barn, a cottage, a broken watchtower, a log cabin, a cottage with lit windows) and small props in the gaps
    between the trees (mdBack and mdProps, painted into the scenery strip). Checked for each theme, and on the title: the landmark and the props
-   are there, nothing else changes (the ground, the grass, the sky strips, the ledges), nothing is cut off at the top of the strip, the same
-   island always gets the same things, and a flooded island keeps its sea look and a climb its rock face (no details on either) */
+   are there, nothing else changes (the ground, the grass, the sky strips, the ledges), nothing is cut off at the top of the strip, no prop
+   stands taller than MDH (so none seems to stand on a low ledge), the same island always gets the same things, and a flooded island keeps its sea look and a climb its rock face (no details on either) */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -25,6 +25,14 @@ try{
  const top=A=>{let n=0;for(let i=0;i<A.w*2*4;i+=4)if(A.d[i+3]>8)n++;return n};
  const same=(a,b)=>{if(a.length!==b.length)return false;for(let i=0;i<a.length;i++)if(a[i]!==b[i])return false;return true};
  const sameO=(a,b)=>Object.keys(a).every(k=>a[k]===b[k])&&Object.keys(b).every(k=>a[k]===b[k]);
+ /* how high the props reach, in px above the ground line (strip row 222): glows left out (a halo is light, not a thing) and bare trees painted
+    aside (they are trees, like the old ones behind the ledges; their random draws still happen, so it is the real island) */
+ const SC=document.createElement('canvas').getContext('2d');
+ const reach=()=>{const sv={h:halo,d:mdDead,p:mdProps};let A,B;halo=()=>{};mdDead=function(){const a=arguments;onto(SC,()=>sv.d.apply(null,a))};
+  try{A=build();mdProps=()=>{};B=build()}finally{halo=sv.h;mdDead=sv.d;mdProps=sv.p}
+  let y0=-1;for(let y=0;y<A.h&&y0<0;y++)for(let x=0;x<A.w;x++){const i=(y*A.w+x)*4,a=A.d,b=B.d;
+   if(Math.abs(a[i+3]-b[i+3])>8||Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>24){y0=y;break}}
+  return y0<0?0:+(222-y0/A.k).toFixed(1)};
  const ALL=()=>{const sv={b:mdBack,p:mdProps};
   const D1=build();mdBack=()=>{};const D2=build();mdBack=sv.b;mdProps=()=>{};const D3=build();mdBack=()=>{};const D0=build();mdBack=sv.b;mdProps=sv.p;const D1b=build();
   const lm=mdLmk();return{D0,D1,D2,D3,D1b,lm}};
@@ -36,7 +44,9 @@ try{
    rec(t+': props stand in the gaps between the trees, all along the island',props>=2500&&ndX(D1,D3,0,WW/2)>=600&&ndX(D1,D3,WW/2,WW)>=600,out.data[t]);
    rec(t+': only the scenery strip changes: ground, grass, sky strips and ledges are the same without the details',sameO(D1.o,D0.o),{with:D1.o,without:D0.o});
    rec(t+': nothing is cut off at the top of the strip',top(D1)===0,{top:top(D1)});
-   rec(t+': painted again, the same island gets exactly the same details (no rnd)',same(D1.d,D1b.d))}
+   rec(t+': painted again, the same island gets exactly the same details (no rnd)',same(D1.d,D1b.d));
+   const hi=reach();out.data[t].reach=hi;
+   rec(t+': no prop stands taller than MDH (72 px), under the lowest ledges (80 px up), so none seems to stand on a ledge',typeof MDH==='number'&&MDH<=72&&hi<=MDH+1.5,{reach:hi,MDH:typeof MDH==='number'?MDH:'missing'})}
   /* the title (th is TTH, a copy of dusk; CUR is the reset meadow) */
   fresh();toTitle();{const {D0,D1,D2,D3}=ALL(),land=nd(D1.d,D2.d),props=nd(D1.d,D3.d);out.data.title={k:mdTh(),land,props,cur:CUR.th};
    rec('the title has the dusk details too (its theme is a copy of dusk)',mdTh()==='dusk'&&land>=700&&props>=1500&&sameO(D1.o,D0.o),out.data.title)}
