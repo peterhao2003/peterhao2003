@@ -5996,7 +5996,8 @@ function mdPump(x,s,r){const n=1+Math.floor(r()*3);
 function mdLeaves(x,s,r){const w=17*s,h=10*s,L=th.leaf;
  g.fillStyle=L[0];g.beginPath();g.moveTo(x-w,2);g.quadraticCurveTo(x,-h*2,x+w,2);g.closePath();g.fill();
  for(let i=0;i<16;i++){const a=r()*PI,q=r(),lx=x+Math.cos(a)*w*.9*q,ly=-Math.sin(a)*h*1.1*q;g.fillStyle=L[i%3];g.beginPath();g.ellipse(lx,ly,2.8*s,1.5*s,r()*PI,0,TAU);g.fill()}}
-function mdCrystal(x,s,r){const c=['#b48cff','#ff9ac8'][Math.floor(r()*2)],n=3+Math.floor(r()*2);
+/* pink only: purple is the glow of a dropped dagger and of the totems' ward, and a dagger lying in front of a purple crystal was hard to see */
+function mdCrystal(x,s,r){const c=['#ff9ac8','#ff86b8'][Math.floor(r()*2)],n=3+Math.floor(r()*2);
  for(let i=0;i<n;i++){const h=(15+r()*16)*s*(i===Math.floor(n/2)?1.35:1),w=(3.2+r()*1.5)*s;
   g.save();g.translate(x+(i-(n-1)/2)*6*s,1);g.rotate((i-(n-1)/2)*.22);g.fillStyle=mix(c,'#000000',.28);g.beginPath();g.moveTo(-w,0);g.lineTo(-w,-h*.8);g.lineTo(0,-h);g.lineTo(w,-h*.8);g.lineTo(w,0);g.closePath();g.fill();
   g.fillStyle=c;g.beginPath();g.moveTo(-w,0);g.lineTo(-w,-h*.8);g.lineTo(0,-h);g.lineTo(0,0);g.closePath();g.fill();g.fillStyle='rgba(255,255,255,.5)';g.fillRect(-w*.6,-h*.75,w*.35,h*.6);g.restore()}
