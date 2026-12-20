@@ -195,6 +195,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #title{position:absolute;inset:3px;border-radius:8px;overflow:hidden;pointer-events:none;color:var(--m-fg);font-size:12px;font-size:clamp(11px,1.5cqw,22px)}
 #title>*{pointer-events:auto}
 #tmain{position:absolute;left:5%;top:31%;width:35%;max-height:60%;display:flex;flex-direction:column;gap:.5em}
+#tmain .trow{display:flex;gap:.5em}#tmain .trow>button{flex:1 1 0;min-width:0}   /* Tutorial and How to play share a row, so the menu keeps its height */
 #title button{font:700 1.05em var(--disp);letter-spacing:.06em;color:#fff3d6;background:#1d1029eb;border:1px solid #ffe9b83d;border-radius:.6em;padding:.45em .9em;cursor:pointer;text-align:left;transition:background-color .15s,border-color .15s}
 #title button:hover:not(:disabled),#title button:focus-visible{background:#2c1a3d;border-color:var(--m-gold)}
 #title button:focus-visible{outline:2px solid var(--m-gold);outline-offset:2px}
@@ -226,7 +227,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #title .tpanel button.go[data-sgo="1"],#title .tpanel button.go[data-t="first-set"],#title .tpanel button.danger{background:var(--m-go);border-color:var(--m-gobd)}
 #title .tpanel button.go[data-sgo="1"]:hover:not(:disabled),#title .tpanel button.go[data-sgo="1"]:focus-visible,#title .tpanel button.go[data-t="first-set"]:hover:not(:disabled),#title .tpanel button.go[data-t="first-set"]:focus-visible,#title .tpanel button.danger:hover:not(:disabled),#title .tpanel button.danger:focus-visible{background:#b80d33;border-color:var(--m-gold)}
 @container (max-width:620px){
- #tmain{left:3%;top:35%;width:58%;display:grid;grid-template-columns:1fr 1fr;gap:.35em}
+ #tmain{left:3%;top:35%;width:58%;display:grid;grid-template-columns:1fr 1fr;gap:.35em}#tmain .trow{display:contents}
  #title button{padding:.35em .6em}#title button.pri{font-size:1.05em}#title button small{display:none}
  #tfoot{display:none}.tpanel{inset:2%}.tpanel.narrow{inset:2% 2% auto;max-height:96%}.sgrid{grid-template-columns:1fr}}
 #pad{display:none;gap:6px;flex-wrap:wrap;justify-content:center}
@@ -869,7 +870,7 @@ addEventListener('blur',()=>{for(const k in K)K[k]=0});
 document.querySelectorAll('#pad button').forEach(b=>{const k=b.dataset.k;
  b.addEventListener('pointerdown',e=>{e.preventDefault();press(k)});
  ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>rel(k)))});
-cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
+cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(TUT&&tutHit(e))return tutLeave(1);if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
 /* ---------- settings (sg): the player's own keys and mouse buttons, and the preferences of this device ----------
    The game goes on reading its actions by their old key letters (K.e, tap('r'), press('tab')): nothing outside this block changes.
    A physical key or mouse button is translated into such a letter by the table `alias` above, which sgApply() rebuilds from the
@@ -1112,9 +1113,9 @@ try{const s=JSON.parse(localStorage.getItem(sKey(n)));if(s&&typeof s==='object')
  if(s.shield&&!SAVE.shs.std)SAVE.shs.std=clamp(s.sl|0,1,5);
  if(!Array.isArray(s.pe)&&s.perk)SAVE.pe=[s.perk]}}catch(e){}}
 readSave(SLOT);
-function saveRaw(){if(SLEEP)return;try{localStorage.setItem(sKey(SLOT),JSON.stringify(SAVE))}catch(e){}}
+function saveRaw(){if(SLEEP||TUT)return;try{localStorage.setItem(sKey(SLOT),JSON.stringify(SAVE))}catch(e){}}
 let SLOTSOK=false;
-function save(){SAVE.t=Date.now();saveRaw();if(SLOTSOK)touchSlot();cloudPush();wsPush()}
+function save(){if(TUT)return;SAVE.t=Date.now();saveRaw();if(SLOTSOK)touchSlot();cloudPush();wsPush()}
 
 /* ---------- data ---------- */
 const BASE=[
@@ -4603,7 +4604,7 @@ function sw2Sk(){const s=P.sk0;if(s==='srbolt')sfx('swing_axe_heavy',{v:.55,p:1.
 /* G kept down: the Bat Swarm takes over, or the Lunge becomes the Piercing Charge; the other held skills sound at every spin, volley, slam or blink */
 function sw2Held(sw){if(sw)sfx('skill_bat_swarm');else if(P.sk0==='lunge')sfx('skill_lunge',{p:.8})}
 /* light attacks chain through three moves if you keep attacking; heavy attacks alternate */
-function swingStart(k){P.act=k;P.e=0;P.did=0;P.aid++;P.fst=fists();P.air=!P.on;const sh=!!shK(),n=k==='L'?(sh?4:3):(sh?3:2);
+function swingStart(k){tutDid(k);P.act=k;P.e=0;P.did=0;P.aid++;P.fst=fists();P.air=!P.on;const sh=!!shK(),n=k==='L'?(sh?4:3):(sh?3:2);
  if(k==='L'){P.cmb=P.lat<.55?(P.cmb+1)%n:0;P.sv=P.cmb}else{P.hv=(P.hv+1)%n;P.sv=P.hv}
  P.shc=sh;P.sb=sh&&P.sv===2;sw2Swing(k);
  /* Velvet Waltz: a vampire with the rapier steps behind the nearest foe for the third thrust */
@@ -5034,7 +5035,7 @@ function bqBow(off){const v=BQV;if(!v.on)return false;v.on=0;
 function heldEnd(){P.sk0='';P.hk=0;P.srJ=0}
 function skEnd(tEnd){
  if(P.gh&&K.g){if(P.e<Math.max(tEnd,.3))return;
-  P.hk=1;P.ht=0;P.hn=0;P.hf=1;if(P.sk0!=='step')P.hs=[];/* Shadow Dance keeps the foe the Step just struck, so it blinks to another first */P.cds[P.w]=P.cdt[P.w]=HCD[P.w]*P.cdm;const sw=P.w===5&&P.vamp;sw2Held(sw);if(sw){P.sk0='swarm';P.e=0;spark(P.x,P.y-30,'#7a2a7a',22)}pops.push({x:P.x,y:P.y-84,t:(sw?'Bat Swarm':HNM[P.w])+'!',l:1.1,c:WP[P.w].lc,big:1});return}
+  P.hk=1;P.ht=0;P.hn=0;P.hf=1;if(P.sk0!=='step')P.hs=[];/* Shadow Dance keeps the foe the Step just struck, so it blinks to another first */P.cds[P.w]=P.cdt[P.w]=HCD[P.w]*P.cdm;const sw=P.w===5&&P.vamp;sw2Held(sw);if(sw){P.sk0='swarm';P.e=0;spark(P.x,P.y-30,'#7a2a7a',22)}pops.push({x:P.x,y:P.y-84,t:(sw?'Bat Swarm':HNM[P.w])+'!',l:1.1,c:WP[P.w].lc,big:1});tutDid('gh');return}
  heldEnd()}
 /* the daze of a great blow (Quake Slam, Thunderfall's smash): the boss and the mini bosses are staggered by hand (stun() leaves them standing),
    the rest stunned for t. A longer daze already on (a guard just broken by this blow, a parry) is kept, as stun() does */
@@ -5063,7 +5064,7 @@ function upP(dt){
  if(ckUp(dt)){flyStep(dt);return}
  if(P.w===3)updLock();else P.lock=null;
  sw1Tick(dt);const busy=hnBusy(dt)||P.stun>0||!!P.sk0,dco=P.dcost*(P.act==='H'?2-bm('dcan'):1);   /* 2 or 3 Dash Cancel boons: dashing out of a heavy attack costs half, then no stamina */
- if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st>=dco&&D.c>0){tap('c');if(P.act){P.act='';spark(P.x,P.y-30,'#f59ad0',8)}P.st-=dco;   /* the Dash Cancel boon ends a heavy attack the way a hit does */
+ if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st>=dco&&D.c>0){tap('c');tutDid('c');if(P.act){P.act='';spark(P.x,P.y-30,'#f59ad0',8)}P.st-=dco;   /* the Dash Cancel boon ends a heavy attack the way a hit does */
  P.dash=.16+.02*P.sk.swi;P.dsp=700*(1+.08*P.sk.swi)*(wtIn(P)?P.fish?1.3:.75:1)*oqDash();P.dd=((K.d?1:0)-(K.a?1:0))||P.f;P.f=P.dd;P.dcd=P.dcdM;P.hs=[];P.blk=0;
   if(P.phantom||P.vamp)P.hurt=Math.max(P.hurt,P.dash+.06);spark(P.x,P.y-20,P.vamp?'#7a2a7a':'#cfe8ff',P.vamp?14:8);sfx(P.vamp?'hero_dash_bat':P.phantom?'hero_dash_phantom':'hero_dash');if(P.vamp&&P.w===5)blink()}
   if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st<dco&&D.c>0)sw1NoSt('c');
@@ -5089,7 +5090,7 @@ function upP(dt){
  if(P.mv&&P.on){P.wt+=dt*14;sw1Step();if(rnd()<dt*9)fx.push({x:P.x,y:P.y-2,vx:-dir*30,vy:-30,l:.25,c:'#c9a46b',s:3,rd:1})}
  /* a press of F that ends without a parry (its window ran out, or F was let go) means no parry for PCD s: blocking still works, so F cannot be mashed for parries */
   if(P.pcd>0)P.pcd-=dt;
-  if(free&&K.f&&!P.act&&P.st>0){if(!P.blk){P.blk=1;P.bt=P.pcd>0?9:0;P.pok=0;sfx('hero_guard_up',{v:.5})}const b0=P.bt;P.bt+=dt;if(b0<=pwin()&&P.bt>pwin()&&!P.pok){P.pcd=PCD;sfx('hero_parry_miss',{v:.45})}}
+  if(free&&K.f&&!P.act&&P.st>0){if(!P.blk){P.blk=1;P.bt=P.pcd>0?9:0;P.pok=0;sfx('hero_guard_up',{v:.5});tutDid('f')}const b0=P.bt;P.bt+=dt;if(b0<=pwin()&&P.bt>pwin()&&!P.pok){P.pcd=PCD;sfx('hero_parry_miss',{v:.45})}}
   else{if(P.blk&&P.bt<=pwin()&&!P.pok){P.pcd=PCD;sfx('hero_parry_miss',{v:.45})}P.blk=0}
  P.st=Math.min(P.ms,P.st+(P.blk?5:(P.act||P.sk0?0:P.sr))*dt);
  if(P.lh>2.5&&P.hp<P.mh)P.hp=Math.min(P.mh,P.hp+P.rg*dt);
@@ -5107,12 +5108,12 @@ function upP(dt){
   if(P.w===6)trKeys();   /* Q throws the trident; while it flies E, R, G and Q only say so */
   if(P.srW>0||bqE(w)){}   /* Storm's Rage: nothing else while it is wound up to be thrown (the keys wait for it) */
   else if(D.e>0&&P.st>=w.L.s&&!bqHoldE()){tap('e');swingStart('L');P.st-=w.L.s}
-  else if(D.r>0&&!P.on&&!(P.acd>0)&&P.st>=w.H.s&&dzAir()){tap('r')}   /* heavy in the air: Air Smash, the bow's Sky Shot or the Count's jump smash: all start in dzAir */
+  else if(D.r>0&&!P.on&&!(P.acd>0)&&P.st>=w.H.s&&dzAir()){tap('r');tutDid('air')}   /* heavy in the air: Air Smash, the bow's Sky Shot or the Count's jump smash: all start in dzAir */
   else if(D.r>0&&P.st>=w.H.s&&!bqNoHeavy()){tap('r');swingStart('H');P.st-=w.H.s}
-  else if(D.q>0&&(P.w===7?srQok():P.w===4||(P.w===5&&P.vamp)?P.kt<=0:!(P.ktk>0))){tap('q');if(P.w===7)srQkey();else throwQ()}   /* Storm's Rage: Q throws the axe, and calls it back */
+  else if(D.q>0&&(P.w===7?srQok():P.w===4||(P.w===5&&P.vamp)?P.kt<=0:!(P.ktk>0))){tap('q');if(P.w===7)srQkey();else throwQ();tutDid('q')}   /* Storm's Rage: Q throws the axe, and calls it back */
   else if(D.g>0&&fists()){tap('g');sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:P.w===7?'Thunderbolt needs the axe in hand':'Shadow Step needs a dagger in hand',l:1.2,c:P.w===7?AUC[7][1]:'#c58bff'})}
-  else if(D.g>0&&P.cds[P.w]<=0){tap('g');P.cds[P.w]=P.cdt[P.w]=w.cd*P.cdm;P.sk0=SKN[P.w];sw2Sk();P.e=0;P.did=0;P.hs=[];P.gh=1;P.hk=0;P.ht=0;P.hn=0;P.srJ=0;
-   if(!heldTip){heldTip=1;after(1.2,()=>{if(mode==='play'&&!cut)say('Tip: keep G held and the skill carries on, for a much longer recharge',3.6)})}}
+  else if(D.g>0&&P.cds[P.w]<=0){tap('g');tutDid('g');P.cds[P.w]=P.cdt[P.w]=w.cd*P.cdm;P.sk0=SKN[P.w];sw2Sk();P.e=0;P.did=0;P.hs=[];P.gh=1;P.hk=0;P.ht=0;P.hn=0;P.srJ=0;
+   if(!heldTip&&!TUT){heldTip=1;after(1.2,()=>{if(mode==='play'&&!cut)say('Tip: keep G held and the skill carries on, for a much longer recharge',3.6)})}}
   else if(D.x>0){tap('x');throwShield()}
    else sw1NoSt(D.e>0&&P.st<w.L.s?'e':D.r>0&&P.st<w.H.s?'r':'')}
  if(P.act){const a=WP[mvW()][P.act];P.e+=dt*(P.aspd||1)*oqSwing();if(!P.did&&P.e>=a.h){P.did=1;strike(P.act)}if(P.e>=a.t)P.act=''}
@@ -7395,7 +7396,7 @@ function drawP(){
   g.strokeStyle='rgba(0,0,0,.2)';g.beginPath();g.moveTo(-6.6,-36+by);g.quadraticCurveTo(-12-cs*.7,-28+by-lift*.2,tx+3.6,ty-6);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
  if(P.wolf)wtail();if(P.fish)fiBack(by,cs,cw);
  /* what you carry shows on your body: the weapon you are not holding hangs on your back or at your belt (blades in their sheaths), a quiver rides behind a bow, and a shield you cannot use with this weapon is slung over the cape */
- const cwl=FG?[]:carried(),ow=pz&&pz.bare?undefined:cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
+ const cwl=FG?[]:hudCw(),ow=pz&&pz.bare?undefined:cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
  const stowW=(ow,sto)=>{const dn=ow===4?P.dg:2;   /* only the daggers you still have go back in their sheaths */
   g.save();g.translate(sto.x,sto.y+by);g.scale(sto.s,sto.s);g.rotate(sto.a);weapon2(0,0,0,ow,0,dn,sto.sh?0:(P.en&&P.en[ow])|0);g.lineJoin='round';
   if(ow===0){g.fillStyle=lg(0,-4.6,0,4.6,'#8a5630','#4a2a12');rr(4.4,-4.7,51,9.4,2.4);g.fill();g.strokeStyle='#2a1608';g.lineWidth=1.1;g.stroke();g.fillStyle='#caa24a';rr(48,-4.7,7.4,9.4,2.4);g.fill();g.fillRect(4.4,-4.7,3.2,9.4)}
@@ -10855,7 +10856,7 @@ function setupStage(s,def){
  if(k>0){if(k>(SAVE.best|0)){SAVE.best=k;save()}if(k>=5)unlockRace('wolfkin')}
  th=TH[CUR.th]||TH.meadow;FG=null;
  if(g0==='boss'){WW=800;PL=BASE[0].map(mkPlat);const hp=Math.round(3100*HPMUL);B={x:620,y:G-34,base:G-34,hp,mh:hp,ph:1,s:'intro',t:1.8,f:-1,guard:0,sb:0,combo:0,kind:'',stuck:0,sc:1,last:''}}
- else if(g0==='oq')oqSetup(s);else if(g0==='mini'){WW=1000;PL=ARENA.map(mkPlat);enemies.push(mk(CUR.mini,WW-230,G,{tm:1.6}))}
+ else if(g0==='oq')oqSetup(s);else if(g0==='tut'){WW=800;PL=[]}else if(g0==='mini'){WW=1000;PL=ARENA.map(mkPlat);enemies.push(mk(CUR.mini,WW-230,G,{tm:1.6}))}
  else if(g0==='climb'){WW=800;PL=towerPlats();const tp=PL[PL.length-1];gs.top={x:tp.x+tp.w/2,y:tp.y,x1:tp.x+tp.w};
   ckSetup();
   chests.push({x:tp.x+70,y:tp.y,vy:0,open:0,item:chestItem()})}
@@ -10871,7 +10872,7 @@ function setupStage(s,def){
  if(CUR.forge&&g0!=='boss'&&g0!=='mini'&&g0!=='climb'&&g0!=='chase')gs.fx=g0==='rest'?WW/2+200:WW-340;else CUR.forge=false;hnLedge();
  /* a timed mid-island event on 40% of the islands that have no hazard (water does not count) (never on a chase, climb, rest stop, mini boss or the castle). Rolled on arrival, so a continued island may roll again */
  gs.ev=null;if(s>=2&&(!CUR.haz||CUR.haz==='flood')&&['clear','survive','totems','goblin'].includes(g0)&&rnd()<.4){const ks=['gust','bolts'].concat(PL.length>=2?['ledges']:[]);gs.ev={k:ks[Math.floor(rnd()*ks.length)],t:9,ph:0,on:0,dir:1,w:0,list:null}}
- lagHp=1;dirty=true;initAmb();startCut('arrive')}
+ lagHp=1;dirty=true;initAmb();if(g0==='tut')tutArrive();else startCut('arrive')}
 function startEndless(){mode='play';fx=[];B=null;newRace='';newPerk='';newWeap=0;newSR=0;newTier=0;P.hp=P.mh;P.st=P.ms;setupStage(NS+1)}
 
 /* ---------- goals ---------- */
@@ -10902,7 +10903,81 @@ function totemClock(dt){
  gs.tw=gs.tw0;gs.late=1;sfx('sw5_totem_call');for(const e of enemies)if(e.t==='totem'&&!e.dead){ring(e.x,e.y-40,80,'#c58bff');spark(e.x,e.y-50,'#c58bff',12)}
  if(enemies.filter(e=>!e.dead&&e.t!=='totem').length<8)edgeWave(2+(CUR.s>10?1:0),'#c58bff');
  say('Too slow! The totems called reinforcements',2.6)}
-function goalStep(dt){if(CUR.goal==='oq')return oqGoal(dt);
+/* ================= the tutorial (1.8.0): the moves, one at a time =================
+   The title's Tutorial button starts it: a practice island with no foe, hazard, event, chest or forge, that saves nothing. While TUT is set,
+   save, saveRaw, writeRun, saveSlots and the minute's autosave do nothing, so the save, the saved run (Continue) and the list of saves are just
+   as they were before it. The hero holds the sword whatever is carried, since another weapon's Q, G or air R does something else (the axe's Q
+   throws it away, the bow's air R is Sky Shot): the weapon bar, the keys 1 and 2 and the weapon on the hero's back see hudCw, never carried().
+   A step counts when the game starts its move: tutDid is called where each move begins, never at the bare key, so a rebound key, a click or a
+   tap counts the same, and a move the hero cannot make does not count. Stamina and health stay full and the moves' recharges empty, so no
+   move is ever refused. A done step says "Great!" for TUTOK s, then the next begins. The skip key (Enter), the camp key or the Skip button
+   leaves at any time; after the last step it leaves by itself TUTEND s later. Leaving goes back to the main menu (tutLeave) */
+var TUT=null;   /* var, not let: the save functions read it, and some of them run while the page loads */
+const TUTOK=.9,TUTEND=2.8,TUTB={x:W-142,y:15,w:128,h:26};   /* TUTB: the Skip button, at the card's top right */
+/* m: the move tutDid hears (L and H the light and heavy swings, air the air attack, g the skill, gh the held skill). k: its key.
+   pad: its button on the touch pad. tx: the words with today's keys (sgTx gives the player's), pt: the words with the touch pad's buttons.
+   up/pu: the air step's words once the hero is off the ground. hold: the key is held, and a bar under it fills */
+const TUTS=[
+ {m:'f',n:'Block',k:'f',pad:'Guard',tx:'Hold F to block',pt:'Hold Guard to block'},
+ {m:'L',n:'Attack',k:'e',pad:'Attack',tx:'Press E to attack',pt:'Tap Attack to attack'},
+ {m:'H',n:'Heavy attack',k:'r',pad:'Heavy',tx:'Press R for a heavy attack',pt:'Tap Heavy for a heavy attack'},
+ {m:'air',n:'Air Smash',k:'r',pad:'Heavy',tx:'Jump with W, then press R in the air',pt:'Tap Jump, then Heavy in the air',up:'Now press R!',pu:'Now tap Heavy!'},
+ {m:'g',n:'Skill',k:'g',pad:'Skill',tx:'Press G to use your skill',pt:'Tap Skill to use your skill'},
+ {m:'gh',n:'Long skill',k:'g',pad:'Skill',tx:'Hold G down to keep spinning',pt:'Hold Skill down to keep spinning',hold:1},
+ {m:'q',n:'Throw knives',k:'q',pad:'Throw',tx:'Press Q to throw knives',pt:'Tap Throw to throw knives'},
+ {m:'c',n:'Dash',k:'c',pad:'Dash',tx:'Press C to dash',pt:'Tap Dash to dash'}];
+function hudCw(){return TUT?[0]:carried()}
+/* the touch pad is on screen (the same test as its CSS): the words name its buttons, not keys. window.__tutPad sets it in tests */
+function tutPad(){if(window.__tutPad!==undefined)return!!window.__tutPad;try{return typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches}catch(e){return false}}
+/* then: 1 = a run starts when it ends (not used yet), 0 = back to the main menu */
+function startTut(then){TUT={st:0,ok:0,hd:0,end:0,then:then?1:0};init();mode='play';CKA=null;svAsk=0;P.w=0;stats();P.hp=P.mh;P.st=P.ms;
+ setupStage(0,{s:0,kind:'normal',goal:'tut',th:'meadow',name:'Training Grounds',haz:'',tall:false,chest:false,forge:false})}
+/* setupStage ends here instead of the arrival walk (whose end saves the run) */
+function tutArrive(){cut=null;stones=[];P.x=WW/2;P.y=G;P.vy=0;P.on=true;P.jc=0;P.f=1;P.mv=false;P.hurt=0;fade=1;cam=0;camP=0}
+function tutDid(m){const u=TUT;if(!u||mode!=='play'||u.ok>0||u.st>=TUTS.length||TUTS[u.st].m!==m)return;
+ u.ok=1e-3;sfx('boon_pick');spark(P.x,P.y-40,'#7dff9b',16);pops.push({x:P.x,y:P.y-100,t:'Great!',l:1,c:'#7dff9b',big:1})}
+/* goalStep, every step of the tutorial */
+function tutGoal(dt){const u=TUT;if(!u)return;
+ P.st=P.ms;P.hp=P.mh;P.acd=0;P.dcd=0;P.ktk=0;P.kt=0;if(!P.sk0)P.cds[0]=P.cdt[0]=0;
+ if(P.w!==0&&!P.act&&!P.sk0){P.w=0;stats()}
+ if(u.st>=TUTS.length){if((u.end+=dt)>=TUTEND)tutLeave(0);return}
+ const s=TUTS[u.st];u.hd=s.hold&&!(u.ok>0)&&K[s.k]&&P.sk0===SKN[0]&&!P.hk?u.hd+dt:0;
+ if(u.ok>0&&(u.ok+=dt)>=TUTOK){u.st++;u.ok=0;u.hd=0;
+  if(u.st>=TUTS.length){sfx('perk_unlock');ring(P.x,P.y-30,130,'#7dff9b');ring(P.x,P.y-30,80,'#ffd24a');spark(P.x,P.y-30,'#ffd24a',30);flash=Math.max(flash,.2)}}}
+/* skip: left before the end (a click sounds). Every key still waiting is dropped, so an attack key pressed just before does not act on the main menu */
+function tutLeave(skip){const u=TUT;if(!u)return;TUT=null;for(const k in D)D[k]=0;if(skip)sfx('ui_click');
+ if(u.then)return startPlay();
+ init();mode='title';lastMode='title';preview();TS.view='menu';TS.act='';TS.msg='';TS.ask=0;TSIG='';sched()}
+function tutTx(s){const pad=tutPad();return s.up&&!P.on?(pad?s.pu:sgTx(s.up)):(pad?s.pt:sgTx(s.tx))}
+const tutKl=a=>{const l=sgKey(a);return l.length>6?sgKey(a,null,true):l};
+/* a press on the Skip button (canvas coordinates, as sgMove counts them) */
+function tutHit(e){if(mode!=='play')return false;const r=cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return false;
+ const x=(e.clientX-r.left)*W/r.width,y=(e.clientY-r.top)*H/r.height,b=TUTB;return x>=b.x-6&&x<=b.x+b.w+6&&y>=b.y-6&&y<=b.y+b.h+6}
+/* the card at the top right (the island's label is not drawn while it shows): the step, the words, a dot for each step, and the Skip button */
+function tutDraw(){const u=TUT;if(!u||mode!=='play')return;
+ const n=TUTS.length,fin=u.st>=n,s=fin?null:TUTS[u.st],ok=u.ok>0,pad=tutPad(),b=TUTB,x0=286;
+ g.save();g.fillStyle='rgba(18,10,34,.93)';rr(272,8,W-280,106,8);g.fill();g.strokeStyle='rgba(255,210,74,.45)';g.lineWidth=1.2;g.stroke();   /* box(), but solid: the sun is not seen through it */
+ g.textAlign='left';g.font='bold 11px '+FB;g.fillStyle='#ffd24a';g.fillText(fin?'TUTORIAL: ALL DONE':'TUTORIAL: STEP '+(u.st+1)+' OF '+n,x0,31);
+ g.fillStyle='rgba(255,255,255,.1)';rr(b.x,b.y,b.w,b.h,8);g.fill();g.strokeStyle='rgba(255,210,74,.7)';g.lineWidth=1.2;g.stroke();
+ g.textAlign='center';g.fillStyle='#ffffff';g.fillText(pad?'Skip tutorial':'Skip ('+tutKl('enter')+')',b.x+b.w/2,b.y+17,b.w-10);
+ g.textAlign='left';g.font='700 20px '+FD;g.fillStyle=ok||fin?'#7dff9b':'#ffffff';
+ g.fillText(fin?'Well done! You know every move.':ok?'Great!':tutTx(s),x0,66,W-x0-22);
+ for(let i=0;i<n;i++){const x=x0+8+i*24,y=94,d=fin||i<u.st||(i===u.st&&ok),c=!d&&i===u.st;
+  g.beginPath();g.arc(x,y,7,0,TAU);g.fillStyle=d?'#3fbf6f':c?'rgba(255,210,74,.3)':'rgba(255,255,255,.12)';g.fill();
+  if(c){g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke()}
+  if(d){g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.moveTo(x-3.5,y);g.lineTo(x-1,y+3);g.lineTo(x+4,y-3);g.stroke()}}
+ if(!fin){g.font='12px '+FB;g.fillStyle='#d8c8ff';g.fillText(s.n,x0+8+n*24,98)}
+ if(!fin&&!ok)tutKey(s,pad);
+ g.restore()}
+/* the key to press, floating over the hero's head (with the touch pad, its button's name). On a held step a bar under it fills while the key is held */
+function tutKey(s,pad){const up=s.up&&P.on,lab=pad?(up?'Jump':s.pad):tutKl(up?'w':s.k);
+ const x=Math.round(P.x-cam),y=Math.max(140,Math.round(P.y-camY-114+Math.sin(T*5)*3));
+ g.font='bold '+(pad?13:18)+'px '+FB;const w=Math.max(36,Math.ceil(g.measureText(lab).width)+20),h=36;
+ g.fillStyle='rgba(18,10,34,.9)';rr(x-w/2,y-h/2,w,h,9);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke();
+ g.fillStyle='#ffd24a';g.beginPath();g.moveTo(x-7,y+h/2+1);g.lineTo(x+7,y+h/2+1);g.lineTo(x,y+h/2+9);g.fill();
+ g.fillStyle='#ffffff';g.textAlign='center';g.fillText(lab,x,y+(pad?5:7));
+ if(s.hold){const f=clamp(TUT.hd/.45,0,1);g.fillStyle='rgba(8,4,16,.8)';rr(x-w/2,y+h/2+12,w,6,3);g.fill();if(f>0){g.fillStyle='#7dff9b';rr(x-w/2,y+h/2+12,Math.max(6,w*f),6,3);g.fill()}}}
+function goalStep(dt){if(CUR.goal==='oq')return oqGoal(dt);if(CUR.goal==='tut')return tutGoal(dt);
  NTOT=0;for(const e of enemies)if(e.t==='totem'&&!e.dead)NTOT++;
  if(CUR.goal==='chase'&&GX0>0)for(const o of chests.concat(mats,drops,cleared?[P]:[]))if(o.y>H+40){o.x=Math.min(WW-150,GX0+170);o.y=G-150;o.vy=0;o.on=false}   /* a chest, iron, wood or a dagger that falls where the island crumbled (and you, once it is won) comes back on solid ground ahead of the edge */
  if(B||cleared)return;
@@ -12599,7 +12674,7 @@ const clone=v=>JSON.parse(JSON.stringify(v));
 
 /* ---------- the run checkpoint ---------- */
 function runSnap(st){return{v:1,t:Date.now(),s:wv-1,st,tier:TIER,cur:clone(CUR),p:{hp:Math.round(P.hp),sp:P.sp,spf:P.spf||0,bd:Math.round((P.bd||0)*1000)/1000,bdOn:P.bdOn?1:0,w:P.w,sk:Object.assign({},P.sk),bo:Object.assign({},P.bo),en:Object.assign({},P.en||{})},ST:Object.assign({},ST),co:0,fu:gs&&gs.fu?1:0,oq:oqSnap()}}
-function writeRun(){if(SLEEP)return;try{localStorage.setItem(rKey(SLOT),JSON.stringify({rt:RT,run:RUN}))}catch(e){}cloudPush();wsPush()}
+function writeRun(){if(SLEEP||TUT)return;try{localStorage.setItem(rKey(SLOT),JSON.stringify({rt:RT,run:RUN}))}catch(e){}cloudPush();wsPush()}
 /* an island in progress is saved as it was when you arrived; a cleared island is saved as it is now */
 function saveRun(manual){
  if(mode!=='play'||cut)return false;
@@ -12611,7 +12686,7 @@ function saveRun(manual){
  return true}
 /* the game also saves by itself once a minute while you play */
 let autoT=0;
-function autoStep(dt){if(mode!=='play'||menuOpen||cut||FG||SCN)return;autoT+=dt;if(autoT>=60){autoT=0;saveRaw();saveRun(true)}}
+function autoStep(dt){if(mode!=='play'||menuOpen||cut||FG||SCN||TUT)return;autoT+=dt;if(autoT>=60){autoT=0;saveRaw();saveRun(true)}}
 function arrived(){CKA=runSnap('a');CKA.co=gs.nol?1:0;saveRun();touchSlot()}
 /* rs: no jingle while a scene runs (an execution calls runOver as it starts): the frame loop calls it again when the Defeated screen comes up */
 function runOver(won){if(!SCN)sfx(won?'victory':'defeat');CKA=null;lastRunJson='';if(won){RUN=runSnap('w');RUN.s=NS;RT=RUN.t}else{RUN=null;RT=Date.now()}writeRun();touchSlot()}
@@ -12817,7 +12892,7 @@ let LOCKED=false,TSIG='';
 const slotOf=n=>SLOTS.s[n]||(SLOTS.s[n]={n:'',t:0});
 const slotName=n=>(SLOTS.s[n]&&typeof SLOTS.s[n].n==='string'&&SLOTS.s[n].n)||'Save '+n;
 const slotLocked=n=>!!(SLOTS.s[n]&&SLOTS.s[n].ph);
-function saveSlots(){if(SLEEP)return;SLOTS.cur=SLOT;try{localStorage.setItem('cc_slots',JSON.stringify(SLOTS))}catch(e){}TSIG='';metaPush()}
+function saveSlots(){if(SLEEP||TUT)return;SLOTS.cur=SLOT;try{localStorage.setItem('cc_slots',JSON.stringify(SLOTS))}catch(e){}TSIG='';metaPush()}
 /* the lock is a plain game lock, not real security: the password itself is never stored, only a scrambled fingerprint of it */
 function pwHash(pw,salt){
  let h1=0xdeadbeef^salt.length,h2=0x41c6ce57;const s=salt+'|'+pw;
@@ -14154,7 +14229,7 @@ const hdNoAir=()=>oqIn()?1:0;
 /* the Iron and Wood box: always in full detail; in simple only while a forge can be used here */
 const hdMat=()=>!hdOn()||(mode==='play'&&!!CUR.forge&&cleared);
 /* where the weapon slots start: centred when the box of materials is away */
-const hdX0=()=>hdMat()?W/2-78:W/2-(carried().length*38-4)/2;
+const hdX0=()=>hdMat()?W/2-78:W/2-(hudCw().length*38-4)/2;
 /* how far each cooldown has come back, 0..1 (the same sums as the full HUD's bars) */
 function hdCd(a){
  if(a==='sk')return fists()?0:clamp(1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),0,1);
@@ -14386,7 +14461,7 @@ function hud(k){
  g.fillStyle='#ffd24a';g.fillText((fists()?'Fists':WP[P.w].n)+(sh?' + '+SH[sh].n:'')+'   SP '+P.sp,16,ty);
  const nb=Object.values(P.bo).reduce((a,b)=>a+b,0),tags=(SAVE.race!=='human'?[RC[SAVE.race].n]:[]).concat(P.pk.map(k=>PK[k].n),nb?['Boons '+nb]:[]);if(tags.length){g.fillStyle='#d8c8ff';g.font='10px '+FB;g.fillText(tags.join(' + '),16,ty+13)}
  }else if(k===1){   /* top right: boss bar, mini boss bar or stage label */
- if(oqHud())return;const M=B?null:enemies.find(e=>e.mini&&!e.dead);
+ if(oqHud()||TUT)return;const M=B?null:enemies.find(e=>e.mini&&!e.dead);
  if(B||M){const o=B||M,nm=B?'Count Carmine, the Velvet Vampire':EN[M.t].nm,np=B?3:MB[M.t].ph,v=clamp(o.hp/o.mh,0,1);
   lagHp=Math.max(v,lagHp-HDT*.25);
   box(W-448,8,440,50);g.textAlign='left';g.font='700 14px '+FD;g.fillStyle='#ffffff';g.fillText(nm,W-438,26);
@@ -14400,7 +14475,7 @@ function hud(k){
   g.font='11px '+FB;g.fillStyle='#ffd24a';g.fillText(goalLine(),W-18,44,284);
   if(l3){g.fillStyle='#d8c8ff';g.font='10px '+FB;g.fillText(l3,W-18,58,284)}}
  }else if(k===2){   /* weapon bar */
- if(mode==='play'){const cw=carried(),x0=hdX0();cw.forEach((i,n)=>{const x=x0+n*38,on=P.w===i;g.fillStyle=on?'rgba(90,58,26,.9)':'rgba(18,10,34,.7)';rr(x,H-40,34,32,6);g.fill();g.strokeStyle=on?'#ffd24a':'rgba(255,255,255,.25)';g.lineWidth=on?2:1;g.stroke();
+ if(mode==='play'){const cw=hudCw(),x0=hdX0();cw.forEach((i,n)=>{const x=x0+n*38,on=P.w===i;g.fillStyle=on?'rgba(90,58,26,.9)':'rgba(18,10,34,.7)';rr(x,H-40,34,32,6);g.fill();g.strokeStyle=on?'#ffd24a':'rgba(255,255,255,.25)';g.lineWidth=on?2:1;g.stroke();
    g.save();g.translate(x+17,H-22);g.rotate(-.6);g.scale(.36,.36);weapon2(i===3?0:-22,0,0,i,0,2);g.restore();
    g.fillStyle=on?'#ffd24a':'#c8c0d8';g.font='bold 9px '+FB;g.textAlign='left';g.fillText(''+(n+1),x+3,H-31);
    const en=(P.en&&P.en[i])|0;if(en&&!hdOn()){g.fillStyle='#8fdcff';g.textAlign='right';g.fillText('+'+en*10+'%',x+32,H-11)}});
@@ -14481,7 +14556,7 @@ function renderTitle(){
    +tBtn('new',r?(TS.ask?'Yes, start over':'New run'):'Begin',r?(TS.ask?'The saved run will be lost for good':'Leave the saved run and start from the first island'):'Twenty-two sky islands, then the castle',r?'':'pri')
    +tBtn('camp','Camp','Equipment, skills, race, difficulty'+((SAVE.tier|0)?', Peril':''))
    +tBtn('saves','Saves',nm+' · save '+SLOT+' of 4'+(slotLocked(SLOT)?' · password set':''))
-   +tBtn('how','How to play','Controls and tips')+(fsNo?'':tBtn('fs',fsOn?'Leave full screen':'Full screen',''))+'</div>'
+   +'<div class="trow">'+tBtn('tut','Tutorial','Learn the moves')+tBtn('how','How to play','Controls and tips')+'</div>'+(fsNo?'':tBtn('fs',fsOn?'Leave full screen':'Full screen',''))+'</div>'
    +'<div id="tfoot">'+nm+': '+esc(slotSum(SLOT).text)+' · playing on '+DIFN[DIFF]+(TIER?', Peril '+TIER:'')+'</div>'}
  else if(TS.view==='saves'){
   h='<div class="tpanel"><h2>Saves</h2><p>'+(LOCKED?'<b>"'+esc(slotName(SLOT))+'" is locked.</b> Type its password to open it, or pick another save. ':'')+'There are four saves. Each is a whole game of its own, with its own unlocks, equipment and run. A save can have a password, which is then needed to open, change or delete it.'+(wsOn()?' A save with a name and a password can also be put online (in the camp, on the Save tab) and then opened on any computer.':'')+'</p><div class="sgrid">';
@@ -14513,6 +14588,7 @@ function titleAct(d){
   else if(a==='camp'){sfx('ui_click');TS.ask=0;openMenu()}
   else if(a==='saves'){sfx('ui_click');TS.view='saves';TS.act='';TS.ask=0}
   else if(a==='how'){sfx('ui_click');TS.view='how';TS.ask=0}
+  else if(a==='tut'){sfx('ui_start');TS.ask=0;startTut()}
   else if(a==='back'){sfx('ui_click');TS.view='menu';TS.act='';TS.ask=0}
   else if(a==='first-set'){const p=val('t-pw2','pw2');if(!p){sfx('ui_deny');TS.msg='Type a password first, or begin without one.';TS.foc=1}else{sfx('ui_click');setPw(SLOT,'',p);askDiff()}}
   else if(a==='first-skip'){sfx('ui_click');const m=slotOf(SLOT);m.ask=1;m.t=Date.now();saveSlots();askDiff()}}
@@ -14748,7 +14824,7 @@ function draw(){sgCur();
  g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();if(mode==='title')titleCount();g.restore();
  g.restore();
  drawFront();
- if(SCN)g.globalAlpha=1-.8*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(SCN)scBars();sgDraw();
+ if(SCN)g.globalAlpha=1-.8*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();sgDraw();
  if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
  if(mode==='title')drawTitle();
  if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.',...(newSR?["Storm's Rage is yours for good: carry it from the Inventory in the camp."]:[]),'',sgKey('enter')+' or tap the screen: try again.     '+sgKey('m')+' or '+sgKey('tab')+': main menu']);
@@ -14761,7 +14837,7 @@ function step(dt){
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}
- {const cw=carried();if(!(P.srW>0))for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}   /* not while Storm's Rage is wound up to be thrown: the key waits, as E and Q do, so the axe never leaves another weapon's hands */
+ {const cw=hudCw();if(!(P.srW>0))for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}   /* not while Storm's Rage is wound up to be thrown: the key waits, as E and Q do, so the axe never leaves another weapon's hands */
  upP(dt);shSpStep(dt);platStep(dt);matStep(dt);
  enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
@@ -14850,6 +14926,7 @@ function frame(ts){
   if(fastOK()&&DEV.q==='auto'&&S>1&&FPS<200&&hst<=0){if(++lowN>=2){lowN=0;SCAP=Math.max(1,S-(FPS<150?.5:.25));fit()}}
   /* following the screen: only a picture that cannot even hold 45 a second for three seconds is drawn less sharp */
   else if(!fastOK()&&mode==='play'&&!menuOpen&&DEV.q==='auto'&&S>1.5&&FPS>0&&FPS<45&&hst<=0){if(++lowN>=6){lowN=0;SCAP=Math.max(1.5,S-.5);fit()}}else lowN=0}
+ if(TUT&&mode==='play'&&(tap('enter')||tap('tab')))tutLeave(1);   /* the tutorial: the skip key, or the camp key (it has no camp), leaves it */
  if(campBusy()){sw5Camp(CAMPA.t,CAMPA.t+dt);CAMPA.t+=dt;P.f=CAMPA.t<.44?-CAMPA.f:CAMPA.f;P.lt=CAMPA.t>.5?.12:0;P.mv=false;
   if(CAMPA.t>=CAMPD||tap('tab')||tap('i')||tap('enter')||tap('e')){CAMPA.t=CAMPD;P.f=CAMPA.f;showMenu()}}
  else if(mode==='title'){
@@ -14860,7 +14937,7 @@ function frame(ts){
    /* a key pressed while a panel is open must not fire later, when the main menu is back */
    D.enter=D.e=D.n=D.i=D.tab=0}}
  else if(mode==='play'){
-  if(!cut&&!FG&&!SCN){if(tap('tab'))toggleMenu();else if(tap('i'))toggleMenu('inv')}
+  if(TUT)D.i=0;else if(!cut&&!FG&&!SCN){if(tap('tab'))toggleMenu();else if(tap('i'))toggleMenu('inv')}
   hdKey();if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=3;i++)if(tap(''+i)){if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else pickRoute(i-1);break}
   if(!menuOpen){if(hst>0){hst-=dt;PSH=1}else step(dt);qfBanT(dt)}}
  else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
