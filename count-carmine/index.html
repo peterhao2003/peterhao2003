@@ -6906,7 +6906,7 @@ function drawP(){
   g.strokeStyle='rgba(0,0,0,.2)';g.beginPath();g.moveTo(-6.6,-36+by);g.quadraticCurveTo(-12-cs*.7,-28+by-lift*.2,tx+3.6,ty-6);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
  if(P.wolf)wtail();if(P.fish)fiBack(by,cs,cw);
  /* what you carry shows on your body: the weapon you are not holding hangs on your back or at your belt (blades in their sheaths), a quiver rides behind a bow, and a shield you cannot use with this weapon is slung over the cape */
- const cwl=FG?[]:carried(),ow=cwl.find(q=>q!==w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
+ const cwl=FG?[]:carried(),ow=pz&&pz.bare?undefined:cwl.find(q=>q!==w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
  const stowW=(ow,sto)=>{const dn=ow===4?P.dg:2;   /* only the daggers you still have go back in their sheaths */
   g.save();g.translate(sto.x,sto.y+by);g.scale(sto.s,sto.s);g.rotate(sto.a);weapon2(0,0,0,ow,0,dn,sto.sh?0:(P.en&&P.en[ow])|0);g.lineJoin='round';
   if(ow===0){g.fillStyle=lg(0,-4.6,0,4.6,'#8a5630','#4a2a12');rr(4.4,-4.7,51,9.4,2.4);g.fill();g.strokeStyle='#2a1608';g.lineWidth=1.1;g.stroke();g.fillStyle='#caa24a';rr(48,-4.7,7.4,9.4,2.4);g.fill();g.fillRect(4.4,-4.7,3.2,9.4)}
@@ -6916,7 +6916,7 @@ function drawP(){
   g.restore();g.strokeStyle=OL;g.lineWidth=1.3;g.lineJoin='round';g.lineCap='round'};
  if(cwl.includes(3)){g.save();g.translate(-7.6,-37+by);g.rotate(.5);g.fillStyle=lg(-3,0,3,0,'#8a5630','#5a3418');rr(-3.2,-2,6.4,17,2.2);g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(-3.2,1,6.4,1.6);for(let i=0;i<3;i++){g.fillStyle=['#d64a4a','#f4efe6','#d64a4a'][i];g.fillRect(-2.5+i*1.9,-7,1.4,5.4)}g.restore()}
  if(sto&&!sto.hip&&!(ow===6&&trGone()))stowW(ow,sto);if((cp>=0||pz&&pz.hnSt)&&!STOW[w].hip)stowW(w,STOW[w]);
- if(she2&&(!sk||pz))drawShield(she2,-8.6,-33+by,.2,.76);
+ if(she2&&(!sk||pz)&&!(pz&&pz.bare))drawShield(she2,-8.6,-33+by,.2,.76);
  /* legs: a tapered thigh, a calf and a boot with a heel, a toe and a folded cuff. Leggings add thigh plates and knee guards; armored boots are steel with a spur */
  const leg=(th,kn,c,front)=>{const hi=mix(c,'#ffffff',front?.2:.08),stl=front?'#98a0b2':'#6c7486',stl2=front?'#eef2f8':'#aab2c2';
   g.save();g.translate(front?1.3:-1.5,-23+hipY);g.rotate(th);
@@ -13924,17 +13924,31 @@ function panel(title,lines){
  g.fillStyle='rgba(18,10,34,.92)';rr(90,86,620,276,14);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke();g.strokeStyle='rgba(255,93,122,.6)';g.lineWidth=1;rr(96,92,608,264,10);g.stroke();
  g.textAlign='center';g.fillStyle='#ffd24a';g.font='900 36px '+FD;glow('#ff3b5c',12);g.fillText(title,W/2,140);noGlow();
  g.fillStyle='#ffffff';g.font='14px '+FB;lines.forEach((l,i)=>g.fillText(l,W/2,178+i*24))}
-const WINX=390,WINS=1.55;   /* where the seated hero's feet are on the Victory screen, and the hero's size there */
+const WINX=400,WINS=1.7;   /* where the seated hero's feet are on the Victory screen (on the upper step, in the middle of the throne), and the hero's size there */
+/* the hero sits squarely, a foot on each side, and holds the throne's arms (buildCastle draws them 358..372 and 428..442 wide, their tops at G-70)
+   by their front ends, at WINHL and WINHR in the world; jaHero's sp keeps the hands there through the seated hips and the breath.
+   bare: no weapon or shield slung on the back (the bow's quiver stays) */
+const WINHL=[371,G-60],WINHR=[429,G-60];
+const winPZ=()=>({legs:[-1.5,1.5,1.5,-1.5],lean:0,hand:[(WINHR[0]-WINX)/WINS,(WINHR[1]-(G-26))/WINS],back:[(WINHL[0]-WINX)/WINS,(WINHL[1]-(G-26))/WINS],crown:1,nw:1,bare:1,sp:1});
+/* the weapons put down on the throne's steps: the one from the hand on the right (in front of the hero), the other on the left, handles toward the
+   throne. Each lies as it would come to rest there, worked out once from the weapons' outlines: it touches the steps or the floor at two points on
+   either side of its middle and never sinks into them. WINL[w] = [x, y, angle] of the weapon's origin on the right side, at size WINSW; the left side
+   is its mirror image, except the axe, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
+   the upper step against the throne's left arm, behind the weapon there (WINSH: [x, y, tilt] of each kind at size .8, its foot on the step) */
+const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA=[446.1,338.7,-.019];
+function winArms(){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2);
+ if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std;drawShield(SAVE.she,e[0],e[1],e[2],.8,false)}
+ ws.forEach((w,i)=>{const q=i&&w===2?WINLA:WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
+  g.save();g.translate(400+d*(q[0]-400),q[1]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
 function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
  const sv=B;B=null;castleLive();B=sv;
  g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10);
- /* the hero seated on the throne: the hero's own drawing (race, armor, cape, the weapon in hand with its forge glow, the other weapon and a
-    shield slung on the back) in a seated pose, crowned. The owner asked for it to match "your current character's armor race and more"
-    (it was a fixed figure, the weapon laid point down beside it, so a trident stood on its head). The spear stands on its butt on the step,
-    the trident on the step below (held at the shoulder, so its head stays under the title), the bow is held in front, every other weapon upright on the knee. A trident still in flight is drawn back in hand */
- if(P){const w=P.w,p0=PZ,tO=P.trO,tW=P.trW;PZ={legs:[-1.5,1.5,-1.38,1.42],lean:-.06,ang:w===3?0:-1.48,hand:w===6?[12,-39]:w===3?[13,-30]:[13,-22],back:[7,-28],crown:1,nb:1};
-  P.trO=null;P.trW=0;try{jnHero(WINX,G-26,{f:1,sc:WINS,sh:false})}finally{PZ=p0;P.trO=tO;P.trW=tW}}
+ /* the hero on the throne: the hero's own drawing (race, armor, cape, a shield slung on the back) seated and crowned. The owner asked for it to match
+    "your current character's armor race and more", then: "make it so that the weapons are droped on the staors amd you sit straight looking with your
+    hands on the chairs two side". So the hero sits up straight, looking ahead, a hand on each arm of the throne (winPZ), and the weapons lie on the
+    steps in front (winArms), a trident still in flight among them. jaHero clears a duck and the like; the quiver arm (BQV.bk) is put back after */
+ if(P){const tO=P.trO,tW=P.trW,bk=BQV.bk;P.trO=null;P.trW=0;BQV.bk=0;try{jaHero(WINX,G-26,WINS,winPZ(),{f:1})}finally{P.trO=tO;P.trW=tW;BQV.bk=bk}winArms()}
  halo(400,G-70,220,'#ffd264',.4);
  fx.forEach(p=>{g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s||4,(p.s||4)*.6)});
  box(14,60,262,268);g.textAlign='left';g.fillStyle='#ffd24a';g.font='700 15px '+FD;g.fillText('Run statistics',28,84);g.fillStyle='#ffffff';g.font='13px '+FB;
