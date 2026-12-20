@@ -1969,11 +1969,12 @@ function rmMake(c,draw,sec,big){
  const cv=document.createElement('canvas');cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const x=cv.getContext('2d');
  const o0=g;g=x;let ok=1;try{x.setTransform(q,0,0,q,-x0*q,-y0*q);draw()}catch(e){scErr=String(e&&e.stack||e);ok=0}finally{g=o0;x.setTransform(1,0,0,1,0,0)}
  const cs=Math.max(2,Math.round(RM.g*q)),W2=cv.width,H2=cv.height,d=x.getImageData(0,0,W2,H2).data,gr=[];let top=1e9,bot=-1e9;
- for(let gy=0;gy<H2;gy+=cs)for(let gx=0;gx<W2;gx+=cs){let n=0,m=0,r=0,gg=0,b=0;
-  for(let yy=gy;yy<Math.min(H2,gy+cs);yy++)for(let xx=gx;xx<Math.min(W2,gx+cs);xx++){const i=(yy*W2+xx)*4;m++;if(d[i+3]>48){n++;r+=d[i];gg+=d[i+1];b+=d[i+2]}}
+ for(let gy=0;gy<H2;gy+=cs){const ye=Math.min(H2,gy+cs);for(let gx=0;gx<W2;gx+=cs){const xe=Math.min(W2,gx+cs);let n=0,f=0,r=0,gg=0,b=0;   /* n: pixels more than faint; f: a faint one */
+  for(let yy=gy;yy<ye;yy++)for(let i=(yy*W2+gx)*4,e=(yy*W2+xe)*4;i<e;i+=4){const a=d[i+3];if(a>48){n++;r+=d[i];gg+=d[i+1];b+=d[i+2]}else if(a)f=1}
   if(n){gr.push({x:gx,y:gy,c:'rgb('+Math.round(r/n*.55+14)+','+Math.round(gg/n*.5+10)+','+Math.round(b/n*.5+14)+')'});top=Math.min(top,gy);bot=Math.max(bot,gy)}
-  else x.clearRect(gx,gy,cs,cs)}   /* a cell with nothing but faint pixels goes at once (only grains crumble, so it would never go). One pixel more
-   than faint makes a grain, so a thin blade lying at the edge of a body crumbles with it instead of vanishing at once */
+  else if(f)x.clearRect(gx,gy,cs,cs)}}   /* a cell with nothing but faint pixels goes at once (only grains crumble, so it would never go). One pixel more
+   than faint makes a grain, so a thin blade lying at the edge of a body crumbles with it instead of vanishing at once. An empty cell is left alone:
+   clearing it changes nothing, and those calls (tens of thousands in a mini boss's picture, most of it empty) were nearly all of rmMake's time */
  if(!ok||!gr.length)return null;   /* nothing to crumble: the caller keeps the old ending */
  const t0=sec*RM.still,sp=sec*RM.go;for(const k of gr)k.t=t0+sp*(.58*(k.y-top)/Math.max(1,bot-top)+.42*rnd());gr.sort((a,b)=>a.t-b.t);
  return{cv,x:x0,y:y0,w,h,q,cs,gr,i:0,t:0,d:sec,ash:[],hot:[]}}
