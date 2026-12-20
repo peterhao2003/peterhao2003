@@ -1,6 +1,8 @@
 (function(){
 /* The owner: "some upgrades for the bow, If you hold and charge m1 it becomes more focused on a target and do 65% more damage than uncharged".
-   A full draw hits 65% harder than a tap (the tap went up, the full draw kept its 1.25), and the fan of its arrows closes as the draw grows,
+   A full draw hit 65% harder than a tap (the tap went up, the full draw kept its 1.25). Then the owner raised the light shot: "increase 25 in
+   total for both and 10% more for charge bow light": a tap is 25% and a full draw 35% above those (7 -> 6.629 and 11.8125), so a full
+   draw now hits 1.782 x a tap ("78% harder" in the texts), and the fan of its arrows closes as the draw grows,
    so far away a drawn shot puts every arrow on one foe. The same with keys and with mouse aim; no new lock-on from the ground. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -35,11 +37,11 @@ function shot(o){
 try{
  /* 1: the damage rule itself */
  stage();const tap=bqD(7,0),full=bqD(7,1);out.data.bqD={tap:r3(tap),full:r3(full)};
- rec('bqD: a full draw hits exactly 65% harder than a tap, and is still 1.25 of the light damage (7 -> 8.75)',near(full/tap,1.65,1e-9)&&near(full,8.75,1e-9),{tap,full,ratio:full/tap});
+ rec('bqD: a tap is 1.25/1.65 x 1.25 and a full draw 1.25 x 1.35 of the light damage (7 -> 6.629 and 11.8125), so a full draw hits 1.782 x a tap',near(tap,7*1.25/1.65*1.25,1e-9)&&near(full,11.8125,1e-9)&&near(full/tap,1.782,1e-9),{tap,full,ratio:full/tap});
  /* 2: real shots with E */
  const t100=shot({dx:100,hd:0}),f100=shot({dx:100,hd:.85});out.data.e100={tap:t100,full:f100};
- rec('E on a dummy 100 px away: a tap\'s arrows are 5.303, a full draw\'s 8.75, both arrows land each time, the full draw does 1.65 x the tap',
-  near(t100.d,5.30303,1e-4)&&near(f100.d,8.75,1e-6)&&t100.hits===2&&f100.hits===2&&near(f100.dmg/t100.dmg,1.65,1e-3),{t100,f100});
+ rec('E on a dummy 100 px away: a tap\'s arrows are 6.629, a full draw\'s 11.81, both arrows land each time, the full draw does 1.782 x the tap',
+  near(t100.d,6.628788,1e-4)&&near(f100.d,11.8125,1e-6)&&t100.hits===2&&f100.hits===2&&near(f100.dmg/t100.dmg,1.782,1e-3),{t100,f100});
  /* 3: the fan closes with the draw; the heavy shot keeps its fan */
  const half=shot({dx:100,hd:.46}),hv=shot({dx:100,heavy:1,q:1});out.data.gaps={tap:t100.gap,half:half.gap,full:f100.gap,heavy:hv.gap};
  rec('the fan: 0.1 between two arrows on a tap, 0.0575 half way, 0.015 at a full draw; the heavy shot keeps 0.1',
@@ -74,8 +76,8 @@ try{
    has&&near(sp[0],6,1e-6)&&near(sp[1],3,1e-6)&&near(sp[2],0,1e-6)&&near(sp[3],0,1e-6)&&near(wide,17,1e-6)&&near(tight,11,1e-6),out.data.reticle)}
  /* 9: the texts */
  {const html=(document.getElementById('helptx')||{}).innerHTML||'',sh=hdShort('w',3).join(' ');   /* the help page only: the page as a whole also holds this test */
-  rec('texts: the help page and the weapon info say a full draw hits 65% harder, the short line (no numbers there) says hold E for tight shots; "almost twice as hard" is gone',
-   /full draw hits 65% harder than a tap, and its arrows fly close together/.test(html)&&!/almost twice as hard/.test(html)&&/65% harder/.test(WP[3].info)&&/hold \S+ for tight shots/.test(sh)&&!/\d/.test(hdShort('w',3)[0]),{help:/65% harder than a tap/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
+  rec('texts: the help page and the weapon info say a full draw hits 78% harder, the short line (no numbers there) says hold E for tight shots; "almost twice as hard" is gone',
+   /full draw hits 78% harder than a tap, and its arrows fly close together/.test(html)&&!/almost twice as hard/.test(html)&&/78% harder/.test(WP[3].info)&&/hold \S+ for tight shots/.test(sh)&&!/\d/.test(hdShort('w',3)[0]),{help:/78% harder than a tap/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();
