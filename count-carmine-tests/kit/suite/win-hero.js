@@ -1,7 +1,8 @@
 /* the Victory screen shows the player's own hero on the throne (the owner: "make it so that this victory screen matches your current
    character's armor race and more"), sitting straight with a hand on each arm of the throne and the weapons put down on the steps (the owner:
    "make it so that the weapons are droped on the staors amd you sit straight looking with your hands on the chairs two side"): the hero drawing
-   of the game itself (drawP) in a seated pose with a crown, every race and every weapon; nothing in the hand or slung on the back; each carried
+   of the game itself (drawP) seated as at camp (both thighs forward, the shins down; the owner: "the legs ... and the lower body and helmet is so weird
+   please just make it look normal"), the helmet as in play with no crown, every race and every weapon; nothing in the hand or slung on the back; each carried
    weapon lying on the steps where it would come to rest, never sunk into them, behind the statistics panel or in the title; the panel naming
    race, shield and armor. Seated like a king sitting back (the owner: "his arms look weird give him this pose", with a picture of a man on a
    throne): a hand over the front end of each arm of the throne and both elbows bent outward, every race */
@@ -24,9 +25,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
      at=L=>{const p=m.transformPoint(new DOMPoint(x+o2+c*L,y+s*L));return[+(p.x/S).toFixed(1),+(p.y/S).toFixed(1)]},h=at(0),f=at(10);
     (inP?r.inP:r.ws).push({w,ang:+Math.atan2(f[1]-h[1],f[0]-h[0]).toFixed(2),o:h});return W2.apply(this,arguments)};
   try{draw1()}finally{drawP=D0;weapon2=W2;drawShield=H0}return r};
- /* 1. the hero drawing itself, seated straight and crowned, nothing in the hand */
+ /* 1. the hero drawing itself, seated straight with the helmet as in play, nothing in the hand */
  const r0=probe({race:'vampire',w:6,o:2,ar:['helm','chest','legs','boots'],she:'lng',en:{6:12}});out.data.owner=r0;
- rec('the throne shows the game\'s own hero drawing, once a frame, sitting straight (a thigh forward, a thigh back, no lean) and crowned',r0.n===1&&!!r0.pz&&r0.pz.crown===1&&!!r0.pz.legs&&r0.pz.legs[0]<-1.2&&r0.pz.legs[2]>1.2&&!r0.pz.lean,{n:r0.n,pz:r0.pz});
+ rec('the throne shows the game\'s own hero drawing, once a frame, sitting straight as at camp (both thighs forward, no lean), no crown on the helmet',r0.n===1&&!!r0.pz&&!r0.pz.crown&&!!r0.pz.legs&&r0.pz.legs[0]<-1.2&&r0.pz.legs[2]<-1&&r0.pz.legs[1]>1&&r0.pz.legs[3]>1&&!r0.pz.lean,{n:r0.n,pz:r0.pz});
  rec('after the screen the scene pose is put back (no pose left on the hero)',PZ===null,{PZ});
  /* 2. every race with every weapon on each side: drawn without an error; no weapon drawn on the hero; the weapon from the hand on the
     steps on the right, the other on the left, both lying down (the bow on its back) */
