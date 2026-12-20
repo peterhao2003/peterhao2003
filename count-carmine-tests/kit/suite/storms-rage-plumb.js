@@ -1,4 +1,4 @@
-/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its other moves still the axe's).
+/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its air attack since 3c, its other moves still the axe's).
    Off, as players have it: never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
    in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): a placeholder
    card that names nothing until it is owned (the real black card comes with its unlock); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
@@ -60,7 +60,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  P.ktk=0;let nk=knives.length,thrown=0;const b4={act:P.act,sk0:P.sk0};run(.5,i=>{if(i===0)D.q=.15;if(knives.length>nk||P.ktk>0)thrown=1;nk=Math.min(nk,knives.length)});
  rec('Q throws (knives, as the axe does for now)',thrown===1,{b4,ktk:P.ktk});run(1);
  P.acd=0;P.on=false;P.y=G-90;P.vy=-40;let dz='';run(.4,i=>{if(i===0)D.r=.15;if(P.dzk)dz=P.dzk});
- rec('R in the air: the Air Smash with the axe\'s own second part',dz==='ax',{dz});run(1);
+ rec('R in the air: the Air Smash with its own second part, the bolt down to the floor (step 3c)',dz==='sr',{dz});run(1);
  let blk=0;run(.4,()=>{K.f=1;if(P.blk)blk=1});K.f=0;rec('F guards',blk===1);run(.3);
  const ok1=(()=>{try{for(const e of [0,6,12,18,24,30]){P.en[7]=e;T+=.1;draw()}SG.pref.hud='full';draw();delete SG.pref.hud;draw();return true}catch(e){return String(e)}})();
  rec('it draws at every aura stage and on both HUDs',ok1===true,ok1);P.en[7]=0;
