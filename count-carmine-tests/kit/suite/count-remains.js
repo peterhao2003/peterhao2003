@@ -3,14 +3,15 @@
    After the Count's finisher his body stays where the scene left it (rm) and crumbles to ash over his dying, and nothing of it is left at the win.
    Every other test runs without scenes (__noCamp), so this one turns them on for the kill, and draws the screen every 3 ticks while a scene or the
    crumble runs, so their drawing code runs too. A scene's error is swallowed and ends it like a skip, so scErr is checked too.
-   Every weapon's finisher hands his body over; the spear and the fists lay him flat on the floor first, clear of the hero. A skipped finisher crumbles
+   Every weapon's finisher hands his body over; the spear, Storm's Rage (his head cut off: body and head) and the fists lay him flat on the floor
+   first, clear of the hero. A skipped finisher crumbles
    for every weapon: his picture where he fell, or, once he has come to rest (the scene's rest), the body the scene shows. Which finisher a kill played
    is recorded (FIN wrapped): armed too early, a hero meant to fight with fists gets the daggers back. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
-window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const DT=1/120;
+window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120;   /* __srOn: Storm's Rage (7) is in the list since its finisher on him (step 5b) */
 const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
-const r2=x=>Math.round(x*100)/100,WN={0:'sword',1:'spear',2:'axe',3:'bow',4:'daggers',5:'rapier',6:'trident',fists:'fists'},WS=[0,1,2,3,4,5,6,'fists'];
+const r2=x=>Math.round(x*100)/100,WN={0:'sword',1:'spear',2:'axe',3:'bow',4:'daggers',5:'rapier',6:'trident',7:'thunder axe',fists:'fists'},WS=[0,1,2,3,4,5,6,7,'fists'];
 let draws=0;const tick=dr=>{step(DT);if(dr&&++draws%3===0){T+=DT*3;draw()}};
 /* which finisher a kill plays: the first FIN[k] called after __finK is cleared */
 for(const k of Object.keys(FIN)){const f0=FIN[k];if(typeof f0==='function')FIN[k]=c=>{if(window.__finK==null)window.__finK=k;return f0(c)}}
@@ -30,7 +31,7 @@ function arm(w){if(w==='fists'){SAVE.wf[4]=1;P.w=4;P.dg=0}else{SAVE.wf[w]=1;P.w=
    close); scenes on for the killing blow unless o.off;
    o.skip: Enter that many seconds in (o.late: 0.1 s after the scene's rest, his body then painted as it is: pre). The fists are armed again after the
    warm-up: by then the game has given the hero the daggers back */
-function kill(w,o){o=o||{};localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6])SAVE.wf[q]=1;SAVE.wl=[w===0?1:0,0];SAVE.ar={};SAVE.aw=[];SAVE.she='';SAVE.shs={};
+function kill(w,o){o=o||{};localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[w===0?1:0,0];SAVE.ar={};SAVE.aw=[];SAVE.she='';SAVE.shs={};
  readRun(1);save();startPlay();cut=null;keys();DIFF=0;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
  const sd=o.wall||o.pin,hx=o.pin?(sd>0?WW-100:100):o.wall?(sd>0?WW-200:200):o.hx||330,bx=o.pin?(sd>0?WW-40:40):o.wall?(sd>0?WW-60:60):o.bx||520;arm(w);P.hp=P.mh;P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<bx?1:-1;B.x=bx;B.s='idle';B.t=99;
  for(let i=0;i<60;i++){B.s='idle';B.t=99;step(DT)}
@@ -51,11 +52,11 @@ function mini(tp,w){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE
  scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const st=!!(SCN&&SCN.k==='fin'),k=window.__finK,d=SCN?SCN.d:0;let t=0;
  while(SCN&&t<9){tick(1);t+=DT}for(let i=0;i<30;i++)tick(0);window.__noCamp=1;return{st,k,d:r2(d),dur:r2(t),dead:!!o.dead,err:scErr,rm:!!B&&!!B.rm}}
 try{
- const R={},LY={1:1,fists:1};
- /* every weapon played, the hero left of him; the spear and the fists, which lay him flat, also with the hero right of him, near either wall, and with
-    him pinned to either wall (there he may lean on it) */
+ const R={},LY={1:1,7:1,fists:1};
+ /* every weapon played, the hero left of him; the spear, Storm's Rage and the fists, which lay him flat, also with the hero right of him, near either
+    wall, and with him pinned to either wall (there he may lean on it) */
  const N=w=>LY[w]?1500:2500;   /* the opaque pixels a whole body has at least: lying flat he shows less of himself */
- const PL=WS.map(w=>[w,{}]);for(const w of [1,'fists'])PL.push([w,{hx:700}],[w,{wall:1}],[w,{wall:-1}],[w,{pin:1}],[w,{pin:-1}]);
+ const PL=WS.map(w=>[w,{}]);for(const w of [1,7,'fists'])PL.push([w,{hx:700}],[w,{wall:1}],[w,{wall:-1}],[w,{pin:1}],[w,{pin:-1}]);
  for(const [w,o] of PL){const sd=(o.wall||o.pin)>0?'right':'left';
   const nm=WN[w]+(o.hx?' (hero right)':o.wall?' (near the '+sd+' wall)':o.pin?' (pinned to the '+sd+' wall)':''),r=kill(w,o);R[nm]=r;
   rec(nm+': the '+WN[w]+' finisher plays its full length, and at its end his body is handed over whole (a body of pixels, none cut off at the edges of its picture)',

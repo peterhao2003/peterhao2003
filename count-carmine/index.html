@@ -7312,7 +7312,7 @@ function drawP(){
   else if(ftool==='knife'){ang=.5;off=-4+17*eOut(q);lean=.2+.1*q;st=1}
   else if(ftool==='tongs'){ang=.42-.05*q;lean=.12+.05*q;st=.6}
   else if(ftool==='hammer'){ang=lerp(-2.25,.95,eOut(q));lean=.08+.14*q;st=1}
-  else if(ftool==='blade'){ang=.13+Math.sin(T*46)*.012*(1+2*q);off=[0,-59,-15,0,11,-9,-57][FG.w]+3*q;lean=.15+.05*q;st=1}
+  else if(ftool==='blade'){ang=.13+Math.sin(T*46)*.012*(1+2*q);off=[0,-59,-15,0,11,-9,-57,-15][FG.w]+3*q;lean=.15+.05*q;st=1}
   else{ang=-.3;lean=0;st=.4;hov=[gs.fx-6.6-P.x,G-66+(FG.n%2?1:-1)*20*(1-2*q)-P.y]}}
  /* making camp: two hammer blows on a tent peg, then down on one knee to strike sparks over the firewood */
  const cp=camp?CAMPA.t:-1;
@@ -7520,7 +7520,7 @@ function drawP(){
  else if(ftool==='tongs'){const tx=gs.fx+60-P.x,ty=hnFy()-18-P.y,L=Math.hypot(tx-hX,ty-hY);g.save();g.translate(hX,hY);g.rotate(Math.atan2(ty-hY,tx-hX));g.strokeStyle='#2a2630';g.lineWidth=2.4;g.beginPath();g.moveTo(-6,-2.4);g.lineTo(L,1);g.moveTo(-6,2.4);g.lineTo(L,-1);g.stroke();g.fillStyle='#5a5664';circ(L*.34,0,1.9);g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
  else if(ftool==='blade'){weapon2(wX,wY,ang,FG.w,0,2,(P.en&&P.en[FG.w])|0);
   /* a bright line creeps along the edge as it is honed */
-  const B2=[[5,57,0],[76,106,0],[32,60,24],[0,0,0],[2,31,-2],[4,65,0],[78,106,0]][FG.w];g.save();g.translate(wX,wY);g.rotate(ang);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.3;g.beginPath();g.moveTo(B2[0],B2[2]);g.lineTo(lerp(B2[0],B2[1],FG.p),B2[2]);g.stroke();halo(lerp(B2[0],B2[1],FG.p),B2[2],5+4*clamp(FG.sw/.18,0,1),'#ffffff',.9);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+  const B2=[[5,57,0],[76,106,0],[32,60,24],[0,0,0],[2,31,-2],[4,65,0],[78,106,0],[36,57,24.2]][FG.w];   /* 7: along the curve of Storm's Rage's edge */g.save();g.translate(wX,wY);g.rotate(ang);g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=1.3;g.beginPath();g.moveTo(B2[0],B2[2]);g.lineTo(lerp(B2[0],B2[1],FG.p),B2[2]);g.stroke();halo(lerp(B2[0],B2[1],FG.p),B2[2],5+4*clamp(FG.sw/.18,0,1),'#ffffff',.9);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
  else if(ftool==='flint'){g.fillStyle='#c8d0dc';rr(hX-1.4,hY-5,3.2,10,1.2);g.fill();g.stroke();g.fillStyle='#4a4654';g.beginPath();g.moveTo(hX+3.4,hY+2);g.lineTo(hX+8.6,hY);g.lineTo(hX+9.6,hY+4.4);g.lineTo(hX+4.4,hY+5.6);g.closePath();g.fill();g.stroke()}
  else if(ftool==='wax'){g.fillStyle='#ffe08a';rr(hX-3.6,hY-2.8,7.2,5.6,1.6);g.fill();g.stroke()}
  else if(FG&&FG.enh){}
@@ -8723,7 +8723,7 @@ function faCnt(c,st,nob){
  const ox=-62,oy=-70,w=124,h=102,q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.round(w*q);cv.height=Math.round(h*q);
  const x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,B.stuck,drawB.gh];
  g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=st;B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;B.f=1;B.stuck=0;drawB.gh=1;drawB();
-  if(nob){x.globalCompositeOperation='destination-out';x.fillRect(19,-24,44,12)}}
+  if(nob){x.setTransform(q,0,0,q,-ox*q,-oy*q);x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle='#000000';x.fillRect(19,-24,44,12)}}   /* drawB leaves its own transform, alpha and colour: set them for the cut */
  finally{g=o0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,B.stuck,drawB.gh]=k}
  return{cv,ox,oy,w,h}}
 /* the weapon of pose pz in the world: x,y where its grip sits, a its angle in the body's frame, dx,dy its direction on screen (drawP's arm and hip maths) */
@@ -9639,9 +9639,9 @@ prompt=function(){if(SCN)return;return rfPr.apply(this,arguments)};
    the scene's clock (upd), so bk(), body() and a skip all see the same body; it lies still from TL+.22 s, before rest. It falls away from the hero, onto
    its own floor (the ground, or the ledge it stood on): to the side with room for it to lie there (the hero strikes from the other side then), the kick
    shorter where that floor ends. The hero stays at the boss's floor height (beside a narrow ledge they drop when it ends). No blood: lightning and white sparks.
-   The Count keeps FIN.gen until step 5b (his head comes off). 3.6 s ===== */
+   The Count has his own (srCntFin: his head comes off). 3.6 s ===== */
 FIN[7]=c=>{
- if(c.cnt)return FIN.gen(c);
+ if(c.cnt)return srCntFin(c);
  const C=AUC[7],X=c.x,Yb=c.y=scFloor(c.x,c.top+c.h-2),hb=c.h,top=Yb-hb,ps=c.ps,D=3.6,BL=46,T1=.82,TP=1.52,TK=1.92,TL=2.5;   /* top: its top once it stands
    on its floor (killed in mid-leap, its picture comes down to it first); BL: the grip to the blade's middle (SRT.gm+SRT.hl, a little less: it sinks in);
    T1 the blow, TP the pull, TK the kick, TL the body lands */
@@ -9696,6 +9696,85 @@ FIN[7]=c=>{
   tick(dt){upd(SCN.t);scTick(c,dt)},
   bk(){faPic(c,q);const t=SCN.t;if(t>=T1&&t<TP+.3)halo(Q[0],Q[1],34,C[0],.75*(1-clamp((t-TP)/.3,0,1)));scGhosts(c,C[1])},
   fr(){scParts(c)}}};
+/* ===== FIN[7] on the Count (step 5b). The owner: "the Count (Dracula): chop off his head" (no blood). As on a mini boss, the axe is raised and a bolt
+   from the sky strikes it; the hero leaps on a trail of lightning and, at the top of the leap, swings the blade through his neck. A flat cut (scCut at
+   CY, under the chin) parts his picture without his blade (nob): his rapier spins away over the hero and sticks in the floor (faRap, as in FIN[2]); his
+   head flies off spinning, lands, hops and rolls to rest upright; bats and lightning burst from the neck instead of blood. The headless body stands a
+   beat (staggering toward the hero when there is little room behind him for it and the head: sh), its knees give and it falls onto its back, cut off
+   at the floor (short of room even then, it leans on the wall). Body and head are worked out from the scene's clock (upd, updH), so bk(), body() and a
+   late skip see them the same; both lie still from 2.35 s, before rest (3 s). His rapier fades before the end: it is not part of his remains. 4 s ===== */
+function srCntFin(c){
+ const C=AUC[7],X=c.x,Yb=G,ps=c.ps,D=4,BL=46,T1=.86,TB=1.5,TL=2.1,TH=T1+.6,HR=T1+1.2,CY=-35.5,HC=[1,-46],L=(34-CY)*ps,ty=(G-34)-c.py;
+   /* T1 the blow, TB the knees give, TL the body lands, TH the head lands, HR it has rolled to rest; CY the cut and HC the head's middle (picture units);
+   L: the body from heel to neck; ty: he comes down to stand on the floor first (killed in the air) */
+ const hs=c.hx<X?-1:1,fh=-hs,f0=-hs,cx=x=>clamp(x,30,WW-30);c.pf=hs;c.pic=faCnt(c,'scx',0);const nob=faCnt(c,'scx',1);   /* hs: the hero's side; he faces them */
+ const xf=X-hs*8*ps,fb=hs>0?12:WW-12,av=Math.abs(xf-fb),sh=clamp(L+54-av,0,40),xb=xf+hs*sh,r1=-Math.min(1.45,Math.asin(clamp((av+sh-4)/L,0,1)));
+   /* xf: his back heel (the body turns about it); fb: the hall's end behind him; sh: how far the headless body staggers toward the hero so that it and
+   the head can lie behind, the head's middle 36 px from the wall (at most 40); xb: that heel then; r1: how far it turns (less against a wall: it leans there) */
+ const N=[X+hs*ps,c.py+ty+CY*ps],xE=cx(X+hs*(c.hw+60+sh)),hx1=clamp(xb-hs*(L+30),36,WW-36),hx0=clamp(hx1+hs*30,36,WW-36),d=-hs,rb=cx(xE+hs*46),rx=Math.abs(rb-xE)>=30?rb:clamp(hx1-hs*36,30,WW-30),rsg=rx>N[0]?-1:1;
+   /* N: his neck at the blow; xE: where the hero lands; hx1: where his head comes to rest; hx0: where it lands (rolling the last 30 px, turning d);
+   rx: where his rapier sticks, behind the hero (with a wall there, past his head); rsg: its spin, tumbling forward */
+ const LA={air:1,lean:.25,legs:[-1.1,1.3,.6,1.1]},LS=[-.15,.15,.2,.1],LD=[-.8,.55,.85,.7],FL=[xE+fh*(BL+10),Yb-28];   /* FL: where the middle of the axe head rests, its edge on the floor */
+ const spot=()=>{const k=PZ;let x=X+hs*(BL+14),y=N[1]+40;
+  try{for(let i=0;i<4;i++){scHero(x,y,Object.assign({f:fh},LA));faAim(PZ,N);const h=faHand(PZ),dd=Math.hypot(N[0]-h.x,N[1]-h.y);x=cx(x-hs*(dd-BL)*Math.max(.3,Math.abs(h.dx)));y+=N[1]-h.y}
+   scHero(x,y,Object.assign({f:fh},LA));return[x,y,faAim(PZ,N)]}finally{PZ=k}};
+ const [xS,yS,aS]=spot();   /* where the hero swings from at the top of the leap (the hand level with his neck, the blade's middle on it), and the blade's angle then */
+ const S0=[c.hx,c.hy],a0=S0[1]<scFloor(S0[0],S0[1]-2)-2?1:0,far=Math.abs(S0[0]-X),z0=clamp(W*.86/(far+150),1,1.22);
+ const pose0=u=>{const e=eOut(u);scHero(S0[0],S0[1],{f:f0,air:a0,ang:lerp(-.4,-2.3,e),lean:-.08*e,legs:faL(LS,[-.75,1.15,.6,1.05],e)})};   /* the axe raised where they stood */
+ const head=()=>{const h=faHand(PZ);return[h.x+h.dx*BL,h.y+h.dy*BL]};
+ const flo=()=>{for(let i=0;i<2;i++){const h=faHand(PZ),m=(Yb-28-h.y)/BL;if(h.dy>m)PZ.ang=Math.asin(clamp(m,-1,1))-(PZ.lean||0)-(PZ.rot||0)}};   /* the axe head kept out of the floor */
+ let pcs=null,hp=null,bp=null,H0=null,gt=0,bt=0,lt=null,rt=-1;const H={x:0,y:0,a:0};
+ const cut=()=>{if(pcs)return;c.pic=nob;pcs=scCut(c,[{x:c.px+hs*ps,y:c.py+CY*ps,a:-.1}]);for(const p of pcs)if(p.cy<CY)hp=p;else bp=p;H0=faPt(faM(c,{pf:hs,dy:ty}),HC)};
+ const q={pf:hs,pv:[-8,34],rot:0,dx:0,dy:0,a:1,wh:0,sy:1};   /* the body (until the blow, the whole of him) */
+ const upd=t=>{q.dy=ty*ease(t/.3);q.dx=0;q.rot=0;q.sy=1;q.clip=undefined;q.wh=t>=T1&&t<T1+.16?1-(t-T1)/.16:0;
+  if(t>=T1&&t<TB)q.dx=Math.sin(t*70)*.8*(1-clamp((t-T1)/.4,0,1));   /* the jolt of the blow */
+  if(t>=T1+.2)q.dx+=hs*sh*ease(clamp((t-T1-.2)/(TB-T1-.2),0,1));   /* the stagger */
+  if(t>=TB){const u=clamp((t-TB)/.12,0,1),v=clamp((t-TB-.06)/(TL-TB-.06),0,1);q.sy=1-.06*Math.sin(PI*u);q.rot=r1*v*v;q.clip=Yb+1;
+   if(t>=TL)q.rot=r1*(1-.05*Math.sin(PI*clamp((t-TL)/.22,0,1)))}};   /* its knees give, it falls and bounces once */
+ const updH=t=>{if(!H0)return;
+  if(t<TH){const v=clamp((t-T1)/(TH-T1),0,1);H.x=lerp(H0[0],hx0,v);H.y=lerp(H0[1],Yb-11*ps,v)-90*Math.sin(PI*v);H.a=d*3*PI*v}   /* it flies, a turn and a half */
+  else{const u=clamp((t-TH)/(HR-TH),0,1),e=eOut(u);H.x=lerp(hx0,hx1,e);H.a=d*PI*(3+e);H.y=Yb-(10.75+9*Math.abs(Math.sin(H.a)))*ps-(u<.45?12*Math.sin(PI*u/.45):0)}};
+   /* it lands on its crown, hops and rolls half a turn to rest upright on the cut (on its side it stands higher: the collar is 40 wide) */
+ const bodyAt=(qq,a)=>{if(!bp)return;const M=faM(c,qq);g.save();if(qq.clip!==undefined){g.beginPath();g.rect(cam-W,qq.clip-3000,W*3,3000);g.clip()}
+  g.transform(M[0],M[1],M[2],M[3],M[4],M[5]);g.globalAlpha*=a;g.drawImage(bp.cv,bp.x0,bp.y0,bp.bw,bp.bh);
+  if(qq.wh>0){g.globalAlpha*=Math.min(1,qq.wh);g.drawImage(faWh(bp),bp.x0,bp.y0,bp.bw,bp.bh)}g.restore()};
+ const headAt=a=>{if(!hp)return;g.save();g.translate(H.x,H.y);g.rotate(H.a);g.scale(hs*ps,ps);g.translate(-HC[0],-HC[1]);g.globalAlpha*=a;g.drawImage(hp.cv,hp.x0,hp.y0,hp.bw,hp.bh);g.restore()};
+ const stump=()=>faPt(faM(c,q),[1,CY]);
+ const beats=[[0,()=>{sfx('fin_start',{x:X});flash=Math.max(flash,.18);SCN.z=z0}],
+  [0,.36,pose0],
+  [.22,()=>{const [hx,hy]=head();srBolt(hx+hs*40,Math.min(-10,hy-430),hx,hy,{l:.32,w:1.35});spark(hx,hy,C[2],14);ring(hx,hy,46,C[1]);
+   flash=Math.max(flash,.3);shake=Math.max(shake,8);sfx('thunder_strike',{x:hx});sfx('fin_axe_heft',{x:hx})}],
+  [.36,()=>{sfx('fin_axe_leap',{x:X});SCN.z=1.2;SCN.fx=(xS+X)/2;SCN.fy=N[1]+12}],
+  [.36,T1-.1,u=>{const e=ease(u);scHero(lerp(S0[0],xS,e),lerp(S0[1],yS,e)-80*Math.sin(PI*u),{f:u<.5?f0:fh,air:1,ang:-2.5,lean:.15,legs:[-.95,1.2,.75,.9]});
+   if(SCN.t-gt>.035){gt=SCN.t;scGhost(c,.22)}
+   const p=head();if(!lt)lt=p;if(SCN.t-bt>.07){bt=SCN.t;srBolt(lt[0],lt[1],p[0],p[1],{l:.16,w:.7});lt=p}}],   /* a trail of lightning behind the blade */
+  [T1-.1,T1+.08,u=>{const t=SCN.t;scHero(xS,yS,Object.assign({f:fh},LA));PZ.ang=t<T1?lerp(-2.5,aS,Math.pow(clamp((t-T1+.1)/.1,0,1),2)):lerp(aS,aS+1,eOut((t-T1)/.08))}],
+  [T1,()=>{cut();const [x,y]=N;impact(x,y,'#ffffff',1,0,1.4);impact(x,y,C[1],1,0,1.2);streak(x+hs*44,y+4,x-hs*64,y-5,'#ffffff',6,.26);streak(x+hs*36,y+3,x-hs*52,y-4,C[1],10,.3);
+   srBolt(x+hs*36,y+3,x-hs*50,y-5,{l:.24,w:.85});spark(x,y,C[2],16);spark(x,y,'#ffffff',8);ring(x,y,64,C[1]);
+   for(let i=0;i<7;i++)scPart(c,{k:'bat',x:x+(rnd()-.5)*14,y:y+(rnd()-.5)*8,vx:d*(40+rnd()*170)+(rnd()-.5)*60,vy:-90-rnd()*170,l:1+rnd()*.35,va:0});
+   flash=Math.max(flash,.3);shake=Math.max(shake,12);rt=SCN.t;sfx('fin_axe_cleave',{x:X});sfx('sw2_zap',{x:X});sfx('fin_count_bats',{x:X,v:.7})}],
+  [T1+.03,()=>sfx('fin_count_rapier_fly',{x:X})],
+  [T1+.05,TB+.1,u=>{if(SCN.t-bt>.08){bt=SCN.t;const k=Math.floor(SCN.t*25),a=-PI/2+(hsh(k,3)-.5)*2.2,r=10+14*hsh(k,7),s=stump();srBolt(s[0],s[1],s[0]+Math.cos(a)*r,s[1]+Math.sin(a)*r,{l:.12,w:.5})}}],   /* it crackles on the neck */
+  [T1+.08,T1+.36,u=>{const e=ease(u);scHero(lerp(xS,xE,e),lerp(yS,Yb,e*e),{f:fh,air:u<.9?1:0,lean:lerp(.25,.3,e),ang:aS+1,legs:faL(LA.legs,LD,e)});faAim(PZ,FL);PZ.ang=lerp(aS+1,PZ.ang,e);flo()}],   /* the swing carries them back down, the axe head toward the floor */
+  [T1+.3,()=>{SCN.z=1.1;SCN.fx=(xE+hx1)/2;SCN.fy=Yb-62}],
+  [T1+.36,TL+.3,u=>{const e=ease(clamp(u*2.5,0,1));scHero(xE,Yb,{f:fh,lean:lerp(.3,.06,e),ang:.5,legs:faL(LD,LS,e)});faAim(PZ,FL)}],   /* they rise, the axe head resting on the floor */
+  [T1+.62,()=>{debris(rx,Yb,'#4a4258',6);spark(rx,Yb-4,'#ffffff',8);sfx('fin_count_rapier_twang',{x:rx})}],
+  [TH,()=>{debris(hx0,Yb,th.dirt[0],4);spark(hx0,Yb-6,C[2],6);sfx('fin_dag_drop',{x:hx0})}],
+  [TH+.03,()=>sfx('fin_bow_land',{x:hx0,v:.7})],
+  [TB,()=>{const s=stump();for(let i=0;i<4;i++)scPart(c,{k:'bat',x:s[0]+(rnd()-.5)*10,y:s[1],vx:d*(30+rnd()*120),vy:-70-rnd()*120,l:.9+rnd()*.3,va:0});sfx('fin_count_bats',{x:X,v:.45})}],
+  [TL,()=>{const x0=xb,x1=xb+hs*L*Math.sin(r1);for(let i=0;i<4;i++)debris(lerp(x0,x1,i/3),Yb,th.dirt[0],5);ring(lerp(x0,x1,.5),Yb-2,70,'#ffffff');shake=Math.max(shake,12);sfx('fin_boss_fall',{x:X})}],
+  [TL+.3,TL+.85,u=>{const e=ease(u);scHero(xE,Yb,{f:fh,lean:lerp(.06,0,e),ang:.5,legs:LS});faAim(PZ,FL);PZ.ang=lerp(PZ.ang,-1.92,e)}],   /* then it goes up on the shoulder */
+  [TL+.85,D,u=>scHero(xE,Yb,{f:fh,ang:-1.92,lean:0,legs:LS})],
+  [TL+.55,()=>sfx('fin_axe_shoulder',{x:xE})],[3.6,()=>sfx('fin_end')]];
+ return{d:D,beats,rest:3,
+  go(){P.x=xE;P.y=Yb;P.on=true;P.vy=0;P.dash=0;P.f=fh;SCN.fx=(S0[0]+X)/2;SCN.fy=Math.min(Yb,S0[1])-70;upd(0);pose0(0)},
+  body(){if(!pcs)return faPic(c,Object.assign({},q,{a:1}));upd(SCN.t);updH(SCN.t);bodyAt(Object.assign({},q,{wh:0}),1);headAt(1)},   /* his remains: the body on its back, the head where it rolled */
+  tick(dt){upd(SCN.t);updH(SCN.t);scTick(c,dt)},
+  bk(){const t=SCN.t;if(!pcs)faPic(c,q);else{bodyAt(q,1);headAt(1);if(t<TB+.3){const s=stump();halo(s[0],s[1],22,C[0],.8*(1-clamp((t-TB)/.3,0,1)))}}
+   if(rt>=0){const t2=t-rt,u=clamp(t2/.62,0,1),h0=faPt(faM(c,{pf:hs,dy:ty}),[10,-18]),x=lerp(h0[0],rx,u),y=lerp(h0[1],Yb-52,u)-120*Math.sin(PI*u),qv=u<1?0:.08*Math.exp(-(t2-.62)*4)*Math.sin((t2-.62)*TAU*14);
+    faRap(x,y,PI/2+(1-u)*TAU*2*rsg+qv,1-clamp((t-(D-.6))/.35,0,1))}   /* his rapier spins over the hero and sticks in the floor; it fades before the end */
+   scGhosts(c,C[1])},
+  fr(){scParts(c)}}}
 /* ===== FIN.gen, every weapon without its own finisher yet: one mighty last blow. A leap and an overhead strike (bow: one charged shot), the boss is
    thrown back, falls and fades. 2.4 s ===== */
 FIN.gen=c=>{

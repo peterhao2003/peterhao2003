@@ -1,12 +1,15 @@
 (function(){
-/* Storm's Rage, step 5a of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its finisher on a mini boss. The owner:
+/* Storm's Rage, steps 5a and 5b of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its finisher on a mini boss. The owner:
    "jump with lightning, strike the middle of the chest, pull the axe out, kick". Checked: every mini boss killed with it plays FIN[7] to its end with no
    error, and its body is handed over lying on its back on the floor, away from the hero, inside the island; a bolt strikes the raised axe early on;
    the blade meets the middle of its chest at the blow, and stays there while the hero lands holding it, then it is out; the body lies still from before
    the scene's rest (body() then as at the end); near either wall it falls to the open side; the hero ends standing on the floor where the scene put
    them; on a ledge it lies on the ledge (to the side with room); killed in mid-leap, the blade meets its chest on the floor; killed from far off, the
-   kill's own tick draws the hero where they stood with the camera between them; a ledge too narrow plays out with no error; and the Count still has the
-   fallback (FIN.gen, no body()) until step 5b. The crumble itself is mini-remains.js's (weapon 7 is in its list). */
+   kill's own tick draws the hero where they stood with the camera between them; a ledge too narrow plays out with no error. And on the Count (the
+   owner: "chop off his head", no blood): his own scene plays to its end, the blade's middle passes through his neck at the blow, no blood drops but
+   bats, and at rest his body lies on its back with nothing standing up out of it (his rapier gone from his hand) and his head apart from it, away
+   from the hero; the picture of him without his blade has none of it. The crumble itself is mini-remains.js's and count-remains.js's (weapon 7 is
+   in their lists; count-remains also plays him near and pinned to either wall, and skipped). */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
@@ -25,7 +28,8 @@ function bodyBox(s){const {cv,x0,y0}=bodyPaint(s),b=opq(cv);return {n:b.n,x0:x0+
 /* mini boss tp on its own island at ox, the hero at hx with Storm's Rage */
 function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;SAVE.wf[7]=1;save();startPlay();cut=null;keys();
  const s=+Object.keys(MINI).find(k=>MINI[k]===tp);setupStage(s);cut=null;gs.ev=null;const o=enemies.find(e=>e.mini);
- o.x=ox;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<ox?1:-1;P.w=7;stats();P.srX=null;P.srGs=gs;return o}
+ o.x=ox;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<ox?1:-1;P.w=7;stats();P.srX=null;P.srGs=gs;
+ T=0;return o}   /* the clock fixed: its picture at the kill keeps the idle pose of that moment (the golem's lying height moved with it, 82% to 92% of standing) */
 const headAt=()=>{if(!PZ)return null;const h=faHand(PZ);return [h.x+h.dx*BL,h.y+h.dy*BL]};
 /* the killing blow with scenes on, the scene run to its end; w(t,s) every tick while it runs; then its remains (world box) */
 /* how high picture cv's opaque pixels sit on average above its row y, in rows */
@@ -84,12 +88,37 @@ try{
  /* 12: a ledge too narrow for it to lie on either side: the scene still plays to its end */
  own('12',()=>{const o=setup('duelist',500,470),L={x:460,y:G-110,w:80,dead:0,warn:0,x0:460};PL=[L];o.y=L.y;P.y=L.y;P.on=true;const r=fin(o);out.data.narrow=r;
   rec('12. on a ledge too narrow for it to lie on either side: the scene still plays to its end, with no error',r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err==='',r)});
- /* 8: the Count keeps the fallback until step 5b */
- own('8',()=>{localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[7,0];SAVE.she='';SAVE.shs={};
+ /* 8: the Count (step 5b): his head comes off. The hall with Storm's Rage, the hero at hx and the Count at bx, the screen drawn every 3 ticks so the
+    scene's drawing runs too; watched: the blade's middle against his neck around the blow (.8-.95 s), the scene's particles, and body() at rest */
+ const segs=cv=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width,h=cv.height,o=[];let a=-1;
+  for(let x=0;x<=w;x++){let on=false;if(x<w)for(let y=0;y<h;y++)if(d[(y*w+x)*4+3]>48){on=true;break}
+   if(on&&a<0)a=x;if(!on&&a>=0){o.push([a,x-1]);a=-1}}return o};   /* the runs of columns with paint in them */
+ const hall=(hx,bx)=>{localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[7,0];SAVE.she='';SAVE.shs={};
   readRun(1);save();startPlay();cut=null;keys();DIFF=0;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
-  P.w=7;stats();P.srX=null;P.srGs=gs;P.hp=P.mh;P.x=330;P.y=G;P.on=true;P.vy=0;P.f=1;B.x=520;B.s='idle';B.t=99;for(let i=0;i<60;i++){B.s='idle';B.t=99;step(DT)}
-  scErr='';window.__noCamp=0;B.hp=0;check();const s=SCN,r={fin:!!(s&&s.k==='fin'&&s.o===B),d:s?s.d:0,body:!!(s&&s.body)};let t=0;while(SCN&&t<9){step(DT);t+=DT}r.err=scErr;window.__noCamp=1;
-  rec('8. the Count killed with it still gets the fallback finisher (2.4 s, no body) until step 5b, with no error',r.fin&&Math.abs(r.d-2.4)<.01&&!r.body&&r.err==='',r)});
+  P.w=7;stats();P.srX=null;P.srGs=gs;P.hp=P.mh;P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<bx?1:-1;B.x=bx;B.s='idle';B.t=99;for(let i=0;i<60;i++){B.s='idle';B.t=99;step(DT)}
+  scErr='';window.__finK=null;window.__noCamp=0;B.hp=0;check();const s=SCN,c=s&&s.c;
+  const r={fin:!!(s&&s.k==='fin'&&s.o===B),k:window.__finK,d:s?s.d:0,rest:s?s.rest:null,body:!!(s&&s.body),cx:c?r2(c.x):0,hs:c?Math.sign(c.hx-c.x):0,drops:0,bats:0,neck:99,atRest:null};
+  if(!r.fin){window.__noCamp=1;return r}
+  const N=[c.x+r.hs*c.ps,G-34-35.5*c.ps],seen=new Set();let t=0,n=0;
+  while(SCN===s&&t<9){step(DT);t+=DT;if(++n%3===0){T+=DT*3;draw()}if(SCN!==s)break;const st=s.t;
+   if(st>=.8&&st<=.95){const p=headAt();if(p)r.neck=Math.min(r.neck,r2(Math.hypot(p[0]-N[0],p[1]-N[1])))}
+   for(const q of c.pt){if(q.k==='drop')r.drops++;if(q.k==='bat'&&!seen.has(q)){seen.add(q);r.bats++}}
+   if(st>=s.rest+.05&&!r.atRest){const p=bodyPaint(s),b=opq(p.cv),sg=segs(p.cv).map(([a,e])=>[a+p.x0,e+p.x0]);
+    r.atRest={n:b.n,top:p.y0+b.y0,bot:p.y0+b.y1,segs:sg}}}
+  r.err=scErr;r.dur=r2(t);window.__noCamp=1;return r};
+ /* at rest: on the floor, nothing standing up, and two pieces: the body (60 px or more) and, away from the hero past a gap of 3 px or more, the head */
+ const apart=r=>{const a=r.atRest;if(!a||a.segs.length<2)return false;const sg=r.hs<0?a.segs:a.segs.slice().reverse(),hd=sg[sg.length-1],bd=sg[sg.length-2],
+  gap=r.hs<0?hd[0]-bd[1]-1:bd[0]-hd[1]-1,hw=hd[1]-hd[0]+1,bw=Math.abs(bd[1]-bd[0])+1;return gap>=3&&hw>=15&&hw<=50&&bw>=60};
+ for(const [nm,hx,bx] of [['the hero on his left',330,520],['the hero on his right',700,520]])own('8 '+nm,()=>{const r=hall(hx,bx);out.data['count '+nm]=r;const a=r.atRest;
+  rec('8. the Count, '+nm+': killed with it he gets its own finisher (his head comes off), played to its end (4 s) with no error, handing his body over',
+   r.fin&&r.k==='7'&&Math.abs(r.d-4)<.01&&Math.abs(r.dur-r.d)<.03&&r.body&&r.err==='',r);
+  rec('8. the Count, '+nm+': around the blow the middle of the blade passes through his neck (within 6 px)',r.neck<6,{neck:r.neck});
+  rec('8. the Count, '+nm+': no blood (no red drops at all), and bats burst from his neck instead (5 or more)',r.drops===0&&r.bats>=5,{drops:r.drops,bats:r.bats});
+  rec('8. the Count, '+nm+': at rest his body lies on its back on the floor with nothing standing up out of it (at most 40 px high: his rapier is gone from his hand), and his head lies apart from it, away from the hero',
+   !!a&&a.n>800&&Math.abs(a.bot-G)<=3&&a.top>=G-40&&apart(r),{atRest:a,hs:r.hs})});
+ own('8 nob',()=>{const c={cnt:1,o:B},strip=p=>{const k=p.cv.width/p.w,d=p.cv.getContext('2d').getImageData(Math.round((19-p.ox)*k),Math.round((-24-p.oy)*k),Math.round(44*k),Math.round(12*k)).data;
+   let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>48)n++;return n},na=strip(faCnt(c,'scx',0)),nb=strip(faCnt(c,'scx',1));
+  rec('8. his picture without his blade (faCnt nob, also the axe finisher\'s once his rapier flies) has none of it, where the picture with it has it',na>100&&nb===0,{na,nb})});
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();
