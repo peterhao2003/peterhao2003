@@ -5822,7 +5822,7 @@ function kbJn(s){try{const one=v=>{if(v&&v.getContext){kbFree(v);return 1}};
 if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden){kbAll=1;kbT=-9}});
 if(typeof addEventListener==='function')addEventListener('pageshow',()=>{kbAll=1;kbT=-9});
 const stoneTh=()=>!!(th.ar||th.castle);
-function buildCaches(){dirty=false;buildGround();decorCv=null;castleCv=null;BGC=null;CSL=[];grassCv=stoneTh()?null:mkGrass(0,WW);if(th.castle)buildCastle();else if(!th.ar)buildDecor();PL.forEach(p=>{p.cv=null;p.gv=null});stones.forEach(p=>{p.cv=null;p.gv=null})}
+function buildCaches(){dirty=false;buildGround();decorCv=null;castleCv=null;BGC=null;CSL=[];grassCv=stoneTh()?null:mkGrass(0,WW);if(th.castle)buildCastle();else if(!th.ar)buildDecor();else if(arOn())arDecor();PL.forEach(p=>{p.cv=null;p.gv=null});stones.forEach(p=>{p.cv=null;p.gv=null})}
 /* ---------- a flooded island (water on it; the ocean paints its own floor in the oqv block) has sand in place of the grass cap and sea grass
    in place of grass: wet sand with sea grass in clumps on the sea floor, dry sand with sparse beach grass on the ledges above the surface, sand run
    down the ledges' rock in place of the vines, and sandy islets under the lagoon's palms. Fixed colours, so any theme that floods gets them ---------- */
@@ -6076,6 +6076,173 @@ function mdTower(x,s){const w=16*s,h=100*s,c=mix(th.dirt[0],'#3a3e4a',.5),d=mix(
  for(let j=1;j<9;j++){g.fillRect(x-w,-h*j/9,w*2,1);for(let k=0;k<2;k++)g.fillRect(x-w+(j%2)*w*.5+k*w,-h*j/9,1,h/9)}
  g.fillStyle='#ffd27a';g.beginPath();g.moveTo(x-3*s,-h*.62);g.lineTo(x-3*s,-h*.7);g.arc(x,-h*.7,3*s,PI,0);g.lineTo(x+3*s,-h*.62);g.closePath();g.fill();halo(x,-h*.67,16*s,'#ffc060',.6);
  g.fillStyle='#1a1a22';g.fillRect(x-4*s,-14*s,8*s,16*s);g.fillStyle=th.leaf[0];g.beginPath();el(x-w,-h*.3,4*s,12*s);g.fill()}
+/* ---------- more on every map, part 2: the mini-boss arenas (the owner: "add more details to all maps") ----------
+   An arena had no scenery strip: only the far ruins, the haze and its two braziers. Now each arena gets a landmark and props of its own in
+   the strip (decorCv, painted once by arDecor; drawWorld already draws it when there is one): the warlord's crater a war tent, the archmage's
+   observatory a telescope, the golem's quarry a mine entrance, the necromancer's marsh a dead willow, the duelist's bridge a duelling bell,
+   the crimson gate an iron gate. The props were picked against what each boss puts on the field (its warning zones, shots and summons, as
+   measured), so none can pass for one: nothing glows (th.glow belongs to the braziers and the boss), nothing is in the boss's colour, no rocks
+   in the golem's quarry (it throws boulders), no skulls, graves or figures in the necromancer's marsh (skull shots, zombies), no figures in the
+   observatory (the archmage calls soldiers), nothing white on the duelist's bridge (white warnings), no weapons in the warlord's crater (thrown
+   axes). All of it is dark, from the arena's own stone colours; props stand at most MDH tall (they may pass behind a low ledge's rock, as on
+   the normal islands, but never show above its top); the landmark stands under the high ledge, clear of its rock (a ledge's rock hangs at
+   most 51 px under its top), so it never seems to stand on the ledge or hold it up (the willow may pass behind it, as trees do, but stays
+   10 px under its top); and nothing stands near a brazier. Own seeds (wv*61+29,
+   wv*67+31), never rnd. arOn() is the switch. */
+const ARP={volcano:[['basalt',30],['char',24],['shrub',22],['rock',24]],arcane:[['sphere',20],['books',26],['colstub',30],['lectern',24]],
+ quarry:[['tools',24],['beam',22],['rope',18],['barrow',18],['qfence',18]],grave:[['reeds',32],['mstump',22],['ifence',24],['roots',22]],
+ moon:[['balus',40],['urn',32],['pole',28]],crimson:[['spikes',32],['urn',22],['thorn',28],['colstub',18]]};
+function arTh(){for(const k in ARP)if(TH[k]&&th.sky===TH[k].sky)return k;return ''}
+function arOn(){return !!th.ar&&!!arTh()}
+let arP=null;   /* the arena's colours, set by arDecor */
+function arPal(){const st=mix(th.dirt[0],th.gr[0],.45);
+ return{st,dk:mix(st,'#000000',.38),lt:mix(th.gr[1],th.gr[2],.35),wd:mix('#4a3424',th.dirt[0],.3),wdk:mix('#2a1c14',th.dirt[1],.25),fe:mix('#22222a',th.dirt[1],.2),
+  br:mix('#8a6a3a',th.dirt[0],.3),cl:mix(th.cl,'#000000',.25)}}
+/* each landmark: its painter, its height and its half width at scale 1, in px, and whether it may pass behind a ledge */
+const ARL={volcano:[arTent,82,82],arcane:[arScope,100,56],quarry:[arMine,96,86],grave:[arWillow,124,62,1],moon:[arBell,98,52],crimson:[arIGate,98,85]};
+/* the most a landmark may stand over x0..x1: 9 px under the rock of any ledge above (rockCv: at most 51 px deep), or, for one that may
+   pass behind, 10 px under its top */
+function arRoom(x0,x1,bh){let h=1e9;for(const p of PL)if(p.x<x1&&p.x+p.w>x0)h=Math.min(h,G-p.y-(bh?10:60));return h}
+function arLmk(){const L=ARL[arTh()];if(!L)return null;const r=RNG(wv*67+31),hi=PL.reduce((a,p)=>!a||p.y<a.y?p:a,null),x=(hi?hi.x+hi.w/2:WW/2)+(r()-.5)*60,
+  s=Math.min(1.2+r()*.15,arRoom(x-L[2]*1.35,x+L[2]*1.35,L[3])/L[1]);
+ /* on an island whose ledges leave too little room (not the six arenas: theirs leave 100 px) there is no landmark rather than a tiny one */
+ return s<.8?null:{x,s,r,f:L[0],w:L[2]*s}}
+function arBack(){const l=arLmk();if(l)l.f(l.x,l.s,l.r)}
+function arProps(){const L=ARP[arTh()],r=RNG(wv*61+29),lm=arLmk(),x0=120,x1=WW-120,n=Math.max(1,Math.floor((x1-x0)/92)),sp=(x1-x0)/n;if(!L)return;
+ for(let i=0;i<n;i++){const x=x0+(i+.5)*sp+(r()-.5)*28,s=1+r()*.3,t=mdPick(L,r),on=r()<.75;if(on&&(!lm||Math.abs(x-lm.x)>lm.w+20))arOne(t,x,s,r,Math.min(sp-12,80))}}
+function arOne(t,x,s,r,room){const w=clamp(room*.8,30,70);
+ switch(t){case 'basalt':return arBasalt(x,s,r);case 'char':return arChar(x,s,r);case 'shrub':return arShrub(x,s,r);case 'rock':return arRock(x,s,r);
+  case 'sphere':return arSphere(x,s);case 'books':return arBooks(x,s,r);case 'colstub':return arColStub(x,s,r);case 'lectern':return arLectern(x,s);
+  case 'tools':return arTools(x,s);case 'beam':return arBeam(x,s,r);case 'rope':return arRope(x,s);case 'barrow':return arBarrow(x,s,r);case 'qfence':return arQFence(x,w,s);
+  case 'reeds':return arReeds(x,s,r);case 'mstump':return arMStump(x,s,r);case 'ifence':return arIFence(x,w,s,r);case 'roots':return arRoots(x,s,r);
+  case 'balus':return arBalus(x,w,s);case 'urn':return arUrn(x,s);case 'pole':return arPole(x,s,r);case 'spikes':return arSpikes(x,w,s);case 'thorn':return arThorn(x,s,r)}}
+function arDecor(){const pair=mkCv(WW,236);decorCv=pair[0];arP=arPal();
+ onto(pair[1],()=>{g.translate(0,222);arBack();arProps();
+  g.globalCompositeOperation='source-atop';g.fillStyle=hexA(th.mt[0],.3);g.fillRect(0,-222,WW,236)})}
+/* the props: drawn on the floor line (y 0, up is negative); the floor's stone strip covers their feet, as it covers the braziers' */
+function arBasalt(x,s,r){const n=2+Math.floor(r()*3);
+ for(let i=0;i<n;i++){const w=(5+r()*3)*s,h=(14+r()*22)*s,cx=x+(i-(n-1)/2)*11*s,sl=(r()-.5)*6*s;
+  g.fillStyle=arP.dk;g.beginPath();g.moveTo(cx-w,2);g.lineTo(cx-w,-h+sl);g.lineTo(cx+w,-h-sl);g.lineTo(cx+w,2);g.closePath();g.fill();
+  g.fillStyle=arP.st;g.beginPath();g.moveTo(cx-w,2);g.lineTo(cx-w,-h+sl);g.lineTo(cx-w*.1,-h);g.lineTo(cx-w*.1,2);g.closePath();g.fill();
+  g.strokeStyle=arP.lt;g.lineWidth=1;g.beginPath();g.moveTo(cx-w,-h+sl);g.lineTo(cx+w,-h-sl);g.stroke()}}
+function arChar(x,s,r){const w=10*s,h=(20+r()*12)*s;
+ g.fillStyle=arP.wdk;g.beginPath();g.moveTo(x-w-4*s,2);g.quadraticCurveTo(x-w,-h*.3,x-w*.9,-h);g.lineTo(x-w*.4,-h*.78);g.lineTo(x-w*.05,-h*1.08);g.lineTo(x+w*.35,-h*.8);
+ g.lineTo(x+w*.9,-h*.95);g.quadraticCurveTo(x+w,-h*.3,x+w+4*s,2);g.closePath();g.fill();
+ g.strokeStyle=mix(arP.wdk,'#000000',.35);g.lineWidth=1.2;g.beginPath();for(let i=0;i<3;i++){const cx=x-w*.6+i*w*.6;g.moveTo(cx,-h*.8);g.lineTo(cx+(r()-.5)*4,-h*.2)}g.stroke()}
+function arShrub(x,s,r){g.strokeStyle=arP.wdk;g.lineCap='round';const n=5+Math.floor(r()*4);
+ for(let i=0;i<n;i++){const a=(i/(n-1)-.5)*1.6+(r()-.5)*.3,l=(14+r()*14)*s;g.lineWidth=1.6*s;g.beginPath();g.moveTo(x,1);g.lineTo(x+Math.sin(a)*l,-Math.cos(a)*l);
+  g.moveTo(x+Math.sin(a)*l*.55,-Math.cos(a)*l*.55);g.lineTo(x+Math.sin(a+.6)*l*.85,-Math.cos(a+.6)*l*.85);g.stroke()}g.lineCap='butt'}
+function arRock(x,s,r){const w=(13+r()*6)*s,h=(12+r()*8)*s;
+ g.fillStyle=arP.st;g.beginPath();g.moveTo(x-w,2);g.lineTo(x-w*.8,-h*.55);g.lineTo(x-w*.25,-h);g.lineTo(x+w*.4,-h*.85);g.lineTo(x+w,-h*.3);g.lineTo(x+w*1.02,2);g.closePath();g.fill();
+ g.fillStyle=arP.dk;g.beginPath();g.moveTo(x+w*.4,-h*.85);g.lineTo(x+w,-h*.3);g.lineTo(x+w*1.02,2);g.lineTo(x+w*.15,2);g.closePath();g.fill();
+ g.strokeStyle=mix(arP.dk,'#000000',.4);g.lineWidth=1.2;g.beginPath();g.moveTo(x-w*.25,-h);g.lineTo(x-w*.1,-h*.5);g.lineTo(x-w*.3,-h*.15);g.stroke()}
+function arSphere(x,s){const ph=30*s,R=11*s,cy=-ph-R-2*s;
+ g.fillStyle=arP.dk;g.fillRect(x-8*s,-5*s,16*s,7*s);g.fillStyle=arP.st;g.fillRect(x-4.5*s,-ph,9*s,ph-4*s);g.fillStyle=arP.dk;g.fillRect(x-7*s,-ph-3*s,14*s,4*s);
+ g.fillStyle=arP.br;g.fillRect(x-.8*s,cy+R-1,1.6*s,-ph-cy-R+1);
+ g.strokeStyle=arP.br;g.lineWidth=1.8*s;g.beginPath();g.arc(x,cy,R,0,TAU);g.stroke();
+ g.lineWidth=1.3*s;g.beginPath();g.ellipse(x,cy,R,R*.35,-.4,0,TAU);g.stroke();g.beginPath();g.ellipse(x,cy,R*.35,R,.3,0,TAU);g.stroke();
+ circ(x,cy,2*s);g.fillStyle=arP.br;g.fill()}
+function arBooks(x,s,r){const n=3+Math.floor(r()*3),C=['#5a2a2a','#2a4a3a','#2a3a5a','#5a4a2a'];let y=0;
+ for(let i=0;i<n;i++){const w=(10+r()*4)*s,h=(3.5+r()*1.8)*s,o=(r()-.5)*4*s,c=mix(C[Math.floor(r()*4)],arP.dk,.35);
+  g.fillStyle=c;g.fillRect(x-w+o,y-h,w*2,h);g.fillStyle=mix(c,'#d8c8a0',.45);g.fillRect(x+w+o-1.5*s,y-h+.8*s,1.5*s,h-1.6*s);y-=h}}
+function arColStub(x,s,r){const w=8*s,h=(22+r()*20)*s;
+ g.fillStyle=arP.dk;g.fillRect(x-w-3*s,-5*s,w*2+6*s,7*s);
+ g.fillStyle=arP.st;g.beginPath();g.moveTo(x-w,-5*s);g.lineTo(x-w,-h);g.lineTo(x-w*.3,-h-4*s);g.lineTo(x+w*.2,-h+2*s);g.lineTo(x+w*.6,-h-3*s);g.lineTo(x+w,-h+s);g.lineTo(x+w,-5*s);g.closePath();g.fill();
+ g.strokeStyle=arP.dk;g.lineWidth=1;g.beginPath();for(let i=-1;i<=1;i++){g.moveTo(x+i*w*.5,-6*s);g.lineTo(x+i*w*.5,-h+3*s)}g.stroke()}
+function arLectern(x,s){g.fillStyle=arP.wdk;g.fillRect(x-7*s,-3*s,14*s,5*s);g.fillRect(x-2*s,-30*s,4*s,28*s);
+ g.fillStyle=arP.wd;g.beginPath();g.moveTo(x-12*s,-30*s);g.lineTo(x+12*s,-36*s);g.lineTo(x+12*s,-32*s);g.lineTo(x-12*s,-26*s);g.closePath();g.fill();
+ g.fillStyle=mix('#d8c8a0',arP.dk,.4);g.beginPath();g.moveTo(x-10*s,-31*s);g.lineTo(x,-35*s);g.lineTo(x+10*s,-36.5*s);g.lineTo(x+10*s,-34.5*s);g.lineTo(x,-33*s);g.lineTo(x-10*s,-29*s);g.closePath();g.fill()}
+function arTools(x,s){
+ g.strokeStyle=arP.wd;g.lineWidth=2.2*s;g.beginPath();g.moveTo(x-3*s,-10*s);g.lineTo(x-9*s,-40*s);g.moveTo(x+3*s,-10*s);g.lineTo(x+8*s,-44*s);g.stroke();
+ g.strokeStyle=arP.fe;g.lineWidth=2.6*s;g.beginPath();g.moveTo(x-19*s,-35*s);g.quadraticCurveTo(x-9*s,-44*s,x,-37*s);g.stroke();
+ g.fillStyle=arP.fe;g.beginPath();g.moveTo(x+5*s,-44*s);g.lineTo(x+12*s,-45*s);g.lineTo(x+13*s,-52*s);g.lineTo(x+7*s,-53*s);g.closePath();g.fill();
+ g.fillStyle=arP.wdk;g.beginPath();g.moveTo(x-8*s,-14*s);g.lineTo(x+8*s,-14*s);g.lineTo(x+6.5*s,2);g.lineTo(x-6.5*s,2);g.closePath();g.fill();
+ g.fillStyle=arP.fe;g.fillRect(x-8*s,-12*s,16*s,1.6*s);g.fillRect(x-7*s,-5*s,14*s,1.6*s)}
+function arBeam(x,s,r){const h=(42+r()*10)*s,w=16*s;g.strokeStyle=arP.wd;g.lineWidth=4*s;g.lineJoin='round';   /* a mitred peak would stick out above MDH */
+ g.beginPath();g.moveTo(x-w,1);g.lineTo(x,-h);g.lineTo(x+w,1);g.moveTo(x-w*.55,-h*.42);g.lineTo(x+w*.55,-h*.42);g.stroke();
+ g.strokeStyle=arP.wdk;g.lineWidth=1.2*s;g.beginPath();g.moveTo(x-w,1);g.lineTo(x,-h);g.stroke();g.lineJoin='miter'}
+function arRope(x,s){g.fillStyle=arP.wdk;g.fillRect(x-2*s,-36*s,4*s,38*s);g.fillRect(x-4*s,-30*s,10*s,2*s);
+ g.strokeStyle=mix('#a08a5a',arP.dk,.35);g.lineWidth=1.8*s;for(let i=0;i<4;i++){g.beginPath();g.ellipse(x+4*s,-19*s,(6+i*.9)*s,10*s,0,0,TAU);g.stroke()}}
+function arBarrow(x,s,r){const f=r()<.5?-1:1;
+ g.fillStyle=arP.wd;g.beginPath();g.moveTo(x-14*s*f,-16*s);g.lineTo(x+10*s*f,-16*s);g.lineTo(x+6*s*f,-7*s);g.lineTo(x-10*s*f,-7*s);g.closePath();g.fill();
+ g.strokeStyle=arP.wdk;g.lineWidth=2*s;g.beginPath();g.moveTo(x-10*s*f,-8*s);g.lineTo(x-22*s*f,-12*s);g.moveTo(x-6*s*f,-7*s);g.lineTo(x-8*s*f,1);g.stroke();
+ circ(x+8*s*f,-4.5*s,4.5*s);g.fillStyle=arP.fe;g.fill();circ(x+8*s*f,-4.5*s,1.5*s);g.fillStyle=arP.wdk;g.fill()}
+function arQFence(x,w,s){const n=Math.max(2,Math.round(w/(16*s)));g.fillStyle=arP.wdk;g.fillRect(x-w/2,-22*s,w,3*s);g.fillRect(x-w/2,-12*s,w,3*s);
+ g.fillStyle=arP.wd;for(let i=0;i<=n;i++){const px=x-w/2+i*w/n;g.fillRect(px-2*s,-28*s,4*s,30*s)}}
+function arReeds(x,s,r){const n=6+Math.floor(r()*5),gc=mix('#2e4a30',th.dirt[0],.35),bn=mix('#4a3420',arP.dk,.3);g.lineWidth=1.4;
+ for(let i=0;i<n;i++){const rx=x+(r()-.5)*20*s,h=(22+r()*18)*s,l=(r()-.5)*7;g.strokeStyle=gc;g.beginPath();g.moveTo(rx,2);g.quadraticCurveTo(rx+l*.3,-h*.5,rx+l,-h);g.stroke();
+  if(r()<.5){g.fillStyle=bn;g.beginPath();g.ellipse(rx+l*.92,-h*.86,1.8*s,4.5*s,l*.03,0,TAU);g.fill()}}}
+function arMStump(x,s,r){const w=9*s,h=(16+r()*8)*s;
+ g.fillStyle=arP.wdk;g.beginPath();g.moveTo(x-w-4*s,2);g.quadraticCurveTo(x-w,-h*.3,x-w,-h);g.lineTo(x+w,-h);g.quadraticCurveTo(x+w,-h*.3,x+w+4*s,2);g.closePath();g.fill();
+ g.fillStyle=mix(arP.wd,'#000000',.1);g.beginPath();g.ellipse(x,-h,w,2.6*s,0,0,TAU);g.fill();
+ g.fillStyle=mix('#3a5a34',arP.dk,.45);g.beginPath();g.ellipse(x-w*.3,-h+1,w*.8,3*s,0,PI,TAU);g.fill();g.fillRect(x-w,-h,2.2*s,h*.6)}
+function arIFence(x,w,s,r){const n=Math.max(3,Math.round(w/(9*s))),h=34*s,br=Math.floor(r()*n);
+ g.fillStyle=arP.fe;g.fillRect(x-w/2,-h*.78,w,2*s);g.fillRect(x-w/2,-h*.25,w,2*s);
+ for(let i=0;i<=n;i++){if(i===br)continue;const px=x-w/2+i*w/n,hh=i===br+1?h*.6:h;g.fillRect(px-s,-hh,2*s,hh+2);
+  g.beginPath();g.moveTo(px-2.6*s,-hh);g.lineTo(px,-hh-5*s);g.lineTo(px+2.6*s,-hh);g.closePath();g.fill()}}
+function arRoots(x,s,r){g.strokeStyle=arP.wdk;g.lineCap='round';
+ for(let i=0;i<3;i++){const a=x+(i-1)*12*s+(r()-.5)*5*s,w=(9+r()*6)*s,h=(6+r()*7)*s;g.lineWidth=(3.2-i*.5)*s;g.beginPath();g.moveTo(a-w,2);g.quadraticCurveTo(a,-h*2,a+w,2);g.stroke()}g.lineCap='butt'}
+function arBalus(x,w,s){const n=Math.max(3,Math.round(w/(10*s)));
+ g.fillStyle=arP.dk;g.fillRect(x-w/2-2*s,-30*s,w+4*s,4.5*s);g.fillRect(x-w/2-2*s,-3*s,w+4*s,4*s);
+ g.fillStyle=arP.st;for(let i=0;i<n;i++){const px=x-w/2+(i+.5)*w/n;g.beginPath();g.moveTo(px-2*s,-25.5*s);g.quadraticCurveTo(px-4.5*s,-17*s,px-2.5*s,-9*s);g.lineTo(px-3*s,-3*s);
+  g.lineTo(px+3*s,-3*s);g.lineTo(px+2.5*s,-9*s);g.quadraticCurveTo(px+4.5*s,-17*s,px+2*s,-25.5*s);g.closePath();g.fill()}
+ g.fillStyle=mix(arP.st,arP.lt,.3);g.fillRect(x-w/2-2*s,-30*s,w+4*s,1.4*s)}
+function arUrn(x,s){g.fillStyle=arP.dk;g.fillRect(x-7*s,-16*s,14*s,18*s);g.fillRect(x-9*s,-18*s,18*s,3*s);
+ g.fillStyle=arP.st;g.beginPath();g.moveTo(x-4*s,-18*s);g.quadraticCurveTo(x-11*s,-24*s,x-8*s,-32*s);g.lineTo(x-9.5*s,-35*s);g.lineTo(x+9.5*s,-35*s);g.lineTo(x+8*s,-32*s);
+ g.quadraticCurveTo(x+11*s,-24*s,x+4*s,-18*s);g.closePath();g.fill();g.fillStyle=arP.dk;g.fillRect(x-9.5*s,-36.5*s,19*s,2*s)}
+function arPole(x,s,r){const h=Math.min((48+r()*8)*s,MDH-4*s),L=18*s,ph=r()*6;
+ g.fillStyle=arP.fe;g.fillRect(x-1.3*s,-h,2.6*s,h+2);circ(x,-h-1.5*s,2*s);g.fill();
+ g.fillStyle=arP.cl;g.beginPath();g.moveTo(x+1,-h+2*s);g.lineTo(x+1+L,-h+2*s+Math.sin(ph)*1.5*s);g.lineTo(x+1+L*.75,-h+9*s);g.lineTo(x+1+L,-h+16*s+Math.sin(ph+1)*1.5*s);g.lineTo(x+1,-h+16*s);g.closePath();g.fill()}
+function arSpikes(x,w,s){const n=Math.max(3,Math.round(w/(8*s))),h=38*s;g.fillStyle=arP.fe;g.fillRect(x-w/2,-h*.8,w,2.4*s);g.fillRect(x-w/2,-h*.3,w,2.4*s);
+ for(let i=0;i<=n;i++){const px=x-w/2+i*w/n,hh=h*(i%2?.88:1);g.fillRect(px-s,-hh,2*s,hh+2);g.beginPath();g.moveTo(px-2.8*s,-hh);g.lineTo(px,-hh-6*s);g.lineTo(px+2.8*s,-hh);g.closePath();g.fill()}}
+function arThorn(x,s,r){const w=(14+r()*6)*s,h=(14+r()*8)*s,c=mix(th.dirt[0],'#0a0406',.35);
+ g.fillStyle=c;g.beginPath();el(x,-h*.5,w,h*.55);el(x-w*.5,-h*.35,w*.6,h*.4);el(x+w*.55,-h*.38,w*.55,h*.42);g.fill();
+ g.strokeStyle=mix(c,'#000000',.3);g.lineWidth=1.2;g.beginPath();for(let i=0;i<9;i++){const a=r()*PI,q=.6+r()*.5,bx=x+Math.cos(a)*w*q*.7,by=-h*.5-Math.sin(a)*h*.45;g.moveTo(bx,by);g.lineTo(bx+Math.cos(a)*5*s,by-Math.sin(a)*5*s)}g.stroke()}
+/* the landmarks, one per arena, behind the props */
+function arTent(x,s){const w=62*s,h=70*s,c=mix('#5a3424',th.dirt[1],.35),d=mix(c,'#000000',.35);
+ g.strokeStyle=arP.wdk;g.lineWidth=1.2;g.beginPath();g.moveTo(x-w*.62,-h*.9);g.lineTo(x-w*1.3,2);g.moveTo(x+w*.62,-h*.85);g.lineTo(x+w*1.3,2);g.stroke();
+ g.fillStyle=arP.wdk;g.fillRect(x-w*.62-1.6*s,-h-12*s,3.2*s,h+14*s);g.fillRect(x+w*.62-1.6*s,-h-8*s,3.2*s,h+10*s);
+ g.fillStyle=c;g.beginPath();g.moveTo(x-w,2);g.lineTo(x-w*.62,-h);g.lineTo(x+w*.62,-h*.94);g.lineTo(x+w,2);g.closePath();g.fill();
+ g.fillStyle=d;g.beginPath();g.moveTo(x+w*.62,-h*.94);g.lineTo(x+w,2);g.lineTo(x+w*.7,2);g.closePath();g.fill();
+ g.fillRect(x-w*.5,-h*.55,w*.22,h*.16);g.fillRect(x+w*.12,-h*.78,w*.16,h*.12);
+ g.fillStyle=mix(c,'#000000',.6);g.beginPath();g.moveTo(x-14*s,2);g.lineTo(x-2*s,-h*.62);g.lineTo(x+12*s,2);g.closePath();g.fill()}
+function arScope(x,s){g.fillStyle=arP.dk;g.fillRect(x-26*s,-22*s,52*s,24*s);g.fillStyle=arP.st;g.fillRect(x-22*s,-26*s,44*s,6*s);
+ g.strokeStyle=arP.fe;g.lineWidth=3*s;g.beginPath();g.moveTo(x-12*s,-26*s);g.lineTo(x,-62*s);g.lineTo(x+12*s,-26*s);g.stroke();
+ g.save();g.translate(x,-64*s);g.rotate(-.62);
+ g.fillStyle=arP.br;g.fillRect(-58*s,-6*s,104*s,12*s);g.fillStyle=mix(arP.br,'#000000',.3);g.fillRect(-58*s,2*s,104*s,4*s);
+ g.fillStyle=mix(arP.br,'#000000',.2);g.fillRect(40*s,-8*s,10*s,16*s);g.fillRect(-64*s,-4.5*s,8*s,9*s);g.fillStyle='#0a0a12';g.fillRect(49*s,-6*s,2.5*s,12*s);g.restore();
+ g.fillStyle=arP.fe;circ(x,-64*s,4*s);g.fill()}
+function arMine(x,s){const w=84*s,h=96*s,tw=26*s,tt=52*s;
+ g.fillStyle=arP.st;g.beginPath();g.moveTo(x-w,2);g.quadraticCurveTo(x-w*.9,-h*.6,x-w*.45,-h*.9);g.quadraticCurveTo(x-w*.1,-h*1.05,x+w*.25,-h*.92);g.quadraticCurveTo(x+w*.8,-h*.7,x+w,2);g.closePath();g.fill();
+ g.fillStyle=arP.dk;g.beginPath();g.moveTo(x+w*.25,-h*.92);g.quadraticCurveTo(x+w*.8,-h*.7,x+w,2);g.lineTo(x+w*.35,2);g.closePath();g.fill();
+ g.fillStyle='#0a0a0e';g.fillRect(x-tw,-tt,tw*2,tt+2);
+ g.fillStyle=arP.wd;g.fillRect(x-tw-5*s,-tt-6*s,tw*2+10*s,7*s);g.fillRect(x-tw-5*s,-tt,6*s,tt+2);g.fillRect(x+tw-s,-tt,6*s,tt+2);
+ g.fillStyle=arP.wdk;g.fillRect(x-tw-5*s,-tt+s,tw*2+10*s,1.5*s);
+ g.fillStyle=arP.fe;g.fillRect(x-tw*.55,-3*s,1.8*s,5*s);g.fillRect(x+tw*.45,-3*s,1.8*s,5*s)}
+function arWillow(x,s,r){const c=arP.wdk,h=120*s;
+ g.fillStyle=c;g.beginPath();g.moveTo(x-12*s,2);g.quadraticCurveTo(x-6*s,-h*.4,x-9*s,-h*.62);g.lineTo(x+7*s,-h*.62);g.quadraticCurveTo(x+5*s,-h*.4,x+13*s,2);g.closePath();g.fill();
+ g.strokeStyle=c;g.lineCap='round';
+ for(const [a,l] of [[-1.1,58],[-.5,66],[.2,70],[.8,60],[1.3,50]]){const bx=x+Math.sin(a)*l*s*.8,by=-h*.6-Math.cos(a)*l*s*.7;g.lineWidth=4*s;g.beginPath();g.moveTo(x,-h*.6);
+  g.quadraticCurveTo(x+Math.sin(a)*l*s*.3,-h*.6-l*s*.6,bx,by);g.stroke();
+  g.lineWidth=1.1*s;for(let i=0;i<4;i++){const sx=bx+(r()-.5)*24*s,len=(24+r()*30)*s,y0=by+(r()*6-3)*s;g.beginPath();g.moveTo(sx,y0);g.quadraticCurveTo(sx+(r()-.5)*6*s,y0+len*.5,sx+(r()-.5)*8*s,y0+len);g.stroke()}}
+ g.lineCap='butt'}
+function arBell(x,s){const pw=6*s,ph=74*s,hw=36*s,wd=arP.wdk,bz=mix(arP.br,'#000000',.35),by=-ph+s;
+ for(const k of [-1,1]){const px=x+k*hw;g.fillStyle=arP.dk;g.fillRect(px-pw-3*s,-8*s,pw*2+6*s,10*s);g.fillStyle=arP.st;g.fillRect(px-pw,-ph,pw*2,ph-6*s);
+  g.fillStyle=arP.dk;g.fillRect(px+(k<0?pw*.2:-pw),-ph,pw*.8,ph-6*s)}
+ g.fillStyle=wd;g.fillRect(x-hw-pw-4*s,-ph-6*s,(hw+pw+4*s)*2,7*s);
+ g.beginPath();g.moveTo(x-hw-pw-10*s,-ph-5*s);g.lineTo(x,-ph-24*s);g.lineTo(x+hw+pw+10*s,-ph-5*s);g.closePath();g.fill();
+ g.fillStyle=mix(wd,'#000000',.3);g.beginPath();g.moveTo(x,-ph-24*s);g.lineTo(x+hw+pw+10*s,-ph-5*s);g.lineTo(x+hw*.2,-ph-5*s);g.closePath();g.fill();
+ g.fillStyle=arP.fe;g.fillRect(x-1.2*s,by,2.4*s,6*s);
+ g.fillStyle=bz;g.beginPath();g.moveTo(x-6*s,by+6*s);g.quadraticCurveTo(x-8*s,by+18*s,x-15*s,by+30*s);g.lineTo(x+15*s,by+30*s);g.quadraticCurveTo(x+8*s,by+18*s,x+6*s,by+6*s);g.closePath();g.fill();
+ g.fillRect(x-16*s,by+29*s,32*s,3*s);g.fillStyle=mix(bz,'#000000',.4);circ(x,by+35*s,3*s);g.fill();
+ g.fillStyle=mix(bz,arP.lt,.25);g.fillRect(x-4.5*s,by+9*s,1.6*s,16*s)}
+function arIGate(x,s){const pw=14*s,ph=86*s,gw=54*s,gh=70*s,n=12;
+ for(const d of [-1,1]){const px=x+d*(gw+pw);g.fillStyle=arP.st;g.fillRect(px-pw,-ph,pw*2,ph+2);g.fillStyle=arP.dk;g.fillRect(px+(d<0?pw*.4:-pw),-ph,pw*.6,ph+2);
+  g.beginPath();g.moveTo(px-pw-3*s,-ph);g.lineTo(px,-ph-12*s);g.lineTo(px+pw+3*s,-ph);g.closePath();g.fill()}
+ g.fillStyle=arP.fe;g.fillRect(x-gw,-gh*.86,gw*2,3*s);g.fillRect(x-gw,-gh*.4,gw*2,3*s);g.fillRect(x-gw,-6*s,gw*2,3*s);
+ for(let i=0;i<=n;i++){const bx=x-gw+i*gw*2/n;g.fillRect(bx-1.2*s,-gh,2.4*s,gh+2);g.beginPath();g.moveTo(bx-3*s,-gh);g.lineTo(bx,-gh-7*s);g.lineTo(bx+3*s,-gh);g.closePath();g.fill()}
+ g.strokeStyle=arP.fe;g.lineWidth=2.4*s;g.beginPath();g.arc(x,-gh*.62,11*s,0,TAU);g.stroke();
+ g.beginPath();g.moveTo(x,-gh*.62-11*s);g.lineTo(x,-gh*.62+11*s);g.moveTo(x-11*s,-gh*.62);g.lineTo(x+11*s,-gh*.62);g.stroke()}
 function buildDecor(){if(th.wt)return wtDecor();
  const pair=mkCv(WW,236);decorCv=pair[0];
  onto(pair[1],()=>{g.translate(0,222);const r=RNG(wv*31+9),n=Math.floor(WW/120),md=mdOn();
