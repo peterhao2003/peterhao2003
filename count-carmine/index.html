@@ -167,6 +167,11 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 .lk{opacity:.5}
 /* a locked card is already dimmed to half, so its tag keeps the full text colour (the muted one would drop to about 2.9:1) */
 .card.lk .tg{color:var(--m-fg)}
+/* weapon 7 before it is yours: a pure black card, its icon box black too, its words a plain grey (7.5:1 on the black). Never its name
+   here: this sheet is part of the page, where storms-rage-plumb.js checks that the name shows nowhere */
+.card.srk{background:#000;border-color:#000}
+.card.srk .ic{background:#000}
+.card.srk .tg,.card.srk b,.card.srk small{color:#9a9a9a}
 .hdd{margin:.15em 0 .4em}
 .hdd summary{list-style:none;cursor:pointer;display:block}
 .hdd summary::-webkit-details-marker{display:none}
@@ -1167,9 +1172,10 @@ const ARUP=3,ARCOST=10,ARCAP=.75,armLv=k=>clamp((SAVE.al&&SAVE.al[k])|0,0,ARUP),
 function cleanArmLv(){const al={};for(const k in AR)if(SAVE.ar[k]&&armLv(k))al[k]=armLv(k);SAVE.al=al}
 /* forging: you start with the sword only; the other weapons are made at a forge from iron and wood, and you carry two at a time */
 const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,wood:3},6:{iron:14,wood:8}};   /* 6: the trident */
-/* Storm's Rage (weapon 7), the secret thunder axe, is built in steps. SR_ON=0 keeps it out of the game: never forged (so never carried, no card,
-   nothing in the lists) whatever a save says; a test switches it on with window.__srOn=1. Until it has its own look and moves it is drawn and
-   fights like the axe: axeW(w) is "the axe, or Storm's Rage", and its rows in the weapon tables are the axe's (X[7]=X[2] after each table) */
+/* Storm's Rage (weapon 7), the secret thunder axe. It is never forged (it has no FORGE row): it is found, by being struck by the storm's lightning
+   with every other weapon already yours (srStruck). SR_ON=0 keeps it out of the game: never forged (so never carried, no card, nothing in the lists)
+   whatever a save says; a test switches it on with window.__srOn=1. axeW(w) is "the axe, or Storm's Rage", and where it has no row of its own in
+   a weapon table it uses the axe's (X[7]=X[2] after each table) */
 var SR_ON=0;function srLive(){return !!(SR_ON||window.__srOn)}
 const axeW=w=>w===2||w===7,wpN=()=>WP.length-(srLive()?0:1);   /* wpN: the weapons the camp counts */
 const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
@@ -1252,7 +1258,7 @@ cleanSave();
 
 /* ---------- state ---------- */
 let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],rms=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[],dzfx=[];
-let newPerk='',newRace='',newWeap=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
+let newPerk='',newRace='',newWeap=0,newSR=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
 /* ---------- qf: banners that wait their turn, floating texts that stay on screen, the safe moment after an arrival ----------
    One banner is on screen at a time (msg). A new one used to replace it at once, so long lines were gone before they could be read.
    Now a banner stays for its reading time (QFRD0 s + QFRD1 s per character, never longer than its own time) and the next one waits in qfQ.
@@ -1402,7 +1408,7 @@ function init(){qfBanClr();
   dash:0,dd:1,dsp:0,dcd:0,lock:null,aim:0,jc:0,dg:2,dgt:0,shOut:null,swUsed:0,hlUsed:0,dk:0,camp:0,hc:0,lt:0,mv:false,aid:0,hk:0,ht:0,hn:0,hf:0,gh:0,cdt:[0,0,0,0,0,0,0,0],spf:0,bo:{},ivx:0,lust:0,cbn:0,cbt:0,cmb:0,hv:-1,sv:0,shc:false,sb:false,lat:9,jt:9,flip:0,ln:0,
   pk:SAVE.pe.slice(),pls:SAVE.pl,eq:SAVE.eq.slice(),sk:{vit:0,end:0,mig:0,swi:0,reg:0,kni:0}};
  P.w=carried()[0];stats();P.hp=P.mh;P.st=P.ms;FG=null;
- B=null;clearAll();fx=[];newRace='';newPerk='';newWeap=0;shake=0;flash=0;hurtV=0;cut=null;stones=[];pending=false;exit=false;cleared=false;menuOpen=false;CAMPA=null;$('menu').hidden=true;
+ B=null;clearAll();fx=[];newRace='';newPerk='';newWeap=0;newSR=0;shake=0;flash=0;hurtV=0;cut=null;stones=[];pending=false;exit=false;cleared=false;menuOpen=false;CAMPA=null;$('menu').hidden=true;
  STAGES=Array.from({length:NS},(_,s)=>stageList(s));
  ROUTE={};CUR=routeOpts(0)[0];NEXT=null;BOFF=null;TIER=clamp(SAVE.tsel|0,0,SAVE.tier|0);DIFF=clamp(SAVE.dsel|0,0,DMAX);newTier=0;GX0=0;camY=0;HPMUL=1;DMUL=1;NTOT=0;gs={};hz={t:2,g:0,dir:1};
  ST={kills:0,dealt:0,taken:0,time:0,chests:0,sp:0};SS={kills:0,dealt:0,taken:0,time:0}}
@@ -1570,6 +1576,23 @@ function hurtFoe(o,a,k){a*=trMul(k)*bqArmour(o);   /* the trident's tide bonus *
    fade), w: its width, hd: a glow where it leaves the axe. Its seed sd is drawn once, here, so every frame draws the same bolt (srBoltDraw
    uses hsh and T, never rnd). It is never a zone: the storm's lightning that counts towards finding this axe is the weather's (z.bolt) alone */
 function srBolt(x0,y0,x,y,o){const b=Object.assign({x0,y0,x,y,l:.26,w:1,ft:1,sd:rnd()*1000|0},o);b.m=b.m||b.l;bolts.push(b);return b}
+/* finding Storm's Rage. The owner: unlock every other weapon, then be "hit by storm weather lightning 10 times in one level".
+   srStruck runs when a strike of the storm's lightning really hurts the hero (the zones step calls it only if hurtP left P.hurt set: a strike the
+   hero is safe from does not count). Both kinds of storm strike are z.bolt zones: the weather's on a storm island (hazStep) and those of the
+   "lightning strikes four spots" event (evStep); the hero's own bolts never are. It counts only while the axe is switched on, not yet yours, and
+   every other weapon is. The count is gs.srz: every island makes gs anew and the run save never keeps it, so the ten strikes must fall on one
+   island. The tenth, even one that kills, gives the axe for good: SAVE.wf[7], saved at once, a blue bolt on the hero, the unlock sound, a banner
+   shown at once (priority 3, as a boss's new phase), and newSR for the Victory and Defeated screens. Each counted strike before it leaves a few
+   more blue sparks on the hero than the last: the only sign that the storm is counting */
+const SRZN=10;
+function srStruck(){
+ if(!srLive()||forged(7)||!WP.every((_,w)=>w===7||forged(w)))return;
+ gs.srz=(gs.srz|0)+1;const C=AUC[7];
+ if(gs.srz<SRZN){spark(P.x,P.y-30,C[1],4+gs.srz);return}
+ SAVE.wf[7]=1;save();newSR=1;
+ srBolt(P.x,Math.min(-10,P.y-460),P.x,P.y-40,{l:.6,w:1.8});ring(P.x,P.y-30,140,C[0]);ring(P.x,P.y-30,80,C[2]);spark(P.x,P.y-30,C[1],30);
+ flash=Math.max(flash,.45);shake=Math.max(shake,14);sfx('weapon_unlock',{v:.75});
+ qfSay(sgTx("The storm chose you! Storm's Rage is yours: carry it from the Inventory in the camp."),5,3)}
 function srBoltDraw(b){const w=b.w||1,u=clamp(b.l/b.m,0,1),dx=b.x-b.x0,dy=b.y-b.y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,n=Math.max(3,Math.min(14,Math.round(L/24))),amp=Math.min(26,L*.14)*w,C=AUC[7];
  const pts=[[b.x0,b.y0]];for(let i=1;i<n;i++){const t=i/n,o=(hsh(i,b.sd)-.5)*2*amp*Math.sqrt(Math.sin(t*PI));pts.push([b.x0+dx*t+nx*o,b.y0+dy*t+ny*o])}pts.push([b.x,b.y]);
  g.save();g.lineJoin='round';g.lineCap='round';const al=Math.min(1,u*1.8)*(.78+.22*hsh(Math.floor(T*40),b.sd));
@@ -10848,7 +10871,7 @@ function setupStage(s,def){
  /* a timed mid-island event on 40% of the islands that have no hazard (water does not count) (never on a chase, climb, rest stop, mini boss or the castle). Rolled on arrival, so a continued island may roll again */
  gs.ev=null;if(s>=2&&(!CUR.haz||CUR.haz==='flood')&&['clear','survive','totems','goblin'].includes(g0)&&rnd()<.4){const ks=['gust','bolts'].concat(PL.length>=2?['ledges']:[]);gs.ev={k:ks[Math.floor(rnd()*ks.length)],t:9,ph:0,on:0,dir:1,w:0,list:null}}
  lagHp=1;dirty=true;initAmb();startCut('arrive')}
-function startEndless(){mode='play';fx=[];B=null;newRace='';newPerk='';newWeap=0;newTier=0;P.hp=P.mh;P.st=P.ms;setupStage(NS+1)}
+function startEndless(){mode='play';fx=[];B=null;newRace='';newPerk='';newWeap=0;newSR=0;newTier=0;P.hp=P.mh;P.st=P.ms;setupStage(NS+1)}
 
 /* ---------- goals ---------- */
 function poofAll(){enemies.forEach(e=>{if(!e.dead){e.dead=1;spark(e.x,cy(e),'#ffffff',8);ghosts.push(Object.assign({},e,{dl:.45,stuck:0}))}});eshots=[];zones=[]}
@@ -13803,8 +13826,9 @@ function render(){
    +slot('Race',icon('race',SAVE.race),RC[SAVE.race].n);
   const none='<p class="none">None yet. Look in chests, and beat mini bosses for more.</p>';
   let h='<h3>Weapons <span class="nt">'+nF+' of '+wpN()+' owned, you carry '+cw.length+' of 2</span></h3><p class="info">Iron: '+SAVE.mat.iron+' · Wood: '+SAVE.mat.wood+'. Knights drop iron and goblins drop wood. New weapons are made at a forge and kept for good: many islands have one, and so does every rest stop. A forge can also enhance a carried weapon for the rest of the run.</p><div class="cards">'+WP.map((w,i)=>{
-   /* Storm's Rage: nothing while it is switched off; until it is yours, a placeholder card that tells nothing (the real black card comes with its unlock) */
-   if(i===7&&!forged(7))return srLive()?card('','Weapon · ???','???','Obtain: unknown','','lk srk'):'';
+   /* Storm's Rage: nothing while it is switched off; until it is yours, the black card (the owner: "pure black, no description, obtain: unknown"),
+      not dimmed like a locked card: it tells nothing, not even its name */
+   if(i===7&&!forged(7))return srLive()?card('','Weapon · ???','???','Obtain: unknown','','srk'):'';
    if(!forged(i))return card(icon('weapon',i),i===5?'Weapon · dropped by Count Carmine on Hard or God':oqvWon(i)?'Weapon · won in the ocean quest on Hard or God':'Weapon · not forged yet',w.n,hdD('w',i,w.info+(i===5||oqvWon(i)?'':' Forging it takes '+costText(i)+'.')),'','lk');
    const en=(P.en&&P.en[i])|0;
    const ca=cw.includes(i),b=ca?'<button data-w="'+i+'" class="'+(P.w===i?'on':'')+'">'+(P.w===i?'In hand':'Use')+'</button>'+(cw.length>1?'<button data-wc="'+i+'">Put away</button>':''):'<button data-wc="'+i+'"'+(cw.length>=2?' disabled':'')+'>'+(cw.length>=2?'Carry (put one away first)':'Carry')+'</button>';
@@ -14629,6 +14653,7 @@ function drawWin(){
  if(newRace){pill('New race unlocked: '+RC[newRace].n+'. Choose it in the camp, on the Race tab.',py);py-=32}
  if(newTier){pill('Peril '+newTier+' unlocked. Pick it in the camp on the title screen, on the Run tab.',py);py-=32}
  if(newPerk){pill('Count Carmine dropped the '+PK[newPerk].n+' perk. Equip it in the camp.',py);py-=32}
+ if(newSR){pill("The storm chose you: Storm's Rage is yours. Carry it from the Inventory in the camp.",py);py-=32}
  if(newWeap)pill('Count Carmine dropped his rapier. Carry it from the Inventory in the camp.',py);else if(!SAVE.wf[5])pill('Beat Count Carmine on Hard or God and he drops his rapier.',py);
  g.fillStyle='rgba(18,10,34,.8)';g.fillRect(0,H-32,W,32);g.fillStyle='#ffffff';g.font='13px '+FB;g.fillText('The Sunlit Spires are yours.  '+sgKey('enter')+' or tap: new run.  '+sgKey('e')+' (Attack): carry on into Endless mode.  '+sgKey('m')+': main menu.',W/2,H-12)}
 
@@ -14725,7 +14750,7 @@ function draw(){sgCur();
  if(SCN)g.globalAlpha=1-.8*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(SCN)scBars();sgDraw();
  if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
  if(mode==='title')drawTitle();
- if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.','',sgKey('enter')+' or tap the screen: try again.     '+sgKey('m')+' or '+sgKey('tab')+': main menu']);
+ if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.',...(newSR?["Storm's Rage is yours for good: carry it from the Inventory in the camp."]:[]),'',sgKey('enter')+' or tap the screen: try again.     '+sgKey('m')+' or '+sgKey('tab')+': main menu']);
  camP=cam}
 
 /* ================= simulation step and loop ================= */
@@ -14793,7 +14818,7 @@ function step(dt){
  zones=zones.filter(z=>{
   if(!z.done){z.t-=dt;if(z.t<=0){z.done=1;z.fl=.3;shake=Math.max(shake,z.r>300?16:10);
     if(z.bolt){if(sw5TS!==sw5F){sw5TS=sw5F;sfx('thunder_strike',{x:z.x})}bolts.push({x:z.x,y:G,y0:Math.min(-10,P.y-460),l:.22,sd:rnd()*100});ring(z.x,G,60,'#ffe14a');spark(z.x,G-8,'#fff3a0',14);for(let i=0;i<12;i++)spark(z.x+(rnd()-.5)*z.r*1.6,G-6,'#fff3a0',1);blasts.push({x:z.x,y:G,r:z.r,c:'#ffe14a',l:.4,m:.4,dl:0});flash=Math.max(flash,.2);
-     if(Math.abs(P.x-z.x)<z.r&&P.hurt<=0)hurtP(z.d);for(const o of foes())if(o!==B&&!o.mini&&Math.abs(o.x-z.x)<z.r)hurtFoe(o,22,'X')}
+     if(Math.abs(P.x-z.x)<z.r&&P.hurt<=0){hurtP(z.d);if(P.hurt>0)srStruck()}for(const o of foes())if(o!==B&&!o.mini&&Math.abs(o.x-z.x)<z.r)hurtFoe(o,22,'X')}
     else if(z.tide){sw6burst(z.x,z.r);if(P.y<G-36&&P.hurt<=0)hurtP(z.d,z.pc)}
     else if(z.air){airBurst(z);if(airHit(z)&&P.hurt<=0){if(P.blk&&P.bt<=pwin()&&smax())parryFx(P.x,P.y-30);else hurtP(z.d,z.pc)}}
     else{blast(z.x,z.r,z.c);if(z.t>-dt&&!z.sw6q)sw6burst(z.x,z.r);
