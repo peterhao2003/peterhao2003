@@ -10,7 +10,7 @@
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  const RK=Object.keys(RC);
- const setup=o=>{localStorage.clear();readSave(1);cleanSave();SAVE.races=RK.slice();SAVE.race=o.race||'human';for(const w of [0,1,2,3,4,5,6])SAVE.wf[w]=1;
+ const setup=o=>{localStorage.clear();readSave(1);cleanSave();SAVE.races=RK.slice();SAVE.race=o.race||'human';window.__srOn=1;for(const w of [0,1,2,3,4,5,6,7])SAVE.wf[w]=1;
   SAVE.wl=[o.w,o.o!==undefined?o.o:o.w===0?1:0];SAVE.ar={};for(const k of o.ar||[])SAVE.ar[k]=1;SAVE.aw=(o.ar||[]).slice();SAVE.she=o.she||'';SAVE.shs=o.she?{[o.she]:1}:{};
   readRun(1);save();startPlay();cut=null;P.w=o.w;P.en=o.en||{};if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0};
  const draw1=()=>{g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';drawWin()};
@@ -31,7 +31,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  rec('after the screen the scene pose is put back (no pose left on the hero)',PZ===null,{PZ});
  /* 2. every race with every weapon on each side: drawn without an error; no weapon drawn on the hero; the weapon from the hand on the
     steps on the right, the other on the left, both lying down (the bow on its back) */
- const bad=[],err=[];for(const race of RK)for(const w of [0,1,2,3,4,5,6]){const o=(w+3)%7;let r;try{r=probe({race,w,o,ar:race==='goblin'?['chest']:[],she:w<2||w===6?'std':''})}catch(e){err.push([race,w,String(e)]);continue}
+ const bad=[],err=[];for(const race of RK)for(const w of [0,1,2,3,4,5,6,7]){const o=(w+3)%7;let r;try{r=probe({race,w,o,ar:race==='goblin'?['chest']:[],she:w<2||w===6?'std':''})}catch(e){err.push([race,w,String(e)]);continue}
   if(r.n!==1){bad.push([race,w,'hero not drawn',r.n]);continue}
   if(r.inP.length||r.shP){bad.push([race,w,'a weapon or shield on the hero',r.inP.map(q=>q.w),r.shP]);continue}
   if(r.sh!==(w<2||w===6?1:0)){bad.push([race,w,'shields drawn',r.sh]);continue}
@@ -47,7 +47,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
     statistics panel (x<=276, y<=328), none off the screen */
  {const F=x=>{const d=Math.abs(x-400);return d<60?G-26:d<78?G-14:G},cw=cv.width,ch=cv.height,c=document.createElement('canvas');c.width=cw;c.height=ch;const x2=c.getContext('2d');
   const sunk=[],pan=[],gap=[];let n=0;
-  for(const w of [0,1,2,3,4,5,6])for(const o of [0,1,2,3,4,5,6]){if(o===w)continue;setup({w,o});x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,cw,ch);x2.setTransform(S,0,0,S,0,0);
+  for(const w of [0,1,2,3,4,5,6,7])for(const o of [0,1,2,3,4,5,6,7]){if(o===w)continue;setup({w,o});x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,cw,ch);x2.setTransform(S,0,0,S,0,0);
    if(typeof winArms==='function')onto(x2,()=>winArms());n++;
    const d=x2.getImageData(0,0,cw,ch).data;let sk=0,inPan=0,x0=1e9,x1=-1e9;const lo=[-1e9,-1e9];
    for(let py=0;py<ch;py++)for(let pq=0;pq<cw;pq++){const a=d[(py*cw+pq)*4+3];if(a<60)continue;const wx=(pq+.5)/S,wy=(py+.5)/S;
@@ -55,9 +55,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
     if(a>=200){const e=wy-F(wx);if(e>1.5)sk++;const sd=wx<400?0:1;lo[sd]=Math.max(lo[sd],e)}}
    if(sk||x0<2||x1>W-2)sunk.push([w,o,sk,+x0.toFixed(0),+x1.toFixed(0)]);if(inPan)pan.push([w,o,inPan]);if(lo[0]<-2.5||lo[1]<-2.5)gap.push([w,o,lo.map(v=>+v.toFixed(1))])}
   out.data.rest={n,sunk:sunk.slice(0,4),pan:pan.slice(0,4),gap:gap.slice(0,4)};
-  rec('every pair of weapons (42) lies on the steps or the floor: none sunk into them, none off the screen',n===42&&!sunk.length,sunk.slice(0,5));
-  rec('each weapon touches what it lies on (within 2.5 px): none floats',n===42&&!gap.length,gap.slice(0,5));
-  rec('no weapon behind the statistics panel (x<=276, y<=328)',n===42&&!pan.length,pan.slice(0,5));
+  rec('every pair of weapons (56, Storm\'s Rage switched on) lies on the steps or the floor: none sunk into them, none off the screen',n===56&&!sunk.length,sunk.slice(0,5));
+  rec('each weapon touches what it lies on (within 2.5 px): none floats',n===56&&!gap.length,gap.slice(0,5));
+  rec('no weapon behind the statistics panel (x<=276, y<=328)',n===56&&!pan.length,pan.slice(0,5));
   /* each shield, with one weapon only (on the right), so that the left half holds the shield alone: on the upper step (its foot within 2.5 px
      of G-26), nothing sunk, left of the throne's left arm (358) */
   const shb={};for(const sh of ['std','thr','lng']){setup({w:0,o:0,she:sh});x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,cw,ch);x2.setTransform(S,0,0,S,0,0);if(typeof winArms==='function')onto(x2,()=>winArms());

@@ -1173,6 +1173,13 @@ const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,
 var SR_ON=0;function srLive(){return !!(SR_ON||window.__srOn)}
 const axeW=w=>w===2||w===7,wpN=()=>WP.length-(srLive()?0:1);   /* wpN: the weapons the camp counts */
 const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
+/* Storm's Rage at rest is held in both hands (the owner: "two-handed, the axe about 70 degrees from the bottom of the chest to the top, on the
+   other side, a bit straighter"). SRH.ang: the haft's angle at rest (-PI/2 points straight up; below that the head leans back over the far
+   shoulder), SRH.aa: the way the near arm points from its shoulder (its hand low on the chest), SRH.two: how far up the haft the far hand holds it.
+   Only plain rest is held so (standing, walking, in the air): attacks, skills, a block, scenes, the camp and swimming keep their own poses */
+const SRH={ang:-1.92,aa:.6,two:14},SRBT=.18;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
+/* its angle at rest, with a smaller sway than a one-hand weapon's so both hands stay on the haft */
+function srRestAng(mv,ph,air,vy){return SRH.ang+(mv?Math.sin(ph)*.05:(air?(-.5+vy*.45)*.2:Math.sin(T*2.2)*.03))}
 function carried(){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&forged(w)&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}
 /* weapon 5, Carmine's rapier, is not forged: the Count drops it only when he is beaten on Hard or God (see check). A save that already has it keeps it, and nothing here hands it out */
 function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6,7])if(SAVE.wf&&SAVE.wf[k])wf[k]=1;SAVE.wf=wf;SAVE.wl=carried();const m=SAVE.mat||{};SAVE.mat={iron:clamp(m.iron|0,0,9999),wood:clamp(m.wood|0,0,9999)};SAVE.gk=clamp(SAVE.gk|0,0,999999)}
@@ -6476,12 +6483,23 @@ const enhSt=en=>clamp(en|0,0,5),ENK=[0,.4,.6,.78,.9,1],ENG=[1,.45,.72,1,1.28,1.5
    asked that of the Trident), so the outlines of the light stop 2 px short of the points.
    The stars on the points show from stage 1, growing with each stage.
    AUC: each weapon's glow, light and flash colours. auPath: the outline of the light, made once (the bow's for each bend, the daggers' per blade) */
-const AUC=[['#59b8ff','#bfe6ff','#e8f6ff'],['#ffe45e','#fff6c0','#fffbe6'],['#ff8a2a','#ffb040','#fff0c8'],['#9dff7a','#eaffd8','#f6fff0'],['#ff3030','#ff5a5a','#ffe0e0'],['#ff2d55','#ff5d7a','#ffd0d8']],AUP={};AUC[7]=AUC[2];
+const AUC=[['#59b8ff','#bfe6ff','#e8f6ff'],['#ffe45e','#fff6c0','#fffbe6'],['#ff8a2a','#ffb040','#fff0c8'],['#9dff7a','#eaffd8','#f6fff0'],['#ff3030','#ff5a5a','#ffe0e0'],['#ff2d55','#ff5d7a','#ffd0d8']],AUP={};AUC[7]=['#3f8cff','#a8dcff','#f2fbff'];   /* Storm's Rage: thunder */
 /* a point on the bow's limb (t 0 to 1, top tip to bottom tip) for a bend b, as bqBow draws it */
 const auBow=(t,b)=>{const tx=-5-b,ty=31-b*.4,cx=15+b*.25,u=1-t;return[u*u*u*tx+3*u*u*t*cx+3*u*t*t*cx+t*t*t*tx,-ty*u*u*u-22*3*u*u*t+22*3*u*t*t+ty*t*t*t]};
+/* Storm's Rage's aura shapes: SRB the lightning bolt cut through its blade, SRED its cutting edge (toe to beard), SRF where forks of lightning
+   flick (from, to), SRCKL its cracks (the stage each opens at, then its points); srCracks(st): every crack open at stage st, as one path */
+const SRB=new Path2D('M45 8L50.4 8L47.4 13L52.4 13L43.4 23.4L46.4 15.6L41.8 15.6Z'),
+ SRED=(()=>{const L=[],b=(a,b2,c2,d,t)=>{const m=1-t;return m*m*m*a+3*m*m*t*b2+3*m*t*t*c2+t*t*t*d};for(let i=0;i<=6;i++){const t=i/6;L.push(b(65,61.6,52,42,t),b(19.6,24.6,27.2,26.4,t))}
+  for(let i=1;i<=4;i++){const t=i/4;L.push(b(42,35,29.4,26.6,t),b(26.4,25.6,23,19.4,t))}return L})(),
+ SRF=[[63,21,52,27.6],[46.6,-21.4,52.2,-13.4],[36,25.2,27.4,20.2],[56,-3.4,64,-1.4]],
+ SRCKL=[[1,47,15.6,50.4,18.4,49.4,21,53.6,24.6],[2,42,15.6,38.6,17.4,36.4,16,32,19.4],[3,50.4,8,55,9.6,57,13,61.2,15.4],[3,55,9.6,56.4,6.4],
+  [4,48.6,-12.4,47.2,-9,49.2,-6.6],[4,30,-1.6,26.6,.8,23.4,-.6],[5,36,22.6,39,20,37.6,17.8],[5,58,17.6,60.4,20.6]],SRCK={};
+function srCracks(st){if(SRCK[st])return SRCK[st];const p=new Path2D();for(const q of SRCKL)if(q[0]<=st){p.moveTo(q[1],q[2]);for(let j=3;j<q.length;j+=2)p.lineTo(q[j],q[j+1])}return SRCK[st]=p}
 function auPath(w,a){const key=w+':'+a;if(AUP[key])return AUP[key];const p=new Path2D();
  if(w===0){p.moveTo(5,-3.6);p.lineTo(46,-2.6);p.lineTo(55,0);p.lineTo(46,2.6);p.lineTo(5,3.6);p.closePath()}
  else if(w===1){p.moveTo(75,0);p.lineTo(84,-7);p.lineTo(105,0);p.lineTo(84,7);p.closePath()}
+ else if(w===7){p.moveTo(54,4.4);p.quadraticCurveTo(58.6,11.4,65,19.6);p.bezierCurveTo(61.6,24.6,52,27.2,42,26.4);p.bezierCurveTo(35,25.6,29.4,23,26.6,19.4);p.quadraticCurveTo(31.4,11.6,37,4.4);p.closePath();
+  p.moveTo(39.5,-4.6);p.lineTo(43.4,-12.2);p.lineTo(41.2,-12.6);p.lineTo(46.6,-21.4);p.lineTo(48.6,-12.4);p.lineTo(50.8,-12);p.lineTo(53,-4.6);p.moveTo(56,-2.6);p.lineTo(64.5,0);p.lineTo(56,2.6)}
  else if(axeW(w)){for(const s of [-1,1]){p.moveTo(38,s*2.6);p.quadraticCurveTo(37,s*11,27,s*17);p.quadraticCurveTo(28.6,s*21.6,33,s*23.6);p.quadraticCurveTo(46,s*30,60,s*22.6);p.quadraticCurveTo(63.4,s*20,63.6,s*16.4);p.quadraticCurveTo(54,s*11,53,s*2.6);p.closePath()}
   p.moveTo(56,-2.6);p.lineTo(65,0);p.lineTo(56,2.6)}
  else if(w===3){for(let i=0;i<=20;i++){const q=auBow(.03+.94*i/20,a);if(i)p.lineTo(q[0],q[1]);else p.moveTo(q[0],q[1])}}
@@ -6524,6 +6542,7 @@ function enhBack(w,en,cnt,bb){
  const mid=(x,y,R,mf)=>{if(st>1)halo(x,y,R*(bz?1+.05*bz:1),c[0],(st>4?.42:st>3?.3:st>2?.2:.13)*mf*k*(bz?.85+.3*bz:1))};
  if(w===0){auOut(auPath(0),st,k,gr,c);mid(32,0,Math.min(16,6+2.2*st),.6);if(bz)auRing(32,0,9,21,3,10,bz,c)}
  else if(w===1){auOut(auPath(1),st,k,gr,c);mid(89,0,Math.min(13,5+1.8*st),.7);if(bz)auRing(90,0,5,13,7,16,bz,c)}
+ else if(w===7){auOut(auPath(7),st,k,gr,c);mid(46,10,Math.min(19,7+2.6*st),1);if(bz)auRing(46,6,4,13,9,24,bz,c)}
  else if(axeW(w)){auOut(auPath(2),st,k,gr,c);mid(45.5,0,Math.min(19,7+2.6*st),1);if(bz)auRing(45.5,0,4,13,9,27,bz,c)}
  else if(w===3){const b=Math.round((bb||0)*4)/4,lp=auPath(3,b);auOut(lp,st,k,gr,c);mid(3-b,0,Math.min(13,5+1.8*st),.8);
   /* stage 5: a ghost of the limb ripples in from it towards the string, fading */
@@ -6553,6 +6572,19 @@ function enhFront(w,en,off,cnt,bb,bq){
   if(st>2){auGlint([[76,-.8,84,-6.6,106,-.3],[76,.8,84,6.6,106,.3]],st,k,c);auDrift([[84,-7],[94,-4],[100,-2.4],[84,7],[94,4],[100,2.4]],nd,1,c,k,al)}
   if(st>3){g.strokeStyle=c[2];g.lineWidth=1;for(let i=0;i<6;i++){const s=i<3?-1:1,a=s*(PI/2+(i%3-1)*.42),L=3+4*Math.max(0,Math.sin(T*6+i*1.3)),r=9;g.globalAlpha=al*k*.8;g.beginPath();g.moveTo(90+Math.cos(a)*r,Math.sin(a)*r);g.lineTo(90+Math.cos(a)*(r+L),Math.sin(a)*(r+L));g.stroke()}g.globalAlpha=al}
   auStar([[107,0]],st,k,al,c)}
+ else if(w===7){ /* Storm's Rage: thunder. The lightning bolt cut through its blade and the crystal light up, glowing cracks open in the blade (more
+    with each stage: the owner's "the axe slightly cracks and glows blue thunder"), lightning runs up the haft, its edges crackle and forks of
+    lightning flick about its points. It flickers with T only (no random numbers), so one moment always draws the same picture */
+  const fk=Math.floor(T*14),fl=.72+.28*Math.sin(T*31)*(hsh(fk,3)>.35?1:-1),ck=srCracks(st);
+  g.globalAlpha=al*fl;g.fillStyle=c[1];g.fill(SRB);g.strokeStyle=c[2];g.lineWidth=.9;g.stroke(SRB);
+  g.globalAlpha=al*.6*k*fl;g.strokeStyle=c[0];g.lineWidth=2.4;g.stroke(ck);g.globalAlpha=al*fl;g.strokeStyle=c[2];g.lineWidth=.8;g.stroke(ck);
+  g.globalAlpha=al;halo(45,0,10*gr,c[0],.8*k*fl);g.fillStyle=c[2];circ(45,0,1.5);g.fill();
+  auEdge([SRED,[55,-2.6,66.5,0,55,2.6],[39.5,-4.6,43.4,-12.2,41.2,-12.6,46.6,-21.4,48.6,-12.4,50.8,-12,53,-4.6]],st,k,al,c);
+  if(st>1)auCur(-10,34,0,0,1.6,0,st,k,al,c);
+  if(st>2){auGlint([SRED],st,k,c);g.beginPath();for(let i=0;i<(st>4?4:st>3?3:2);i++){const q=SRF[i],L=Math.hypot(q[2]-q[0],q[3]-q[1]);g.moveTo(q[0],q[1]);
+    for(let j=1;j<5;j++){const u=j/5,h=(hsh(fk*7+i*5+j,5)-.5)*5;g.lineTo(lerp(q[0],q[2],u)-(q[3]-q[1])/L*h,lerp(q[1],q[3],u)+(q[2]-q[0])/L*h)}g.lineTo(q[2],q[3])}
+   g.globalAlpha=al*.75*k;g.strokeStyle=c[1];g.lineWidth=1.6;g.stroke();g.globalAlpha=al;g.strokeStyle=c[2];g.lineWidth=.6;g.stroke()}
+  auStar([[66.5,0],[64.4,20],[46.6,-21.4]],st,k,al,c)}
  else if(axeW(w)){ /* the axe: fire. Its runes blaze and molten cracks open in its blades, a heat current runs up the haft, flames lick its edges, embers drift off */
   const pu=.7+.3*Math.sin(T*6);
   for(const s of [-1,1]){g.strokeStyle=c[0];g.lineWidth=1.5;g.beginPath();g.moveTo(40,s*5);g.lineTo(42,s*9);g.lineTo(39.6,s*13);g.lineTo(42.6,s*17);g.lineTo(40.6,s*21.4);g.moveTo(51,s*5);g.lineTo(52.6,s*10);g.lineTo(50.6,s*14);g.lineTo(54,s*19.4);g.moveTo(42,s*9);g.lineTo(37,s*11.4);g.moveTo(52.6,s*10);g.lineTo(57,s*13);g.stroke();
@@ -6696,6 +6728,23 @@ function weapon2(x,y,ang,w,off,cnt,en){
   g.fillStyle=lg(0,-2,0,2,'#ffffff','#d4dae6','#8e98ac');g.beginPath();g.moveTo(4,-1.9);g.lineTo(56,-1);g.lineTo(66,0);g.lineTo(56,1);g.lineTo(4,1.9);g.closePath();g.fill();g.strokeStyle='#4a5464';g.lineWidth=.7;g.stroke();
   g.strokeStyle='#ff5d7a';g.lineWidth=1;g.beginPath();g.moveTo(7,1.2);g.lineTo(60,.5);g.stroke()}
  else if(w===6)trDrawW();
+ else if(w===7){ /* Storm's Rage, the secret thunder axe: a dark steel haft wrapped in blue leather for two hands, a faceted cap with a storm
+    crystal, one great bearded blade with a lightning bolt cut through it, a forked spike behind, a crystal in the collar, a short top spike.
+    It keeps within the axe's size (haft to 57, head about 45, tip 66.5), so the axe's rows for the back, the icons and the steps still fit */
+  g.fillStyle=lg(0,-3,0,3,'#5c6882','#212938');rr(-12,-2.5,69,5,2);g.fill();g.strokeStyle='#121722';g.lineWidth=.8;g.stroke();
+  g.fillStyle='#1f4f9e';g.fillRect(-7,-2.6,30,5.2);g.strokeStyle='#123068';g.lineWidth=1;g.beginPath();for(let i=0;i<7;i++){g.moveTo(-6.5+i*4.4,-2.6);g.lineTo(-4.3+i*4.4,2.6)}g.stroke();
+  g.fillStyle='#cdd6e4';for(const x of [-8.6,23,31])g.fillRect(x,-3.1,1.8,6.2);
+  g.fillStyle=lg(-16,-3,-10,3,'#e2e8f2','#8a96aa');g.beginPath();g.moveTo(-9.6,-3.4);g.lineTo(-13.8,-3.6);g.lineTo(-16.6,0);g.lineTo(-13.8,3.6);g.lineTo(-9.6,3.4);g.closePath();g.fill();g.strokeStyle='#161b26';g.lineWidth=.8;g.stroke();
+  g.fillStyle='#7fd4ff';g.beginPath();g.moveTo(-14.6,0);g.lineTo(-12.9,-1.7);g.lineTo(-11.2,0);g.lineTo(-12.9,1.7);g.closePath();g.fill();
+  g.fillStyle=lg(40,-5,48,-21,'#4c566a','#c2ccda');g.beginPath();g.moveTo(39.5,-4.6);g.lineTo(43.4,-12.2);g.lineTo(41.2,-12.6);g.lineTo(46.6,-21.4);g.lineTo(48.6,-12.4);g.lineTo(50.8,-12);g.lineTo(53,-4.6);g.closePath();g.fill();g.strokeStyle='#1a1f2a';g.lineWidth=.9;g.stroke();
+  g.fillStyle=lg(36,4,52,27,'#4c566a','#a8b4c6','#eef4fc');g.beginPath();g.moveTo(54,4.4);g.quadraticCurveTo(58.6,11.4,65,19.6);g.bezierCurveTo(61.6,24.6,52,27.2,42,26.4);g.bezierCurveTo(35,25.6,29.4,23,26.6,19.4);g.quadraticCurveTo(31.4,11.6,37,4.4);g.closePath();g.fill();g.strokeStyle='#1a1f2a';g.lineWidth=1;g.stroke();
+  g.strokeStyle='#ffffff';g.lineWidth=1.6;g.beginPath();g.moveTo(63.4,20.4);g.bezierCurveTo(60.4,24,51.6,25.8,42,25);g.bezierCurveTo(36,24.4,31.4,22.4,28.6,19.6);g.stroke();
+  g.fillStyle='#141a28';g.fill(SRB);g.strokeStyle='#4aa8ff';g.lineWidth=.8;g.stroke(SRB);
+  g.fillStyle=lg(0,-5,0,5,'#8e9aae','#3a4456');rr(35,-5.2,20,10.4,2.2);g.fill();g.strokeStyle='#161b26';g.lineWidth=.9;g.stroke();
+  g.fillStyle='#d4dce8';g.fillRect(35.8,-5.2,1.6,10.4);g.fillRect(52.6,-5.2,1.6,10.4);
+  g.fillStyle=lg(45,-3.6,45,3.6,'#e8f8ff','#7fd4ff','#2a6ad0');g.beginPath();g.moveTo(41.6,0);g.lineTo(45,-3.6);g.lineTo(48.4,0);g.lineTo(45,3.6);g.closePath();g.fill();g.strokeStyle='#0e2a5a';g.lineWidth=.7;g.stroke();
+  g.fillStyle='#ffffff';circ(44.2,-1,.8);g.fill();
+  g.fillStyle=steel(-3,3);g.beginPath();g.moveTo(55,-2.6);g.lineTo(66.5,0);g.lineTo(55,2.6);g.closePath();g.fill();g.strokeStyle='#1a1f2a';g.lineWidth=.8;g.stroke()}
  else{ /* great axe: banded haft, twin crescent blades with bright bevels, an ember rune and gem, a top spike */
   g.fillStyle=lg(0,-3,0,3,'#8a5a2c','#4a2a12');rr(-13,-2.7,70,5.4,2.2);g.fill();g.strokeStyle='#2a1608';g.lineWidth=.8;g.stroke();
   g.fillStyle='#2e1a0c';for(let i=0;i<4;i++){g.beginPath();g.moveTo(-9+i*5,-2.9);g.lineTo(-7+i*5,-2.9);g.lineTo(-5+i*5,2.9);g.lineTo(-7+i*5,2.9);g.closePath();g.fill()}
@@ -6963,10 +7012,10 @@ function fiPic(){g.save();
    making camp) is drawn exactly as made, going in and coming out. A dash has a stride of its own (dh), blended in and out, not in water.
    PSM=0 switches all of it off (the picture is then the same as before, pixel for pixel) */
 var PSM=1,PSMD=0,FRD=0,PSC=0,PSH=0;const PSMT=.09;
-function psm(k,m,v,inn){if(!PSMD)return v;
+function psm(k,m,v,inn,dur){if(!PSMD)return v;   /* dur: a longer blend than PSMT (Storm's Rage's rest is far from where its attacks end) */
  const q=P.psm||(P.psm={}),s=q[k];if(!s){q[k]={m,d:v,f:null,t:0};return v}
  if(s.m!==m){s.f=PSM&&inn&&FRD&&s.m!=='pz'?s.d:null;s.t=PSC-DT;s.m=m}   /* PSC-DT: this frame already moves one step; out of a pose made by hand, none */
- let o=v;if(s.f){const u=(PSC-s.t)/PSMT;if(!FRD||!(u>=0&&u<1))s.f=null;else{const e=ease(u);o=v.map((x,i)=>lerp(s.f[i],x,e))}}
+ let o=v;if(s.f){const u=(PSC-s.t)/(dur||PSMT);if(!FRD||!(u>=0&&u<1))s.f=null;else{const e=ease(u);o=v.map((x,i)=>lerp(s.f[i],x,e))}}
  s.d=o;return o}
 /* ledge moves (the owner: "Add more animations when traveling between platforms"): four short moves of the legs, drawn only, behind their own switch LGA (PSM=0 switches them off too: they come in through psm's blend).
    to  the push-off of a jump from the ground or a ledge: the legs stretched under the hero for a moment, then the jump's own tuck
@@ -6988,7 +7037,7 @@ function drawP(){
  const sp=P.act&&!camp&&!pz?swingPose():null;
  /* weapon pose: rest sways with the stride and rises in a jump; attacks and skills override it */
  let aim=w===3?sgPose():0;if(w===3&&P.lock&&foes().includes(P.lock)&&(P.lock.x-P.x)*P.f>0)aim=clamp(Math.atan2(cy(P.lock)-(P.y-35),Math.abs(P.lock.x-P.x)),-1.2,1.2);
- let ang=w===3?aim+(mv?Math.sin(ph)*.05:0):-.3+(mv?Math.sin(ph)*.16:(air?-.5+vy*.45:Math.sin(T*2.2)*.05)),off=0,spin=0,dx=0,dy=0,lean=mv?.1:(air?vy*.06:0),st=0;const ang0=ang;   /* the weapon at rest (psm: anything that turns it is an action) */
+ let ang=w===3?aim+(mv?Math.sin(ph)*.05:0):w===7?srRestAng(mv,ph,air,vy):-.3+(mv?Math.sin(ph)*.16:(air?-.5+vy*.45:Math.sin(T*2.2)*.05)),off=0,spin=0,dx=0,dy=0,lean=mv?.1:(air?vy*.06:0),st=0;const ang0=ang;   /* the weapon at rest (psm: anything that turns it is an action) */
  if(sp){off=sp.off;spin=sp.spin;dx=sp.dx;dy=sp.dy;lean+=sp.lean;st=sp.st;ang=w===3?aim+sp.tilt+sp.kick:sp.ang}
  if(k0==='whirl'){spin=(P.hk?P.e/.42:clamp(P.e/.42,0,1))*TAU*2;ang=0;st=1}
  else if(k0==='lunge'){ang=-.05;off=30;lean+=.22;st=1}
@@ -7039,9 +7088,11 @@ function drawP(){
  if(lgL){const w=ease(clamp(lgm.t/LGT.ls,0,1)),q=lgm.q;tf=lerp(tf,-.55*q,w);kf=lerp(kf,1.1*q,w);tb=lerp(tb,.3*q,w);kb=lerp(kb,.9*q,w)}   /* a soft landing: the deep bend's shape, q deep, easing back into the run or the stance */
  if(pz){if(pz.legs)[tf,kf,tb,kb]=pz.legs;else if(pz.limp){const l=pz.limp;tf=lerp(tf,.1,l);kf=lerp(kf,.3,l);tb=lerp(tb,-.08,l);kb=lerp(kb,.4,l)}}
  /* smoother motion (psm): the legs, and the weapon at rest, blend into a new state */
+ let srU=0;   /* Storm's Rage: how fully both hands hold it (1 at plain rest; blended back in after an attack, like the weapon, and gone at once into one) */
  {const hm=pz||camp,lm=hm?'pz':k0==='smash'||(k0==='plunge'&&!P.did)?'sm':k0==='plunge'?'pl':k0==='skyshot'?'sk':air&&sp&&P.air?'as':dh?'dh':crouch?'cr':lgL?'ls':air?(P.flip>0?'fl':lgA?lgm.m:'air'):mv?'run':st>0?'st':'idle',
    L=psm('lg',lm,[tf,kf,tb,kb],!hm);tf=L[0];kf=L[1];tb=L[2];kb=L[3];
-   const am=hm?'pz':ang!==ang0?'a':air?'air':mv?'run':'idle';ang=psm('an',am,[ang],am!=='a'&&am!=='pz')[0]}
+   const am=hm?'pz':ang!==ang0?'a':air?'air':mv?'run':'idle';ang=psm('an',am,[ang],am!=='a'&&am!=='pz',w===7?SRBT:0)[0];
+    if(w===7){const r=am!=='a'&&am!=='pz'&&!sp&&!k0&&!(dw>0)&&!oqpOn()&&!P.blk;srU=psm('sr2',r?'r':'a',[r?1:0],r,SRBT)[0]}}
  const LT=11,LS=14,ext=(t,k)=>LT*Math.cos(t)+LS*Math.cos(t+k),hipY=air?0:(LT+LS-Math.max(ext(tf,kf),ext(tb,kb)))*.9,bob=mv||air?0:Math.sin(T*2.6)*.7;
  let sy=1;if(P.dk>0)sy=.6;else if(crouch)sy=1-crouch*.1;else if(lgL)sy=1-lgc*.1;else if(air&&P.jt<.14)sy=1+.12*(1-P.jt/.14);else if(air)sy=1+Math.abs(vy)*.03;
  const bs=spin?Math.cos(spin):1,bsx=(bs<0?-1:1)*Math.max(.3,Math.abs(bs));
@@ -7105,7 +7156,7 @@ function drawP(){
   g.fillStyle=dark?lg(x-6,y-6,x+6,y+4,'#b4bccb','#5e6678'):lg(x-6,y-6,x+6,y+4,'#f6f8fc','#8a92a4');g.beginPath();g.moveTo(x-6,y+2.6);g.quadraticCurveTo(x-6.4,y-5.2,x,y-5.8);g.quadraticCurveTo(x+6.4,y-5.2,x+6,y+2.6);g.quadraticCurveTo(x,y+.5,x-6,y+2.6);g.closePath();g.fill();g.stroke();
   g.strokeStyle=GD;g.lineWidth=1.2;g.beginPath();g.moveTo(x-5.2,y+1.4);g.quadraticCurveTo(x,y-.6,x+5.2,y+1.4);g.stroke();g.strokeStyle='rgba(30,36,50,.45)';g.lineWidth=.8;g.beginPath();g.moveTo(x-5.3,y-2);g.quadraticCurveTo(x,y-4.1,x+5.3,y-2);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3};
  /* weapon hand: the arm follows the weapon so slashes swing from the shoulder */
- const shx=3.9,shy=-38.6+by,bsy=-38.9+by,aa=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35,isBow=w===3;
+ const shx=3.9,shy=-38.6+by,bsy=-38.9+by,aaB=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35,aa=srU?lerp(aaB,SRH.aa,srU):aaB,isBow=w===3;
  const px=isBow?11.5:shx+Math.cos(aa)*9.8,py=isBow?-36+by:shy+Math.sin(aa)*9.8,ca=Math.cos(ang),sa=Math.sin(ang),hs=isBow?0:clamp(off,-10,15);
  let hX=px+ca*hs,hY=py+sa*hs,wX=isBow?px:px+ca*off,wY=isBow?py:py+sa*off;if(hov){hX=hov[0];hY=hov[1]}
  if(dw>0){hX=lerp(hX,sw0.x,dw);hY=lerp(hY,sw0.y+by,dw);wX=hX;wY=hY}
@@ -7115,6 +7166,7 @@ function drawP(){
  const shX=lerp(9.6,3.4,st)+(mv?Math.sin(ph)*1.2:0),shY=-30.6+by+(mv?Math.abs(Math.cos(ph)):0);
  /* back arm: swings against the stride, reaches up in a jump, pulls the bowstring */
  const sleeve=aCh?'#7c8496':(vp?'#4a0c1c':'#1c3c94'),sleeve2=aCh?'#8a92a4':(vp?'#6a1428':'#2a4eb0'),fsl=aCh?'#aab2c2':(vp?'#8a1838':'#3a66dc'),fsl2=aCh?'#b8c0ce':(vp?'#a02444':'#4f80f4');
+ P.srHd=null;
  if(isBow&&BQV.bk)arm2(-3.9,bsy,BQV.bx,BQV.by+by,sleeve,sleeve2);
  else if(pz&&(pz.back||pz.limp)){const b=pz.back;arm2(-3.9,bsy,b?b[0]:-3.4,b?b[1]+by:bsy+13.4,sleeve,sleeve2)}
  else if(hnQarm())arm2(-3.9,bsy,HNQH[0],HNQH[1]+by,sleeve,sleeve2);
@@ -7123,7 +7175,9 @@ function drawP(){
   else if(w===6&&trTwo(sp,k0))arm2(-3.9,bsy,hX+ca*trTwo(sp,k0),hY+sa*trTwo(sp,k0),sleeve,sleeve2);   /* both hands on the trident's shaft */
  else if(oqpBk(sp,k0))arm2(-3.9,bsy,OQPV.ax-3.9,OQPV.ay+bsy,sleeve,sleeve2);   /* the ocean: the swim stroke */
  else if(!(sk&&P.blk)&&!(sp&&sp.sh)){const ab=mv?-.75*Math.sin(ph):(air?(vy<0?-2.3:-1.4-vy*.3):(crouch?.5*crouch:-.55*st+Math.sin(T*2.6)*.04));
-  arm2(-3.9,bsy,-3.9-13.2*Math.sin(ab),bsy+13.2*Math.cos(ab),sleeve,sleeve2)}
+  let bX=-3.9-13.2*Math.sin(ab),bY=bsy+13.2*Math.cos(ab);
+  if(srU>0){bX=lerp(bX,hX+ca*SRH.two,srU);bY=lerp(bY,hY+sa*SRH.two,srU);P.srHd={f:[hX,hY],b:[bX,bY],sf:[shx,shy],sb:[-3.9,bsy],u:srU}}
+  arm2(-3.9,bsy,bX,bY,sleeve,sleeve2)}
  if(aCh)pauldron(-5.2,-40.2+by,1);
  leg(tb,kb,vp?'#2a0a14':'#17234c');
  /* neck */
@@ -7225,6 +7279,7 @@ function drawP(){
   /* the blade catches the light as it comes free */
   if(L&&dw<.85){const gl=Math.sin(clamp((.85-dw)/.85,0,1)*PI);halo(wX+ca*L,wY+sa*L,7+9*gl,'#ffffff',.9*gl);g.fillStyle='#ffffff';star4(wX+ca*L,wY+sa*L,2+6*gl,T*6);g.strokeStyle='rgba(255,255,255,'+(.55*gl).toFixed(2)+')';g.lineWidth=1.4;g.beginPath();g.arc(wX,wY,L,ang-.5,ang+.1);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
  else{weapon2(wX,wY,ang,w,isBow?off:0,P.dg,wen);
+   if(srU>.9&&P.srHd){const b=P.srHd.b;g.strokeStyle=OL;g.lineWidth=1.1;g.fillStyle=skin;circ(b[0],b[1],2.9);g.fill();g.stroke();g.lineWidth=1.3}   /* Storm's Rage: the far hand's fist round the haft */
   /* a heavy blow gathers light at the weapon's end while it is wound up */
   if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L,c2=sp.p/sp.hp;halo(cx,cy1,6+16*c2,sp.col,.5+.5*c2);g.fillStyle='#ffffff';star4(cx,cy1,2+5*c2,T*9);
    g.fillStyle=sp.col;for(let i=0;i<5;i++){const t=(T*2.2+i/5)%1,a=i*1.26+P.aid;circ(cx+Math.cos(a)*(1-t)*22,cy1+Math.sin(a)*(1-t)*22,1.6*t+.5);g.fill()}}}
@@ -13716,7 +13771,7 @@ const HDG={
   g.beginPath();g.arc(-.2,0,6.4,-PI*.42,PI*.3);g.stroke();g.beginPath();g.moveTo(4.6,2.2);g.lineTo(5.9,5.2);g.lineTo(2.6,4.7);g.closePath();g.fill();
   g.save();g.strokeStyle=g.fillStyle==='#ffffff'?'#140c1e':HDC.sh;g.lineWidth=.7;g.beginPath();g.arc(-.2,0,2.1,0,TAU);g.stroke();g.restore()}};
 const HDO3=[[0,-3],[-2.9,2],[2.9,2]];
-const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+P.w):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':'air'):gl;
+const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+(P.w===7?2:P.w)):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':'air'):gl;   /* Storm's Rage (7): the axe's skill icon until it has a skill of its own */
 /* key letters under the icons wherever there is a mouse, and so most likely a keyboard; none on a touch screen */
 const hdKeys=()=>sgFine();
 /* the seconds still to wait, by the same timers as hdCd (0 where it waits for nothing that counts down: daggers to pick up, a trident in flight) */

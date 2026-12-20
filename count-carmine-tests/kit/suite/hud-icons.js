@@ -20,8 +20,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  const nums=r=>r.tx.filter(o=>/^\d+$/.test(o.t)),keys=r=>r.tx.filter(o=>!/^\d+$/.test(o.t)).map(o=>o.t);
  fresh('human');
  /* 1. a picture per weapon */
- const want=w=>['sk'+w,'da',w===3?'airS':'air',w===4?'thD':w===6?'thT':'th'],badW=[];
- for(let w=0;w<7;w++){arm(w);const r=look();if(r.pic.join()!==want(w).join())badW.push([w,r.pic])}
+ const want=w=>['sk'+(w===7?2:w),'da',w===3?'airS':'air',w===4?'thD':w===6?'thT':'th'],badW=[];
+ window.__srOn=1;SAVE.wf[7]=1;for(let w=0;w<8;w++){arm(w);const r=look();if(r.pic.join()!==want(w).join())badW.push([w,r.pic])}
  rec('each weapon shows its own skill, air attack and throw',!badW.length,badW);
  arm(4);P.dg=1;let r=look();rec('the daggers icon: one dagger thrown, still ready (one in hand)',r.ic[3].v>0&&r.pic[3]==='thD'&&!nums(r).length,{ic:r.ic[3],n:nums(r)});
  P.dg=0;r=look();rec('the daggers icon: both thrown, waiting (no seconds: they are picked up)',r.ic[3].v===0&&!nums(r).length,{ic:r.ic[3]});
