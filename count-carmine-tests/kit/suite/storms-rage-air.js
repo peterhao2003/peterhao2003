@@ -2,8 +2,10 @@
    will be you taking the axe pointing down and blasting a big thunderbolt on the ground and jumping down". It is the Air Smash (same cost and
    recharge, the same drop and landing blow) with its own second part ('sr'): the axe swung down to point at the floor, a big bolt from its spike
    straight down to the floor the hero will land on, bursting there, then the drop. Each foe on the bolt's line or in its burst takes the part's
-   share (DZX of the smash) once, blue. Pressed low, no bolt is drawn under the floor but the burst comes; a ledge under the feet takes the
-   burst; on a flooded island it is the plain Air Smash; the axe's own wave is unchanged; none of it is a storm zone; its own HUD icon. */
+   share (DZX of the smash) once, blue, and is left as it was (no stun, a raised guard stops the bolt), so the whole move hurts as the axe's
+   does. Pressed low, no bolt is drawn under the floor but the burst comes; a ledge under the feet takes the burst (not while dropping through
+   it, and kept on the ledge at its end); over a pit, no burst; on a flooded island it is the plain Air Smash; the axe's own wave is unchanged;
+   none of it is a storm zone; its own HUD icon. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
@@ -13,7 +15,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const foe=(x,y)=>{const e=mk('zombie',x,y===undefined?G:y,{tm:99});e.hp=e.mh=900;enemies.push(e);return e};
  const reset=(w,o)=>{keys();enemies=[];bolts=[];blasts=[];zones=[];pops=[];cracks=[];timers=[];pw=[];knives=[];PL=[];P.w=w;stats();P.hp=P.mh;P.st=P.ms;P.x=500;P.y=G-120;P.on=false;P.vy=0;P.f=1;P.act='';P.sk0='';P.hk=0;P.gh=0;P.blk=0;P.dash=0;P.hurt=0;P.stun=0;P.e=0;P.did=0;P.dzk='';P.dzs=0;
-  P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);P.acd=0;Object.assign(P,o||{})};
+  P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);P.acd=0;P.drop=0;Object.assign(P,o||{})};
  /* press R in the air and play up to max s: the frame the bolt came (and the foes' health then), the new bolts, blasts and zones */
  const air=(max,pin)=>{const r={bolt:null,hp:null,bolts:[],big:[],zb:0,end:null,dzk:'',st0:P.st,y:[]};const seen=new Set();let t=0;D.r=.15;const hp0=enemies.map(o=>o.hp);
   while(t<max){step(DT);t+=DT;if(pin)pin();if(r.acd0===undefined)r.acd0=P.acd;if(P.dzk)r.dzk=P.dzk;r.y.push(P.y);
@@ -38,6 +40,15 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 2. the same cost and recharge as the axe's Air Smash */
  reset(2);const R2=air(3);
  rec('the axe\'s own Air Smash is unchanged: its wave, the same recharge, no bolt',R2.dzk==='ax'&&!R2.bolt&&Math.abs(R2.acd0-R1.acd0)<1e-9&&WP[7].H.s===WP[2].H.s,{dzk:R2.dzk,acd0:[R1.acd0,R2.acd0]});   /* read right after the press: Storm's Rage's longer hang leaves less of it by the end */
+ /* 2b. the whole move against the axe's, on the same foes held in place: one under the hero, one 34 px off, one 34 px off with its guard up.
+    The bolt strikes before the landing, so it must leave each foe as it found it (no stun: a staggered foe takes 1.6 times the cut and the
+    landing; a raised guard stops it, and the landing breaks it as for every weapon): each foe's total is the axe's (the wave's share, after the
+    landing, against the bolt's), and never more on the guarded one */
+ const whole=w=>{reset(w);const X=[511,545,545],o=X.map(x=>foe(x));o[2].guard=9;o[2].f=-1;const h0=o.map(e=>e.hp);air(3,()=>o.forEach((e,i)=>e.x=X[i]));for(let i=0;i<40;i++){step(DT);o.forEach((e,j)=>e.x=X[j])}keys();
+  return o.map((e,i)=>+(h0[i]-e.hp).toFixed(3))};
+ const T7=whole(7),T2=whole(2);out.data.whole={T7,T2};
+ rec('the whole move hurts the foe under the hero and the one beside it exactly as much as the axe\'s Air Smash does (its bolt for the axe\'s wave)',Math.abs(T7[0]-T2[0])<.01&&Math.abs(T7[1]-T2[1])<.01&&T7[0]>0&&T7[1]>0,out.data.whole);
+ rec('a foe with its guard up takes no more than from the axe\'s Air Smash (the bolt does not break the guard before the landing)',T7[2]<=T2[2]+.01&&T7[2]>0,out.data.whole);
  /* 3. pressed low (25 px up): no bolt under the floor, the foe there still takes its share once */
  reset(7,{y:G-25});const fL=foe(511);const R3=air(2,()=>{fL.x=511});out.data.low=R3;
  rec('pressed 25 px up: no bolt drawn under the floor, the burst on the ground, and the foe there takes its share once (with the Air Smash\'s own cut, which reaches it in that same moment)',R3.bolts.every(b=>b.y0<=G&&b.y<=G)&&R3.big.some(q=>q.c===AUC[7][0]&&q.y===G&&q.r===SA.br)&&!!R3.hp&&Math.abs(R3.hp[0]-(share()+(R3.cut[0]?cutD():0)))<.01,{bolts:R3.bolts.map(b=>({y0:b.y0,y:b.y,hd:b.hd})),big:R3.big,hp:R3.hp,cut:R3.cut,share:share(),cutD:cutD()});
@@ -47,6 +58,14 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 5. high above a ledge: the bolt stops at the ledge */
  {reset(7,{y:G-300});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];const R5=air(2);
   rec('high above a ledge: the bolt ends on the ledge',!!R5.bolt&&R5.bolt.y===L.y,{bolt:R5.bolt})}
+ /* 5b. the floor, called straight: over a pit there is none, and the bolt runs off the bottom with no burst; dropping through a ledge it
+    bursts on the ground below; at a ledge's end the burst stays on the ledge */
+ {reset(7,{x:WW+60});const fl=srFloor(P.x,P.y);bolts=[];blasts=[];srDiveBolt();const b=bolts.find(q=>q.hd);
+  rec('over a pit (no ground under the hero): no floor, and the bolt runs off the bottom with no burst',fl===null&&!!b&&b.y>H&&!blasts.some(q=>q.c===AUC[7][0]),{fl,b})}
+ {reset(7,{y:G-170});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];P.drop=.3;bolts=[];blasts=[];srDiveBolt();const bl=blasts.filter(q=>q.c===AUC[7][0]);P.drop=0;
+  rec('dropping through a ledge (held down): the burst is on the ground below, where the hero will land',bl.length===1&&bl[0].y===G,{bl})}
+ {reset(7,{y:G-170,x:604});const L={x:400,y:G-150,w:200,dead:0,warn:0,x0:400};PL=[L];bolts=[];blasts=[];srDiveBolt();const bl=blasts.filter(q=>q.c===AUC[7][0]);
+  rec('at a ledge\'s end the burst stays on the ledge (the spike is past its end)',bl.length===1&&bl[0].y===L.y&&bl[0].x<=L.x+L.w+1e-6&&604+srTip(SA.ang,SA.off)[0]>L.x+L.w,{bl})}
  /* 6. on a flooded island: the plain Air Smash */
  const flood=f=>{const hz=CUR.haz;try{CUR.haz='flood';return f()}finally{CUR.haz=hz}};   /* a real flood (its water stands at wtLv) */
  {reset(7);let R6=flood(()=>{if(wtY()===null)throw new Error('the flood did not take');return air(2.5)});

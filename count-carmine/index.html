@@ -1607,21 +1607,24 @@ function srTurn(hd){if(hd){P.f=hd;return}if(sgAim())return;const fo=foes().filte
  if(fo.length&&!fo.some(o=>(o.x-P.x)*P.f>0))P.f=-P.f}
 /* Storm's Rage's Air Smash (step 3c), its second part (P.dzk 'sr'): a longer hang (SRA.hg) while the axe is swung down to point at the floor
    (SRA.ang, SRA.off: where srTip puts the spike, as drawP draws it); at the hang's end a big bolt leaps from the spike straight down to the
-   floor the hero will land on and bursts there (SRA.br); then the drop. Each foe on the bolt's line (from the hand down: a foe the spike has
-   already passed is still on it) or in the burst takes DZX of the smash once, as 'Q' like the axe's wave (blue through SRQ), and is stunned
-   0.5 s as the wave stuns. Pressed low, the spike is already through the floor: no bolt is drawn under it, the burst still comes. Over a pit
-   the bolt runs off the bottom with no burst. Off on flooded islands, like every downslam: there it is the plain Air Smash */
+   floor the hero will land on and bursts there (SRA.br; on a ledge, kept on the ledge); then the drop. Each foe on the bolt's line (from the
+   hand down: a foe the spike has already passed is still on it) or in the burst takes DZX of the smash once, as 'Q' like the axe's wave (blue
+   through SRQ). It strikes BEFORE the landing (the axe's wave strikes after), so it leaves the foe as it found it: no stun, and a raised
+   guard stops it (the landing breaks the guard, as for every weapon): a staggered foe takes 1.6 times the cut and the landing, which would
+   lift the move over the Air Smash's share. Pressed low, the spike is already through the floor: no bolt is drawn under it, the burst still
+   comes. Over a pit the bolt runs off the bottom with no burst. Off on flooded islands, like every downslam: there it is the plain Air Smash */
 const SRA={hg:.14,ang:1.5,off:2,br:60,w:2.2};
 const plHang=()=>P.dzk==='sr'?SRA.hg:.09;
-/* the floor the hero lands on from (x,y), by land()'s own rule: the nearest live ledge under the feet, or the ground; null over a pit */
-function srFloor(x,y){let f=x>GX0-5&&x<WW+5?G:null;for(const p of PL)if(!p.dead&&x>p.x-6&&x<p.x+p.w+6&&p.y>=y-1&&(f===null||p.y<f))f=p.y;return f}
-function srDiveBolt(){const t=srTip(SRA.ang,SRA.off),x0=P.x+P.f*t[0],y0=P.y+t[1],hy=P.y-29,fl=srFloor(P.x,P.y),y1=fl===null?y0+460:fl,C=AUC[7];
+/* the floor the hero lands on from (x,y), by land()'s own rule: the nearest live ledge under the feet (none while it drops through them,
+   P.drop, as upP tells land()), or the ground: {y,p} (p the ledge, null for the ground), or null over a pit */
+function srFloor(x,y){let f=x>GX0-5&&x<WW+5?{y:G,p:null}:null;if(!(P.drop>0))for(const p of PL)if(!p.dead&&x>p.x-6&&x<p.x+p.w+6&&p.y>=y-1&&(f===null||p.y<f.y))f={y:p.y,p};return f}
+function srDiveBolt(){const t=srTip(SRA.ang,SRA.off),x0=P.x+P.f*t[0],y0=P.y+t[1],hy=P.y-29,fl=srFloor(P.x,P.y),y1=fl?fl.y:y0+460,x1=fl&&fl.p?clamp(x0,fl.p.x,fl.p.x+fl.p.w):x0,C=AUC[7];
  P.dzd=plungeHit().d;   /* dzAdd reads it */
- if(y0<y1-2)srBolt(x0,y0,x0,y1,{l:.3,w:SRA.w,hd:1});
- sfx('thunder_strike',{x:x0,v:.85});flash=Math.max(flash,.16);shake=Math.max(shake,12);hst=Math.max(hst,.05);
- if(fl!==null){ring(x0,fl-4,SRA.br+24,C[1]);spark(x0,fl-6,C[2],16);blasts.push({x:x0,y:fl,r:SRA.br,c:C[0],l:.3,m:.3,dl:0});debris(x0,fl,th.dirt[0],8);cracks.push({x:x0,y:fl,l:2.5})}
- SRQ=1;try{for(const o of foes()){const rad=o===B?44:22*(o.sc||1)+6,oy=cy(o);
-   if(((Math.abs(o.x-x0)<rad&&oy>hy-rad&&oy<y1+rad)||(fl!==null&&Math.hypot(o.x-x0,oy-fl)<SRA.br+(o===B?30:0)))&&dzAdd(o,DZX,'Q'))stun(o,.5)}}finally{SRQ=0}}
+ if(y0<y1-2)srBolt(x0,y0,x1,y1,{l:.3,w:SRA.w,hd:1});
+ sfx('thunder_strike',{x:x1,v:.85});flash=Math.max(flash,.16);shake=Math.max(shake,12);hst=Math.max(hst,.05);
+ if(fl){ring(x1,y1-4,SRA.br+24,C[1]);spark(x1,y1-6,C[2],16);blasts.push({x:x1,y:y1,r:SRA.br,c:C[0],l:.3,m:.3,dl:0});debris(x1,y1,th.dirt[0],8);cracks.push({x:x1,y:y1,l:2.5})}
+ SRQ=1;try{for(const o of foes()){if(o.guard>0)continue;const rad=o===B?44:22*(o.sc||1)+6,oy=cy(o);
+   if((Math.abs(o.x-x0)<rad&&oy>hy-rad&&oy<y1+rad)||(fl&&Math.hypot(o.x-x1,oy-y1)<SRA.br+(o===B?30:0)))dzAdd(o,DZX,'Q')}}finally{SRQ=0}}
 function srDiveLand(){const C=AUC[7];sfx('sw2_zap',{x:P.x,v:.6});spark(P.x,P.y-6,C[2],12);
  for(let i=0;i<3;i++){const a=PI+(i+.5)/3*PI,d=40+20*hsh(i,P.x|0);srBolt(P.x,P.y-4,P.x+Math.cos(a)*d,P.y-4+Math.sin(a)*d*.6,{l:.2,w:.6})}}
 function srBoltStep(ld,hd,dt){
