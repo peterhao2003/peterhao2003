@@ -18,7 +18,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  const heals=()=>typeof kbHeals==='number'?kbHeals:0;
 
  /* 1. someone else asks for a repaint with dirty=true, 30 times */
- where='dirty';isle(19);gs.ev=null;play(2);const a0=see(),h0=heals(),S0=S,l0=live(),st=[P.x,P.hp,PL.length,wv];let same=true;
+ where='dirty';isle(19);gs.ev=null;amb=[];   /* no fireflies (the dusk island's 30 glowing motes drift over the whole screen): one crossing a sampled pixel changed it about 1 time in 600 */
+ play(2);const a0=see(),h0=heals(),S0=S,l0=live(),st=[P.x,P.hp,PL.length,wv];let same=true;
  for(let i=0;i<30;i++){dirty=true;play(.2+(i%3)*.5);if(JSON.stringify(see())!==JSON.stringify(a0))same=false}
  rec('30 times dirty=true: same picture, no alarm, same scale, same state',same&&heals()===h0&&S===S0&&JSON.stringify(st)===JSON.stringify([P.x,P.hp,PL.length,wv]),{same,h:heals()-h0,S});
  rec('30 times dirty=true: the memory of pictures in use does not grow',live()-l0<15,{l0,l:live()});

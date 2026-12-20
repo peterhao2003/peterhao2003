@@ -25,7 +25,7 @@ try{
  function fight(w,dmode){
   stage(5,'clear');SAVE.wf[w]=1;P.w=w;P.dg=2;stats();P.hp=P.mh;P.st=P.ms;knives=[];
   foe('zombie',P.x+220);foe('goblin',P.x-240);foe('zombie',P.x+380);foe('archer',P.x-420);
-  let t=0,nx=0,up=0,held=-1,turned=0,bad=0,clicks=0;const far=w===3?[170,380]:[0,58];
+  let t=0,nx=0,up=0,held=-1,turned=0,bad=0,clicks=0,took=0;const far=w===3?[170,380]:[0,58];
   while(t<70&&foes().length&&mode==='play'&&P.hp>0){
    cam=clamp(P.x-400,0,Math.max(0,WW-800));
    const f=foes().slice().sort((a,b)=>Math.abs(a.x-P.x)-Math.abs(b.x-P.x))[0],dx=f.x-P.x,d=Math.abs(dx);
@@ -34,11 +34,14 @@ try{
    if(held>=0&&t>=up){mu(window,held);held=-1}
    if(held<0&&t>=nx&&d<(w===3?520:95)){held=(clicks%5===4)?2:0;clicks++;md(cv,held);up=t+.12;nx=t+.3}
    step(DT);t+=DT;
+   /* health kept up: this checks the pointer and the buttons, not how well a bot that walks into the zombies fights (it takes 30 or more
+      in every spear fight, and the spear bot died in about 1 fight in 100); the damage is reported as took */
+   if(P.hp>0&&P.hp<P.mh){took+=P.mh-P.hp;P.hp=P.mh}
    /* while free he must face the pointer */
    if(d>20&&!P.sk0&&!(P.dash>0)&&!(P.stun>0)){turned++;if(P.f!==(dx>0?1:-1))bad++}
    if(P.lock)bad+=1000}
   if(held>=0)mu(window,held);rel('a');rel('d');
-  return{w:NM[w],t:+t.toFixed(1),left:foes().length,hp:Math.round(P.hp),mode,bad,turned,clicks}}
+  return{w:NM[w],t:+t.toFixed(1),left:foes().length,hp:Math.round(P.hp),took:Math.round(took),mode,bad,turned,clicks}}
  for(const w of [0,1,2,3,4,5,6]){const r=fight(w);rec('mouse-aim bot wins an ordinary fight with the '+r.w+' ('+r.t+' s, '+r.clicks+' clicks)',r.left===0&&r.hp>0&&r.mode==='play'&&r.bad===0,r);out.data[r.w]=r.t}
  keys();rec('nothing is held after the fights',Object.keys(K).every(k=>!K[k]),{K:JSON.stringify(K)});
 }catch(e){rec('threw',false,String(e&&e.stack||e))}

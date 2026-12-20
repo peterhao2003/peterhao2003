@@ -79,7 +79,8 @@ try{
  out.data.duelWall=dw;
  rec('Circle of Blood: walls 180 to either side of you rise after 0.8 s; standing on one costs 40% and throws you back inside',
   cg.l===220&&cg.r===580&&dw.first&&near(dw.first.loss,400,.02)&&near(dw.first.t,.8,.02)&&dw.x===544,dw);
- castle(0,3,1000);P.x=400;log=[];bossStart('duel',P.x-B.x);let walk=0;run(4,()=>{K.a=K.d=0;if(B.cg&&B.cg.w<=0&&!log.length){K.d=1;walk=1}},()=>log.length);
+ /* the walk starts 30 px from the wall once it stands: from the middle it took 0.7 s, and an Eclipse thrust at its shortest wind-up landed first 1 time in 50 */
+ castle(0,3,1000);P.x=400;log=[];bossStart('duel',P.x-B.x);let walk=0;run(4,()=>{K.a=K.d=0;if(B.cg&&B.cg.w<=0&&!log.length){if(!walk)P.x=B.cg.r-30;K.d=1;walk=1}},()=>log.length);
  const dw2={first:log[0],x:Math.round(P.x)};
  rec('Circle of Blood: walking into a wall later also costs 40%',dw2.first&&near(dw2.first.loss,400,.02)&&near(dw2.first.d,20*1.4*1.6,.01),dw2);
  castle(0,3,1000);P.x=400;log=[];bossStart('duel',P.x-B.x);let saw={};

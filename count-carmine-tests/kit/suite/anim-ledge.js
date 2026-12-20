@@ -24,7 +24,9 @@ enemies=[mk('zombie',60,G,{tm:99})];cleared=false;gs.ev={k:'ledges',t:.01,ph:0,o
 gs.ev=null;enemies=[];PL.forEach(p=>{p.dead=0;p.warn=0});
 /* the forge is used at its height */
 cleared=true;P.x=gs.fx-20;P.y=G;P.on=true;P.vy=0;rec('on the sea floor under it: not at the forge',!hnAtF());
-P.x=gs.fx-20;P.y=L.y-80;P.vy=0;run(.6);rec('hero lands on the ledge and is dry',P.on&&P.y===L.y&&!wtIn(P)&&hnAtF(),{y:P.y,on:P.on});
+/* dropped over the furnace (fx+26..fx+108): the builder keeps that clear of every ledge above, moving ones too. At fx-20 a moving ledge
+   80 above sometimes slid under the hero and carried them (7 in 200) */
+P.x=gs.fx+60;P.y=L.y-80;P.vy=0;run(.6);rec('hero lands on the ledge and is dry',P.on&&P.y===L.y&&!wtIn(P)&&hnAtF(),{y:P.y,on:P.on});
 SAVE.mat.iron=99;SAVE.mat.wood=99;startForge(1,0);rec('forging starts on the ledge',!!FG&&P.y===L.y,{y:P.y});
 fx=[];D.w=.1;step(1/120);let n=1;const my=Math.max(...fx.map(p=>p.y));while(FG&&!(FG.done>0)&&n<60){D.w=.1;step(1/120);n++}
 rec('forged with 17 taps on the ledge',n===17&&SAVE.wf[1]===1,{n});
