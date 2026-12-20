@@ -1,7 +1,7 @@
 /* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its air attack since 3c, its throw since 4a, its other moves still the axe's).
    Off, as players have it: never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
-   in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): a placeholder
-   card that names nothing until it is owned (the real black card comes with its unlock); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
+   in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): its black
+   card, that names nothing until it is owned (step 6a, checked in storms-rage-unlock.js); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
    guard), draws at every aura stage and on both HUDs, has an icon, lies on the Victory steps, a mini boss can be finished with it, the swim
    poses know it, and it survives a save and a resumed run. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
@@ -35,7 +35,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
 
  /* B. switched on, not owned yet */
  window.__srOn=1;fresh({1:1,2:1},[2,0]);h=camp();const o2=owned(h);out.data.onLocked=o2;
- rec('on, not owned: a placeholder card that tells nothing (???, obtain unknown), its name nowhere a player sees, 8 weapons counted',/Obtain: unknown/.test(h)&&!NAME.test(h)&&!!o2&&o2[1]===8,{o2});
+ rec('on, not owned: its black card, that tells nothing (???, obtain unknown), its name nowhere a player sees, 8 weapons counted',/Obtain: unknown/.test(h)&&!NAME.test(h)&&!!o2&&o2[1]===8,{o2});
  rec('on, not owned: not carried',!carried().includes(7),carried());
  rec('on: the admin picker lists it',ADT.wp.ids().includes('7'));
  closeMenu();
