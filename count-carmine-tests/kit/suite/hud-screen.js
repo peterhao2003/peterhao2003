@@ -40,6 +40,10 @@ try{window.__noCamp=1;window.__oqOn=1;
  isle({},()=>{SAVE.shs.thr=1;SAVE.she='thr'});stats();set('simple');S=look(0);set('full');F=look(0);
  rec('with a Throwing Shield: a fifth icon, and the Shield row in full',S.ic.map(i=>i.gl).join()==='sk,da,air,th,sh'&&S.ic[4].c===HDC.sh&&new Set(S.ic.map(i=>i.c)).size===5&&F.tx.includes('Shield (X)'),{ic:S.ic.map(i=>i.gl),tx:F.tx});
  P.shcd=SHCD;set('simple');S=look(0);rec('the shield icon is empty right after a throw',S.ic[4].v===0,{});
+ /* both screens count from the throw, also while the shield flies */
+ {P.shcd=0;P.cds[P.w]=0;throwShield();const thrown=!!P.shOut;P.shcd=SHCD*.5;set('simple');S=look(0);set('full');F=look(0);
+  rec('in flight both screens count from the throw: the icon half back, the seconds after the Shield bar',thrown&&Math.abs(S.ic[4].v-.5)<1e-9&&F.tx.includes('Shield (X)')&&F.tx.includes(Math.ceil(SHCD*.5)+'s'),{thrown,v:S.ic[4].v,tx:F.tx});
+  P.shOut=null;P.shcd=0}
  /* vampire and bow */
  isle({},()=>{SAVE.races=['vampire'];SAVE.race='vampire'});set('simple');S=look(0);rec('a vampire keeps the blood bar in simple',P.vamp&&S.bd===1,{bd:S.bd});
  isle({},()=>{SAVE.wf[3]=1;SAVE.wl=[3,0]});P.w=3;stats();set('simple');S=look(2);set('full');F=look(2);rec('the bow keeps its quiver pips in both modes',S.bq===1&&F.bq===1,{});

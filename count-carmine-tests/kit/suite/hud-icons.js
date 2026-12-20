@@ -1,5 +1,6 @@
 /* the Simple screen's icons: each shows a picture of what its key does with the weapon in hand, the seconds left while it recharges, the
-   player's key under it where there is a mouse (none on a touch screen), a ring when it is ready again, and the plate has room for five */
+   player's key under it where there is a mouse (none on a touch screen), a ring when it is ready again, and the plate has room for five; the shield's icon counts from the throw, also while the shield flies, and is
+   ready only when X can throw it again */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
@@ -53,6 +54,16 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* 6. the shield, and the vampire's own pictures */
  fresh('human',1);arm(0);r=look();rec('with the throwing shield: a fifth icon, its own picture and colour, key X',r.pic[4]==='sh'&&r.ic[4].c===HDC.sh&&keys(r)[4]===SG.tiny.x&&r.ic[4].x+HDIR+2<=r.plate[0]+r.plate[2],{pic:r.pic,ic:r.ic[4],keys:keys(r),plate:r.plate});
  P.shcd=SHCD*.5;r=look();rec('a thrown shield coming back: seconds on its icon',nums(r).length===1&&nums(r)[0].x===r.ic[4].x,{n:nums(r)});P.shcd=0;
+ /* while it flies too (a white arc runs round its icon then); ready only back in hand and cooled, what X accepts: a level-5 shield bouncing
+    through five foes stays out longer than the 3 s. T is moved on so a ring from before has faded */
+ {let fl=0;const f0=window.hdFly,rdy=()=>typeof shRdy==='function'&&shRdy();if(f0)window.hdFly=function(){fl++;return f0.apply(this,arguments)};
+  try{T+=1;look();throwShield();const thrown=!!P.shOut;P.shcd=SHCD*.5;fl=0;r=look();
+   rec('in flight: the seconds since the throw on its icon, its slice, and the white arc',thrown&&nums(r).length===1&&+nums(r)[0].t===Math.ceil(SHCD*.5)&&nums(r)[0].x===r.ic[4].x&&Math.abs(r.ic[4].v-.5)<1e-9&&fl===1,{thrown,n:nums(r),v:r.ic[4].v,fl});
+   P.shcd=0;T+=1;fl=0;r=look();const nr=!rdy();throwShield();
+   rec('still in flight after the 3 s: not ready (X does nothing), no number, no ring, the arc',thrown&&r.ic[4].v<.999&&!nums(r).length&&r.rings===0&&fl===1&&nr&&P.shcd===0,{v:r.ic[4].v,n:nums(r),rings:r.rings,fl,nr,shcd:P.shcd});
+   P.shOut=null;fl=0;r=look();
+   rec('back in hand after the 3 s: ready, one ring, no arc',r.ic[4].v===1&&r.rings===1&&fl===0&&rdy(),{v:r.ic[4].v,rings:r.rings,fl})}
+  finally{if(f0)window.hdFly=f0;P.shOut=null;P.shcd=0}}
  fresh('vampire');arm(5);r=look();rec('a vampire with the rapier: the jump smash and the blood orbs',r.pic.join()==='sk5,da,airJ,thO',{pic:r.pic});
  P.kt=(P.ktM||P.kd)*.5;r=look();rec('the blood orbs recharging: seconds on the throw icon',nums(r).length===1&&nums(r)[0].x===r.ic[3].x,{n:nums(r)});
  /* 7. the game runs with the plate on screen */
