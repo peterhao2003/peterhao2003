@@ -1,6 +1,7 @@
 /* Storm's Rage, step 3a of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its skill, Thunderbolt, and its
    blows in blue thunder. G raises the axe and thrusts it at the aim, and a bolt leaps from its spike: it strikes the first foe ahead (34, stunned)
-   and leaves a foe behind alone; with no foe it runs on ahead into the ground; with mouse aim it flies at the pointer; in the air the hero hangs
+   and leaves a foe behind alone; a foe at point-blank range too, with the spike kept above the ground; with no foe it runs on ahead into the
+   ground, and stops at the island's end; with mouse aim it flies at the pointer; in the air the hero hangs
    while casting. Holding G adds nothing yet (one bolt, the short recharge, no held skill). The axe still makes its Quake Slam. A light blow that
    lands throws an arc of lightning at the foe; the heavy calls a bolt from the sky and bursts in blue, where the axe's bursts in orange. None of
    it is a storm zone (the weather's lightning is what counts towards finding the axe). Out of a pose made by hand both hands are on the haft at
@@ -9,7 +10,7 @@
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
  localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[7,2];SAVE.she='';save();readRun(1);startPlay();cut=null;enemies=[];
- setupStage(5);cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0;
+ setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0;   /* one flat island every run (setupStage(5) alone picks one at random) */
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const foe=(x,y)=>{const e=mk('zombie',x,y===undefined?G:y,{tm:99});e.hp=e.mh=500;enemies.push(e);return e};
  const reset=(w,o)=>{keys();enemies=[];bolts=[];blasts=[];zones=[];pops=[];cracks=[];P.w=w;stats();P.hp=P.mh;P.st=P.ms;P.x=300;P.y=G;P.on=true;P.vy=0;P.f=1;P.act='';P.sk0='';P.hk=0;P.gh=0;P.blk=0;P.dash=0;P.hurt=0;P.stun=0;P.e=0;P.did=0;
@@ -25,9 +26,16 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('G with Storm\'s Rage starts its own skill (Thunderbolt) on its own short recharge',sk==='srbolt'&&WP[7].ab==='Thunderbolt'&&Math.abs(cdt-WP[7].cd*P.cdm)<1e-9,{sk,cdt,ab:WP[7].ab});
  rec('the bolt leaves from in front of the hero at chest height and ends on the foe ahead',!!bo&&bo.x0>P.x+40&&bo.y0<G-20&&bo.y0>G-60&&Math.abs(bo.x-A.x)<30&&Math.abs(bo.y-cy(A))<30,{bo,ax:A.x,ay:cy(A)});
  rec('it hurts the foe ahead (34 or more) and stuns it, leaves the foe behind alone, and the skill is over within half a second',hA-A.hp>=34&&A.s==='stagger'&&hB===Bk.hp&&P.sk0==='',out.data.ahead);
+ /* 1b. point-blank: a foe under the haft is struck too, and the spike never dips under the ground (keys, and mouse aim at the foe) */
+ const near=[25,40,55].map(d=>{reset(7);const o=foe(300+d),h=o.hp;D.g=.15;let b=null;run(.5,()=>{o.x=300+d;const q=fb().find(z=>z.hd);if(q&&!b)b=Object.assign({},q)});return{d,dmg:h-o.hp,st:o.s,y0:b&&b.y0,y:b&&b.y}});
+ out.data.near=near;rec('a foe at point-blank range (25, 40 and 55 px) is struck and stunned, and the bolt starts above the ground',near.every(r=>r.dmg>=34&&r.st==='stagger'&&r.y0!==null&&r.y0<G-2&&r.y<=G),{near});
+ {reset(7);const o=foe(340),h=o.hp;SG.aim=true;SG.pin=true;SG.px=o.x-cam;SG.py=cy(o)-camY;D.g=.15;run(.5,()=>{o.x=340});SG.aim=false;SG.pin=false;
+  rec('with mouse aim a foe at point-blank range under the pointer is struck',h-o.hp>=34,{dmg:h-o.hp})}
  /* 2. no foe: ahead and down into the ground */
  reset(7);D.g=.15;bo=null;run(.5,()=>{const b=fb().find(q=>q.hd);if(b&&!bo)bo=Object.assign({},b)});
  rec('with no foe the bolt runs on ahead and down into the ground',!!bo&&bo.x>P.x+200&&Math.abs(bo.y-G)<2,{bo});
+ reset(7,{x:WW-150});D.g=.15;bo=null;run(.5,()=>{const b=fb().find(q=>q.hd);if(b&&!bo)bo=Object.assign({},b)});
+ rec('near the end of the island the bolt stops at its edge',!!bo&&bo.x<=WW-10+1e-6,{bo,WW});
  /* 3. mouse aim: at the pointer */
  reset(7);SG.aim=true;SG.pin=true;SG.px=P.x+200-cam;SG.py=P.y-35-200-camY;const want=Math.atan2(-200,187);D.g=.15;bo=null;run(.5,()=>{const b=fb().find(q=>q.hd);if(b&&!bo)bo=Object.assign({},b)});SG.aim=false;SG.pin=false;
  rec('with mouse aim the bolt flies at the pointer',!!bo&&Math.abs(ang(bo)-want)<.05,{bo,a:bo&&ang(bo),want});
@@ -45,7 +53,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  reset(7);const L=foe(360);D.e=.15;let arc=null;run(.5,()=>{const b=fb().find(q=>!q.hd);if(b&&!arc)arc=Object.assign({},b)});
  rec('a light blow that lands throws a small arc of lightning at the foe',!!arc&&arc.w<1&&Math.abs(arc.x-L.x)<2&&L.hp<L.mh,{arc,hp:L.hp});
  reset(7);foe(360);D.r=.15;let sky=null,bl=[];run(1.2,()=>{const b=fb().find(q=>q.y0<G-200);if(b&&!sky)sky=Object.assign({},b);for(const q of blasts)if(!bl.includes(q.c))bl.push(q.c)});
- rec('its heavy calls a bolt from the sky and bursts in blue, not in the axe\'s orange',!!sky&&bl.includes(AUC[7][0])&&!bl.includes('#ffa040'),{sky,bl});
+ rec('its heavy calls a bolt from above the top of the screen and bursts in blue, not in the axe\'s orange',!!sky&&sky.y0<=-10&&bl.includes(AUC[7][0])&&!bl.includes('#ffa040'),{sky,bl});
  reset(2);foe(360);D.r=.15;let bl2=[];run(1.2,()=>{for(const q of blasts)if(!bl2.includes(q.c))bl2.push(q.c)});
  rec('the axe\'s heavy still bursts in orange, with no lightning',bl2.includes('#ffa040')&&!fb().length,{bl2});
  rec('none of it is a storm zone (only the weather\'s lightning counts towards finding the axe)',zb===0&&!zones.some(z=>z.bolt),{zb});

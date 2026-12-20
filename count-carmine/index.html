@@ -1129,7 +1129,7 @@ const WP=[
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
  {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."},
- {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it and bursts around it. It is still being made: holding G does nothing more yet, and its air attack, throw and block are the Axe's."}];
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. It is still being made: holding G does nothing more yet, and its air attack, throw and block are the Axe's."}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
@@ -1584,29 +1584,32 @@ function srArc(o){srBolt(P.x+P.f*34,P.y-40,o.x,cy(o),{l:.14,w:.55})}
 let SRQ=0;   /* set while Storm's Rage's skill hurts a foe: hurtFoe shows the hit in blue instead of a skill's gold */
 /* Thunderbolt, Storm's Rage's skill (the owner: "one lightning blast bolt", from the axe toward the aim). The axe is raised for SRK.c s and
    thrust at the aim, and at SRK.f a bolt leaps from its top spike along that line. It strikes the first foe in its path (SRK.d, as 'Q': it
-   breaks a guard and catches a ducking foe; stunned SRK.s s) and bursts there (SRK.e to the foes within SRK.er), or runs on to the ground or
-   its full length SRK.r. The aim: with keys, the nearest foe ahead within reach (straight ahead and a little down if there is none); with
+   breaks a guard and catches a ducking foe; stunned SRK.s s, though stun() leaves bosses and mini bosses standing) and bursts there (SRK.e to
+   the foes within SRK.er), or runs on to the ground, the island's end or its full length SRK.r. A foe under the haft (point-blank) counts as
+   in its path, and the bolt arcs to it. The aim: with keys, the nearest foe ahead within reach (straight ahead and a little down if there is none); with
    mouse aim, the pointer. In the air the hero hangs while casting, as for the Sky Shot. Holding G adds nothing yet: the tap ends with heldEnd
    (the held Thunderfall is the next step). Near Quake Slam: 34 damage, the same 8 s recharge */
-const SRK={c:.14,f:.19,t:.42,r:420,d:34,s:1,e:16,er:56,off:6,tip:64};
+const SRK={c:.14,f:.19,t:.42,r:420,d:34,s:1,e:16,er:56,off:6,tip:64,lo:.42};
 /* the axe's top spike, hero-relative (facing right), for a weapon angle a pushed out by off: drawP's hand round the shoulder (aa), then the haft */
 function srTip(a,off){const aa=clamp(a,-2.8,1.8)*.7+.35,L=off+SRK.tip;return[3.9+Math.cos(aa)*9.8+Math.cos(a)*L,-38.6+Math.sin(aa)*9.8+Math.sin(a)*L]}
-/* the bolt's angle, hero-relative (0 ahead, + down), from the shoulder */
-function srAim(){const sy=P.y-35;
- if(sgAim()&&SG.pin)return clamp(sgElev(13,-35),-1.1,1.1);
- let b=null,bd=1e9;for(const o of foes()){const dx=(o.x-P.x)*P.f,dy=cy(o)-sy;if(dx>8&&dx<SRK.r+60&&Math.abs(dy)<dx*1.4+30){const d=Math.hypot(dx,dy);if(d<bd){bd=d;b=o}}}
- return b?clamp(Math.atan2(cy(b)-sy,Math.max(24,(b.x-P.x)*P.f-13)),-1.1,1.1):.12}
+/* the bolt's angle, hero-relative (0 ahead, + down), from the shoulder. On the ground it points down at most SRK.lo, or the spike would dip
+   under the feet (a foe that close stands under the haft, and srBoltFire strikes it there) */
+function srAim(){const sy=P.y-35;let a;
+ if(sgAim()&&SG.pin)a=sgElev(13,-35);
+ else{let b=null,bd=1e9;for(const o of foes()){const dx=(o.x-P.x)*P.f,dy=cy(o)-sy;if(dx>8&&dx<SRK.r+60&&Math.abs(dy)<dx*1.4+30){const d=Math.hypot(dx,dy);if(d<bd){bd=d;b=o}}}
+  a=b?Math.atan2(cy(b)-sy,Math.max(24,(b.x-P.x)*P.f-13)):.12}
+ return clamp(a,-1.1,P.on?SRK.lo:1.1)}
 function srBoltStep(){
  if(P.e<SRK.f+.1&&!P.on)P.vy=Math.min(P.vy,30);
  if(!P.did){P.srA=srAim();if(P.e>=SRK.f){P.did=1;srBoltFire(P.srA)}}
  if(P.e>=SRK.t)heldEnd()}
 function srBoltFire(a){
- const t=srTip(a,SRK.off),x0=P.x+P.f*t[0],y0=P.y+t[1],ux=P.f*Math.cos(a),uy=Math.sin(a);
- let L=SRK.r,hit=null;if(uy>.02&&y0<G)L=Math.min(L,(G-y0)/uy);   /* down to the ground */
- for(const o of foes()){const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6;
-  if(al>-rad&&al<L+rad&&sd<rad&&(!hit||al<hit.t))hit={o,t:Math.max(0,al)}}
- if(hit)L=Math.min(L,hit.t);
- const x1=x0+ux*L,y1=y0+uy*L,C=AUC[7];
+ const t=srTip(a,SRK.off),x0=P.x+P.f*t[0],y0=P.y+t[1],ux=P.f*Math.cos(a),uy=Math.sin(a),bk=SRK.off+SRK.tip;
+ let L=SRK.r,hit=null;if(y0>=G-2)L=0;else if(uy>.02)L=Math.min(L,(G-y0)/uy);   /* down to the ground */
+ if(ux>0)L=Math.min(L,Math.max(0,(WW-10-x0)/ux));else if(ux<0)L=Math.min(L,Math.max(0,(GX0+10-x0)/ux));   /* not past the island's ends */
+ for(const o of foes()){const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6;   /* along the haft too (bk back from the spike to the hand) */
+  if(al>-bk-rad&&al<L+rad&&sd<rad&&(!hit||al<hit.t))hit={o,t:al}}
+ const x1=hit?hit.o.x:x0+ux*L,y1=hit?cy(hit.o):y0+uy*L,C=AUC[7];   /* it ends on the foe it strikes */
  srBolt(x0,y0,x1,y1,{l:.3,w:1.25,hd:1});
  sfx('thunder_strike',{x:x1,v:.8});flash=Math.max(flash,.14);shake=Math.max(shake,10);hst=Math.max(hst,.05);
  ring(x1,y1,SRK.er+10,C[1]);spark(x1,y1,C[2],14);blasts.push({x:x1,y:y1,r:SRK.er,c:C[0],l:.3,m:.3,dl:0});
@@ -4668,7 +4671,7 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
  if(P.sb){sfx('shield_bash',{v:k==='L'?.75:1,p:k==='L'?1.1:.85});const sx=clamp(P.x+P.f*30,10,WW-10);ring(sx,P.y-28,k==='L'?40:70,'#dff0ff');spark(sx,P.y-28,'#dff0ff',k==='L'?8:14);shake=Math.max(shake,k==='L'?5:11);
   if(k==='H'&&P.w===0){ring(sx,P.y-4,90,'#ff4a4a');debris(sx,P.y,th.dirt[0],14);spark(sx,P.y-6,'#ff4a4a',10);cracks.push({x:sx,y:P.y,l:3})}}
  if(fx.length<650){const col=P.w===4&&P.fst?'#f4f0ff':k==='L'?WP[P.w].lc:WP[P.w].hc;for(let i=0;i<(k==='H'?8:4);i++)fx.push({x:P.x+P.f*(28+rnd()*r*.6),y:P.y-30+(rnd()-.5)*44,vx:P.f*(120+rnd()*220),vy:(rnd()-.5)*170,l:.16+rnd()*.16,c:col,s:2+rnd()*2.5,rd:1,gl:1,nog:1})}
- if(P.w===7&&k==='H'){sfx('sw2_axe_ground');sfx('sw2_zap',{v:.7});const x=clamp(P.x+P.f*60,10,WW-10),C=AUC[7];shake=Math.max(shake,12);flash=Math.max(flash,.08);srBolt(x+P.f*30,P.y-300,x,P.y-2,{l:.22,w:1.1});blast(x,62,C[0],P.y);ring(x,P.y-4,90,C[1]);debris(x,P.y,th.dirt[0],10)}   /* Storm's Rage: a bolt from the sky where the heavy lands */
+ if(P.w===7&&k==='H'){sfx('sw2_axe_ground');sfx('sw2_zap',{v:.7});const x=clamp(P.x+P.f*60,10,WW-10),C=AUC[7];shake=Math.max(shake,12);flash=Math.max(flash,.08);srBolt(x+P.f*30,Math.min(-10,P.y-460),x,P.y-2,{l:.22,w:1.1});blast(x,62,C[0],P.y);ring(x,P.y-4,90,C[1]);debris(x,P.y,th.dirt[0],10)}   /* Storm's Rage: a bolt from the sky where the heavy lands */
  else if(axeW(P.w)&&k==='H'){sfx('sw2_axe_ground');const x=clamp(P.x+P.f*60,10,WW-10);shake=Math.max(shake,12);blast(x,62,'#ffa040',P.y);ring(x,P.y-4,90,'#ffa040');debris(x,P.y,th.dirt[0],10)}}
 /* ---------- the bow, reworked (bq, 1.7): a quiver that refills, a shot that is drawn by holding E, arrows that glance off armour and stone,
    and the way out of a raised guard ----------

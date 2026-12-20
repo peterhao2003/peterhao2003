@@ -14,7 +14,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  /* the page as a player sees it: everything but the scripts (the game's own code is in the page too, and names the weapon) */
  const seen=()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(e=>e.remove());return c.innerHTML};
  const camp=()=>{setupStage(5);cut=null;enemies=[];clearStage();openMenu('inv');return seen()};
- const NAME=/Storm(?:'|&#39;|&#x27;|\u2019)s Rage/;   /* its name as the page may write it (not "Stormcaller" or "Arrow Storm") */
+ const NAME=/Storm(?:'|&#39;|&#x27;|\u2019)s Rage|Thunderbolt/;   /* its name as the page may write it (not "Stormcaller" or "Arrow Storm"), or its skill's (step 3a) */
  const owned=h=>{const m=h.match(/(\d+) of (\d+) owned/);return m?[+m[1],+m[2]]:null};
 
  /* A. switched off */
