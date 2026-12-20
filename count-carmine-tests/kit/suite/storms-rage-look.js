@@ -1,0 +1,39 @@
+/* Storm's Rage, step 2 of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its own look and aura, and the two-hand
+   hold at rest. It draws differently from the axe; its aura has rows of its own (the axe keeps its own) and draws at every stage, the same picture
+   twice at one moment (no random numbers). At plain rest (standing, both ends of a stride, jumping up, falling) both hands hold the haft, each
+   within reach of its shoulder (an arm is two 8.3 px segments), the far hand higher up the haft. An attack, a block and a skill hold it in one hand
+   as the axe does (its moves come in step 3), and the axe and the other weapons are held as before. */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
+ localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[7,2];SAVE.she='';save();readRun(1);startPlay();cut=null;enemies=[];
+ const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+
+ /* A. its look and aura, drawn alone */
+ const CW=200,CH=120,c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
+ const shot=(w,en,tt)=>{T=tt===undefined?1.234:tt;x.setTransform(1,0,0,1,0,0);x.fillStyle='#204030';x.fillRect(0,0,CW,CH);const g0=g;g=x;try{weapon2(60,60,0,w,0,2,en)}finally{g=g0}return x.getImageData(0,0,CW,CH).data};
+ const diff=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>48)n++;return n};
+ const nd=diff(shot(2,0),shot(7,0));out.data.differ=nd;
+ rec('it has a look of its own: 800 or more pixels differ from the axe drawn the same way',nd>=800,{nd});
+ rec('its aura has rows of its own (colours, outline), and the axe keeps its own',AUC[7]!==AUC[2]&&AUC[2].join()==='#ff8a2a,#ffb040,#fff0c8'&&auPath(7)!==auPath(2),{a7:AUC[7],a2:AUC[2]});
+ let err='';const same=[];for(let e=0;e<=5;e++){try{for(const tt of [.37,1.234,2.9])same.push(diff(shot(7,e,tt),shot(7,e,tt)))}catch(q){err=String(q&&q.stack||q)}}
+ rec('its aura draws at every stage, and one moment draws the same picture twice (no random numbers)',!err&&same.length===18&&same.every(n=>n===0),{err,same});
+ const fl=[1,2,3].map(k=>diff(shot(7,5,1+k*.05),shot(7,5,1)));out.data.flicker=fl;
+ rec('at stage 5 its thunder moves from moment to moment',fl.some(n=>n>20),{fl});
+
+ /* B. the hold, in the game */
+ setupStage(5);cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];fade=0;flash=0;shake=0;
+ const pose=o=>{keys();P.x=400;P.y=G;P.on=true;P.vy=0;P.mv=false;P.act='';P.sk0='';P.hurt=0;P.blk=0;P.f=1;P.wt=0;P.wsw=0;P.e=0;P.dash=0;Object.assign(P,o||{});T=1.234;draw();return P.srHd};
+ const reach=h=>!!h&&Math.hypot(h.f[0]-h.sf[0],h.f[1]-h.sf[1])<=16.6&&Math.hypot(h.b[0]-h.sb[0],h.b[1]-h.sb[1])<=16.6&&h.b[1]<h.f[1]-6&&h.u===1;
+ P.w=7;stats();const R={stand:pose(),step1:pose({mv:true,wt:PI/2}),step2:pose({mv:true,wt:3*PI/2}),up:pose({on:false,y:G-60,vy:-420}),down:pose({on:false,y:G-60,vy:420})};
+ const bad=Object.keys(R).filter(k=>!reach(R[k]));out.data.hold=R;
+ rec('at rest both hands hold it (standing, both ends of a stride, jumping up, falling): each within reach of its shoulder, the far hand higher up the haft',!bad.length,{bad,R});
+ /* an attack, a block and a skill: one hand, as the axe (its own moves come in step 3) */
+ const act=(press,hold)=>{pose();if(press)D[press]=.15;let h=1;for(let i=0;i<8;i++){if(hold)K[hold]=1;step(DT)}T+=.02;draw();h=P.srHd;keys();for(let i=0;i<150;i++)step(DT);return h};
+ P.cds[7]=0;const busy={attack:act('e'),heavy:act('r'),block:act(null,'f'),skill:act('g')};
+ rec('an attack, a heavy attack, a block and its skill hold it in one hand (as the axe, for now)',Object.values(busy).every(h=>h===null),busy);
+ /* the other weapons are held as before */
+ const others=[0,1,2,3,4,5,6].filter(w=>{SAVE.wl=[w,7];P.w=w;stats();P.dg=2;return pose()!==null});SAVE.wl=[7,2];P.w=7;stats();
+ rec('no other weapon is held in two hands at rest',!others.length,{others});
+ rec('no error',!(window.__errs||[]).length,window.__errs);
+}catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();

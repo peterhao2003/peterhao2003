@@ -1,4 +1,4 @@
-/* the forge auras of the sword, spear, axe, bow, daggers and rapier, made like the Trident's (the owner: "i love the trident aura. can you do
+/* the forge auras of the sword, spear, axe, bow, daggers, rapier and Storm's Rage (weapon 7, its thunder; the test switches it on), made like the Trident's (the owner: "i love the trident aura. can you do
    something similar for all weapons?"). For each: stage 0 adds no light, every stage glows more than the one before, the glow is the weapon's
    own colour, nothing of it shines more than 6 px past the tip at any stage or moment (the owner asked that of the Trident), it hugs the
    weapon, the weapon's outline still reads at stage 5, level 30 draws as level 5, and it stays cheap. Also: the drawn bow's light follows its
@@ -8,7 +8,7 @@
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{
- window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();readRun(1);for(const w of [0,1,2,3,4,5,6])SAVE.wf[w]=1;SAVE.wl=[0,1];save();startPlay();cut=null;
+ window.__noCamp=1;window.__srOn=1;localStorage.clear();readSave(1);cleanSave();readRun(1);for(const w of [0,1,2,3,4,5,6,7])SAVE.wf[w]=1;SAVE.wl=[0,1];save();startPlay();cut=null;
  const CW=300,CH=120,c=document.createElement('canvas');c.width=CW;c.height=CH;const x=c.getContext('2d');
  const shot=(w,en,tt,o)=>{o=o||{};T=tt===undefined?1.234:tt;trTw=0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,CW,CH);x.fillStyle='#204030';x.fillRect(0,0,CW,CH);const g0=g;g=x;if(o.bq)BQV.on=1;
   try{weapon2(60,60,0,w,o.off||0,o.cnt===undefined?2:o.cnt,en)}finally{g=g0;BQV.on=0}return x.getImageData(0,0,CW,CH).data};
@@ -25,9 +25,9 @@ try{
  const edge=(m,d)=>{let s=0,n=0;const P2=(X,y)=>{const i=(y*CW+X)*4;return i};for(let y=4;y<CH-4;y++)for(let X=0;X<CW;X++){const i=y*CW+X;if(!m[i])continue;
    if(!m[i-CW]&&m[i+CW]&&!m[i-3*CW]){s+=Math.abs(d[P2(X,y+1)]-d[P2(X,y-3)])+Math.abs(d[P2(X,y+1)+1]-d[P2(X,y-3)+1])+Math.abs(d[P2(X,y+1)+2]-d[P2(X,y-3)+2]);n++}
    if(!m[i+CW]&&m[i-CW]&&!m[i+3*CW]){s+=Math.abs(d[P2(X,y-1)]-d[P2(X,y+3)])+Math.abs(d[P2(X,y-1)+1]-d[P2(X,y+3)+1])+Math.abs(d[P2(X,y-1)+2]-d[P2(X,y+3)+2]);n++}}return n?s/n:0};
- const HB=800,NM=['sword','spear','axe','bow','daggers','rapier'],HUE=[205,51,27,104,0,349],TIP=[57,107,67,12.5,32,66];
+ const HB=800,NM=['sword','spear','axe','bow','daggers','rapier'],HUE=[205,51,27,104,0,349],TIP=[57,107,67,12.5,32,66];NM[7]="Storm's Rage";HUE[7]=208;TIP[7]=66.5;   /* weapon 7, switched on for this test */
  const CP=CanvasRenderingContext2D.prototype,names=['fill','stroke','drawImage','fillRect'],orig={};let calls=0;
- for(let w=0;w<6;w++){const n=NM[w],GL=[0,1,2,3,4,5].map(en=>glow(w,en));out.data[n]={sum:GL.map(q=>q.sum),hue:GL.map(q=>q.hue)};
+ for(const w of [0,1,2,3,4,5,7]){const n=NM[w],GL=[0,1,2,3,4,5].map(en=>glow(w,en));out.data[n]={sum:GL.map(q=>q.sum),hue:GL.map(q=>q.hue)};
   rec(n+': stage 0 adds no light',GL[0].sum===0,GL[0]);
   rec(n+': every stage glows more than the one before (1 to 5)',GL[1].sum>0&&GL.slice(2).every((q,i)=>q.sum>GL[i+1].sum*1.08),GL.map(q=>q.sum));
   rec(n+': the glow is the weapon\'s own colour (within 30 degrees)',[3,5].every(s=>hd(GL[s].hue,HUE[w])<=30),{want:HUE[w],st3:GL[3].hue,st5:GL[5].hue});
@@ -64,12 +64,12 @@ try{
   /* a frame counts when the held weapon's aura drew in it (enhFront for it at stage 5) */
   const play=(sec,fn)=>{for(let t=0;t<sec;t+=1/60){if(fn)fn();step(1/60);let on=0;const EF=enhFront;enhFront=function(w2,en){if(w2===cur&&en>0)on=1;return EF.apply(this,arguments)};try{draw()}finally{enhFront=EF}lit+=on;frames++;keep()}};
   const parts={},part=(nm,fn)=>{const l0=lit;fn();parts[NM[cur]+', '+nm]=lit-l0};
-  for(let w=0;w<6;w++){setupStage(6,{s:6,kind:'normal',goal:'clear',th:'night',name:'T',haz:'',chest:false,forge:false});cut=null;fade=0;keep();P.x=400;P.y=G;P.on=true;
-   SAVE.wl=[w,(w+3)%6];P.en={[w]:5,[(w+3)%6]:5};P.w=w;stats();P.dg=2;cur=w;
+  for(const w of [0,1,2,3,4,5,7]){const o=w===7?0:(w+3)%6;setupStage(6,{s:6,kind:'normal',goal:'clear',th:'night',name:'T',haz:'',chest:false,forge:false});cut=null;fade=0;keep();P.x=400;P.y=G;P.on=true;
+   SAVE.wl=[w,o];P.en={[w]:5,[o]:5};P.w=w;stats();P.dg=2;cur=w;
    play(.2);part('walking',()=>{press('d');play(.3);rel('d')});part('light attack',()=>{press('e');play(.25);rel('e');play(.3)});part('heavy attack',()=>{press('r');play(.3);rel('r');play(.5)});
    part('skill',()=>{press('g');play(.3);rel('g');play(.5)});part('block',()=>{press('f');play(.2);rel('f')});part('in the air',()=>{P.y=G-120;P.on=false;P.vy=0;play(.4)})}
   out.data.parts=parts;const none=Object.keys(parts).filter(q=>!parts[q]);
-  rec('every weapon\'s aura draws in every pose: walking, both attacks, the skill, a block, in the air',!none.length&&Object.keys(parts).length===36,{none,parts})
+  rec('every weapon\'s aura draws in every pose: walking, both attacks, the skill, a block, in the air',!none.length&&Object.keys(parts).length===42,{none,parts})
   const errs=(window.__errs||[]).slice(e0);rec('every weapon at stage 5 plays and draws without an error ('+frames+' frames)',!errs.length&&frames>0,errs.slice(0,3))}
 }catch(e){rec('no error',false,String(e&&e.stack||e))}
 finish()})();

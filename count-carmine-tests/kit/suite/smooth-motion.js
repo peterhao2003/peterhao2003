@@ -2,7 +2,7 @@
    has a stride of its own. Every walk goes through the real game loop (frame()) and is played twice, with PSM=0 (as before) and PSM=1, (the hero's moves draw no random numbers, so both go
    the same way: checked); the drawn legs (P.psm.lg.d) and weapon angle (P.psm.an.d) are compared frame by frame.
    1. One walk at 120 frames a second: stand, run, jump while running, land, stop, a light attack, a jump in place.
-   2. A walk for each of the 7 weapons at 60 a second: a light attack while starting to run, heavy, skill, knife or dagger or trident throw,
+   2. A walk for each of the 8 weapons at 60 a second (Storm's Rage switched on; it blends back to rest over SRBT, twice PSMT): a light attack while starting to run, heavy, skill, knife or dagger or trident throw,
       shield throw, block, an air swing, an air heavy (Air Smash, downslam, Sky Shot), a double jump, a dash from standing and one while running.
    3. A hit-stop in the middle of a blend; a pose made by hand (PZ); drawing twice in a frame; drawing outside frame(); making camp (which
       frame() plays without step()); dashes in water.
@@ -16,7 +16,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let ts=1e6,HZ=120;const fr=()=>{ts+=1000/HZ;frame(ts)};
  const lg=()=>P.psm&&P.psm.lg?P.psm.lg.d.slice():null,an=()=>P.psm&&P.psm.an?P.psm.an.d[0]:null;
  const start=w=>{LGA=0;localStorage.clear();   /* LGA=0: sections 1-3 test the smoothing alone; section 4 turns the ledge moves on */
-  readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6])SAVE.wf[q]=1;SAVE.she='thr';SAVE.shs={thr:3};readRun(1);save();startPlay();cut=null;
+  readSave(1);cleanSave();window.__srOn=1;for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.she='thr';SAVE.shs={thr:3};readRun(1);save();startPlay();cut=null;
   setupStage(3,{s:3,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];PL=[];fade=0;P.x=300;P.y=G;P.on=true;   /* PL=[]: flat ground, so both walks go the same way (the ledges are new each time) */
   P.vy=0;gs.ev=null;for(const k in K)K[k]=0;if(w!==undefined){P.w=w;stats();P.hp=P.mh;P.st=P.ms}
   T=100;ts=1e6;last=ts;delete P.psm};   /* the same clock in every walk (the weapon at rest sways with T; ts and last: every frame's step is the same to the last digit), and no blend left from the walk before */
@@ -60,9 +60,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   full();act('w',.1,'j');run(.15);act('w',.08,'flip');run(1);   /* a double jump: the somersault */
   full();act('c',.05,'c1');run(.5);cur='';press('d');run(.2);full();act('c',.05,'c2');run(.4);rel('d');run(.4);   /* dashes */
   for(const k in K)K[k]=0;PSM=1;return rows};
- const MOV={},WN=['sword','spear','axe','bow','daggers','rapier','trident'],seen=new Set(),seenOff=new Set(),W={};let pathBad=null,actBad=null,pzBad=null,afterBad=null,stride=0,nAct=0,nPz=0,nAfter=0;
+ const MOV={},WN=['sword','spear','axe','bow','daggers','rapier','trident','storm'],seen=new Set(),seenOff=new Set(),W={};let pathBad=null,actBad=null,pzBad=null,afterBad=null,stride=0,nAct=0,nPz=0,nAfter=0;
  const BW=PSMT+1.5/60;   /* a blend lasts PSMT on its clock (PSC, which stands still in a hit-stop), plus the frame it starts on */
- for(let w=0;w<7;w++){const a=walkW(0,w),b=walkW(1,w),d={onLg:0,offLg:0,onAn:0,offAn:0,at:''};
+ for(let w=0;w<8;w++){const a=walkW(0,w),b=walkW(1,w),d={onLg:0,offLg:0,onAn:0,offAn:0,at:''};
   a.forEach(r=>seenOff.add(r.lm));b.forEach(r=>seen.add(r.lm));
   let lc=-1e9,lf=null,lt=null,ldh=-1e9,pv=null,qv=null;   /* lc: the blend clock at the last change of state, lf and lt: the frames either side of it; ldh: the clock at the last frame of a dash; pv, qv: the last frames drawn */
   for(let i=0;i<b.length;i++){const o=a[i],n=b[i];
@@ -75,7 +75,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    if(p&&p.am==='pz'&&n.am!=='pz'&&!pzBad&&Math.abs(o.an-n.an)>1e-9)pzBad={w:WN[w],i,what:'weapon out',off:o,on:n};
    if(n.lm==='dh'&&dmax(n.lg,[-.75,.35,.7,.5])<1e-9)stride++;
    if(p&&(n.lm!==p.lm||n.am!==p.am)){lc=n.c;lf=p;lt=n}if(n.lm==='dh')ldh=n.c;
-   const inB=n.c-lc<BW;
+   const inB=n.c-lc<(w===7?SRBT+1.5/60:BW);   /* Storm's Rage goes back to rest over SRBT: its rest is far from where its attacks end */
    /* how fast the pose moves at a change of state and through its blend, between two frames in a row (not into or out of a pose made by
       hand; the weapon not into an attack) */
    if(p&&p.i===n.i-1&&inB){const lgOk=lt.lm!=='pz'&&lf.lm!=='pz',anOk=rest(lt.am)&&lf.am!=='pz';
@@ -188,7 +188,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   const fi=on.findIndex(r=>r.cur==='c'&&r.lm==='to'),li=on.findIndex(r=>r.cur==='a'&&r.lm==='ls'),dTo=fi>0?on[fi].du-on[fi-1].du:-1,dLs=li>0?on[li].du-on[li-1].du:-1;
   rec('a push-off raises 5 puffs of dust and a soft landing 4; with LGA=0 none',dTo===5&&dLs===4&&off.every(r=>!r.du),{dTo,dLs,offDust:off.some(r=>r.du)})}
  {const W={};let path=null,exact=null,anBad=null,lgOff=null,nEx=0,spd=0,spdAt='',seen=new Set();
-  const miss=[];for(let w=0;w<7;w++){const a=walkL(0,w,60,1),b=walkL(1,w,60,1),R=cmpL(a,b,60);W[WN[w]]={spd:R.spd,at:R.spdAt,vis:R.vis};R.seen.forEach(m=>seen.add(m));nEx+=R.nEx;LM.forEach(m=>{if(!R.seen.includes(m))miss.push(WN[w]+':'+m)});
+  const miss=[];for(let w=0;w<8;w++){const a=walkL(0,w,60,1),b=walkL(1,w,60,1),R=cmpL(a,b,60);W[WN[w]]={spd:R.spd,at:R.spdAt,vis:R.vis};R.seen.forEach(m=>seen.add(m));nEx+=R.nEx;LM.forEach(m=>{if(!R.seen.includes(m))miss.push(WN[w]+':'+m)});
    {const AIR=['plunge','smash','skyshot'],seg=lb=>b.filter(r=>r.cur===lb),any=(lb,f)=>seg(lb).some(f),lmAt=(lb,m)=>seg(lb).findIndex(r=>r.lm===m);   /* each weapon really made each part of its walk */
     const did={a:any('a',r=>r.lm==='ls')&&any('a',r=>r.lm==='wo'),b:any('b',r=>r.lm==='dp'),c:any('c',r=>r.lm==='to')&&any('c',r=>r.fl&32),d:any('d',r=>r.lm==='to')&&any('d',r=>r.act==='L'),
      e:any('e',r=>r.lm==='to')&&any('e',r=>r.fl&32),f:any('f',r=>r.act==='L')&&any('f',r=>!(r.fl&64)),g:any('g',r=>r.fl&2)&&any('g',r=>!(r.fl&64)),h:any('h',r=>r.lm==='dp')&&any('h',r=>AIR.includes(r.sk0)),

@@ -1,4 +1,4 @@
-/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables as a copy of the axe, behind SR_ON.
+/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its moves still the axe's).
    Off, as players have it: never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
    in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): a placeholder
    card that names nothing until it is owned (the real black card comes with its unlock); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
