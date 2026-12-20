@@ -5920,8 +5920,8 @@ function tree(x,s,r){
    between the trees, bushes and rocks (mdProps: flowers, fences, stumps, logs, mushrooms, pinwheels, banners, haystacks, pumpkins, leaf piles,
    crystals, graves, lamps, bare trees, reeds, snow drifts, snowmen). Each has its own seed, so the trees, bushes and rocks stay exactly where
    and as they were (mdSpots replays their seed only to find the gaps). The theme comes from th (the title's TTH is a copy of dusk), never from
-   CUR. Nothing here looks like a ledge, a chest, a pickup, a foe or a warning; flooded islands keep their sea look and climbs their rock
-   face, which covers the strip (no props on either) */
+   CUR. Nothing here looks like a ledge, a chest, a pickup, a foe or a warning, and no prop stands taller than MDH, so none seems to stand on
+   a low ledge; flooded islands keep their sea look and climbs their rock face, which covers the strip (no props on either) */
 const MDP={meadow:[['fl',34],['fence',18],['mush',12],['stump',10],['rocks',14],['fl2',12]],
  highsky:[['wind',26],['banner',18],['fl',24],['rocks',16],['fence',16]],
  sunset:[['hay',30],['fl',22],['fence',20],['stump',10],['rocks',18]],
@@ -5932,6 +5932,9 @@ const MDP={meadow:[['fl',34],['fence',18],['mush',12],['stump',10],['rocks',14],
  night:[['lamp',24],['gmush',26],['fence',14],['stump',14],['rocks',10],['grave',12]]},
  MDF={meadow:['#ff6a8a','#ffd24a','#ffffff','#b48cff'],highsky:['#ffffff','#8ac8ff','#ffd24a'],sunset:['#ff8a3a','#ffd24a','#e8404a'],autumn:['#ffd24a'],
  dusk:['#8ae8d0','#ff9ac8'],storm:['#d8d8f0'],snow:['#ffffff'],night:['#d8f0ff','#8ae8d0']};
+/* the tallest a prop may stand, in px above the ground: the lowest ledges' tops are 80 px up (y 290), so a taller prop behind one showed its
+   top on the ledge, like a lantern or a flag standing there. Bare trees may be taller: they are trees, like the old ones behind the ledges */
+const MDH=72;
 function mdTh(){for(const k of FREE_TH)if(TH[k]&&th.sky===TH[k].sky)return k;return ''}
 function mdOn(){return !!mdTh()&&!wtSand()&&!ckIsle()}   /* a climb's rock face covers the strip */
 /* where buildDecor put its trees, bushes and rocks: the same seed and the same draws, so the props go in the gaps between them */
@@ -5979,7 +5982,7 @@ function mdMush(x,s,r,glow){const n=2+Math.floor(r()*2);
   g.fillStyle=cap;g.beginPath();g.moveTo(mx-cw,-h+1);g.quadraticCurveTo(mx-cw,-h-cw*1.1,mx,-h-cw*1.1);g.quadraticCurveTo(mx+cw,-h-cw*1.1,mx+cw,-h+1);g.closePath();g.fill();
   g.fillStyle=glow?'#c8fff4':'#ffffff';circ(mx-cw*.4,-h-cw*.5,1.1*s);g.fill();circ(mx+cw*.35,-h-cw*.7,.9*s);g.fill();
   if(glow)halo(mx,-h-cw*.4,cw*3,'#5fe8d0',.45)}}
-function mdLamp(x,s){const h=62*s,d=mix(th.trunk,'#000000',.3);
+function mdLamp(x,s){const h=Math.min(62*s,MDH-15*s),d=mix(th.trunk,'#000000',.3);
  g.fillStyle=d;g.fillRect(x-1.6*s,-h,3.2*s,h+2);g.fillRect(x-4*s,-3*s,8*s,5*s);g.fillRect(x-5*s,-h-1.5*s,10*s,2*s);
  g.fillStyle='#ffd27a';g.fillRect(x-3.4*s,-h-10*s,6.8*s,8.5*s);g.fillStyle=d;g.fillRect(x-.6*s,-h-10*s,1.2*s,8.5*s);
  g.beginPath();g.moveTo(x-5*s,-h-10*s);g.lineTo(x,-h-15*s);g.lineTo(x+5*s,-h-10*s);g.closePath();g.fill();halo(x,-h-6*s,30*s,'#ffc060',.6)}
@@ -6019,16 +6022,16 @@ function mdRocks(x,s,r,snow){const c=mix(th.dirt[0],'#888888',.5),n=2+Math.floor
   g.fillStyle='rgba(255,255,255,.18)';g.beginPath();g.moveTo(rx-w*.7,-h*.7);g.lineTo(rx-w*.1,-h);g.lineTo(rx-w*.2,-h*.45);g.closePath();g.fill();
   g.fillStyle='rgba(0,0,0,.16)';g.beginPath();g.moveTo(rx-w*.1,-h);g.lineTo(rx+w*.75,-h*.6);g.lineTo(rx+w,2);g.lineTo(rx+w*.1,2);g.closePath();g.fill();
   if(snow){g.fillStyle='#f6fbff';g.beginPath();g.moveTo(rx-w*.75,-h*.62);g.lineTo(rx-w*.1,-h-1.2);g.lineTo(rx+w*.78,-h*.55);g.quadraticCurveTo(rx+w*.2,-h*.66,rx-w*.75,-h*.62);g.fill()}}}
-function mdWind(x,s,r){const h=(46+r()*14)*s,R=11*s,a0=r()*PI,cols=['#ff6a6a','#ffd24a','#6ab8ff','#7ad87a'];g.fillStyle=th.trunk;g.fillRect(x-1.4*s,-h,2.8*s,h+2);
+function mdWind(x,s,r){const u=r(),R=11*s,h=Math.min((46+u*14)*s,(MDH-R)*(.8+u*.2)),a0=r()*PI,cols=['#ff6a6a','#ffd24a','#6ab8ff','#7ad87a'];g.fillStyle=th.trunk;g.fillRect(x-1.4*s,-h,2.8*s,h+2);
  for(let k=0;k<4;k++){const a=a0+k*PI/2;g.fillStyle=cols[k];g.beginPath();g.moveTo(x,-h);g.lineTo(x+Math.cos(a)*R,-h+Math.sin(a)*R);g.lineTo(x+Math.cos(a+.9)*R*.7,-h+Math.sin(a+.9)*R*.7);g.closePath();g.fill()}
  g.fillStyle='#caa24a';circ(x,-h,1.8*s);g.fill()}
-function mdBanner(x,s,r){const h=(58+r()*12)*s,c=['#e84a5a','#4a8ae8','#f0c040'][Math.floor(r()*3)],L=22*s,ph=r()*6;
+function mdBanner(x,s,r){const u=r(),h=Math.min((58+u*12)*s,(MDH-3.5*s)*(.86+u*.14)),c=['#e84a5a','#4a8ae8','#f0c040'][Math.floor(r()*3)],L=22*s,ph=r()*6;
  g.fillStyle=th.trunk;g.fillRect(x-1.3*s,-h,2.6*s,h+2);g.fillStyle='#caa24a';circ(x,-h-1.5*s,2*s);g.fill();
  g.fillStyle=c;g.beginPath();g.moveTo(x+1,-h+1);for(let i=1;i<=6;i++){const u=i/6;g.lineTo(x+1+u*L,-h+1+Math.sin(u*5+ph)*2.2*s+u*3*s)}
  for(let i=6;i>=0;i--){const u=i/6;g.lineTo(x+1+u*L,-h+9*s-u*3*s+Math.sin(u*5+ph)*2.2*s)}g.closePath();g.fill()}
 function mdDrift(x,w,s){g.fillStyle='#f4f9ff';g.beginPath();g.moveTo(x-w/2,2);g.quadraticCurveTo(x-w*.2,-18*s,x+w*.05,-15*s);g.quadraticCurveTo(x+w*.3,-12*s,x+w/2,2);g.closePath();g.fill();
  g.fillStyle='#d4e4f4';g.beginPath();g.moveTo(x,2);g.quadraticCurveTo(x+w*.25,-9*s,x+w/2,2);g.closePath();g.fill()}
-function mdSnowman(x,s){g.fillStyle='#f6fbff';circ(x,-11*s,11*s);g.fill();circ(x,-28*s,8*s);g.fill();circ(x,-41*s,6*s);g.fill();
+function mdSnowman(x,s){s=Math.min(s,MDH/55);g.fillStyle='#f6fbff';circ(x,-11*s,11*s);g.fill();circ(x,-28*s,8*s);g.fill();circ(x,-41*s,6*s);g.fill();
  g.fillStyle='#cfe0f0';g.beginPath();el(x+4*s,-9*s,6*s,8*s);g.fill();g.fillStyle='#2a2a34';circ(x-2*s,-42.5*s,.9*s);g.fill();circ(x+2*s,-42.5*s,.9*s);g.fill();circ(x,-30*s,1*s);g.fill();circ(x,-25*s,1*s);g.fill();
  g.fillStyle='#ff8a2a';g.beginPath();g.moveTo(x,-41*s);g.lineTo(x+6*s,-40*s);g.lineTo(x,-39.4*s);g.closePath();g.fill();g.fillStyle='#c8143a';g.fillRect(x-6*s,-36*s,12*s,2.6*s);g.fillRect(x+2*s,-35*s,2.6*s,7*s);
  g.strokeStyle=th.trunk;g.lineWidth=1.4;g.beginPath();g.moveTo(x-7*s,-30*s);g.lineTo(x-16*s,-37*s);g.moveTo(x-13*s,-34.5*s);g.lineTo(x-15*s,-39*s);g.moveTo(x+7*s,-30*s);g.lineTo(x+15*s,-36*s);g.stroke();
