@@ -16,16 +16,27 @@ try{
  const hang=(x,h)=>{P.x=x;P.y=G-h;P.on=false;P.vy=0;c().face=1;c().go=1;c().fy=P.y;P.st=P.ms;P.hp=P.mh;P.hurt=0;c().hp=P.hp;run(2*DT)};
  const rock=()=>c().rk.find(r=>!r.gone);
 
- /* a rock from above: warning first, then it falls */
- stage(6,0);hang(400,300);c().rt=0;run(2*DT);c().rt=1e9;let r=rock();
- rec('a rockfall starts as a warning above the hero, out of reach',!!r&&r.s==='warn'&&near(r.t,.9,.03)&&r.y<P.y-300&&Math.abs(r.x-P.x)<=111,r);
+ /* a rock from above: warning first, then it falls. The owner: "why does rocks fall from above the moutain. can you fix that so that the rocks only
+    spawn on the moutain": it comes loose from the rock face in view (under the top of the view the camera heads for, and under the face's top),
+    and wobbles longer than 0.9 s when it has a shorter way to fall than from 330 px over the hero, where it started before, out of view */
+ stage(6,0);hang(400,300);c().rt=0;run(2*DT);c().rt=1e9;let r=rock();const lv0=c().lv,vt=Math.min(0,P.y-270),t0=r?r.t:0;
+ rec('a rockfall starts as a warning on the rock face in view, above the hero and out of reach, and it wobbles at least 0.9 s',!!r&&r.s==='warn'&&!r.sky&&r.t>=.899&&r.y>=vt+r.r&&r.y>=ckRim(r.x)+r.r&&r.y<=P.y-150&&Math.abs(r.x-P.x)<=111,Object.assign({vt,rim:ckRim(r?r.x:0),py:P.y},r));
  r.x=P.x;const hp0=P.hp;let tw=run(3,()=>r.s!=='warn');
- rec('the warning lasts 0.9 s and nothing can hurt during it',near(tw,.9,.04)&&P.hp===hp0,{tw});
+ rec('the warning lasts its time and nothing can hurt during it',near(tw,t0,.04)&&P.hp===hp0,{tw,t0});
  let tf=run(4,()=>!!r.gone||P.hp<hp0);run(2*DT);
  rec('a hero who stays in the lane is hit, loses health and is knocked off the rock',P.hp<hp0&&!c().face&&c().kt>0&&r.gone,{hp:P.hp,face:c().face,kt:c().kt});
  out.data.rockTimes={warn:tw,fall:tf};rec('from the first warning to the hit there are more than 1.6 s',tw+tf>1.6,{tw,tf});
+ {const was=CKWARN+ckFall(270-r.r,lerp(240,360,lv0));rec('the warning and the fall take what they took when the rock started 330 px over the hero',tw+tf>=was-.05,{tw,tf,was})}
  press('w');let got=0;run(1.5,()=>{if(c().face)got=1;return P.on||!!got});rel('w');
  rec('knocked off, the hero catches the rock again by holding W',got===1,{y:P.y,st:P.st});
+ /* only from the mountain: right under the summit a rock comes loose from the face's top, not out of the sky over it; with less than 150 px of the
+    face left over the hero none comes. Loose rocks sit under the face's top too, also beside the summit where the top drops away */
+ {stage(6,0);const tp=gs.top,ry=ckRim(tp.x);hang(tp.x,G-(ry+230));c().rt=0;run(2*DT);c().rt=1e9;const q=rock();
+  rec('230 px under the summit a rock comes loose from the top of the face itself',!!q&&q.y>=ckRim(q.x)+q.r&&q.y<P.y-150,q?{y:q.y,rim:ckRim(q.x),r:q.r,py:P.y}:{none:1});
+  stage(6,0);hang(tp.x,G-(ry+120));c().rt=0;run(2*DT);c().rt=1e9;rec('120 px under the summit no rock comes (none out of the sky)',!rock(),rock()||{})}
+ {let n=0;const bad=[];for(const s of [5,6,10,14,21])for(let k=0;k<12;k++){fresh(0);keys();setupStage(s,def(s));cut=null;
+   for(const q of gs.ck.rk){n++;if(q.y<ckRim(q.x)+q.r)bad.push({s,x:Math.round(q.x),y:Math.round(q.y),rim:Math.round(ckRim(q.x))})}}
+  rec('every loose rock sits under the top of the face (5 climbs, 12 times each)',n>0&&!bad.length,{n,bad:bad.slice(0,6),nb:bad.length})}
  /* dodging along the rock, even against a gust */
  const dodge=(gust)=>{stage(21,3);hang(400,300);c().rt=0;run(2*DT);c().rt=1e9;const r=rock();r.x=P.x;if(gust)c().wx={k:'gust',ph:'on',t:99,dir:-1,n:0};const h=P.hp;press('d');run(4,()=>!!r.gone);rel('d');return{hit:P.hp<h,face:c().face,x:P.x}};
  const d0=dodge(0),d1=dodge(1);rec('moving sideways gets the hero out of the lane of the fastest rock (isle 22, God)',!d0.hit&&d0.face===1,d0);

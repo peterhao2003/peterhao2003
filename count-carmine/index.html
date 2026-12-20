@@ -9773,6 +9773,19 @@ const CKDR=.05,CKCATCH=.15,CKF0=120,CKFD=1/1000,CKH=.6,CKHITST=.2,CKWARN=.9,CKWE
    CKHAND under it, so the hands are on the rim; under the summit ledge, reaching it with the climb key held is the pull-up onto the summit */
 const CKHAND=70,CKSH=14,CKSL=.06;
 function ckRim(x){const t=gs.top,c=gs.ck;if(!t||!c)return -1e9;const a=2*t.x-t.x1-6,b=t.x1+6,d=x<a?a-x:x>b?x-b:0;if(!d)return c.top;const u=Math.min(d/30,1);return c.top+CKSH*u*u*(3-2*u)+CKSL*d}
+/* where a falling rock starts, and how long it wobbles first. The owner: "why does rocks fall from above the moutain. can you fix that so that the
+   rocks only spawn on the moutain". A rock now comes loose from the rock face itself: in view, near the top of the screen, and never above the face's
+   top (ckRim), so none comes out of the sky (before, one started 330 px over the hero, out of view and up to 120 px over the summit). It falls a
+   shorter way than from there, so it wobbles longer: the warning and the fall together take what they took from 330 px at the same level (ckFall),
+   and the warning is never under CKWARN. Right under the summit, with less than CKRKD of the face left over the hero, no rock comes. Loose rocks
+   (perch) stay under the top too: beside the summit the top drops away, below the ledges just under it */
+const CKRK=6,CKRKD=150;
+/* seconds a falling rock takes for d px: it starts at 70 px/s and speeds up at 800 px/s² up to vm, as ckGoal moves it */
+function ckFall(d,vm){d=Math.max(0,d);const t1=(vm-70)/800,d1=70*t1+400*t1*t1;return d<=d1?(-70+Math.sqrt(4900+1600*d))/800:t1+(d-d1)/vm}
+/* a rock of radius r over x, for the fall speed vm: {y, t: its warning} or null. It hits once its middle is 60+r over the hero's feet.
+   In view: 30 px under the top of the view the camera is heading for (frame() eases camY to it), which also allows for the camera lagging a little */
+function ckRockAt(x,r,vm){const vt=CUR.tall?Math.min(0,P.y-270):0,y=Math.max(ckRim(x)+r+CKRK,vt+r+30,P.y-330),d=P.y-y;if(d<CKRKD)return null;
+ return{y,t:CKWARN+Math.max(0,ckFall(270-r,vm)-ckFall(d-60-r,vm))}}
 const CKWX={meadow:['gust','rain'],highsky:['gust'],snow:['ice','gust'],storm:['rain','gust'],night:['rain','gust']};
 const CKWXT={gust:'A gust is coming! It pushes you along the rock',rain:'Rain is coming! Wet holds drain your stamina faster',ice:'An icy squall is coming! Frozen holds drain your stamina much faster'};
 /* how hard this climb is, 0..1: the island number, the difficulty and the Peril tier */
@@ -9792,7 +9805,7 @@ function ckSpawn(){const c=gs.ck,n=PL.length-1;let k=0;c.rk=[];c.rt=3;c.wx={k:''
   o.ckI=i;elite(o,eliteChance());enemies.push(o)});   /* a foe killed in an earlier attempt comes back without loot or skill points (boss, child: as a split foe's children) */
  /* loose rocks sit on the rock face between the ledges, never right over the start */
  const lv=c.lv,m=2+Math.round(lv*4);
- for(let i=0;i<m;i++){const p=PL[1+(i%(n-1))],x=clamp(p.x+p.w/2+(i%2?1:-1)*(90+rnd()*120),50,WW-50);c.rk.push({x,y:p.y-30-rnd()*50,vx:0,vy:0,r:13+rnd()*5,s:'perch',t:0,a:rnd()*6,sd:rnd()*99})}
+ for(let i=0;i<m;i++){const p=PL[1+(i%(n-1))],x=clamp(p.x+p.w/2+(i%2?1:-1)*(90+rnd()*120),50,WW-50);const rr=13+rnd()*5;c.rk.push({x,y:Math.max(ckRim(x)+rr+CKRK,p.y-30-rnd()*50),vx:0,vy:0,r:rr,s:'perch',t:0,a:rnd()*6,sd:rnd()*99})}
 }
 function ckSetup(){
  const lv=ckLv(CUR.s),tp=PL[PL.length-1];
@@ -9887,9 +9900,9 @@ function ckGoal(dt){
  for(const o of enemies)if(o.ckP&&!o.dead){const p=o.ckP;if(o.on||Math.abs(o.y-p.y)<4)o.x=clamp(o.x,p.x+12,p.x+p.w-12);if(o.s==='idle'&&Math.abs(o.y-P.y)>260&&o.tm<.6)o.tm=.6}
  /* rocks */
  const act=P.act&&P.did&&P.e<WP[P.w][P.act].h+.12;if(act)ckSwat(P.x+P.f*30,P.y-36,46,P.f);
- if(up){c.rt-=dt;if(c.rt<=0){c.rt=lerp(4.4,2,lv)*(.8+rnd()*.4);const x=clamp(rnd()<.55?P.x:P.x+(rnd()-.5)*220,40,WW-40);
-   if(c.rk.filter(r=>!r.gone&&(r.s==='warn'||r.s==='fall')&&Math.abs(r.x-x)<130).length===0&&c.rk.filter(r=>!r.gone&&r.s==='fall'||r.s==='warn').length<(lv>.5?2:1)){
-    c.rk.push({x,y:Math.max(c.top-120,P.y-330),vx:0,vy:0,r:13+rnd()*5,s:'warn',t:CKWARN,a:rnd()*6,sd:rnd()*99,sky:1});sfx('ck_rock_warn',{x})}}}
+ if(up){c.rt-=dt;if(c.rt<=0){c.rt=lerp(4.4,2,lv)*(.8+rnd()*.4);const x=clamp(rnd()<.55?P.x:P.x+(rnd()-.5)*220,40,WW-40),rr=13+rnd()*5,at=ckRockAt(x,rr,lerp(240,360,lv));
+   if(at&&c.rk.filter(r=>!r.gone&&(r.s==='warn'||r.s==='fall')&&Math.abs(r.x-x)<130).length===0&&c.rk.filter(r=>!r.gone&&r.s==='fall'||r.s==='warn').length<(lv>.5?2:1)){
+    c.rk.push({x,y:at.y,vx:0,vy:0,r:rr,s:'warn',t:at.t,a:rnd()*6,sd:rnd()*99});sfx('ck_rock_warn',{x})}}}
  const vm=lerp(240,360,lv);
  for(const r of c.rk){if(r.gone)continue;
   if(r.s==='perch'){if(c.go&&Math.abs(P.x-r.x)<64&&P.y-60>r.y-10&&P.y-r.y<200){r.s='warn';r.t=CKWARN;sfx('ck_rock_loose',{x:r.x})}}
