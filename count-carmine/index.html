@@ -13350,7 +13350,7 @@ function render(){
    +slot('Race',icon('race',SAVE.race),RC[SAVE.race].n);
   const none='<p class="none">None yet. Look in chests, and beat mini bosses for more.</p>';
   let h='<h3>Weapons <span class="nt">'+nF+' of '+wpN()+' owned, you carry '+cw.length+' of 2</span></h3><p class="info">Iron: '+SAVE.mat.iron+' · Wood: '+SAVE.mat.wood+'. Knights drop iron and goblins drop wood. New weapons are made at a forge and kept for good: many islands have one, and so does every rest stop. A forge can also enhance a carried weapon for the rest of the run.</p><div class="cards">'+WP.map((w,i)=>{
-   /* Storm's Rage: nothing while it is switched off; a black card that tells nothing until it is yours */
+   /* Storm's Rage: nothing while it is switched off; until it is yours, a placeholder card that tells nothing (the real black card comes with its unlock) */
    if(i===7&&!forged(7))return srLive()?card('','Weapon · ???','???','Obtain: unknown','','lk srk'):'';
    if(!forged(i))return card(icon('weapon',i),i===5?'Weapon · dropped by Count Carmine on Hard or God':oqvWon(i)?'Weapon · won in the ocean quest on Hard or God':'Weapon · not forged yet',w.n,hdD('w',i,w.info+(i===5||oqvWon(i)?'':' Forging it takes '+costText(i)+'.')),'','lk');
    const en=(P.en&&P.en[i])|0;
@@ -13576,13 +13576,13 @@ function adDo(c,k){
   return t==='rc'?nm+' is your race now.':nm+(u?(t==='wp'?' put away.':' taken off.'):t==='wp'||t==='sh'?' carried.':t==='ar'?' worn.':' in use.')}
  /* the old give buttons and "Unlock everything": unlocks go through mergeSave, the same road a save code takes, which only ever adds and leaves the loadout alone */
  let b=null,msg='';
- if(c==='all'){b={perks:Object.keys(PK),relics:Object.keys(RL),ar:{},shs:{},wf:{}};Object.keys(AR).forEach(q=>{b.ar[q]=1});Object.keys(SH).forEach(q=>{b.shs[q]=1});WP.forEach((_,w)=>{if(w)b.wf[w]=1});msg='Every weapon, shield, armor piece, perk and relic is owned now.'}
+ if(c==='all'){b={perks:Object.keys(PK),relics:Object.keys(RL),ar:{},shs:{},wf:{}};Object.keys(AR).forEach(q=>{b.ar[q]=1});Object.keys(SH).forEach(q=>{b.shs[q]=1});WP.forEach((_,w)=>{if(w&&(w!==7||srLive()))b.wf[w]=1});msg='Every weapon, shield, armor piece, perk and relic is owned now.'}
  else if(c==='max'){b={pl:{},shs:{},al:{}};SAVE.perks.forEach(q=>{b.pl[q]=5});Object.keys(SH).forEach(q=>{if(SAVE.shs[q]>0)b.shs[q]=5});Object.keys(AR).forEach(q=>{if(SAVE.ar[q])b.al[q]=ARUP});msg='Every owned perk and shield is at level 5, every owned armor piece at level '+ARUP+'.'}
  else if(c==='pk'&&admHas(PK,k))b={perks:[k]};
  else if(c==='rl'&&admHas(RL,k))b={relics:[k]};
  else if(c==='ar'&&admHas(AR,k))b={ar:{[k]:1}};
  else if(c==='sh'&&admHas(SH,k))b={shs:{[k]:1}};
- else if(c==='wp'&&/^[1-9]\d?$/.test(k)&&+k<WP.length)b={wf:{[k]:1}};
+ else if(c==='wp'&&/^[1-9]\d?$/.test(k)&&+k<WP.length&&(+k!==7||srLive()))b={wf:{[k]:1}};
  else if(c==='rc'&&(k==='all'||(k!=='human'&&admHas(RC,k)))){b={races:k==='all'?Object.keys(RC):[k]};if(k==='all')msg='Every race is unlocked.'}
  if(!b)return'';
  /* like a shield found in a chest, a first shield is put on at once: loading the save would do the same */
@@ -14274,7 +14274,7 @@ function step(dt){
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}
- {const cw=carried();for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9][P.w]||1});stats()}}
+ {const cw=carried();for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}
  upP(dt);shSpStep(dt);platStep(dt);matStep(dt);
  enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
