@@ -28,7 +28,8 @@ function bodyBox(s){const {cv,x0,y0}=bodyPaint(s),b=opq(cv);return {n:b.n,x0:x0+
 /* mini boss tp on its own island at ox, the hero at hx with Storm's Rage */
 function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;SAVE.wf[7]=1;save();startPlay();cut=null;keys();
  const s=+Object.keys(MINI).find(k=>MINI[k]===tp);setupStage(s);cut=null;gs.ev=null;const o=enemies.find(e=>e.mini);
- o.x=ox;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<ox?1:-1;P.w=7;stats();P.srX=null;P.srGs=gs;return o}
+ o.x=ox;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<ox?1:-1;P.w=7;stats();P.srX=null;P.srGs=gs;
+ T=0;return o}   /* the clock fixed: its picture at the kill keeps the idle pose of that moment (the golem's lying height moved with it, 82% to 92% of standing) */
 const headAt=()=>{if(!PZ)return null;const h=faHand(PZ);return [h.x+h.dx*BL,h.y+h.dy*BL]};
 /* the killing blow with scenes on, the scene run to its end; w(t,s) every tick while it runs; then its remains (world box) */
 /* how high picture cv's opaque pixels sit on average above its row y, in rows */

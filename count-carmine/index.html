@@ -9711,9 +9711,9 @@ function srCntFin(c){
  const xf=X-hs*8*ps,fb=hs>0?12:WW-12,av=Math.abs(xf-fb),sh=clamp(L+54-av,0,40),xb=xf+hs*sh,r1=-Math.min(1.45,Math.asin(clamp((av+sh-4)/L,0,1)));
    /* xf: his back heel (the body turns about it); fb: the hall's end behind him; sh: how far the headless body staggers toward the hero so that it and
    the head can lie behind, the head's middle 36 px from the wall (at most 40); xb: that heel then; r1: how far it turns (less against a wall: it leans there) */
- const N=[X+hs*ps,c.py+ty+CY*ps],xE=cx(X+hs*(c.hw+60+sh)),hx1=clamp(xb-hs*(L+30),36,WW-36),hx0=clamp(hx1+hs*30,36,WW-36),d=-hs,rx=cx(xE+hs*46);
+ const N=[X+hs*ps,c.py+ty+CY*ps],xE=cx(X+hs*(c.hw+60+sh)),hx1=clamp(xb-hs*(L+30),36,WW-36),hx0=clamp(hx1+hs*30,36,WW-36),d=-hs,rb=cx(xE+hs*46),rx=Math.abs(rb-xE)>=30?rb:clamp(hx1-hs*36,30,WW-30),rsg=rx>N[0]?-1:1;
    /* N: his neck at the blow; xE: where the hero lands; hx1: where his head comes to rest; hx0: where it lands (rolling the last 30 px, turning d);
-   rx: where his rapier sticks, behind the hero */
+   rx: where his rapier sticks, behind the hero (with a wall there, past his head); rsg: its spin, tumbling forward */
  const LA={air:1,lean:.25,legs:[-1.1,1.3,.6,1.1]},LS=[-.15,.15,.2,.1],LD=[-.8,.55,.85,.7],FL=[xE+fh*(BL+10),Yb-28];   /* FL: where the middle of the axe head rests, its edge on the floor */
  const spot=()=>{const k=PZ;let x=X+hs*(BL+14),y=N[1]+40;
   try{for(let i=0;i<4;i++){scHero(x,y,Object.assign({f:fh},LA));faAim(PZ,N);const h=faHand(PZ),dd=Math.hypot(N[0]-h.x,N[1]-h.y);x=cx(x-hs*(dd-BL)*Math.max(.3,Math.abs(h.dx)));y+=N[1]-h.y}
@@ -9772,7 +9772,7 @@ function srCntFin(c){
   tick(dt){upd(SCN.t);updH(SCN.t);scTick(c,dt)},
   bk(){const t=SCN.t;if(!pcs)faPic(c,q);else{bodyAt(q,1);headAt(1);if(t<TB+.3){const s=stump();halo(s[0],s[1],22,C[0],.8*(1-clamp((t-TB)/.3,0,1)))}}
    if(rt>=0){const t2=t-rt,u=clamp(t2/.62,0,1),h0=faPt(faM(c,{pf:hs,dy:ty}),[10,-18]),x=lerp(h0[0],rx,u),y=lerp(h0[1],Yb-52,u)-120*Math.sin(PI*u),qv=u<1?0:.08*Math.exp(-(t2-.62)*4)*Math.sin((t2-.62)*TAU*14);
-    faRap(x,y,PI/2+(1-u)*TAU*2*d+qv,1-clamp((t-(D-.6))/.35,0,1))}   /* his rapier spins over the hero and sticks in the floor; it fades before the end */
+    faRap(x,y,PI/2+(1-u)*TAU*2*rsg+qv,1-clamp((t-(D-.6))/.35,0,1))}   /* his rapier spins over the hero and sticks in the floor; it fades before the end */
    scGhosts(c,C[1])},
   fr(){scParts(c)}}}
 /* ===== FIN.gen, every weapon without its own finisher yet: one mighty last blow. A leap and an overhead strike (bow: one charged shot), the boss is
