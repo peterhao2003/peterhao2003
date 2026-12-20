@@ -4,8 +4,8 @@
    real keydown for a rebound key). Checks that it starts from the main menu's button, holds the sword whatever is carried, saves nothing (every
    key of the page's storage is the same after it, finished or skipped, even after a minute in it, when the autosave would have run), leaves a
    saved run to Continue, counts a step only for its own move and only once, never refuses a move (recharges and stamina), can be left at every
-   step and in the middle of a move (Enter, the camp key, the Skip button), names the player's keys (or the touch pad's buttons), and draws its
-   card in both HUD modes */
+   step and in the middle of a move (Enter, the camp key, the Skip button), names the player's keys (or the touch pad's buttons), draws its
+   card in both HUD modes, and starts by itself at a new save's first Begin, then goes on to the run (step 2) */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 const HUD0=sgGet('hud','simple');
@@ -128,6 +128,32 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* the control for check 6: the same minute on an island of a run (no foes, its goal check off) does write the changed save */
  startPlay();cut=null;arrived();enemies=[];const GS0=goalStep;goalStep=()=>{};const A23=snap();SAVE.mat.iron+=5;run(61);const c23=diffK(A23,snap());goalStep=GS0;SAVE.mat.iron-=5;
  rec('23 control: outside the tutorial the same minute does write it (the autosave)',c23.length>0,{c23});
+ toTitle();
+ /* ===== a new save's first Begin starts with the tutorial, then the first island ===== */
+ const newSave=()=>{localStorage.clear();readSave(1);cleanSave();readRun(1);delete slotOf(SLOT).ask;TS.tut=0;TS.tutOk=0;init();mode='title';TS.view='menu';TS.act='';TS.ask=0;TS.msg='';keys()};
+ const beginNew=()=>{titleAct({t:'new'});if(TS.view==='menu')titleAct({t:'new'})};   /* with a saved run, New run asks once more */
+ newSave();beginNew();const v1=TS.view;titleAct({t:'first-skip'});const v2=TS.view,tt=TS.tut;titleAct({dgo:1});const S24=snap();
+ rec('24 a new save\'s first Begin ("Protect this save?", then a difficulty) starts with the tutorial',v1==='first'&&v2==='diff'&&tt===SLOT&&!!TUT&&TUT.then===1&&mode==='play'&&CUR.goal==='tut'&&DIFF===1,{v1,v2,tt,tut:!!TUT,mode,DIFF});
+ run(2);const S24b=snap();press('enter');fr();rel('enter');
+ rec('25 skipped there, it goes on to the first island of the run, on the difficulty just chosen, and the tutorial wrote nothing',!TUT&&mode==='play'&&CUR.goal!=='tut'&&wv===1&&DIFF===1&&SAVE.dsel===1&&same(S24,S24b),{mode,goal:CUR.goal,wv,DIFF,changed:diffK(S24,S24b)});
+ toTitle();keys();beginNew();const v3=TS.view;titleAct({dgo:1});
+ rec('26 that save\'s next Begin goes straight to the difficulty, then the run',v3==='diff'&&!TUT&&mode==='play'&&CUR.goal!=='tut',{v3,tut:!!TUT,mode});
+ toTitle();
+ newSave();beginNew();titleAct({t:'first-skip'});titleAct({dgo:0});
+ for(let i=0;i<ORDER.length;i++){MV[ORDER[i]]();let t=0;while(TUT&&TUT.st===i&&t<3){fr();t+=1/60}waitFree()}
+ const F27=shot();fin();
+ rec('27 finished there: "Well done! Off to the first island.", then the run begins by itself',F27.includes('Well done! Off to the first island.')&&!TUT&&mode==='play'&&CUR.goal!=='tut'&&wv===1&&DIFF===0,{mode,goal:CUR.goal,said:F27.filter(t=>/Well done|STEP/.test(t))});
+ toTitle();
+ newSave();titleAct({t:'tut'});run(.2);tutLeave(1);beginNew();titleAct({t:'first-skip'});titleAct({dgo:1});
+ rec('28 opened from the menu\'s button first, the first Begin does not start it again',!TUT&&mode==='play'&&CUR.goal!=='tut',{tut:!!TUT,mode});
+ toTitle();
+ newSave();SAVE.mat.iron=3;save();delete slotOf(SLOT).ask;beginNew();const v29=TS.view;titleAct({t:'first-skip'});titleAct({dgo:1});
+ rec('29 an old save from before that panel (it has been saved) gets the panel, but not the tutorial',v29==='first'&&!TUT&&mode==='play'&&CUR.goal!=='tut',{v29,tut:!!TUT,mode});
+ toTitle();
+ newSave();beginNew();titleAct({t:'first-set',pw2:'test-only'});const v30=TS.view;titleAct({dgo:2});
+ rec('30 giving the save a password at that panel starts the tutorial too',v30==='diff'&&!!TUT&&TUT.then===1&&DIFF===2,{v30,tut:!!TUT,DIFF});
+ tutLeave(1);
+ rec('30b and leaving it goes on to the run',!TUT&&mode==='play'&&CUR.goal!=='tut'&&wv===1,{mode,goal:CUR.goal});
  toTitle();
  out.data.ms=Math.round(performance.now()-T00);
 

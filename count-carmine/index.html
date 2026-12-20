@@ -10911,7 +10911,8 @@ function totemClock(dt){
    A step counts when the game starts its move: tutDid is called where each move begins, never at the bare key, so a rebound key, a click or a
    tap counts the same, and a move the hero cannot make does not count. Stamina and health stay full and the moves' recharges empty, so no
    move is ever refused. A done step says "Great!" for TUTOK s, then the next begins. The skip key (Enter), the camp key or the Skip button
-   leaves at any time; after the last step it leaves by itself TUTEND s later. Leaving goes back to the main menu (tutLeave) */
+   leaves at any time; after the last step it leaves by itself TUTEND s later. Leaving goes back to the main menu (tutLeave), or, at a save's first
+   Begin (which starts with it: TS.tut), on to the first island */
 var TUT=null;   /* var, not let: the save functions read it, and some of them run while the page loads */
 const TUTOK=.9,TUTEND=2.8,TUTB={x:W-142,y:15,w:128,h:26};   /* TUTB: the Skip button, at the card's top right */
 /* m: the move tutDid hears (L and H the light and heavy swings, air the air attack, g the skill, gh the held skill). k: its key.
@@ -10929,7 +10930,7 @@ const TUTS=[
 function hudCw(){return TUT?[0]:carried()}
 /* the touch pad is on screen (the same test as its CSS): the words name its buttons, not keys. window.__tutPad sets it in tests */
 function tutPad(){if(window.__tutPad!==undefined)return!!window.__tutPad;try{return typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches}catch(e){return false}}
-/* then: 1 = a run starts when it ends (not used yet), 0 = back to the main menu */
+/* then: 1 = the first run starts when it ends (a save's first Begin: TS.tut), 0 = back to the main menu (the Tutorial button) */
 function startTut(then){TUT={st:0,ok:0,hd:0,end:0,then:then?1:0};init();mode='play';CKA=null;svAsk=0;P.w=0;stats();P.hp=P.mh;P.st=P.ms;
  setupStage(0,{s:0,kind:'normal',goal:'tut',th:'meadow',name:'Training Grounds',haz:'',tall:false,chest:false,forge:false})}
 /* setupStage ends here instead of the arrival walk (whose end saves the run) */
@@ -10947,7 +10948,7 @@ function tutGoal(dt){const u=TUT;if(!u)return;
 /* skip: left before the end (a click sounds). Every key still waiting is dropped, so an attack key pressed just before does not act on the main menu */
 function tutLeave(skip){const u=TUT;if(!u)return;TUT=null;for(const k in D)D[k]=0;if(skip)sfx('ui_click');
  if(u.then)return startPlay();
- init();mode='title';lastMode='title';preview();TS.view='menu';TS.act='';TS.msg='';TS.ask=0;TSIG='';sched()}
+ TS.tutOk=1;init();mode='title';lastMode='title';preview();TS.view='menu';TS.act='';TS.msg='';TS.ask=0;TSIG='';sched()}
 function tutTx(s){const pad=tutPad();return s.up&&!P.on?(pad?s.pu:sgTx(s.up)):(pad?s.pt:sgTx(s.tx))}
 const tutKl=a=>{const l=sgKey(a);return l.length>6?sgKey(a,null,true):l};
 /* a press on the Skip button (canvas coordinates, as sgMove counts them) */
@@ -10961,7 +10962,7 @@ function tutDraw(){const u=TUT;if(!u||mode!=='play')return;
  g.fillStyle='rgba(255,255,255,.1)';rr(b.x,b.y,b.w,b.h,8);g.fill();g.strokeStyle='rgba(255,210,74,.7)';g.lineWidth=1.2;g.stroke();
  g.textAlign='center';g.fillStyle='#ffffff';g.fillText(pad?'Skip tutorial':'Skip ('+tutKl('enter')+')',b.x+b.w/2,b.y+17,b.w-10);
  g.textAlign='left';g.font='700 20px '+FD;g.fillStyle=ok||fin?'#7dff9b':'#ffffff';
- g.fillText(fin?'Well done! You know every move.':ok?'Great!':tutTx(s),x0,66,W-x0-22);
+ g.fillText(fin?(u.then?'Well done! Off to the first island.':'Well done! You know every move.'):ok?'Great!':tutTx(s),x0,66,W-x0-22);
  for(let i=0;i<n;i++){const x=x0+8+i*24,y=94,d=fin||i<u.st||(i===u.st&&ok),c=!d&&i===u.st;
   g.beginPath();g.arc(x,y,7,0,TAU);g.fillStyle=d?'#3fbf6f':c?'rgba(255,210,74,.3)':'rgba(255,255,255,.12)';g.fill();
   if(c){g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke()}
@@ -14590,9 +14591,9 @@ function titleAct(d){
   else if(a==='how'){sfx('ui_click');TS.view='how';TS.ask=0}
   else if(a==='tut'){sfx('ui_start');TS.ask=0;startTut()}
   else if(a==='back'){sfx('ui_click');TS.view='menu';TS.act='';TS.ask=0}
-  else if(a==='first-set'){const p=val('t-pw2','pw2');if(!p){sfx('ui_deny');TS.msg='Type a password first, or begin without one.';TS.foc=1}else{sfx('ui_click');setPw(SLOT,'',p);askDiff()}}
-  else if(a==='first-skip'){sfx('ui_click');const m=slotOf(SLOT);m.ask=1;m.t=Date.now();saveSlots();askDiff()}}
- else if(d.dgo!==undefined){if(TS.view==='diff'&&!LOCKED){sfx('ui_pick');sfx('ui_start');const v=clamp(+d.dgo|0,0,DMAX);if(v!==SAVE.dsel){SAVE.dsel=v;DIFF=v;if(SAVE.t)save();else saveRaw()}TS.view='menu';startPlay()}}
+  else if(a==='first-set'){const p=val('t-pw2','pw2');if(!p){sfx('ui_deny');TS.msg='Type a password first, or begin without one.';TS.foc=1}else{sfx('ui_click');setPw(SLOT,'',p);TS.tut=SAVE.t?0:SLOT;askDiff()}}
+  else if(a==='first-skip'){sfx('ui_click');const m=slotOf(SLOT);m.ask=1;m.t=Date.now();saveSlots();TS.tut=SAVE.t?0:SLOT;askDiff()}}
+ else if(d.dgo!==undefined){if(TS.view==='diff'&&!LOCKED){sfx('ui_pick');sfx('ui_start');const v=clamp(+d.dgo|0,0,DMAX);if(v!==SAVE.dsel){SAVE.dsel=v;DIFF=v;if(SAVE.t)save();else saveRaw()}TS.view='menu';const tu=TS.tut&&TS.tut===SLOT&&!TS.tutOk;TS.tut=0;if(tu)startTut(1);else startPlay()}}   /* a new save's first Begin starts with the tutorial (TS.tut), unless it was played from the menu's button since the page opened (TS.tutOk) */
  else if(d.so!==undefined){const n=+d.so;if(slotLocked(n)){sfx('ui_click');TS.act='open';TS.n=n;TS.foc=1}else if(openSlot(n,'')){sfx('ui_pick');TS.view='menu';TS.act=''}else sfx('ui_deny')}
  else if(d.sr!==undefined){sfx('ui_click');TS.act='rename';TS.n=+d.sr;TS.foc=1}
  else if(d.sp!==undefined){sfx('ui_click');TS.act='pw';TS.n=+d.sp;TS.foc=1}
