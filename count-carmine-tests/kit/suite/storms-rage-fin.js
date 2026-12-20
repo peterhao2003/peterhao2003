@@ -4,7 +4,9 @@
    error, and its body is handed over lying on its back on the floor, away from the hero, inside the island; a bolt strikes the raised axe early on;
    the blade meets the middle of its chest at the blow, and stays there while the hero lands holding it, then it is out; the body lies still from before
    the scene's rest (body() then as at the end); near either wall it falls to the open side; the hero ends standing on the floor where the scene put
-   them; on a ledge it lies on the ledge (to the side with room); and the Count still has the fallback (FIN.gen, no body()) until step 5b. The crumble itself is mini-remains.js's (weapon 7 is in its list). */
+   them; on a ledge it lies on the ledge (to the side with room); killed in mid-leap, the blade meets its chest on the floor; killed from far off, the
+   kill's own tick draws the hero where they stood with the camera between them; a ledge too narrow plays out with no error; and the Count still has the
+   fallback (FIN.gen, no body()) until step 5b. The crumble itself is mini-remains.js's (weapon 7 is in its list). */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
@@ -44,14 +46,18 @@ try{
   rec('1. the '+tp+' killed with it: FIN[7] plays its full length with no error, and its body is handed over lying on its back on the floor, away from the hero (beyond it), inside the island',
    r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err===''&&lying(r)&&mid>r.ox&&r.x0>=0&&r.x1<=WW,r)});
  out.data.runs=RS;
- /* 2-5: the moves, watched on the duelist */
- own('2-5',()=>{const o=setup('duelist',500,440);const W={};let c=null,hs=0;
+ /* the moves, watched: the bolt on the axe, the blade against the middle of the chest (from its floor: c.y is the floor under it, its picture standing
+    there by the blow), the hold, the pull, and the body at rest */
+ const moves=o=>{const W={};let c=null,hs=0;
   const r=fin(o,(t,s)=>{c=s.c;const p=headAt();if(!p)return;const hx=P.x+(PZ.x||0);
    if(t>=.22&&t<.3&&!W.bolt){const b=bolts.find(b=>Math.hypot(b.x-p[0],b.y-p[1])<6&&b.y0<p[1]-300);if(b)W.bolt={x:r2(b.x),y:r2(b.y),y0:r2(b.y0)}}
-   if(t>=.84&&t<.9&&W.blow===undefined){hs=Math.sign(hx-c.x);const Q=[c.x+hs*c.hw*.3,c.top+c.h*.42];W.Q=Q.map(r2);W.blow=r2(Math.hypot(p[0]-Q[0],p[1]-Q[1]))}
+   if(t>=.84&&t<.9&&W.blow===undefined){hs=Math.sign(hx-c.x);const Q=[c.x+hs*c.hw*.3,c.y-c.h*.58];W.Q=Q.map(r2);W.blow=r2(Math.hypot(p[0]-Q[0],p[1]-Q[1]))}
    if(t>=1.3&&t<1.4&&W.hold===undefined&&W.Q){W.hold=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));W.holdAir=!!PZ.air;W.holdY=r2(P.y+(PZ.y||0))}
    if(t>=1.8&&t<1.86&&W.out===undefined&&W.Q)W.out=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));
    if(s.rest!=null&&t>=s.rest&&!W.atRest)W.atRest=bodyBox(s)});
+  return {r,W,hs}};
+ /* 2-6: on the duelist */
+ own('2-6',()=>{const {r,W,hs}=moves(setup('duelist',500,440));
   out.data.moves=W;
   rec('2. a bolt from the sky strikes the raised axe early on',!!W.bolt,W);
   rec('3. at the blow the blade meets the middle of its chest (within 9 px)',W.blow!==undefined&&W.blow<9,W);
@@ -66,6 +72,18 @@ try{
   const o=setup('duelist',ox,hx),L={x:lx,y:G-110,w:lw,dead:0,warn:0,x0:lx};PL=[L];o.y=L.y;P.y=L.y;P.on=true;const r=fin(o);r.L={x:lx,w:lw,y:L.y};
   rec('9. the duelist on a ledge, '+nm+': it lies on its back on the ledge (every pixel of it over the ledge), the hero ending at the ledge\'s height',
    r.floor===L.y&&lying(r)&&r.x0>=lx-2&&r.x1<=lx+lw+2&&Math.abs(r.py-L.y)<1&&r.err==='',r)});
+ /* 10: killed in mid-leap: its picture comes down to its floor, and the blade meets its chest there */
+ own('10',()=>{const o=setup('duelist',500,440);o.y=G-60;const {r,W}=moves(o);out.data.air={r,W};
+  rec('10. killed in mid-leap (60 px up): the blade meets the middle of its chest where it stands on the floor by the blow (within 9 px), and it lies there',
+   W.blow!==undefined&&W.blow<9&&W.hold<9&&lying(r)&&r.err==='',{W,r})});
+ /* 11: killed from 250 px off (a bolt or a throw): the tick of the kill already draws the hero where they stood, and the camera sits between them */
+ own('11',()=>{const o=setup('warlord',600,350);scErr='';o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const s=SCN;let de='';try{draw()}catch(e){de=String(e)}
+  const r={st:!!(s&&s.k==='fin'),hx:PZ?r2(P.x+(PZ.x||0)):null,fx:s?r2(s.fx):null,de,err:scErr};let t=0;while(SCN&&t<9){step(DT);t+=DT}r.err2=scErr;window.__noCamp=1;out.data.far=r;
+  rec('11. killed from 250 px off: on the tick of the kill the hero is drawn where they stood (raising the axe there), the picture draws, and the camera sits between them',
+   r.st&&r.hx!==null&&Math.abs(r.hx-350)<1&&r.fx>350&&r.fx<600&&r.de===''&&r.err===''&&r.err2==='',r)});
+ /* 12: a ledge too narrow for it to lie on either side: the scene still plays to its end */
+ own('12',()=>{const o=setup('duelist',500,470),L={x:460,y:G-110,w:80,dead:0,warn:0,x0:460};PL=[L];o.y=L.y;P.y=L.y;P.on=true;const r=fin(o);out.data.narrow=r;
+  rec('12. on a ledge too narrow for it to lie on either side: the scene still plays to its end, with no error',r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err==='',r)});
  /* 8: the Count keeps the fallback until step 5b */
  own('8',()=>{localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[7,0];SAVE.she='';SAVE.shs={};
   readRun(1);save();startPlay();cut=null;keys();DIFF=0;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
