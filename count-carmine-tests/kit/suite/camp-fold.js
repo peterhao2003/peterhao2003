@@ -62,6 +62,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   const vis=wd.filter(d=>!d.closest('.cfz')),hid=wd.filter(d=>d.closest('.cfz'));
   rec('E opens every description one can see and leaves those of folded sections closed',vis.length>0&&vis.every(op)&&hid.length>0&&!hid.some(op),{vis:vis.length,hid:hid.length,vo:vis.filter(op).length,ho:hid.filter(op).length});
   press('e');frames(1);rel('e');arrow('inv:Weapons').click()}
+ /* 8b. a message line in a folded section shows its message: Save now (in Your run, open) answers in Save code's line (folded) */
+ openMenu('save');$('tab-save').querySelector('[data-sv="now"]').click();const svm=$('sv-msg');
+ rec('Save now: its message shows although Save code is folded',shown(head('save:Save code'))===false&&svm.textContent.trim().length>0&&visible(svm),{t:svm.textContent,cls:svm.className});
+ /* 8c. typing in the sound search keeps the Sound list's arrow, and it still folds */
+ openMenu('sound');arrow('sn-lh').click();const q=$('sn-q');q.value='sword';q.dispatchEvent(new Event('input',{bubbles:true}));
+ const sa=arrow('sn-lh');rec('after typing in the sound search the Sound list still has its arrow, open',!!sa&&shown(head('sn-lh'))===true,{});
+ sa.click();rec('and it still folds',shown(head('sn-lh'))===false,{});q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));
  /* 9. a heading with nothing under it has no arrow */
  fresh(true);openMenu('inv');const av=head('avh');
  rec('with everything found, "Still to find" has nothing under it and no arrow',/found every piece/.test(av.textContent)&&!av.querySelector('.cfb'),{t:av.textContent});

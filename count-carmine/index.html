@@ -97,7 +97,8 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #menu h3 .cfb:hover:not(:disabled),#menu h3 .cfb:focus-visible{background:none;color:var(--m-fg);border-color:var(--m-fg)}
 #menu h3 .cfb::after{content:"Show more \25BE"}
 #menu h3 .cfb[aria-expanded="true"]::after{content:"Show less \25B4"}
-#menu .cfz{display:none!important}
+/* a message line (role status) holding a message shows even in a folded section: Save now, in an open one, answers in Save code's line */
+#menu .cfz:not(p[role=status]:not(:empty)){display:none!important}
 #menu button{font:inherit;color:var(--m-fg);background:var(--m-btn);border:1px solid var(--m-bd);border-radius:.65em;padding:.42em .75em;cursor:pointer}
 #menu button:hover:not(:disabled){background:var(--m-btn-h)}
 #menu button:disabled{opacity:.4;cursor:default}
@@ -13616,7 +13617,7 @@ function hdD(kind,id,full){HDP=[kind,id];return full}
 const hdPlain=t=>String(t).replace(/<[^>]*>/g,'');
 /* the two texts as one control. inl: inside a row's own <small> (the Skills tab) */
 function hdDet(kind,id,full,inl){const L=hdShort(kind,id);if(!L.length)return'';const s=L.map(sgTx).join('<br>');
- if(hdPlain(full).length<=hdPlain(s).length+8)return'';const k=hdKeyOf(kind,id),a=inl?'span':'small',tip=sgKey('e')+' opens or closes every description on this tab';
+ if(hdPlain(full).length<=hdPlain(s).length+8)return'';const k=hdKeyOf(kind,id),a=inl?'span':'small',tip=sgKey('e')+' opens or closes every description shown on this tab';
  return'<details class="hdd'+(inl?' hdi':'')+'" data-hdd="'+esc(k)+'"'+(HDO[k]?' open':'')+'><summary><'+a+' class="hds">'+s+'</'+a+'><span class="hdb" title="'+esc(tip)+'"><i>Details</i><i>Less</i></span></summary><'+a+' class="hdf">'+full+'</'+a+'></details>'}
 /* card(): the description of a card. Full detail, or an item without a short line: the text as it always was */
 function hdSm(t){const p=HDP;HDP=null;return(p&&hdOn()&&hdDet(p[0],p[1],t))||'<small>'+t+'</small>'}
