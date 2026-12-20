@@ -1128,10 +1128,12 @@ const WP=[
  {n:'Bow',lc:'#9dff7a',hc:'#ff4a4a',L:{d:7,t:.3,h:.1,r:0,s:5,sp:820},H:{d:24,t:1.1,h:.8,r:0,s:18,sp:1100},ab:'Arrow Rain',cd:7,info:'Tap E to loose up to 3 arrows that fan out, or hold it for up to 0.8 s to draw: a full draw hits 78% harder and its arrows fly close together; R fires up to 2 slow piercing arrows that break a guard. The quiver holds 5 arrows and fills up again every 2 s (7 arrows and 1.6 s with the Deep Quiver).'},
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
- {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."}];
+ {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."},
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Quake Slam',cd:8,info:'The secret thunder axe, held in both hands. It is still being made: for now it fights like the Axe.'}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
+HCD[7]=HCD[2];HNM[7]=HNM[2];SKN[7]=SKN[2];   /* Storm's Rage: the axe's skills for now */
 const SK=[{k:'vit',n:'Vitality',d:'+15 max health per level'},{k:'end',n:'Endurance',d:'+15 max stamina per level'},{k:'mig',n:'Might',d:'+10% damage per level'},{k:'swi',n:'Swiftness',d:'+6% speed, faster and longer dashes'},{k:'reg',n:'Regeneration',d:'+0.8 health per second when not hit recently'},{k:'kni',n:'Knife Mastery',d:'Faster knives, harder dagger and trident throws, one more knife every second level'}];
 const PK={
  vamp:{n:'Vampiric',d:'Heal 25% of the damage you deal, +5% per level. Dropped only by Count Carmine.'},
@@ -1165,10 +1167,15 @@ const ARUP=3,ARCOST=10,ARCAP=.75,armLv=k=>clamp((SAVE.al&&SAVE.al[k])|0,0,ARUP),
 function cleanArmLv(){const al={};for(const k in AR)if(SAVE.ar[k]&&armLv(k))al[k]=armLv(k);SAVE.al=al}
 /* forging: you start with the sword only; the other weapons are made at a forge from iron and wood, and you carry two at a time */
 const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,wood:3},6:{iron:14,wood:8}};   /* 6: the trident */
-const forged=w=>w===0||!!SAVE.wf[w];
+/* Storm's Rage (weapon 7), the secret thunder axe, is built in steps. SR_ON=0 keeps it out of the game: never forged (so never carried, no card,
+   nothing in the lists) whatever a save says; a test switches it on with window.__srOn=1. Until it has its own look and moves it is drawn and
+   fights like the axe: axeW(w) is "the axe, or Storm's Rage", and its rows in the weapon tables are the axe's (X[7]=X[2] after each table) */
+var SR_ON=0;function srLive(){return !!(SR_ON||window.__srOn)}
+const axeW=w=>w===2||w===7,wpN=()=>WP.length-(srLive()?0:1);   /* wpN: the weapons the camp counts */
+const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
 function carried(){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&forged(w)&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}
 /* weapon 5, Carmine's rapier, is not forged: the Count drops it only when he is beaten on Hard or God (see check). A save that already has it keeps it, and nothing here hands it out */
-function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6])if(SAVE.wf&&SAVE.wf[k])wf[k]=1;SAVE.wf=wf;SAVE.wl=carried();const m=SAVE.mat||{};SAVE.mat={iron:clamp(m.iron|0,0,9999),wood:clamp(m.wood|0,0,9999)};SAVE.gk=clamp(SAVE.gk|0,0,999999)}
+function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6,7])if(SAVE.wf&&SAVE.wf[k])wf[k]=1;SAVE.wf=wf;SAVE.wl=carried();const m=SAVE.mat||{};SAVE.mat={iron:clamp(m.iron|0,0,9999),wood:clamp(m.wood|0,0,9999)};SAVE.gk=clamp(SAVE.gk|0,0,999999)}
 const SH={
  std:{n:"Knight's Shield",d:'Longer parry window and cheaper blocks.'},
  thr:{n:'Throwing Shield',d:'X throws it: it bounces from one foe to the next, then flies back to you, hurting the foes in its way for 60% of its damage. It can be thrown again 3 seconds after a throw. No parry bonus.'},
@@ -1384,8 +1391,8 @@ function stats(){
 function clearAll(){dzfx=[];mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];rms=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
 function init(){qfBanClr();
  SAVE.perks.forEach(k=>{if(!SAVE.pl[k])SAVE.pl[k]=1});
- P={x:180,y:G,vy:0,on:true,hp:100,st:100,f:1,act:'',sk0:'',e:0,did:0,hurt:0,blk:0,bt:0,stun:0,drop:0,lh:9,kt:0,w:0,wt:0,vyp:0,cds:[0,0,0,0,0,0,0],sp:0,hs:[],en:{},wsw:0,
-  dash:0,dd:1,dsp:0,dcd:0,lock:null,aim:0,jc:0,dg:2,dgt:0,shOut:null,swUsed:0,hlUsed:0,dk:0,camp:0,hc:0,lt:0,mv:false,aid:0,hk:0,ht:0,hn:0,hf:0,gh:0,cdt:[0,0,0,0,0,0,0],spf:0,bo:{},ivx:0,lust:0,cbn:0,cbt:0,cmb:0,hv:-1,sv:0,shc:false,sb:false,lat:9,jt:9,flip:0,ln:0,
+ P={x:180,y:G,vy:0,on:true,hp:100,st:100,f:1,act:'',sk0:'',e:0,did:0,hurt:0,blk:0,bt:0,stun:0,drop:0,lh:9,kt:0,w:0,wt:0,vyp:0,cds:[0,0,0,0,0,0,0,0],sp:0,hs:[],en:{},wsw:0,
+  dash:0,dd:1,dsp:0,dcd:0,lock:null,aim:0,jc:0,dg:2,dgt:0,shOut:null,swUsed:0,hlUsed:0,dk:0,camp:0,hc:0,lt:0,mv:false,aid:0,hk:0,ht:0,hn:0,hf:0,gh:0,cdt:[0,0,0,0,0,0,0,0],spf:0,bo:{},ivx:0,lust:0,cbn:0,cbt:0,cmb:0,hv:-1,sv:0,shc:false,sb:false,lat:9,jt:9,flip:0,ln:0,
   pk:SAVE.pe.slice(),pls:SAVE.pl,eq:SAVE.eq.slice(),sk:{vit:0,end:0,mig:0,swi:0,reg:0,kni:0}};
  P.w=carried()[0];stats();P.hp=P.mh;P.st=P.ms;FG=null;
  B=null;clearAll();fx=[];newRace='';newPerk='';newWeap=0;shake=0;flash=0;hurtV=0;cut=null;stones=[];pending=false;exit=false;cleared=false;menuOpen=false;CAMPA=null;$('menu').hidden=true;
@@ -2870,7 +2877,7 @@ jnDef('jaStorm',{pick:(f,t)=>t.goal==='rest'?0:t.th==='storm'?5:0,dur:5.8,
   if(c>=2.3&&c<2.65){g.fillStyle=hexA('#ffffff',.8*(1-jnE((c-2.4)/.25)));g.fillRect(-10,-10,W+20,H+20)}}});
 /* the storm's hero: feet, lean, legs, the arm across the face, the cape torn back */
 function jaStormQ(s,c){
- const J=JAT,ph=s.wt,walk=Math.sin(ph),cx=jaTcx(c);const lo=P.w===1||P.w===2||P.w===6?.15:.9;let x=jaTx(c)-cx,y=J.GY+2,l=.3,k=.8,legs=jaWalk(ph,.8),pz={ang:lo,back:[5,-47]};
+ const J=JAT,ph=s.wt,walk=Math.sin(ph),cx=jaTcx(c);const lo=P.w===1||axeW(P.w)||P.w===6?.15:.9;let x=jaTx(c)-cx,y=J.GY+2,l=.3,k=.8,legs=jaWalk(ph,.8),pz={ang:lo,back:[5,-47]};
  if(c>=2.3&&c<2.4)legs=jaWalk(ph,.8);
  else if(c>=2.4&&c<3.15){const u=jnE((c-2.4)/.08),v=jnE((c-2.9)/.25);const fl={ang:-.3,back:[8,-55]};pz=jaMix(jaMix({ang:lo,back:[5,-47]},fl,u),{ang:lo,back:[5,-47]},v);
   l=lerp(lerp(.3,-.12,u),.3,v);legs=jaKey(c,[[2.4,legs],[2.48,[-.3,.5,.25,.4]],[2.9,[-.3,.5,.25,.4]],[3.15,jaWalk(ph,.8)]]);k=c<2.8?1.3:lerp(1.3,.8,jnE((c-2.8)/.3))}
@@ -2939,7 +2946,7 @@ function jbHand(x,y,sc,f,pz,h){const L=pz.legs||[0,0,0,0],e=(t,k)=>11*Math.cos(t
    the weapon angle for them; rjCvC() is the cave's pose table for them and the sword
    and rapier (kneeling, each strike comes down only as far as the
    torch head, not into the rock) */
-function rjWk(){return P.w===1||P.w===6?.15:P.w===2?.2:0}
+function rjWk(){return P.w===1||P.w===6?.15:axeW(P.w)?.2:0}
 function rjWcap(pz){const k=rjWk();return k&&pz.ang>k?Object.assign({},pz,{ang:k}):pz}
 let rjCP=null,rjCPw=-1;
 function rjCvC(){const k=rjWk(),C=JBCP;if(!k&&P.w!==0&&P.w!==5)return C;if(rjCPw!==P.w){rjCPw=P.w;
@@ -4320,7 +4327,7 @@ const shBounces=L=>L>=5?4:L>=3?3:2;
 /* ---------- sounds of the hero's swings and skills (1.5.0) ----------
    a swing as it starts, by weapon, light or heavy; each light of a chain a little higher. Bare fists punch, the bow draws (it sounds again
    when it looses, in strike), and a shield bash sounds when it lands, in strike */
-const SW2S=['sword','spear','axe','','dagger','rapier'];
+const SW2S=['sword','spear','axe','','dagger','rapier'];SW2S[7]=SW2S[2];
 function sw2Swing(k){
  if(P.sb)return;
  const h=k==='H';
@@ -4421,7 +4428,7 @@ function dzMark(o){const s=o===B?46:24*(o.sc||1),y=cy(o);g.strokeStyle='#ff2a2a'
 function dzAir(){if(oqIn())return false;const w=WP[P.w];P.st-=w.H.s;P.acd=ACD;P.e=0;P.did=0;P.hk=0;P.gh=0;P.hs=[];P.dzr=0;
  if(P.w===5&&P.vamp){P.sk0='smash';sfx('swing_rapier_heavy',{p:.8});return true}   /* the Count's jump smash */
  P.sk0=P.w===3?'skyshot':'plunge';sw2Air();P.fst=fists();   /* Air Smash, or the bow's Sky Shot */
- P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':P.w===2?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';P.dzx0=P.x;P.dzy0=P.y;P.dzr=P.w===5&&P.sk0==='plunge'&&wtY()===null;return true}
+ P.dzs=0;P.dzc=dzCb();P.dzk=P.sk0!=='plunge'||wtY()!==null?'':axeW(P.w)?'ax':P.w===0?'sw':P.w===1?'sp':P.w===4&&!P.fst?'dg':'';P.dzx0=P.x;P.dzy0=P.y;P.dzr=P.w===5&&P.sk0==='plunge'&&wtY()===null;return true}
 /* The four downslams. Each is today's Air Smash, untouched (plungeCut on the way down, plungeLand where you land, same cost and recharge),
    plus one part of its own that adds at most DZX of the smash's damage to a foe. P.dzk says which (none on flooded islands, with the
    rapier, the trident or bare fists), P.dzs how far it is; P.sk0 stays 'plunge' all the way. A vampire's rapier does the Count's jump smash
@@ -4561,7 +4568,7 @@ function dzDraw(){
 /* heavy in the air (R), every ACD seconds. Melee weapons: Air Smash, a dive that bursts the ground where you land, wider and harder with the axe,
    smallest with daggers and bare fists. The bow: Sky Shot, a heavy arrow down at the ground ahead that bursts where it lands.
    A vampire holding Carmine's rapier keeps the Count's own jump smash instead, with the same recharge (since 1.3.3; it had none before) */
-const ACD=4,PLG=[{r:95,m:1.3},{r:80,m:1.4},{r:115,m:1.2},null,{r:75,m:1.5},{r:90,m:1.3},{r:85,m:1.35}];
+const ACD=4,PLG=[{r:95,m:1.3},{r:80,m:1.4},{r:115,m:1.2},null,{r:75,m:1.5},{r:90,m:1.3},{r:85,m:1.35}];PLG[7]=PLG[2];
 const plungeHit=()=>{const g0=PLG[P.w]||PLG[0],fst=P.w===4&&(P.fst||P.dg<=0);return{r:fst?60:g0.r,d:(fst?5:WP[P.w].H.d)*g0.m*(P.w===4&&!fst&&P.dg===1?.6:1),col:fst?'#ffd9a0':P.w===6?TRSEA:WP[P.w].hc}};   /* the trident's Air Smash is a burst of sea water, not the red of the other heavy blows (the owner asked, 1.6.1) */
 const TRSEA='#3fc8f0';
 /* on the way down the blade cuts whatever it passes through, for half the damage */
@@ -4601,12 +4608,12 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
  if(k==='H'&&P.on&&!P.sb){for(let i=0;i<7;i++)fx.push({x:P.x+P.f*(30+rnd()*r*.6),y:P.y-2,vx:P.f*(40+rnd()*160),vy:-40-rnd()*120,l:.3+rnd()*.25,c:'#c9a46b',s:4,rd:1})}
  foes().forEach(o=>{const dd=(o.x-P.x)*P.f,big=(o.sc||1)>1;
   if(dd>-15&&dd<r+20+(big?12*(o.sc-1):0)&&cy(o)-(P.y-26)<(P.air?90:55)+(big?20:0)&&(P.y-26)-cy(o)<55+(big?20:0)){   /* a swing begun in the air also reaches down below you */
-   if(hurtFoe(o,d,kk)){if(P.w===2&&k==='H'&&!FLY[o.t])stun(o,.8);
+   if(hurtFoe(o,d,kk)){if(axeW(P.w)&&k==='H'&&!FLY[o.t])stun(o,.8);
     if(stn){stun(o,stn);if(o!==B&&!o.mini&&!o.dead&&o.s!=='down'&&o.t!=='totem')o.x=clamp(o.x+P.f*kb,20,WW-20)}}}});
  if(P.sb){sfx('shield_bash',{v:k==='L'?.75:1,p:k==='L'?1.1:.85});const sx=clamp(P.x+P.f*30,10,WW-10);ring(sx,P.y-28,k==='L'?40:70,'#dff0ff');spark(sx,P.y-28,'#dff0ff',k==='L'?8:14);shake=Math.max(shake,k==='L'?5:11);
   if(k==='H'&&P.w===0){ring(sx,P.y-4,90,'#ff4a4a');debris(sx,P.y,th.dirt[0],14);spark(sx,P.y-6,'#ff4a4a',10);cracks.push({x:sx,y:P.y,l:3})}}
  if(fx.length<650){const col=P.w===4&&P.fst?'#f4f0ff':k==='L'?WP[P.w].lc:WP[P.w].hc;for(let i=0;i<(k==='H'?8:4);i++)fx.push({x:P.x+P.f*(28+rnd()*r*.6),y:P.y-30+(rnd()-.5)*44,vx:P.f*(120+rnd()*220),vy:(rnd()-.5)*170,l:.16+rnd()*.16,c:col,s:2+rnd()*2.5,rd:1,gl:1,nog:1})}
- if(P.w===2&&k==='H'){sfx('sw2_axe_ground');const x=clamp(P.x+P.f*60,10,WW-10);shake=Math.max(shake,12);blast(x,62,'#ffa040',P.y);ring(x,P.y-4,90,'#ffa040');debris(x,P.y,th.dirt[0],10)}}
+ if(axeW(P.w)&&k==='H'){sfx('sw2_axe_ground');const x=clamp(P.x+P.f*60,10,WW-10);shake=Math.max(shake,12);blast(x,62,'#ffa040',P.y);ring(x,P.y-4,90,'#ffa040');debris(x,P.y,th.dirt[0],10)}}
 /* ---------- the bow, reworked (bq, 1.7): a quiver that refills, a shot that is drawn by holding E, arrows that glance off armour and stone,
    and the way out of a raised guard ----------
    Quiver: BQ.max arrows (BQ.maxQ with the Deep Quiver relic), full on arrival at every island. The whole quiver comes back every BQ.re seconds (BQ.all=1; with BQ.all=0 only one arrow comes back each time)
@@ -6469,13 +6476,13 @@ const enhSt=en=>clamp(en|0,0,5),ENK=[0,.4,.6,.78,.9,1],ENG=[1,.45,.72,1,1.28,1.5
    asked that of the Trident), so the outlines of the light stop 2 px short of the points.
    The stars on the points show from stage 1, growing with each stage.
    AUC: each weapon's glow, light and flash colours. auPath: the outline of the light, made once (the bow's for each bend, the daggers' per blade) */
-const AUC=[['#59b8ff','#bfe6ff','#e8f6ff'],['#ffe45e','#fff6c0','#fffbe6'],['#ff8a2a','#ffb040','#fff0c8'],['#9dff7a','#eaffd8','#f6fff0'],['#ff3030','#ff5a5a','#ffe0e0'],['#ff2d55','#ff5d7a','#ffd0d8']],AUP={};
+const AUC=[['#59b8ff','#bfe6ff','#e8f6ff'],['#ffe45e','#fff6c0','#fffbe6'],['#ff8a2a','#ffb040','#fff0c8'],['#9dff7a','#eaffd8','#f6fff0'],['#ff3030','#ff5a5a','#ffe0e0'],['#ff2d55','#ff5d7a','#ffd0d8']],AUP={};AUC[7]=AUC[2];
 /* a point on the bow's limb (t 0 to 1, top tip to bottom tip) for a bend b, as bqBow draws it */
 const auBow=(t,b)=>{const tx=-5-b,ty=31-b*.4,cx=15+b*.25,u=1-t;return[u*u*u*tx+3*u*u*t*cx+3*u*t*t*cx+t*t*t*tx,-ty*u*u*u-22*3*u*u*t+22*3*u*t*t+ty*t*t*t]};
 function auPath(w,a){const key=w+':'+a;if(AUP[key])return AUP[key];const p=new Path2D();
  if(w===0){p.moveTo(5,-3.6);p.lineTo(46,-2.6);p.lineTo(55,0);p.lineTo(46,2.6);p.lineTo(5,3.6);p.closePath()}
  else if(w===1){p.moveTo(75,0);p.lineTo(84,-7);p.lineTo(105,0);p.lineTo(84,7);p.closePath()}
- else if(w===2){for(const s of [-1,1]){p.moveTo(38,s*2.6);p.quadraticCurveTo(37,s*11,27,s*17);p.quadraticCurveTo(28.6,s*21.6,33,s*23.6);p.quadraticCurveTo(46,s*30,60,s*22.6);p.quadraticCurveTo(63.4,s*20,63.6,s*16.4);p.quadraticCurveTo(54,s*11,53,s*2.6);p.closePath()}
+ else if(axeW(w)){for(const s of [-1,1]){p.moveTo(38,s*2.6);p.quadraticCurveTo(37,s*11,27,s*17);p.quadraticCurveTo(28.6,s*21.6,33,s*23.6);p.quadraticCurveTo(46,s*30,60,s*22.6);p.quadraticCurveTo(63.4,s*20,63.6,s*16.4);p.quadraticCurveTo(54,s*11,53,s*2.6);p.closePath()}
   p.moveTo(56,-2.6);p.lineTo(65,0);p.lineTo(56,2.6)}
  else if(w===3){for(let i=0;i<=20;i++){const q=auBow(.03+.94*i/20,a);if(i)p.lineTo(q[0],q[1]);else p.moveTo(q[0],q[1])}}
  else if(w===4){const dy=a;p.moveTo(2,dy-3);p.quadraticCurveTo(18,dy-6,30,dy+.8);p.quadraticCurveTo(16,dy+2,2,dy+3);p.closePath()}
@@ -6517,7 +6524,7 @@ function enhBack(w,en,cnt,bb){
  const mid=(x,y,R,mf)=>{if(st>1)halo(x,y,R*(bz?1+.05*bz:1),c[0],(st>4?.42:st>3?.3:st>2?.2:.13)*mf*k*(bz?.85+.3*bz:1))};
  if(w===0){auOut(auPath(0),st,k,gr,c);mid(32,0,Math.min(16,6+2.2*st),.6);if(bz)auRing(32,0,9,21,3,10,bz,c)}
  else if(w===1){auOut(auPath(1),st,k,gr,c);mid(89,0,Math.min(13,5+1.8*st),.7);if(bz)auRing(90,0,5,13,7,16,bz,c)}
- else if(w===2){auOut(auPath(2),st,k,gr,c);mid(45.5,0,Math.min(19,7+2.6*st),1);if(bz)auRing(45.5,0,4,13,9,27,bz,c)}
+ else if(axeW(w)){auOut(auPath(2),st,k,gr,c);mid(45.5,0,Math.min(19,7+2.6*st),1);if(bz)auRing(45.5,0,4,13,9,27,bz,c)}
  else if(w===3){const b=Math.round((bb||0)*4)/4,lp=auPath(3,b);auOut(lp,st,k,gr,c);mid(3-b,0,Math.min(13,5+1.8*st),.8);
   /* stage 5: a ghost of the limb ripples in from it towards the string, fading */
   if(bz){const a0=g.globalAlpha;for(const o of TRO2){const p=(T*.55+o)%1;g.save();g.translate(-p*11,0);g.scale(1,1-.12*p);g.globalAlpha=a0*Math.min(1,bz*1.6)*(1-p);g.strokeStyle=o?c[2]:c[1];g.lineWidth=2.2*(1-p)+.6;g.stroke(lp);g.restore()}g.globalAlpha=a0}}
@@ -6546,7 +6553,7 @@ function enhFront(w,en,off,cnt,bb,bq){
   if(st>2){auGlint([[76,-.8,84,-6.6,106,-.3],[76,.8,84,6.6,106,.3]],st,k,c);auDrift([[84,-7],[94,-4],[100,-2.4],[84,7],[94,4],[100,2.4]],nd,1,c,k,al)}
   if(st>3){g.strokeStyle=c[2];g.lineWidth=1;for(let i=0;i<6;i++){const s=i<3?-1:1,a=s*(PI/2+(i%3-1)*.42),L=3+4*Math.max(0,Math.sin(T*6+i*1.3)),r=9;g.globalAlpha=al*k*.8;g.beginPath();g.moveTo(90+Math.cos(a)*r,Math.sin(a)*r);g.lineTo(90+Math.cos(a)*(r+L),Math.sin(a)*(r+L));g.stroke()}g.globalAlpha=al}
   auStar([[107,0]],st,k,al,c)}
- else if(w===2){ /* the axe: fire. Its runes blaze and molten cracks open in its blades, a heat current runs up the haft, flames lick its edges, embers drift off */
+ else if(axeW(w)){ /* the axe: fire. Its runes blaze and molten cracks open in its blades, a heat current runs up the haft, flames lick its edges, embers drift off */
   const pu=.7+.3*Math.sin(T*6);
   for(const s of [-1,1]){g.strokeStyle=c[0];g.lineWidth=1.5;g.beginPath();g.moveTo(40,s*5);g.lineTo(42,s*9);g.lineTo(39.6,s*13);g.lineTo(42.6,s*17);g.lineTo(40.6,s*21.4);g.moveTo(51,s*5);g.lineTo(52.6,s*10);g.lineTo(50.6,s*14);g.lineTo(54,s*19.4);g.moveTo(42,s*9);g.lineTo(37,s*11.4);g.moveTo(52.6,s*10);g.lineTo(57,s*13);g.stroke();
    g.strokeStyle=c[2];g.lineWidth=.7;g.stroke();
@@ -6778,7 +6785,7 @@ const SWG=[
  {L:[{t:'arc',a0:-2.3,a1:1.05,a2:.6,lg:5},{t:'arc',a0:1.5,a1:-1.95,a2:-1.2,lg:4},{t:'arc',a0:-.9,a1:1.7,a2:1.2,lg:6}],H:[{t:'arc',a0:-3,a1:1.3,a2:1,hop:12,lg:9},{t:'spin',lg:6}]},
  {L:[{t:'bow',tilt:0},{t:'bow',tilt:-.12},{t:'bow',tilt:.1}],H:[{t:'bow',tilt:0,big:1},{t:'bow',tilt:-.08,big:1}]},
  {L:[{t:'arc',a0:-1.5,a1:.85,a2:.3,lg:5},{t:'arc',a0:1.15,a1:-1.4,a2:-.7,lg:5},{t:'stab2',lg:7}],H:[{t:'cross',a0:-1.6,a1:1,a2:.4,lg:8},{t:'spin',lg:6}]},
- {L:[{t:'thr',an:-.04,pull:-9,push:30,lg:6},{t:'thr',an:.2,pull:-8,push:28,lg:5},{t:'thr',an:-.2,pull:-13,push:40,lg:11}],H:[{t:'thr',an:-.03,pull:-18,push:54,lg:16},{t:'arc',a0:-2.4,a1:.9,a2:.5,hop:5,lg:8}]}];
+ {L:[{t:'thr',an:-.04,pull:-9,push:30,lg:6},{t:'thr',an:.2,pull:-8,push:28,lg:5},{t:'thr',an:-.2,pull:-13,push:40,lg:11}],H:[{t:'thr',an:-.03,pull:-18,push:54,lg:16},{t:'arc',a0:-2.4,a1:.9,a2:.5,hop:5,lg:8}]}];SWG[7]=SWG[2];
 /* shield moves, used only while a shield is on your arm: bash in the light chain, slam (sword) or braced thrust (spear) in the heavy cycle */
 const SWS=[{L:{t:'bash',lg:9},H:{t:'slam',hop:12,lg:8}},{L:{t:'bash',lg:9},H:{t:'phal',an:-.04,pull:-14,push:46,lg:10}}];
 /* bare fists (both daggers thrown): two jabs and a low one, a straight and an overhand; S is the shield bash when a shield is carried */
@@ -6791,7 +6798,7 @@ const SWGA=[
  {L:[{t:'spin',lg:3},{t:'arc',a0:-2.9,a1:2,a2:1.6,lg:4},{t:'arc',a0:2.2,a1:-1.8,a2:-1.2,lg:4}],H:[{t:'spin',lg:5}]},
  {L:[{t:'bow',tilt:-.05,lb:1},{t:'bow',tilt:.08,lb:1},{t:'bow',tilt:0,lb:1}],H:[{t:'bow',tilt:0,big:1,lb:1}]},
  {L:[{t:'cross',a0:-2.2,a1:1.7,a2:1.1,lg:3},{t:'spin',lg:3},{t:'stab2',lg:4}],H:[{t:'cross',a0:-2.6,a1:2,a2:1.3,lg:5}]},
- {L:[{t:'thr',an:.5,pull:-9,push:32,lg:4},{t:'arc',a0:-2.3,a1:1.6,a2:1.1,lg:3},{t:'thr',an:-.35,pull:-10,push:34,lg:5}],H:[{t:'thr',an:.65,pull:-18,push:52,lg:8}]}];
+ {L:[{t:'thr',an:.5,pull:-9,push:32,lg:4},{t:'arc',a0:-2.3,a1:1.6,a2:1.1,lg:3},{t:'thr',an:-.35,pull:-10,push:34,lg:5}],H:[{t:'thr',an:.65,pull:-18,push:52,lg:8}]}];SWGA[7]=SWGA[2];
 const SWFA={L:[{t:'thr',an:.45,pull:-7,push:13,lg:3},{t:'thr',an:-.4,pull:-7,push:13,lg:3},{t:'thr',an:.75,pull:-9,push:15,lg:4}],H:[{t:'thr',an:.6,pull:-13,push:18,lg:6}]};
 /* the trident's own moves (tr: drawn by trPose). On the ground, light: a thrust whose head turns as it drives home, a twirl round the hand that sweeps
    both sides, a rising fork; heavy: a two-handed plunge that pins the foe, an undertow sweep from low behind. In the air: thrusts angled down, the twirl,
@@ -6852,7 +6859,7 @@ function swingPose(){
  if(v.t==='phal')o.sh={x:p<hp?lerp(-7,17,wd):lerp(19,2,r*r),y:-33,rot:-.06,sc:1.18};
  return o}
 /* where a weapon rides when it is not in your hand. x,y = where its grip sits, a = its angle, s = its size, hip = worn in front at the belt, sh = kept in a sheath */
-const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-6,y:-26,a:-1.98,s:.7}];
+const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-6,y:-26,a:-1.98,s:.7}];STOW[7]=STOW[2];
 /* PZ: a pose a scene gives the hero (scenes). PZ=null: the hero is drawn exactly as always. drawP also uses P.scKO, the pose an execution leaves the
    hero lying in under the "Defeated" panel. While PZ is set the swing, skill, dash, bat form, block and blink poses are off. Every field is optional:
    x,y    shift of the whole hero in world units (y<0 lifts them; the ground shadow follows x only). Scenes keep P.x,P.y still and move the hero with these
@@ -7219,7 +7226,7 @@ function drawP(){
   if(L&&dw<.85){const gl=Math.sin(clamp((.85-dw)/.85,0,1)*PI);halo(wX+ca*L,wY+sa*L,7+9*gl,'#ffffff',.9*gl);g.fillStyle='#ffffff';star4(wX+ca*L,wY+sa*L,2+6*gl,T*6);g.strokeStyle='rgba(255,255,255,'+(.55*gl).toFixed(2)+')';g.lineWidth=1.4;g.beginPath();g.arc(wX,wY,L,ang-.5,ang+.1);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
  else{weapon2(wX,wY,ang,w,isBow?off:0,P.dg,wen);
   /* a heavy blow gathers light at the weapon's end while it is wound up */
-  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:w===2?62:55,cx=wX+ca*L,cy1=wY+sa*L,c2=sp.p/sp.hp;halo(cx,cy1,6+16*c2,sp.col,.5+.5*c2);g.fillStyle='#ffffff';star4(cx,cy1,2+5*c2,T*9);
+  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L,c2=sp.p/sp.hp;halo(cx,cy1,6+16*c2,sp.col,.5+.5*c2);g.fillStyle='#ffffff';star4(cx,cy1,2+5*c2,T*9);
    g.fillStyle=sp.col;for(let i=0;i<5;i++){const t=(T*2.2+i/5)%1,a=i*1.26+P.aid;circ(cx+Math.cos(a)*(1-t)*22,cy1+Math.sin(a)*(1-t)*22,1.6*t+.5);g.fill()}}}
  g.fillStyle=skin;circ(hX,hY,sp&&w===4&&P.fst?3.7:2.85);g.fill();g.stroke();if(aCh){g.save();g.translate(shx-1.9,shy+1);g.scale(.86,.86);pauldron(0,0);g.restore()}
  if(sp&&sp.chg>0){const tx=px+ca*(38-off),ty=py+sa*(38-off);halo(tx,ty,10+12*sp.chg,'#ff4a4a',.9);g.globalCompositeOperation='lighter';g.fillStyle='#ff4a4a';circ(tx,ty,2+5*sp.chg+Math.sin(T*40));g.fill();g.globalCompositeOperation='source-over'}
@@ -7301,7 +7308,7 @@ drawP=function(){const s=SCN,fl=PZ&&s&&s.k==='exe'?(s.reFl!==undefined?s.reFl:s.
  if(!(fl>0))return reDP();g.save();g.beginPath();g.rect(-1e5,-1e5,2e5,1e5+fl+2);g.clip();try{reDP()}finally{g.restore()}};
 const reFloor=o=>{const h=P.on?P.y:scFloor(P.x,P.y),b=scFloor(o.x,o.y-2);return b>h?scFloor(P.x,b-1):h};   /* the lower floor, under the hero */
 const reOn=(x,y,x0)=>{for(let i=0;i<60&&scFloor(x,y-2)!==y&&Math.abs(x-x0)>.5;i++)x+=clamp(x0-x,-4,4);return x};   /* x walked towards x0 onto floor y */
-const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===2?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
+const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
 /* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa). During these scenes the boss is hidden from drawE
    (o.inv=1) and drawn by xaBoss: the same sprite, but the wind-up glyph is never drawn, the red outline and ground cracks only on the one big
    wind-up (tel), and the swing direction can be forced (dn). The end picture under the "Defeated" panel may carry drawings of its own:
@@ -9349,7 +9356,7 @@ FIN.gen=c=>{
    while they turn pale and his aura pulses; then he throws the body across the hall: it hits the floor, slides and lies still, and he flicks his cape and bows. 4.8 s ===== */
 /* ps: how each weapon the hero lets fall comes to rest on the floor: [height of the grip above the floor, angle], measured from weapon2's drawing
    (t/m_weap.js): the sword and the rapier lie on guard and tip, the axe on its lower bit and butt, the trident on a prong and its butt spike, the bow on its string side (belly up), the daggers side by side */
-const psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};
+const psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};psRest[7]=psRest[2];
 EXE.count=c=>{
  /* h0: where the hero fell; hx: where he holds them (off the walls: 72, so that his cape, 48 behind him, stays on the screen), bx: he stands 24 behind them (his face at the nape of their neck, his head drawn over it); ly: the floor where the body lands */
  const h0=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=h0<WW/2?1:-1,hx=clamp(h0,72,WW-72),bx=hx-td*24,by=y1-34,f0=P.f;
@@ -11417,7 +11424,7 @@ const OQPL=[0,0,0,0],OQPB=[];for(let i=0;i<OQP.NB;i++)OQPB.push({x:0,y:0,vx:0,vy
 /* per weapon and attack: ln = how far the body tips into the blow (the bow: back from it), dx = the surge forward in px, wide = how much wider the sweep is */
 const OQPW={'0L':{ln:.14,dx:3,wide:1.12},'0H':{ln:.3,dx:6,wide:1.15},'1L':{ln:.34,dx:5,wide:1},'1H':{ln:.5,dx:9,wide:1.1},'2L':{ln:.18,dx:3,wide:1.18},'2H':{ln:.36,dx:5,wide:1.22},
  '3L':{ln:-.16,dx:-3,wide:1},'3H':{ln:-.3,dx:-7,wide:1},'4L':{ln:.16,dx:3,wide:1.1},'4H':{ln:.28,dx:5,wide:1.15},'5L':{ln:.4,dx:6,wide:1},'5H':{ln:.55,dx:10,wide:1.1},'6L':{ln:.3,dx:5,wide:1.08},'6H':{ln:.46,dx:8,wide:1.12}};
-const OQPLEN=[55,104,62,0,30,64,104-TRGR];   /* from the hand to the end of each weapon, for the bubbles along its path */
+const OQPLEN=[55,104,62,0,30,64,104-TRGR];OQPLEN[7]=OQPLEN[2];   /* from the hand to the end of each weapon, for the bubbles along its path */
 /* is the swim drawing acting on the hero being drawn right now (asked by the hooks inside drawP; OQPV is a var so that a drawing made while the page loads finds it empty, not missing) */
 function oqpOn(){return OQPV?OQPV.on:0}
 /* does the swim drawing act now */
@@ -11519,7 +11526,7 @@ function oqpSw(sp){const v=OQPV,w=P.w,W0=OQPW[w+P.act];if(!W0||!v.on)return sp;
  if(sp.q>0&&sp.r<.35&&sp.t!=='spin'&&!sp.sh){const aa=sp.aa!==undefined?sp.aa:clamp(sp.ang,-2.8,1.8)*.7+.35,L=(w===4&&P.fst?4:OQPLEN[w])+sp.off;
   v.tp=1;v.tx=3.9+Math.cos(aa)*9.8+Math.cos(sp.ang)*L;v.ty=-38.6+Math.sin(aa)*9.8+Math.sin(sp.ang)*L}
  return sp}
-for(let w=0;w<7;w++){oqPose(w,'L',oqpSw);oqPose(w,'H',oqpSw)}
+for(let w=0;w<WP.length;w++){oqPose(w,'L',oqpSw);oqPose(w,'H',oqpSw)}
 /* after the hero: my bubbles, the ring and the lines of the swim boost. World units */
 function oqpFx(){const v=OQPV,dt=Math.min(DT,.05);g.save();try{oqpFx1(v,dt)}finally{g.restore()}}
 function oqpFx1(v,dt){
@@ -12173,7 +12180,7 @@ function mergeSave(b){
  if(b.shs&&typeof b.shs==='object')for(const k in b.shs)if(SH[k])a.shs[k]=clamp(Math.max(a.shs[k]|0,b.shs[k]|0),0,5);
  a.perks.forEach(k=>{if(!a.pl[k])a.pl[k]=1});
  a.tier=clamp(Math.max(a.tier|0,b.tier|0),0,5);a.best=Math.max(a.best|0,b.best|0);
- if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5,6])if(b.wf[k])a.wf[k]=1;a.gk=Math.max(a.gk|0,b.gk|0);if(a.gk>=50&&!a.races.includes('goblin'))a.races.push('goblin');a.fiN=clamp(Math.max(a.fiN|0,b.fiN|0),0,999);a.oq=((a.oq|0)|(b.oq|0))&7;if(a.fiN>=3&&!a.races.includes('fish'))a.races.push('fish');
+ if(b.wf&&typeof b.wf==='object')for(const k of [1,2,3,4,5,6,7])if(b.wf[k])a.wf[k]=1;a.gk=Math.max(a.gk|0,b.gk|0);if(a.gk>=50&&!a.races.includes('goblin'))a.races.push('goblin');a.fiN=clamp(Math.max(a.fiN|0,b.fiN|0),0,999);a.oq=((a.oq|0)|(b.oq|0))&7;if(a.fiN>=3&&!a.races.includes('fish'))a.races.push('fish');
  if((+b.t||0)>(+a.t||0)){
   if(Array.isArray(b.aw))a.aw=b.aw.filter((k,i,l)=>AR[k]&&a.ar[k]&&l.indexOf(k)===i);
   if(Array.isArray(b.wl))a.wl=b.wl.slice(0,2);if(b.mat&&typeof b.mat==='object')a.mat={iron:b.mat.iron|0,wood:b.mat.wood|0};
@@ -12622,7 +12629,7 @@ const HNR=15.9,HNSF=[2.9,-38.6],HNSB=[-3.9,-38.9];   /* reach of an arm; front a
 const HNSTAND={x:0,y:0,lean:0,legs:[0,0,0,0],ang:-.3,off:0,hand:[13.6,-37.2],back:[-3.9,-25.7]};   /* the hero as he stands at rest, in pose form */
 const HNWK=[-.46,.3,.4,.12];   /* the wide stance of somebody at work */
 const HNBOW={y:52,sc:.86,s0:48,sa:6};   /* enhancing the bow: its middle stands 52 above the floor in the vise, the wax runs 6 up and down around 48 */
-const HNOFF=[0,-59,-15,0,3.5,-9,-57];   /* on the whetstone: how far each weapon is pushed along its line so the edge meets the stone (the daggers 3.5, not 11: the arm stayed short and the hero steps closer instead) */
+const HNOFF=[0,-59,-15,0,3.5,-9,-57];HNOFF[7]=HNOFF[2];   /* on the whetstone: how far each weapon is pushed along its line so the edge meets the stone (the daggers 3.5, not 11: the arm stayed short and the hero steps closer instead) */
 let HNO=null;   /* the pose that fades out after the forge is left: {t, from} */
 const hnHip=l=>{const e=(t,k)=>11*Math.cos(t)+14*Math.cos(t+k);return(25-Math.max(e(l[0],l[1]),e(l[2],l[3])))*.9};
 /* a point of the world in the body units of pose z (the body is mirrored when the hero faces left) */
@@ -12934,7 +12941,7 @@ function drawForgeProp(){
    g.restore();g.lineCap='butt'}
   else if(done){/* a honed blade rises from the stone, a cold light running along it */
    g.save();g.translate(x-2,G-34-lift);halo(0,-6,70,'#8fdcff',.75);g.rotate(-.5+Math.sin(T*3)*.06);hnEnW(-24,w,f,dn);
-   {const L=w===1||w===6?80:w===4?26:w===5?60:w===2?58:52,u=(T*1.1)%1;halo(-24+L*u,0,12,'#ffffff',.9*(1-u))}g.restore()}
+   {const L=w===1||w===6?80:w===4?26:w===5?60:axeW(w)?58:52,u=(T*1.1)%1;halo(-24+L*u,0,12,'#ffffff',.9*(1-u))}g.restore()}
   hnFgOver(f,done);if(!done){const bw=120,bx=x-bw/2,by=G-132;g.fillStyle='rgba(8,4,16,.8)';rr(bx-3,by-3,bw+6,16,8);g.fill();g.fillStyle=k==='temper'?lg(bx,0,bx+bw,0,'#5aa8e8','#e8f6ff'):(k==='string'||k==='carve'?lg(bx,0,bx+bw,0,'#6ac84a','#e0ffc0'):lg(bx,0,bx+bw,0,'#ff8a2a','#ffe9a0'));rr(bx,by,Math.max(10,bw*p),10,5);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=1.2;rr(bx-3,by-3,bw+6,16,8);g.stroke();
    if(k==='forge'){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(bx+bw*.3-.6,by-2,1.2,14)}
    g.font='bold 12px '+FB;g.textAlign='center';g.strokeStyle='#000000';g.lineWidth=3;g.fillStyle='#ffffff';const t=FTTL[k]+WP[w].n;g.strokeText(t,x,by-10);g.fillText(t,x,by-10);
@@ -13160,7 +13167,7 @@ function fxStep(dt){
 let mtab='inv';const ICN={};
 const PKC={vamp:'#d1103a',fast:'#ffd24a',glass:'#8fdcff',tank:'#7dff9b',thorns:'#6aa84f',berserk:'#ff7a2a',storm:'#b08aff',second:'#f4f0ff',lucky:'#ffb020'};
 const RLC={phantom:'#c58bff',chrono:'#ffd24a',iron:'#c0c8d8',quiver:'#9dff7a',feather:'#8fdcff',ember:'#ff7a2a',frost:'#8ad8ff',boots:'#c9a46b',lens:'#ff5d7a',sheath:'#b08aff'};
-const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5],[-41,.37]];
+const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5],[-41,.37]];WIC[7]=WIC[2];
 const inits=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
 /* ================= item pictures: one small drawing per perk, relic and boon ================= */
 /* drawn around (0,0) in a box of about 22 px; fI = filled shape with a dark outline, lI = line art with a dark edge */
@@ -13299,7 +13306,7 @@ const gearOwned=id=>id.startsWith('sh:')?SAVE.shs[id.slice(3)]>0:(SAVE.perks.inc
 function shInfo(k,L){return k==='thr'?'Damage '+(12+4*L)+' ('+Math.round((12+4*L)*SHRET*10)/10+' on its way back), range '+(300+40*L)+', '+shBounces(L)+' bounces, '+SHCD+' s between throws. Level 5: stuns what it hits.':'Parry window '+(.22+(k==='lng'?.08:.05)*L).toFixed(2)+' s. Level 5: blocking costs no stamina and you can parry red attacks.'}
 function render(){
  const shs=Object.keys(SH),pks=Object.keys(PK),rls=Object.keys(RL),oS=shs.filter(k=>SAVE.shs[k]>0),oP=pks.filter(k=>SAVE.perks.includes(k)),oR=rls.filter(k=>SAVE.relics.includes(k));
- const ars=Object.keys(AR),oA=ars.filter(k=>SAVE.ar[k]),cw=carried(),nF=1+[1,2,3,4,5,6].filter(forged).length,total=WP.length+shs.length+pks.length+rls.length+ars.length,have=nF+oS.length+oP.length+oR.length+oA.length;
+ const ars=Object.keys(AR),oA=ars.filter(k=>SAVE.ar[k]),cw=carried(),nF=1+[1,2,3,4,5,6,7].filter(forged).length,total=wpN()+shs.length+pks.length+rls.length+ars.length,have=nF+oS.length+oP.length+oR.length+oA.length;
  $('sp').innerHTML='Skill points: <b>'+P.sp+'</b> &nbsp;|&nbsp; Equipment found: <b>'+have+' of '+total+'</b> &nbsp;|&nbsp; This island: '+SS.kills+(SS.kills===1?' kill, ':' kills, ')+Math.round(SS.dealt)+' damage dealt, '+Math.round(SS.taken)+' taken, '+fmt(SS.time)+' &nbsp;|&nbsp; Run: '+ST.kills+(ST.kills===1?' kill, ':' kills, ')+ST.chests+(ST.chests===1?' chest':' chests');
  const vis={next:pending,shop:mode==='play'&&CUR.goal==='rest'&&!!CUR.shop,forge:mode==='play'&&!!CUR.forge&&cleared&&!FG,inv:1,skills:1,race:1,run:1,save:1,sound:1,admin:1};
  if(!vis[mtab])mtab=pending?'next':'inv';
@@ -13342,7 +13349,9 @@ function render(){
    +ars.map(k=>slot(AR[k].slot,worn(k)?icon('armor',k):'',worn(k)?AR[k].n:'')).join('')
    +slot('Race',icon('race',SAVE.race),RC[SAVE.race].n);
   const none='<p class="none">None yet. Look in chests, and beat mini bosses for more.</p>';
-  let h='<h3>Weapons <span class="nt">'+nF+' of '+WP.length+' owned, you carry '+cw.length+' of 2</span></h3><p class="info">Iron: '+SAVE.mat.iron+' · Wood: '+SAVE.mat.wood+'. Knights drop iron and goblins drop wood. New weapons are made at a forge and kept for good: many islands have one, and so does every rest stop. A forge can also enhance a carried weapon for the rest of the run.</p><div class="cards">'+WP.map((w,i)=>{
+  let h='<h3>Weapons <span class="nt">'+nF+' of '+wpN()+' owned, you carry '+cw.length+' of 2</span></h3><p class="info">Iron: '+SAVE.mat.iron+' · Wood: '+SAVE.mat.wood+'. Knights drop iron and goblins drop wood. New weapons are made at a forge and kept for good: many islands have one, and so does every rest stop. A forge can also enhance a carried weapon for the rest of the run.</p><div class="cards">'+WP.map((w,i)=>{
+   /* Storm's Rage: nothing while it is switched off; until it is yours, a placeholder card that tells nothing (the real black card comes with its unlock) */
+   if(i===7&&!forged(7))return srLive()?card('','Weapon · ???','???','Obtain: unknown','','lk srk'):'';
    if(!forged(i))return card(icon('weapon',i),i===5?'Weapon · dropped by Count Carmine on Hard or God':oqvWon(i)?'Weapon · won in the ocean quest on Hard or God':'Weapon · not forged yet',w.n,hdD('w',i,w.info+(i===5||oqvWon(i)?'':' Forging it takes '+costText(i)+'.')),'','lk');
    const en=(P.en&&P.en[i])|0;
    const ca=cw.includes(i),b=ca?'<button data-w="'+i+'" class="'+(P.w===i?'on':'')+'">'+(P.w===i?'In hand':'Use')+'</button>'+(cw.length>1?'<button data-wc="'+i+'">Put away</button>':''):'<button data-wc="'+i+'"'+(cw.length>=2?' disabled':'')+'>'+(cw.length>=2?'Carry (put one away first)':'Carry')+'</button>';
@@ -13481,7 +13490,7 @@ const ADMH='234955fa97b8f0df',ADMSP=[10,50,250],admHas=(o,k)=>Object.keys(o).inc
    own: owned by this save; keep: cannot be removed; use: in use (carried, worn, chosen); cap: how many can be in use; uh: the words for "in use";
    lv: the lowest and highest level, gl reads a level and sl sets it */
 const ADT={
- wp:{d:k=>WP[k].info,h:'Weapons',ids:()=>WP.map((_,i)=>String(i)),n:k=>WP[k].n,ic:k=>icon('weapon',+k),tag:()=>'',own:k=>forged(+k),keep:k=>k==='0',use:k=>carried().includes(+k),cap:()=>2,u:['Carry','Carried'],uh:'carried'},
+ wp:{d:k=>WP[k].info,h:'Weapons',ids:()=>WP.map((_,i)=>String(i)).filter(k=>k!=='7'||srLive()),n:k=>WP[k].n,ic:k=>icon('weapon',+k),tag:()=>'',own:k=>forged(+k),keep:k=>k==='0',use:k=>carried().includes(+k),cap:()=>2,u:['Carry','Carried'],uh:'carried'},
  sh:{d:k=>SH[k].d,h:'Shields',ids:()=>Object.keys(SH),n:k=>SH[k].n,ic:k=>icon('shield',k,0),tag:()=>'',own:k=>SAVE.shs[k]>0,use:k=>SAVE.she===k,cap:()=>1,u:['Carry','Carried'],uh:'carried',lv:[1,5],gl:k=>SAVE.shs[k]|0,sl:(k,n)=>{SAVE.shs[k]=n}},
  ar:{d:k=>armorDesc(k),h:'Armor',ids:()=>Object.keys(AR),n:k=>AR[k].n,ic:k=>icon('armor',k),tag:k=>AR[k].slot,own:k=>!!SAVE.ar[k],use:k=>SAVE.aw.includes(k),cap:()=>Object.keys(AR).length,u:['Wear','Worn'],uh:'worn',lv:[0,ARUP],gl:k=>armLv(k),sl:(k,n)=>{SAVE.al[k]=n}},
  pk:{d:k=>PK[k].d,h:'Perks',ids:()=>Object.keys(PK),n:k=>PK[k].n,ic:k=>icon('perk',k),tag:()=>'',own:k=>SAVE.perks.includes(k),use:k=>P.pk.includes(k),cap:()=>2,u:['Use','In use'],uh:'in use',lv:[1,5],gl:k=>clamp(SAVE.pl[k]|0,1,5),sl:(k,n)=>{SAVE.pl[k]=n}},
@@ -13567,13 +13576,13 @@ function adDo(c,k){
   return t==='rc'?nm+' is your race now.':nm+(u?(t==='wp'?' put away.':' taken off.'):t==='wp'||t==='sh'?' carried.':t==='ar'?' worn.':' in use.')}
  /* the old give buttons and "Unlock everything": unlocks go through mergeSave, the same road a save code takes, which only ever adds and leaves the loadout alone */
  let b=null,msg='';
- if(c==='all'){b={perks:Object.keys(PK),relics:Object.keys(RL),ar:{},shs:{},wf:{}};Object.keys(AR).forEach(q=>{b.ar[q]=1});Object.keys(SH).forEach(q=>{b.shs[q]=1});WP.forEach((_,w)=>{if(w)b.wf[w]=1});msg='Every weapon, shield, armor piece, perk and relic is owned now.'}
+ if(c==='all'){b={perks:Object.keys(PK),relics:Object.keys(RL),ar:{},shs:{},wf:{}};Object.keys(AR).forEach(q=>{b.ar[q]=1});Object.keys(SH).forEach(q=>{b.shs[q]=1});WP.forEach((_,w)=>{if(w&&(w!==7||srLive()))b.wf[w]=1});msg='Every weapon, shield, armor piece, perk and relic is owned now.'}
  else if(c==='max'){b={pl:{},shs:{},al:{}};SAVE.perks.forEach(q=>{b.pl[q]=5});Object.keys(SH).forEach(q=>{if(SAVE.shs[q]>0)b.shs[q]=5});Object.keys(AR).forEach(q=>{if(SAVE.ar[q])b.al[q]=ARUP});msg='Every owned perk and shield is at level 5, every owned armor piece at level '+ARUP+'.'}
  else if(c==='pk'&&admHas(PK,k))b={perks:[k]};
  else if(c==='rl'&&admHas(RL,k))b={relics:[k]};
  else if(c==='ar'&&admHas(AR,k))b={ar:{[k]:1}};
  else if(c==='sh'&&admHas(SH,k))b={shs:{[k]:1}};
- else if(c==='wp'&&/^[1-9]\d?$/.test(k)&&+k<WP.length)b={wf:{[k]:1}};
+ else if(c==='wp'&&/^[1-9]\d?$/.test(k)&&+k<WP.length&&(+k!==7||srLive()))b={wf:{[k]:1}};
  else if(c==='rc'&&(k==='all'||(k!=='human'&&admHas(RC,k)))){b={races:k==='all'?Object.keys(RC):[k]};if(k==='all')msg='Every race is unlocked.'}
  if(!b)return'';
  /* like a shield found in a chest, a first shield is put on at once: loading the save would do the same */
@@ -13771,7 +13780,8 @@ const HDS={
   ()=>['Ranged. Tap E for arrows, hold E for tight shots, R fires piercing ones.'],
   ()=>['Very fast. Q throws a dagger that bleeds a foe; press E to pull it out.'],
   ()=>["The Count's blade: fast, long thrusts. A vampire gains his powers."],
-  ()=>['Q throws it through foes and it flies back. +'+hdPct(TRW)+'% in water or storms.']],
+  ()=>['Q throws it through foes and it flies back. +'+hdPct(TRW)+'% in water or storms.'],
+   ()=>['The secret thunder axe. For now it fights like the Axe.']],
  rc:{vampire:'Your blows fill a blood bar that heals you. Dashes turn you into bats.',
   wolfkin:'Speed and attacks +15%, damage +10% below half health, health -15%.',
   goblin:'20% faster attacks, and a chance to duck under a blow or a shot.',
@@ -14133,10 +14143,10 @@ const winPZ=()=>({legs:[-1.5,1.5,-1.5,1.7],lean:0,hand:[(WINHR[0]-WINX)/WINS,(WI
    either side of its middle and never sinks into them. WINL[w] = [x, y, angle] of the weapon's origin on the right side, at size WINSW; the left side
    is its mirror image, except the axe, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
    the upper step against the throne's left arm, behind the weapon there (WINSH: [x, y, tilt] of each kind at size .8, its foot on the step) */
-const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA=[446.1,338.7,-.019];
+const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA=[446.1,338.7,-.019];WINL[7]=WINL[2];
 function winArms(){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2);
  if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std;drawShield(SAVE.she,e[0],e[1],e[2],.8,false)}
- ws.forEach((w,i)=>{const q=i&&w===2?WINLA:WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
+ ws.forEach((w,i)=>{const q=i&&axeW(w)?WINLA:WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
   g.save();g.translate(400+d*(q[0]-400),q[1]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
 function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
@@ -14264,7 +14274,7 @@ function step(dt){
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}
- {const cw=carried();for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9][P.w]||1});stats()}}
+ {const cw=carried();for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}
  upP(dt);shSpStep(dt);platStep(dt);matStep(dt);
  enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
