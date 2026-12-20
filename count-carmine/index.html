@@ -91,6 +91,14 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 #menu h3{margin:.75em 0 .25em;font:700 1.08em var(--disp);letter-spacing:.06em;color:var(--m-gold)}
 /* a heading is a short name; a count or an explanation after it is a small grey note inside the same h3 */
 .nt{font:400 .82em var(--body);letter-spacing:0;color:var(--m-mut);margin-left:.4em}
+/* the arrow after a camp section's name (cfPass): "Show more" opens a folded section, "Show less" folds it to its heading. Its words come from CSS,
+   so the heading's own text stays as it was; a folded section stays in the page, only not shown */
+#menu h3 .cfb{font:400 .68em var(--body);letter-spacing:0;line-height:1.5;padding:0 .65em;margin-left:.55em;vertical-align:.14em;border-radius:.7em;border:1px solid var(--m-line);background:none;color:var(--m-mut)}
+#menu h3 .cfb:hover:not(:disabled),#menu h3 .cfb:focus-visible{background:none;color:var(--m-fg);border-color:var(--m-fg)}
+#menu h3 .cfb::after{content:"Show more \25BE"}
+#menu h3 .cfb[aria-expanded="true"]::after{content:"Show less \25B4"}
+/* a message line (role status) holding a message shows even in a folded section: Save now, in an open one, answers in Save code's line */
+#menu .cfz:not(p[role=status]:not(:empty)){display:none!important}
 #menu button{font:inherit;color:var(--m-fg);background:var(--m-btn);border:1px solid var(--m-bd);border-radius:.65em;padding:.42em .75em;cursor:pointer}
 #menu button:hover:not(:disabled){background:var(--m-btn-h)}
 #menu button:disabled{opacity:.4;cursor:default}
@@ -961,7 +969,7 @@ function sgRender(fresh){const m=$('sg-box');if(!m)return;if(fresh){SG.cap=null;
  /* the Game section: hidden while no feature has added a row */
  const q=sgRows(SGROWS,'g');
  h+='<div id="sg-game"'+(q?'':' hidden')+'><h3>Game <span class="nt">This device only</span></h3><div class="gr">'+q+'</div></div>';
- m.innerHTML=h}
+ m.innerHTML=h;cfPass()}
 /* clicks in the two sections stop here, so the camp does not draw the whole tab again under the pointer */
 function sgClick(e){const b=e.target.closest&&e.target.closest('button');if(!b)return;e.stopPropagation();if(b.disabled)return;const d=b.dataset;
  if(d.sgk){const [a,i]=d.sgk.split(':');if(!SGA[a])return;SG.cap={a,i:+i};SG.ask=0;SG.msg='';try{b.blur()}catch(x){}sgRender()}
@@ -13158,9 +13166,9 @@ function render(){
  /* while the island still has foes on it the camp is only good for spending skill points */
  const full=campFull();$('lockn').hidden=full;
  if(!full){$('lockn').textContent='This island is not cleared yet. You can spend skill points on the Skills tab now. Weapons, shields, armor, perks, relics and race can only be changed once every foe here is beaten.';
-  const m=$('menu');if(m.querySelectorAll)m.querySelectorAll('#tab-inv button,#tab-race button').forEach(b=>{b.disabled=true})}
+  const m=$('menu');if(m.querySelectorAll)m.querySelectorAll('#tab-inv button:not(.cfb),#tab-race button:not(.cfb)').forEach(b=>{b.disabled=true})}
  $('go').hidden=pending;$('go').textContent=mode==='title'?'Close':'Resume';
- $('stay').hidden=!pending;$('note').textContent=pending&&chests.some(c=>!c.open)?'A chest on this island is still closed.':''}
+ $('stay').hidden=!pending;$('note').textContent=pending&&chests.some(c=>!c.open)?'A chest on this island is still closed.':'';cfPass()}
 function renderDev(){
  $('dv-i').textContent='"200+ fps" redraws the game up to 250 times a second while you play (the counter is in the bottom left corner). A screen shows only as many of those frames as its refresh rate, often 60 or 144 a second, but the game still answers your keys sooner. "Match the screen" is gentler on a laptop battery. With sharpness on "auto" the picture is drawn a little less sharp if that is what it takes to hold 200. Right now: '+FPS+' fps'+(SCAP<SCAPMAX?', sharpness lowered to keep the speed':'')+'.';
  $('dv-b').innerHTML='<button data-dev="fps:fast" class="'+(DEV.fps==='fast'?'on':'')+'">200+ fps</button><button data-dev="fps:screen" class="'+(DEV.fps==='screen'?'on':'')+'">Match the screen</button><button data-dev="q:auto" class="'+(DEV.q==='auto'?'on':'')+'">Sharpness: auto</button><button data-dev="q:full" class="'+(DEV.q==='full'?'on':'')+'">Sharpness: always full</button>'}
@@ -13609,7 +13617,7 @@ function hdD(kind,id,full){HDP=[kind,id];return full}
 const hdPlain=t=>String(t).replace(/<[^>]*>/g,'');
 /* the two texts as one control. inl: inside a row's own <small> (the Skills tab) */
 function hdDet(kind,id,full,inl){const L=hdShort(kind,id);if(!L.length)return'';const s=L.map(sgTx).join('<br>');
- if(hdPlain(full).length<=hdPlain(s).length+8)return'';const k=hdKeyOf(kind,id),a=inl?'span':'small',tip=sgKey('e')+' opens or closes every description on this tab';
+ if(hdPlain(full).length<=hdPlain(s).length+8)return'';const k=hdKeyOf(kind,id),a=inl?'span':'small',tip=sgKey('e')+' opens or closes every description shown on this tab';
  return'<details class="hdd'+(inl?' hdi':'')+'" data-hdd="'+esc(k)+'"'+(HDO[k]?' open':'')+'><summary><'+a+' class="hds">'+s+'</'+a+'><span class="hdb" title="'+esc(tip)+'"><i>Details</i><i>Less</i></span></summary><'+a+' class="hdf">'+full+'</'+a+'></details>'}
 /* card(): the description of a card. Full detail, or an item without a short line: the text as it always was */
 function hdSm(t){const p=HDP;HDP=null;return(p&&hdOn()&&hdDet(p[0],p[1],t))||'<small>'+t+'</small>'}
@@ -13618,8 +13626,37 @@ function hdRow(kind,id,full){return(hdOn()&&hdDet(kind,id,full,1))||full}
 {const m=$('menu');if(m)m.addEventListener('click',e=>{const s=e.target&&e.target.closest&&e.target.closest('summary'),d=s&&s.parentNode;if(!d||!d.dataset||!d.dataset.hdd)return;
   if(d.open)delete HDO[d.dataset.hdd];else HDO[d.dataset.hdd]=1;sfx(d.open?'hd_less':'hd_details')})}
 /* the key: while the camp is open in play, the Attack/open key opens every description of the tab, or closes them when all are open */
-function hdKey(){if(!menuOpen||FG||!tap('e'))return;const t=$('tab-'+mtab),L=t&&t.querySelectorAll?[...t.querySelectorAll('details.hdd')]:[];if(!L.length)return;
+function hdKey(){if(!menuOpen||FG||!tap('e'))return;const t=$('tab-'+mtab),L=t&&t.querySelectorAll?[...t.querySelectorAll('details.hdd')].filter(d=>!d.closest('.cfz')):[];if(!L.length)return;   /* those in a folded section are left as they are */
  const op=L.some(d=>!d.open);L.forEach(d=>{d.open=op;if(op)HDO[d.dataset.hdd]=1;else delete HDO[d.dataset.hdd]});sfx(op?'hd_details':'hd_less')}
+/* ---------- folding the camp's sections: every section heading of the camp has an arrow right after its name. A folded section shows only its
+   heading, whose note says what is in it; "Show more" opens it, "Show less" folds it again. Each tab opens with its first section showing and
+   the others folded (CFT: the letter a section is kept under, and 1 when it starts folded); a heading not in CFT starts open. The boon offer and
+   the way ahead are never folded, since keys 1 to 3 act on their cards, and a heading with nothing under it gets no arrow. What the player
+   changes is kept on this device (preference 'cfold': the letters of the sections turned from how they start). A section is everything after
+   its heading up to the next heading, or up to a block holding one; folding gives those a class (cfz), never `hidden`, which the game uses for
+   its own things, so they stay in the page. cfPass() runs after every drawing of the camp (render, sgRender) and leaves alone what is already
+   right. CFT and CFO are var: sgRender can run before these lines on page load */
+var CFT={blh:['a',1],'shop:Merchant':['b',0],'forge:The forge':['c',0],'forge:Enhance a weapon':['d',1],'inv:Equipped now':['e',0],'inv:Weapons':['f',1],'inv:Shields':['g',1],
+ 'inv:Armor':['h',1],'inv:Perks':['i',1],'inv:Relics':['j',1],avh:['k',1],'skills:Skills':['l',0],'race:Race':['m',0],'run:This island':['n',0],'run:Boons this run':['o',1],
+ 'run:Difficulty':['p',1],'run:Peril':['q',1],'run:Endless mode':['r',1],'save:Your run':['s',0],'save:This save and its password':['t',1],'save:Online save':['u',1],
+ 'save:Speed and sharpness':['v',1],'sv-h':['w',1],'save:Save code':['x',1],'sound:Sound':['y',0],'sound:Controls':['z',1],'sound:Game':['A',1],'sn-lh':['B',1],
+ 'admin:Admin panel':['C',0],'admin:Quick actions':['D',0],'admin:This run':['E',1],'admin:Kept forever':['F',1],'admin:Teleport':['G',1],'admin:Lock':['H',1]},CFO=null;
+const cfSec=h=>h.tagName==='H3'&&!h.closest('.sng'),cfName=h=>(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent).trim();
+function cfKey(h){if(h.id)return h.id;const t=h.closest('[role=tabpanel]');return(t?t.id.replace('tab-',''):'')+':'+cfName(h)}
+function cfFold(k){if(!CFO){CFO={};const s=String(sgGet('cfold',''));for(const q in CFT)if(s.includes(CFT[q][0]))CFO[q]=!CFT[q][1]}return k in CFO?CFO[k]:!!(CFT[k]&&CFT[k][1])}
+/* the part a heading folds: its next siblings up to the next heading, or up to a block holding one */
+function cfBody(h){const L=[];for(let e=h.nextElementSibling;e&&!cfSec(e)&&![...e.querySelectorAll('h3')].some(cfSec);e=e.nextElementSibling)L.push(e);return L}
+const cfHas=e=>!!(e.children.length||e.textContent.trim()||/^(INPUT|TEXTAREA|SELECT|BUTTON)$/.test(e.tagName));
+function cfPass(){const m=$('menu');if(!m||!CFT||!m.querySelectorAll)return;
+ for(const h of [...m.querySelectorAll('[role=tabpanel] h3')].filter(cfSec)){
+  const k=cfKey(h),body=cfBody(h),fix=k==='bnh'||k==='rth'||!body.some(cfHas),f=!fix&&cfFold(k);let b=h.querySelector('.cfb');
+  if(fix){if(b)b.remove()}
+  else{if(!b){b=document.createElement('button');b.type='button';b.className='cfb';const nt=h.querySelector('.nt');h.insertBefore(b,nt&&nt.parentNode===h?nt:null)}
+   b.dataset.cf=k;b.setAttribute('aria-expanded',f?'false':'true');b.setAttribute('aria-label',(f?'Show more: ':'Show less: ')+cfName(h))}
+  body.forEach(e=>e.classList.toggle('cfz',f))}}
+function cfFlip(k){const f=!cfFold(k);CFO[k]=f;let s='';for(const q in CFT)if(q in CFO&&CFO[q]!==!!CFT[q][1])s+=CFT[q][0];sgSet('cfold',s);cfPass();sfx(f?'hd_less':'hd_details')}
+/* caught on the way down and stopped there: the camp does not draw its tab again under the pointer, so the arrow keeps the keyboard focus */
+{const m=$('menu');if(m)m.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.cfb');if(!b||!b.dataset.cf)return;e.stopPropagation();cfFlip(b.dataset.cf)},true)}
 /* ================= HUD ================= */
 function hbar(x,y,w,h,v,c0,c1){
  g.fillStyle='rgba(8,4,16,.75)';rr(x-1,y-1,w+2,h+2,(h+2)/2);g.fill();
