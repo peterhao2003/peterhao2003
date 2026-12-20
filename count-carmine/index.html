@@ -6874,7 +6874,7 @@ const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:
    pal    0..1 pallor: the skin drains to a grey white (blood drained)
    shut   1: eyes closed
    nb     1: no blinking while hurt (scenes nearly always want it)
-   crown  1: a gold crown on the helmet (the Victory screen) */
+   crown  1: a gold crown on the helmet (unused since the owner found it weird on the Victory screen's helmet) */
 /* the crown of pz.crown, on top of the helmet; hy = the middle of the head, in body units */
 function pzCrown(hy){g.save();g.lineJoin='round';g.fillStyle=lg(0,hy-15,0,hy-6,'#fff0a0','#ffd24a','#c8962a');g.strokeStyle=OL;g.lineWidth=1.1;
  g.beginPath();g.moveTo(-4.2,hy-6.6);g.lineTo(-5.4,hy-13);g.lineTo(-2.2,hy-10);g.lineTo(.9,hy-14.6);g.lineTo(4,hy-10);g.lineTo(7.2,hy-13);g.lineTo(6,hy-6.6);g.closePath();g.fill();g.stroke();
@@ -14117,14 +14117,17 @@ function panel(title,lines){
  g.fillStyle='#ffffff';g.font='14px '+FB;lines.forEach((l,i)=>g.fillText(l,W/2,178+i*24))}
 const WINX=400,WINS=2.2;   /* where the seated hero's feet are on the Victory screen (on the upper step, in the middle of the throne), and the hero's size there
    (1.7 until the owner's throne pose: at that size the arms only just reached the throne's arms, held out straight) */
-/* the hero sits squarely, a foot on each side, and rests on the throne's arms (buildCastle draws them 358..372 and 428..442 wide, their tops at
+/* the hero sits like the camp's sit (jcRpose): both thighs forward and level, so that the seat, and with it the arms, stay as high as before, the
+   shins straight down and the feet on the upper step; the helmet as in play. The owner: "the legs of the victory screen and the lower body and helmet
+   is so weird please just make it look normal": until then one thigh went forward and one back ("a foot on each side"), which the side-on drawing
+   shows as the splits, and a crown sat on the helmet. The hands rest on the throne's arms (buildCastle draws them 358..372 and 428..442 wide, their tops at
    G-70) like a king sitting back: a hand over each one's front end, at WINHL and WINHR in the world, both elbows bent outward to about 115-120 degrees (the owner: "his arms
    look weird give him this pose", with a picture of a man on a throne, his arms laid on its arms; hands further out than this leave the
    arms almost straight, the old look). ef turns the front arm's elbow outward too:
    arm2's own bend would point it in at the body. jaHero's sp keeps the hands there through the seated hips and the breath.
    bare: no weapon or shield slung on the back (the bow's quiver stays) */
 const WINHL=[369,G-72],WINHR=[431,G-72];
-const winPZ=()=>({legs:[-1.5,1.5,1.5,-1.5],lean:0,hand:[(WINHR[0]-WINX)/WINS,(WINHR[1]-(G-26))/WINS],back:[(WINHL[0]-WINX)/WINS,(WINHL[1]-(G-26))/WINS],crown:1,nw:1,bare:1,sp:1,ef:1});
+const winPZ=()=>({legs:[-1.5,1.5,-1.5,1.7],lean:0,hand:[(WINHR[0]-WINX)/WINS,(WINHR[1]-(G-26))/WINS],back:[(WINHL[0]-WINX)/WINS,(WINHL[1]-(G-26))/WINS],nw:1,bare:1,sp:1,ef:1});
 /* the weapons put down on the throne's steps: the one from the hand on the right (in front of the hero), the other on the left, handles toward the
    throne. Each lies as it would come to rest there, worked out once from the weapons' outlines: it touches the steps or the floor at two points on
    either side of its middle and never sinks into them. WINL[w] = [x, y, angle] of the weapon's origin on the right side, at size WINSW; the left side
@@ -14139,7 +14142,7 @@ function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
  const sv=B;B=null;castleLive();B=sv;
  g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10);
- /* the hero on the throne: the hero's own drawing (race, armor, cape, a shield slung on the back) seated and crowned. The owner asked for it to match
+ /* the hero on the throne: the hero's own drawing (race, armor, cape, a shield slung on the back) seated, the helmet as in play. The owner asked for it to match
     "your current character's armor race and more", then: "make it so that the weapons are droped on the staors amd you sit straight looking with your
     hands on the chairs two side". So the hero sits up straight, looking ahead, a hand on each arm of the throne (winPZ), and the weapons lie on the
     steps in front (winArms), a trident still in flight among them. jaHero clears a duck and the like; the quiver arm (BQV.bk) is put back after */
