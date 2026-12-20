@@ -23,7 +23,8 @@ try{window.__noCamp=1;
  rec('a click opens the full text in place and is remembered',d.open===true&&HDO['w:0']===1,{open:d.open,HDO});
  render();d=det(cardOf('invl','Sword'));rec('it stays open when the camp draws again',d.open===true&&!det(cardOf('invl','Spear')).open,{});
  d.querySelector('.hdb').click();rec('a click on the control closes it again',d.open===false&&!HDO['w:0'],{open:d.open});
- /* the key */
+ /* the key. The camp folds its sections (cfPass) and E works on the descriptions shown, so every section of the tab is opened first */
+ if(typeof cfPass==='function')for(const b of [...$('tab-inv').querySelectorAll('.cfb[aria-expanded="false"]')])b.click();
  const all=()=>[...$('tab-inv').querySelectorAll('details.hdd')];
  D.e=1;hdKey();rec('the E action opens every description of the tab',all().length>8&&all().every(x=>x.open)&&D.e===0,{n:all().length});
  render();rec('all still open after a redraw',all().every(x=>x.open),{});
