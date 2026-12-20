@@ -71,8 +71,8 @@ try{
   rec(nm+' early (0.4 s in): it dies at once, and its picture where the blow found it crumbles (2.4 s), standing on the floor, no ghost beside it',
    e.st&&e.dead&&e.deadN===e.endN&&e.alive===0&&e.dch===1&&e.nrm===1&&e.rd===2.4&&e.b0&&e.b0.n>=150&&e.b0.edge>=2&&!e.scGhost&&e.err==='',e);
   if(l.rest==null||l.rest+.1>=l.d)rec(nm+' late: it never comes to rest before the scene ends, so a skip is the early case',e.nrm===1,l);
-  else rec(nm+' after it came to rest (0.1 s past the scene\'s rest): the body the scene shows then crumbles (2.4 s; the same outline within 2 px, at\n    most 8% fewer pixels: a grain less than a third full goes at once), no ghost beside it',
-   l.dead&&l.nrm===1&&l.rd===2.4&&l.b0&&l.pre&&l.pre.n>0&&['x0','y0','x1','y1'].every(k=>Math.abs(l.b0[k]-l.pre[k])<=2)&&l.b0.n>=l.pre.n*.92&&l.b0.n<=l.pre.n*1.01&&!l.scGhost&&l.err==='',l)}
+  else rec(nm+' after it came to rest (0.1 s past the scene\'s rest): the body the scene shows then crumbles (2.4 s; the same outline and the same\n    pixels: only a cell with nothing but faint pixels goes at once, so a thin blade at its edge stays), no ghost beside it',
+   l.dead&&l.nrm===1&&l.rd===2.4&&l.b0&&l.pre&&l.pre.n>0&&['x0','y0','x1','y1'].every(k=>l.b0[k]===l.pre[k])&&l.b0.n===l.pre.n&&!l.scGhost&&l.err==='',l)}
  out.data.skips=SK;
  {const r=mini('duelist',0,{off:1});out.data.off=r;
   rec('without scenes (every other test): no finisher, no remains; its ghost rises as before, and it dies with its chest, iron and wood',!r.st&&r.dead&&r.nrm===0&&r.ghost&&r.dch===1&&r.dmt===12,r)}
