@@ -33,7 +33,9 @@ try{
     face left over the hero none comes. Loose rocks sit under the face's top too, also beside the summit where the top drops away */
  {stage(6,0);const tp=gs.top,ry=ckRim(tp.x);hang(tp.x,G-(ry+230));c().rt=0;run(2*DT);c().rt=1e9;const q=rock();
   rec('230 px under the summit a rock comes loose from the top of the face itself',!!q&&q.y>=ckRim(q.x)+q.r&&q.y<P.y-150,q?{y:q.y,rim:ckRim(q.x),r:q.r,py:P.y}:{none:1});
-  stage(6,0);hang(tp.x,G-(ry+120));c().rt=0;run(2*DT);c().rt=1e9;rec('120 px under the summit no rock comes (none out of the sky)',!rock(),rock()||{})}
+  /* on 20 new islands, each measured for its own summit (heights differ between islands: reusing the one above gave a false alarm 1 time in 30) */
+  let seen=null;for(let k=0;k<20&&!seen;k++){stage(6,0);const tp2=gs.top,ry2=ckRim(tp2.x);hang(tp2.x,G-(ry2+120));c().rt=0;run(2*DT);c().rt=1e9;if(rock())seen={k,rim:ry2,py:P.y,q:rock()}}
+  rec('120 px under the summit no rock comes (none out of the sky), on 20 islands',!seen,seen||{})}
  {let n=0;const bad=[];for(const s of [5,6,10,14,21])for(let k=0;k<12;k++){fresh(0);keys();setupStage(s,def(s));cut=null;
    for(const q of gs.ck.rk){n++;if(q.y<ckRim(q.x)+q.r)bad.push({s,x:Math.round(q.x),y:Math.round(q.y),rim:Math.round(ckRim(q.x))})}}
   rec('every loose rock sits under the top of the face (5 climbs, 12 times each)',n>0&&!bad.length,{n,bad:bad.slice(0,6),nb:bad.length})}

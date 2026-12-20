@@ -62,7 +62,9 @@ try{window.__noCamp=1;window.__oqOn=1;
  rec('simple with foes left: the slot number only',S.tx.join()==='1',{tx:S.tx});
  enemies=[];cleared=true;S=look(2);rec('simple, forge island cleared: Iron and Wood show, +20% does not',S.tx.includes('Iron 7')&&S.tx.includes('Wood 4')&&!S.tx.includes('+20%'),{tx:S.tx});
  isle();enemies=[];cleared=true;S=look(2);rec('simple, cleared island without a forge: no Iron/Wood',S.tx.join()==='1',{tx:S.tx});
- fresh(()=>{SAVE.mat.iron=7;SAVE.mat.wood=4});{let dR=null;for(let n=0;n<60&&!dR;n++)for(let i=2;i<=NS&&!dR;i++){const o=routeOpts(i);for(const d of o)if(d.goal==='rest'||d.kind==='rest')dR=[i,d]}if(dR){setupStage(dR[0],dR[1]);cut=null;for(let i=0;i<60;i++)step(1/120);set('simple');S=look(2);rec('simple, at a rest stop (its forge is usable): Iron and Wood show',!!CUR.forge&&cleared&&S.tx.includes('Iron 7')&&S.tx.includes('Wood 4'),{tx:S.tx,forge:CUR.forge,cleared,goal:CUR.goal})}else rec('found a rest stop to test',false,{})}
+ fresh(()=>{SAVE.mat.iron=7;SAVE.mat.wood=4});{let dR=null;for(let i=2;i<=NS&&!dR;i++){const o=routeOpts(i);for(const d of o)if(d.goal==='rest'||d.kind==='rest')dR=[i,d]}
+  /* routeOpts keeps its answer per island, so one look is all a run gives; about 1 run in 6 has no rest stop on the way, then one is made as mkDef makes it */
+  if(!dR)dR=[5,{s:5,kind:'rest',goal:'rest',th:'meadow',name:'Rest',haz:'',tall:false,forge:true,chest:false}];{setupStage(dR[0],dR[1]);cut=null;for(let i=0;i<60;i++)step(1/120);set('simple');S=look(2);rec('simple, at a rest stop (its forge is usable): Iron and Wood show',!!CUR.forge&&cleared&&S.tx.includes('Iron 7')&&S.tx.includes('Wood 4'),{tx:S.tx,forge:CUR.forge,cleared,goal:CUR.goal})}}
  /* 5. frames per second, banner, save notice */
  set('simple');hudLayer();const o3=hudOn[3];set('full');hudLayer();rec('fps picture only in full',!o3&&!!hudOn[3],{o3});
  set('simple');say('Hello there');const B4=look(4);svT=1;const B5=look(5);rec('the banner and Game saved stay in simple',B4.tx.includes('Hello there')&&B5.tx.includes('Game saved'),{B4:B4.tx});
