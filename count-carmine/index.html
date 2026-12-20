@@ -4762,7 +4762,7 @@ function upP(dt){
  P.hurt=Math.max(0,P.hurt-dt);P.lh+=dt;P.kt=Math.max(0,P.kt-dt);if(P.ktk>0)P.ktk-=dt;P.drop-=dt;P.dcd=Math.max(0,P.dcd-dt);P.lt=Math.max(0,P.lt-dt);if(P.acd>0)P.acd-=dt;if(P.shcd>0)P.shcd-=dt;
  if(P.cds[P.w]>0&&P.cds[P.w]<=dt)sfx('skill_ready');for(let i=0;i<P.cds.length;i++)P.cds[i]=Math.max(0,P.cds[i]-dt);
  if(P.stun>0){P.stun-=dt;P.blk=0}
- if(ckUp(dt))return;
+ if(ckUp(dt)){flyStep(dt);return}
  if(P.w===3)updLock();else P.lock=null;
  sw1Tick(dt);const busy=hnBusy(dt)||P.stun>0||!!P.sk0,dco=P.dcost*(P.act==='H'?2-bm('dcan'):1);   /* 2 or 3 Dash Cancel boons: dashing out of a heavy attack costs half, then no stamina */
  if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st>=dco&&D.c>0){tap('c');if(P.act){P.act='';spark(P.x,P.y-30,'#f59ad0',8)}P.st-=dco;   /* the Dash Cancel boon ends a heavy attack the way a hit does */
@@ -4882,6 +4882,11 @@ function upP(dt){
   else{/* Quake Slam; held, Earthshaker: two more slams, the last one bigger */
    if(!P.did&&P.e>=.35){P.did=1;quake(P.hk&&P.hn>=2?1.35:1)}
    if(P.e>=.7){if(P.hk){if(K.g&&P.hn<2){P.hn++;P.hf=1-P.hn/2;P.e=.08;P.did=0;if(hd)P.f=hd;P.x=clamp(P.x+P.f*48,30,WW-30)}else heldEnd()}else skEnd(.7)}}}
+ flyStep(dt)}
+/* what the hero has thrown flies on and comes home: the shield, the trident (trStep: also its bubble, burst and tides) and the daggers'
+   homing sheath and failsafe. upP calls it last, and also while the hero is on a climb's rock face, where upP stops early (ckUp):
+   before, a shield, trident or dagger thrown just before grabbing the rock hung in the air until the hero let go */
+function flyStep(dt){
  /* thrown shield */
  if(P.shOut){const s=P.shOut;s.a+=dt*18;
   if(!s.ret){const fo=foes(),can=q=>!s.hit.includes(q)&&!(q.t==='wraith'&&q.phz);

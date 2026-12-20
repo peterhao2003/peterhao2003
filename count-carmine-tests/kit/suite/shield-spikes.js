@@ -64,8 +64,9 @@ try{
  setup();P.shSp=1;startCut('leave');step(DT);rec('a walk off the island takes them in',!!cut&&sp()===0,{cut:!!cut,v:sp()});cut=null;
  setup('thr','clear',1);P.shSp=1;SAVE.wf[1]=0;SAVE.mat.iron=99;SAVE.mat.wood=99;startForge(1,0);step(DT);rec('the forge takes them in',!!FG&&sp()===0,{fg:!!FG,v:sp()});FG=null;
  setup();P.shSp=1;window.__noCamp=0;{const ok=scPlay({d:2,beats:[],here:()=>true,over:()=>false,end(){}});step(DT);const sc=!!SCN,v=sp();SCN=null;window.__noCamp=1;rec('a scene takes them in',ok&&sc&&v===0,{ok,sc,v})}
- /* 8. on a climb rock, where upP stops early, they still move */
- setup('thr','climb');throwIt();press('w');run(1);rel('w');
+ /* 8. on a climb rock, where upP stops early, they still move. A short climb: the shield thrown just before flies home on the rock
+    (flyStep) and is back in about 1 s, so the check runs while it is still out */
+ setup('thr','climb');throwIt();press('w');run(.3);rel('w');
  {const on=gs.ck.face===1,o=!!P.shOut;P.shSp=0;const t=run(.4,()=>sp()>=.9);rec('on the climb rock with the shield out they still come out',on&&o&&sp()>=.9&&t<=.2,{on,out:o,v:r2(sp()),t:r2(t)});
   P.shOut=null;const t2=settle();rec('and go back in once it is back',gs.ck.face===1&&sp()<=.05&&t2<=1,{face:gs.ck.face,v:r2(sp()),t:r2(t2)})}
  keys();
