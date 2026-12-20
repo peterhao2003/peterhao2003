@@ -1,4 +1,4 @@
-/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its air attack since 3c, its other moves still the axe's).
+/* Storm's Rage, step 1 of its build (the owner's secret thunder axe): weapon 7 is in the game's tables behind SR_ON (its skills its own since steps 3a and 3b, its air attack since 3c, its throw since 4a, its other moves still the axe's).
    Off, as players have it: never forged whatever the save says (the flag is kept, not lost), never carried or in hand, no card and not counted
    in the camp, not offered at the forge or listed in the admin's picker, not given by the admin, its name nowhere a player sees. On (window.__srOn=1, tests only): a placeholder
    card that names nothing until it is owned (the real black card comes with its unlock); owned, it is carried and fights like the axe (light, heavy, skill, held skill, throw, air smash,
@@ -57,8 +57,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  rec('G uses its skill, with a recharge slot of its own',cd>0,{cd,cds:P.cds.slice()});
  P.cds[7]=0;P.cdt[7]=0;run(.1,i=>{if(i===0)D.g=.15;K.g=1});run(2,()=>{K.g=1});K.g=0;run(1.5);const hc=P.cdt[7];
  rec('held G uses its held skill (Thunderfall, step 3b): its own, longer recharge',HCD[7]>WP[7].cd&&Math.abs(hc-HCD[7]*P.cdm)<1e-6,{hc,want:HCD[7]*P.cdm,tap:WP[7].cd*P.cdm});
- P.ktk=0;let nk=knives.length,thrown=0;const b4={act:P.act,sk0:P.sk0};run(.5,i=>{if(i===0)D.q=.15;if(knives.length>nk||P.ktk>0)thrown=1;nk=Math.min(nk,knives.length)});
- rec('Q throws (knives, as the axe does for now)',thrown===1,{b4,ktk:P.ktk});run(1);
+ P.ktk=0;P.srQ=0;let nk=knives.length,thrown=0,kn=0;const b4={act:P.act,sk0:P.sk0};run(.5,i=>{if(i===0)D.q=.15;if(P.srX&&P.srX.s)thrown=1;if(knives.length>nk)kn=1;nk=Math.min(nk,knives.length)});
+ rec('Q throws the axe itself (step 4a), no knife; Q again calls it back',thrown===1&&!kn,{b4,kn,s:P.srX&&P.srX.s});run(.1,i=>{if(i===0)D.q=.15});run(1.6);
  P.acd=0;P.on=false;P.y=G-90;P.vy=-40;let dz='';run(.4,i=>{if(i===0)D.r=.15;if(P.dzk)dz=P.dzk});
  rec('R in the air: the Air Smash with its own second part, the bolt down to the floor (step 3c)',dz==='sr',{dz});run(1);
  let blk=0;run(.4,()=>{K.f=1;if(P.blk)blk=1});K.f=0;rec('F guards',blk===1);run(.3);

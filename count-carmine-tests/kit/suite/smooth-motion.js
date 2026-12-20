@@ -2,7 +2,7 @@
    has a stride of its own. Every walk goes through the real game loop (frame()) and is played twice, with PSM=0 (as before) and PSM=1, (the hero's moves draw no random numbers, so both go
    the same way: checked); the drawn legs (P.psm.lg.d) and weapon angle (P.psm.an.d) are compared frame by frame.
    1. One walk at 120 frames a second: stand, run, jump while running, land, stop, a light attack, a jump in place.
-   2. A walk for each of the 8 weapons at 60 a second (Storm's Rage switched on; it blends back to rest over SRBT, twice PSMT): a light attack while starting to run, heavy, skill, knife or dagger or trident throw,
+   2. A walk for each of the 8 weapons at 60 a second (Storm's Rage switched on; it blends back to rest over SRBT, twice PSMT): a light attack while starting to run, heavy, skill, knife or dagger or trident throw (or Storm's Rage's axe, called back),
       shield throw, block, an air swing, an air heavy (Air Smash, downslam, Sky Shot), a double jump, a dash from standing and one while running.
    3. A hit-stop in the middle of a blend; a pose made by hand (PZ); drawing twice in a frame; drawing outside frame(); making camp (which
       frame() plays without step()); dashes in water.
@@ -23,8 +23,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let rows=null,ii=0,hook=null,pd=null,cur='';
  /* a row per frame; dr: the hero was drawn in it (psm hands out a new array each time it runs: not while the hero blinks after a hit or a slam) */
  const run=sec=>{for(let n=0;n<Math.round(sec*HZ);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an,dr=!!L&&L.d!==pd;pd=L?L.d:null;
-   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128 */
-    fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0),
+   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128, Storm's Rage thrown 256 */
+    fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0)|(P.srX||P.srW>0?256:0),
     lgv:P.lg?P.lg.m:'',du:fx.reduce((a,f)=>a+(f.lgd?1:0),0),ct:cut?1:0});   /* lgv: the ledge move running (LGA), du: its dust in the air, ct: a walk holds the game */if(hook)hook(ii,rows);ii++}};
  const walk=(on,h)=>{HZ=120;PSM=on;start();rows=[];ii=0;pd=null;hook=h||null;
   run(.4);press('d');run(.5);press('w');run(.15);rel('w');run(.9);rel('d');run(.5);press('e');run(.08);rel('e');run(.6);press('w');run(.15);rel('w');run(1.0);
@@ -54,6 +54,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   const act=(k,h,lb)=>{cur=lb||k;press(k);run(h);rel(k)},full=()=>{P.st=P.ms;P.acd=0;P.dcd=0;if(P.cds)P.cds[P.w]=0;P.kt=0;P.ktk=0};
   run(.3);press('d');run(.06);act('e',.05);run(.45);rel('d');run(.3);   /* a light attack while the legs blend into the run */
   full();act('r',.35);run(.7);full();act('g',.05);run(1);full();act('q',.05);run(.6);{let n=0;while(P.trO&&n<300){run(1/60);n++}}   /* the trident is let come back */
+  if(P.srX){act('q',.05);let n=0;while(P.srX&&n<300){run(1/60);n++}}   /* Storm's Rage's axe does not come back by itself (step 4a): Q calls it back, so the rest of the walk is made with it in hand */
   full();rows.xok=shK()==='thr'&&shRdy();act('x',.05);run(.6);act('f',.4);run(.3);   /* xok: the Throwing Shield is on the arm (sword, spear, trident, bare fists) */
   full();act('w',.12,'j');run(.1);act('e',.05,'ae');run(.8);   /* an air swing */
   full();act('w',.12,'j');run(.15);full();act('r',.05,'ar');run(1.2);   /* an air heavy */
@@ -101,7 +102,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* each weapon really made each move (a move refused would have passed the checks above unseen) */
  {const AIR=['plunge','smash','skyshot'],has=(m,k)=>m[k]||{act:'',sk0:'',fl:0},miss=[];
   const fired={e:m=>has(m,'e').act.includes('L'),r:m=>has(m,'r').act.includes('H'),g:m=>has(m,'g').sk0.split(',').some(s=>s&&!AIR.includes(s)),
-   q:m=>(has(m,'q').fl&(8|16))>0,x:m=>!m.xok||(has(m,'x').fl&4)>0,f:m=>(has(m,'f').fl&1)>0,ae:m=>has(m,'ae').act.includes('L'),
+   q:m=>(has(m,'q').fl&(8|16|256))>0,x:m=>!m.xok||(has(m,'x').fl&4)>0,f:m=>(has(m,'f').fl&1)>0,ae:m=>has(m,'ae').act.includes('L'),
    ar:m=>has(m,'ar').sk0.split(',').some(s=>AIR.includes(s)),flip:m=>(has(m,'flip').fl&32)>0,c1:m=>(has(m,'c1').fl&2)>0,c2:m=>(has(m,'c2').fl&2)>0};
   for(const w of WN)for(const k in fired)if(!MOV[w]||!fired[k](MOV[w]))miss.push(w+':'+k);
   rec('each of the 7 weapons really made every move of its walk: light, heavy, skill, throw, shield throw (where the Throwing Shield is on the arm), block, air swing, air heavy, somersault, both dashes',!miss.length&&WN.filter(w=>MOV[w]&&MOV[w].xok).length>=3,{miss,xok:WN.filter(w=>MOV[w]&&MOV[w].xok)})}
