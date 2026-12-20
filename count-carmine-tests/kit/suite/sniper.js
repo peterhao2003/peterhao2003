@@ -33,8 +33,9 @@ try{window.__noCamp=1;const DT=1/120;const run=(s,f)=>{let t=0;while(t<s){if(f&&
  // 5) normal difficulty one-shot check
  fresh(1);setupStage(9,Object.assign({},routeOpts(9)[0],{goal:'clear'}));cut=null;enemies=[];const q=mk('sniper',400,G);enemies.push(q);placeSnipers();P.x=clamp(q.x-300,40,WW-40);P.y=G;P.on=true;P.hp=P.mh;P.hurt=0;cam=clamp(P.x-W/2,0,WW-W);q.tm=.2;let h0=P.hp;run(5,()=>P.hp<h0);out.data.normalHit={taken:h0-P.hp,mh:P.mh};
  // 6) ledges event leaves its ledge
- o=arena();gs.ev={k:'ledges',t:0,ph:0,on:0,dir:1,w:0,list:null};run(3,()=>{P.hp=P.mh;P.hurt=0});
- rec('the crumbling-ledges event never drops it',o.on&&Math.abs(o.y-y0)<1,{y:o.y,on:o.on});
+ o=arena();const y6=o.y;   /* its height on THIS island: y0 belongs to the first arena, and an island built later can put the top steady ledge elsewhere */
+ gs.ev={k:'ledges',t:0,ph:0,on:0,dir:1,w:0,list:null};run(3,()=>{P.hp=P.mh;P.hurt=0});
+ rec('the crumbling-ledges event never drops it',o.on&&Math.abs(o.y-y6)<1,{y:o.y,y6,y0,on:o.on});
  // 7) drawing while aiming and with arrows in flight
  o=arena();o.s='wind';o.tm=.2;o.an=.3;eshots.push({kind:'snipe',x:o.x,y:o.y-30,vx:-500,vy:300,d:30,src:o});knives.push({x:300,y:200,vx:900,vy:-200,a:0,d:30,k:'K',ar:1,pierce:1,hit:[],c:'#ffd24a',tr:0});
  let derr=null;try{draw();o.tm=.8;draw()}catch(e){derr=String(e.stack||e)}rec('drawing the aim line, its arrow and a deflected arrow works',!derr,derr);

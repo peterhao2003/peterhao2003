@@ -11,8 +11,14 @@ try{
  function bot(s,d,th,real){
   fresh(d);keys();setupStage(s,{s,kind:'normal',goal:'climb',th:th||'meadow',name:'Test',haz:HAZ[th]||'',tall:true,chest:true,forge:false});cut=null;
   const c0=gs.ck,ms0=P.ms;let t=0,minSt=P.ms,hits=0,hp=P.hp,et=0,wait=0,falls=0,wasFace=0,pno=0;
-  while(t<300&&!cleared&&mode==='play'){
-   if(!real&&P.hp>0&&!gs.ck.dead){P.hp=Math.max(P.hp,P.mh*.6);P.red=.02}   /* the stamina proof: health is kept up, so a hit costs grip and time but not the attempt */
+  /* the stamina proof (health kept up) may take 900 s: a hit costs grip, so the bot climbs down, rests and tries again, and the time has a long
+     tail (isle 22, God, storm: half the runs under 2 min, 1 in 11 over 5 min, the slowest of 64 at 5.5 min; with 300 s it failed in 5 of 56 suites).
+     Real health keeps 300 s, so its restarts stay few */
+  const cap=real?300:900;
+  while(t<cap&&!cleared&&mode==='play'){
+   if(!real&&P.hp>0&&!gs.ck.dead){P.hp=P.mh;P.red=.02}   /* the stamina proof: health is kept up, so a hit costs grip and time but not the attempt.
+     Full: P.red makes a hit cost 2%, but a fall's damage ignores it ((h-120)/1000 of the bar), and from the 60% kept before, a fall of 720 px killed
+     (God snow and storm: about 1 run in 100, all slower than 5 min; the longest fall in 72 runs was 919 px) */
    const c=gs.ck;let w=0,a=0,dd=0,f=0,e=0,sdn=0,swat=0;
    if(P.hp<hp-.01)hits++;hp=P.hp;if(c.face)minSt=Math.min(minSt,P.st);if(c.no&&!pno)falls++;pno=c.no;wasFace=c.face;
    const danger=r=>!r.gone&&(r.s==='warn'||r.s==='fall')&&r.y<P.y+10&&Math.abs(r.x-P.x)<r.r+26;
@@ -26,6 +32,9 @@ try{
     const foe=enemies.find(o=>!o.dead&&!FLY[o.t]&&Math.abs(o.y-P.y)<6&&Math.abs(o.x-P.x)<200);
     if(rk&&rk.s!=='perch'){if(rk.x>=P.x)a=1;else dd=1}
     else if(shot)f=1;
+    else if(foe&&led&&T&&foe.x>led.x-8&&foe.x<led.x+led.w+8&&(()=>{const lim=clamp(clamp(P.x,T.x+12,T.x+T.w-12),led.x+10,led.x+led.w-10);return foe.x>Math.min(P.x,lim)-70&&foe.x<Math.max(P.x,lim)+70})()){   /* 70: the reach of the keep-away rule below */
+     if(near){P.f=foe.x>=P.x?1:-1;e=1}else if(foe.x>P.x)dd=1;else a=1}   /* a foe on this ledge stands on the way to the spot under the next ledge: go and strike it. Keeping away
+     from it there never ended: walking to it, then back to the far end, then to it again (1 climb in 240 did that until time ran out) */
     else if(foe&&Math.abs(foe.x-P.x)<70&&led){const far=foe.x>P.x?led.x+12:led.x+led.w-12;if(Math.abs(far-P.x)>4){if(far>P.x)dd=1;else a=1}else if(near){P.f=foe.x>=P.x?1:-1;e=1}else if(P.st>=P.ms*.99&&T)w=1}   /* keep to the far end of the ledge; strike only what comes close */
     else if(P.st>=P.ms*.99&&(!c.wx||c.wx.ph==='calm'||!c.go)&&T){
      /* walk under the next ledge first (on the ground), or to the end of this ledge that is nearest to it: walking costs nothing */

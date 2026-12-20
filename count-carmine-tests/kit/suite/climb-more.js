@@ -36,9 +36,11 @@ try{
  out.data.aim={sgAim:typeof sgAim==='function'?sgAim():'?',SGaim:SG.aim,ma};SG.aim=1;SG.pin=1;SG.px=100;P.f=1;run(.1);const fl=P.f;SG.px=700;run(.1);const fr=P.f;SG.aim=0;SG.pin=0;
  rec('with mouse aim the hero on the rock faces the pointer\'s side',fl===-1&&fr===1&&c().face===1,{fl,fr});
  /* killing an archer, dying, killing it again gives no second reward */
- fresh(0);keys();setupStage(6,def(6));cut=null;c().tip=1;c().rk=[];c().rt=1e9;c().wx=null;const a0=enemies.find(e=>e.ckP);const sp0=P.sp,k0=ST.kills;a0.hp=1;hurtFoe(a0,50,'H');run(.2);const sp1=P.sp,m1=mats.length+drops.length;
- P.hurt=0;P.hp=1;hurtP(50);run(1);const a1=enemies.find(e=>e.ckP);const had=!!a1;a1.hp=1;hurtFoe(a1,50,'H');run(.2);
- rec('an archer killed again after a restart gives no skill points and no loot a second time',sp1>sp0&&had&&P.sp===sp1&&mats.length+drops.length<=m1,{sp0,sp1,sp2:P.sp,m1,m2:mats.length+drops.length});
+ fresh(0);keys();setupStage(6,def(6));cut=null;c().tip=1;c().rk=[];c().rt=1e9;c().wx=null;const a0=enemies.find(e=>e.ckP);const sp0=P.sp,k0=ST.kills;
+ /* an elite archer with the 'shield' power (about 1 in 30) takes the blow on its shield: cleared, so one blow kills it */
+ a0.hp=1;a0.esh=0;hurtFoe(a0,50,'H');run(.2);const sp1=P.sp,m1=mats.length+drops.length;
+ P.hurt=0;P.hp=1;hurtP(50);run(1);const a1=enemies.find(e=>e.ckP);const had=!!a1;a1.hp=1;a1.esh=0;hurtFoe(a1,50,'H');run(.2);
+ rec('an archer killed again after a restart gives no skill points and no loot a second time',sp1>sp0&&had&&!!a1.dead&&P.sp===sp1&&mats.length+drops.length<=m1,{sp0,sp1,sp2:P.sp,dead2:!!a1.dead,m1,m2:mats.length+drops.length});
  /* the ledges: in 300 layouts per level the longest way from one rest to the next always fits the bar */
  const worst={};for(const [s,d,t] of [[4,0,0],[12,1,0],[21,3,0],[21,3,4]]){DIFF=d;TIER=t;CUR=def(s);let wt=0,gap=0;
   for(let i=0;i<300;i++){const l=ckPlats();let px0=30,px1=770,py=G;for(const p of l){const a=p.x+12,b=p.x+p.w-12,dx=Math.max(0,a-px1,px0-b),dy=py-p.y,tm=dy/52+dx/100;if(tm>wt)wt=tm;if(dy>gap)gap=dy;px0=a;px1=b;py=p.y}}

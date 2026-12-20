@@ -56,7 +56,9 @@ try{
    part('thrown',()=>{press('q');play(.05);rel('q');play(1.4)});
    part('air',()=>{P.y=G-120;P.on=false;P.vy=0;play(.4)});
    part('back',()=>{P.w=5;stats();play(.3)});
-   part('climb',()=>{isle('climb',{tall:true,chest:true});const calm=()=>{gs.ck.rk=[];gs.ck.rt=1e9;gs.ck.wx=null};calm();P.w=6;stats();P.x=200;P.y=G-150;P.on=false;Object.assign(gs.ck,{face:1,go:1,air:0});play(.4,()=>{K.w=1;calm()});K.w=0;   /* no falling rocks or gusts: they knock the hero off at random */
+   part('climb',()=>{isle('climb',{tall:true,chest:true});const calm=()=>{gs.ck.rk=[];gs.ck.rt=1e9;gs.ck.wx=null};calm();P.w=6;stats();
+    /* hang away from every ledge: a rest ledge at the hands or feet pulls the hero straight up onto it (1 island in 20 at a fixed spot) */
+    const free=y=>!PL.some(p=>p.x-24<=200&&200<=p.x+p.w+24&&p.y>y-110&&p.y<y+20);P.x=200;P.y=[G-150,G-200,G-250,G-120,G-300].find(free)||G-150;P.on=false;Object.assign(gs.ck,{face:1,go:1,air:0});play(.4,()=>{K.w=1;calm()});K.w=0;   /* no falling rocks or gusts: they knock the hero off at random */
 segs.onRock=(segs.onRock||0)+(gs.ck.face?1:0)})}
   window.__oqOn=1;
   for(const L of [1,3]){setupStage(OQ_AT-1,oqDef(L));cut=null;fade=0;P.w=6;P.en={6:5};stats();P.x=400;P.y=G-90;keep();
