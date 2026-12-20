@@ -10934,7 +10934,8 @@ function tutNew(){const n=o=>!o||!Object.keys(o).some(k=>o[k]);return!RUN&&!SAVE
 /* the touch pad is on screen (the same test as its CSS): the words name its buttons, not keys. window.__tutPad sets it in tests */
 function tutPad(){if(window.__tutPad!==undefined)return!!window.__tutPad;try{return typeof matchMedia==='function'&&matchMedia('(pointer:coarse)').matches}catch(e){return false}}
 /* then: 1 = the first run starts when it ends (an empty save's first Begin: TS.tut), 0 = back to the main menu (the Tutorial button) */
-function startTut(then){TUT={st:0,ok:0,hd:0,end:0,then:then?1:0};init();mode='play';CKA=null;svAsk=0;P.w=0;stats();P.hp=P.mh;P.st=P.ms;
+function startTut(then){for(const k in D)D[k]=0;   /* a key press that started it (Enter on a focused button) is not a skip */
+ TUT={st:0,ok:0,hd:0,end:0,then:then?1:0};init();mode='play';CKA=null;svAsk=0;P.w=0;stats();P.hp=P.mh;P.st=P.ms;
  setupStage(0,{s:0,kind:'normal',goal:'tut',th:'meadow',name:'Training Grounds',haz:'',tall:false,chest:false,forge:false})}
 /* setupStage ends here instead of the arrival walk (whose end saves the run) */
 function tutArrive(){cut=null;stones=[];P.x=WW/2;P.y=G;P.vy=0;P.on=true;P.jc=0;P.f=1;P.mv=false;P.hurt=0;fade=1;cam=0;camP=0}
