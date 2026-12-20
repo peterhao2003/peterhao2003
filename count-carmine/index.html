@@ -235,7 +235,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 <div id="sp"></div><p id="lockn" role="status" hidden></p>
 <div id="tab-next" role="tabpanel" aria-labelledby="tb-next" hidden><h3 id="bnh"></h3><div id="bnl"></div><h3 id="rth"></h3><div id="rtl" class="cards"></div><h3 id="blh"></h3><p class="info" id="bli"></p><div id="bll" class="cards"></div></div>
 <div id="tab-shop" role="tabpanel" aria-labelledby="tb-shop" hidden><h3>Merchant <span class="nt">Prices are in skill points</span></h3><div id="shl" class="cards"></div></div>
-<div id="tab-forge" role="tabpanel" aria-labelledby="tb-forge" hidden><h3>The forge</h3><p class="info" id="fgm"></p><div id="fgl" class="cards"></div><h3>Enhance a weapon <span class="nt">This run only</span></h3><p class="info" id="fge"></p><div id="fgel" class="cards"></div></div>
+<div id="tab-forge" role="tabpanel" aria-labelledby="tb-forge" hidden><h3>Enhance a weapon <span class="nt">This run only</span></h3><p class="info" id="fge"></p><div id="fgel" class="cards"></div><h3>The forge</h3><p class="info" id="fgm"></p><div id="fgl" class="cards"></div></div>
 <div id="tab-inv" role="tabpanel" aria-labelledby="tb-inv"><h3>Equipped now</h3><div id="eqp" class="slots"></div><div id="invl"></div><h3 id="avh"></h3><div id="avl" class="cards"></div></div>
 <div id="tab-skills" role="tabpanel" aria-labelledby="tb-skills" hidden><h3>Skills <span class="nt">Bought with skill points, reset every run</span></h3><div id="sl" class="gr"></div></div>
 <div id="tab-race" role="tabpanel" aria-labelledby="tb-race" hidden><h3>Race <span class="nt">Kept forever, switch it when no foes are left</span></h3><div id="rcl" class="cards"></div></div>
@@ -12911,7 +12911,7 @@ function renderForge(){
  $('fgm').textContent='You have '+SAVE.mat.iron+' iron and '+SAVE.mat.wood+' wood. Knights drop iron and goblins drop wood: walk over it to pick it up. A weapon you forge is yours for good, in every run. You carry two weapons at a time and choose them in the Inventory.';
  $('fge').textContent=gs.fu?'This forge has done its work for this run. Find another one to enhance again.':'Each forge can hone one of the weapons you carry: +10% damage with it until this run ends. It costs nothing, and it adds up from forge to forge. The weapon glows brighter each time, in five stages.';
  $('fgel').innerHTML=carried().map(w=>{const lv=(P.en&&P.en[w])|0;return card(icon('weapon',w),'Enhance · '+(lv?'+'+lv*10+'% so far this run · glow stage '+enhSt(lv)+' of 5':'not enhanced yet'),WP[w].n,(w===3?'Wax its string and oil its limbs at the bench':w===6?'Grind its tines on the whetstone':'Grind its edge on the whetstone')+': +10% damage with this weapon for the rest of the run.','<button data-enh="'+w+'"'+(canEnh(w)?'':' disabled')+'>'+(gs.fu?'This forge is spent':'Enhance (+10% damage)')+'</button>',lv?'eq':'')}).join('');
- $('fgl').innerHTML=[1,2,3,4,6].filter(w=>!oqvWon(w)).map(w=>{const done=forged(w),can=canForge(w);return card(icon('weapon',w),done?'Weapon · forged':'Weapon · needs '+costText(w),WP[w].n,WP[w].info,'<button data-forge="'+w+'"'+(can?'':' disabled')+'>'+(done?'Already forged':can?'Forge it':'Not enough materials')+'</button>',done?'eq':'')}).join('')}
+ $('fgl').innerHTML=[1,2,3,4,6].filter(w=>!oqvWon(w)).map(w=>{const done=forged(w),can=canForge(w);return card(icon('weapon',w),done?'Weapon · forged':'Weapon · needs '+costText(w),WP[w].n,hdD('w',w,WP[w].info),'<button data-forge="'+w+'"'+(can?'':' disabled')+'>'+(done?'Already forged':can?'Forge it':'Not enough materials')+'</button>',done?'eq':'')}).join('')}
 /* ================= attack visuals: area attacks in the attacker's colour, shockwaves, projectiles ================= */
 let blasts=[];
 const ZRED='#ff3b3b';
@@ -13777,7 +13777,7 @@ function hdShort(kind,id){try{
    if(kind==='bn'&&n>0&&n<b.max)return['Next copy: '+((HDS.bx[id]&&HDS.bx[id][n-1])||b.x[n-1])+'.'];
    const v=HDS.bn[id];return v?[typeof v==='function'?v(id):v]:[b.d]}
   let v=HDS[kind]&&HDS[kind][id];if(typeof v==='function')v=v(id);if(!v)return[];v=Array.isArray(v)?v.slice():[v];
-  if(kind==='w'){v.push('Skill (G): '+WP[id].ab+'. Hold G: '+HNM[id]+'.');if(!forged(id)&&FORGE[id])v.push('Forging it takes '+costText(id)+'.')}
+  if(kind==='w'){v.push('Skill (G): '+WP[id].ab+'. Hold G: '+HNM[id]+'.');if(!forged(id)&&FORGE[id]&&mtab!=='forge')v.push('Forging it takes '+costText(id)+'.')}   /* the forge's cards say what a weapon needs above its name */
   if(kind==='rc'&&RC[id].lock&&!SAVE.races.includes(id))v.push('Locked: '+RC[id].lock+'.');
   return v}catch(e){return[]}}
 let HDP=null;const HDO={};
@@ -13800,13 +13800,15 @@ function hdKey(){if(!menuOpen||FG||!tap('e'))return;const t=$('tab-'+mtab),L=t&&
  const op=L.some(d=>!d.open);L.forEach(d=>{d.open=op;if(op)HDO[d.dataset.hdd]=1;else delete HDO[d.dataset.hdd]});sfx(op?'hd_details':'hd_less')}
 /* ---------- folding the camp's sections: every section heading of the camp has an arrow right after its name. A folded section shows only its
    heading, whose note says what is in it; "Show more" opens it, "Show less" folds it again. Each tab opens with its first section showing and
-   the others folded (CFT: the letter a section is kept under, and 1 when it starts folded); a heading not in CFT starts open. The boon offer and
+   the others folded (CFT: the letter a section is kept under, and 1 when it starts folded); a heading not in CFT starts open. The forge shows both
+   its sections, Enhance a weapon first (the owner: "can you make it so the enchance menu is auto showed"); its letter was d while it started folded,
+   and a letter is never given a new start, or what a player had turned would turn the other way. The boon offer and
    the way ahead are never folded, since keys 1 to 3 act on their cards, and a heading with nothing under it gets no arrow. What the player
    changes is kept on this device (preference 'cfold': the letters of the sections turned from how they start). A section is everything after
    its heading up to the next heading, or up to a block holding one; folding gives those a class (cfz), never `hidden`, which the game uses for
    its own things, so they stay in the page. cfPass() runs after every drawing of the camp (render, sgRender) and leaves alone what is already
    right. CFT and CFO are var: sgRender can run before these lines on page load */
-var CFT={blh:['a',1],'shop:Merchant':['b',0],'forge:The forge':['c',0],'forge:Enhance a weapon':['d',1],'inv:Equipped now':['e',0],'inv:Weapons':['f',1],'inv:Shields':['g',1],
+var CFT={blh:['a',1],'shop:Merchant':['b',0],'forge:The forge':['c',0],'forge:Enhance a weapon':['I',0],'inv:Equipped now':['e',0],'inv:Weapons':['f',1],'inv:Shields':['g',1],
  'inv:Armor':['h',1],'inv:Perks':['i',1],'inv:Relics':['j',1],avh:['k',1],'skills:Skills':['l',0],'race:Race':['m',0],'run:This island':['n',0],'run:Boons this run':['o',1],
  'run:Difficulty':['p',1],'run:Peril':['q',1],'run:Endless mode':['r',1],'save:Your run':['s',0],'save:This save and its password':['t',1],'save:Online save':['u',1],
  'save:Speed and sharpness':['v',1],'sv-h':['w',1],'save:Save code':['x',1],'sound:Sound':['y',0],'sound:Controls':['z',1],'sound:Game':['A',1],'sn-lh':['B',1],
