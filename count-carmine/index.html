@@ -4271,8 +4271,11 @@ function trHudW(cw,x0){const i=cw.indexOf(6);if(i<0||!trWet())return;const x=x0+
  g.font='bold 8px '+FB;g.textAlign='center';g.lineWidth=2.5;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x,H-42);g.fillStyle=P.w===6?'#8ff0dc':'#5fa89c';g.fillText(t,x,H-42);g.textAlign='left'}
 /* the Throwing Shield (since 1.4.1): it can be thrown again SHCD s after a throw, so X cannot be mashed, and on its way back it hurts every foe it passes, once each, for SHRET of its hit */
 const SHCD=3,SHRET=.6;
+/* it can be thrown again when it is back in hand and SHCD s have passed since the last throw: the X icon and the Shield bar are ready by
+   this same test (a level-5 shield bouncing through five foes stays out over 4 s, so the 3 s can end while it still flies) */
+function shRdy(){return !P.shOut&&!(P.shcd>0)}
 function throwShield(){
- if(P.shOut||P.shcd>0)return;
+ if(!shRdy())return;
  if(shK()!=='thr'){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'Needs the Throwing Shield with sword, spear, trident or bare fists',l:1.2,c:'#8fdcff'});return}
  const L=shL(),v=620*(P.sheath?1.3:1);P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,tr:0,rng:300+40*L,d:(12+4*L)*oqWeak(),stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};dzShThrow(P.shOut);sfx('shield_throw');P.shcd=SHCD;sgShield()}
 /* the thrown shield no longer passes through foes: it bounces from one to the nearest other (more bounces at higher levels), then flies back */
@@ -13448,7 +13451,7 @@ $('ad-pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
    Simple draws through the same six cached pictures (HUDP, hudLayer): health and stamina as two bars, one row of round cooldown icons
    without words (skill, dash, air attack, throw, and the thrown shield while one is carried), the isle number and the goal, the weapon slots.
    HDC: one colour per meaning, taken from the bars of the full HUD (the throw has one colour here whatever is thrown) */
-const HDC={hp:['#ff7a90','#d1103a'],st:['#ffe98a','#f0b400'],stLow:['#ffb36b','#ff7a2a'],sk:'#ff9a3d',da:'#6fb8f0',air:'#7fd066',th:'#c79bff',sh:'#d6deeb'};
+const HDC={hp:['#ff7a90','#d1103a'],st:['#ffe98a','#f0b400'],stLow:['#ffb36b','#ff7a2a'],sk:'#ff9a3d',da:'#6fb8f0',air:'#7fd066',th:'#c79bff',sh:'#45d8c4'};
 const hdOn=()=>sgGet('hud','simple')!=='full';
 SGROWS.push({label:'Screen',kind:'choice',note:'Simple shows health, stamina, round cooldown icons and the goal. Full detail adds every label, key and number.',opts:[['simple','Simple'],['full','Full detail']],get:()=>hdOn()?'simple':'full',set:v=>{sgSet('hud',v==='full'?'full':'simple');hudT=-1;if(menuOpen)render()}});
 /* the ocean has no air attack: neither mode shows it there */
@@ -13462,7 +13465,7 @@ function hdCd(a){
  if(a==='sk')return fists()?0:clamp(1-P.cds[P.w]/(P.cdt[P.w]||WP[P.w].cd*P.cdm),0,1);
  if(a==='da')return clamp(1-P.dcd/P.dcdM,0,1);
  if(a==='air')return 1-clamp((P.acd||0)/ACD,0,1);
- if(a==='sh')return P.shOut?0:1-clamp((P.shcd||0)/SHCD,0,1);
+ if(a==='sh')return shRdy()?1:Math.min(.99,1-clamp((P.shcd||0)/SHCD,0,1));   /* from the throw, also while it flies; full (1) only when X can throw it */
  if(P.w===6)return trGone()?0:1-clamp((P.trQ||0)/TRQ,0,1);
  if(P.w===4)return clamp(P.dg/2,0,1);
  return P.w===5&&P.vamp?clamp(1-P.kt/(P.ktM||P.kd),0,1):1-clamp((P.ktk||0)/(P.ktkM||P.kd+4),0,1)}
@@ -13500,14 +13503,16 @@ function hdLeft(a){
  if(a==='sk')return fists()?0:P.cds[P.w]||0;
  if(a==='da')return P.dcd||0;
  if(a==='air')return P.acd||0;
- if(a==='sh')return P.shOut?0:P.shcd||0;
+ if(a==='sh')return P.shcd||0;
  if(P.w===6)return trGone()?0:P.trQ||0;
  if(P.w===4)return 0;
  return P.w===5&&P.vamp?P.kt||0:P.ktk||0}
 /* one round icon: full of its colour when ready, otherwise dark with a slice that grows as it comes back and the seconds left on it;
    a ring flashes out from it when it is ready again, and its key is written under it. The daggers' icon is ready while one is in hand.
-   The ring is kept per picture (a weapon swap shows another picture and flashes nothing) and forgotten on every new island (gs) */
+   The ring is kept per picture (a weapon swap shows another picture and flashes nothing) and forgotten on every new island (gs).
+   The shield's icon counts from the throw, also while the shield flies, and a white arc runs round it while it is out (hdFly) */
 let HDR={},HDRg=null;
+function hdFly(x,y){g.save();const a=T*9;g.strokeStyle='#ffffff';g.globalAlpha=.9;g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.arc(x,y,HDIR+.4,a,a+1.3);g.stroke();g.restore()}
 function hdIcon(x,y,v,c,gl){
  if(HDRg!==gs){HDR={};HDRg=gs}
  const R=HDIR,vr=hdVar(gl),dg=gl==='th'&&P.w===4,rdy=dg?v>0:v>=.999,st=HDR[vr]||(HDR[vr]={r:rdy,t:-9});
@@ -13516,6 +13521,7 @@ function hdIcon(x,y,v,c,gl){
  if(rdy){g.fillStyle=c;circ(x,y,R);g.fill();g.fillStyle='rgba(255,255,255,.28)';g.beginPath();g.arc(x,y,R,PI*1.05,PI*1.95);g.closePath();g.fill()}
  else{if(v>0&&!dg){g.globalAlpha=.45;g.fillStyle=c;g.beginPath();g.moveTo(x,y);g.arc(x,y,R,-PI/2,-PI/2+TAU*v);g.closePath();g.fill();g.globalAlpha=1}
   g.strokeStyle=c;g.lineWidth=1.6;circ(x,y,R-.6);g.stroke()}
+ if(gl==='sh'&&P.shOut)hdFly(x,y);
  const left=rdy?0:hdLeft(gl);
  g.save();g.translate(x,y);g.scale(HDGS,HDGS);g.fillStyle=g.strokeStyle=rdy?'#160c22':'#ffffff';g.globalAlpha=rdy?1:left>.05?.3:.75;g.lineWidth=1.5;g.lineCap='round';g.lineJoin='round';(HDG[vr]||HDG[gl])();g.restore();g.globalAlpha=1;
  if(left>.05){const s=''+Math.ceil(left);g.font='bold 13px '+FB;g.textAlign='center';g.lineJoin='round';g.lineWidth=3;g.strokeStyle='rgba(8,4,16,.9)';g.strokeText(s,x,y+4.6);g.fillStyle='#ffffff';g.fillText(s,x,y+4.6);g.textAlign='left'}
@@ -13635,7 +13641,8 @@ function hud(k){
  lbl('Dash'+sgH('c'),91);hbar(84,83,160,8,1-P.dcd/P.dcdM,'#cfe8ff','#5aa8e8');
  if(!hdNoAir()){const rv=P.w===5&&P.vamp;lbl(P.w===3?'Sky shot'+sgH('r'):rv?'Jump smash'+sgH('r'):'Air smash'+sgH('r'),108,108);hbar(108,100,136,8,1-clamp((P.acd||0)/ACD,0,1),'#d8f5c8','#5fbf4a')}
  let ty=125-17*hdNoAir();
- if(thr){lbl('Shield'+sgH('x'),ty);hbar(84,ty-8,160,8,P.shOut?0:1-clamp((P.shcd||0)/SHCD,0,1),'#bfe0ff','#3a6ad0');ty+=17}
+ if(thr){lbl('Shield'+sgH('x'),ty);g.globalAlpha=P.shOut?.5:1;hbar(84,ty-8,160,8,hdCd('sh'),'#c2f7ef','#1fae9c');g.globalAlpha=1;   /* as the X icon: from the throw, faded while the shield flies */
+  if(P.shcd>.05){g.font='bold 9px '+FB;g.textAlign='right';g.fillStyle='#ffffff';g.fillText(Math.ceil(P.shcd)+'s',241,ty-.5);g.textAlign='left';g.font='bold 11px '+FB}ty+=17}
  const sh=shK()||(P.shOut?'thr':'');
  g.fillStyle='#ffd24a';g.fillText((fists()?'Fists':WP[P.w].n)+(sh?' + '+SH[sh].n:'')+'   SP '+P.sp,16,ty);
  const nb=Object.values(P.bo).reduce((a,b)=>a+b,0),tags=(SAVE.race!=='human'?[RC[SAVE.race].n]:[]).concat(P.pk.map(k=>PK[k].n),nb?['Boons '+nb]:[]);if(tags.length){g.fillStyle='#d8c8ff';g.font='10px '+FB;g.fillText(tags.join(' + '),16,ty+13)}
