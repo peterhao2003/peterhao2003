@@ -1562,6 +1562,10 @@ const shOwn=k=>(SAVE.shs[k]|0)>0;
 /* with both daggers thrown the hero fights bare-handed: punches, plus the shield if one is carried */
 const fists=()=>P.w===4&&P.dg<=0;
 const shK=()=>(P.w<2||P.w===6||fists())&&SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'';
+/* the Throwing Shield's spikes (P.shSp, drawShield's spk): out fast while you block, swing or use a skill with it on your arm and while it flies,
+   slowly back in after; the owner: "the spikes come out when you block attk or throw. when not equipt it retracts". step() runs it after upP,
+   which returns early on a climb rock, and sets it to 0 while a scene, a walk or the forge holds the game still */
+function shSpStep(dt){const t=shK()==='thr'&&(P.blk||P.act||P.sk0)||P.shOut?1:0,v=P.shSp||0;P.shSp=v+(t-v)*Math.min(1,dt*(t>v?18:6))}
 const shL=()=>{const k=shK();return k?SAVE.shs[k]|0:0};
 const PCD=1;   /* seconds without a parry after a missed one */
 const pwin=()=>{const k=shK(),L=shL();return .22+(k==='std'?.05*L:k==='lng'?.08*L:0)+.04*bm('wall')};
@@ -6587,10 +6591,13 @@ function weapon2(x,y,ang,w,off,cnt,en){
  if(en)enhFront(w,en,w===3?off:0,cnt);
  g.restore()}
 /* shields: the rim shows the level (iron, steel, silver, gilt, gold); level 5 shimmers */
-function drawShield(k,x,y,rot,s,glw){
+function drawShield(k,x,y,rot,s,glw,spk){
  const L=SAVE.shs[k]|0,rim=['#8a8a94','#9aa5b8','#c0c8d8','#d9b84a','#ffd24a'][clamp(L-1,0,4)],rimD=mix(rim,'#000000',.45),ink='#14101c';
  g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.lineJoin='round';
- if(k==='thr'){ /* throwing disc: notched steel rim, teal enamel, a gold ring and three curved blades that seem to spin */
+ if(k==='thr'){ /* throwing disc: notched steel rim, teal enamel, a gold ring and three curved blades that seem to spin. spk (0..1): how far its eight
+    spikes stand out of the notches; the owner: "the throwing shield has spikes, the spikes come out when you block attk or throw" (P.shSp) */
+  if(spk>.02){const L2=12.6+7*spk;g.fillStyle=mix(rim,'#ffffff',.3);g.strokeStyle=ink;g.lineWidth=1;
+   for(let i=0;i<8;i++){const a=i*TAU/8;g.beginPath();g.moveTo(Math.cos(a-.17)*11.4,Math.sin(a-.17)*11.4);g.lineTo(Math.cos(a)*L2,Math.sin(a)*L2);g.lineTo(Math.cos(a+.17)*11.4,Math.sin(a+.17)*11.4);g.closePath();g.fill();g.stroke()}}
   g.fillStyle=rim;circ(0,0,13);g.fill();g.strokeStyle=ink;g.lineWidth=1.2;g.stroke();
   g.fillStyle=rimD;for(let i=0;i<8;i++){const a=i*TAU/8;g.beginPath();g.arc(0,0,13,a-.1,a+.1);g.arc(0,0,10.6,a+.08,a-.08,true);g.closePath();g.fill()}
   g.fillStyle=lg(-10,-10,10,10,'#86e6dc','#1f8a96','#104a58');circ(0,0,10.4);g.fill();
@@ -7040,7 +7047,7 @@ function drawP(){
   if(P.fish)fiCrest(hy,cs,lift);if(P.wolf){g.fillStyle='#7a7e90';for(const s of [-1,1]){g.beginPath();g.moveTo(.9+s*2.4,hy-6.6);g.lineTo(.9+s*6.4,hy-15);g.lineTo(.9+s*7.2,hy-4.8);g.closePath();g.fill();g.stroke()}}}
  if(pz&&pz.crown)pzCrown(hy);
  if(pz&&pz.xbEg)xbEye(hy,pz.xbEg);
- if(shFront)drawShield(sk,shX,shY,-.08,sk==='lng'?.78:.84);
+ if(shFront)drawShield(sk,shX,shY,-.08,sk==='lng'?.78:.84,false,P.shSp||0);
  /* motion blur: faint copies of the weapon trail behind a fast swing */
  if(sp&&sp.q>0&&sp.q<1&&!isBow){for(let n=2;n>=1;n--){g.globalAlpha=.3/n;
    if(sp.t==='arc'||sp.t==='cross')weapon2(px,py,ang-sgn(sp.a1-sp.a0)*n*.3,w,0,P.dg);else if(sp.t==='thr'||sp.t==='stab2'||sp.t==='phal')weapon2(wX-ca*n*9,wY-sa*n*9,ang,w,0,P.dg)}g.globalAlpha=1}
@@ -7067,9 +7074,9 @@ function drawP(){
    g.fillStyle=sp.col;for(let i=0;i<5;i++){const t=(T*2.2+i/5)%1,a=i*1.26+P.aid;circ(cx+Math.cos(a)*(1-t)*22,cy1+Math.sin(a)*(1-t)*22,1.6*t+.5);g.fill()}}}
  g.fillStyle=skin;circ(hX,hY,sp&&w===4&&P.fst?3.7:2.85);g.fill();g.stroke();if(aCh){g.save();g.translate(shx-1.9,shy+1);g.scale(.86,.86);pauldron(0,0);g.restore()}
  if(sp&&sp.chg>0){const tx=px+ca*(38-off),ty=py+sa*(38-off);halo(tx,ty,10+12*sp.chg,'#ff4a4a',.9);g.globalCompositeOperation='lighter';g.fillStyle='#ff4a4a';circ(tx,ty,2+5*sp.chg+Math.sin(T*40));g.fill();g.globalCompositeOperation='source-over'}
- if(sp&&sp.sh&&SAVE.she){const s=sp.sh;arm2(-3.9,bsy,s.x-2,s.y+by,sleeve,sleeve2);drawShield(SAVE.she,s.x,s.y+by,s.rot,s.sc,sp.q>0&&sp.q<1)}
+ if(sp&&sp.sh&&SAVE.she){const s=sp.sh;arm2(-3.9,bsy,s.x-2,s.y+by,sleeve,sleeve2);drawShield(SAVE.she,s.x,s.y+by,s.rot,s.sc,sp.q>0&&sp.q<1,P.shSp||0)}
  if(P.blk&&!pz){const par=P.bt<=pwin();
-  if(sk)drawShield(sk,17,-32+by,-.1,1.15,par);
+  if(sk)drawShield(sk,17,-32+by,-.1,1.15,par,P.shSp||0);
   else{g.strokeStyle=par?'#ffffff':'#6fd0ff';g.fillStyle=par?'rgba(255,255,255,.4)':'rgba(111,208,255,.2)';g.lineWidth=4;g.beginPath();g.arc(14,-33,31,-1.3,1.3);g.fill();g.stroke()}}
  g.restore();
  /* slash trails: shape follows the move, size and angle differ on every swing */
@@ -13516,7 +13523,11 @@ const HDG={
  thT(){g.beginPath();g.moveTo(0,5.8);g.lineTo(0,-5);g.moveTo(-3.8,-4.4);g.quadraticCurveTo(-3.8,-1.2,0,-1.2);g.quadraticCurveTo(3.8,-1.2,3.8,-4.4);g.stroke();g.beginPath();for(const x of HDX3){const y=x?-4.4:-5;g.moveTo(x-1.4,y+.4);g.lineTo(x,y-1.8);g.lineTo(x+1.4,y+.4)}g.fill()},
  thO(){g.beginPath();for(const q of HDO3){g.moveTo(q[0]+1.9,q[1]);g.arc(q[0],q[1],1.9,0,TAU)}g.fill()},
  /* the throwing shield, with the arc of its flight out and back */
- sh(){g.beginPath();g.moveTo(-3.6,-4.2);g.lineTo(3.2,-4.2);g.lineTo(3.2,-.4);g.quadraticCurveTo(2.9,3,-.2,4.4);g.quadraticCurveTo(-3.3,3,-3.6,-.4);g.closePath();g.fill();g.beginPath();g.arc(-.2,0,6.4,-PI*.42,PI*.3);g.stroke();g.beginPath();g.moveTo(4.6,2.2);g.lineTo(5.9,5.2);g.lineTo(2.6,4.7);g.closePath();g.fill()}};
+ /* the Throwing Shield: a round shield with six spikes (the owner: "a round shield with spikes and it has the current arrow"), a rim line in the
+    colour under the picture, and the arrow of its throw curving round it; the spikes stop short of the arrow */
+ sh(){g.beginPath();g.arc(-.2,0,3.3,0,TAU);g.fill();g.beginPath();for(let i=0;i<6;i++){const a=i*PI/3;g.moveTo(-.2+Math.cos(a-.34)*3,Math.sin(a-.34)*3);g.lineTo(-.2+Math.cos(a)*5,Math.sin(a)*5);g.lineTo(-.2+Math.cos(a+.34)*3,Math.sin(a+.34)*3);g.closePath()}g.fill();
+  g.beginPath();g.arc(-.2,0,6.4,-PI*.42,PI*.3);g.stroke();g.beginPath();g.moveTo(4.6,2.2);g.lineTo(5.9,5.2);g.lineTo(2.6,4.7);g.closePath();g.fill();
+  g.save();g.strokeStyle=g.fillStyle==='#ffffff'?'#140c1e':HDC.sh;g.lineWidth=.7;g.beginPath();g.arc(-.2,0,2.1,0,TAU);g.stroke();g.restore()}};
 const HDO3=[[0,-3],[-2.9,2],[2.9,2]];
 const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+P.w):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':'air'):gl;
 /* key letters under the icons wherever there is a mouse, and so most likely a keyboard; none on a touch screen */
@@ -13998,7 +14009,7 @@ function drawWorld(){
   circ(o.x,y,s+3);g.stroke();[[-1,-1],[1,-1],[-1,1],[1,1]].forEach(([a,b])=>{g.beginPath();g.moveTo(o.x+a*(s+8),y+b*(s+8)-b*10);g.lineTo(o.x+a*(s+8),y+b*(s+8));g.lineTo(o.x+a*(s+8)-a*10,y+b*(s+8));g.stroke()});noGlow();g.globalAlpha=1}
  knives.forEach(drawKnife);trDraw();dzDraw();
  if(P.shOut&&(cut||SCN||FG))P.shOut=null;   /* the thrown shield is back on the arm when a scene, the forge or the walk to the next island holds the game still, not frozen in the air */
- if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true)}
+ if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true,P.shSp||0)}
  pw.forEach(w=>{if(w.dz)return dzDrawW(w);const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
  eshots.forEach(drawShot);ckDraw();
  g.globalCompositeOperation='lighter';
@@ -14061,11 +14072,12 @@ function draw(){sgCur();
 /* ================= simulation step and loop ================= */
 function step(dt){
  ST.time+=dt;SS.time+=dt;
+ if((SCN||cut||FG)&&P)P.shSp=0;   /* the Throwing Shield's spikes go in while a scene, a walk or the forge holds the game still: upP, which moves them, does not run then */
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}
  {const cw=carried();for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9][P.w]||1});stats()}}
- upP(dt);platStep(dt);matStep(dt);
+ upP(dt);shSpStep(dt);platStep(dt);matStep(dt);
  enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
  if(mode!=='play')return;
