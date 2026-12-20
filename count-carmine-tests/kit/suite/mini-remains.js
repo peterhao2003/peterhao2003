@@ -11,9 +11,9 @@
    wood, foes and SP. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
-window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const DT=1/120;
+window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120;   /* __srOn: Storm's Rage (7) is in the list since its finisher (step 5a) */
 const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
-const r2=x=>Math.round(x*100)/100,WN={0:'sword',1:'spear',2:'axe',3:'bow',4:'daggers',5:'rapier',6:'trident',fists:'fists'},WS=[0,1,2,3,4,5,6,'fists'],
+const r2=x=>Math.round(x*100)/100,WN={0:'sword',1:'spear',2:'axe',3:'bow',4:'daggers',5:'rapier',6:'trident',7:'thunder axe',fists:'fists'},WS=[0,1,2,3,4,5,6,7,'fists'],
  TPS=['warlord','archmage','golem','necro','duelist','champion'],HAS=typeof rms!=='undefined';
 let draws=0;const tick=(dr,ev)=>{ev=ev||3;step(DT);if(dr&&++draws%ev===0){T+=DT*ev;draw()}};
 /* which finisher a kill plays: the first FIN[k] called after __finK is cleared */

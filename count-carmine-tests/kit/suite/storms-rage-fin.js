@@ -1,0 +1,77 @@
+(function(){
+/* Storm's Rage, step 5a of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its finisher on a mini boss. The owner:
+   "jump with lightning, strike the middle of the chest, pull the axe out, kick". Checked: every mini boss killed with it plays FIN[7] to its end with no
+   error, and its body is handed over lying on its back on the floor, away from the hero, inside the island; a bolt strikes the raised axe early on;
+   the blade meets the middle of its chest at the blow, and stays there while the hero lands holding it, then it is out; the body lies still from before
+   the scene's rest (body() then as at the end); near either wall it falls to the open side; the hero ends standing on the floor where the scene put
+   them; on a ledge it lies on the ledge (to the side with room); and the Count still has the fallback (FIN.gen, no body()) until step 5b. The crumble itself is mini-remains.js's (weapon 7 is in its list). */
+const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
+function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
+const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+const r2=x=>Math.round(x*100)/100,TPS=['warlord','archmage','golem','necro','duelist','champion'];
+const own=(n,f)=>{try{return f()}catch(e){rec(n,false,{err:String(e&&e.stack||e)});return undefined}};
+/* which finisher a kill plays: the first FIN[k] called after __finK is cleared */
+for(const k of Object.keys(FIN)){const f0=FIN[k];if(typeof f0==='function')FIN[k]=c=>{if(window.__finK==null)window.__finK=k;return f0(c)}}
+function opq(cv){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width;let n=0,x0=1e9,y0=1e9,x1=-1,y1=-1;
+ for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>48){n++;const x=k%w,y=(k-x)/w;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
+ return {n,x0,y0,x1,y1}}
+/* scene s's body() painted at scale 1 in a world box round its boss: the world box of its opaque pixels */
+function bodyPaint(s){const c=s.c,x0=Math.round(c.x-420),y0=Math.round(Math.min(c.top,c.y-c.h)-170),cv=document.createElement('canvas');cv.width=840;cv.height=Math.round(c.y+110)-y0;
+ const x=cv.getContext('2d'),o0=g,s0=SCN;g=x;SCN=s;try{x.setTransform(1,0,0,1,-x0,-y0);s.body()}finally{g=o0;SCN=s0}return {cv,x0,y0}}
+function bodyBox(s){const {cv,x0,y0}=bodyPaint(s),b=opq(cv);return {n:b.n,x0:x0+b.x0,x1:x0+b.x1,y0:y0+b.y0,y1:y0+b.y1}}
+/* mini boss tp on its own island at ox, the hero at hx with Storm's Rage */
+function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;SAVE.wf[7]=1;save();startPlay();cut=null;keys();
+ const s=+Object.keys(MINI).find(k=>MINI[k]===tp);setupStage(s);cut=null;gs.ev=null;const o=enemies.find(e=>e.mini);
+ o.x=ox;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<ox?1:-1;P.w=7;stats();P.srX=null;P.srGs=gs;return o}
+const headAt=()=>{if(!PZ)return null;const h=faHand(PZ);return [h.x+h.dx*BL,h.y+h.dy*BL]};
+/* the killing blow with scenes on, the scene run to its end; w(t,s) every tick while it runs; then its remains (world box) */
+/* how high picture cv's opaque pixels sit on average above its row y, in rows */
+function low(cv,y){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width,H=[];for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>48)H.push(y-(k-k%w)/w);H.sort((a,b)=>a-b);
+ const at=f=>H.length?H[Math.min(H.length-1,Math.floor(H.length*f))]:0;return {md:at(.5),p9:at(.9),mn:H.length?Math.round(H.reduce((a,b)=>a+b,0)/H.length):0}}
+function fin(o,w){scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const s=SCN,c=s&&s.c,r={st:!!(s&&s.k==='fin'),k:window.__finK,d:s?s.d:0,rest:s?s.rest:null,ox:o.x,floor:c?c.y:G,h:c?c.h:0};
+ if(s&&s.body){const p=bodyPaint(s);r.low0=low(p.cv,r.floor-p.y0)}   /* body() as the scene starts: the boss standing */
+ let t=0;while(SCN&&t<9){step(DT);t+=DT;if(SCN&&w)w(SCN.t,SCN)}
+ r.err=scErr;r.dur=r2(t);r.px=r2(P.x);r.py=r2(P.y);r.on=P.on;r.pz=PZ;const R=typeof rms!=='undefined'?rms[0]:null;
+ if(R){const b=opq(R.cv);Object.assign(r,{n:b.n,x0:r2(R.x+b.x0/R.q),x1:r2(R.x+b.x1/R.q),y0:r2(R.y+b.y0/R.q),y1:r2(R.y+b.y1/R.q),low:low(R.cv,(r.floor-R.y)*R.q)})}
+ window.__noCamp=1;return r}
+const lying=r=>r.n>150&&Math.abs(r.y1-r.floor)<=3&&r.low&&r.low0&&r.low.md<=r.low0.md*.88;   /* its lowest pixels on the floor, and half of them lower
+   above it than when it stood (the median height at most 88% of that; the bulky golem is the highest lying, near 84%, and a weapon it held out may stick up) */
+try{
+ const RS={};
+ /* 1: every mini boss */
+ for(const tp of TPS)own(tp,()=>{const o=setup(tp,500,440),r=fin(o);RS[tp]=r;const mid=(r.x0+r.x1)/2;
+  rec('1. the '+tp+' killed with it: FIN[7] plays its full length with no error, and its body is handed over lying on its back on the floor, away from the hero (beyond it), inside the island',
+   r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err===''&&lying(r)&&mid>r.ox&&r.x0>=0&&r.x1<=WW,r)});
+ out.data.runs=RS;
+ /* 2-5: the moves, watched on the duelist */
+ own('2-5',()=>{const o=setup('duelist',500,440);const W={};let c=null,hs=0;
+  const r=fin(o,(t,s)=>{c=s.c;const p=headAt();if(!p)return;const hx=P.x+(PZ.x||0);
+   if(t>=.22&&t<.3&&!W.bolt){const b=bolts.find(b=>Math.hypot(b.x-p[0],b.y-p[1])<6&&b.y0<p[1]-300);if(b)W.bolt={x:r2(b.x),y:r2(b.y),y0:r2(b.y0)}}
+   if(t>=.84&&t<.9&&W.blow===undefined){hs=Math.sign(hx-c.x);const Q=[c.x+hs*c.hw*.3,c.top+c.h*.42];W.Q=Q.map(r2);W.blow=r2(Math.hypot(p[0]-Q[0],p[1]-Q[1]))}
+   if(t>=1.3&&t<1.4&&W.hold===undefined&&W.Q){W.hold=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));W.holdAir=!!PZ.air;W.holdY=r2(P.y+(PZ.y||0))}
+   if(t>=1.8&&t<1.86&&W.out===undefined&&W.Q)W.out=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));
+   if(s.rest!=null&&t>=s.rest&&!W.atRest)W.atRest=bodyBox(s)});
+  out.data.moves=W;
+  rec('2. a bolt from the sky strikes the raised axe early on',!!W.bolt,W);
+  rec('3. at the blow the blade meets the middle of its chest (within 9 px)',W.blow!==undefined&&W.blow<9,W);
+  rec('4. the hero lands holding it there (on the floor, the blade still in its chest), then wrenches it out',W.hold<9&&!W.holdAir&&Math.abs(W.holdY-r.floor)<2&&W.out>30,W);
+  const a=W.atRest;rec('5. the body lies still from before the scene\'s rest: at rest, body() is already the body handed over at the end',!!a&&a.n>150&&['x0','x1','y0','y1'].every(k=>Math.abs(a[k]-r[k])<=1.5),{atRest:a,end:{x0:r.x0,x1:r.x1,y0:r.y0,y1:r.y1}});
+  rec('6. the hero ends standing on the floor where the scene put them, on the side they struck from',!r.pz&&r.on&&Math.abs(r.py-r.floor)<1&&r.px>=30&&r.px<=WW-30&&Math.sign(r.px-r.ox)===hs,{px:r.px,py:r.py,on:r.on,hs,ox:r.ox})});
+ /* 7: near the walls it falls to the open side */
+ own('7',()=>{const a=fin(setup('duelist',WW-70,WW-130)),b=fin(setup('warlord',70,130));out.data.walls={a,b};
+  rec('7. near a wall it falls to the open side, inside the island (the hero strikes from the wall\'s side then)',lying(a)&&a.x1<=WW&&(a.x0+a.x1)/2<a.ox&&lying(b)&&b.x0>=0&&(b.x0+b.x1)/2>b.ox&&a.err===''&&b.err==='',{a,b})});
+ /* 9: on a ledge: it lies on the ledge, on the side with room, the hero beside it at the ledge's height */
+ for(const [nm,lx,lw,ox,hx] of [['in the middle',340,320,500,440],['near its right end, the hero on the left',340,200,490,430],['near its left end, the hero on the right',400,260,440,500]])own('9 '+nm,()=>{
+  const o=setup('duelist',ox,hx),L={x:lx,y:G-110,w:lw,dead:0,warn:0,x0:lx};PL=[L];o.y=L.y;P.y=L.y;P.on=true;const r=fin(o);r.L={x:lx,w:lw,y:L.y};
+  rec('9. the duelist on a ledge, '+nm+': it lies on its back on the ledge (every pixel of it over the ledge), the hero ending at the ledge\'s height',
+   r.floor===L.y&&lying(r)&&r.x0>=lx-2&&r.x1<=lx+lw+2&&Math.abs(r.py-L.y)<1&&r.err==='',r)});
+ /* 8: the Count keeps the fallback until step 5b */
+ own('8',()=>{localStorage.clear();readSave(1);cleanSave();SAVE.race='human';for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[7,0];SAVE.she='';SAVE.shs={};
+  readRun(1);save();startPlay();cut=null;keys();DIFF=0;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
+  P.w=7;stats();P.srX=null;P.srGs=gs;P.hp=P.mh;P.x=330;P.y=G;P.on=true;P.vy=0;P.f=1;B.x=520;B.s='idle';B.t=99;for(let i=0;i<60;i++){B.s='idle';B.t=99;step(DT)}
+  scErr='';window.__noCamp=0;B.hp=0;check();const s=SCN,r={fin:!!(s&&s.k==='fin'&&s.o===B),d:s?s.d:0,body:!!(s&&s.body)};let t=0;while(SCN&&t<9){step(DT);t+=DT}r.err=scErr;window.__noCamp=1;
+  rec('8. the Count killed with it still gets the fallback finisher (2.4 s, no body) until step 5b, with no error',r.fin&&Math.abs(r.d-2.4)<.01&&!r.body&&r.err==='',r)});
+ rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
+}catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
+finish()})();
