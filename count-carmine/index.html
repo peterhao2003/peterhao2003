@@ -1460,7 +1460,7 @@ function dmg(o,a,c,crit){const d=a*P.mul;o.hp-=d;impact(o.x+(rnd()-.5)*12*(o.sc|
    Two texts quote these numbers and must change with them: the Vampire race (RC.vampire.d) and the info text of Carmine's rapier (WP) */
 function bdGain(d,rapier){return d/300*(rapier?1.6:1)}   /* 300 since 1.6.1 (it was 500): the owner asked for more blood from each blow */
 /* healing gives bdRate of max health a second and drains the bar at the same pace, so a full bar is worth all of max health. The same two texts quote both numbers */
-const bdRate=.15,bdLow=.2;
+const bdRate=.15,bdLow=.2,bdRe=.9;   /* bdRe: "Blood bar full" is said again only once the bar has fallen below this since it was last said (see bdHit) */
 /* every blow (from dmg) and every tick of bleeding or burning (from dots: it counts half) that hurts a foe feeds the bar, for the health the foe really
    lost (a killing blow counts only what was left). Ward totems give nothing. A hero who is not a vampire leaves at once, before anything random happens,
    so a fight goes exactly as it did before for the other races */
@@ -1468,7 +1468,10 @@ function bdHit(o,d,dot){
  if(!P.vamp||o.t==='totem')return;
  d=Math.min(d,o.hp+d);if(!(d>0))return;   /* o.hp is already lowered by d */
  const b0=P.bd||0;P.bd=Math.min(1,b0+bdGain(dot?d*.5:d,P.w===5));
- if(b0<1&&P.bd>=1){P.bdFl=.7;sfx('blood_full');rings.push({x:P.x,y:P.y-30,l:.45,m:.45,R:70,c:'#ff2d55'});pops.push({x:P.x,y:P.y-72,t:'Blood bar full',l:.8,c:'#ff5d7a'})}
+ /* said once per fill. Healing takes a sliver off a full bar every tick and the next blow (or tick of bleeding) puts it back, so this used to say it
+    every tick (113 times in 2 s with foes bleeding hard: the owner's "blood bar goes crazy" after a hit). P.bdFu: said, and the bar has not
+    fallen below bdRe since (bdStep clears it there) */
+ if(b0<1&&P.bd>=1&&!P.bdFu){P.bdFu=1;P.bdFl=.7;sfx('blood_full');rings.push({x:P.x,y:P.y-30,l:.45,m:.45,R:70,c:'#ff2d55'});pops.push({x:P.x,y:P.y-72,t:'Blood bar full',l:.8,c:'#ff5d7a'})}
  if(dot)return;   /* bleeding and burning tick every frame: no sound and no drops for them */
  P.bdFl=Math.max(P.bdFl||0,.25);
  if(!(P.bdQ>0)){P.bdQ=.1;sfx('blood_gain',{v:.5,x:o.x})}   /* one soft sound for a blow that lands on many foes at once */
@@ -1487,7 +1490,7 @@ function bdStep(dt){
  if(!P.bdOn)return;
  const need=1-P.hp/P.mh;if(!(need>0)){P.bdOn=0;return}   /* health is full (or max health just fell below it) */
  const u=Math.min(bdRate*dt,b,need),k0=P.bdK||0;
- P.bd=b-u;P.hp=u>=need?P.mh:P.hp+u*P.mh;P.bdK=k0+dt;
+ P.bd=b-u;if(P.bd<bdRe)P.bdFu=0;P.hp=u>=need?P.mh:P.hp+u*P.mh;P.bdK=k0+dt;
  if(Math.floor(P.bdK*2)>Math.floor(k0*2))sfx('blood_heal_tick',{v:.6});   /* a pulse every half second */
  /* a faint red glow on the hero (a body-sized soft light, like the trail of a dash), and motes of blood that rise from the body */
  P.bdF=(P.bdF||0)+dt*30;
@@ -12145,10 +12148,10 @@ function resumeRun(){
  P.sp=clamp(Math.floor(+r.p.sp||0),0,99999);P.spf=clamp(+r.p.spf||0,0,1);P.w=clamp(r.p.w|0,0,WP.length-1);if(!carried().includes(P.w))P.w=carried()[0];
  if(r.ST)for(const k in ST)if(Number.isFinite(+r.ST[k]))ST[k]=Math.max(0,+r.ST[k]);
  stats();P.hp=P.mh;P.st=P.ms;
- if(r.st==='w'){wv=NS+1;startEndless();P.bd=clamp(+r.p.bd||0,0,1);return}   /* the blood bar goes on into the endless isles, as without quitting */
+ if(r.st==='w'){wv=NS+1;startEndless();P.bd=clamp(+r.p.bd||0,0,1);P.bdFu=P.bd>=1?1:0;return}   /* the blood bar goes on into the endless isles, as without quitting */
  const d=cleanDef(r);setupStage(d.s,d);qfSafe();gs.fu=r.fu?1:0;oqResume(r);
  P.hp=clamp(+r.p.hp||P.mh,1,P.mh);
- P.bd=clamp(+r.p.bd||0,0,1);P.bdOn=r.p.bdOn&&P.bd>0?1:0;   /* the vampire's blood bar: empty in a run saved before it existed */
+ P.bd=clamp(+r.p.bd||0,0,1);P.bdOn=r.p.bdOn&&P.bd>0?1:0;P.bdFu=P.bd>=1?1:0;   /* a bar saved full was said full before */   /* the vampire's blood bar: empty in a run saved before it existed */
  if(r.st==='b'&&d.goal!=='rest'&&d.goal!=='boss'){
   /* this island was already cleared: no foes, the exit is open and the boon offer is as you left it */
   cut=null;stones=[];enemies=[];eshots=[];zones=[];B=null;cleared=true;exit=true;fade=1;
