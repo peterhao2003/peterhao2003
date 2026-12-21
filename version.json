@@ -7,7 +7,7 @@
   "label": "v1.8.0 Beta 1",
   "platforms": {
     "web": {
-      "version": "1.7.0-beta.1",
+      "version": "1.8.0-beta.1",
       "where": "https://peterhao2003.github.io/count-carmine-game/ (index.html of peterhao2003/count-carmine-game)"
     },
     "tauri": {
