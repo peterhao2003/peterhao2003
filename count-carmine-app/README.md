@@ -19,7 +19,7 @@ A build for one OS only works on that OS (a Mac builds the Mac app). The GitHub 
 
 ## Version: the app and the web game are the same number
 
-There is one version, `const VERSION` in `count-carmine/index.html`. `prep.js` copies it into the app, so the app, its installers and the title screen all show the same text (for example `1.7.0-beta.1`, shown as "v1.7.0 Beta 1").
+There is one version, `const VERSION` in `count-carmine/index.html`, recorded in `version.json` at the top of the repository. `python3 scripts/version.py set <version>` writes both and `tauri.conf.json`; `prep.js` refuses to build if they disagree and copies it into the app, so the app, its installers and the title screen all show the same text (for example `1.7.0-beta.1`, shown as "v1.7.0 Beta 1").
 
 - The app carries its own copy of the game. It does not load the web one, so it also works offline.
 - The web game (GitHub Pages) and the app are separate builds of the same file. They match when they are built from the same commit.
@@ -40,13 +40,14 @@ If the private key is lost, installed apps can never update again. A new key mea
 
 ## Release steps (owner)
 
-1. Change `const VERSION` in `index.html` in a pull request and merge it.
+1. Run `python3 scripts/version.py set 1.7.0-beta.1` in a pull request and merge it.
 2. Push the tag: `git tag v1.7.0-beta.1 && git push origin v1.7.0-beta.1`.
 3. The workflow `.github/workflows/build-app.yml` builds:
    - Windows: `.exe` installer (NSIS). No `.msi`: it cannot have a version like `beta.1`.
    - macOS: `.dmg`, for Apple Silicon and for Intel.
    - Linux: `.AppImage` and `.deb`.
 4. They appear on a GitHub Release, marked "pre-release" while the version has a stage.
+5. Record it: `python3 scripts/version.py shipped tauri 1.7.0-beta.1` in a pull request (`platforms.tauri` in `version.json`).
 
 One time setup: in the repository's Settings, Secrets, add `TAURI_SIGNING_PRIVATE_KEY` (the whole text of the private key file) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (empty for the current key).
 
