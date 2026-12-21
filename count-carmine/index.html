@@ -1187,7 +1187,7 @@ const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
    Only plain rest is held so (standing, walking, in the air), and the guard in its own way (SRGD): attacks, skills, scenes, the camp and
    swimming keep their own poses */
 const SRH={ang:-1.92,aa:.6,two:14},SRBT=.18,
- SRGD={ang:-.95,off:-8,aa:1.3,two:8,lean:0}   /* its guard (the owner's picture, 2026-12-21: the axe held across the body as you block; it took the place of
+ SRGD={ang:-.76,off:-3.5,aa:1.3,two:8,lean:0}   /* its guard (the owner's picture, 2026-12-21: the axe held across the body as you block; it took the place of
    the morning's low one-handed hold, "make you hold the axe much lower"), in both hands: the axe's angle (0 ahead, -PI/2 straight up: it points up
    and forward, its head up by the helmet in front and its blade out toward the foe), how far the grip slides along it (the end of the haft low
    behind the hip), the near arm's angle from its shoulder (its hand low on the belly), how far up the haft the far hand holds it (that arm reaches
@@ -1998,16 +1998,16 @@ function srRodHit(z){const r=srRestTip(),t=P.srTp||[P.x+P.f*r[0],P.y+r[1]],x=t[0
    half blue, each changing colour 12 times a second, with a yellow glow in the blade and some of the sparks yellow */
 function srLitDraw(u){const e=ease(clamp(u,0,1));if(e<=.01)return;const C=AUC[7],q=Math.floor(T*24),al=g.globalAlpha,o=auPath(7,0);
  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*e*.3;g.fillStyle=C[0];for(const k of SRLP)g.fill(SRWD[k]);
- g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-10,13,C[0],.3*e);halo(14,0,20,C[0],.16*e);halo(44,12,12,SRY[1],.3*e);g.globalCompositeOperation='source-over';
+ g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-10,13,C[0],.3*e);halo(9,0,25,C[0],.16*e);halo(44,12,12,SRY[1],.3*e);g.globalCompositeOperation='source-over';
  g.lineCap='round';g.lineJoin='round';g.globalAlpha=al*e*.6;g.strokeStyle=C[1];g.lineWidth=1.6;g.stroke(o);g.globalAlpha=al*e;g.strokeStyle=C[2];g.lineWidth=.6;g.stroke(o);
  const arc=(x0,y0,x1,y1,n,amp,k)=>{const L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L;g.moveTo(x0,y0);for(let j=1;j<n;j++){const t=j/n,h=(hsh(q*7+j,k)-.5)*2*amp;g.lineTo(x0+(x1-x0)*t+nx*h,y0+(y1-y0)*t+ny*h)}g.lineTo(x1,y1)};
- const A=[[-14,0,40,0,9,1.5,1],[44,5,34+hsh(q,2)*12,25,5,3,3],[48,5,52+hsh(q,4)*10,25,5,3,5],[46,-5,46,-19,4,2.4,6],[54,0,62.4,0,3,1.6,7],[-12,1,30,-1,8,1.8,8],[36,8,58,14,5,2.2,9]],h=q>>1;
+ const A=[[-23,0,40,0,10,1.5,1],[44,5,34+hsh(q,2)*12,25,5,3,3],[48,5,52+hsh(q,4)*10,25,5,3,5],[46,-5,46,-19,4,2.4,6],[54,0,62.4,0,3,1.6,7],[-21,1,30,-1,9,1.8,8],[36,8,58,14,5,2.2,9]],h=q>>1;
  for(const y of [0,1]){g.beginPath();A.forEach((a,i)=>{if(((i+h)&1)===y)arc(...a)});   /* y 1: the yellow ones this moment: bolder, with a pale yellow core, to hold their own against the blue */
   g.globalAlpha=al*e*(y?.7:.45);g.strokeStyle=y?SRY[0]:C[0];g.lineWidth=y?2.8:2.4;g.stroke();g.globalAlpha=al*e;g.strokeStyle=y?SRY[1]:C[1];g.lineWidth=y?1.4:1.1;g.stroke();g.strokeStyle=y?SRY[2]:'#ffffff';g.lineWidth=y?.5:.55;g.stroke()}
  for(const [x,y,k] of SRLS)if(hsh(q,k+50)>.35){g.fillStyle=hsh(q,k+70)>.5?SRY[2]:'#ffffff';star4(x,y,1.8+2.4*hsh(q,k+60),T*9+k)}
  g.restore()}
 const SRY=['#ffb81f','#ffe14a','#fff3a6'],   /* its yellow lightning: the glow, the arc, a spark */
- SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[42,-20,4],[50,-20,5],[-15.6,0,6]];
+ SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[42,-20,4],[50,-20,5],[-24.6,0,6]];
 function shSpStep(dt){const t=shK()==='thr'&&(P.blk||P.act||P.sk0)||P.shOut?1:0,v=P.shSp||0;P.shSp=v+(t-v)*Math.min(1,dt*(t>v?18:6))}
 const shL=()=>{const k=shK();return k?SAVE.shs[k]|0:0};
 const PCD=1;   /* seconds without a parry after a missed one */
@@ -2174,7 +2174,7 @@ function scFin(o){
     const ok=lie?rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t):skip?rmTake(c,()=>scPic(c,1,0,0,0),2.4):false;if(!ok)B.scGone=skip||s.body?0:1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
    /* a mini boss's remains crumble the same way where the scene left it (rms), while its death runs as before (asked for: "do that for all boss
       and mini bosses"). Without remains, the old endings: a scene without body() has faded it; skipped, or if the hand-over fails, its ghost rises */
-   const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest)),rm=lie?rmMake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t,1):skip?rmMake(c,()=>scPic(c,1,0,0,0),2.4,1):null;
+   const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest)),rm=lie?rmMake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t,1):skip?(s.skp&&s.skp(),rmMake(c,()=>scPic(c,1,0,0,0),2.4,1)):null;
    o.inv=inv;const n=ghosts.length,kx=o.x,ky=o.y;o.x=x0;o.y=y0;kill(o);o.x=kx;o.y=ky;
    if(rm)rms.push(rm);if(rm||!skip&&!s.body)ghosts=ghosts.filter((q,i)=>i<n||!q.scD)}});   /* the pieces are gone: no whole ghost of him rises */
  scSnap(c);if(cnt)B.scGone=1;else o.inv=1;   /* the scene draws him from now on */
@@ -6999,10 +6999,10 @@ const auBow=(t,b)=>{const tx=-5-b,ty=31-b*.4,cx=15+b*.25,u=1-t;return[u*u*u*tx+3
    ticks along the edge (ticks), and the bright bevel; the hammer's two raised bands and its channel ending in a point (band, hch, hlk); the binding
    that holds the head, its twisted roots (knot, weave), the strands running from it down the bark of the haft into the root (strd). The wood is
    rounded off just past the binding, under SRK.tip. auPath(7) (SRWD.out) and the aura's shapes below follow the same outline */
-const SRWD={haft:new Path2D('M-11 -2.4C0 -2.9 6 -1.6 14 -2C22 -2.4 30 -1.7 44 -2.6L44 2.6C30 1.9 22 2.4 14 2C6 1.6 0 2.8 -11 2.4Z'),
- grain:new Path2D('M-7 -1.3L-3.2 -1.5M-1 -.4L3 -.7M4.8 -1.3L8.8 -1M10.8 -.2L14.6 -.5M16.4 -1.3L20 -1M-5.4 1.2L-1.4 1.4M.8 .8L4.8 1.2M6.8 .4L10.6 .8M12.4 1.4L16.4 1.1M18.4 .6L22 .9'),
- strd:new Path2D('M38 -1C34 -1.3 30 -.4 24.6 -.9M38 .1C33 -.4 29 .7 23 .2M38 1C34 1.3 30 .3 25.4 .9M-4 -1.1C-8 -1.4 -10.4 -2.6 -13.4 -2.9M-4 .05C-8.6 .2 -12 -.3 -15 -.1M-4 1.1C-8 1.4 -10.6 2.4 -13.4 2.8'),
- root:new Path2D('M-10 -2.6C-11.5 -3.8 -13.6 -4.6 -15.2 -3.4C-16.7 -2.2 -16.8 -.6 -15.9 .4C-16.8 1.6 -16.3 3.6 -14.4 3.9C-12.6 4.2 -11.2 3.4 -10 2.6Z'),
+const SRWD={haft:new Path2D('M-20 -2.4C-12 -2.9 -5 -1.8 2 -2C9 -2.2 11 -1.8 14 -2C22 -2.4 30 -1.7 44 -2.6L44 2.6C30 1.9 22 2.4 14 2C8 1.7 4 2.2 -3 2C-9 1.8 -13 2.7 -20 2.4Z'),
+ grain:new Path2D('M-16 -1.4L-12.2 -1.6M-14.6 1.1L-10.6 1.3M-11 -.5L-7.4 -.2M-7 -1.3L-3.2 -1.5M-1 -.4L3 -.7M4.8 -1.3L8.8 -1M10.8 -.2L14.6 -.5M16.4 -1.3L20 -1M-5.4 1.2L-1.4 1.4M.8 .8L4.8 1.2M6.8 .4L10.6 .8M12.4 1.4L16.4 1.1M18.4 .6L22 .9'),
+ strd:new Path2D('M38 -1C34 -1.3 30 -.4 24.6 -.9M38 .1C33 -.4 29 .7 23 .2M38 1C34 1.3 30 .3 25.4 .9M-13 -1.1C-17 -1.4 -19.4 -2.6 -22.4 -2.9M-13 .05C-17.6 .2 -21 -.3 -24 -.1M-13 1.1C-17 1.4 -19.6 2.4 -22.4 2.8'),
+ root:new Path2D('M-19 -2.6C-20.5 -3.8 -22.6 -4.6 -24.2 -3.4C-25.7 -2.2 -25.8 -.6 -24.9 .4C-25.8 1.6 -25.3 3.6 -23.4 3.9C-21.6 4.2 -20.2 3.4 -19 2.6Z'),
  ham:new Path2D('M40.6 -4.6L40.6 -16.4L42 -17.6L50 -17.6L51.4 -16.4L51.4 -4.6Z'),face:new Path2D('M41.2 -17.6L50.8 -17.6L50 -20L42 -20Z'),
  blade:new Path2D('M39.5 4.8L52.5 4.8Q55.6 14.6 64.2 24.6Q46 29.8 28.4 24.6Q36.4 14.6 39.5 4.8Z'),pnl:new Path2D('M40 7.2L43.6 7.2L43.6 13.4L37.2 13.4ZM48.4 7.2L52.1 7.2L54.9 13.4L48.4 13.4ZM36.5 14.8L43.6 14.8L43.6 21.4L32.4 21.4ZM48.4 14.8L55.7 14.8L60 21.4L48.4 21.4Z'),
  seam:new Path2D('M44 7L44 21.4M48 7L48 21.4M35.9 14.1L44 14.1M48 14.1L56.4 14.1M31 22.1L61.6 22.1'),strip:new Path2D('M44.4 6.2L47.6 6.2L47.6 21.2L46 23.4L44.4 21.2Z'),
@@ -7110,7 +7110,7 @@ function enhFront(w,en,off,cnt,bb,bq){
    g.globalAlpha=al*.6*k*fl;g.strokeStyle=c[0];g.lineWidth=1.1;g.stroke(ck);g.globalAlpha=al*fl;g.strokeStyle=c[2];g.lineWidth=.4;g.stroke(ck)}
   g.globalAlpha=al;halo(46,0,10*gr,c[0],.8*k*fl);g.save();g.clip(SRWD.knot);g.globalAlpha=al*fl;g.strokeStyle=c[1];g.lineWidth=.9;g.stroke(SRWD.weave);g.restore();
   auEdge([SRED,[54.4,-3.3,59,-3.3,62.6,0,59,3.3,54.4,3.3],[40.6,-16.4,42,-20,50,-20,51.4,-16.4]],st,k,al,c);
-  if(st>1)auCur(-10,34,0,0,1.6,0,st,k,al,c);
+  if(st>1)auCur(-19,34,0,0,1.6,0,st,k,al,c);
   if(st>2){auGlint([SRED],st,k,c);g.beginPath();for(let i=0;i<(st>4?4:st>3?3:2);i++){const q=SRF[i],L=Math.hypot(q[2]-q[0],q[3]-q[1]);g.moveTo(q[0],q[1]);
     for(let j=1;j<5;j++){const u=j/5,h=(hsh(fk*7+i*5+j,5)-.5)*5;g.lineTo(lerp(q[0],q[2],u)-(q[3]-q[1])/L*h,lerp(q[1],q[3],u)+(q[2]-q[0])/L*h)}g.lineTo(q[2],q[3])}
    g.globalAlpha=al*.75*k;g.strokeStyle=c[1];g.lineWidth=1.6;g.stroke();g.globalAlpha=al;g.strokeStyle=c[2];g.lineWidth=.6;g.stroke()}
@@ -7262,13 +7262,14 @@ function weapon2(x,y,ang,w,off,cnt,en){
     knobby root for a pommel, one broad flat blade of grey steel with four panels set in round a raised centre strip, blue light in the seams between
     them and a row of blue links down the strip's channel, a squared hammer block behind with two raised bands and a channel ending in a point, and
     twisted roots knotted round the head, their strands running down the bark of the haft, rounded off just past it (the patterns: the owner's
-    pictures, drawn our own way). The shapes are SRWD's, made once. It keeps within the old size (from -16.6 to
-    66.5 along the haft, the blade to 27.2, the back to -20), so the rows for the back, the icons and the steps still fit, and SRK.tip (64), where
-    its bolts start, lies just past its top */
+    pictures, drawn our own way). The shapes are SRWD's, made once. From -25.6 to 66.5 along the haft, the blade to 27.2, the back to -20; SRK.tip
+    (64), where its bolts start, lies just past its top. Its handle is 9 longer than the axe's (the owner, 2026-12-21: "make the handle for stomr's
+    rage slightly longer"), all of it under the hand, so its reach and every hold stay as they were; where the end of it counts (let fall, on the
+    steps, in the icons, in the guard) it has its own numbers, not the axe's */
   g.fillStyle=lg(0,-3,0,3,'#6c4a30','#33200f');g.fill(SRWD.haft);g.strokeStyle='#1d130b';g.lineWidth=.8;g.stroke(SRWD.haft);
   g.strokeStyle='rgba(24,14,8,.55)';g.lineWidth=.6;g.stroke(SRWD.grain);
-  g.fillStyle='#2b1a0e';g.beginPath();g.ellipse(6,-.5,1.7,.9,0,0,TAU);g.ellipse(27,.7,1.5,.8,0,0,TAU);g.fill();
-  g.fillStyle=lg(-17,-3,-10,3,'#6e4c31','#2b1b10');g.fill(SRWD.root);g.strokeStyle='#1d130b';g.stroke(SRWD.root);
+  g.fillStyle='#2b1a0e';g.beginPath();g.ellipse(6,-.5,1.7,.9,0,0,TAU);g.ellipse(27,.7,1.5,.8,0,0,TAU);g.ellipse(-9.6,.5,1.5,.8,0,0,TAU);g.fill();
+  g.fillStyle=lg(-26,-3,-19,3,'#6e4c31','#2b1b10');g.fill(SRWD.root);g.strokeStyle='#1d130b';g.stroke(SRWD.root);
   g.lineWidth=1.3;g.stroke(SRWD.strd);g.strokeStyle='#8a6242';g.lineWidth=.75;g.stroke(SRWD.strd);g.lineWidth=.8;
   g.fillStyle=lg(0,-5,0,-18,'#535a64','#959ca6');g.fill(SRWD.ham);
   g.fillStyle='rgba(255,255,255,.2)';g.fill(SRWD.band);g.strokeStyle='#30363e';g.lineWidth=.5;g.stroke(SRWD.band);
@@ -7926,7 +7927,7 @@ drawP=function(){const s=SCN,fl=PZ&&s&&s.k==='exe'?(s.reFl!==undefined?s.reFl:s.
  if(!(fl>0))return reDP();g.save();g.beginPath();g.rect(-1e5,-1e5,2e5,1e5+fl+2);g.clip();try{reDP()}finally{g.restore()}};
 const reFloor=o=>{const h=P.on?P.y:scFloor(P.x,P.y),b=scFloor(o.x,o.y-2);return b>h?scFloor(P.x,b-1):h};   /* the lower floor, under the hero */
 const reOn=(x,y,x0)=>{for(let i=0;i<60&&scFloor(x,y-2)!==y&&Math.abs(x-x0)>.5;i++)x+=clamp(x0-x,-4,4);return x};   /* x walked towards x0 onto floor y */
-const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===7?(k>0?[a-.46,6]:[a+.28,3.75]):axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
+const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===7?(k>0?[a-.38,8.5]:[a+.244,5.4]):axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
 /* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa). During these scenes the boss is hidden from drawE
    (o.inv=1) and drawn by xaBoss: the same sprite, but the wind-up glyph is never drawn, the red outline and ground cracks only on the one big
    wind-up (tel), and the swing direction can be forced (dn). The end picture under the "Defeated" panel may carry drawings of its own:
@@ -9948,6 +9949,37 @@ prompt=function(){if(SCN)return;return rfPr.apply(this,arguments)};
    its own floor (the ground, or the ledge it stood on): to the side with room for it to lie there (the hero strikes from the other side then), the kick
    shorter where that floor ends. The hero stays at the boss's floor height (beside a narrow ledge they drop when it ends). No blood: lightning and white sparks.
    The Count has his own (srCntFin: his head comes off). 3.6 s ===== */
+/* the hole it leaves. The owner: "make it so that when mini boss is finished by storm's rage there will be a axe hole in their chests". SRHO: its shape, the axe's
+   blade, the roots round its head and a piece of the haft (SRWD's own shapes, so it is this axe's; without the hammer block, which stays outside: with it the
+   shape reads as a cross); m its middle in the axe's units, at where that goes in the boss's, k its size there at most, a how far from level at most; rim:
+   a line just outside the shape, all round it. A boss can die in any pose of any move, so srHoFit finds the place: as big and as near to at as can be (.02 smaller weighs as much as one unit away), so that its rim, and
+   a second one a little further out, lie on the body all round (looked up in the body's picture at one pixel a unit, closely enough to see the gap between an
+   arm and the body), or the hole would break its outline */
+const SRHO={k:.44,m:[40,10.5],at:[-.6,-26.6],a:.35,golem:{k:.6,at:[-.5,-28]},haft:new Path2D('M42 -3.3L17.5 -3.3Q14.4 0 17.5 3.3L42 3.3Z'),
+ rim:[10,0,14,-7.2,22,-7.4,30,-7.4,36,-9.5,42,-10.6,49,-10.6,56,-8.5,64,-4.5,67,0,64.5,4.5,57,9,59.5,15,64,20.5,69,25.5,62,29.6,54,32,46,32.6,38,31.6,30,29.4,23.5,25.8,28.5,19.5,32.5,13.5,34.5,8.6,26,7.4,18,7.4,13,6]};
+const srHoRim=()=>SRHO.pts||(SRHO.pts=(()=>{const R=SRHO.rim,n=R.length,L=[];for(const f of [1,1.15])for(let i=0;i<n;i+=2)for(let j=0;j<4;j++)L.push((lerp(R[i],R[(i+2)%n],j/4)-SRHO.m[0])*f,(lerp(R[i+1],R[(i+3)%n],j/4)-SRHO.m[1])*f);return L})());   /* both rims, closely, from the middle */
+function srHoFit(p,t,A){const Z=Object.assign({},SRHO,SRHO[t]),cv=document.createElement('canvas'),w=cv.width=Math.ceil(p.w),h=cv.height=Math.ceil(p.h),x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(p.cv,0,0,p.w,p.h);
+ const d=x.getImageData(0,0,w,h).data,co=Math.cos(A),si=Math.sin(A),R=srHoRim(),n=R.length,on=(x,y)=>{const X=Math.round(x-p.ox),Y=Math.round(y-p.oy);return X>=0&&Y>=0&&X<w&&Y<h&&d[(Y*w+X)*4+3]>230};let best=null;
+ for(let e=0;e<=18;e++)for(let r=0;r<=Math.min(e,7);r++)for(let i=0,m=r?8*r:1,k=Z.k-.02*(e-r);i<m&&k>.23;i++){const a=i/m*TAU,cx=Z.at[0]+r*Math.cos(a),cy=Z.at[1]+r*Math.sin(a);let bad=0;
+  for(let j=0;j<n&&(!best||bad<best.bad);j+=2){const u=R[j]*k,v=R[j+1]*k;if(!on(cx-co*u+si*v,cy+si*u+co*v))bad++}
+  if(!best||bad<best.bad){best={k,at:[cx,cy],bad};if(!bad)return best}}
+ return best}
+/* srHole(c,A): the boss's picture with that shape cut clean through its chest at the angle A. The edge is charred with a cold blue line on it, and the
+   thickness of the body shows along one side; glow, a picture of its own, is the heat of the edge, which the scene lets cool. All of it stays on the body,
+   and there is no blood, as in the rest of this finisher */
+function srHole(c,A){
+ const p=scSnap(c),Z=srHoFit(p,c.t,A),W0=p.cv.width,H0=p.cv.height,q=W0/p.w,co=Math.cos(A)*Z.k,si=Math.sin(A)*Z.k,u=1/Z.k,
+  mk=()=>{const cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const x=cv.getContext('2d');x.lineJoin='round';return x},
+  /* the axe's units in the picture's: it comes from the side the boss faces (+x), where the hero is */
+  at=(x,dx,dy)=>{x.setTransform(q,0,0,q,(Z.at[0]+dx-p.ox)*q,(Z.at[1]+dy-p.oy)*q);x.transform(-co,si,si,co,0,0);x.translate(-SRHO.m[0],-SRHO.m[1])},
+  all=(x,f)=>{for(const s of [SRWD.blade,SRWD.knot,SRWD.top,SRHO.haft])x[f](s)},lay=(x,cv)=>{x.setTransform(1,0,0,1,0,0);x.drawImage(cv,0,0)},
+  line=(x,L)=>{for(const [col,l] of L){x.strokeStyle=col;x.lineWidth=l*u;all(x,'stroke')}},x=mk(),w=mk(),h=mk(),out=x=>({cv:x.canvas,ox:p.ox,oy:p.oy,w:p.w,h:p.h});
+ lay(x,p.cv);x.globalCompositeOperation='source-atop';at(x,0,0);line(x,[['rgba(20,12,18,.28)',5.4],['rgba(16,9,14,.5)',3.6],['#0d0810',2.4],['#54749c',.9]]);
+ x.globalCompositeOperation='destination-out';all(x,'fill');
+ at(w,0,0);w.fillStyle='#2a1a24';all(w,'fill');w.globalCompositeOperation='destination-out';at(w,.9,1.1);all(w,'fill');w.globalCompositeOperation='destination-in';lay(w,p.cv);
+ x.globalCompositeOperation='source-over';lay(x,w.canvas);
+ at(h,0,0);line(h,[['#4f9cff',2],['#eef7ff',.9]]);h.globalCompositeOperation='destination-out';all(h,'fill');h.globalCompositeOperation='destination-in';lay(h,p.cv);
+ return{pic:out(x),glow:out(h),fit:Z}}
 FIN[7]=c=>{
  if(c.cnt)return srCntFin(c);
  const C=AUC[7],X=c.x,Yb=c.y=scFloor(c.x,c.top+c.h-2),hb=c.h,top=Yb-hb,ps=c.ps,D=3.6,BL=46,T1=.82,TP=1.52,TK=1.92,TL=2.5;   /* top: its top once it stands
@@ -9967,7 +9999,10 @@ FIN[7]=c=>{
  const S0=[c.hx,c.hy],a0=S0[1]<scFloor(S0[0],S0[1]-2)-2?1:0,far=Math.abs(S0[0]-X),z0=clamp(W*.86/(far+150),1,1.22),yS=Q[1]+24,xS=reach(X+hs*(c.hw+36),yS,LA),Ye=Yb,xH=reach(X+hs*(c.hw+40),Ye,LH),xE=cx(xH+fh*6);
  const ty=Yb-c.py,q={pf:hs,pv:[-pvx/ps,0],rot:0,dx:0,dy:0,a:1,wh:0};   /* the picture faces the hero, comes down to the floor (ty: killed in the air) and
    turns about its back heel, onto its back; what goes below the floor then (a banner behind it) is cut off there, as in FIN[1] */
- const upd=t=>{q.dx=0;q.rot=0;q.dy=ty*ease(t/.3);q.clip=undefined;q.wh=t>=T1&&t<T1+.2?1-(t-T1)/.2:0;
+ /* the hole, at the angle the axe is held at while it is stuck (from T1+.24 to TP) */
+ const hole=(()=>{const k=PZ;try{scHero(xH,Ye,Object.assign({f:fh},LH));faAim(PZ,Q);const h=faHand(PZ);return srHole(c,clamp(Math.atan2(h.dy,Math.abs(h.dx)),-SRHO.a,SRHO.a))}finally{PZ=k}})();
+ const upd=t=>{q.dx=0;q.rot=0;q.dy=ty*ease(t/.3);const gl=t>=TP?clamp(1-(t-TP)/1.9,0,1):0;q.pic=t>=TP?hole.pic:undefined;   /* the axe comes out: the hole is there, its edge still hot */
+  q.ov=gl>0?a=>{const p=hole.glow;g.globalAlpha=a*gl;g.drawImage(p.cv,p.ox,p.oy,p.w,p.h)}:null;q.clip=undefined;q.wh=t>=T1&&t<T1+.2?1-(t-T1)/.2:0;
   if(t>=T1&&t<TP)q.dx=Math.sin(t*95)*1.1;   /* the lightning running through it */
   if(t>=TK){const u=clamp((t-TK)/.38,0,1),v=clamp((t-TK-.03)/(TL-TK-.03),0,1);q.dx=-hs*KX*eOut(u);q.rot=-1.45*v*v;q.clip=Yb+1;
    if(t>=TL)q.rot=-1.45+.07*Math.sin(PI*clamp((t-TL)/.22,0,1))}};
@@ -10000,7 +10035,8 @@ FIN[7]=c=>{
   [3.05,()=>sfx('fin_axe_shoulder',{x:xE})],[3.3,()=>sfx('fin_end')]];
  return{d:D,beats,rest:3,
   go(){P.x=xE;P.y=Ye;P.on=true;P.vy=0;P.dash=0;P.f=fh;SCN.fx=(S0[0]+X)/2;SCN.fy=Math.min(Yb,S0[1])-70;upd(0);pose0(0)},   /* the camera between them until the leap */
-  body(){faPic(c,Object.assign({},q,{a:1,wh:0}))},   /* the remains, handed over at the end (rms): it lies on its back where it fell */
+  body(){faPic(c,Object.assign({},q,{a:1,wh:0,ov:null}))},   /* the remains, handed over at the end (rms): it lies on its back where it fell, the hole in it */
+  skp(){c.pic=hole.pic},   /* skipped before that: its picture as it stood crumbles, with the hole all the same */
   tick(dt){upd(SCN.t);scTick(c,dt)},
   bk(){faPic(c,q);const t=SCN.t;if(t>=T1&&t<TP+.3)halo(Q[0],Q[1],34,C[0],.75*(1-clamp((t-TP)/.3,0,1)));scGhosts(c,C[1])},
   fr(){scParts(c)}}};
@@ -10117,7 +10153,7 @@ FIN.gen=c=>{
    while they turn pale and his aura pulses; then he throws the body across the hall: it hits the floor, slides and lies still, and he flicks his cape and bows. 4.8 s ===== */
 /* ps: how each weapon the hero lets fall comes to rest on the floor: [height of the grip above the floor, angle], measured from weapon2's drawing
    (t/m_weap.js): the sword and the rapier lie on guard and tip, the axe on its lower bit and butt, the trident on a prong and its butt spike, the bow on its string side (belly up), the daggers side by side */
-const psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};psRest[7]=psRest[2];
+const psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};psRest[7]=[12.3,-.38];
 EXE.count=c=>{
  /* h0: where the hero fell; hx: where he holds them (off the walls: 72, so that his cape, 48 behind him, stays on the screen), bx: he stands 24 behind them (his face at the nape of their neck, his head drawn over it); ly: the floor where the body lands */
  const h0=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=h0<WW/2?1:-1,hx=clamp(h0,72,WW-72),bx=hx-td*24,by=y1-34,f0=P.f;
@@ -13720,7 +13756,7 @@ function heatCol(h){h=clamp(h,0,1);return h<.33?mix('#5a5f6a','#c8281a',h/.33):h
 /* the weapon being made, drawn small into its own picture so it can be shown glowing hot */
 function forgePic(f){
  if(f.cv&&f.cs===S)return;const mk=()=>{const c=document.createElement('canvas');c.width=Math.ceil(100*S);c.height=Math.ceil(56*S);return c};
- f.cv=mk();f.hv=mk();f.cs=S;const o0=g;g=f.cv.getContext('2d');try{g.setTransform(S,0,0,S,34*S,28*S);g.scale(.62,.62);weapon2(f.w===3?0:-24,0,0,f.w,0,2)}finally{g=o0}}
+ f.cv=mk();f.hv=mk();f.cs=S;const o0=g;g=f.cv.getContext('2d');try{g.setTransform(S,0,0,S,34*S,28*S);g.scale(.62,.62);weapon2(f.w===3?0:f.w===7?-19.5:-24,0,0,f.w,0,2)}finally{g=o0}}
 function drawForgeProp(){
  if(!CUR.forge||gs.fx===undefined)return;
  const G=hnFy(),x=gs.fx,f=FG,k=f?f.kind:'',q=f?hnQv(f):0,blow=k==='forge'&&!f.hot&&!(f.done>0)?q:0,fl=(.75+.25*Math.sin(T*13)+(f?.2:0))*(1+.55*blow),ink='#14101c';
@@ -14053,7 +14089,7 @@ function fxStep(dt){
 let mtab='inv';const ICN={};
 const PKC={vamp:'#d1103a',fast:'#ffd24a',glass:'#8fdcff',tank:'#7dff9b',thorns:'#6aa84f',berserk:'#ff7a2a',storm:'#b08aff',second:'#f4f0ff',lucky:'#ffb020'};
 const RLC={phantom:'#c58bff',chrono:'#ffd24a',iron:'#c0c8d8',quiver:'#9dff7a',feather:'#8fdcff',ember:'#ff7a2a',frost:'#8ad8ff',boots:'#c9a46b',lens:'#ff5d7a',sheath:'#b08aff'};
-const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5],[-41,.37]];WIC[7]=WIC[2];
+const WIC=[[-23,.55],[-46,.36],[-27,.5],[-3,.58],[-12,.82],[-27,.5],[-41,.37]];WIC[7]=[-25.5,.47];
 const inits=n=>n.replace(/[^A-Za-z ]/g,'').split(' ').map(w=>w[0]).join('').slice(0,2).toUpperCase();
 /* ================= item pictures: one small drawing per perk, relic and boon ================= */
 /* drawn around (0,0) in a box of about 22 px; fI = filled shape with a dark outline, lI = line art with a dark edge */
@@ -15162,12 +15198,12 @@ function vtSeat(){g.save();g.strokeStyle='rgba(22,16,32,.55)';g.lineWidth=1.6;g.
 /* the weapons put down on the throne's steps: the one from the hand on the right (in front of the hero), the other on the left, handles toward the
    throne. Each lies as it would come to rest there, worked out once from the weapons' outlines: it touches the steps or the floor at two points on
    either side of its middle and never sinks into them. WINL[w] = [x, y, angle] of the weapon's origin on the right side, at size WINSW; the left side
-   is its mirror image, except the axe, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
+   is its mirror image, except the axes, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
    the upper step against the throne's left arm, behind the weapon there (WINSH: [x, y, tilt] of each kind at size .8, its foot on the step) */
-const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA=[446.1,338.7,-.019];WINL[7]=WINL[2];
+const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA={2:[446.1,338.7,-.019],7:[455.4,338.2,-.026]};WINL[7]=[472.2,338.2,-.026];
 function winArms(){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2);
  if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std;drawShield(SAVE.she,e[0],e[1],e[2],.8,false)}
- ws.forEach((w,i)=>{const q=i&&axeW(w)?WINLA:WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
+ ws.forEach((w,i)=>{const q=i&&WINLA[w]||WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
   g.save();g.translate(400+d*(q[0]-400),q[1]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
 function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}

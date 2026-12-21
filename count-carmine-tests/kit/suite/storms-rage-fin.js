@@ -11,7 +11,10 @@
    from the hero; the picture of him without his blade has none of it. The crumble itself is mini-remains.js's and count-remains.js's (weapon 7 is
    in their lists; count-remains also plays him near and pinned to either wall, and skipped). And killed with the fists while the axe is away (the owner,
    2026-12-21: "a bug where the storm's rage disapears if you kill a mini boss or boss with your fists"): the finisher is the axe's and shows it
-   in the hand on every frame, and no punch goes on after it; and the scene where a boss beats a hero who was punching shows it as if it had never been away. */
+   in the hand on every frame, and no punch goes on after it; and the scene where a boss beats a hero who was punching shows it as if it had never been away.
+   And the hole it leaves (the owner, 2026-12-21: "when mini boss is finished by storm's rage there will be a axe hole in their chests"): see-through from
+   the moment the axe comes out, all round it the body, wider than high like the axe lying in it, in the middle of the chest, still there in the body that
+   lies and crumbles, for every mini boss, from both sides, killed in mid-leap and with the scene skipped early; none before the pull and none on the Count. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
@@ -23,9 +26,17 @@ for(const k of Object.keys(FIN)){const f0=FIN[k];if(typeof f0==='function')FIN[k
 function opq(cv){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width;let n=0,x0=1e9,y0=1e9,x1=-1,y1=-1;
  for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>48){n++;const x=k%w,y=(k-x)/w;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}
  return {n,x0,y0,x1,y1}}
-/* scene s's body() painted at scale 1 in a world box round its boss: the world box of its opaque pixels */
-function bodyPaint(s){const c=s.c,x0=Math.round(c.x-420),y0=Math.round(Math.min(c.top,c.y-c.h)-170),cv=document.createElement('canvas');cv.width=840;cv.height=Math.round(c.y+110)-y0;
- const x=cv.getContext('2d'),o0=g,s0=SCN;g=x;SCN=s;try{x.setTransform(1,0,0,1,-x0,-y0);s.body()}finally{g=o0;SCN=s0}return {cv,x0,y0}}
+/* every pixel of picture cv: 1 the body, 2 see-through and joined to the outside, 0 see-through but with the body all round it (a hole). fl(i): paints a
+   patch of see-through pixels 2 and tells how many they are, their box and their middle */
+function mask(cv){const w=cv.width,h=cv.height,d=cv.getContext('2d').getImageData(0,0,w,h).data,m=new Uint8Array(w*h),st=[];for(let i=0;i<w*h;i++)m[i]=d[i*4+3]>48?1:0;
+ const fl=i0=>{let n=0,x0=1e9,x1=-1,y0=1e9,y1=-1,sx=0,sy=0;const go=i=>{if(!m[i]){m[i]=2;st.push(i)}};go(i0);
+  while(st.length){const i=st.pop(),x=i%w,y=(i-x)/w;n++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;if(x>0)go(i-1);if(x<w-1)go(i+1);if(y>0)go(i-w);if(y<h-1)go(i+w)}
+  return {n,x:sx/n,y:sy/n,w:x1-x0+1,h:y1-y0+1}};
+ for(let x=0;x<w;x++)for(const y of [0,h-1])if(!m[y*w+x])fl(y*w+x);for(let y=0;y<h;y++)for(const x of [0,w-1])if(!m[y*w+x])fl(y*w+x);
+ return {m,w,h,fl}}
+/* scene s's body() painted at scale k (1) in a world box round its boss: the world box of its opaque pixels */
+function bodyPaint(s,k=1){const c=s.c,x0=Math.round(c.x-420),y0=Math.round(Math.min(c.top,c.y-c.h)-170),cv=document.createElement('canvas');cv.width=840*k;cv.height=(Math.round(c.y+110)-y0)*k;
+ const x=cv.getContext('2d'),o0=g,s0=SCN;g=x;SCN=s;try{x.setTransform(k,0,0,k,-x0*k,-y0*k);s.body()}finally{g=o0;SCN=s0}return {cv,x0,y0}}
 function bodyBox(s){const {cv,x0,y0}=bodyPaint(s),b=opq(cv);return {n:b.n,x0:x0+b.x0,x1:x0+b.x1,y0:y0+b.y0,y1:y0+b.y1}}
 /* mini boss tp on its own island at ox, the hero at hx with Storm's Rage */
 function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;SAVE.wf[7]=1;save();startPlay();cut=null;keys();
@@ -37,8 +48,8 @@ function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1)
    o.a=2 puts it in the middle of that range (86%) */
 const headAt=()=>{if(!PZ)return null;const h=faHand(PZ);return [h.x+h.dx*BL,h.y+h.dy*BL]};
 /* the killing blow with scenes on, the scene run to its end; w(t,s) every tick while it runs; then its remains (world box) */
-/* how high picture cv's opaque pixels sit on average above its row y, in rows */
-function low(cv,y){const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width,H=[];for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>48)H.push(y-(k-k%w)/w);H.sort((a,b)=>a-b);
+/* how high the pixels of the body in picture cv sit above its row y, in rows (the hole in its chest counted as body: it is a large part of the golem's) */
+function low(cv,y){const {m,w}=mask(cv),H=[];for(let k=0;k<m.length;k++)if(m[k]!==2)H.push(y-(k-k%w)/w);H.sort((a,b)=>a-b);
  const at=f=>H.length?H[Math.min(H.length-1,Math.floor(H.length*f))]:0;return {md:at(.5),p9:at(.9),mn:H.length?Math.round(H.reduce((a,b)=>a+b,0)/H.length):0}}
 function fin(o,w){scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const s=SCN,c=s&&s.c,r={st:!!(s&&s.k==='fin'),k:window.__finK,d:s?s.d:0,rest:s?s.rest:null,ox:o.x,floor:c?c.y:G,h:c?c.h:0};
  if(s&&s.body){const p=bodyPaint(s);r.low0=low(p.cv,r.floor-p.y0)}   /* body() as the scene starts: the boss standing */
@@ -147,6 +158,22 @@ try{
   rec('14. beaten by a warlord in mid-punch, the axe away: the scene shows the axe in the hand on as many frames as when it is beaten in mid-swing with it',
    a.exe&&b.exe&&a.act0==='L'&&b.act0==='L'&&!a.fst0&&b.fst0&&a.frames-a.without>30&&Math.abs((a.frames-a.without)-(b.frames-b.without))<=1,{a,b})});
  weapon2=WPN;drawP=DRP;
+ /* 15: the hole. gap(cv,q): the largest see-through patch in picture cv with the body all round it, in world units (q: pixels a unit) */
+ const gap=(cv,q)=>{const {m,fl}=mask(cv);let b={n:0,x:0,y:0,w:0,h:0};for(let i=0;i<m.length;i++)if(!m[i]){const r=fl(i);if(r.n>b.n)b=r}
+  return{n:r2(b.n/q/q),x:r2(b.x/q),y:r2(b.y/q),w:r2(b.w/q),h:r2(b.h/q)}};
+ const holes=(o,skip)=>{const R={};let c=null;const r=fin(o,(t,s)=>{c=s.c;const see=()=>{const p=bodyPaint(s,3),b=gap(p.cv,3);b.x=r2(b.x+p.x0);b.y=r2(b.y+p.y0);return b};
+    if(t>=1.4&&t<1.5&&!R.before)R.before=see();
+    if(t>=1.6&&t<1.7&&!R.out){R.out=see();R.ps=c.ps;R.Q=[r2(c.x),r2(c.y-c.h*.58)]}
+    if(s.rest!=null&&t>=s.rest&&!R.rest)R.rest=see();
+    if(skip&&t>=skip&&!R.sk){R.sk=r2(t);D.enter=.15}});
+  const M=rms[0];R.crumbles=M?gap(M.cv,M.q):null;R.err=r.err;R.dur=r.dur;return R};
+ const big=b=>!!b&&b.n>=75&&b.w>b.h*1.3,RH={};
+ for(const tp of TPS)for(const [sd,hx] of [['left',440],['right',560]])own('15 '+tp+' '+sd,()=>{const R=holes(setup(tp,500,hx));RH[tp+' '+sd]=R;const o=R.out,Q=R.Q;
+  rec('15. the '+tp+', the hero on the '+sd+': once the axe is out there is a see-through hole in the middle of its chest with body all round it (none like it before), wider than high, and the body that lies and crumbles has it',
+   R.err===''&&big(o)&&R.before.n<o.n*.35&&Math.hypot(o.x-Q[0],o.y-Q[1])<16*R.ps&&R.rest&&Math.abs(R.rest.n-o.n)<o.n*.2&&R.crumbles&&Math.abs(R.crumbles.n-o.n)<o.n*.2,R)});
+ own('15 leap',()=>{const o=setup('duelist',500,440);o.y=G-60;const R=holes(o);RH.leap=R;rec('15. killed in mid-leap: the hole is there too',R.err===''&&big(R.out)&&R.crumbles&&R.crumbles.n>R.out.n*.8,R)});
+ for(const tp of ['duelist','golem'])own('15 skip '+tp,()=>{const R=holes(setup(tp,500,440),.4);RH['skip '+tp]=R;rec('15. the '+tp+', the scene skipped before the axe has even landed: its remains crumble with the hole',R.err===''&&R.dur<.6&&R.crumbles&&R.crumbles.n>=75,R)});
+ out.data.holes=RH;
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();

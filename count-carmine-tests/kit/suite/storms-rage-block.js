@@ -98,7 +98,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   const F=[];
   try{K.f=guard?1:0;if(walk){if((f||1)>0)K.d=1;else K.a=1}fr(90);
    for(let i=0;i<40;i++){R=null;fr(1);if(!R)continue;const X=R.a[0],Y=R.a[1],ang=R.a[2],off=R.a[4]||0,m=R.M.translate(X+off,Y).rotate(ang*180/PI),Ci=R.C.inverse(),
-     wp=q=>Ci.transformPoint(m.transformPoint(new DOMPoint(q[0],q[1]))),tp=wp([SRK.tip,0]),gp=wp([0,0]),ep=wp([-15,0]);
+     wp=q=>Ci.transformPoint(m.transformPoint(new DOMPoint(q[0],q[1]))),tp=wp([SRK.tip,0]),gp=wp([0,0]),ep=wp([-24,0]);
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv2.width,cv2.height);const g0=g;g=x;try{x.setTransform(R.M);w0.apply(null,R.a)}finally{g=g0}
     const d=x.getImageData(0,0,cv2.width,cv2.height).data;let low=-1;for(let j=3;j<d.length;j+=4)if(d[j]>24)low=Math.max(low,Math.floor((j-3)/4/cv2.width));
     const fy=R.C.transformPoint(new DOMPoint(R.px,R.py)).y,sc=Math.hypot(R.C.c,R.C.d),h=P.srHd;
