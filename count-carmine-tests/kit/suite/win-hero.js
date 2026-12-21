@@ -11,7 +11,7 @@
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  const RK=Object.keys(RC);
- const setup=o=>{localStorage.clear();readSave(1);cleanSave();SAVE.races=RK.slice();SAVE.race=o.race||'human';window.__srOn=1;for(const w of [0,1,2,3,4,5,6,7])SAVE.wf[w]=1;
+ const setup=o=>{localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;SAVE.races=RK.slice();SAVE.race=o.race||'human';window.__srOn=1;for(const w of [0,1,2,3,4,5,6,7])SAVE.wf[w]=1;
   SAVE.wl=[o.w,o.o!==undefined?o.o:o.w===0?1:0];SAVE.ar={};for(const k of o.ar||[])SAVE.ar[k]=1;SAVE.aw=(o.ar||[]).slice();SAVE.she=o.she||'';SAVE.shs=o.she?{[o.she]:1}:{};
   readRun(1);save();startPlay();cut=null;P.w=o.w;P.en=o.en||{};if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0};
  const draw1=()=>{g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';drawWin()};

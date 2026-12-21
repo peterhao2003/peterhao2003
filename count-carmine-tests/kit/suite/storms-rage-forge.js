@@ -10,7 +10,7 @@ window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__
 const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
 const WN={0:'sword',1:'spear',2:'axe',3:'bow',4:'daggers',5:'rapier',6:'trident',7:"Storm's Rage"};
 /* the camp's forge island with every weapon owned, the hero beside the forge holding weapon w */
-function camp(w){window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();readRun(1);for(const k of [1,2,3,4,5,6,7])SAVE.wf[k]=1;SAVE.wl=[w,w===0?1:0];SAVE.mat.iron=99;SAVE.mat.wood=99;save();startPlay();cut=null;keys();
+function camp(w){window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);for(const k of [1,2,3,4,5,6,7])SAVE.wf[k]=1;SAVE.wl=[w,w===0?1:0];SAVE.mat.iron=99;SAVE.mat.wood=99;save();startPlay();cut=null;keys();
  setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:true});cut=null;gs.ev=null;enemies=[];cleared=true;P.w=w;P.en={};P.x=gs.fx-50;P.y=G;P.on=true;P.vy=0;stats()}
 try{
  const R={};

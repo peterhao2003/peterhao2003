@@ -21,8 +21,9 @@ try{window.__noCamp=1;
  const lens=[];WP.forEach((w,i)=>hdShort('w',i).forEach(l=>lens.push(plain(l).length)));for(const k of ['rc','pk','rl','bn','sk'])for(const id in HDS[k])hdShort(k==='bn'?'bh':k,id).slice(0,1).forEach(l=>lens.push(plain(l).length));
  for(const id in SH)hdShort('sh',id).forEach(l=>lens.push(plain(l).length));for(const id in AR)hdShort('ar',id).forEach(l=>lens.push(plain(l).length));
  out.data.longest=Math.max(...lens);out.data.average=Math.round(lens.reduce((a,b)=>a+b,0)/lens.length);out.data.lines=lens.length;out.data.over66=all.filter(t=>parseInt(t)>66);
- /* a third line, the forge's price, only for a weapon not yet owned that the forge makes (not the rapier, dropped by the Count, or Storm's Rage) */
- rec('a weapon has two lines: what it is, and its skill keys with the game\'s own names',WP.every((w,i)=>{const L=hdShort('w',i);return L.length===(forged(i)||!FORGE[i]?2:3)&&L[1]==='Skill (G): '+w.ab+'. Hold G: '+HNM[i]+'.'}),{});
+ /* a third line, the forge's price, only for a weapon not yet owned that the forge makes (not the rapier, dropped by the Count, or Storm's Rage; not the Trident while it is locked: it is won in the ocean quest, not forged) */
+  rec('the quest is live: the Trident is locked on this save, and its card has two lines',trLock()&&hdShort('w',6).length===2,{n:hdShort('w',6).length});
+ rec('a weapon has two lines: what it is, and its skill keys with the game\'s own names',WP.every((w,i)=>{const L=hdShort('w',i);return L.length===(forged(i)||!FORGE[i]||(i===6&&trLock())?2:3)&&L[1]==='Skill (G): '+w.ab+'. Hold G: '+HNM[i]+'.'}),{});
  rec('the bow\'s line holds no number',nums(hdShort('w',3).slice(0,2).join(' ')).length===0,{t:hdShort('w',3)});
  /* numbers against the game */
  rec('trident: the water bonus is TRW',JSON.stringify(nums(hdShort('w',6)[0]))===JSON.stringify([TRW*100]),{n:nums(hdShort('w',6)[0])});
