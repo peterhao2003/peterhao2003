@@ -269,6 +269,7 @@ const STAGE_NAMES={beta:'Beta',pre:'Pre-Release',rc:'RC'};
 const VERSION_PARTS=/^(\d+\.\d+\.\d+)(?:-([a-z]+)\.(\d+))?$/.exec(VERSION);
 const VERSION_STAGE=VERSION_PARTS&&VERSION_PARTS[2]||'';   /* '' for a final release */
 const VERSION_LABEL=VERSION_PARTS?'v'+VERSION_PARTS[1]+(VERSION_STAGE?' '+(STAGE_NAMES[VERSION_STAGE]||VERSION_STAGE)+' '+VERSION_PARTS[3]:''):'v'+VERSION;
+const BUILD_ON=(typeof window==='object'&&window.__TAURI_INTERNALS__)?'Tauri':'Web';   /* which build this is: the desktop app (Tauri) or the web page; shown on the title screen next to the version */
 /* the highest difficulty (0 Easy, 1 Normal, 2 Hard, 3 God). Up here because saves are cleaned while the page loads, before the difficulty tables further down */
 const DMAX=3;
 /* ---------- hooks shared by features (1.5.0) ----------
@@ -14900,7 +14901,7 @@ function drawTitle(){
  g.font='700 17px '+FD;g.fillStyle='#1a0610';spaced('THE VELVET DUEL',cx+1,by+33,7);g.fillStyle='#ffe9b8';const sw=spaced('THE VELVET DUEL',cx,by+32,7);
  for(const d of [-1,1]){const x0=cx+d*(sw/2+16),x1=cx+d*(sw/2+118);g.strokeStyle=lg(x0,0,x1,0,'rgba(255,210,74,.95)','rgba(255,210,74,.15)');g.lineWidth=1.4;g.beginPath();g.moveTo(x0,by+26);g.lineTo(x1,by+26);g.stroke();
   g.fillStyle='#ffd24a';g.beginPath();g.moveTo(x0-d*1,by+21.5);g.lineTo(x0+d*5,by+26);g.lineTo(x0-d*1,by+30.5);g.lineTo(x0-d*7,by+26);g.closePath();g.fill()}
- g.textAlign='right';g.font='500 11px '+FD;g.fillStyle=VERSION_STAGE?'rgba(255,210,74,.85)':'rgba(255,233,184,.6)';g.fillText(VERSION_LABEL,W-12,H-12);
+ g.textAlign='right';g.font='500 11px '+FD;g.fillStyle=VERSION_STAGE?'rgba(255,210,74,.85)':'rgba(255,233,184,.6)';g.fillText(VERSION_LABEL+'  '+BUILD_ON+'('+VERSION+')',W-12,H-12);
  g.textAlign='left'}
 /* ---------- the main menu (DOM, over the title scene): play, camp, the four saves and their passwords ---------- */
 let TS={view:'menu',act:'',n:0,msg:'',ask:0,foc:0},fsOn=false,fsNo=false;

@@ -1,0 +1,100 @@
+name: Build desktop app
+# Runs when a tag like v1.7.0-beta.1 is pushed (the tag must match `const VERSION` in index.html).
+# Builds Windows, macOS (Apple Silicon and Intel) and Linux, puts them on a GitHub Release
+# (a pre-release while the version has a stage), and refreshes the update feed the app reads.
+on:
+  push:
+    tags: ['v*']
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      pre: ${{ steps.v.outputs.pre }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/version.py check
+      - id: v
+        run: |
+          VERSION=$(grep -o "const VERSION='[^']*'" count-carmine/index.html | head -1 | cut -d"'" -f2)
+          echo "game version: $VERSION, tag: $GITHUB_REF_NAME"
+          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
+            echo "::error::tag $GITHUB_REF_NAME does not match VERSION $VERSION in count-carmine/index.html"
+            exit 1
+          fi
+          case "$VERSION" in *-*) echo "pre=true" >> "$GITHUB_OUTPUT" ;; *) echo "pre=false" >> "$GITHUB_OUTPUT" ;; esac
+
+  build:
+    needs: check
+    permissions:
+      contents: write
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: macos-latest
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            args: --target aarch64-apple-darwin --bundles app,dmg
+          - os: macos-latest
+            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
+            args: --target x86_64-apple-darwin --bundles app,dmg
+          - os: windows-latest
+            rust_targets: ''
+            args: --bundles nsis
+          - os: ubuntu-22.04
+            rust_targets: ''
+            args: --bundles appimage,deb
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Linux libraries
+        if: startsWith(matrix.os, 'ubuntu')
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.rust_targets }}
+      - uses: swatinem/rust-cache@v2
+        with:
+          workspaces: count-carmine-app/src-tauri
+      - name: Install and copy the game in
+        working-directory: count-carmine-app
+        run: |
+          npm install
+          node scripts/prep.js
+      - uses: tauri-apps/tauri-action@v0
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          projectPath: count-carmine-app
+          tagName: ${{ github.ref_name }}
+          releaseName: Count Carmine ${{ github.ref_name }}
+          releaseBody: Desktop app builds of the game. Installed apps update themselves.
+          releaseDraft: false
+          prerelease: ${{ needs.check.outputs.pre == 'true' }}
+          args: --config src-tauri/tauri.release.conf.json ${{ matrix.args }}
+
+  # The app looks for its update file at a fixed address (releases/download/updater/latest.json),
+  # because GitHub's own "latest" link skips pre-releases. Copy the new file there.
+  feed:
+    needs: build
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      GH_REPO: ${{ github.repository }}
+    steps:
+      - run: gh release download "$GITHUB_REF_NAME" --pattern latest.json --dir feed
+      - run: |
+          gh release delete updater --cleanup-tag --yes || true
+          gh release create updater feed/latest.json --prerelease --title "Update feed" \
+            --notes "The app reads latest.json from here. Not a download."
