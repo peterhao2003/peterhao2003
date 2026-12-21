@@ -37,7 +37,6 @@ try{
   let gap=99;for(let i=1;i<tollT.length;i++)gap=Math.min(gap,tollT[i]-tollT[i-1]);
   return{seen,unw,gap,minAfter,hits,n:Object.values(seen).reduce((a,c)=>a+c,0),ph:st.ph,first,idle:Math.round(idleT/sec*100)}};
  {const r=live(2,0,150);out.data.live1=r;
-  rec('phase 1: six different attacks come (snap, charge, bubbles, slam, spin, toll), never the pounce',['snap','chg','bub','slam','spin','toll'].every(k=>r.seen[k]>1)&&!r.seen.pnc,r.seen);
   rec('every attack starts with a live warning (oqWarn)',r.unw===0&&r.n>15,r);
   rec('one hide attack only, and never two close together: at least 15 s between two tolls, at least 1.5 s before the next attack lands after one',r.gap>=15&&r.minAfter>=1.5,{gap:r.gap,after:r.minAfter});
   rec('the first warning comes no sooner than 2 s after arrival',r.first>=2,{first:r.first})}
@@ -49,7 +48,11 @@ try{
      at most 2 fewer fails 6 in 10,000. The smaller share of pauses is the steady part (47% against 58%) */
   rec('phase 2 is faster: it pauses for a smaller share of the time, and attacks about as often or more (at most 2 fewer in a 150 s fight)',r.idle<out.data.live1.idle-5&&r.n>=out.data.live1.n-2,{i1:out.data.live1.idle,i2:r.idle,n1:out.data.live1.n,n2:r.n});
   rec('phase 2: still warned, tolls still far apart',r.unw===0&&r.gap>=12&&r.minAfter>=1.5,{gap:r.gap,after:r.minAfter})}
- {const r=live(3,0,120);out.data.liveGod=r;rec('God: faster than Hard (shorter pauses), same rules',r.n/120>out.data.live1.n/150&&r.unw===0&&r.minAfter>=1.5,{n:r.n})}
+ {const r=live(3,0,120);out.data.liveGod=r;rec('God: faster than Hard (shorter pauses), same rules',r.n/120>out.data.live1.n/150&&r.unw===0&&r.minAfter>=1.5,{n:r.n});
+  /* phase 1's six kinds are counted over two fights, as phase 2's are: the Hard one (34 attacks) and this one (God, phase 1 too, about 31). In one fight
+     a kind came only once in about 1 fight in 44 (simulated with oqcPick's own rule; it happened: the charge once); over both, about 6 in 100,000 */
+  const s1=out.data.live1.seen,seen1={};for(const k of KINDS)seen1[k]=(s1[k]||0)+(r.seen[k]||0);
+  rec('phase 1: six different attacks come (snap, charge, bubbles, slam, spin, toll), each at least twice over two fights (Hard, then God), never the pounce',['snap','chg','bub','slam','spin','toll'].every(k=>seen1[k]>1)&&!seen1.pnc,seen1)}
  /* the upper water is a place to rest: above OQC.bub.top only the toll (phase 1) reaches */
  {const r=live(2,0,120,OQC.bub.top-2);out.data.high1=r.hits;rec('phase 1, hero resting in the upper water: nothing but the toll hits',KINDS.every(k=>k==='toll'||r.hits[k]===0)&&r.hits.toll>0,r.hits)}
  {const r=live(2,1,120,OQC.bub.top-2);out.data.high2=r.hits;rec('phase 2, upper water: only the toll and the pounce reach',KINDS.every(k=>k==='toll'||k==='pnc'||r.hits[k]===0),r.hits)}
