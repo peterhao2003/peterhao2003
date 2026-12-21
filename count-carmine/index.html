@@ -12094,9 +12094,9 @@ function wtStep(dt){
   if(a.wtW!==undefined)wtSplash(a.x,160,w,.35);a.wtW=w}
  /* chests, iron, wood, dropped daggers and the hero's own shots splash too */
  for(const l of [chests,mats,drops,knives])for(const o of l){const w=wtIn(o);if(w!==!!o.wtW){if(o.wtW!==undefined){wtSplash(o.x,Math.abs(o.vy||0)+60,w,.45);if(w)sfx('water_splash_in',{v:.25,x:o.x})}o.wtW=w}}}
-/* the switch of the ocean side quest: 0 = in the file but never offered (its three bosses are still placeholders). Set OQ_ON=1 when the crab,
-   the sea serpent and the Hydra are built; a test switches it on with window.__oqOn=1 */
-var OQ_ON=0;function oqLive(){return !!(OQ_ON||window.__oqOn)}
+/* the switch of the ocean side quest: 1 = offered (on Hard and God, at the route choice after isle OQ_AT); 0 = in the file but never offered,
+   and then a test switches it on with window.__oqOn=1 */
+var OQ_ON=1;function oqLive(){return !!(OQ_ON||window.__oqOn)}   /* ON since the quest was finished (the three bosses, the sea's look, the swim drawing, the help text). A test of the off state sets OQ_ON=0 (it is a var for that) and leaves window.__oqOn unset */
 /* ---------- the ocean side quest (oq): three sea levels that end with the Trident. This block is the skeleton: rules, way in and out, clock, pillars ----------
    Offered once in a run, on Hard and God only, as one more card at the route choice after isle OQ_AT (the owner: "make trident quest ilse 16": the choice after the Necromancer's isle, which the game shows as isle 16; the sea levels are titled isle 16). Taking it plays three ocean levels in a row
    (the crab 4:00, the sea serpent 4:30, the Hydra 5:30) and then returns to the same route choice: the isle count does not advance (the levels carry s:OQ_AT-1).

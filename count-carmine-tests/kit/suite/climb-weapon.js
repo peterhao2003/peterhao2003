@@ -14,7 +14,7 @@ try{
  drawP=function(){inP++;try{return dp0.apply(this,arguments)}finally{inP--}};
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const run=(sec,each)=>{let t=0;while(t<sec){if(each&&each(t)===true)break;step(DT);t+=DT}return t};
- const stage=(w,prep)=>{localStorage.clear();readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[w];if(prep)prep();readRun(1);save();startPlay();cut=null;keys();
+ const stage=(w,prep)=>{localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[w];if(prep)prep();readRun(1);save();startPlay();cut=null;keys();
   setupStage(6,{s:6,kind:'normal',goal:'climb',th:'meadow',name:'Test',haz:'',tall:true,chest:false,forge:false});cut=null;
   enemies=[];eshots=[];zones=[];gs.ck.rk=[];gs.ck.rt=1e9;gs.ck.wx=null;gs.ck.tip=1;P.w=w;stats();P.srX=null;P.srGs=gs;P.x=400;P.y=G;P.on=true;P.vy=0;P.f=1;P.hp=P.mh;P.st=P.ms;run(.2)};
  const c=()=>gs.ck,grab=()=>{press('w');run(.25);rel('w')};
@@ -57,7 +57,7 @@ try{
  stage(4);P.dg=2;grab();const d2=look(4);P.dg=1;const d1=look(4);P.dg=2;
  rec('of the daggers only those still carried are sheathed',d2.n===1&&d2.dg[0]===2&&d1.n===1&&d1.dg[0]===1,{d2,d1});
  /* away from a climb nothing changes: no pose from the rock */
- localStorage.clear();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;keys();setupStage(1);cut=null;enemies=[];run(.2);
+ localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);save();startPlay();cut=null;keys();setupStage(1);cut=null;enemies=[];run(.2);
  rec('on an island that is no climb the rock gives no pose',ckPose()===null,{});
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finally{weapon2=w20;drawP=dp0}
 finish()})();

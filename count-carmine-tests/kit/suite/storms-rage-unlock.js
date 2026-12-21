@@ -12,7 +12,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const ALL={1:1,2:1,3:1,4:1,5:1,6:1},BL=AUC[7][1];
  /* a new save with these weapons and this carried list, saved and read back as a player's would be, then a new run */
- const fresh=(wf,wl)=>{localStorage.clear();readSave(1);cleanSave();SAVE.wf=Object.assign({},wf);SAVE.wl=(wl||[0]).slice();save();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;enemies=[];keys()};
+ const fresh=(wf,wl)=>{localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;SAVE.wf=Object.assign({},wf);SAVE.wl=(wl||[0]).slice();save();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;enemies=[];keys()};
  /* island s: a storm island with its weather (lightning) by default, else a meadow with none; no foes, chest or event; its goal check off;
     the hero in the middle at full health */
  const isle=(s,th)=>{th=th||'storm';goalStep=()=>{};keys();setupStage(s,{s,kind:'normal',goal:'clear',th,name:'Test',haz:th==='storm'?'lightning':'',chest:false,forge:false});

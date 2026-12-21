@@ -1,6 +1,6 @@
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
-try{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();readRun(1);startPlay();cut=null;
+try{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);startPlay();cut=null;   /* SAVE.oq 4: the quest is won, so the Trident is not locked and the forge lists it */
 const SF=[2.9,-38.6],SB=[-3.9,-38.9],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const go=(w,enh,scenes)=>{window.__noCamp=1;for(const k of [1,2,3,4,5,6])SAVE.wf[k]=1;if(!enh)delete SAVE.wf[w];SAVE.wl=enh?[w,w===0?1:0]:[0];SAVE.mat.iron=99;SAVE.mat.wood=99;
  setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:true});cut=null;gs.ev=null;enemies=[];cleared=true;P.w=enh?w:0;P.en={};P.x=gs.fx-50;P.y=G;P.on=true;P.vy=0;stats();if(scenes)window.__noCamp=0;startForge(w,enh)};

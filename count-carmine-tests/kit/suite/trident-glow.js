@@ -5,7 +5,7 @@
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{
- window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();readRun(1);for(const w of [0,1,2,3,4,5,6])SAVE.wf[w]=1;SAVE.wl=[6,5];save();startPlay();cut=null;
+ window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);for(const w of [0,1,2,3,4,5,6])SAVE.wf[w]=1;SAVE.wl=[6,5];save();startPlay();cut=null;
  const c=document.createElement('canvas');c.width=300;c.height=120;const x=c.getContext('2d');
  const shot=(w,en,tt)=>{T=tt===undefined?1.234:tt;trTw=0;x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,300,120);x.fillStyle='#204030';x.fillRect(0,0,300,120);const g0=g;g=x;try{weapon2(60,60,0,w,0,2,en)}finally{g=g0}return x.getImageData(0,0,300,120).data};
  const hue=(r,g2,b)=>{const mx=Math.max(r,g2,b),mn=Math.min(r,g2,b),d=mx-mn;if(!d)return -1;let h=mx===r?((g2-b)/d)%6:mx===g2?(b-r)/d+2:(r-g2)/d+4;return (h*60+360)%360};

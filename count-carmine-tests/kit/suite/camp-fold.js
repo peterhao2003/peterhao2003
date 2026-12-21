@@ -7,7 +7,7 @@
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let ts=1e6;const frames=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
- const fresh=(all)=>{localStorage.clear();readSave(1);cleanSave();for(const i of [0,1,2,3,4,5,6])SAVE.wf[i]=1;SAVE.wl=[0,6];const shk=Object.keys(SH);SAVE.shs={};
+ const fresh=(all)=>{localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;for(const i of [0,1,2,3,4,5,6])SAVE.wf[i]=1;SAVE.wl=[0,6];const shk=Object.keys(SH);SAVE.shs={};
   (all?shk:shk.slice(0,2)).forEach((k,i)=>{SAVE.shs[k]=i?1:2});SAVE.she=shk[0];SAVE.perks=Object.keys(PK).slice(0,all?99:3);SAVE.relics=Object.keys(RL).slice(0,all?99:3);
   for(const k of Object.keys(AR).slice(0,all?99:2))SAVE.ar[k]=1;save();startPlay();cut=null;setupStage(5);cut=null;enemies=[];clearStage();if(typeof CFO!=='undefined')CFO=null};
  const secs=tab=>[...$('tab-'+tab).querySelectorAll('h3')].filter(h=>!h.closest('.sng'));

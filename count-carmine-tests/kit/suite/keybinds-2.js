@@ -21,7 +21,7 @@ try{
  const H0=$('helptx').textContent;
  rec('help keeps its sentences with default keys',H0.includes('25% for a mini boss')&&H0.includes('Tap W for a swim stroke, hold W to rise')&&H0.includes('its Settings tab the volume')&&!H0.includes('Sound tab'),{});
  const chips0=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V I Tab 1 2 O Enter',{chips0});
+ rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V H I Tab 1 2 O Enter',{chips0});
  stage(5,'clear');
  const hudTx=()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';hud(0)}finally{g.fillText=f}return L};
  const h0=hudTx();rec('default HUD labels',h0.includes('Knife (Q)')&&h0.includes('Dash (C)')&&h0.includes('Air smash (R)')&&h0.some(t=>/ \(G\)$/.test(t)),{h0});
@@ -40,7 +40,7 @@ try{
  rec('every literal that names a key shows the new key',left.length===0,{left:left.slice(0,12)});
  out.data.sample=lits.slice(0,400).map(s=>sgTx(s).slice(0,90)).filter((s,i)=>i%6===0).slice(0,12);
  const chips=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- const want=['a','d','w','s','c','e','r','f','q','x','g','v','i','tab','1','2','o','enter'].map(a=>sgKey(a)).join(' ');
+ const want=['a','d','w','s','c','e','r','f','q','x','g','v','h','i','tab','1','2','o','enter'].map(a=>sgKey(a)).join(' ');
  rec('help chips show the new keys',chips===want,{chips,want});
  const H1=$('helptx').textContent;
  rec('help sentences show the new keys and stay whole',H1.includes('25% for a mini boss')&&H1.includes('Tap '+sgKey('w')+' for a swim stroke, hold '+sgKey('w')+' to rise and float with your head out, hold '+sgKey('s')+' to dive.')&&H1.includes(sgKey('q')+' throws it through every foe')&&H1.includes('Its '+sgKey('g')+' raises a bubble')&&H1.includes('hold '+sgKey('g')+' to swell'),{h:H1.slice(H1.indexOf('The trident takes'),H1.indexOf('The trident takes')+420)});

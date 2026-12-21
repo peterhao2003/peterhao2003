@@ -1,5 +1,5 @@
 /* the ocean quest's words for the player. Quest off: How to play, the Trident's card and the key list are letter for letter what they were
-   (lengths and hashes recorded on the build before these words). Quest on: the section "The ocean quest" is there, it follows OQ_AT and
+   (lengths and hashes recorded on the build before these words; since the switch-on the off state is reached with OQ_ON=0). Quest on: the section "The ocean quest" is there, it follows OQ_AT and
    OQ_DIFF, nothing on the page says the Trident is forged, and the hide key is listed. */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
@@ -20,6 +20,13 @@ try{
  const snap=()=>{const o={};fresh(2);sgShow();o.help=hs(help());o.title=hs(title().t);o.chips=chips($('helptx'));o.info=hs(WP[6].info);
   SAVE.wf[6]=0;o.invCard=hs(invCard());o.short=hs(hdShort('w',6).join('|'));SAVE.wf[6]=1;o.invOwn=hs(invCard());o.forgeCard=hs(forgeCard());o.rows=hs(rows().join('|'));return o};
 
+ /* ---------- the page as shipped: the quest is on, with no test switch ---------- */
+ {const sw=OQ_ON===1&&oqLive()===true;fresh(2);sgShow();const r=$('helptx');
+  rec('as shipped: the switch is on, How to play has the section, the H chip and the won-not-forged sentence',sw&&r.querySelectorAll('[data-oqh="s"]').length===1&&chips(r.querySelector('ul.keys'))==='A D W S C E R F Q X G V H I Tab 1 2 O Enter'&&help().includes(oqTrTx())&&!/trident takes/.test(help()),{sw,c:chips(r.querySelector('ul.keys'))});
+  rec('as shipped: the title screen\'s copy has the section too',title().n===1,{});}
+ /* from here on the file's own switch is 0, so that window.__oqOn decides as it did while the quest was off: the texts of the off state must
+    still be letter for letter the old ones (BASE), and switching on and off again must leave no trace */
+ OQ_ON=0;
  /* ---------- quest off: every word as before ---------- */
  const s0=snap();out.data.base={snap:JSON.stringify(s0)};
  for(const k in BASE)rec('quest off: '+k+' is letter for letter the old one',s0[k]===BASE[k],{now:s0[k],was:BASE[k]});

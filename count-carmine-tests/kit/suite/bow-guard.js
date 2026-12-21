@@ -5,7 +5,7 @@ window.__noCamp=1;const DT=1/120;
 const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
 const def=(s,goal,t)=>({s,kind:'normal',goal:goal||'clear',th:t||'meadow',name:'Test',haz:'',chest:false,forge:false});
 const run=(sec,each)=>{let t=0;while(t<sec-1e-9){if(each&&each(t)===true)break;step(DT);t+=DT}return t};
-const fresh=(wl,sh)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;for(const k of [1,2,3,4,5,6])SAVE.wf[k]=1;SAVE.wl=wl;SAVE.shs={std:1};SAVE.she=sh?'std':'';save();startPlay();cut=null};
+const fresh=(wl,sh)=>{localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);SAVE.dsel=0;DIFF=0;for(const k of [1,2,3,4,5,6])SAVE.wf[k]=1;SAVE.wl=wl;SAVE.shs={std:1};SAVE.she=sh?'std':'';save();startPlay();cut=null};
 const stage=(wl,sh,quick)=>{fresh(wl||[3],sh);keys();setupStage(5,def(5));cut=null;gs.ev=null;enemies=[];zones=[];eshots=[];chests=[];PL=[];knives=[];pops=[];P.w=carried()[0];stats();P.crit=0;P.x=400;P.y=G;P.on=true;P.vy=0;P.f=1;P.hp=P.mh;P.st=P.ms;P.lock=null;if(!quick){run(.4);P.st=P.ms;pops=[]}};
 const dummy=(t,x)=>{const z=mk(t,x,G,{tm:1e9});z.hp=z.mh=1e6;z.s='idle';z.guard=0;enemies.push(z);return z};
 const near=(a,b,e)=>Math.abs(a-b)<=(e||1e-6);
