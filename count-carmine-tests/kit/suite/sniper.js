@@ -6,7 +6,9 @@ try{window.__noCamp=1;const DT=1/120;const run=(s,f)=>{let t=0;while(t<s){if(f&&
  // 1) spawning over many islands
  fresh(0);let seen=0,bad=[],caps=[];
  for(let rep=0;rep<6;rep++)for(let s=0;s<40;s++){const opts=routeOpts(Math.min(s,NS-1));for(const d0 of opts){if(['boss','mini','rest','climb'].includes(d0.goal))continue;const d=Object.assign({},d0,{s});setupStage(s,d);cut=null;
-  const sn=enemies.filter(o=>o.t==='sniper');if(sn.length){seen++;const ps=PL.filter(p=>!p.mvx&&!p.cr&&!p.bo),top=Math.min(...PL.filter(p=>!p.mvx&&!p.cr&&!p.bo||p.sn).map(p=>p.y));
+  const sn=enemies.filter(o=>o.t==='sniper');if(sn.length){seen++;
+   /* the ledges that were steady when the snipers were placed: the forge of a flooded island comes after them (hnLedge) and adds its own ledge, stops a moving one above it (its amp stays) and makes a low one it overlaps plain */
+   const hf=PL.find(p=>p.hnF),late=p=>p.hnF||p.amp>0||hf&&p.y>=270&&p.x<hf.x+hf.w&&p.x+p.w>hf.x,top=Math.min(...PL.filter(p=>p.sn||!p.mvx&&!p.cr&&!p.bo&&!late(p)).map(p=>p.y));
    if(!sn.every(o=>o.on&&PL.some(p=>p.sn&&p.y===o.y&&Math.abs(p.x+p.w/2-o.x)<1))||(sn.length===1&&sn[0].y!==top))bad.push({s,y:sn[0].y,top,on:sn[0].on,n:sn.length});   /* with two snipers the second may stand on a special ledge that was made plain for it */if(s<6)bad.push({early:s});if(sn.length>(Math.min(s,21)>=15?2:1))caps.push({s,n:sn.length});if(sn.some(o=>o.els))bad.push({elite:s})}}}
  rec('snipers appear from isle 7 on, on the highest steady ledge, never elite',seen>10&&!bad.length,{seen,bad:bad.slice(0,5)});
  rec('at most one sniper per island (two from isle 16)',!caps.length,caps.slice(0,5));

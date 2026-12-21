@@ -4,7 +4,7 @@
    straight down to the floor the hero will land on, bursting there, then the drop. Each foe on the bolt's line or in its burst takes the part's
    share (DZX of the smash) once, blue, and is left as it was (no stun, a raised guard stops the bolt), so the whole move hurts as the axe's
    does. Pressed low, no bolt is drawn under the floor but the burst comes; a ledge under the feet takes the burst (not while dropping through
-   it, and kept on the ledge at its end); over a pit, no burst; on a flooded island it is the plain Air Smash; the axe's own wave is unchanged;
+   it, and kept on the ledge at its end); over a pit, no burst; on a flooded island it is the plain Air Smash (wider where it lands in the water: storms-rage-water.js); the axe's own wave is unchanged;
    none of it is a storm zone; its own HUD icon. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -73,6 +73,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('on a flooded island it is the plain Air Smash: no second part, no bolt',R6.dzk===''&&!R6.bolt,{dzk:R6.dzk,bolt:R6.bolt})}
  /* 7. the HUD icon */
  {reset(7);const a7=hdVar('air');reset(2);const a2=hdVar('air');reset(7);const a7w=flood(()=>hdVar('air'));
-  rec('its own air icon (a bolt down to the floor); the axe keeps the plain one; flooded, the plain one',a7==='airT'&&typeof HDG.airT==='function'&&a2==='air'&&a7w==='air',{a7,a2,a7w})}
+  rec('its own air icon (a bolt down to the floor); the axe keeps the plain one; over a flooded island\'s water, the plain one',a7==='airT'&&typeof HDG.airT==='function'&&a2==='air'&&a7w==='air',{a7,a2,a7w})}
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();
