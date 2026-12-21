@@ -29,5 +29,16 @@
       "icons/icon.icns",
       "icons/icon.ico"
     ]
+  },
+  "plugins": {
+    "updater": {
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDIwOUE4NkNFMDU0OTQyRDkKUldUWlFra0Z6b2FhSUMyN085dmNIOTlTODg5dGRZOWYvT0JRc1ovU3MrSzR5SXNHZVBxK0dudkoK",
+      "endpoints": [
+        "https://github.com/peterhao2003/peterhao2003/releases/download/updater/latest.json"
+      ],
+      "windows": {
+        "installMode": "passive"
+      }
+    }
   }
 }
