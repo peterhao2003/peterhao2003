@@ -7456,7 +7456,11 @@ const S2W={dn:[-1.23,15.3,9,0,0,-.1,3.5],hi:[-1.43,18.6,8,-1,0,-.17,4],lo:[1.1,9
  /* the owner: "add more unque light and heavy atk animations for storm's rage": holds of the ram (rb drawn back at the hip, rf driven out, re after), the round
     sweep (tc: carried high into the turn), the leaping chop (hh, sK: bent deep over the buried blade) and the upheaval (pl: the head planted ahead, ov: torn up overhead) */
  rb:[1.95,9,9,-7,2,-.1,0],rf:[.15,15.5,6,13,6.5,.26,0],re:[.5,11,7,8,4,.1,0],tc:[.25,10,8,2,3,-.05,1],hh:[-1.5,18.6,8,-1,0,-.22,4],sK:[.9,10.5,6,9,5.5,.36,0],
- pl:[1,11,7,6,4.5,.26,0],ov:[-1.35,17,8,2,1,-.2,3.5]};
+ pl:[1,11,7,6,4.5,.26,0],ov:[-1.35,17,8,2,1,-.2,3.5],
+ /* in the air: the scoop (sc under the knees, su swung up ahead, sx carried on over the head), the reaping turn (rp: held out and down), the falling hew
+    (hw: down past the feet), the wheel (wl overhead through the roll, wb as it strikes) */
+ sc:[1.05,10,6.5,10,5,.1,0],su:[-.5,14.5,7.5,5,3,-.12,1],sx:[-1.05,14,8,3,1.5,-.1,2],rp:[.5,12.5,6.4,7,5.5,.08,0],hw:[.95,11.5,6.2,12,5.5,.24,0],
+ wl:[-1.4,18,8,-1,0,-.1,4],wb:[.75,11,6,9,5.5,.26,0]};
 /* since 2026-12-22 each is a motion of its own (the owner: "add more unque light and heavy atk animations for storm's rage"; only the drawing, a.h and all of WP[7] as
    before). Light: a quick chop off the shoulder that stops at the floor and springs back up; a ram, the axe drawn back level at the hip and driven straight out, the top of its head
    first; a round sweep, one full turn with the axe carried round and down. Heavy: a leaping chop that buries the blade, the hero turning once round in the air as the axe comes over and down; an upheaval,
@@ -7468,7 +7472,17 @@ SWG[7]={L:[{t:'arc',s2:1,a0:-2.3,a1:.03,a2:-.85,lg:6,t0:.07,t1:.02,hd:.05,w:'dn'
   {t:'spin',s2:1,a0:-1,a1:-.06,a2:-.5,lg:5,t0:.12,t1:.03,w:'tc',b:'out',e:'eL'}],
  H:[{t:'arc',s2:1,hv:1,a0:-2.9,a1:-.04,a2:-.5,hop:16,lg:13,t0:.15,t1:.006,tn:[.38,.56],w:'hh',b:'sK',e:'eL'},
   {t:'arc',s2:1,hv:1,a0:.1,a1:-2.55,a2:-1.8,hop:12,hz:[.56,.9],lg:5,bk:-3,t0:.03,t1:.2,hd:.2,wu:1.7,gr:.07,dp:[-.4,-.06],sm:1,w:'pl',b:'ov',e:'eU'}]};
-SWGA[7]={L:[{t:'spin',s2:1,a0:.3,a1:-.08,a2:-.6,lg:3,w:'coil',b:'out',e:'eL'},{t:'arc',s2:1,a0:-2.7,a1:1.3,a2:.7,lg:4,w:'dn',b:'sA',e:'eA'},{t:'arc',s2:1,a0:1.1,a1:-2.2,a2:-2,lg:4,w:'la',b:'sU',e:'eU'}],H:[{t:'spin',s2:1,hv:1,a0:.42,a1:-.1,a2:-.75,lg:5,w:'coil',b:'out',e:'eL'}]};
+/* in the air each is a motion of its own too since 2026-12-22 (the same words of the owner; before, light 1 and the heavy were one turn), and none is the ground
+   swing of its step: there is no floor to push off, so the body carries it. Light 1: a scoop, the knees drawn up over the axe, then the legs kick down as the
+   hammer side is swung up ahead and on over the head. Light 2: a reaping turn, one full turn tucked up, the axe brought round and down so it reaps under the
+   feet. Light 3: a falling hew, from over the head down past the feet, the body pitching forward after it, the legs thrown back. Heavy: a wheel, the hero
+   tucks and rolls once forward, the axe overhead wheeling round with the body, and the blade strikes ahead as the roll ends. tk: how far the knees are drawn
+   up (made ready, at the end of the blow, as the swing ends; drawP's air legs); rl: the body's roll round the chest (from, to, in seconds, and how far; a
+   full roll ends level, a part roll eases back; drawP) */
+SWGA[7]={L:[{t:'arc',s2:1,a0:1,a1:-.62,a2:-1.95,lg:3,t0:.075,t1:.02,hd:0,tk:[1,0,.2],w:'sc',b:'su',e:'sx'},
+  {t:'spin',s2:1,a0:-.55,a1:.85,a2:-.1,lg:3,t0:.12,t1:.03,tk:[.9,1,.15],w:'coil',b:'rp',e:'eL'},
+  {t:'arc',s2:1,a0:-2.7,a1:.6,a2:.3,lg:4,t0:.07,t1:.02,rl:[.08,.17,.28],tk:[.3,0,.1],w:'dn',b:'hw',e:'eA'}],
+ H:[{t:'arc',s2:1,hv:1,a0:-2.65,a1:.3,a2:-.3,lg:5,t0:.12,t1:.006,hd:.3,dp:[.2,.06],rl:[.27,.58,TAU],tk:[.85,0,.2],sm:1,w:'wl',b:'wb',e:'eL'}]};
 /* how the axe was last held (l: every frame of the main draw), how it was held when the swing going on began (s, for the swing i), how the last swing ended (e) */
 const s2Q={l:null,s:null,i:-1,e:null};
 function s2Rest(){return [SRH.aa,9.8,SRH.two,0,0,0,0,SRH.ang]}
@@ -7488,7 +7502,9 @@ function s2Pose(o,v,p,hp,q){
  if(v.tn&&!air){const z=clamp((P.e-v.tn[0])/(v.tn[1]-v.tn[0]),0,1);o.spin=z>0&&z<1?ease(z)*TAU:0}
  const bk=v.bk!==undefined?v.bk:hv?4:2.5;o.dx=k<=0?-bk*ease(u):k<1?lerp(-bk,v.lg,bl):v.lg*(1-ease(r));
  const T0=v.hz?v.hz[0]:(a.h-t0)*.62,z=clamp((P.e-T0)/((v.hz?v.hz[1]:a.h+t1)-T0),0,1);o.dy=v.hop&&!air?-v.hop*Math.sin(PI*z):0;   /* the leap: up as the axe comes over, down with the blow */
- const s1=hv?1.3:1.05;o.st=k<=0?.55*ease(u):k<1?lerp(.55,s1,bl):lerp(s1,.45,m)}
+ const s1=hv?1.3:1.05;o.st=k<=0?.55*ease(u):k<1?lerp(.55,s1,bl):lerp(s1,.45,m);
+ if(air&&v.tk){const ti=Math.max(.12,a.h-t0);o.tk=P.e<ti?v.tk[0]*P.e/ti:lerp(lerp(v.tk[0],v.tk[1],clamp((P.e-ti)/.2,0,1)),v.tk[2],m)}   /* evenly, 0.12 s up and 0.2 s out: the legs never whip (smooth-motion.js) */
+ if(air&&v.rl){const z=clamp((P.e-v.rl[0])/(v.rl[1]-v.rl[0]),0,1);o.rl=z<1?v.rl[2]*ease(z):v.rl[2]>6?0:v.rl[2]*(1-m)}}
 /* both hands on the haft and each within reach (an arm is two 8.3 px segments): x,y is the near hand, two how far up the haft the far one is, f and b the shoulders */
 const S2R=16.2;
 function s2Fit(x,y,ca,sa,two,fx,fy,bx,by){
@@ -7744,7 +7760,8 @@ function drawP(){
  if(k0==='smash'||(k0==='plunge'&&!P.did)){tf=-.95;kf=1.5;tb=.45;kb=1.25}
  else if(k0==='plunge'){tf=-.6;kf=1.2;tb=.35;kb=1}
  else if(k0==='skyshot'){tf=-1.15;kf=.55;tb=.6;kb=1.1}
- else if(air&&sp&&P.air){const u=sp.st;tf=-.6-.5*u;kf=.4+.5*(1-u);tb=.3+.45*u;kb=.6+.5*(1-u)}   /* a scissor kick in an air swing */
+ else if(air&&sp&&P.air){const u=sp.st;tf=-.6-.5*u;kf=.4+.5*(1-u);tb=.3+.45*u;kb=.6+.5*(1-u);   /* a scissor kick in an air swing */
+  if(sp.tk){const q=sp.tk;tf=lerp(tf,-1.2,q);kf=lerp(kf,1.7,q);tb=lerp(tb,-.6,q);kb=lerp(kb,1.8,q)}}   /* Storm's Rage: the knees drawn up (s2Pose's tk) */
  else if(dh){tf=-.75;kf=.35;tb=.7;kb=.5}   /* a dash: the front leg reaches, the back one trails */
  else if(crouch){tf=-.55*crouch;kf=1.1*crouch;tb=.3*crouch;kb=.9*crouch}
  else if(air){const tk=P.flip>0?1:1-Math.abs(vy)*.5,fl=Math.max(0,vy);tf=-.8*tk-.1*fl;kf=1.3*tk+.1;tb=.2*tk+.5*fl;kb=1.35*tk+.25*fl;
@@ -7765,6 +7782,7 @@ function drawP(){
  const srM0=w===7&&PSMD?g.getTransform():null;if(PSMD)P.srTp=null;   /* srRodHit: where the spike is drawn (the main draw only) */
  g.save();g.translate(P.x,P.y);g.scale(pz&&pz.f?pz.f:P.f,1);if(pz)scPZ(pz);
  if(P.flip>0&&!pz){g.translate(0,-30);g.rotate(ease(1-P.flip/.42)*TAU);g.translate(0,30)}
+ else if(sp&&sp.rl&&!pz){g.translate(0,-30);g.rotate(sp.rl);g.translate(0,30)}   /* Storm's Rage in the air: the body rolls with the swing (s2Pose's rl) */
  g.translate(dx,dy);g.rotate(pz?pz.lean||0:P.ln);
  g.save();g.scale(bsx/sy,sy);
  if(!pz&&(P.dash>0||k0==='lunge'))g.globalAlpha=.85;
