@@ -32,9 +32,9 @@ try{
  /* a skill: the sword's Whirl Slash */
  b=lv(0);o=b.tg[0];{const hp=o.hp,s1=b.tg[1].hp;P.x=o.x-46;P.y=G;P.f=1;P.cds[0]=0;D.g=.15;run(1.6,()=>{P.x=o.x-46});
   rec('the sword\'s skill hurts the awake head and not a sleeping one',o.hp<hp&&b.tg[1].hp===s1,{hp,now:o.hp})}
- /* melee on a wounded head does nothing, and the awake one beside it is hit */
+ /* melee on a head that has dropped off does nothing, and the awake one beside it is hit */
  b=lv(1);{const k=q=>{q.hp=1;hurtFoe(q,5,'X')};k(b.tg[0]);b.st.cd=1e9;run(2.5);const w=b.st.hd[0],o2=b.tg[1],hp=o2.hp;
-  rec('a wounded head is no target any more',!foes().includes(b.tg[0])&&foes().includes(o2)&&b.tg[0].dead===1,{});
+  rec('a head that has dropped off is no target any more',!foes().includes(b.tg[0])&&foes().includes(o2)&&b.tg[0].dead===1,{});
   P.x=o2.x-46;P.y=o2.y+26;P.f=1;run(2,()=>{P.x=o2.x-46;P.y=o2.y+26;P.vy=0;if(!P.act)D.e=.15;return o2.hp<hp});rec('the spear reaches the second head at its resting place',o2.hp<hp,{hp,now:o2.hp})}
  /* the third head at its resting place, hero hovering */
  b=lv(0);{const k=q=>{q.hp=1;hurtFoe(q,5,'X')};k(b.tg[0]);k(b.tg[1]);b.st.cd=1e9;run(2.5);const o3=b.tg[2],hp=o3.hp;P.x=o3.x-46;P.y=o3.y+26;P.f=1;run(2,()=>{P.x=o3.x-46;P.y=o3.y+26;P.vy=0;if(!P.act)D.e=.15;return o3.hp<hp});rec('the sword reaches the third head at its resting place',o3.hp<hp,{hp,now:o3.hp})}

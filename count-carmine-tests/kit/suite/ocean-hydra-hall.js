@@ -1,7 +1,8 @@
 /* ocean-hydra-hall: the Hydra's massive hall (the owner, 2026-12-21: "see the whole hydra", "the arena to be massive", heads that match the body).
    The level is 2,000 wide; the whole beast is painted (nothing cut by an edge) and stands in the last screen; its body is solid while it lives;
    it sleeps until the hero comes into the hall; the sweep reaches as far as the neck; the camera looks ahead. And all three sea bosses, redrawn
-   to look more menacing, draw through a whole fight and its end without an error. */
+   to look more menacing, draw through a whole fight and its end without an error. A beaten head drops off its neck (the owner: "the heads drop
+   off and only a small part of the neck remains"): it sinks to the sea floor, lies there, dissolves, and attacks no more. */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -57,6 +58,19 @@ try{
   run(7,()=>{P.hp=P.mh;if(L===3)P.x=1250;dr()});
   window.__noCamp=0;for(const o of b.tg)if(!o.dead)kill(o);const on=!!SCN;run(9,()=>{dr();return !SCN});run(2,dr);window.__noCamp=1;cut=null;
   rec('sea level '+L+' ('+b.nm+'): '+n+' steps of a fight and its defeat scene drawn, no error',on&&n>1500&&!oqErr&&!scErr&&!(window.__errs&&window.__errs.length),{on,n,oqErr,scErr,errs:window.__errs})}
+ /* ---- 9. a beaten head drops off its neck; a stump stays; it attacks no more ---- */
+ {b=ocean(3,1,1300);st=b.st;const h=st.hd[0],y0=h.y,hold=()=>{P.x=1300;P.y=G;P.hp=P.mh};kill(b.tg[0]);
+  rec('a beaten head is off its neck at once, and the next head wakes',h.m===2&&!h.att&&st.hd[1].m===1&&st.stg===2,{m:h.m,att:h.att,stg:st.stg});
+  let tl=null;run(3,t=>{hold();if(h.ld&&tl===null){tl=t;return true}});
+  rec('it sinks to the sea floor in front of the chest (down after '+(tl===null?'never':tl.toFixed(2))+' s, at x '+h.x.toFixed(0)+')',tl!==null&&tl<2&&Math.abs(h.y-(G-30))<.01&&h.x<=OQH.BX-40+.01&&h.y>y0,{tl,x:h.x,y:h.y,y0});
+  run(OQH.LIE-.1,hold);const lying=!h.gone&&h.al===1;run(OQH.FADE+.3,hold);
+  rec('it lies there '+OQH.LIE+' s, then dissolves within '+OQH.FADE+' s',lying&&h.gone===1,{lying,gone:h.gone,al:h.al});
+  st.cd=0;const hs=new Set();run(40,()=>{hold();for(const q of st.hd)if(q.a)hs.add(q.i)});
+  rec('in the next 40 s only the awake head attacks: a head that has dropped off attacks no more',hs.size===1&&hs.has(1),{hs:[...hs]});
+  fade=0;let err='';try{draw()}catch(e){err=String(e)}rec('the stump and the other heads draw without an error',!err&&!oqErr,{err,oqErr});
+  st.cd=1e9;gs.oqW=[];kill(b.tg[1]);run(.2,hold);kill(b.tg[2]);run(.1,hold);
+  rec('scenes off: the last head stays on its neck as the beast is beaten, so it crumbles as it stands',st.hd[2].m===2&&st.hd[2].att===1&&st.hd[1].att===0&&cleared,{att:st.hd[2].att,cleared});
+  rec('no attack of a wounded head is left in the game',!OQH.A.wbite&&!OQH.A.bolt&&!OQH.WPAT&&!OQH.BACK,{})}
  out.data.oqErr=oqErr||undefined;out.data.scErr=scErr||undefined;rec('no error inside an oq hook or a scene',!oqErr&&!scErr,oqErr+scErr);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();
