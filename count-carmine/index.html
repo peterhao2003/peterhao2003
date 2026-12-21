@@ -1135,7 +1135,7 @@ const WP=[
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
  {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."},
- {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again to call it back. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with lightning. It never takes a shield: blocking lowers the axe and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again to call it back. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with lightning. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking lowers the axe and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
@@ -1551,7 +1551,7 @@ function sw2Hit(o,a,k,crit){
   n=crit?'hit_crit':pj&&pj.ar?'arrow_hit':hv?'hit_heavy':'hit_light';
  sw2One(n,{x:o.x,v:crit?1:clamp(.5+a/50,.5,1),p:(pj&&!pj.ar?1.12:pj&&hv?.88:1)/Math.sqrt(o.sc||1)*(o===B||o.mini?.88:1)})}   /* bigger foes sound lower, knives and orbs a little higher, a heavy arrow lower */
 /* k: L light, H heavy, A skill, Q quake, K knife or arrow, D thrown dagger, T thrown shield, X indirect (thorns, lightning, pull) */
-function hurtFoe(o,a,k){a*=trMul(k)*bqArmour(o);   /* the trident's tide bonus */
+function hurtFoe(o,a,k){a*=trMul(k)*srMul(k)*bqArmour(o);   /* the trident's tide bonus */
  if(o===B){if(bossBusy())return false}
  else{if(o.dead||o.s==='roar'||o.s==='down'||o.inv)return false;
   if(o.t==='wraith'&&o.phz){if(k!=='X'&&k!=='K')pops.push({x:o.x,y:o.y-30,t:'Phased',l:.6,c:'#99aadd'});return false}
@@ -1778,7 +1778,7 @@ function srSmash(wet){const x=P.x,y=P.y,C=AUC[7],R=SRK.sr;
  SRQ=1;try{foes().forEach(o=>{if(Math.abs(o.x-x)<R+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(cy(o)-(y-26))<120&&hurtFoe(o,SRK.sd,'Q'))quakeDaze(o,1.6)})}finally{SRQ=0}
  if(wet)return;
  debris(x,y,th.dirt[0],28);cracks.push({x,y,l:7,big:1});
- if(y>G-130)pw.push({x,vx:430,d:16,l:.95,hit:[]},{x,vx:-430,d:16,l:.95,hit:[]});
+ if(y>G-130)pw.push({x,vx:430,d:16,l:.95,hit:[],sr:1},{x,vx:-430,d:16,l:.95,hit:[],sr:1});   /* sr: Storm's Rage's own (srPwHit) */
  PL.forEach(p=>{if(!p.dead&&Math.abs(p.y-y)>2&&Math.abs(p.x+p.w/2-x)<240&&Math.abs(p.y-y)<200)breakPlat(p,12)});
  const on=y>=G-2?null:PL.find(p=>!p.dead&&x>p.x-6&&x<p.x+p.w+6&&Math.abs(p.y-y)<2),x0=on?on.x:GX0+10,x1=on?on.x+on.w:WW-10;
  for(let i=0;i<SRK.cn;i++){const sx=x+(i%2?-1:1)*(60+Math.floor(i/2)*70);if(sx>x0&&sx<x1)after(.1+i*.07,()=>srCrackStrike(sx,y))}}
@@ -1878,6 +1878,31 @@ function srBkStep(dt){const v=P.srBk||0;P.srBk=P.blk&&P.w===7?Math.min(1,v+dt/SR
 const SRL={up:.08,dn:.3};let SRLV=0;
 const srLitOn=()=>P.w===7&&!P.srX&&(P.act==='H'&&!P.fst||P.sk0==='srbolt'||P.sk0==='plunge'&&!P.fst);
 function srLitStep(dt){const v=P.srLit||0;P.srLit=srLitOn()?Math.min(1,v+dt/SRL.up):Math.max(0,v-dt/SRL.dn)}
+/* Storm's Rage charged by the storm (2026-12-21, the owner: "in a thunder storm, the lighting that are going to fall will hit the storm's rage and
+   charge it up. when lighting hits the weapon you get a 35% damage boost for all storm rage moves and atks for 7 seconds"; asked, the owner chose
+   that every storm bolt bends to the axe while it is held, and that the axe takes it, the hero unhurt). srRod(): the axe in hand (yours, not
+   thrown). Then every z.bolt strike (the storm's on a storm island, and those of the "lightning strikes four spots" event) bends from over its
+   mark down to the axe's spike (srRodHit) instead of striking the mark: no one is hurt there, the unlock's count is not touched (the axe is
+   yours already), and P.srChg is set to SRC.t s (a new bolt starts it again: it never stacks). While it runs, srMul gives every Storm's Rage
+   hit SRC.b more damage: its swings (L and H with the axe in hand, not the fists') and every blow of its own made under SRQ (Thunderbolt,
+   Thunderfall with its smash's two ground waves, the Air Smash's bolt, the throw; not the Razor Dash boon's cut, a light hit too, as trMul). The axe in hand glows SRC.gl
+   meanwhile (srLv: at least that much of srLitDraw, flickering in its last 1.5 s), and its marks turn the axe's blue while it is held
+   (drawBoltZone). The bolt ends on the spike where the main draw last drew it (P.srTp, a world point: srWp maps the drawing's own transform
+   back to the one drawP began in, so a guard, a swing, a lean or a turn are all followed), else on the spike at rest (srRestTip: srTip is
+   the skills' arm, not the two-handed rest hold's SRH.aa). It runs down in upP
+   beside Bloodlust (only while the game runs) and a new island ends it (setupStage) */
+const SRC={t:7,b:.35,gl:.35};let srZF=-1;   /* srZF: the step of the last zap (the four-spot event's four catches in one step make one, as thunder_strike's sw5TS) */
+const srRod=()=>srLive()&&forged(7)&&!!P&&P.w===7&&!P.srX&&mode==='play';
+const srMul=k=>P&&P.srChg>0&&(SRQ||P.w===7&&!P.fst&&!(P.dash>0)&&(k==='L'||k==='H'))?1+SRC.b:1;
+const srLv=()=>Math.max(P.srLit||0,P.srChg>0?SRC.gl*(P.srChg<1.5?.55+.45*Math.sin(T*22):1):0);
+function srWp(M0,x,y){const p=M0.inverse().multiply(g.getTransform()).transformPoint({x,y});return[p.x,p.y]}
+/* a ground wave's hit: Thunderfall's smash sends two (w.sr), Storm's Rage's own, so they hit under SRQ (its blue numbers, srMul's boost) */
+function srPwHit(w,o){if(!w.sr)return hurtFoe(o,w.d,'Q');SRQ=1;try{return hurtFoe(o,w.d,'Q')}finally{SRQ=0}}
+const srRestTip=()=>[3.9+Math.cos(SRH.aa)*9.8+Math.cos(SRH.ang)*SRK.tip,-38.6+Math.sin(SRH.aa)*9.8+Math.sin(SRH.ang)*SRK.tip];
+function srRodHit(z){const r=srRestTip(),t=P.srTp||[P.x+P.f*r[0],P.y+r[1]],x=t[0],y=t[1],y0=Math.min(-10,P.y-460),dx=z.x-x,bx=x+dx*.3,by=Math.max(y0+60,y-90-Math.min(80,Math.abs(dx)*.12)),C=AUC[7];
+ srBolt(z.x,y0,bx,by,{l:.26,w:1.2});srBolt(bx,by,x,y,{l:.26,w:1.2});   /* from over its mark it slants down to a point over the axe (a far mark makes no long flat streak), then into the spike */
+ ring(x,y,34,C[1]);ring(x,y,16,C[2]);spark(x,y,C[2],14);flash=Math.max(flash,.18);shake=Math.max(shake,6);if(srZF!==sw5F){srZF=sw5F;sfx('sw2_zap',{x,v:.7})}
+ if(!(P.srChg>0))pops.push({x:P.x,y:P.y-72,t:'Charged!',l:1,c:C[1]});P.srChg=SRC.t}
 /* the picture, over the axe in its own frame (weapon2 calls it last, over its aura): every part of it filled again in blue light, a glow round
    the head and the haft, the head's outline burning white, arcs of lightning down the haft, over the blade to its edge, over the hammer and up
    through the top (changing 24 times a second: hsh and T, no rnd), and sparks off its points. Brighter than its aura at stage 5 */
@@ -7441,6 +7466,7 @@ function drawP(){
  const LT=11,LS=14,ext=(t,k)=>LT*Math.cos(t)+LS*Math.cos(t+k),hipY=air?0:(LT+LS-Math.max(ext(tf,kf),ext(tb,kb)))*.9,bob=mv||air?0:Math.sin(T*2.6)*.7;
  let sy=1;if(P.dk>0)sy=.6;else if(crouch)sy=1-crouch*.1;else if(lgL)sy=1-lgc*.1;else if(air&&P.jt<.14)sy=1+.12*(1-P.jt/.14);else if(air)sy=1+Math.abs(vy)*.03;
  const bs=spin?Math.cos(spin):1,bsx=(bs<0?-1:1)*Math.max(.3,Math.abs(bs));
+ const srM0=w===7&&PSMD?g.getTransform():null;if(PSMD)P.srTp=null;   /* srRodHit: where the spike is drawn (the main draw only) */
  g.save();g.translate(P.x,P.y);g.scale(pz&&pz.f?pz.f:P.f,1);if(pz)scPZ(pz);
  if(P.flip>0&&!pz){g.translate(0,-30);g.rotate(ease(1-P.flip/.42)*TAU);g.translate(0,30)}
  g.translate(dx,dy);g.rotate(pz?pz.lean||0:P.ln);
@@ -7620,10 +7646,10 @@ function drawP(){
  else if(pz&&pz.nw){}
  else if(FG){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-4,-1.8,30,3.6,1.6);g.fill();g.stroke();g.fillStyle=lg(0,-9,0,9,'#e8edf4','#6c7486');rr(22,-9,12,18,2.5);g.fill();g.stroke();g.restore()}
  else if(w===6&&trGone()){}   /* the trident is flying: an empty hand */
-  else if(dw>0){const sc=lerp(1,sw0.s,dw),L=(w===1?100:w===6?100-TRGR:w===4?30:w===5?64:w===3?0:55)*sc;g.save();g.translate(wX,wY);g.scale(sc,sc);SRLV=w===7?P.srLit||0:0;weapon2(0,0,ang,w,0,sx?0:P.dg,wen);SRLV=0;g.restore();
+  else if(dw>0){const sc=lerp(1,sw0.s,dw),L=(w===1?100:w===6?100-TRGR:w===4?30:w===5?64:w===3?0:55)*sc;g.save();g.translate(wX,wY);g.scale(sc,sc);SRLV=w===7?srLv():0;weapon2(0,0,ang,w,0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,ca*SRK.tip,sa*SRK.tip);g.restore();
   /* the blade catches the light as it comes free */
   if(L&&dw<.85){const gl=Math.sin(clamp((.85-dw)/.85,0,1)*PI);halo(wX+ca*L,wY+sa*L,7+9*gl,'#ffffff',.9*gl);g.fillStyle='#ffffff';star4(wX+ca*L,wY+sa*L,2+6*gl,T*6);g.strokeStyle='rgba(255,255,255,'+(.55*gl).toFixed(2)+')';g.lineWidth=1.4;g.beginPath();g.arc(wX,wY,L,ang-.5,ang+.1);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
- else{SRLV=w===7?P.srLit||0:0;weapon2(wX,wY,ang,w,isBow?off:0,sx?0:P.dg,wen);SRLV=0;   /* SRLV: Storm's Rage lit (srLitDraw), the axe in hand only */
+ else{SRLV=w===7?srLv():0;weapon2(wX,wY,ang,w,isBow?off:0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,wX+ca*SRK.tip,wY+sa*SRK.tip);   /* SRLV: Storm's Rage lit (srLitDraw), the axe in hand only */
    if(srU>.9&&P.srHd){const b=P.srHd.b;g.strokeStyle=OL;g.lineWidth=1.1;g.fillStyle=skin;circ(b[0],b[1],2.9);g.fill();g.stroke();g.lineWidth=1.3}   /* Storm's Rage: the far hand's fist round the haft */
    if((k0==='srbolt'&&(P.srJ?P.srJ<3:!P.did))||(k0==='plunge'&&w===7&&P.dzk==='sr'&&!P.did&&P.e<SRA.hg)){const u=k0==='plunge'?clamp(P.e/SRA.hg,0,1):P.srJ?1:clamp(P.e/SRK.f,0,1),tx=wX+Math.cos(ang)*SRK.tip,ty=wY+Math.sin(ang)*SRK.tip,q=Math.floor(T*30),r0=4+10*u;halo(tx,ty,6+16*u,AUC[7][0],.4+.6*u);   /* the Thunderbolt gathers at the spike */
     g.strokeStyle=AUC[7][2];g.lineWidth=1;g.beginPath();for(let i=0;i<3;i++){const an=hsh(i,q)*TAU;g.moveTo(tx+Math.cos(an)*r0,ty+Math.sin(an)*r0);g.lineTo(tx+Math.cos(an+.4)*r0*.55,ty+Math.sin(an+.4)*r0*.55);g.lineTo(tx+Math.cos(an-.2)*r0*.2,ty+Math.sin(an-.2)*r0*.2)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
@@ -10922,7 +10948,7 @@ function placeSnipers(){const ps=PL.filter(p=>!p.dead).sort((a,b)=>(a.mvx||a.cr|
 function setupStage(s,def){
  wv=s+1;CUR=def||routeOpts(s)[0];NEXT=null;BOFF=null;cleared=false;exit=false;pending=false;B=null;clearAll();
  SS={kills:0,dealt:0,taken:0,time:0};hint={};GX0=0;camY=0;NTOT=0;hz={t:2.6,g:0,dir:1};gs={t:45,wave:2.5,delay:2.4,top:null};
- bqFill();P.dg=2;P.dgt=0;P.shOut=null;P.swUsed=0;P.hlUsed=0;P.camp=0;P.lock=null;P.hurt=0;P.stun=0;P.ivx=0;P.lust=0;P.cbn=0;P.cbt=0;
+ bqFill();P.dg=2;P.dgt=0;P.shOut=null;P.swUsed=0;P.hlUsed=0;P.camp=0;P.lock=null;P.hurt=0;P.stun=0;P.ivx=0;P.lust=0;P.srChg=0;P.cbn=0;P.cbt=0;
  const k=Math.max(0,s-NS),g0=CUR.goal;HPMUL=(1+.15*TIER)*(1+.08*k)*DIFH[DIFF];DMUL=(1+.1*TIER)*(1+.05*k)*DIFM[DIFF];
  if(k>0){if(k>(SAVE.best|0)){SAVE.best=k;save()}if(k>=5)unlockRace('wolfkin')}
  th=TH[CUR.th]||TH.meadow;FG=null;
@@ -12518,7 +12544,7 @@ function runAfterLand(dt){
  if(CUR.haz==='wind'&&hz.g>0&&!P.on&&!cleared)P.x=clamp(P.x+hz.dir*150*dt,30,WW-30);
  if(gs.ev&&gs.ev.on>0&&!cleared)P.x=clamp(P.x+gs.ev.dir*(P.on?90:150)*dt,30,WW-30);   /* the gust event pushes on the ground too */
  if(P.glide&&!P.on&&K.w&&P.vy>110)P.vy=110;
- if(P.lust>0)P.lust-=dt;
+ if(P.lust>0)P.lust-=dt;if(P.srChg>0)P.srChg=Math.max(0,P.srChg-dt);
  if(P.cbt>0){P.cbt-=dt;if(P.cbt<=0)P.cbn=0}}
 function takeBoon(id){if(!BOONS[id]||bo(id)>=BOONS[id].max)return false;const m0=bm(id);P.bo[id]=bo(id)+1;stats();if(id==='vigor')P.hp=Math.min(P.mh,P.hp+25*(bm(id)-m0));return true}   /* Hearty Meal heals what it adds: 25, then 12.5, then 12.5 */
 function pickBoon(id){if(!BOFF||BOFF.done||!BOFF.ids.includes(id))return;if(takeBoon(id)){BOFF.done=id;sfx('boon_pick');saveRun()}}
@@ -12697,9 +12723,9 @@ function crumbleEdge(){
  g.fillStyle='rgba(255,60,40,.5)';g.fillRect(GX0-3,G-6,3,100)}
 function drawBoltZone(z){
  if(z.done){return}
- const p=1-Math.max(0,z.t)/(z.m||1);
- g.fillStyle='rgba(255,236,120,'+(.1+.16*p).toFixed(2)+')';g.fillRect(z.x-z.r,-900,z.r*2,G+900);
- g.fillStyle='rgba(255,230,90,'+(.2+.35*p).toFixed(2)+')';g.beginPath();g.ellipse(z.x,G+1,z.r,10,0,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,'+(.5+.5*Math.sin(T*24)).toFixed(2)+')';g.lineWidth=2.5;g.stroke();g.lineWidth=1.4;g.setLineDash([5,6]);g.lineDashOffset=-T*30;g.beginPath();g.ellipse(z.x,G+1,z.r*.62,6.2,0,0,TAU);g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.strokeStyle='rgba(255,236,120,.9)';g.lineWidth=2;g.beginPath();for(let i=0;i<10;i++){const an=i*PI/5+T*1.4,x=z.x+Math.cos(an)*z.r,y=G+1+Math.sin(an)*10;g.moveTo(x,y);g.lineTo(x,y-5-9*p)}g.stroke();
+ const p=1-Math.max(0,z.t)/(z.m||1),rod=srRod(),c1=rod?'120,196,255':'255,236,120',c2=rod?'90,170,255':'255,230,90';   /* blue: it will come to the axe */
+ g.fillStyle='rgba('+c1+','+(.1+.16*p).toFixed(2)+')';g.fillRect(z.x-z.r,-900,z.r*2,G+900);
+ g.fillStyle='rgba('+c2+','+(.2+.35*p).toFixed(2)+')';g.beginPath();g.ellipse(z.x,G+1,z.r,10,0,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,'+(.5+.5*Math.sin(T*24)).toFixed(2)+')';g.lineWidth=2.5;g.stroke();g.lineWidth=1.4;g.setLineDash([5,6]);g.lineDashOffset=-T*30;g.beginPath();g.ellipse(z.x,G+1,z.r*.62,6.2,0,0,TAU);g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.strokeStyle='rgba('+c1+',.9)';g.lineWidth=2;g.beginPath();for(let i=0;i<10;i++){const an=i*PI/5+T*1.4,x=z.x+Math.cos(an)*z.r,y=G+1+Math.sin(an)*10;g.moveTo(x,y);g.lineTo(x,y-5-9*p)}g.stroke();
  g.fillStyle='rgba(255,255,255,'+(.5*p).toFixed(2)+')';g.beginPath();g.ellipse(z.x,G+1,z.r*p,10*p,0,0,TAU);g.fill()}
 /* the darkness hazard: a cached soft-edged hole around you, and plain dark rectangles for the rest of the screen */
 let DRK=null;
@@ -14943,7 +14969,7 @@ function step(dt){
     if(!k.pierce)return false}}
   return true});
  pw=pw.filter(w=>{if(w.dz)return dzWave(w,dt);w.x+=w.vx*dt;w.l-=dt;if(rnd()<dt*70)debris(w.x,G,th.dirt[0],1);
-  foes().forEach(o=>{if(!w.hit.includes(o)&&Math.abs(o.x-w.x)<28&&fy(o)>G-30){w.hit.push(o);if(hurtFoe(o,w.d,'Q'))stun(o,.8)}});
+  foes().forEach(o=>{if(!w.hit.includes(o)&&Math.abs(o.x-w.x)<28&&fy(o)>G-30){w.hit.push(o);if(srPwHit(w,o))stun(o,.8)}});
   return w.l>0&&w.x>0&&w.x<WW});
  eshots=eshots.filter(a=>{
   /* Blood Brand: follows the hero for fol seconds, holds still for fix seconds, then erupts as a pillar of blood from the floor to the top of the hall: no block, no parry */
@@ -14970,8 +14996,8 @@ function step(dt){
   return true});
  zones=zones.filter(z=>{
   if(!z.done){z.t-=dt;if(z.t<=0){z.done=1;z.fl=.3;shake=Math.max(shake,z.r>300?16:10);
-    if(z.bolt){if(sw5TS!==sw5F){sw5TS=sw5F;sfx('thunder_strike',{x:z.x})}bolts.push({x:z.x,y:G,y0:Math.min(-10,P.y-460),l:.22,sd:rnd()*100});ring(z.x,G,60,'#ffe14a');spark(z.x,G-8,'#fff3a0',14);for(let i=0;i<12;i++)spark(z.x+(rnd()-.5)*z.r*1.6,G-6,'#fff3a0',1);blasts.push({x:z.x,y:G,r:z.r,c:'#ffe14a',l:.4,m:.4,dl:0});flash=Math.max(flash,.2);
-     if(Math.abs(P.x-z.x)<z.r&&P.hurt<=0){hurtP(z.d);if(P.hurt>0)srStruck()}for(const o of foes())if(o!==B&&!o.mini&&Math.abs(o.x-z.x)<z.r)hurtFoe(o,22,'X')}
+    if(z.bolt){const rod=srRod();if(sw5TS!==sw5F){sw5TS=sw5F;sfx('thunder_strike',{x:rod?P.x:z.x})}if(rod)srRodHit(z);else{bolts.push({x:z.x,y:G,y0:Math.min(-10,P.y-460),l:.22,sd:rnd()*100});ring(z.x,G,60,'#ffe14a');spark(z.x,G-8,'#fff3a0',14);for(let i=0;i<12;i++)spark(z.x+(rnd()-.5)*z.r*1.6,G-6,'#fff3a0',1);blasts.push({x:z.x,y:G,r:z.r,c:'#ffe14a',l:.4,m:.4,dl:0});flash=Math.max(flash,.2);
+     if(Math.abs(P.x-z.x)<z.r&&P.hurt<=0){hurtP(z.d);if(P.hurt>0)srStruck()}for(const o of foes())if(o!==B&&!o.mini&&Math.abs(o.x-z.x)<z.r)hurtFoe(o,22,'X')}}
     else if(z.tide){sw6burst(z.x,z.r);if(P.y<G-36&&P.hurt<=0)hurtP(z.d,z.pc)}
     else if(z.air){airBurst(z);if(airHit(z)&&P.hurt<=0){if(P.blk&&P.bt<=pwin()&&smax())parryFx(P.x,P.y-30);else hurtP(z.d,z.pc)}}
     else{blast(z.x,z.r,z.c);if(z.t>-dt&&!z.sw6q)sw6burst(z.x,z.r);
