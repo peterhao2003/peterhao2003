@@ -1,5 +1,6 @@
-/* the signpost of the forest walk: every island name shows in full on its board (the picture is as wide as the two boards), the post stays
-   at world x 820, and the other boxes that name an island or a foe (the walk's card, the skip pill, the HUD's boss and island boxes) fit
+/* the signpost of the forest walk: every island name shows in full on its board (the picture is as wide as the two boards), every board
+   of every signpost is the same length with the same letters (the owner: "make it so that these have a set size and text size as well"),
+   the post stays at world x 820, and the other boxes that name an island or a foe (the walk's card, the skip pill, the HUD's boss and island boxes) fit
    their texts. The test page has no web fonts, so it measures with Georgia; the game measures with whatever font it really draws with */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -9,9 +10,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  /* every text painted while a walk starts: where it lands in its picture, in that picture's pixels, and whether it was squeezed */
  const CTX=CanvasRenderingContext2D.prototype,ft0=CTX.fillText;let log=null;
  CTX.fillText=function(t,x,y,mw){if(log){const m=this.getTransform(),w=this.measureText(String(t)).width,al=this.textAlign,dw=(mw===undefined?w:Math.min(w,mw))*m.a,px=m.a*x+m.e;
-   log.push({t:String(t),cv:this.canvas,x0:al==='center'?px-dw/2:al==='right'||al==='end'?px-dw:px,dw,sq:mw===undefined||w<=mw?1:mw/w})}return ft0.apply(this,arguments)};
+   log.push({t:String(t),cv:this.canvas,x0:al==='center'?px-dw/2:al==='right'||al==='end'?px-dw:px,dw,sq:mw===undefined||w<=mw?1:mw/w,f:this.font,mw})}return ft0.apply(this,arguments)};
  const b0=blit;let bl=null;blit=function(c,x,y){if(bl&&cut&&c===cut.sign)bl.push(x);return b0.apply(this,arguments)};
- const bad={walk:[],edge:[],cut:[],sq:[],miss:[],post:[]},seen1=new Set(),seen2=new Set();let walks=0,widest=0;
+ const bad={walk:[],edge:[],cut:[],sq:[],miss:[],post:[]},seen1=new Set(),seen2=new Set(),fonts=new Set(),lens=new Set(),wide2=new Set(),wide1=new Set(),tall=new Set();let walks=0,widest=0;
  const one=(n1,n2)=>{const from=def(18,'dusk',n2);setupStage(18,from);cut=null;setupStage(19,def(19,'dusk',n1));cut=null;
   log=[];window.__noCamp=0;jnBegin(from,'forest');window.__noCamp=1;const L=log;log=null;
   if(!jnOn()||cut.jn!=='forest'||!cut.sign){bad.walk.push([n1,n2]);cut=null;return}
@@ -19,7 +20,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
   /* nothing of the boards may touch the left or right edge of the picture: there they would be cut */
   for(let y=0;y<py;y++)for(const x of [0,1,px-2,px-1])if(d[(y*px+x)*4+3]>0)e++;
   if(e)bad.edge.push([n1,n2,e]);widest=Math.max(widest,c.lw);
-  const tx=L.filter(o=>o.cv===c),want=n2&&n2!==n1?[n1,n2]:[n1];
+  const tx=L.filter(o=>o.cv===c),want=n2&&n2!==n1?[n1,n2]:[n1];for(const o of tx){fonts.add(o.f);lens.add(o.mw)}(want.length>1?wide2:wide1).add(c.lw);tall.add(c.height/(c.width/c.lw));
   for(const w of want){const o=tx.find(q=>q.t===w);if(!o){bad.miss.push([n1,n2,w]);continue}(w===n1?seen1:seen2).add(w);
    if(o.x0<0||o.x0+o.dw>px)bad.cut.push([w,Math.round(o.x0),Math.round(o.x0+o.dw),px]);if(o.sq<1)bad.sq.push([w,+o.sq.toFixed(3)])}
   if(tx.length!==want.length)bad.miss.push([n1,n2,tx.map(o=>o.t)]);
@@ -33,7 +34,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  rec('every name is painted on its board, the way back only when it differs',!bad.miss.length&&seen1.size===N&&seen2.size===N,{miss:bad.miss.slice(0,6),s1:seen1.size,s2:seen2.size});
  rec('no board reaches the edge of its picture (nothing of it is cut)',!bad.edge.length,bad.edge.slice(0,8));
  rec('every name lies inside the picture',!bad.cut.length,bad.cut.slice(0,8));
- rec('no name is squeezed: each board is as long as its name',!bad.sq.length,bad.sq.slice(0,8));
+ rec('no name is squeezed: every board is long enough for the longest name',!bad.sq.length,bad.sq.slice(0,8));
+ rec('every board of every signpost has the same letters and the same length, and every signpost is the same size, on a tall post (130 or more; the owner: "make the big middle log taller")',fonts.size===1&&lens.size===1&&wide2.size===1&&wide1.size===1&&tall.size===1&&[...tall][0]>=130,{fonts:[...fonts],lens:[...lens],wide2:[...wide2],wide1:[...wide1],tall:[...tall]});
  rec('the post stays at world x 820 as the camera moves',!bad.post.length,bad.post.slice(0,6));
  /* the walk's card: the longest island line (an Endless isle), every goal, every mini boss and the longest hazard stay inside the card,
     clear of the two gold diamonds at its ends */
