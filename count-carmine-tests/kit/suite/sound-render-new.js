@@ -2,7 +2,9 @@
    one move per weapon, the chest scene, the key settings, the Details button): each is rendered offline, dry (no limiter, so the numbers are
    the recipe's own), and measured: every sample finite, a peak between 0.05 and 0.85, a length between 0.03 and 3 s, no offset.
    A recipe that is silent, endless or far too loud fails here. The last check plays 30 loud sounds at once through the real master chain. */
-const ONLY=['oq_','oqv_','oqc_','oqs_','oqh_','ck_','bq_','dz_','hn_','sg_','qf_','ps_','hd_'];
+const ONLY=['oq_','oqv_','oqc_','oqs_','oqh_','ck_','bq_','dz_','hn_','sg_','qf_','ps_','hd_',
+ /* and the sounds of the moments that asked for nothing (sound-moments.js) that sit in older families */
+ 'tri_twister','tri_tide_land','tri_aegis_down','sr_tear','rm_crumble','c_smash_leap'];
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 /* magnitude spectrum of n samples (n a power of two), Hann window */
@@ -36,7 +38,7 @@ let fin0=0;const T0=performance.now();
  const d=buf.getChannelData(0);out.data.t=performance.now()-T0;
  names.forEach((n,i)=>{if(res[i])return;res[i]=meas(n,d.subarray(Math.floor(at[i]*sr),Math.floor((at[i]+ln[i])*sr)),sr)});
  for(const q of res)if(q.err||!q.fin||!(q.pk>=.05&&q.pk<=.85)||!(q.len>=.03&&q.len<=3)||!(q.dc<.2))bad.push(q);
- rec('the families that were silent hold 146 recipes or more',names.length>=146,{n:names.length});
+ rec('the families that were silent, and the moments that asked for nothing, hold 154 recipes or more',names.length>=154,{n:names.length});
  rec('each of them renders: finite, peak 0.05..0.85, length 0.03..3 s, no offset ('+names.length+' recipes)',names.length>0&&!bad.length,bad.slice(0,8));
  out.data.log=['name                      secs   peak  att    rms dB  centroid Hz'].concat(res.map(q=>q.err?q.name+' ERR '+q.err:(q.name.padEnd(24)+(q.len.toFixed(2)).padStart(6)+(q.pk.toFixed(2)).padStart(7)+(q.att.toFixed(2)).padStart(6)+(q.db.toFixed(1)).padStart(9)+Math.round(q.cen).toString().padStart(11)+(q.dc>.1?'  dc '+q.dc.toFixed(2):''))));
  const t=document.createElement('pre');t.id='__tab';
