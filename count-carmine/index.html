@@ -1999,16 +1999,16 @@ function srRodHit(z){const r=srRestTip(),t=P.srTp||[P.x+P.f*r[0],P.y+r[1]],x=t[0
    half blue, each changing colour 12 times a second, with a yellow glow in the blade and some of the sparks yellow */
 function srLitDraw(u){const e=ease(clamp(u,0,1));if(e<=.01)return;const C=AUC[7],q=Math.floor(T*24),al=g.globalAlpha,o=auPath(7,0);
  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*e*.3;g.fillStyle=C[0];for(const k of SRLP)g.fill(SRWD[k]);
- g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-10,13,C[0],.3*e);halo(9,0,25,C[0],.16*e);halo(44,12,12,SRY[1],.3*e);g.globalCompositeOperation='source-over';
+ g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-14,18,C[0],.3*e);halo(9,0,25,C[0],.16*e);halo(44,12,12,SRY[1],.3*e);g.globalCompositeOperation='source-over';
  g.lineCap='round';g.lineJoin='round';g.globalAlpha=al*e*.6;g.strokeStyle=C[1];g.lineWidth=1.6;g.stroke(o);g.globalAlpha=al*e;g.strokeStyle=C[2];g.lineWidth=.6;g.stroke(o);
  const arc=(x0,y0,x1,y1,n,amp,k)=>{const L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L;g.moveTo(x0,y0);for(let j=1;j<n;j++){const t=j/n,h=(hsh(q*7+j,k)-.5)*2*amp;g.lineTo(x0+(x1-x0)*t+nx*h,y0+(y1-y0)*t+ny*h)}g.lineTo(x1,y1)};
- const A=[[-23,0,40,0,10,1.5,1],[44,5,34+hsh(q,2)*12,25,5,3,3],[48,5,52+hsh(q,4)*10,25,5,3,5],[46,-5,46,-19,4,2.4,6],[54,0,62.4,0,3,1.6,7],[-21,1,30,-1,9,1.8,8],[36,8,58,14,5,2.2,9]],h=q>>1;
+ const A=[[-23,0,40,0,10,1.5,1],[44,5,34+hsh(q,2)*12,25,5,3,3],[48,5,52+hsh(q,4)*10,25,5,3,5],[46,-5,46,-23.6,5,2.7,6],[54,0,62.4,0,3,1.6,7],[-21,1,30,-1,9,1.8,8],[36,8,58,14,5,2.2,9]],h=q>>1;
  for(const y of [0,1]){g.beginPath();A.forEach((a,i)=>{if(((i+h)&1)===y)arc(...a)});   /* y 1: the yellow ones this moment: bolder, with a pale yellow core, to hold their own against the blue */
   g.globalAlpha=al*e*(y?.7:.45);g.strokeStyle=y?SRY[0]:C[0];g.lineWidth=y?2.8:2.4;g.stroke();g.globalAlpha=al*e;g.strokeStyle=y?SRY[1]:C[1];g.lineWidth=y?1.4:1.1;g.stroke();g.strokeStyle=y?SRY[2]:'#ffffff';g.lineWidth=y?.5:.55;g.stroke()}
  for(const [x,y,k] of SRLS)if(hsh(q,k+50)>.35){g.fillStyle=hsh(q,k+70)>.5?SRY[2]:'#ffffff';star4(x,y,1.8+2.4*hsh(q,k+60),T*9+k)}
  g.restore()}
 const SRY=['#ffb81f','#ffe14a','#fff3a6'],   /* its yellow lightning: the glow, the arc, a spark */
- SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[42,-20,4],[50,-20,5],[-24.6,0,6]];
+ SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[38.7,-24.6,4],[53.3,-24.6,5],[-24.6,0,6]];
 function shSpStep(dt){const t=shK()==='thr'&&(P.blk||P.act||P.sk0)||P.shOut?1:0,v=P.shSp||0;P.shSp=v+(t-v)*Math.min(1,dt*(t>v?18:6))}
 const shL=()=>{const k=shK();return k?SAVE.shs[k]|0:0};
 const PCD=1;   /* seconds without a parry after a missed one */
@@ -7004,25 +7004,25 @@ const SRWD={haft:new Path2D('M-20 -2.4C-12 -2.9 -5 -1.8 2 -2C9 -2.2 11 -1.8 14 -
  grain:new Path2D('M-16 -1.4L-12.2 -1.6M-14.6 1.1L-10.6 1.3M-11 -.5L-7.4 -.2M-7 -1.3L-3.2 -1.5M-1 -.4L3 -.7M4.8 -1.3L8.8 -1M10.8 -.2L14.6 -.5M16.4 -1.3L20 -1M-5.4 1.2L-1.4 1.4M.8 .8L4.8 1.2M6.8 .4L10.6 .8M12.4 1.4L16.4 1.1M18.4 .6L22 .9'),
  strd:new Path2D('M38 -1C34 -1.3 30 -.4 24.6 -.9M38 .1C33 -.4 29 .7 23 .2M38 1C34 1.3 30 .3 25.4 .9M-13 -1.1C-17 -1.4 -19.4 -2.6 -22.4 -2.9M-13 .05C-17.6 .2 -21 -.3 -24 -.1M-13 1.1C-17 1.4 -19.6 2.4 -22.4 2.8'),
  root:new Path2D('M-19 -2.6C-20.5 -3.8 -22.6 -4.6 -24.2 -3.4C-25.7 -2.2 -25.8 -.6 -24.9 .4C-25.8 1.6 -25.3 3.6 -23.4 3.9C-21.6 4.2 -20.2 3.4 -19 2.6Z'),
- ham:new Path2D('M40.6 -4.6L40.6 -16.4L42 -17.6L50 -17.6L51.4 -16.4L51.4 -4.6Z'),face:new Path2D('M41.2 -17.6L50.8 -17.6L50 -20L42 -20Z'),
+ ham:new Path2D('M38.85 -4.6L37.1 -20.8L38.6 -22L53.4 -22L54.9 -20.8L53.15 -4.6Z'),face:new Path2D('M37.8 -22L54.2 -22L53.3 -24.6L38.7 -24.6Z'),
  blade:new Path2D('M39.5 4.8L52.5 4.8Q55.6 14.6 64.2 24.6Q46 29.8 28.4 24.6Q36.4 14.6 39.5 4.8Z'),pnl:new Path2D('M40 7.2L43.6 7.2L43.6 13.4L37.2 13.4ZM48.4 7.2L52.1 7.2L54.9 13.4L48.4 13.4ZM36.5 14.8L43.6 14.8L43.6 21.4L32.4 21.4ZM48.4 14.8L55.7 14.8L60 21.4L48.4 21.4Z'),
  seam:new Path2D('M44 7L44 21.4M48 7L48 21.4M35.9 14.1L44 14.1M48 14.1L56.4 14.1M31 22.1L61.6 22.1'),strip:new Path2D('M44.4 6.2L47.6 6.2L47.6 21.2L46 23.4L44.4 21.2Z'),
  links:new Path2D([9,11.7,14.4,17.1,19.6].map(y=>'M46 '+(y-1.15)+'L46.55 '+y+'L46 '+(y+1.15)+'L45.45 '+y+'Z').join('')),
  ticks:new Path2D('M36.2 22.9l.7 1.5M37.6 22.9l.7 1.5M41 23l0 1.6M42.4 23l0 1.6M49.6 23l0 1.6M51 23l0 1.6M54.8 22.9l-.7 1.5M56.2 22.9l-.7 1.5'),
- band:new Path2D('M40.6 -7.4L51.4 -7.4L51.4 -9L40.6 -9ZM40.6 -13L51.4 -13L51.4 -14.6L40.6 -14.6Z'),hch:new Path2D('M44.6 -5L47.4 -5L47.4 -14.4L46 -16.6L44.6 -14.4Z'),
- hlk:new Path2D([-6.7,-9.7,-12.7].map(y=>'M46 '+(y-1.2)+'L46.7 '+y+'L46 '+(y+1.2)+'L45.3 '+y+'Z').join('')),bevel:new Path2D('M62.4 23.9Q46 28.5 30.2 23.9'),
+ band:new Path2D('M38.5 -7.84L53.5 -7.84L53.73 -9.95L38.27 -9.95ZM37.62 -15.94L54.38 -15.94L54.6 -18.05L37.4 -18.05Z'),hch:new Path2D('M44.17 -5L47.83 -5L47.83 -17.4L46 -19.6L44.17 -17.4Z'),
+ hlk:new Path2D([-6.9,-10.13,-13.37,-16.6].map(y=>'M46 '+(y-1.75)+'L47 '+y+'L46 '+(y+1.75)+'L45 '+y+'Z').join('')),bevel:new Path2D('M62.4 23.9Q46 28.5 30.2 23.9'),
  knot:new Path2D('M37.4 -4.2C38.6 -6.4 50.6 -6.6 53.6 -5.2C56 -4 56.4 4 53.6 5.2C50.6 6.6 38.6 6.4 37.4 4.2C36.4 2 36.4 -2 37.4 -4.2Z'),
  top:new Path2D('M52 -3.2C56.5 -3.5 61.2 -2.8 62.6 0C61.2 2.8 56.5 3.5 52 3.2Z'),
  weave:new Path2D('M38.4 -5.4C41.2 -2.6 37.6 1.6 40.6 5.6M42.5 -6.1C45.4 -3 41.8 2.2 44.6 6.2M46.7 -6.2C49.5 -3 45.8 2.2 48.6 6.1M50.9 -5.9C53.3 -2.6 49.7 2.2 52.3 5.5M41.2 5.8C44.4 2.6 41.4 -2.2 44.8 -6.1M50.2 5.9C52.4 2 49.4 -2.6 52.8 -5.3M37 -1.4C42 -3.8 50 2.8 56 .8'),
- out:'M39.5 4.8L52.5 4.8Q55.6 14.6 64.2 24.6Q46 29.8 28.4 24.6Q36.4 14.6 39.5 4.8ZM40.6 -4.6L40.6 -16.4L42 -20L50 -20L51.4 -16.4L51.4 -4.6M54.4 -3.3C57.5 -3.4 61.2 -2.8 62.6 0C61.2 2.8 57.5 3.4 54.4 3.3'};
+ out:'M39.5 4.8L52.5 4.8Q55.6 14.6 64.2 24.6Q46 29.8 28.4 24.6Q36.4 14.6 39.5 4.8ZM38.85 -4.6L37.1 -20.8L38.7 -24.6L53.3 -24.6L54.9 -20.8L53.15 -4.6M54.4 -3.3C57.5 -3.4 61.2 -2.8 62.6 0C61.2 2.8 57.5 3.4 54.4 3.3'};
 /* Storm's Rage's aura shapes: SRB the channel down its centre strip, SRED its cutting edge (toe to heel), SRF where forks of lightning flick
    (from, to), SRCKL the fine crackle inside its panels, hairlines with side branches (the stage each opens at, then its points); srCracks(st): every crack open at stage st, as one path */
 const SRB=new Path2D('M45.3 7.4L46.7 7.4L46.7 20.4L46 21.8L45.3 20.4Z'),
  SRED=(()=>{const L=[];for(let i=0;i<=10;i++){const t=i/10,m=1-t;L.push(m*m*64.2+2*m*t*46+t*t*28.4,m*m*24.6+2*m*t*29.8+t*t*24.6)}return L})(),
- SRF=[[64.2,24.6,56,27.6],[46,-20,51.4,-13],[28.4,24.6,36.2,11.4],[55,-3.6,62.6,-.8]],
+ SRF=[[64.2,24.6,56,27.6],[46,-24.6,54.2,-15.6],[28.4,24.6,36.2,11.4],[55,-3.6,62.6,-.8]],
  SRCKL=[[3,39.2,15.2,39.9,16.6,39.4,17.9,40.3,19.4,40,21],[3,39.9,16.6,41.6,17,42.6,18.3],[3,39.4,17.9,37.8,18.5,36.6,19.9],[3,50,7.6,50.4,9,49.7,10.3,50.6,11.7,50.3,13],[3,50.4,9,51.9,9.6,52.8,10.9],
   [4,52.6,15.2,52.1,16.7,53,18.1,52.4,19.6,53.1,21],[4,53,18.1,54.6,18.4,55.8,19.7,57.2,20.4],[4,52.1,16.7,50.6,17.2,49.6,18.5],[4,41.8,7.6,41.3,9,42,10.4,41.4,11.8,41.9,13],[4,42,10.4,40.6,10.8,39.6,12],
-  [5,36.6,19.9,35.2,20.7],[5,42.6,18.3,43,20.2],[5,42,-9.6,42.7,-10.8,42.1,-12.2],[5,42.7,-10.8,43.8,-11.2],[5,49.6,-9.7,49.2,-11,50.1,-12.3],[5,49.2,-11,48.2,-11.4]],SRCK={};
+  [5,36.6,19.9,35.2,20.7],[5,42.6,18.3,43,20.2],[5,40,-11.8,41.1,-13.6,40.2,-15.6],[5,41.1,-13.6,42.8,-14.2],[5,51.4,-12,50.8,-13.9,52.1,-15.8],[5,50.8,-13.9,49.3,-14.5]],SRCK={};
 function srCracks(st){if(SRCK[st])return SRCK[st];const p=new Path2D();for(const q of SRCKL)if(q[0]<=st){p.moveTo(q[1],q[2]);for(let j=3;j<q.length;j+=2)p.lineTo(q[j],q[j+1])}return SRCK[st]=p}
 function auPath(w,a){const key=w+':'+a;if(AUP[key])return AUP[key];const p=new Path2D();
  if(w===0){p.moveTo(5,-3.6);p.lineTo(46,-2.6);p.lineTo(55,0);p.lineTo(46,2.6);p.lineTo(5,3.6);p.closePath()}
@@ -7110,12 +7110,12 @@ function enhFront(w,en,off,cnt,bb,bq){
   if(st>2){g.globalAlpha=al*fl*.11*(st-2);g.fillStyle=c[1];g.fill(SRWD.pnl);
    g.globalAlpha=al*.6*k*fl;g.strokeStyle=c[0];g.lineWidth=1.1;g.stroke(ck);g.globalAlpha=al*fl;g.strokeStyle=c[2];g.lineWidth=.4;g.stroke(ck)}
   g.globalAlpha=al;halo(46,0,10*gr,c[0],.8*k*fl);g.save();g.clip(SRWD.knot);g.globalAlpha=al*fl;g.strokeStyle=c[1];g.lineWidth=.9;g.stroke(SRWD.weave);g.restore();
-  auEdge([SRED,[54.4,-3.3,59,-3.3,62.6,0,59,3.3,54.4,3.3],[40.6,-16.4,42,-20,50,-20,51.4,-16.4]],st,k,al,c);
+  auEdge([SRED,[54.4,-3.3,59,-3.3,62.6,0,59,3.3,54.4,3.3],[37.1,-20.8,38.7,-24.6,53.3,-24.6,54.9,-20.8]],st,k,al,c);
   if(st>1)auCur(-19,34,0,0,1.6,0,st,k,al,c);
   if(st>2){auGlint([SRED],st,k,c);g.beginPath();for(let i=0;i<(st>4?4:st>3?3:2);i++){const q=SRF[i],L=Math.hypot(q[2]-q[0],q[3]-q[1]);g.moveTo(q[0],q[1]);
     for(let j=1;j<5;j++){const u=j/5,h=(hsh(fk*7+i*5+j,5)-.5)*5;g.lineTo(lerp(q[0],q[2],u)-(q[3]-q[1])/L*h,lerp(q[1],q[3],u)+(q[2]-q[0])/L*h)}g.lineTo(q[2],q[3])}
    g.globalAlpha=al*.75*k;g.strokeStyle=c[1];g.lineWidth=1.6;g.stroke();g.globalAlpha=al;g.strokeStyle=c[2];g.lineWidth=.6;g.stroke()}
-  auStar([[62.6,0],[64.2,24.6],[46,-20]],st,k,al,c)}
+  auStar([[62.6,0],[64.2,24.6],[46,-24.6]],st,k,al,c)}
  else if(axeW(w)){ /* the axe: fire. Its runes blaze and molten cracks open in its blades, a heat current runs up the haft, flames lick its edges, embers drift off */
   const pu=.7+.3*Math.sin(T*6);
   for(const s of [-1,1]){g.strokeStyle=c[0];g.lineWidth=1.5;g.beginPath();g.moveTo(40,s*5);g.lineTo(42,s*9);g.lineTo(39.6,s*13);g.lineTo(42.6,s*17);g.lineTo(40.6,s*21.4);g.moveTo(51,s*5);g.lineTo(52.6,s*10);g.lineTo(50.6,s*14);g.lineTo(54,s*19.4);g.moveTo(42,s*9);g.lineTo(37,s*11.4);g.moveTo(52.6,s*10);g.lineTo(57,s*13);g.stroke();
@@ -7261,9 +7261,10 @@ function weapon2(x,y,ang,w,off,cnt,en){
  else if(w===6)trDrawW();
  else if(w===7){ /* Storm's Rage, the secret thunder axe (its look since 2026-12-21, the owner's design): a long gnarled haft of dark wood with a
     knobby root for a pommel, one broad flat blade of grey steel with four panels set in round a raised centre strip, blue light in the seams between
-    them and a row of blue links down the strip's channel, a squared hammer block behind with two raised bands and a channel ending in a point, and
+    them and a row of blue links down the strip's channel, a big hammer block behind, wider toward its face (the owner, 2026-12-21: "make
+    the back of the storm's rage bigger", then small steps down and up to this size), with two raised bands and a channel ending in a point, and
     twisted roots knotted round the head, their strands running down the bark of the haft, rounded off just past it (the patterns: the owner's
-    pictures, drawn our own way). The shapes are SRWD's, made once. From -25.6 to 66.5 along the haft, the blade to 27.2, the back to -20; SRK.tip
+    pictures, drawn our own way). The shapes are SRWD's, made once. From -25.6 to 66.5 along the haft, the blade to 27.2, the back to -24.6; SRK.tip
     (64), where its bolts start, lies just past its top. Its handle is 9 longer than the axe's (the owner, 2026-12-21: "make the handle for stomr's
     rage slightly longer"), all of it under the hand, so its reach and every hold stay as they were; where the end of it counts (let fall, on the
     steps, in the icons, in the guard) it has its own numbers, not the axe's */
@@ -7928,7 +7929,7 @@ drawP=function(){const s=SCN,fl=PZ&&s&&s.k==='exe'?(s.reFl!==undefined?s.reFl:s.
  if(!(fl>0))return reDP();g.save();g.beginPath();g.rect(-1e5,-1e5,2e5,1e5+fl+2);g.clip();try{reDP()}finally{g.restore()}};
 const reFloor=o=>{const h=P.on?P.y:scFloor(P.x,P.y),b=scFloor(o.x,o.y-2);return b>h?scFloor(P.x,b-1):h};   /* the lower floor, under the hero */
 const reOn=(x,y,x0)=>{for(let i=0;i<60&&scFloor(x,y-2)!==y&&Math.abs(x-x0)>.5;i++)x+=clamp(x0-x,-4,4);return x};   /* x walked towards x0 onto floor y */
-const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===7?(k>0?[a-.38,8.5]:[a+.244,5.4]):axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
+const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===7?(k>0?[a-.38,8.5]:[a+.324,7.15]):axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
 /* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa). During these scenes the boss is hidden from drawE
    (o.inv=1) and drawn by xaBoss: the same sprite, but the wind-up glyph is never drawn, the red outline and ground cracks only on the one big
    wind-up (tel), and the swing direction can be forced (dn). The end picture under the "Defeated" panel may carry drawings of its own:

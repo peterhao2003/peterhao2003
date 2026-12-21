@@ -65,6 +65,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
    return[x0,x1+1,y0,y1+1].map(v=>+(v/S/z-100/z).toFixed(1))};
   const hd={axe:box(2,1,w=>weapon2(0,0,0,w,0,2,0)),storm:box(7,1,w=>weapon2(0,0,0,w,0,2,0))};out.data.handle=hd;
   rec('its handle reaches 24 to 27 under the hand (the axe\'s 18), and its head ends where it did (64 to 67 past it, where its bolts start)',hd.storm[0]<=-24&&hd.storm[0]>=-27&&hd.axe[0]>-19&&hd.storm[1]>=64&&hd.storm[1]<=67&&SRK.tip===64,hd);
+  /* the hammer block on its back (the owner, 2026-12-21: "make the back of the storm's rage bigger", then small steps down and up): how high it
+     stands over the haft, and how wide it is near its face (it was 20.5 and 11) */
+  const bk=box(7,1,w=>{g.beginPath();g.rect(-99,-99,198,81);g.clip();weapon2(0,0,0,w,0,2,0)});out.data.back=bk;
+  rec('the block on its back is big: 24.5 to 26 high and 17 to 20 wide near its face, and no taller than the axe\'s own back',bk[2]<=-24.5&&bk[2]>=-26&&bk[1]-bk[0]>=17&&bk[1]-bk[0]<=20&&bk[2]>hd.axe[2],bk);
   const ic=box(7,3,w=>{g.rotate(-.75);g.scale(WIC[w][1],WIC[w][1]);weapon2(WIC[w][0],0,0,w,0,2)});out.data.icon=ic;
   rec('its icon holds the whole of it: nothing nearer than .5 to the edge of the 44 by 44 picture',ic[0]>=-21.5&&ic[1]<=21.5&&ic[2]>=-21.5&&ic[3]<=21.5,{ic});
   /* the end of the handle over the hero's feet, from the game's own drawing (weapon2's transform inside drawP), in real frames, for every race */
