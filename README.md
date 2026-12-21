@@ -4,7 +4,7 @@
 
 A sword action game that runs in your browser. You cross twenty-two sky islands, then storm the castle to face Count Carmine, a vampire who fights back harder in every phase.
 
-**Version:** 1.7.0 Beta 1 (the play link below may be a version behind)
+**Version:** 1.8.0 Beta 1 (the play link below may be a version behind)
 
 ## Play
 
