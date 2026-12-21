@@ -35,5 +35,14 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* the other weapons are held as before */
  const others=[0,1,2,3,4,5,6].filter(w=>{SAVE.wl=[w,7];P.w=w;stats();P.dg=2;return pose()!==null});SAVE.wl=[7,2];P.w=7;stats();
  rec('no other weapon is held in two hands at rest',!others.length,{others});
+ /* C. dropped on the floor (reLie, as a scene drops it, either way): its head and the end of its haft both rest on the floor, each within 2 px of
+    it (since 2026-12-21: its new head is lopsided, so each way has its own tilt; the axe's numbers sank it 3.75 one way and left its head 5.75
+    up the other). The lowest opaque pixel of each half of the drawing, under weapon2's origin, against the floor reLie draws it over (lift+3) */
+ {const S=4,LW=200*S,lc=document.createElement('canvas');lc.width=LW;lc.height=LW;const lx=lc.getContext('2d');
+  const low=ang=>{lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,LW,LW);const g0=g;g=lx;T=1.234;try{lx.setTransform(S,0,0,S,100*S,100*S);lx.lineJoin='round';lx.lineCap='round';lx.strokeStyle=OL;lx.lineWidth=1.3;weapon2(0,0,ang,7,0,2,0)}finally{g=g0}
+   const d=lx.getImageData(0,0,LW,LW).data;let x0=1e9,x1=-1;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>100){const X=k%LW;if(X<x0)x0=X;if(X>x1)x1=X}
+   const mid=(x0+x1)/2;let L=-1e9,R=-1e9;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>100){const X=k%LW,Y=(k-X)/LW;if(X<mid){if(Y>L)L=Y}else if(Y>R)R=Y}return[(L+1)/S-100,(R+1)/S-100]};
+  const lie={};for(const [n,a] of [['right',0],['left',PI]]){const q=reLie(7,a),lr=low(q[0]),fl=q[1]+3;lie[n]={tilt:+q[0].toFixed(3),lift:q[1],sunk:lr.map(v=>+(v-fl).toFixed(2))}}
+  out.data.lie=lie;rec('dropped on the floor either way, its head and the end of its haft both rest on it (each within 2 px of the floor)',Object.values(lie).every(r=>r.sunk.every(v=>Math.abs(v)<=2)),lie)}
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();
