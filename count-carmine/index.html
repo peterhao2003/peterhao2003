@@ -2248,7 +2248,7 @@ function foeHit(o,dm,cost,reach,opt){
  if(P.hurt>0||qfSafeOn()||cut||mode!=='play')return 0;
  if(!(Math.abs(P.x-o.x)<reach&&(P.x-o.x)*o.f>-10&&Math.abs(P.y-fy(o))<45))return 0;
  const unb=opt&&opt.unb;
- if(!unb&&bkF(o.x)&&P.bt<=pwin()){parryFx((P.x+o.x)/2,P.y-30);if(P.th)defer(()=>hurtFoe(o,P.th*2,'X'));return 2}
+ if(!unb&&bkF(o.x)&&P.bt<=pwin()){parryFx((P.x+o.x)/2,P.y-30);o.bwp=2;if(P.th)defer(()=>hurtFoe(o,P.th*2,'X'));return 2}
  if(trWard())return 3;   /* the Tidal Aegis: no damage, no stamina, no guard break, no grab */
  if(!unb&&bkF(o.x)){P.st-=cost*sm();P.x=clamp(P.x+o.f*22,30,WW-30);spark((P.x+o.x)/2,P.y-30,'#8fdcff',8);shake=Math.max(shake,4);
   if(P.st<=0){P.st=0;P.blk=0;P.stun=.9;pops.push({x:P.x,y:P.y-66,t:'Guard broken!',l:1,c:'#ff8a3d'})}
@@ -5563,7 +5563,7 @@ function upE(o,dt){if(o.oq)return oqUpE(o,dt);
  if(o.t==='wraith')return upWraith(o,dt,dx,ad,sl);
  land(o,dt,!!o.mini);o.x=clamp(o.x,20,WW-20);
  if(o.mini)maSee(o,dt);   /* smarter mini bosses: they keep reading the hero */
- if(o.s==='stagger'){o.roll=0;o.run=null;o.inv=0;o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=.4}return}
+ if(o.s==='stagger'){if(o.mini)bwTick(o,1,dt);o.roll=0;o.run=null;o.inv=0;o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=.4}return}   /* a mini boss stunned by a parry: his wait counts from the end of the stun (bwTick) */
  if(o.mini)return miniAI(o,dt,dx,ad,sl);
  if(o.t==='sniper')return upSniper(o,dt,ad);
  /* treasure goblin: runs from you, vaults over you when cornered, escapes when its timer runs out */
@@ -5808,11 +5808,11 @@ function maSee(o,dt){
  if(o.maGx!==undefined){if(o.s==='wind'){const st=600*dt;o.x=clamp(o.x+clamp(o.maGx-o.x,-st,st),30,WW-30)}else delete o.maGx}
  /* a jump during an answer to camping brings a second answer straight after it */
  if(k.cw&&k.jmp&&(o.s==='wind'||o.s==='run'||o.s==='rec'))k.cj=1;
- if(o.s==='rec'&&k.cw&&k.cj&&!k.ch){k.ch=1;k.cj=0;maStart(o,k.fp?maAlt(o,ad):MAP[o.t])}   /* the punisher, or another reaching move when the first answer was the punisher */
+ if(o.s==='rec'&&k.cw&&k.cj&&!k.ch&&!bwOn(o)){k.ch=1;k.cj=0;maStart(o,k.fp?maAlt(o,ad):MAP[o.t])}   /* the punisher, or another reaching move when the first answer was the punisher */
  else if(o.s==='rec'&&k.ch&&k.ps!=='rec')k.cw=k.ch=0;
  k.ps=o.s}
 /* the boss starts move id at once, the way miniAI does */
-function maStart(o,id){const m=MV[id];o.last=id;o.mv=m;o.s='wind';o.tm=Math.max(m.wt*(o.ph>1?.82:1),o.maK&&o.maK.ch?Math.max(MAW2,ai2Fall()+AI2FM):0);o.tel=m.tel;o.run=null;if(m.pre)m.pre(o)}
+function maStart(o,id){const m=MV[id];o.last=id;o.mv=m;o.s='wind';o.bwl=bwT();o.tm=Math.max(m.wt*(o.ph>1?.82:1),o.maK&&o.maK.ch?Math.max(MAW2,ai2Fall()+AI2FM):0);o.tel=m.tel;o.run=null;if(m.pre)m.pre(o)}
 const maUse=(o,id)=>{(o.dk=o.dk||{})[id]=1;(o.mu=o.mu||{})[id]=1};
 /* his choice before the usual one (pickMove): an opening gets his fastest blue move that reaches; a camping hero gets an answer that reaches the air
    (an air move of this round when the hero will still be up when it bursts, or else his own punisher). Null leaves the choice to pickMove */
@@ -5838,7 +5838,7 @@ function maWalk(o,dt,ad,sl){const M=MB[o.t],k1=maLow()&&M.melee&&maCamp(o)?Math.
  if(ad>k1)v=o.f*M.spd*ai2Wk(o,ad)*sl*(o.ph>1?1.2:1);else if(ad<M.keep[0])v=-o.f*M.spd*(AI2WK[DIFF]||MASPD)*sl;
  const nx=clamp(o.x+v*dt,30,WW-30);if(v&&zones.some(z=>!z.done&&!z.air&&z.r<300&&Math.abs(nx-z.x)<z.r+8&&Math.abs(o.x-z.x)>=z.r+8))return;o.x=nx}
 /* a sidestep: a quick hop away from the blow, then his fastest blue move */
-function maDodge(o){const sd=P.x<o.x?1:-1;o.s='run';o.f=-sd;o.vy=-430;o.on=false;o.e=0;o.run=(o,dt)=>{o.e+=dt;o.x=clamp(o.x+sd*360*dt,30,WW-30);if(o.on&&o.e>.15||o.e>1.2){o.rt=.2;o.maK.op=.6;return true}return false};
+function maDodge(o){const sd=P.x<o.x?1:-1;o.s='run';o.bwh=1;o.f=-sd;o.vy=-430;o.on=false;o.e=0;o.run=(o,dt)=>{o.e+=dt;o.x=clamp(o.x+sd*360*dt,30,WW-30);if(o.on&&o.e>.15||o.e>1.2){o.rt=.2;o.maK.op=.6;return true}return false};
  spark(o.x,o.y-30,'#ffffff',10);pops.push({x:o.x,y:o.y-70,t:'Sidestep!',l:.8,c:'#ffffff'});sfx('mini_sidestep',{x:o.x});
  hintOnce('madg','Three of the same heavy blow or skill in a row get dodged: mix it up')}
 /* every punisher starts here: at least MAW s of warning, MAW2 s for the second answer to a hero who jumped again */
@@ -6002,12 +6002,13 @@ function ai2Pick(o,ad){const k=o.maK,M=MB[o.t];
  if(!id)o.ai2N=0;return id||ai2New(o,ad)||pickMove(o,ad)}
 function miniAI(o,dt,dx,ad,sl){
  const M=MB[o.t],fast=o.ph>1?.82:1;
+ if(o.s!=='run')o.bwh=0;bwTick(o,!(o.s==='wind'||o.s==='run'&&!o.bwh),dt);   /* the wait between his attacks; a sidestep (o.bwh) is no attack */
  if(o.s==='roar'){o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=.5}return}
  if(o.s==='idle'){
   o.roll=0;
   maWalk(o,dt,ad,sl);o.tm-=dt;
-  if(o.tm<=0){const id=ai2Pick(o,ad);if(!id){o.tm=.25;return}
-   const m=MV[id];o.last=id;o.mv=m;o.s='wind';o.tm=Math.max(m.wt*fast,o.ai2W||0);o.ai2W=0;o.tel=m.tel;if(m.pre)m.pre(o)}}
+  if(o.tm<=0&&!bwOn(o)){const id=ai2Pick(o,ad);if(!id){o.tm=.25;return}
+   const m=MV[id];o.last=id;o.mv=m;o.s='wind';o.bwl=bwT();o.tm=Math.max(m.wt*fast,o.ai2W||0);o.ai2W=0;o.tel=m.tel;if(m.pre)m.pre(o)}}
  else if(o.s==='wind'){sw4W(o);if(o.mv.hold)o.mv.hold(o,dt);o.tm-=dt;if(o.tm<=0){sw4Go(o);const r=o.mv.go(o);if(o.s==='wind'){o.s='rec';o.tm=(r||1)*fast}}}
  else if(o.s==='run'){if(o.run){const done=o.run(o,dt);if(done&&o.s==='run'){o.s='rec';o.tm=(o.rt||1)*fast;o.run=null;o.roll=0;o.ng=.5}}else{o.s='rec';o.tm=.5}}
  else{o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=M.gap*(o.ph>1?.7:1)*maGap(o)}}}
@@ -6028,12 +6029,26 @@ function sw4W(o){if(o.mv!==o.sw4m||o.tm>=o.sw4t)sw4T(o.tel,o.x);o.sw4m=o.mv;o.sw
 function sw4Go(o){let id='';for(const k in MV)if(MV[k]===o.mv){id=k;break}
  const n=id in SW4M?SW4M[id]:'m_'+id;if(id&&n)sw4S(n,o)}
 /* ================= Count Carmine ================= */
-function wind(){B.s='wind';B.f=P.x>B.x?1:-1;B.kind=(B.ph===3&&B.combo===0)?'final':'thrust';B.t=B.kind==='final'?.55:(B.ph===3?.24+rnd()*.08:.5);sw4T(B.kind==='final'?'r':'w',B.x)}
+function wind(){B.s='wind';B.bwl=bwT();B.f=P.x>B.x?1:-1;B.kind=(B.ph===3&&B.combo===0)?'final':'thrust';B.t=B.kind==='final'?.55:(B.ph===3?.24+rnd()*.08:.5);sw4T(B.kind==='final'?'r':'w',B.x)}
 const BW=[null,
  {thrust:5,cast:1.5,tp:1.2,wave:1.2,floor:1,geyser:1,blades:1.2,smash:1.5,lance:1.1,stars:1.1,brand:1.2,cahawk:.8},
  {thrust:4,cast:1.2,tp:1,wave:1,floor:1.2,geyser:1.2,bats:1.2,dive:1.3,grab:1.2,blades:1,waltz:1.3,vortex:1.2,swarm:1.1,smash:1.6,lance:1.1,mirror:1.2,stars:1.1,cheq:1.1,brand:1.1,fleche:1.2,tide:.9,cahawk:.8},
  {thrust:4,cast:1,tp:1,wave:1,floor:1.2,geyser:1.2,bats:.8,dive:1.2,grab:1.2,rain:1.2,orbs:1.2,tide:1.2,blades:.9,waltz:1.4,vortex:1.3,swarm:1.3,smash:1.7,lance:1.1,mirror:1.2,nova:1.3,stars:1.2,cheq:1.2,brand:1.1,fleche:1.2,duel:1.3,cahawk:.8}];
 const BRED='#ff2d55';
+const BSX=.2;   /* the share of the Jump Smash in a row outside the rounds (bossPick) */
+/* the wait between attacks (the owner: "make it so that on eassy mode bosses at mini bosses have a 4 second wait period before atking. normal 3 sec.
+   hard 2 and god 1.5 sec. if parried the timer starts when their unstunned"). BWT: the seconds by difficulty. The Count and the mini bosses on land
+   keep a clock o.bwl: it is set to the full wait on every step of a move (rest 0) and of the stun a parry gave, and runs down while they stand, walk,
+   recover or change phase (and where a move starts: wind, bossStart, the mini boss's pick and maStart, so a move cut down on its first step counts too).
+   Only a parry's stun starts it again: foeHit marks the boss whose blow was parried (o.bwp, for two steps), and a stagger
+   that begins while the mark is there is that stun (o.bwq; o.bws: he was staggered on the step before). Through any other stagger (the axe's pull,
+   Quake Slam's daze, a broken guard) the clock runs on as if he stood: a stun the hero can repeat must not keep him from ever attacking again.
+   No new attack starts while it runs (bwOn): not the next pick, not an answer straight after an answer (caChain, maStart), not the quick
+   thrust for a missed heavy blow (caIdleAct), not the blow after a sidestep. A move of several parts is one attack: its parts never pass through here.
+   A boss who has not attacked or been parried yet has no clock, so the first attack of a fight comes as before. The sea bosses keep their own pace */
+const BWT=[4,3,2,1.5],bwT=()=>BWT[DIFF]===undefined?3:BWT[DIFF],bwOn=o=>o.bwl>0;
+function bwTick(o,rest,dt){const st=o.s==='stagger';if(st&&!o.bws)o.bwq=o.bwp>0;o.bws=st;if(o.bwp>0)o.bwp--;
+ if(st?o.bwq:!rest)o.bwl=bwT();else if(o.bwl>0)o.bwl-=dt}
 /* ---------- sounds of Count Carmine (sw4) ----------
    Every move plays c_ + its id the moment he starts it (SW4C names the ids whose sound has another name), with the sound of its warning colour if his glow
    shows one from the start (SW4CT: the colours drawB gives him). The thrust does not come through bossStart: wind() plays its warning (the final one red,
@@ -6078,13 +6093,18 @@ function bossPick(){
  caWeigh(tb);
  let sum=0;for(const k in tb)sum+=tb[k];
  if(tb.thrust>0&&rnd()*sum<tb.thrust)return'thrust';   /* the thrust: as often as the table says */
+ /* the Jump Smash in a row (three behind the Blood Shield, five in the Eclipse) has a share outside the rounds too, as the thrust has (the owner:
+    "make the final boss use the mutiple ariel smash i mentioned more often"): BSX of his picks there, besides its turn in the round (a smash that
+    comes this way counts as that turn: caShow).
+    Never twice running, and not while you camp on a ledge or have just beaten it twice (tb has no smash then) */
+ if(tb.smash>0&&B.ph>1&&rnd()<BSX)return'smash';
  const ks=Object.keys(tb).filter(k=>k!=='thrust'&&tb[k]>0);if(!ks.length)return'thrust';
  const f0=ks.filter(k=>!mu[k]),fn=B.ph>1?f0.filter(k=>!(k in BW[B.ph-1])):[],f=fn.length?fn:f0,l=ks.filter(k=>!dk[k]),pool=f.length?f:l.length?l:ks;
    /* not shown yet in this fight (those this phase brings first), else not yet in this round, else any */
  let s2=0;for(const k of pool)s2+=tb[k];let r=rnd()*s2;for(const k of pool){r-=tb[k];if(r<=0)return k}
  return pool[pool.length-1]}
 function bossStart(a,dx){
- B.last=a;caBegin(a);caShow(a);
+ B.last=a;caBegin(a);caShow(a);B.bwl=bwT();
  sw4CStart(a);if(a==='bats'){B.s='bats';B.t=.9;for(let i=0;i<3;i++)enemies.push(mk('bat',B.x,B.y-24,{d:i*.45,boss:1,dm:bd(7)}))}
  else if(a==='cast'){B.s='cast';B.t=.7;B.f=dx>0?1:-1}
  else if(a==='wave'){B.s='wave';B.t=.8;B.f=dx>0?1:-1}
@@ -6197,7 +6217,7 @@ function caBegin(a){const c=caTr();
  B.caP=B.caQ===a?1:0;B.caQ='';if(!B.caP)B.caN=0;B.caF=B.caP&&B.caN>0?1:0;B.caW=B.caP?Math.max(B.caF?.45:.7,caFall()+.15):0;
  if(B.caP){c.nj0=c.nj;sfx('count_punish')}}
 /* an answer ends and you have jumped again since it began: the next one follows at once (two follow-ups at most) */
-function caChain(){const c=caTr();if(!B.caP||!CAP[B.ph][B.last]||(B.caN|0)>=2||c.nj===c.nj0||!caSafe()||mode!=='play')return false;
+function caChain(){const c=caTr();if(bwOn(B)||!B.caP||!CAP[B.ph][B.last]||(B.caN|0)>=2||c.nj===c.nj0||!caSafe()||mode!=='play')return false;
  B.caN=(B.caN|0)+1;const k=caPun(1);B.caQ=k;bossStart(k,P.x-B.x);return true}
 /* the other picks are weighed by how you fight */
 function caWeigh(tb){const c=caTr();
@@ -6210,8 +6230,8 @@ function caWeigh(tb){const c=caTr();
 const CAI=[.85,.75,.7,.7],caIdle=()=>(CAI[DIFF]===undefined?.75:CAI[DIFF])*(caTr().low&&caCamp()?.7:1)*(caCamp()?AI2CI:1);
 /* in idle: a heavy attack or a skill of yours that does not hurt him is answered at once by a quick thrust (0.34 s to strike), blinking in if he must */
 function caIdleAct(dt,ad,dx){const c=caTr();c.far=ad>230?c.far+dt:0;if(c.wcd>0)c.wcd-=dt;
- if(c.wcd<=0&&c.wh>0&&!(B.hf>0)&&Math.abs(P.y-G)<50&&ad<300){c.wcd=3;c.wh=0;sfx('count_punish');B.wz=0;B.combo=0;caBegin('thrust');
-  if(ad<150){B.last='thrust';wind();B.t=Math.max(Math.min(B.t,.34),.24)}else{B.last='tp';caShow('tp');B.s='tp';B.t=.26;B.sky=0;spark(B.x,B.y-20,'#ff3b5c',16)}return true}
+ if(c.wcd<=0&&c.wh>0&&!bwOn(B)&&!(B.hf>0)&&Math.abs(P.y-G)<50&&ad<300){c.wcd=3;c.wh=0;sfx('count_punish');B.wz=0;B.combo=0;caBegin('thrust');
+  if(ad<150){B.last='thrust';wind();B.t=Math.max(Math.min(B.t,.34),.24)}else{B.last='tp';caShow('tp');B.s='tp';B.bwl=bwT();B.t=.26;B.sky=0;spark(B.x,B.y-20,'#ff3b5c',16)}return true}
  return false}
 /* Crimson Stars aimed at you: the first burst where you will be when it goes off, the second over where you will land (a ledge, or head height
    over the floor), the others beside it at head height. Air bursts never reach a hero standing on the floor */
@@ -6245,6 +6265,7 @@ function upB(dt){
  if(B.s==='dying'){if(B.rm)rmStep(B.rm,dt);B.t-=dt;if(!B.rm&&rnd()<dt*14){spark(B.x+(rnd()-.5)*60,B.y+(rnd()-.5)*70,'#ff3b5c',10);shake=Math.max(shake,6)}if(B.t<=0){mode='win';fx=[];B.rm=null}return}
  dots(B,dt);if(B.s==='dying')return;
  const s0=B.s;
+ bwTick(B,s0==='idle'||s0==='recover'||s0==='intro'||s0==='trans',dt);   /* the wait between his attacks */
  caTrack(dt);
  /* knocked out of a jump smash: the circle he was aiming at fades with him */
  if(B.smz&&s0!=='sm2'){if(!B.smz.done)zones=zones.filter(z=>z!==B.smz);B.smz=null}
@@ -6263,7 +6284,7 @@ function upB(dt){
   B.f=dx>0?1:-1;
   if(ad>105)B.x+=B.f*sp*dt;else if(ad<70)B.x-=B.f*sp*.6*dt;
   B.t-=dt;
-  if(B.t<=0){B.wz=0;const a=bossPick();
+  if(B.t<=0&&!bwOn(B)){B.wz=0;const a=bossPick();
    if(a==='thrust'){if(ad<150){if(Math.abs(P.y-G)<50){B.last=a;caBegin(a);B.combo=B.ph===3?3:(B.ph===2?(rnd()<.5?2:1):(rnd()<.4?1:0));wind()}else if(!P.on&&B.last!=='rise'&&rnd()<.5)bossStart('rise',dx);else B.t=.2}else if(caTr().far>.4)bossStart('tp',dx)}   /* you keep away: he blinks to you instead of drifting over */   /* the hero is in mid-jump beside him: half the time he cuts upwards */
    else bossStart(a,dx)}}
  else if(s0==='wind'){B.t-=dt;if(B.t<=0){B.s='strike';B.t=.12;sfx(B.kind==='final'?'c_final_thrust':'c_thrust',{x:B.x});
