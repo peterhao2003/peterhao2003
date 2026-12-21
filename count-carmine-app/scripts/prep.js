@@ -12,5 +12,10 @@ fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'index.html'), html);
 const cfgPath = path.join(root, 'src-tauri', 'tauri.conf.json');
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
-if (cfg.version !== m[1]) { cfg.version = m[1]; fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n'); }
+// window title: "[Pre-Release] " while the version has a stage (beta, pre, rc), none for a final release
+const title = (/-/.test(m[1]) ? '[Pre-Release] ' : '') + 'Count Carmine: The Velvet Duel';
+if (cfg.version !== m[1] || cfg.app.windows[0].title !== title) {
+  cfg.version = m[1]; cfg.app.windows[0].title = title;
+  fs.writeFileSync(cfgPath, JSON.stringify(cfg, null, 2) + '\n');
+}
 console.log('game', m[1]);
