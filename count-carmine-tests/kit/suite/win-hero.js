@@ -89,7 +89,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    const cB=boot.reduce((s,q)=>s+(q[0][0]+q[0][1])/2,0)/3;r.bootC=+cB.toFixed(1);r.bootW=+Math.max(...boot.map(q=>q[0][1]-q[0][0])).toFixed(1);
    /* the left shin, from its outer edge inward (the tabard hangs between the shins): its middle stays over the boot's */
    const cS=[6.4,7.4,8.4].map(u=>{const y=row(u),x1=Math.round(outL(u)*U*Q);let x=x1-1;while(x>0&&own(mid-x-1,y))x--;return(x1+x)/2/Q/U});r.shin=+Math.max(...cS.map(v=>Math.abs(v-cB))).toFixed(1);r.knee=+outL(14).toFixed(1);
-   r.flat=[-1,1].map(d=>{let n=0;for(let x=Math.round(7*U*Q);x<12*U*Q;x++)if(own(mid+d*x-(d<0?1:0),row(.7)))n++;return+(n/(5*U*Q)).toFixed(2)});
+   r.flat=[-1,1].map(d=>{let n=0,m=0;for(let x=Math.round(5.6*U*Q);x<10.8*U*Q;x++){m++;if(own(mid+d*x-(d<0?1:0),row(.7)))n++}return+(n/m).toFixed(2)});
    if(race!=='sylph'){r.shoulder=+outL(35).toFixed(1);r.elbow=+outL(28.4).toFixed(1);r.out=+(r.elbow-r.shoulder).toFixed(1)}
    /* the face: its left half against its right half, and light beside dark (an eye and its pupil) where each eye is */
    let n=0,m=0;for(let y=row(47);y<row(40.2);y++)for(let x=0;x<5.2*U*Q;x++){m++;if(far(at(a,mid+x,y),at(a,mid-1-x,y))>110)n++}r.mirror=+(n/m).toFixed(3);
@@ -98,6 +98,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    if(!(r.shin<=1.5))no.push('shins straight down');if(!(r.knee>=cB+2&&r.knee<=17.5))no.push('knees over the boots');if(race!=='sylph'&&!(r.out>=2.5))no.push('elbows out');if(!(r.mirror<=.12))no.push('the face looks straight out');if(!(r.eyes[0]>90&&r.eyes[1]<30))no.push('two eyes alike');
    if(no.length)bad[race+(ar.length?' in armor':'')]=[no,r]}}
   out.data.pose=all;rec('seen from the front, every race, plain and armored: boots flat and apart, shins straight, knees over the boots, elbows out, the face straight at the player',!Object.keys(bad).length,bad)}
+ /* 3g. the weapons lie in front of the hero, and the longest handles end at his feet: none of them covers a boot, each weapon on both sides, plain and armored
+    (pixels at twice the size; the outlines may touch) */
+ {const Q=2,cw=W*Q,ch=H*Q,mk=f=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');q.setTransform(Q,0,0,Q,0,0);onto(q,f);return q.getImageData(0,0,cw,ch).data},over={};let worst=0;
+  if(FR)for(const ar of [[],['boots','legs']]){setup({w:0,o:1,ar});T=50;const h=mk(()=>vtHero(WINX,WINY,WINS));for(const w of [0,1,2,3,4,5,6,7]){const o=(w+1)%8;setup({w,o,ar});const d=mk(()=>winArms());let n=0;
+    for(let y=Math.round((WINY-6*WINS)*Q);y<WINY*Q;y++)for(let x=374*Q;x<426*Q;x++){const i=(y*cw+x)*4+3;if(h[i]>=200&&d[i]>=60)n++}if(n)over[w+'/'+o+(ar.length?'+':'')]=n;worst=Math.max(worst,n)}}
+  out.data.boots=over;rec('no weapon on the steps covers a boot',FR&&worst<=12,over)}
  /* 3f. only the chest, the head and what hangs from them move with the breath: the hands and the boots stay where they are */
  {setup({race:'human',w:0,o:1});T=50;draw1();const a=px();T=50.7;draw1();const b=px(),head=diff(a,b,380,420,225,265),hands=diff(a,b,350,380,297,314)+diff(a,b,420,450,297,314),feet=diff(a,b,368,432,316,347);
   rec('the hero breathes: the head moves a little, the hands and the boots do not',head>20&&hands===0&&feet===0,{head,hands,feet})}

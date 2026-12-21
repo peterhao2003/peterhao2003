@@ -14913,22 +14913,21 @@ function panel(title,lines){
 const WINX=400,WINY=G-23.5,WINS=2.1;
 /* outlines in the hero's own units: x outward from the middle (the halves are drawn twice, mirrored), y up from the soles; the head's from its middle */
 const VTD={
- cape:'M1.5,-37Q11,-36.8 14,-27.4Q16,-19 14.8,-13.2L9.4,-12.4L1.5,-13Z',
- capeHem:'M14.7,-14.6L9.3,-13.8',
+ cape:'M1.5,-37Q11,-36.8 14,-27.4Q15.2,-19.6 12.8,-14L9.4,-13L1.5,-13Z',
  wingU:'M4,-33.3Q14,-54.3 28,-51.3Q26,-38.3 5,-29.3Z',wingL:'M4,-29.3Q17,-36.3 25,-29.9Q20.6,-20.3 5,-25.3Z',
- shin:'M6.6,-13.4Q5.6,-10 6.7,-7L11.9,-7Q13.5,-10 13.4,-13.4Z',
- boot:'M6.5,-8.8L11.9,-8.8L11.8,-5.4Q13.9,-4.2 13.8,-1.1L6,-1.1Q5.7,-4 6.7,-5.2Z',
- sole:'M5.7,-1.6L14.1,-1.6L14.1,-.4Q14.1,.1 13.5,.1L6.3,.1Q5.7,.1 5.7,-.4Z',
- toe:'M6.9,-3.1Q9.8,-5.6 12.9,-3.2',
- thigh:'M1,-19.6Q6.4,-21.2 11.2,-18.9Q14.6,-17.2 14.4,-13.9Q14,-10.4 10.5,-10.2Q7.4,-10.2 5.8,-12.2Q4.2,-13.8 1,-14.2Z',
- thighHi:'M9.4,-19.4Q12.2,-18.6 13.2,-16.2',
+ shin:'M5.9,-13.4Q5.2,-10 6,-7L10.8,-7Q12.2,-10 12.2,-13.4Z',
+ boot:'M5.8,-8.8L10.8,-8.8L10.7,-5.5Q11.3,-4.4 11.2,-1.1L5,-1.1Q4.8,-4.1 5.9,-5.4Z',
+ sole:'M4.7,-1.6L11.5,-1.6L11.5,-.4Q11.5,.1 10.9,.1L5.3,.1Q4.7,.1 4.7,-.4Z',
+ toe:'M5.9,-3.1Q8.2,-5.2 10.4,-3.2',
+ thigh:'M1,-19.6Q6.2,-21.2 10.8,-18.9Q14,-17.2 13.8,-13.9Q13.4,-10.4 9.9,-10.2Q6.9,-10.2 5.4,-12.2Q4,-13.8 1,-14.2Z',
+ thighHi:'M9.1,-19.4Q11.7,-18.6 12.6,-16.2',
  torso:'M0,-37.9L3.2,-38.1Q8,-37.9 10.3,-35.5Q11,-32.3 9.5,-28.7Q7.7,-24.3 7.2,-18.1L-7.2,-18.1Q-7.7,-24.3 -9.5,-28.7Q-11,-32.3 -10.3,-35.5Q-8,-37.9 -3.2,-38.1Z',
  fold:'M7.4,-34.3Q7.6,-27.9 5.4,-22.3',
  shirt:'M-3,-38.2L0,-33.7L3,-38.2Z',pipe:'M-4.3,-37.9L0,-32.3L4.3,-37.9',
  crest:'M0,-30.9L2.7,-27.5L0,-24.1L-2.7,-27.5Z',
  gorget:'M-5.6,-37.5Q0,-32.7 5.6,-37.5',ridge:'M0,-34.7L0,-21.7',pecs:'M-9.2,-30.9Q-4.6,-25.9 0,-29.1Q4.6,-25.9 9.2,-30.9',lame:'M-7.9,-24.7Q0,-22.9 7.9,-24.7',
  tabard:'M-3.8,-18L3.8,-18L4.3,-10L0,-7.4L-4.3,-10Z',tabHem:'M-4.1,-11.2L0,-8.6L4.1,-11.2',
- flap:'M1,-19.8L6.6,-20.6Q9.9,-20.6 10.2,-19.4Q10.3,-15.2 5.6,-12.3Q3.8,-13.4 1,-13.8Z',flapHem:'M10,-19Q9.9,-15.2 5.6,-12.7',
+ flap:'M1,-19.8L6.4,-20.6Q9.6,-20.6 9.9,-19.4Q10,-15.2 5.4,-12.3Q3.7,-13.4 1,-13.8Z',flapHem:'M9.7,-19Q9.6,-15.2 5.4,-12.7',
  mantle:'M3,-38.9Q8.2,-39.7 12.2,-36.1L10.8,-33.9Q7.2,-36.7 3.4,-36.5Z',
  pad:'M5,-33.9Q4.8,-40.1 10.4,-40.1Q15.8,-39.5 15.6,-32.7Q10.2,-35.3 5,-33.9Z',padRim:'M5.8,-34.7Q10.4,-35.9 15,-33.5',padLine:'M5.8,-37.1Q10.6,-38.9 14.8,-35.9',spike:'M12.8,-39.3L18,-43.3L15.2,-36.9Z',
  hand:'M14,-21.6Q14,-23.8 16.7,-23.8Q19.4,-23.8 19.4,-21.6L19.3,-18.2Q19.2,-16.8 18.1,-17Q17.5,-16.1 16.7,-16.7Q15.8,-16 15.2,-17.1Q14,-17.2 14.1,-18.6Z',
@@ -14963,7 +14962,7 @@ function vtHero(x,y,sc){
  /* behind the hero: a sylph's wings, the cape (its lining shows on both sides of the body), a wolf's or a fish's tail over the seat's edge */
  if(P.sylph)vt2(()=>{const q=1+Math.sin(T*3)*.03;g.scale(q,1);g.lineWidth=1;g.strokeStyle='rgba(60,140,170,.85)';for(const k of ['wingL','wingU']){g.fillStyle='rgba(160,240,255,.55)';g.fill(VTP[k]);g.stroke(VTP[k])}
   g.strokeStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(6,-31);g.quadraticCurveTo(15,-44,25,-46);g.moveTo(6,-26);g.quadraticCurveTo(15,-29,22.6,-26.6);g.stroke()});
- vt2(()=>{vtF('cape',cape);vtL('capeHem',hem,1.1)});
+ vt2(()=>vtF('cape',cape));
  if(P.wolf){g.save();g.translate(12.6,-14);g.rotate(sw*.05);g.fillStyle='#7a7e90';g.beginPath();g.moveTo(-1.6,-2.6);g.quadraticCurveTo(6.4,-4.6,8.6,1.6);g.quadraticCurveTo(10.2,7.4,6.4,11.4);g.quadraticCurveTo(5.4,7,2.8,4.6);g.quadraticCurveTo(.6,3,-1.6,2.4);g.closePath();g.fill();g.stroke();
   g.fillStyle='#c8ccd8';g.beginPath();g.moveTo(6.4,11.4);g.quadraticCurveTo(9.4,8.4,9.1,5);g.quadraticCurveTo(7.4,6.6,5.4,6.4);g.quadraticCurveTo(6.3,8.6,6.4,11.4);g.fill();g.restore()}
  if(P.fish){g.save();g.translate(12.8,-14.4);g.rotate(sw*.05);g.fillStyle=fiCol.sk;g.beginPath();g.moveTo(-1,-2.4);g.quadraticCurveTo(4,-3,6.2,2.4);g.lineTo(3.6,4);g.quadraticCurveTo(2,1.6,-1,1.8);g.closePath();g.fill();g.stroke();fiFan(4.9,2.6,.5,2.1,[9,6.4,4.8,6.4,9],.04,1,0,1.1);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
@@ -14973,10 +14972,10 @@ function vtHero(x,y,sc){
  vt2(()=>{vtF('shin',aLg?stl:lc);
   vtF('boot',aBt?lg(0,-9,0,-1,'#eef2f8','#98a0b2'):(vp?lg(0,-9,0,-1,'#3c1c24','#22101a'):lg(0,-9,0,-1,'#7a5230','#4e3018')));g.fillStyle='#1c120c';g.fill(VTP.sole);
   vtL('toe',aBt?'rgba(30,36,50,.45)':'rgba(255,255,255,.25)',1);
-  g.fillStyle=aBt?GD:(vp?'#5a1a26':'#9a6c3c');rr(5.7,-10.3,7.2,2.6,1.1);g.fill();g.stroke();
+  g.fillStyle=aBt?GD:(vp?'#5a1a26':'#9a6c3c');rr(5,-10.3,6.7,2.6,1.1);g.fill();g.stroke();
   vtF('thigh',aLg?stl:lg(1,0,13,0,mix(lc,'#000000',.25),lc));
   vtL('thighHi',aLg?'rgba(255,255,255,.75)':lh,1.1);
-  g.fillStyle=aLg?'#eef2f8':lh;circ(10.8,-14.1,aLg?3.3:2.8);g.fill();g.stroke();if(aLg){g.fillStyle=GD;circ(10.8,-14.1,1.25);g.fill()}});
+  g.fillStyle=aLg?'#eef2f8':lh;circ(10.1,-14.1,aLg?3.3:2.8);g.fill();g.stroke();if(aLg){g.fillStyle=GD;circ(10.1,-14.1,1.25);g.fill()}});
  /* the body, breathing a little */
  g.save();g.translate(0,br*.5);
  vtF('torso',aCh?stlT:(vp?lg(-10,0,10,0,'#6a1026','#b0203f','#6a1026'):lg(-10,0,10,0,'#2548a8','#4f80f4','#2548a8')));
