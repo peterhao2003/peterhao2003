@@ -39,7 +39,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 1b. in real frames: the bolt ends on the spike where the main draw drew it (P.srTp). At rest that is where the two-handed hold puts it (srRestTip), facing either way;
     guarding (the axe held another way) it is elsewhere, and the bolt follows. Each point is checked to lie on the drawn axe (pixels round it) */
  own('1b',()=>{isle();hero(7);let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
-  let tp=null;const C0=srCatch;srCatch=function(z){tp=P.srTp?P.srTp.slice():null;return C0.apply(this,arguments)};
+  let tp=null;const C0=srRodHit;srRodHit=function(z){tp=P.srTp?P.srTp.slice():null;return C0.apply(this,arguments)};
   const on=t=>{if(!t)return 0;const c=document.createElement('canvas');c.width=260;c.height=260;const x=c.getContext('2d'),g0=g;g=x;
     try{x.setTransform(1,0,0,1,130-P.x,190-P.y);PSMD=1;drawP()}finally{PSMD=0;g=g0}
     const d=x.getImageData(Math.round(t[0]-P.x+130)-3,Math.round(t[1]-P.y+190)-3,7,7).data;let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n};
@@ -49,7 +49,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
    K.f=1;fr(40);r.guard=P.srTp&&P.srTp.slice();r.onGuard=on(r.guard);
    bolts=[];zones.push({bolt:1,x:P.x+150,r:44,t:.02,m:1.05,d:1});let n=0;while(!tp&&n++<30)fr(1);K.f=0;
    const bs=bolts.filter(b=>b.ft);r.tp=tp;r.end=bs.length?[bs[bs.length-1].x,bs[bs.length-1].y]:null;r.chg=P.srChg}
-  finally{srCatch=C0;keys()}
+  finally{srRodHit=C0;keys()}
   r.dRest=dist(r.rest,r.sp);r.dRestL=dist(r.restL,r.spL);r.dGuard=dist(r.guard,r.rest);r.dEnd=dist(r.end,r.tp);r.dTp=dist(r.tp,r.guard);S.tip=r;
   rec('1b. in real frames the bolt ends on the spike as drawn: at rest where the two-handed hold puts it (facing either way), guarding somewhere else, and on the axe each time',
    r.dRest<4&&r.dRestL<4&&r.onRest>=4&&r.onRestL>=4&&r.dGuard>20&&r.onGuard>=4&&r.dEnd<1&&r.dTp<4&&r.chg>0,r)});
@@ -64,7 +64,11 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   const r={hurt:h0-P.hp,chg:P.srChg,foe:99999-z0.hp,plain:bolts.filter(b=>!b.ft&&b.y===G).length};
   rec('5. with another weapon in hand (Storm\'s Rage on the back) the bolt strikes its mark as before: the hero and a foe there hurt, no charge',r.hurt>0&&r.chg===0&&r.foe===22&&r.plain===1,r)});
  own('6',()=>{isle();hero(7);D.q=.15;let n=0;while(!(P.srX&&P.srX.s==='floor')&&n++<400)tk(1);P.x=WW/2;P.hurt=0;const h0=P.hp;strike(P.x);
-  const r={away:!!P.srX,hurt:h0-P.hp,chg:P.srChg};rec('6. with the axe thrown the bolt strikes as before (the hero hurt in its mark), no charge',r.away&&r.hurt>0&&r.chg===0,r)});
+  const r={away:!!P.srX,hurt:h0-P.hp,chg:P.srChg};
+  /* called back (Q again) it flies home and is caught in hand (srCatch, the throw's own, which srRodHit must not replace); then a bolt comes to it */
+  P.hurt=0;D.q=.15;n=0;while(P.srX&&n++<400)tk(1);r.home=!P.srX;r.n=n;tk(30);P.hurt=0;const h1=P.hp;strike(P.x);r.hurt2=h1-P.hp;r.chg2=P.srChg;
+  rec('6. with the axe thrown the bolt strikes as before (the hero hurt in its mark), no charge; called back and caught, the next bolt comes to it again',
+   r.away&&r.hurt>0&&r.chg===0&&r.home&&r.hurt2===0&&r.chg2>0,r)});
 
  /* 7-9: the boost. Each hit on a fresh dummy (no crit, nothing else that scales it), charged and not: the health it takes */
  const hit=(w,charged,act,o)=>{isle('meadow');hero(w,o);const z=dummy(WW/2+40);if(charged)P.srChg=SRC.t;const hp0=z.hp;act(z);let n=0;while(z.hp===hp0&&n++<240){if(charged)P.srChg=SRC.t;tk(1)}
@@ -72,6 +76,18 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const pair=(w,act,o)=>{const a=hit(w,false,act,o),b=hit(w,true,act,o);return{plain:a,charged:b,k:a?+(b/a).toFixed(4):null}};
  own('7',()=>{const R={light:pair(7,()=>{D.e=.15}),heavy:pair(7,()=>{D.r=.15}),bolt:pair(7,()=>{D.g=.15}),throw:pair(7,()=>{D.q=.15})};S.boost=R;
   rec('7. charged, every Storm\'s Rage hit does 35% more: a light swing, a heavy swing, Thunderbolt and the throw',Object.values(R).every(r=>r.plain>0&&Math.abs(r.k-(1+SRC.b))<.005),R)});
+ /* 7b. whole moves, each part on its own: the damage a dummy takes from each part (tagged by the function that dealt it), plain and charged */
+ own('7b',()=>{const H0=hurtFoe,PARTS={srDiveBolt:'smash bolt',plungeCut:'smash cut',plungeLand:'smash landing',srBoltFire:'bolts',srSmash:'the smash',srCrackStrike:'cracks',srPwHit:'ground waves'},F0={};let TAG='',Z=null,dmg={};
+  hurtFoe=function(o,a,k){const h=o.hp,r=H0.apply(this,arguments);if(o===Z){const t=TAG||k;dmg[t]=+((dmg[t]||0)+(h-o.hp)).toFixed(4)}return r};
+  for(const f in PARTS){F0[f]=window[f];window[f]=function(){const t0=TAG;TAG=PARTS[f];try{return F0[f].apply(this,arguments)}finally{TAG=t0}}}
+  const whole=(charged,dx,setup,act,ticks,each)=>{isle('meadow');hero(7);Z=dummy(WW/2+dx);dmg={};if(setup)setup();const x0=Z.x;act();
+    for(let i=0;i<ticks;i++){if(charged)P.srChg=SRC.t;if(each)each(i);Z.x=x0;tk(1)}return dmg};
+  const both=(...a)=>{const p=whole(false,...a),c=whole(true,...a),r={};for(const t of new Set([...Object.keys(p),...Object.keys(c)]))r[t]={plain:p[t]||0,charged:c[t]||0,k:p[t]?+((c[t]||0)/p[t]).toFixed(4):null};return r};
+  let R;try{R={airSmash:both(20,()=>{P.y=G-140;P.on=false;P.vy=0},()=>{D.r=.15},180),thunderfall:both(60,null,()=>{D.g=.15},420,i=>{K.g=i<200?1:0})}}
+  finally{hurtFoe=H0;for(const f in F0)window[f]=F0[f]}
+  S.boost2=R;const ok=(m,need)=>need.every(t=>m[t]&&m[t].plain>0)&&Object.values(m).every(v=>v.plain>0&&Math.abs(v.k-(1+SRC.b))<.005);
+  rec('7b. whole moves, part by part, do 35% more: the Air Smash (its bolt and its landing) and Thunderfall (its bolts, the smash, its two ground waves and the cracks)',
+   ok(R.airSmash,['smash bolt','smash landing'])&&ok(R.thunderfall,['bolts','the smash','cracks','ground waves']),R)});
  own('8',()=>{const fists=(()=>{const f=c=>{isle('meadow');hero(7);D.q=.15;let n=0;while(!(P.srX&&P.srX.s==='floor')&&n++<400)tk(1);P.x=WW/2;P.f=1;const z=dummy(WW/2+30);if(c)P.srChg=SRC.t;
      const hp0=z.hp;D.e=.15;n=0;while(z.hp===hp0&&n++<240){if(c)P.srChg=SRC.t;tk(1)}return{d:+(hp0-z.hp).toFixed(4),fst:!!P.fst}};const a=f(0),b=f(1);return{plain:a.d,charged:b.d,fst:a.fst&&b.fst}})();
   const sword=pair(0,()=>{D.e=.15}),X=(()=>{const f=c=>{isle();hero(0);const z=dummy(WW/2+200);if(c)P.srChg=SRC.t;strike(WW/2+200);return 99999-z.hp};return{plain:f(0),charged:f(1)}})();
