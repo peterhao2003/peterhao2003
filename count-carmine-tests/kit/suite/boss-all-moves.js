@@ -33,23 +33,23 @@ try{window.__noCamp=1;const DT=1/120,N=8;
   return{n:ALL.filter(m=>u.has(m)).length,ng:GRD.filter(m=>u.has(m)).length,miss:ALL.filter(m=>!u.has(m)),picks:cur.length,
    thr:cur.filter(q=>q[1]==='thrust').length,ans:ansN}};
  const set=(style,FT)=>{const fs=[];for(let i=0;i<N;i++)fs.push(fight(style,FT));return fs};
- const M=set('mixed',90),Gd=set('ground',90),J=set('jumpy',150);
+ const M=set('mixed',160),Gd=set('ground',160),J=set('jumpy',260);
  const per=fs=>fs.map(f=>f.n),missed=fs=>{const c={};for(const f of fs)for(const m of f.miss)c[m]=(c[m]|0)+1;return c};
- out.data.count={mixed90:per(M),ground90:Gd.map(f=>f.ng),jumpy150:per(J),missedMixed:missed(M),missedJumpy:missed(J)};
+ out.data.count={mixed160:per(M),ground160:Gd.map(f=>f.ng),jumpy260:per(J),missedMixed:missed(M),missedJumpy:missed(J)};
  const most=(fs,f)=>fs.filter(f).length>=6;
- rec('the Count, hero who jumps now and then, fights of 90 s: he shows at least 21 of his '+ALL.length+' moves in at least 6 of 8 fights ('+per(M).join(', ')+')',most(M,f=>f.n>=21),out.data.count);
- rec('the Count, hero who never jumps, fights of 90 s: he shows at least 22 of the '+GRD.length+' moves he has for him in at least 6 of 8 fights ('+Gd.map(f=>f.ng).join(', ')+')',most(Gd,f=>f.ng>=22),out.data.count);
- rec('the Count, hero who jumps nearly all the time, fights of 150 s: he shows at least 21 of his '+ALL.length+' moves in at least 6 of 8 fights ('+per(J).join(', ')+')',most(J,f=>f.n>=21),out.data.count);
+ rec('the Count, hero who jumps now and then, fights of 160 s: he shows at least 21 of his '+ALL.length+' moves in at least 6 of 8 fights ('+per(M).join(', ')+')',most(M,f=>f.n>=21),out.data.count);
+ rec('the Count, hero who never jumps, fights of 160 s: he shows at least 22 of the '+GRD.length+' moves he has for him in at least 6 of 8 fights ('+Gd.map(f=>f.ng).join(', ')+')',most(Gd,f=>f.ng>=22),out.data.count);
+ rec('the Count, hero who jumps nearly all the time, fights of 260 s: he shows at least 21 of his '+ALL.length+' moves in at least 6 of 8 fights ('+per(J).join(', ')+')',most(J,f=>f.n>=21),out.data.count);
  {const sh=fs=>fs.reduce((a,f)=>a+f.thr,0)/Math.max(1,fs.reduce((a,f)=>a+f.picks,0));const g=sh(Gd),m=sh(M);out.data.thrust={ground:+g.toFixed(3),mixed:+m.toFixed(3)};
   rec('his thrust (the parry) stays as common as before: at least 10% of his moves against a hero on the ground ('+(100*g).toFixed(1)+'%), 3% against one who jumps now and then ('+(100*m).toFixed(1)+'%)',g>=.1&&m>=.03,out.data.thrust)}
  {const a=J.reduce((s,f)=>s+f.ans,0)/Math.max(1,J.reduce((s,f)=>s+f.picks,0));out.data.answers=+a.toFixed(3);
-  rec('he still answers a hero who keeps jumping: at least half his moves are answers aimed at the air ('+(100*a).toFixed(0)+'%; before about 93%)',a>=.5,{answers:a})}
+  rec('he still answers a hero who keeps jumping: at least 38% of his moves are answers aimed at the air ('+(100*a).toFixed(0)+'%; before the wait about 93%, with it about 50%: an answer no longer follows an answer at once)',a>=.38,{answers:a})}
  rec('the Count\'s fights stayed in play',lostAll===0,{lost:lostAll});
  window.bossStart=BS;
  /* ===== the mini bosses, against a hero who hops three times a second ===== */
  {const ground=x=>{P.x=x;P.y=G;P.on=true;P.vy=0;P.jc=0;P.ivx=0};
   const miniIsle=s=>{fresh();keys();DIFF=0;SAVE.dsel=0;setupStage(s,routeOpts(s)[0]);cut=null;zones=[];eshots=[];P.bo={};stats();P.hp=P.mh;P.st=P.ms;P.stun=0;P.hurt=0;P.tgh=0;ground(400);P.f=1;const m=enemies.find(e=>e.mini);m.s='idle';m.tm=99;m.ng=0;return m};
-  let cm=null,ft=0;const FT=45;
+  let cm=null,ft=0;const FT=100;
   for(const k in MV){const g0=MV[k].go;MV[k].go=function(o){if(cm&&o===cm.m){cm.c[k]=1;if(k==='ripcut')cm.c.riposte=1}return g0.apply(this,arguments)}}
   const sim=s=>{const m=miniIsle(s);m.tm=1.2;cm={m,c:{}};ft=0;let pl='close',pt=0,tx=P.x,jt=0,lost=0;P.mul*=.1;
    while(ft<FT){P.hp=P.mh;P.st=P.ms;pt-=DT;
@@ -70,7 +70,7 @@ try{window.__noCamp=1;const DT=1/120,N=8;
   /* the slow Golem gets few turns in 45 s, so a move may fall short in a run: over 17 runs at most one did and none came in fewer than 4 fights;
      before, 3 to 8 fell short in every run, 1 to 3 in fewer than 3 fights (the Champion's floor nearly always) */
   const lo=Math.min(...Object.values(res).map(b=>Math.min(...Object.values(b))));
-  rec('the six mini bosses against a hero who hops three times a second (fights of 45 s): of their '+nm+' moves at most two are used in fewer than 5 of 8 fights, none in fewer than 3',weak.length<=2&&lo>=3&&!lostN,{weak,lo,lostN,fightsWithMove:res});
+  rec('the six mini bosses against a hero who hops three times a second (fights of 100 s): of their '+nm+' moves at most two are used in fewer than 5 of 8 fights, none in fewer than 3',weak.length<=2&&lo>=3&&!lostN,{weak,lo,lostN,fightsWithMove:res});
   cm=null;out.data.minis=res}
  rec('no error',!(window.__errs||[]).length,(window.__errs||[]).slice(0,3));
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();

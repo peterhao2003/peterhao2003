@@ -44,10 +44,12 @@ try{
   const done=Math.max(...all.map(k=>cur.f[k]===undefined?999:cur.f[k]));
   return{t:m.t,c:cur.c,p:cur.p,miss,lost,ph,done}};
  const sum={};
- /* the sets that must pass: eight fights of 45 s and six of 60 s with each hero, three of 120 s with the mixed one. A hero who never stops attacking
+ /* (the two sets of 45 s are 75 s since the wait between attacks, 2026-12-22: on Easy a mini boss waits 4 s, so he gets about 9 turns in 45 s where he had 13 to 22,
+    too few for 8 or 9 moves of which some need the hero far away: the 45 s set with the melee hero failed in 3 of 5 runs)
+    the sets that must pass: eight fights of 75 s and six of 60 s with each hero, three of 120 s with the mixed one. A hero who never stops attacking
     kills the Warlord in about 30 s on Easy and the Golem, Necromancer and Duelist in about 40 s, so a real fight is longer than 45 s.
     Sets of 30 s are only reported (req 0) */
- for(const [ft0,fn0,pr,req] of (window.__SETS||[[45,8,'mixed',1],[45,8,'melee',1],[60,6,'mixed',1],[60,6,'melee',1],[120,3,'mixed',1],[30,8,'mixed',0],[30,8,'melee',0]])){FT=ft0;FN=fn0;PR=pr==='melee'?.9:.4;
+ for(const [ft0,fn0,pr,req] of (window.__SETS||[[75,8,'mixed',1],[75,8,'melee',1],[60,6,'mixed',1],[60,6,'melee',1],[120,3,'mixed',1],[30,8,'mixed',0],[30,8,'melee',0]])){FT=ft0;FN=fn0;PR=pr==='melee'?.9:.4;
  for(const s of [4,8,12,15,18,21]){const fs=[];for(let i=0;i<FN;i++)fs.push(sim(s));const t=fs[0].t,all=MB[t].mv.map(x=>x[0]);
   const tot={},pk={};for(const k of all.concat(['shatter','lunge','ripcut'])){tot[k]=fs.reduce((a,f)=>a+(f.c[k]||0),0);pk[k]=fs.reduce((a,f)=>a+(f.p[k]||0),0)}
   const minc={};for(const k of all)minc[k]=Math.min(...fs.map(f=>f.c[k]||0));

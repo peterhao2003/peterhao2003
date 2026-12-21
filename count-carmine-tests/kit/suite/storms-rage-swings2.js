@@ -58,5 +58,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('9. as the blow lands the spike is ahead of the hero and inside what the blow hits (30 to reach + 20 ahead, within 55 of the chest), for the heavy attacks low (40 at most over the floor), where the bolt strikes',!b.length,AT);
  b=ATK.map(a=>a[0]).filter(n=>{const p=R[n].F,q=L[n].F;return !(p.length===q.length&&p.every((a,i)=>!a.tip===!q[i].tip&&(!a.tip||ds(a.tip,q[i].tip)<.6)))});
  rec('10. facing left every swing is the mirror of facing right (the spike within 0.6 px, every frame)',!b.length,b);
- rec('11. the swings in the air are as they were (their rows unchanged)',JSON.stringify(SWGA[7])==='{"L":[{"t":"spin","s2":1,"a0":0.3,"a1":-0.08,"a2":-0.6,"lg":3,"w":"coil","b":"out","e":"eL"},{"t":"arc","s2":1,"a0":-2.7,"a1":1.3,"a2":0.7,"lg":4,"w":"dn","b":"sA","e":"eA"},{"t":"arc","s2":1,"a0":1.1,"a1":-2.2,"a2":-2,"lg":4,"w":"la","b":"sU","e":"eU"}],"H":[{"t":"spin","s2":1,"hv":1,"a0":0.42,"a1":-0.1,"a2":-0.75,"lg":5,"w":"coil","b":"out","e":"eL"}]}',JSON.stringify(SWGA[7]));
+ /* 11 was: the rows in the air unchanged (their text compared). They were changed on purpose in the next step (each a motion of its own too), and
+    storms-rage-swings3.js checks them; here only that they are still rows of their own, not the ground's */
+ rec('11. the swings in the air are rows of their own (storms-rage-swings3.js checks them)',SWGA[7]!==SWG[7]&&![...SWGA[7].L,...SWGA[7].H].some(v=>SWG[7].L.includes(v)||SWG[7].H.includes(v)),0);
 }catch(e){out.steps.push({name:'ran to the end',ok:false,info:String(e&&e.stack||e).slice(0,600)})}finish()})();
