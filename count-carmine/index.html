@@ -1186,9 +1186,11 @@ const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
    shoulder), SRH.aa: the way the near arm points from its shoulder (its hand low on the chest), SRH.two: how far up the haft the far hand holds it.
    Only plain rest is held so (standing, walking, in the air): attacks, skills, a block, scenes, the camp and swimming keep their own poses */
 const SRH={ang:-1.92,aa:.6,two:14},SRBT=.18,
- SRLO={ang:.02,off:-6,aa:1.2,lean:.06}   /* its low hold while it guards (the owner: "make you hold the axe much lower"): the axe's angle (0 ahead, PI/2
+ SRLO={ang:-.16,off:-6,aa:1.2,lean:0}   /* its low hold while it guards (the owner: "make you hold the axe much lower"): the axe's angle (0 ahead, PI/2
    straight down; at rest SRH.ang points it up past the helmet), how far the grip slides along it, the arm's angle from the shoulder (the hand down
-   by the hip; the axe then lies almost level, its blade's lowest corner about 2 px over the floor), and a little lean. Eased in and out by P.srBk */;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
+   by the hip) and the body's lean, which takes the place of the walk's forward lean (that one tipped the blade into the floor). The axe then lies
+   low, its head tipped a little up, its spike about 55 px lower than at rest and its blade about 8 px over the floor standing, 4 px at the bottom
+   of a stride (storms-rage-block.js check 15 measures it in real frames). Eased in and out by P.srBk */;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
 /* its angle at rest, with a smaller sway than a one-hand weapon's so both hands stay on the haft */
 function srRestAng(mv,ph,air,vy){return SRH.ang+(mv?Math.sin(ph)*.05:(air?(-.5+vy*.45)*.2:Math.sin(T*2.2)*.03))}
 function carried(){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&forged(w)&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}
@@ -7354,7 +7356,7 @@ function drawP(){
  else if(k0==='skyshot'){ang=.95;off=P.e<.16?15*(P.e/.16):15*(1-clamp((P.e-.16)/.06,0,1));lean-=.12;st=.6}
  if(w===6&&!FG){const z=trPoseK(k0,sp);trTw=sp&&sp.tw||0;if(z){ang=z.ang;off=z.off;lean+=z.lean||0;if(z.st!==undefined)st=z.st}}   /* the trident's skill, Air Smash and throw poses */
  if(P.w===7&&!FG&&!pz&&!camp){const z=srPoseK(k0,sp);if(z){ang=z.ang;off=z.off;lean+=z.lean}}   /* Storm's Rage: the throw's wind-up and follow-through */
- const srLo=w===7&&P.srBk>0&&!sp&&!k0&&!FG&&!pz&&!camp?ease(P.srBk):0;if(srLo){ang=lerp(ang,SRLO.ang,srLo);off=lerp(off,SRLO.off,srLo);lean+=SRLO.lean*srLo}   /* Storm's Rage's guard: the axe
+ const srLo=w===7&&P.srBk>0&&!sp&&!k0&&!FG&&!pz&&!camp?ease(P.srBk):0;if(srLo){ang=lerp(ang,SRLO.ang,srLo);off=lerp(off,SRLO.off,srLo);lean=lerp(lean,SRLO.lean,srLo)}   /* Storm's Rage's guard: the axe
    down to its low hold as the guard goes up, and back up as it goes down (P.srBk). Its own ease: psm leaves an angle turned by a move unblended */
  if(w===3){const z=bqPose(sp,aim,!!(k0||FG||camp||pz));if(z){ang=z.ang;off=z.off;lean+=z.lean;dx=z.dx;dy=z.dy;st=z.st}}   /* the bow's draw, shots and taking-up */
   /* at the forge: a carving knife, tongs at the furnace, the hammer at the anvil, the weapon itself on the whetstone, a block of wax on the bowstring */
