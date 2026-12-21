@@ -11,7 +11,7 @@ Still open:
 - The help sentences below go into the How to play text (`#helptx`, a section "The ocean quest"), and the sentence "The trident takes 14 iron and 8 wood" and `WP[6].info` must stop speaking of forging.
 - A player on Easy or Normal cannot get a Trident at all once the quest is live (the quest is offered on Hard and God only). The owner's call.
 - The joining scene plays after the reward is given, because `ocean-hydra-scene.js` wants the level cleared when the defeat scene ends. A player who skips the defeat scene gets no joining scene.
-- The bosses have no beaten look of their own: the `oqv` block holds back their fade in the picture (`OQVHOLD`).
+- The bosses have no beaten look of their own: the `oqv` block holds back their fade in the picture (`OQVHOLD`). Since the remains (`oqvRmTake`, `ocean-remains.js`) that held picture is what crumbles away after the win, so the hack is no longer seen as a boss that stays for ever; a drawn beaten state would still be cleaner.
 - The skills keep their land poses in the water, and the dive scenes use the land poses.
 
 ## Help sentences from the builders

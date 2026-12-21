@@ -2130,8 +2130,8 @@ const RM={t:3.6,g:2.5,still:.17,go:.66};   /* seconds of dying with a body; grai
    seconds. Null when nothing was painted or draw() threw (scErr keeps the error): the caller keeps the old ending. rmTake gives them to the Count,
    a mini boss's go to rms (rmTake's own steps, for any body). big: a wider and deeper picture, for a mini boss (the golem's rocks roll up to 320 px
    from it, and one standing on end reaches 77 px into the floor, as the scene draws it) */
-function rmMake(c,draw,sec,big){
- const q=Math.max(1,S),hw=big?420:240,x0=Math.round(c.x-hw),y0=Math.round(Math.min(c.top,c.y-c.h)-170),w=hw*2,h=Math.round(c.y+(big?110:24))-y0;
+function rmMake(c,draw,sec,big,bx){   /* bx: the picture's box in the world [x,y,w,h], in place of the one around c (a sea boss, oqvRmTake) */
+ const q=Math.max(1,S),hw=big?420:240,x0=bx?bx[0]:Math.round(c.x-hw),y0=bx?bx[1]:Math.round(Math.min(c.top,c.y-c.h)-170),w=bx?bx[2]:hw*2,h=bx?bx[3]:Math.round(c.y+(big?110:24))-y0;
  const cv=document.createElement('canvas');cv.width=Math.ceil(w*q);cv.height=Math.ceil(h*q);const x=cv.getContext('2d');
  const o0=g;g=x;let ok=1;try{x.setTransform(q,0,0,q,-x0*q,-y0*q);draw()}catch(e){scErr=String(e&&e.stack||e);ok=0}finally{g=o0;x.setTransform(1,0,0,1,0,0)}
  const cs=Math.max(2,Math.round(RM.g*q)),W2=cv.width,H2=cv.height,d=x.getImageData(0,0,W2,H2).data,gr=[];let top=1e9,bot=-1e9;
@@ -2158,8 +2158,8 @@ function rmStep(r,dt){const x=r.cv.getContext('2d'),q=r.q;r.t+=dt;
  for(const a of r.ash){a.m+=dt;a.vy-=12*dt;a.vx+=Math.sin(a.m*4+a.y*.07)*10*dt;a.x+=a.vx*dt;a.y+=a.vy*dt}
  r.ash=r.ash.filter(a=>a.m<a.l);r.hot=r.hot.filter(h=>r.t-h.t<.22)}
 function rmDraw(r){const e=RM.g*.6;g.save();g.drawImage(r.cv,r.x,r.y,r.w,r.h);
- g.globalCompositeOperation='lighter';g.fillStyle='#ff5a3c';for(const h of r.hot){g.globalAlpha=.6*(1-(r.t-h.t)/.22);g.fillRect(h.x-e,h.y-e,e*2,e*2)}   /* the edge glows where it crumbles */
- g.fillStyle='#ff3b5c';for(const a of r.ash)if(a.e){g.globalAlpha=1-a.m/a.l;g.fillRect(a.x-a.s/2,a.y-a.s/2,a.s,a.s)}
+ g.globalCompositeOperation='lighter';g.fillStyle=r.sea?'#7fc4dc':'#ff5a3c';for(const h of r.hot){g.globalAlpha=.6*(1-(r.t-h.t)/.22);g.fillRect(h.x-e,h.y-e,e*2,e*2)}   /* the edge glows where it crumbles */
+ g.fillStyle=r.sea?'#9fdcf0':'#ff3b5c';for(const a of r.ash)if(a.e){g.globalAlpha=1-a.m/a.l;g.fillRect(a.x-a.s/2,a.y-a.s/2,a.s,a.s)}
  g.globalCompositeOperation='source-over';for(const a of r.ash)if(!a.e){g.globalAlpha=.85*(1-a.m/a.l);g.fillStyle=a.c;g.fillRect(a.x-a.s/2,a.y-a.s/2,a.s,a.s)}
  g.restore()}
 /* the hero's finishing move (from kill() for a mini boss, from check() for the Count). True: a scene took over */
@@ -11685,7 +11685,8 @@ function oqPilCv(){if(oqPilC&&oqPilC.s===S&&oqPilC.gc===groundCv)return oqPilC.c
   g.strokeStyle='#2a8a66';g.lineWidth=2.4;g.lineCap='round';for(const q of [[16,h-12,-6,-40],[46,h-12,7,-58],[30,120,-9,-26]]){g.beginPath();g.moveTo(q[0],q[1]);g.quadraticCurveTo(q[0]+q[2]*2,q[1]+q[3]*.5,q[0]+q[2],q[1]+q[3]);g.stroke()}});
  oqPilC={s:S,gc:groundCv,c:p[0]};return p[0]}
 function oqPilDraw(p){if(p.x>cam-60&&p.x<cam+W+60)blit(oqPilCv(),p.x-32,20)}
-function oqBoth(k){const b=gs.oqB;if(b&&(!b.gone||b.oqvStay)&&b.def.draw){g.save();try{oqvBDraw(b,k)}catch(e){oqErr=String(e&&e.stack||e)}g.restore();g.globalAlpha=1}}
+function oqBoth(k){const b=gs.oqB;if(b&&b.oqvRm!==undefined){if(b.oqvRm&&b.oqvRm[k])rmDraw(b.oqvRm[k]);return}   /* its remains (oqvRmTake), then nothing */
+ if(b&&(!b.gone||b.oqvStay)&&b.def.draw){g.save();try{oqvBDraw(b,k)}catch(e){oqErr=String(e&&e.stack||e)}g.restore();g.globalAlpha=1}}
 /* behind the foes and the hero (in place of wtBack): shafts of light, the boss's back layer, the pillars */
 function oqBack(){
  g.fillStyle='rgba(190,235,255,.06)';for(let i=0;i<5;i++){const x=cam*.5+i*230+Math.sin(T*.4+i*1.7)*22-80,w=46+hsh(i,5)*50;g.beginPath();g.moveTo(x,-10);g.lineTo(x+w,-10);g.lineTo(x+w-120,G+4);g.lineTo(x-150,G+4);g.closePath();g.fill()}
@@ -12777,9 +12778,28 @@ const oqvFail0=oqFail;oqFail=function(){const was=oqIn()&&!cleared;oqvFail0();
    test, which wants the level cleared the moment the defeat scene is over, holds); the banner of the reward ("The three parts join...") is on
    screen while the scene shows it. The same scene for a player who already owns the trident. A player who skipped the defeat scene with Enter
    gets no second scene (b.oqvFull is set only by a scene that ran to its end) ----- */
+/* A beaten sea boss crumbles as the Count and the mini bosses do (the owner: "do that for all boss and mini bosses"). At its win, after a defeat
+   scene (b.oqvStay), each of its two layers is painted as oqvBDraw holds it and cut into grains (rmMake): b.oqvRm={bk,fr}, drawn by oqBoth in place
+   of the boss and crumbled by oqGoal; 0 once nothing is left. The picture's box is found first with a small rough painting of the whole level
+   (oqvRmBox), so the picture is only as large as the boss lies. Under water the crumbling edge is pale (r.sea) and bubbles rise from it. On level 1
+   and 2 it is over before the dive (OQ_NEXT); the Hydra's waits through the joining scene, which holds oqGoal still. Without scenes none of this
+   happens: the boss is gone at once, as before. DRAWING ONLY: nothing reads b.oqvRm but oqBoth and these three */
+function oqvRmBox(b,k){const z=.25,c=document.createElement('canvas'),m=20;c.width=Math.ceil((WW+2*m)*z);c.height=Math.ceil((G+130+m)*z);const x=c.getContext('2d'),o0=g;g=x;
+ try{x.setTransform(z,0,0,z,m*z,m*z);oqvBDraw(b,k)}finally{g=o0}
+ const d=x.getImageData(0,0,c.width,c.height).data,n=c.width;let x0=1e9,x1=-1,y0=1e9,y1=-1;
+ for(let i=3,j=0;i<d.length;i+=4,j++)if(d[i]){const xx=j%n,yy=(j-xx)/n;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
+ return x1<0?null:[Math.floor(x0/z)-m-10,Math.floor(y0/z)-m-10,Math.ceil((x1-x0+1)/z)+20,Math.ceil((y1-y0+1)/z)+20]}
+function oqvRmTake(b){const sec=Math.min(b.oqvFull?RM.t:2.4,b.L<3?OQ_NEXT-.4:RM.t),r={},c0=cam;let n=0;cam=Math.max(0,WW-W);   /* the camera at the far end: the Hydra paints its body only when it is on screen */
+ try{for(const k of ['bk','fr']){const bx=oqvRmBox(b,k);r[k]=bx?rmMake(null,()=>oqvBDraw(b,k),sec,0,bx):null;if(r[k]){r[k].sea=1;n++}}}catch(e){oqErr=String(e&&e.stack||e);n=0}finally{cam=c0}
+ if(n)b.oqvRm=r}
+function oqvRmStep(dt){const b=gs.oqB,r=b&&b.oqvRm;if(!r)return;
+ for(const k of ['bk','fr']){const q=r[k];if(!q)continue;rmStep(q,dt);if(q.hot.length&&rnd()<dt*16){const h=q.hot[(rnd()*q.hot.length)|0];wtBubble(h.x,h.y,1,10)}if(q.t>=q.d&&!q.ash.length)r[k]=null}
+ if(!r.bk&&!r.fr)b.oqvRm=0}
+const oqvGoal0=oqGoal;oqGoal=function(dt){oqvGoal0(dt);try{oqvRmStep(dt)}catch(e){oqErr=String(e&&e.stack||e)}};
 const oqvWin0=oqWin;oqWin=function(key){const b=gs.oqB,go=!!b&&b.key===key&&key==='hydra'&&b.oqvFull===1&&!cleared&&oqIn()&&!noScene(),
   src=go?[0,1,2].map(p=>{const d=(gs.oqDr||[]).find(q=>q.p===p);return d?{x:d.x,y:d.y}:{x:P.x,y:P.y-34}}):null;
  oqvWin0(key);
+ if(b&&b.key===key&&b.oqvStay===1&&b.oqvRm===undefined&&cleared&&gs.oqB===b)oqvRmTake(b);
  if(go&&cleared)try{scPlay(oqvJoin(b,src))}catch(e){oqErr=String(e&&e.stack||e)}};
 function oqvJoin(b,src){const mx=clamp(P.x,cam+150,cam+W-150),my=clamp(P.y-150,96,G-170),q=src.map(o=>({x:o.x,y:o.y,a:-.5})),st={sc:1.3,gl:0,jn:0,A:0,mx,my},
   ringAt=(p,u)=>{const a=p*TAU/3+u*3.4;return{x:mx+Math.cos(a)*46,y:my+Math.sin(a)*30}},line=()=>{for(let p=0;p<3;p++){q[p].x=st.mx+Math.cos(st.A)*(p-1)*30*st.sc;q[p].y=st.my+Math.sin(st.A)*(p-1)*30*st.sc;q[p].a=st.A}};
