@@ -2358,6 +2358,12 @@ function jnPart(cv,x,y,v){const a=Math.max(x,v[0]),b=Math.max(y,v[1]),c=Math.min
  const k=cv.width/cv.lw;g.drawImage(cv,(a-x)*k,(b-y)*k,(c-a)*k,(d-b)*k,a,b,c-a,d-b)}
 /* light rays baked once into a picture: n rays from x,y (in the picture), turned by angles a0, a0+da ..., widths w0+i*dw, length l */
 function jnRays(s,k,w,h,x,y,n,a0,da,w0,dw,l,c,al){return jnLayer(s,k,w,h,()=>{for(let i=0;i<n;i++){g.save();g.translate(x,y);g.rotate(a0+i*da);pillar(0,0,w0+i*dw,l,c,al);g.restore()}})}
+/* one board size for every signpost: the longest island name there is (every theme's, the mini bosses' islands, the castle, the story's), in the
+   sign's letters, plus the board's margins. Measured with the font the game draws with, and again once that font has arrived (k) */
+const JNSG={f:'700 11px ',pad:22,w:0,k:'',h:136};   /* h: how tall the post stands (the owner: "make the big middle log taller"; it was 110) */
+function jnSignW(){const f=JNSG.f+FD,k=f+'|'+(document.fonts&&document.fonts.check?document.fonts.check(f):1);if(JNSG.w&&JNSG.k===k)return JNSG.w;
+ let m=0;g.save();g.font=f;for(const n of new Set([].concat(Array.from(NAMES),STN,...Object.values(TNAMES))))m=Math.max(m,g.measureText(n).width);g.restore();
+ JNSG.k=k;return JNSG.w=Math.ceil(m)+JNSG.pad}
 function jnLayer(s,k,w,h,fn){let c=s.lay[k];if(!c){const p=mkCv(w,h);onto(p[1],fn);c=s.lay[k]=p[0]}return c}
 function jnTile(cv,x,y){const w=cv.lw;let a=x%w;if(a>0)a-=w;for(;a<W;a+=w)g.drawImage(cv,Math.round(a*S)/S,y,w,cv.lh)}
 const jnE=u=>{u=clamp(u,0,1);return u*u*(3-2*u)};
@@ -2560,15 +2566,17 @@ jnDef('forest',{pick:(f,t)=>JNF.TH.includes(t.th)?2:0,dur:6.2,
   s.trunk=jnLayer(s,'trunk',64,H+12,()=>{const x=32,dk=mix(c.trunk,'#000000',.55);g.fillStyle=lg(x-30,0,x+30,0,dk,mix(c.trunk,'#000000',.35),dk);g.beginPath();g.moveTo(x-26,H);g.quadraticCurveTo(x-18,H*.5,x-22,0);g.lineTo(x+22,0);g.quadraticCurveTo(x+16,H*.5,x+30,H);g.closePath();g.fill();
    g.strokeStyle=hexA(mix(c.trunk,'#000000',.7),.7);g.lineWidth=2;for(let k=0;k<6;k++){g.beginPath();g.moveTo(x-12+k*5,40+k*50);g.lineTo(x-10+k*5,90+k*50);g.stroke()}});
   s.bush=jnLayer(s,'bush',1700,52,()=>{const q=jnR(23);g.fillStyle=mix(lf[0],'#000000',.6);for(let i=0;i<9;i++){const x=q()*1700,w=50+q()*40,h=26+q()*20;g.beginPath();for(const ox of [-1700,0,1700]){el(x+ox,52,w,h);el(x+ox+40,56,40,22)}g.fill()}});
-  /* the signpost: the way on (the next island) points right, the way back (the island just left) points left in smaller letters. Each board
-     is as long as its own name in its own letters, and the picture is as wide as both boards, so no name is cut (sign-fit.js). The drawing
-     keeps its post at x 95; s.signX is where the post stands in the picture, so the post stays at world x 820 */
-  {const n1=s.to.name||'',n2=s.from.name&&s.from.name!==n1?s.from.name:'',F1='700 11px '+FD,F2='700 9px '+FD,MX=230,
-    tw=(t,f)=>{g.save();g.font=f;const w=g.measureText(t).width;g.restore();return Math.ceil(w)},
-    w1=Math.min(MX,tw(n1,F1)+22),w2=n2?Math.min(MX,tw(n2,F2)+18):0,L=n2?w2+14:12;
+  /* the signpost: the way on (the next island) points right, the way back (the island just left) points left. Every board of every signpost
+     is the same size and has the same letters (the owner: "make it so that these have a set size and text size as well"): jnSignW() is as
+     long as the longest island name needs in those letters, so no name is cut or squeezed (sign-fit.js); a name not on the lists that
+     is longer still gets a longer board. The picture is as wide as both boards. The drawing keeps its post at x 95; s.signX is where the
+     post stands in the picture, so the post stays at world x 820 */
+  {const n1=s.to.name||'',n2=s.from.name&&s.from.name!==n1?s.from.name:'',F=JNSG.f+FD,
+    tw=t=>{g.save();g.font=F;const w=g.measureText(t).width;g.restore();return Math.ceil(w)},
+    w1=Math.max(jnSignW(),tw(n1)+JNSG.pad,n2?tw(n2)+JNSG.pad:0),w2=n2?w1:0,L=n2?w2+14:12,F1=F,F2=F;
    s.signX=L;
-  s.sign=jnLayer(s,'sign',L+w1+14,110,()=>{g.translate(L-95,0);
-   g.fillStyle='#4a2c16';g.fillRect(91,14,8,96);g.fillStyle='#7a4e2a';g.fillRect(92,14,5,96);
+  s.sign=jnLayer(s,'sign',L+w1+14,JNSG.h,()=>{g.translate(L-95,0);
+   g.fillStyle='#4a2c16';g.fillRect(87,10,16,JNSG.h-10);g.fillStyle='#7a4e2a';g.fillRect(88.5,11.5,11,JNSG.h-11.5);g.fillStyle='#93643a';g.fillRect(89.5,11.5,3,JNSG.h-11.5);g.fillStyle='#4a2c16';g.fillRect(85.5,8,19,4);g.fillStyle='#7a4e2a';g.fillRect(86.5,9,15,2);   /* and a cap on top */
    const board=(x,y,w,d,txt,f)=>{g.fillStyle='#3a2210';g.beginPath();g.moveTo(x,y-1);g.lineTo(x+d*w,y-1);g.lineTo(x+d*(w+10),y+9);g.lineTo(x+d*w,y+19);g.lineTo(x,y+19);g.closePath();g.fill();
     g.fillStyle=lg(0,y,0,y+18,'#c89a62','#9a6a3a');g.beginPath();g.moveTo(x,y+1);g.lineTo(x+d*(w-1),y+1);g.lineTo(x+d*(w+7),y+9);g.lineTo(x+d*(w-1),y+17);g.lineTo(x,y+17);g.closePath();g.fill();
     g.fillStyle='#3a2210';g.font=f;g.textAlign='center';g.fillText(txt,x+d*w/2,y+13,w-8)};
@@ -2588,7 +2596,7 @@ jnDef('forest',{pick:(f,t)=>JNF.TH.includes(t.th)?2:0,dur:6.2,
   jnTile(s.far,-cx*.22,112);
   jnTile(s.mid,-cx*.55,32);
   jnTile(s.path,-cx,GY-46);g.fillStyle=mix(c.gr[0],'#000000',.25);g.fillRect(0,GY+62,W,H-GY-62);
-  blit(s.sign,pjX(820-cx-s.signX),GY-112);
+  blit(s.sign,pjX(820-cx-s.signX),GY-2-JNSG.h);
   jnAnimal(s,a.x-cx,GY-6,a);   /* the owl rises off its stump inside jnAnimal (a.y) */
   jnHero(hx-cx,GY,{f:1,mv:true,wt:s.wt,sc:1.25});
   pjFlies(s,cx,hx);
@@ -10001,36 +10009,47 @@ prompt=function(){if(SCN)return;return rfPr.apply(this,arguments)};
    its own floor (the ground, or the ledge it stood on): to the side with room for it to lie there (the hero strikes from the other side then), the kick
    shorter where that floor ends. The hero stays at the boss's floor height (beside a narrow ledge they drop when it ends). No blood: lightning and white sparks.
    The Count has his own (srCntFin: his head comes off). 3.6 s ===== */
-/* the hole it leaves. The owner: "make it so that when mini boss is finished by storm's rage there will be a axe hole in their chests". SRHO: its shape, the axe's
-   blade, the roots round its head and a piece of the haft (SRWD's own shapes, so it is this axe's; without the hammer block, which stays outside: with it the
-   shape reads as a cross); m its middle in the axe's units, at where that goes in the boss's, k its size there at most, a how far from level at most; rim:
-   a line just outside the shape, all round it. A boss can die in any pose of any move, so srHoFit finds the place: as big and as near to at as can be (.02 smaller weighs as much as one unit away), so that its rim, and
-   a second one a little further out, lie on the body all round (looked up in the body's picture at one pixel a unit, closely enough to see the gap between an
-   arm and the body), or the hole would break its outline */
-const SRHO={k:.44,m:[40,10.5],at:[-.6,-26.6],a:.35,golem:{k:.6,at:[-.5,-28]},haft:new Path2D('M42 -3.3L17.5 -3.3Q14.4 0 17.5 3.3L42 3.3Z'),
- rim:[10,0,14,-7.2,22,-7.4,30,-7.4,36,-9.5,42,-10.6,49,-10.6,56,-8.5,64,-4.5,67,0,64.5,4.5,57,9,59.5,15,64,20.5,69,25.5,62,29.6,54,32,46,32.6,38,31.6,30,29.4,23.5,25.8,28.5,19.5,32.5,13.5,34.5,8.6,26,7.4,18,7.4,13,6]};
-const srHoRim=()=>SRHO.pts||(SRHO.pts=(()=>{const R=SRHO.rim,n=R.length,L=[];for(const f of [1,1.15])for(let i=0;i<n;i+=2)for(let j=0;j<4;j++)L.push((lerp(R[i],R[(i+2)%n],j/4)-SRHO.m[0])*f,(lerp(R[i+1],R[(i+3)%n],j/4)-SRHO.m[1])*f);return L})());   /* both rims, closely, from the middle */
+/* the hole it leaves. The owner, first: "make it so that when mini boss is finished by storm's rage there will be a axe hole in their chests"; then, of the
+   axe-shaped hole cut clean through that came of it: "looks unrealistic. just add a axe hole like that", with a picture of a dark upright almond in the
+   chest; and of copying that picture: "just make it a hole in the bosses chests not a exact copy that was just a example". So it is a wound: a torn
+   hole where the blade bit, wider at the top than at the bottom, its edge ragged and different on every boss, a few short tears running from it, dark
+   inside. SRHO: hh and hw, half its height and width in the boss's own units at size 1 (long axis up the body); at, where its middle goes; k its size
+   there at most (the golem's is larger); a how far it leans with the axe at most. srHoShape(t): boss t's own outline and tears (drawn once, from hsh).
+   A boss can die in any pose of any move, so srHoFit finds the place: as big and as near to at as can be (3% smaller weighs as much as one unit away), so
+   that its rim, and a second one a little further out, lie on the body all round (looked up in the body's picture at one pixel a unit, closely enough to
+   see the gap between an arm and the body), or the hole would run off the body */
+const SRHO={k:1,at:[-.6,-31],a:.35,golem:{k:1.55,at:[-.5,-32]},hh:5.8,hw:2.7,sh:{}};
+function srHoShape(t){if(SRHO.sh[t])return SRHO.sh[t];let sd=7;for(let i=0;i<t.length;i++)sd=(sd*31+t.charCodeAt(i))%997;
+ const N=18,P=[],a=SRHO.hh,b=SRHO.hw,at=i=>{const th=i/N*TAU,si=Math.sin(th),co=Math.cos(th),wd=co>0?1.18:.8;   /* co>0: the upper half, where the blade's belly went in */
+   return[si*b*wd*(.8+.42*hsh(i,sd))+(hsh(i,sd+5)-.5)*.5,-co*a*(.9+.2*hsh(i+40,sd))]};
+ for(let i=0;i<N;i++)P.push(at(i));
+ const p=new Path2D(),cr=new Path2D();P.forEach((q,i)=>i?p.lineTo(q[0],q[1]):p.moveTo(q[0],q[1]));p.closePath();
+ for(const [i,l] of [[0,2.6],[9,2.2],[4+(sd%3),1.7],[13+(sd%2),1.5]]){const q=P[i],m=Math.hypot(q[0],q[1])||1,ux=q[0]/m,uy=q[1]/m,k=(hsh(i,sd+9)-.5)*1.1;   /* tears: from both ends and from each side */
+  cr.moveTo(q[0],q[1]);cr.lineTo(q[0]+ux*l*.55-uy*k,q[1]+uy*l*.55+ux*k);cr.lineTo(q[0]+ux*l+uy*k*.4,q[1]+uy*l-ux*k*.4)}
+ return SRHO.sh[t]={p,cr}}
+const srHoRim=()=>SRHO.pts||(SRHO.pts=(()=>{const L=[],a=SRHO.hh*1.1,b=SRHO.hw*2.5;for(const f of [1,1.2])for(const sd of [1,-1])for(let j=0;j<16;j++){const t=j/16,u=1-t;L.push(sd*2*u*t*b*f,sd*(t*t-u*u)*a*f)}return L})());   /* both rims, closely, from the middle */
 function srHoFit(p,t,A){const Z=Object.assign({},SRHO,SRHO[t]),cv=document.createElement('canvas'),w=cv.width=Math.ceil(p.w),h=cv.height=Math.ceil(p.h),x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(p.cv,0,0,p.w,p.h);
  const d=x.getImageData(0,0,w,h).data,co=Math.cos(A),si=Math.sin(A),R=srHoRim(),n=R.length,on=(x,y)=>{const X=Math.round(x-p.ox),Y=Math.round(y-p.oy);return X>=0&&Y>=0&&X<w&&Y<h&&d[(Y*w+X)*4+3]>230};let best=null;
- for(let e=0;e<=18;e++)for(let r=0;r<=Math.min(e,7);r++)for(let i=0,m=r?8*r:1,k=Z.k-.02*(e-r);i<m&&k>.23;i++){const a=i/m*TAU,cx=Z.at[0]+r*Math.cos(a),cy=Z.at[1]+r*Math.sin(a);let bad=0;
+ for(let e=0;e<=18;e++)for(let r=0;r<=Math.min(e,7);r++)for(let i=0,m=r?8*r:1,k=Z.k*(1-.03*(e-r));i<m&&k>Z.k*.55;i++){const a=i/m*TAU,cx=Z.at[0]+r*Math.cos(a),cy=Z.at[1]+r*Math.sin(a);let bad=0;
   for(let j=0;j<n&&(!best||bad<best.bad);j+=2){const u=R[j]*k,v=R[j+1]*k;if(!on(cx-co*u+si*v,cy+si*u+co*v))bad++}
   if(!best||bad<best.bad){best={k,at:[cx,cy],bad};if(!bad)return best}}
  return best}
-/* srHole(c,A): the boss's picture with that shape cut clean through its chest at the angle A. The edge is charred with a cold blue line on it, and the
-   thickness of the body shows along one side; glow, a picture of its own, is the heat of the edge, which the scene lets cool. All of it stays on the body,
-   and there is no blood, as in the rest of this finisher */
+/* srHole(c,A): the boss's picture with that hole in its chest, leaning by the angle A the axe was held at. It is painted on the body and nowhere else
+   (source-atop), so the outline cannot break: a scorched edge, the dark inside, the far wall of the wound catching a little light, the tears, and a
+   faint pale edge so that it shows on dark clothes too; glow, a picture of its own, is the heat of the edge, which the scene lets cool. There is no
+   blood, as in the rest of this finisher */
 function srHole(c,A){
- const p=scSnap(c),Z=srHoFit(p,c.t,A),W0=p.cv.width,H0=p.cv.height,q=W0/p.w,co=Math.cos(A)*Z.k,si=Math.sin(A)*Z.k,u=1/Z.k,
-  mk=()=>{const cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const x=cv.getContext('2d');x.lineJoin='round';return x},
-  /* the axe's units in the picture's: it comes from the side the boss faces (+x), where the hero is */
-  at=(x,dx,dy)=>{x.setTransform(q,0,0,q,(Z.at[0]+dx-p.ox)*q,(Z.at[1]+dy-p.oy)*q);x.transform(-co,si,si,co,0,0);x.translate(-SRHO.m[0],-SRHO.m[1])},
-  all=(x,f)=>{for(const s of [SRWD.blade,SRWD.knot,SRWD.top,SRHO.haft])x[f](s)},lay=(x,cv)=>{x.setTransform(1,0,0,1,0,0);x.drawImage(cv,0,0)},
-  line=(x,L)=>{for(const [col,l] of L){x.strokeStyle=col;x.lineWidth=l*u;all(x,'stroke')}},x=mk(),w=mk(),h=mk(),out=x=>({cv:x.canvas,ox:p.ox,oy:p.oy,w:p.w,h:p.h});
- lay(x,p.cv);x.globalCompositeOperation='source-atop';at(x,0,0);line(x,[['rgba(20,12,18,.28)',5.4],['rgba(16,9,14,.5)',3.6],['#0d0810',2.4],['#54749c',.9]]);
- x.globalCompositeOperation='destination-out';all(x,'fill');
- at(w,0,0);w.fillStyle='#2a1a24';all(w,'fill');w.globalCompositeOperation='destination-out';at(w,.9,1.1);all(w,'fill');w.globalCompositeOperation='destination-in';lay(w,p.cv);
- x.globalCompositeOperation='source-over';lay(x,w.canvas);
- at(h,0,0);line(h,[['#4f9cff',2],['#eef7ff',.9]]);h.globalCompositeOperation='destination-out';all(h,'fill');h.globalCompositeOperation='destination-in';lay(h,p.cv);
+ const p=scSnap(c),Z=srHoFit(p,c.t,A),W0=p.cv.width,H0=p.cv.height,q=W0/p.w,co=Math.cos(A)*Z.k,si=Math.sin(A)*Z.k,u=1/Z.k,SH=srHoShape(c.t),
+  mk=()=>{const cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const x=cv.getContext('2d');x.lineJoin='round';x.lineCap='round';return x},
+  /* the hole's units in the picture's: it leans the way the axe came, from the side the boss faces (+x), where the hero is */
+  at=(x,dx,dy)=>{x.setTransform(q,0,0,q,(Z.at[0]+dx-p.ox)*q,(Z.at[1]+dy-p.oy)*q);x.transform(-co,si,si,co,0,0)},
+  lay=(x,cv)=>{x.setTransform(1,0,0,1,0,0);x.drawImage(cv,0,0)},
+  line=(x,L,s)=>{for(const [col,l] of L){x.strokeStyle=col;x.lineWidth=l*u;x.stroke(s||SH.p)}},x=mk(),w=mk(),h=mk(),out=x=>({cv:x.canvas,ox:p.ox,oy:p.oy,w:p.w,h:p.h});
+ lay(x,p.cv);x.globalCompositeOperation='source-atop';at(x,0,0);line(x,[['rgba(20,12,18,.3)',3],['rgba(16,9,14,.55)',1.8]]);line(x,[['rgba(12,7,12,.85)',.7]],SH.cr);
+ {const gr=x.createLinearGradient(-SRHO.hw,0,SRHO.hw,0);gr.addColorStop(0,'#0d070d');gr.addColorStop(.5,'#060308');gr.addColorStop(1,'#150b12');x.fillStyle=gr;x.fill(SH.p)}
+ at(w,0,0);w.fillStyle='#5a4352';w.fill(SH.p);w.globalCompositeOperation='destination-out';at(w,.8,.35);w.fill(SH.p);w.globalCompositeOperation='destination-in';lay(w,p.cv);
+ lay(x,w.canvas);at(x,0,0);line(x,[['#0b070d',.9],['rgba(158,176,204,.78)',.42]]);
+ at(h,0,0);line(h,[['#4f9cff',1.5],['#eef7ff',.65]]);line(h,[['#4f9cff',.9]],SH.cr);h.globalCompositeOperation='destination-in';lay(h,p.cv);
  return{pic:out(x),glow:out(h),fit:Z}}
 FIN[7]=c=>{
  if(c.cnt)return srCntFin(c);
@@ -10051,7 +10070,7 @@ FIN[7]=c=>{
  const S0=[c.hx,c.hy],a0=S0[1]<scFloor(S0[0],S0[1]-2)-2?1:0,far=Math.abs(S0[0]-X),z0=clamp(W*.86/(far+150),1,1.22),yS=Q[1]+24,xS=reach(X+hs*(c.hw+36),yS,LA),Ye=Yb,xH=reach(X+hs*(c.hw+40),Ye,LH),xE=cx(xH+fh*6);
  const ty=Yb-c.py,q={pf:hs,pv:[-pvx/ps,0],rot:0,dx:0,dy:0,a:1,wh:0};   /* the picture faces the hero, comes down to the floor (ty: killed in the air) and
    turns about its back heel, onto its back; what goes below the floor then (a banner behind it) is cut off there, as in FIN[1] */
- /* the hole, at the angle the axe is held at while it is stuck (from T1+.24 to TP) */
+ /* the hole, leaning as the axe is held while it is stuck (from T1+.24 to TP) */
  const hole=(()=>{const k=PZ;try{scHero(xH,Ye,Object.assign({f:fh},LH));faAim(PZ,Q);const h=faHand(PZ);return srHole(c,clamp(Math.atan2(h.dy,Math.abs(h.dx)),-SRHO.a,SRHO.a))}finally{PZ=k}})();
  const upd=t=>{q.dx=0;q.rot=0;q.dy=ty*ease(t/.3);const gl=t>=TP?clamp(1-(t-TP)/1.9,0,1):0;q.pic=t>=TP?hole.pic:undefined;   /* the axe comes out: the hole is there, its edge still hot */
   q.ov=gl>0?a=>{const p=hole.glow;g.globalAlpha=a*gl;g.drawImage(p.cv,p.ox,p.oy,p.w,p.h)}:null;q.clip=undefined;q.wh=t>=T1&&t<T1+.2?1-(t-T1)/.2:0;

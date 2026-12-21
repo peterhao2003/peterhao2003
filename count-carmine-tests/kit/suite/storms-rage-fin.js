@@ -12,9 +12,11 @@
    in their lists; count-remains also plays him near and pinned to either wall, and skipped). And killed with the fists while the axe is away (the owner,
    2026-12-21: "a bug where the storm's rage disapears if you kill a mini boss or boss with your fists"): the finisher is the axe's and shows it
    in the hand on every frame, and no punch goes on after it; and the scene where a boss beats a hero who was punching shows it as if it had never been away.
-   And the hole it leaves (the owner, 2026-12-21: "when mini boss is finished by storm's rage there will be a axe hole in their chests"): see-through from
-   the moment the axe comes out, all round it the body, wider than high like the axe lying in it, in the middle of the chest, still there in the body that
-   lies and crumbles, for every mini boss, from both sides, killed in mid-leap and with the scene skipped early; none before the pull and none on the Count. */
+   And the hole it leaves (the owner, 2026-12-21: "when mini boss is finished by storm's rage there will be a axe hole in their chests"; then, of the
+   axe-shaped hole cut clean through: "looks unrealistic", and "just make it a hole in the bosses chests"): a wound painted on the body from the moment
+   the axe comes out, nothing see-through and the outline untouched, higher than wide, in the middle of the chest, still there in the body that lies
+   and crumbles, for every mini boss, from both sides, killed in mid-leap and with the scene skipped early; none before the pull and none on the Count.
+   It is measured by difference: the same kill is played a second time with srHole handing back the plain picture, and the two are compared. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
@@ -48,7 +50,7 @@ function setup(tp,ox,hx){localStorage.clear();readSave(1);cleanSave();readRun(1)
    o.a=2 puts it in the middle of that range (86%) */
 const headAt=()=>{if(!PZ)return null;const h=faHand(PZ);return [h.x+h.dx*BL,h.y+h.dy*BL]};
 /* the killing blow with scenes on, the scene run to its end; w(t,s) every tick while it runs; then its remains (world box) */
-/* how high the pixels of the body in picture cv sit above its row y, in rows (the hole in its chest counted as body: it is a large part of the golem's) */
+/* how high the pixels of the body in picture cv sit above its row y, in rows (a see-through patch inside the body would count as body) */
 function low(cv,y){const {m,w}=mask(cv),H=[];for(let k=0;k<m.length;k++)if(m[k]!==2)H.push(y-(k-k%w)/w);H.sort((a,b)=>a-b);
  const at=f=>H.length?H[Math.min(H.length-1,Math.floor(H.length*f))]:0;return {md:at(.5),p9:at(.9),mn:H.length?Math.round(H.reduce((a,b)=>a+b,0)/H.length):0}}
 function fin(o,w){scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const s=SCN,c=s&&s.c,r={st:!!(s&&s.k==='fin'),k:window.__finK,d:s?s.d:0,rest:s?s.rest:null,ox:o.x,floor:c?c.y:G,h:c?c.h:0};
@@ -158,21 +160,36 @@ try{
   rec('14. beaten by a warlord in mid-punch, the axe away: the scene shows the axe in the hand on as many frames as when it is beaten in mid-swing with it',
    a.exe&&b.exe&&a.act0==='L'&&b.act0==='L'&&!a.fst0&&b.fst0&&a.frames-a.without>30&&Math.abs((a.frames-a.without)-(b.frames-b.without))<=1,{a,b})});
  weapon2=WPN;drawP=DRP;
- /* 15: the hole. gap(cv,q): the largest see-through patch in picture cv with the body all round it, in world units (q: pixels a unit) */
+ /* 15: the hole. gap(cv,q): the largest see-through patch in picture cv with the body all round it, in world units (q: pixels a unit).
+    patch(A,B,q): where two pictures of the same moment differ, with and without the hole: the largest joined patch of changed pixels (n its
+    size, x,y its middle, w,h its box, in world units), and al, how many pixels are see-through in one and not in the other */
  const gap=(cv,q)=>{const {m,fl}=mask(cv);let b={n:0,x:0,y:0,w:0,h:0};for(let i=0;i<m.length;i++)if(!m[i]){const r=fl(i);if(r.n>b.n)b=r}
   return{n:r2(b.n/q/q),x:r2(b.x/q),y:r2(b.y/q),w:r2(b.w/q),h:r2(b.h/q)}};
- const holes=(o,skip)=>{const R={};let c=null;const r=fin(o,(t,s)=>{c=s.c;const see=()=>{const p=bodyPaint(s,3),b=gap(p.cv,3);b.x=r2(b.x+p.x0);b.y=r2(b.y+p.y0);return b};
-    if(t>=1.4&&t<1.5&&!R.before)R.before=see();
-    if(t>=1.6&&t<1.7&&!R.out){R.out=see();R.ps=c.ps;R.Q=[r2(c.x),r2(c.y-c.h*.58)]}
-    if(s.rest!=null&&t>=s.rest&&!R.rest)R.rest=see();
+ const patch=(A,B,q)=>{const w=Math.min(A.width,B.width),h=Math.min(A.height,B.height),a=A.getContext('2d').getImageData(0,0,w,h).data,b=B.getContext('2d').getImageData(0,0,w,h).data,m=new Uint8Array(w*h),st=[];let al=0;
+  for(let i=0;i<w*h;i++){const k=i*4,oa=a[k+3]>48,ob=b[k+3]>48;if(oa!==ob)al++;else if(oa&&Math.abs(a[k]-b[k])+Math.abs(a[k+1]-b[k+1])+Math.abs(a[k+2]-b[k+2])>70)m[i]=1}
+  let best={n:0,x:0,y:0,w:0,h:0};
+  for(let i0=0;i0<w*h;i0++)if(m[i0]===1){let n=0,x0=1e9,x1=-1,y0=1e9,y1=-1,sx=0,sy=0;m[i0]=2;st.push(i0);
+   while(st.length){const i=st.pop(),x=i%w,y=(i-x)/w;n++;sx+=x;sy+=y;if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y;
+    if(x>0&&m[i-1]===1){m[i-1]=2;st.push(i-1)}if(x<w-1&&m[i+1]===1){m[i+1]=2;st.push(i+1)}if(y>0&&m[i-w]===1){m[i-w]=2;st.push(i-w)}if(y<h-1&&m[i+w]===1){m[i+w]=2;st.push(i+w)}}
+   if(n>best.n)best={n,x:sx/n,y:sy/n,w:x1-x0+1,h:y1-y0+1}}
+  return{n:r2(best.n/q/q),x:r2(best.x/q),y:r2(best.y/q),w:r2(best.w/q),h:r2(best.h/q),al:r2(al/q/q)}};
+ /* one kill, its pictures: before the pull, once the axe is out, at rest, and its remains. plain: srHole hands back the picture without the hole */
+ const sh0=srHole,noHole=function(c,A){const r=sh0(c,A),p=scSnap(c),e=document.createElement('canvas');e.width=p.cv.width;e.height=p.cv.height;return{pic:p,glow:{cv:e,ox:p.ox,oy:p.oy,w:p.w,h:p.h},fit:r.fit}};
+ const shots=(mk,skip,plain)=>{const R={};let c=null;srHole=plain?noHole:sh0;try{const r=fin(mk(),(t,s)=>{c=s.c;
+    if(t>=1.4&&t<1.5&&!R.before)R.before=bodyPaint(s,3);
+    if(t>=1.6&&t<1.7&&!R.out){R.out=bodyPaint(s,3);R.ps=c.ps;R.Q=[r2(c.x),r2(c.y-c.h*.58)]}
+    if(s.rest!=null&&t>=s.rest&&!R.rest)R.rest=bodyPaint(s,3);
     if(skip&&t>=skip&&!R.sk){R.sk=r2(t);D.enter=.15}});
-  const M=rms[0];R.crumbles=M?gap(M.cv,M.q):null;R.err=r.err;R.dur=r.dur;return R};
- const big=b=>!!b&&b.n>=75&&b.w>b.h*1.3,RH={};
- for(const tp of TPS)for(const [sd,hx] of [['left',440],['right',560]])own('15 '+tp+' '+sd,()=>{const R=holes(setup(tp,500,hx));RH[tp+' '+sd]=R;const o=R.out,Q=R.Q;
-  rec('15. the '+tp+', the hero on the '+sd+': once the axe is out there is a see-through hole in the middle of its chest with body all round it (none like it before), wider than high, and the body that lies and crumbles has it',
-   R.err===''&&big(o)&&R.before.n<o.n*.35&&Math.hypot(o.x-Q[0],o.y-Q[1])<16*R.ps&&R.rest&&Math.abs(R.rest.n-o.n)<o.n*.2&&R.crumbles&&Math.abs(R.crumbles.n-o.n)<o.n*.2,R)});
- own('15 leap',()=>{const o=setup('duelist',500,440);o.y=G-60;const R=holes(o);RH.leap=R;rec('15. killed in mid-leap: the hole is there too',R.err===''&&big(R.out)&&R.crumbles&&R.crumbles.n>R.out.n*.8,R)});
- for(const tp of ['duelist','golem'])own('15 skip '+tp,()=>{const R=holes(setup(tp,500,440),.4);RH['skip '+tp]=R;rec('15. the '+tp+', the scene skipped before the axe has even landed: its remains crumble with the hole',R.err===''&&R.dur<.6&&R.crumbles&&R.crumbles.n>=75,R)});
+   const M=rms[0];R.rem=M?{cv:M.cv,q:M.q}:null;R.err=r.err;R.dur=r.dur}finally{srHole=sh0}return R};
+ const holes=(mk,skip)=>{const A=shots(mk,skip,0),B=shots(mk,skip,1),R={err:A.err+B.err,dur:A.dur,ps:A.ps,Q:A.Q},two=(k,q)=>A[k]&&B[k]?patch(A[k].cv,B[k].cv,q):null;
+  R.before=two('before',3);R.out=two('out',3);if(R.out){R.out.x=r2(R.out.x+A.out.x0);R.out.y=r2(R.out.y+A.out.y0);R.see=gap(A.out.cv,3).n;R.see0=gap(B.out.cv,3).n}
+  R.rest=two('rest',3);R.crumbles=A.rem&&B.rem?patch(A.rem.cv,B.rem.cv,A.rem.q):null;return R};
+ const big=b=>!!b&&b.n>=28&&b.h>b.w*1.1&&b.al===0,RH={};
+ for(const tp of TPS)for(const [sd,hx] of [['left',440],['right',560]])own('15 '+tp+' '+sd,()=>{const R=holes(()=>setup(tp,500,hx));RH[tp+' '+sd]=R;const o=R.out,Q=R.Q;
+  rec('15. the '+tp+', the hero on the '+sd+': once the axe is out there is a wound in the middle of its chest, painted on the body (nothing see-through, the outline as it was; none before the pull), higher than wide, and the body that lies and crumbles has it',
+   R.err===''&&big(o)&&R.see<=R.see0+1&&R.before&&R.before.n<o.n*.35&&Math.hypot(o.x-Q[0],o.y-Q[1])<16*R.ps&&R.rest&&R.rest.al===0&&Math.abs(R.rest.n-o.n)<o.n*.35&&R.crumbles&&R.crumbles.al===0&&Math.abs(R.crumbles.n-o.n)<o.n*.4,R)});
+ own('15 leap',()=>{const R=holes(()=>{const o=setup('duelist',500,440);o.y=G-60;return o});RH.leap=R;rec('15. killed in mid-leap: the hole is there too',R.err===''&&big(R.out)&&R.crumbles&&R.crumbles.n>R.out.n*.6,R)});
+ for(const tp of ['duelist','golem'])own('15 skip '+tp,()=>{const R=holes(()=>setup(tp,500,440),.4);RH['skip '+tp]=R;rec('15. the '+tp+', the scene skipped before the axe has even landed: its remains crumble with the hole',R.err===''&&R.dur<.6&&R.crumbles&&R.crumbles.n>=20&&R.crumbles.al===0,R)});
  out.data.holes=RH;
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
