@@ -7706,13 +7706,15 @@ function scCut(c,lines){
    the pose left lying, P.scKO): a weapon held pointing down looks planted in the ground, and a body on its back does not hang its cape or wings
    through the floor. It wraps the plain drawP, under the xa and xc wrappers below, so their drawings on the floor are never cut.
    reLie(w,a): a weapon dropped on the floor along angle a (0 or PI) rests on it: [the angle to give weapon2, how much higher to draw it]. The bow lies
-   on its back, the axe and the trident tip up onto the edge of the head (drawn flat they sank 23 and 10 into the floor) */
+   on its back, the axe and the trident tip up onto the edge of the head (drawn flat they sank 23 and 10 into the floor). Storm's Rage's head is
+   lopsided (a broad blade one side, a hammer the other: 2026-12-21), so each way has its own tilt and height, measured so its head and its
+   haft's end both rest on the floor, sunk 1.25 as the axe's (with the axe's numbers it sank 3.75 one way and its head floated 5.75 the other) */
 const reDP=drawP;
 drawP=function(){const s=SCN,fl=PZ&&s&&s.k==='exe'?(s.reFl!==undefined?s.reFl:s.ko&&s.ko.reFl):(!PZ&&!s&&mode==='lose'&&P.scKO?P.scKO.reFl:undefined);
  if(!(fl>0))return reDP();g.save();g.beginPath();g.rect(-1e5,-1e5,2e5,1e5+fl+2);g.clip();try{reDP()}finally{g.restore()}};
 const reFloor=o=>{const h=P.on?P.y:scFloor(P.x,P.y),b=scFloor(o.x,o.y-2);return b>h?scFloor(P.x,b-1):h};   /* the lower floor, under the hero */
 const reOn=(x,y,x0)=>{for(let i=0;i<60&&scFloor(x,y-2)!==y&&Math.abs(x-x0)>.5;i++)x+=clamp(x0-x,-4,4);return x};   /* x walked towards x0 onto floor y */
-const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
+const reLie=(w,a)=>{const k=Math.cos(a)<0?-1:1;return w===3?[-PI/2,3]:w===7?(k>0?[a-.46,6]:[a+.28,3.75]):axeW(w)?[a-k*.38,6]:w===6?[a-k*.11,1]:[a,0]};
 /* ===== executions of the Warlord and the Golem (EXE.warlord, EXE.golem), with their helpers (xa). During these scenes the boss is hidden from drawE
    (o.inv=1) and drawn by xaBoss: the same sprite, but the wind-up glyph is never drawn, the red outline and ground cracks only on the one big
    wind-up (tel), and the swing direction can be forced (dn). The end picture under the "Defeated" panel may carry drawings of its own:
