@@ -1143,7 +1143,7 @@ const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
 HCD[7]=30;HNM[7]='Thunderfall';SKN[7]='srbolt';   /* Storm's Rage: its own skills, Thunderbolt and, held, Thunderfall (srBoltStep) */
 const SK=[{k:'vit',n:'Vitality',d:'+15 max health per level'},{k:'end',n:'Endurance',d:'+15 max stamina per level'},{k:'mig',n:'Might',d:'+10% damage per level'},{k:'swi',n:'Swiftness',d:'+6% speed, faster and longer dashes'},{k:'reg',n:'Regeneration',d:'+0.8 health per second when not hit recently'},{k:'kni',n:'Knife Mastery',d:'Faster knives, harder dagger and trident throws, one more knife every second level'}];
 const PK={
- vamp:{n:'Vampiric',d:'Heal 25% of the damage you deal, +5% per level. Dropped only by Count Carmine.'},
+ vamp:{n:'Vampiric',d:'Heal 18% of the damage you deal, +3% per level. Dropped only by Count Carmine.'},
  fast:{n:'Super Fast',d:'Much faster, more stamina, quicker stamina recovery.'},
  glass:{n:'Glass Cannon',d:'Huge damage, but only half your health.'},
  tank:{n:'Super Buff',d:'Very tough with fast health regen, but 20% slower.'},
@@ -1386,7 +1386,7 @@ function stats(){
  const L=k=>P.pk.includes(k)?(P.pls[k]||1):0,R=k=>P.eq.includes(k);
  let hp=100+P.sk.vit*15,st=100+P.sk.end*15,mul=1+P.sk.mig*.1,sp=270*(1+P.sk.swi*.06),regen=1+P.sk.reg*.8,sr=22,red=1,l;
  if(R('iron'))hp+=40;
- P.ls=(l=L('vamp'))?.2+.05*l:0;
+ P.ls=(l=L('vamp'))?.15+.03*l:0;   /* 30% at level 5 (the owner, 2026-12-21: "make vampiric perk heal from 45% to 30% at max"; it was 25% and 5% a level) */
  P.vamp=SAVE.race==='vampire';/* a vampire heals through the blood bar (bdHit, bdStep) */P.dcost=P.vamp?14:22;P.dcdM=(P.vamp?.4:.55)+1.5;
  if((l=L('fast'))){sp*=1.2+.05*l;st+=20*l;sr*=1.3+.1*l}
  if((l=L('glass'))){mul*=1.6+.15*l;hp*=.5}
@@ -14776,7 +14776,7 @@ const HDS={
   chest:k=>'Foes that hit you are hurt back. '+hdArm(k),
   legs:k=>'A third relic slot. '+hdArm(k),
   boots:k=>'Landing from a high jump hurts foes near you. '+hdArm(k)},
- pk:{vamp:k=>'Heal '+(20+5*hdPL(k))+'% of the damage you deal.',
+ pk:{vamp:k=>'Heal '+(15+3*hdPL(k))+'% of the damage you deal.',
   berserk:k=>'The lower your health, the harder you hit: up to +'+(50+10*hdPL(k))+'%.',
   storm:'Every 4th hit calls lightning on the target and the foes near it.',
   second:k=>'Once per stage a killing blow leaves you with '+(30+10*hdPL(k))+'% health.',

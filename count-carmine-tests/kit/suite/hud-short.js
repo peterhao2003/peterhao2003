@@ -38,6 +38,9 @@ try{window.__noCamp=1;
   const a=nums(hdShort('pk','vamp')[0])[0],b=nums(hdShort('pk','berserk')[0])[0];if(!near(a,P.ls*100)||!near(b,P.bz*100)){okp=false;inf.push({L,a,ls:P.ls,b,bz:P.bz})}
   P.pk=['second','lucky'];stats();const c=nums(hdShort('pk','second')[0])[0],d=nums(hdShort('pk','lucky')[0])[0];if(!near(c,P.sw*100)||!near(d,P.crit*100)){okp=false;inf.push({L,c,sw:P.sw,d,crit:P.crit})}}
  rec('perks: Vampiric, Berserker, Second Wind and Fortune show the value of their level',okp,inf);
+ /* the Vampiric perk, measured on a hit of 100 at each level (the owner, 2026-12-21: "from 45% to 30% at max") */
+ {const H=[];for(let L=1;L<=5;L++){fresh(()=>{SAVE.perks=['vamp'];SAVE.pl={vamp:L}});P.pk=['vamp'];P.pls=SAVE.pl;stats();const z=mk('zombie',P.x+50,G,{tm:99});enemies=[z];z.hp=z.mh=1e6;P.crit=0;P.mh=1e6;P.hp=1000;hurtFoe(z,100,'L');H.push(+((P.hp-1000)/(1e6-z.hp)*100).toFixed(2));enemies=[]}
+  rec('the Vampiric perk heals 18, 21, 24, 27 and 30% of the damage dealt at levels 1 to 5',JSON.stringify(H)==='[18,21,24,27,30]',H)}
  rec('at level 1 these are the numbers of the full texts',(()=>{fresh();return['vamp','berserk','second','lucky','storm'].every(k=>nums(hdShort('pk',k)[0]).every(x=>nums(PK[k].d).includes(x)))})(),{});
  rec('Stormcaller: every 4th hit, as in the hit code',nums(HDS.pk.storm)[0]===4&&/P\.stm&&\+\+P\.hc>=4/.test(String(hurtFoe)),{});
  /* shields at level 1, 3, 5 */
