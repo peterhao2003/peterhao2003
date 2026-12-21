@@ -4,7 +4,8 @@
    (since 2026-12-21, the patterns on its blade, hammer and binding). At plain rest (standing, both ends of a stride, jumping up, falling) both hands hold the haft, each
    within reach of its shoulder (an arm is two 8.3 px segments), the far hand higher up the haft. An attack and a skill hold it in one hand
    as the axe does (its moves come in step 3); its guard holds it across the body in both hands (since 2026-12-21, SRGD); and the axe and
-   the other weapons are held as before. */
+   the other weapons are held as before. Its handle is longer than the axe's (the owner, 2026-12-21: "make the handle for stomr's rage slightly
+   longer"): all of the extra is under the hand, its end stays off the floor in every pose, and it lies whole inside its icon. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
@@ -57,5 +58,24 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
    const mid=(x0+x1)/2;let L=-1e9,R=-1e9;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>100){const X=k%LW,Y=(k-X)/LW;if(X<mid){if(Y>L)L=Y}else if(Y>R)R=Y}return[(L+1)/S-100,(R+1)/S-100]};
   const lie={};for(const [n,a] of [['right',0],['left',PI]]){const q=reLie(7,a),lr=low(q[0]),fl=q[1]+3;lie[n]={tilt:+q[0].toFixed(3),lift:q[1],sunk:lr.map(v=>+(v-fl).toFixed(2))}}
   out.data.lie=lie;rec('dropped on the floor either way, its head and the end of its haft both rest on it (each within 2 px of the floor)',Object.values(lie).every(r=>r.sunk.every(v=>Math.abs(v)<=2)),lie)}
+ /* D. its handle: the weapon drawn alone, along its haft: how far it reaches under the hand (x under 0) and past it */
+ {const S=4,LW=200*S,lc=document.createElement('canvas');lc.width=LW;lc.height=LW;const lx=lc.getContext('2d',{willReadFrequently:true});
+  const box=(w,z,f)=>{lx.setTransform(1,0,0,1,0,0);lx.clearRect(0,0,LW,LW);const g0=g;g=lx;T=1.234;try{lx.setTransform(S*z,0,0,S*z,100*S,100*S);lx.lineJoin='round';lx.lineCap='round';lx.strokeStyle=OL;lx.lineWidth=1.3;f(w)}finally{g=g0}
+   const d=lx.getImageData(0,0,LW,LW).data;let x0=1e9,x1=-1,y0=1e9,y1=-1;for(let i=3,k=0;i<d.length;i+=4,k++)if(d[i]>100){const X=k%LW,Y=(k-X)/LW;if(X<x0)x0=X;if(X>x1)x1=X;if(Y<y0)y0=Y;if(Y>y1)y1=Y}
+   return[x0,x1+1,y0,y1+1].map(v=>+(v/S/z-100/z).toFixed(1))};
+  const hd={axe:box(2,1,w=>weapon2(0,0,0,w,0,2,0)),storm:box(7,1,w=>weapon2(0,0,0,w,0,2,0))};out.data.handle=hd;
+  rec('its handle reaches 24 to 27 under the hand (the axe\'s 18), and its head ends where it did (64 to 67 past it, where its bolts start)',hd.storm[0]<=-24&&hd.storm[0]>=-27&&hd.axe[0]>-19&&hd.storm[1]>=64&&hd.storm[1]<=67&&SRK.tip===64,hd);
+  const ic=box(7,3,w=>{g.rotate(-.75);g.scale(WIC[w][1],WIC[w][1]);weapon2(WIC[w][0],0,0,w,0,2)});out.data.icon=ic;
+  rec('its icon holds the whole of it: nothing nearer than .5 to the edge of the 44 by 44 picture',ic[0]>=-21.5&&ic[1]<=21.5&&ic[2]>=-21.5&&ic[3]<=21.5,{ic});
+  /* the end of the handle over the hero's feet, from the game's own drawing (weapon2's transform inside drawP), in real frames, for every race */
+  const w0=weapon2,d0=drawP;let C=null,inP=0,low={},tag='';
+  drawP=function(){C=g.getTransform();inP++;try{return d0.apply(this,arguments)}finally{inP--}};
+  weapon2=function(X,Y,a,w,off){if(inP&&w===7&&tag&&!P.srX){const m=C.inverse().multiply(g.getTransform().translate(X+(off||0),Y).rotate(a*180/PI));for(const v of [-3,3]){const h=P.y-m.transformPoint(new DOMPoint(-25,v)).y;if(!(low[tag]<h))low[tag]=+h.toFixed(1)}}return w0.apply(this,arguments)};
+  let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;hst=0;enemies=[];P.hp=P.mh;frame(ts)}},gs0=goalStep;goalStep=()=>{};
+  try{for(const r of Object.keys(RC)){SAVE.race=r;pose();stats();const at=(t,f)=>{tag=r+' '+t;f();tag='';keys();fr(20)};fr(30);
+    at('standing',()=>fr(60));at('running',()=>{K.d=1;fr(70)});at('jumping and landing',()=>{P.vy=-420;P.on=false;fr(80)});at('falling far',()=>{P.y=G-280;P.on=false;P.vy=0;fr(90)});at('guarding, then walking',()=>{K.f=1;fr(50);K.a=1;fr(50)});at('light',()=>{D.e=.15;fr(30)});at('heavy',()=>{D.r=.15;fr(50)})}}
+  finally{weapon2=w0;drawP=d0;goalStep=gs0;SAVE.race='human';stats()}
+  const near=Object.keys(low).filter(k=>low[k]<2);out.data.low=low;
+  rec('the end of its handle stays 2 px or more off the floor in every pose, every race (standing, running, jumping, landing, guarding, light, heavy)',Object.keys(low).length===7*Object.keys(RC).length&&!near.length,{near:near.map(k=>k+': '+low[k]),n:Object.keys(low).length})}
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();
