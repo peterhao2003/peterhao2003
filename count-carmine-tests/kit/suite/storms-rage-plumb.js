@@ -13,7 +13,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  const fresh=(wf,wl)=>{localStorage.clear();readSave(1);cleanSave();SAVE.wf=Object.assign({},wf);SAVE.wl=wl.slice();save();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;enemies=[];keys()};
  /* the page as a player sees it: everything but the scripts (the game's own code is in the page too, and names the weapon) */
  const seen=()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(e=>e.remove());return c.innerHTML};
- const camp=()=>{setupStage(5);cut=null;enemies=[];clearStage();openMenu('inv');return seen()};
+ const camp=()=>{setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];clearStage();openMenu('inv');return seen()};
  const NAME=/Storm(?:'|&#39;|&#x27;|\u2019)s Rage|Thunderbolt|Thunderfall/;   /* its name as the page may write it (not "Stormcaller" or "Arrow Storm"), or its skills' (steps 3a, 3b) */
  const owned=h=>{const m=h.match(/(\d+) of (\d+) owned/);return m?[+m[1],+m[2]]:null};
 
@@ -47,7 +47,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  const ic=icon('weapon',7);rec('its icon draws',typeof ic==='string'&&ic.length>100,{len:ic&&ic.length});
 
  /* D. it fights like the axe, drawn every other tick */
- fresh(ALL,[7,0]);setupStage(5);cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];P.w=7;stats();P.x=400;P.y=G;P.on=true;P.vy=0;P.f=1;P.hurt=99;
+ fresh(ALL,[7,0]);setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];P.w=7;stats();P.x=400;P.y=G;P.on=true;P.vy=0;P.f=1;P.hurt=99;
  const z=mk('zombie',470,G,{});z.hp=z.mh=1e9;enemies.push(z);
  const hold=()=>{z.x=470;z.vx=0;z.s='stagger';z.tm=1e9};
  const run=(sec,f)=>{let t=0,i=0;while(t<sec){hold();P.st=P.ms;P.hurt=99;if(f)f(i);step(DT);if(i%2===0){T+=DT*2;draw()}t+=DT;i++}};
