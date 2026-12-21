@@ -1,0 +1,16 @@
+name: Version check
+# Every pull request: index.html VERSION, version.json and the app's tauri.conf.json must agree.
+# Fix a failure with: python3 scripts/version.py set <version>  (raising the version is the owner's job)
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+jobs:
+  version:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - run: python3 scripts/version.py check
