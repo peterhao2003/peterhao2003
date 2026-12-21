@@ -32,10 +32,10 @@ try{
   gs.oqW=[];for(let i=0;i<5;i++)oqWarn('s',{x:100+i*150,y:G-200,w:40,h:200,d:1,hide:false},.5);const l0=N('oq_attack_lands');P.x=950;P.y=G;let k=0;while(gs.oqW.length&&k++<200)oqWarnStep(DT);
   rec('five warnings going off in one step: one landing sound',N('oq_attack_lands')-l0===1&&gs.oqW.length===0,{n:N('oq_attack_lands')-l0,left:gs.oqW.length});
   let thr='';try{sfx('oqv_no_such_sound');sfx('oqv_trident_join')}catch(e){thr=String(e)}rec('an unknown sound name is silent and harmless',!thr,thr)}
- /* ---- 4. a beaten boss stays until the dive ---- */
- for(const L of [1,2]){let b=ocean(L,2,null,1);window.__noCamp=0;let n=0;const d0=b.def.draw;kill(b.tg.find(o=>!o.dead&&!o.inv)||b.tg[0]);for(const o of b.tg)if(!o.dead)kill(o);
-  const on=!!SCN;run(8,()=>!SCN);run(.05);const won=cleared&&b.gone===1;b.def.draw=function(q,k){n++;return d0.call(this,q,k)};draw();draw();b.def.draw=d0;
-  rec('level '+L+': after its defeat scene the boss is still drawn (its own draw is called '+n+' times in 2 frames), the win is the frame\'s',on&&won&&b.oqvStay===1&&n>=2&&!oqErr&&!scErr,{on,won,stay:b.oqvStay,n,oqErr,scErr});
+ /* ---- 4. a beaten boss stays until the dive: as remains that crumble (ocean-remains.js) ---- */
+ for(const L of [1,2]){let b=ocean(L,2,null,1);run(1.5);window.__noCamp=0;let n=0;const d0=b.def.draw;kill(b.tg.find(o=>!o.dead&&!o.inv)||b.tg[0]);for(const o of b.tg)if(!o.dead)kill(o);
+  const on=!!SCN;run(8,()=>!SCN);run(.05);const won=cleared&&b.gone===1,r0=rmDraw;rmDraw=function(r){if(b.oqvRm&&(r===b.oqvRm.bk||r===b.oqvRm.fr))n++;return r0(r)};draw();draw();rmDraw=r0;
+  rec('level '+L+': after its defeat scene the boss is still drawn (its remains, '+n+' times in 2 frames), the win is the frame\'s',on&&won&&b.oqvStay===1&&n>=2&&!oqErr&&!scErr,{on,won,stay:b.oqvStay,n,oqErr,scErr});
   const t=run(6,()=>gs.oqB!==b);rec('level '+L+': the dive follows as before ('+t.toFixed(2)+' s after the win) and the next boss is level '+(L+1),gs.oqB&&gs.oqB.L===L+1&&t>2.9&&t<3.4&&cut&&cut.jn==='oqDive',{t,L:gs.oqB&&gs.oqB.L,cut:cut&&cut.jn});
   const du=cut&&cut.dur;const t2=run(6,()=>!cut||cut.kind!=='journey');rec('level '+L+': the dive scene lasts '+du+' s (2 to 4) and ends by itself',du>=2&&du<=4&&Math.abs(t2-du)<.1&&!scErr,{du,t2,scErr});
   window.__noCamp=1}
