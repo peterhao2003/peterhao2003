@@ -12098,8 +12098,8 @@ function wtStep(dt){
    the sea serpent and the Hydra are built; a test switches it on with window.__oqOn=1 */
 var OQ_ON=0;function oqLive(){return !!(OQ_ON||window.__oqOn)}
 /* ---------- the ocean side quest (oq): three sea levels that end with the Trident. This block is the skeleton: rules, way in and out, clock, pillars ----------
-   Offered once in a run, on Hard and God only, as a third card at the route choice after isle 11. Taking it plays three ocean levels in a row
-   (the crab 4:00, the sea serpent 4:30, the Hydra 5:30) and then returns to the same route choice: the isle count does not advance (the levels carry s:10).
+   Offered once in a run, on Hard and God only, as one more card at the route choice after isle OQ_AT (the owner: "make trident quest ilse 16": the choice after the Necromancer's isle, which the game shows as isle 16; the sea levels are titled isle 16). Taking it plays three ocean levels in a row
+   (the crab 4:00, the sea serpent 4:30, the Hydra 5:30) and then returns to the same route choice: the isle count does not advance (the levels carry s:OQ_AT-1).
    Rules that hold ONLY in the ocean (oqIn()); flooded lagoons keep every number they had:
      the whole level is under water (wtY() gives a surface far above the screen), so the jump key swims up, there is no double jump and no air to run out of;
      swimming is 40% slower than running (OQ_SPD), any armour piece 15% more (wtSpd), swings are 15% slower (OQ_SWING); the sea race is exempt from both
@@ -12110,7 +12110,7 @@ var OQ_ON=0;function oqLive(){return !!(OQ_ON||window.__oqOn)}
    When the clock runs out (OQ_OUT 'ashore') the hero is washed ashore with OQ_ASHORE of max health, the quest is closed for this run and the run goes on.
    Bosses register with oqBoss(key,{...}); the three in this block are plain placeholders. The full list of hooks is in HOOKS.md of the kit folder work/oq.
    Saved: SAVE.oq bit flags (1 crab beaten once, 2 serpent, 4 Hydra). Run checkpoint: r.oq (quest tried in this run), cur.oq (level), cur.oqOut (washed ashore). */
-const OQ_AT=11,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
+const OQ_AT=16,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
  OQ_SPD=.6,OQ_SWING=.85,OQ_WEAK=.6,OQ_DASH=.45,OQ_DASHF=.65,OQ_DASHT=1.4,   /* swim speed, swing speed, bow and thrown shield, dash speed (sea race: OQ_DASHF), dash time */
  OQ_GOD=1.25,   /* health of every target on God, times the Hard number */
  OQ_ASHORE=.25,   /* the share of max health left when washed ashore */
@@ -12138,13 +12138,28 @@ function oqBoss(key,obj){OQB[key]=obj;return obj}
 function oqScene(key,fn){OQSC[key]=fn}
 function oqPose(w,k,fn){OQPOSE[w+k]=fn}
 const oqDef=L=>({s:OQ_AT-1,kind:'oq',goal:'oq',th:'oqSea',name:TNAMES.oqSea[L-1],haz:'',chest:false,forge:false,oq:L});
-/* the route choice after isle OQ_AT: a third card, on Hard and God, until the quest has been tried in this run. Added outside the ROUTE cache */
+/* the route choice after isle OQ_AT: one more card (the second in front of a mini boss, the third elsewhere), on Hard and God, until the quest has been tried in this run. Added outside the ROUTE cache */
 const oqOffer=s=>oqLive()&&s===OQ_AT&&wv===OQ_AT&&DIFF>=OQ_DIFF&&mode==='play'&&!P.oqR&&CUR.goal!=='oq';
 const oqRO0=routeOpts;routeOpts=function(s){const o=oqRO0(s);return oqOffer(s)?o.concat([oqDef(1)]):o};
+/* the route card's picture: waves and a trident standing out of them (icon() knows only the land's goals) */
+const oqIc0=icon;icon=function(kind,id,lv){if(kind!=='isle'||id!=='oq')return oqIc0(kind,id,lv);
+ const key='isle:oq:0';if(key in ICN)return ICN[key];let url='';
+ try{const c=document.createElement('canvas');c.width=c.height=132;const x=c.getContext('2d');x.scale(3,3);
+  onto(x,()=>{const hue='#1c2c52',wave=(y,a,p)=>{g.moveTo(0,y);for(let u=0;u<=44;u+=2)g.lineTo(u,y+Math.sin(u*.42+p)*a)};
+   g.fillStyle=lg(0,0,0,44,mix(hue,'#ffffff',.14),hue);rr(1,1,42,42,9);g.fill();g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.stroke();
+   g.save();rr(1.5,1.5,41,41,8.5);g.clip();g.lineCap='round';g.lineJoin='round';
+   for(const ps of [1,0]){g.strokeStyle=ps?'rgba(10,14,34,.7)':'#ffd24a';g.lineWidth=ps?4.6:2.4;g.beginPath();   /* the trident: shaft and middle prong, the two outer prongs on one curved bar */
+    g.moveTo(22,40);g.lineTo(22,5);g.moveTo(13.5,6.5);g.lineTo(13.5,12);g.quadraticCurveTo(13.5,18.5,22,18.5);g.quadraticCurveTo(30.5,18.5,30.5,12);g.lineTo(30.5,6.5);g.stroke()}
+   g.fillStyle=lg(0,26,0,43,'rgba(42,156,196,.88)','rgba(15,74,124,.96)');g.beginPath();wave(28.5,1.7,0);g.lineTo(44,44);g.lineTo(0,44);g.closePath();g.fill();
+   g.strokeStyle='#d6f4ff';g.lineWidth=1.6;g.beginPath();wave(28.5,1.7,0);g.stroke();
+   g.strokeStyle='rgba(214,244,255,.55)';g.lineWidth=1.3;g.beginPath();wave(35,1.4,2.2);g.stroke();
+   g.restore()});
+  url=c.toDataURL('image/png')}catch(e){url=''}
+ return ICN[key]=url};
 const oqTag=d=>d.oqOut?'The shore':'Side quest'+(oqDifs()?' · '+oqDifs()+' only':'');
 const oqClk=t=>{const s=Math.ceil(t);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function oqDesc(d){if(d.oqOut)return'Washed ashore.';
- return'Dive into the ocean and beat three sea beasts in a row: a crab in '+oqClk(OQ_LIM[0])+', a sea serpent in '+oqClk(OQ_LIM[1])+' and a three-headed Hydra in '+oqClk(OQ_LIM[2])+', before you drown. The Hydra holds the Trident'+((SAVE.oq|0)&4?' (you have won it: '+OQ_SPOWN+' skill points instead)':SAVE.wf[6]?' (yours is locked until you win it here)':'')+'. Run out of time and you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% health. One try in a run; afterwards the journey goes on from here.'+(OQ_FISHFREE&&P&&P.fish?' The sea race cannot drown: no time limit for you.':'')}
+ return'Dive into the ocean and beat three sea beasts in a row: a crab in '+oqClk(OQ_LIM[0])+', a sea serpent in '+oqClk(OQ_LIM[1])+' and a three-headed Hydra in '+oqClk(OQ_LIM[2])+', before you drown. The Hydra holds the Trident'+((SAVE.oq|0)&4?' (you have won it: '+OQ_SPOWN+' skill points instead)':SAVE.wf[6]?' (yours is locked until you win it here)':'')+'. Run out of time and you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% health. A death in the sea ends the run like any other. One try in a run; afterwards the journey goes on from here.'+(OQ_FISHFREE&&P&&P.fish?' The sea race cannot drown: no time limit for you.':'')}
 /* ---------- the ocean quest's words for the player (How to play, the Trident's lock). Everything here shows only while oqLive(); with the quest off
    the page reads as it always did. No isle and no difficulty is written by hand: both are the owner's to move, so every sentence takes them from
    OQ_AT, OQ_DIFF and DIFN (oqDifs), the clocks from OQ_LIM (or a boss's own lim), the shares from OQ_ASHORE, OQ_SPD, OQ_SWING and OQ_WEAK.
@@ -12157,12 +12172,12 @@ const oqTrTx=(df=OQ_DIFF)=>'The trident is not forged: it is won in the ocean qu
 function oqHelpHTML(at=OQ_AT,df=OQ_DIFF){
  const d=oqDifs(df),pc=v=>Math.round((1-v)*100),ck=OQ_KEYS.map((k,i)=>oqClk((OQB[k]&&OQB[k].lim)||OQ_LIM[i])),nm=k=>String(OQB[k]&&OQB[k].nm||k).replace(/^The /,'the '),
   deep=String(TNAMES.oqSea[0]).replace(/^The /,'the '),L=[
-  (d?'On '+d+', the':'The')+' route choice after isle '+at+' shows a third card: '+deep+', a side quest. It is three sea levels in a row: a crab, a sea serpent and a three-headed Hydra. You get one try in a run; afterwards the journey goes on from the same route choice.',
+  (d?'On '+d+', the':'The')+' route choice after isle '+at+' shows one more card: '+deep+', a side quest. It is three sea levels in a row: a crab, a sea serpent and a three-headed Hydra. You get one try in a run; afterwards the journey goes on from the same route choice.',
   'The Hydra holds the Trident. Beat the Hydra once and the Trident is yours for good; until then it stays locked, even if you forged one earlier.',
   'Every level has a clock: '+ck[0]+', '+ck[1]+' and '+ck[2]+'. Beat the beast before it runs out, or '+(OQ_OUT==='ashore'?'you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% of your health: the quest is over for this run and the journey goes on.':'you drown: a defeat.')+(OQ_FISHFREE?' The '+RC.fish.n+' cannot drown and have no clock.':''),
-  'In the ocean you swim: '+pc(OQ_SPD)+'% slower than you run, and your swings are '+pc(OQ_SWING)+'% slower. The bow and the thrown shield do '+pc(OQ_WEAK)+'% less damage. Hold <b>W</b> to swim up; there is no double jump and no air attack, and the dash is a short swim boost.',
+  'In the ocean you swim: '+pc(OQ_SPD)+'% slower than you run, and your swings are '+pc(OQ_SWING)+'% slower. The bow and the thrown shield do '+pc(OQ_WEAK)+'% less damage. Hold <b>W</b> to rise steadily, or tap it to rise faster; there is no double jump and no air attack, and the dash is a short swim boost.',
   'Every beast warns before it attacks, and the colour tells you what to do. Blue: block or parry it. Purple: it cannot be blocked, swim out of the marked shape. Red: it cannot be blocked, hide behind a pillar.',
-  'Pillars stand in every level. <b>H</b> beside a pillar hides you behind it, and red attacks miss you. While hidden you cannot attack. <b>H</b> again, or any move key, brings you out.',
+  'Pillars stand in every level. <b>H</b> beside a pillar hides you behind it, and red attacks miss you. While hidden you cannot attack. <b>H</b> again, or a new press of a move key or the dash, brings you out; a key you were already holding does not.',
   '<b>First level: '+nm('crab')+'.</b> Its bell cannot be hurt: strike the soft body under the rim of the bell, from either side, down on the sea floor. One of its eyes takes the colour of its next attack. A parried claw snap staggers it. Swim up over its charge, away from its spin and between the bubble columns. When it beats its bell three times, a red wave crosses the whole sea: hide. At half health it grows faster and climbs a pillar to drop on you: leave the circle once it stands still.',
   '<b>Second level: '+nm('serp')+'.</b> Only its head can be hurt, and its body does not hurt you. After each attack it is winded for a few seconds: strike then. A parried tail whip staggers it. When it draws breath, red over the whole level, hide. Below half health it swims faster and its body crackles purple: keep away from the body, the head is safe.',
   '<b>Third level: '+nm('hydra')+'.</b> It has three heads, and only the head that is awake can be hurt; the body cannot. A beaten head falls off its neck and drops a part of the trident, and the next head wakes. A parried bite dazes the head. Swim up over the purple sweep along the sea floor, and above or below the purple beam.'];
@@ -12299,11 +12314,16 @@ function oqFail(){
 function oqWin(key){const b=gs.oqB;if(!b||b.key!==key||cleared||!oqIn())return;const L=b.L;
  b.dead=1;b.won=0;b.gone=1;for(const o of b.tg)o.dead=1;gs.oqW=[];eshots=[];zones=[];P.oqHid=0;
  const won0=(SAVE.oq|0)&4;SAVE.oq=(SAVE.oq|0)|(1<<(L-1));
- if(L<3){cleared=true;exit=false;BOFF=null;heal();gainSP(OQ_SPL,true);gs.oqNx=OQ_NEXT;save();say(b.nm+' is beaten! You are healed. Deeper now...',3);saveRun();return}
+ if(L<3){cleared=true;exit=false;BOFF=null;heal();gainSP(OQ_SPL,true);gs.oqNx=OQ_NEXT;save();say(oqClrTx(b),3);saveRun();return}
  for(const d of gs.oqDr)oqTake(d);gs.oqDr=[];
- clearStage();oqGive(won0)}
+ clearStage();qfBanClr();   /* clearStage's line is the land's ("Island cleared and healed. Walk to the right edge"): the sea has its own (oqClrTx) */
+ if(qfBanOn()){oqGive(won0);say(oqClrTx(b),3.6)}else{say(oqClrTx(b),3.6);oqGive(won0)}}   /* banners that wait their turn: the reward first, then the way on; without them the newest line wins, and that stays the reward's */
+/* the words of a beaten sea level: 1 and 2 go deeper, the Hydra's hall is left by its right edge */
+function oqClrTx(b){return b.nm+(b.L<3?' is beaten! You are healed. Deeper now...':' is beaten! You are healed. Swim to the right edge')}
+/* the HUD's goal line in the Hydra's hall once it is won (the land's says "Island cleared: walk to the right edge") */
+const oqGL0=goalLine;goalLine=function(){return oqIn()&&exit&&gs.oqB?gs.oqB.nm+' is beaten: swim to the right edge':oqGL0()};
 /* the dive from a beaten level to the next: the next level is set up at once and the dive journey plays (as endCut does after a walk off an island) */
-function oqDive(L){const jf=CUR,d=oqDef(L);setupStage(d.s,d);jnBegin(jf,'oqDive')}
+function oqDive(L){const jf=CUR,d=oqDef(L);if(jf.goal==='oq'&&jf.s>=0)d.s=jf.s;setupStage(d.s,d);jnBegin(jf,'oqDive')}   /* the isle number the quest was entered with (a continued run saved before OQ_AT moved) */
 /* the final unlock: the trident (also for a player whose forged one was locked), or skill points for a player who had won it before (won0) */
 function oqGive(won0){const own=!!SAVE.wf[6];SAVE.oq=(SAVE.oq|0)|4;
  if(!own||!won0){SAVE.wf[6]=1;sfx('weapon_unlock',{v:.75});say(own?'The three parts join: your Trident is unlocked! Carry it from the Inventory in the camp':'The three parts join: the Trident is yours! Carry it from the Inventory in the camp',5)}
@@ -12351,6 +12371,7 @@ function oqFront(){
  g.fillStyle='rgba(16,96,150,.16)';g.fillRect(cam-12,-40,W+24,H+80)}
 /* the top right box of the HUD in the ocean: the boss, its health, the clock. True: drawn */
 function oqHud(){if(!oqIn())return false;const b=gs.oqB;if(!b||(cleared&&b.L>=3))return false;
+ if(b.L>=3&&b.dead)return true;   /* the Hydra is down: its box is gone for good, also in the moment between its defeat scene and the joining scene */
  let hp=0,mh=0;for(const o of b.tg){mh+=o.mh;if(!o.dead)hp+=Math.max(0,o.hp)}const v=mh?clamp(hp/mh,0,1):0,t=gs.oqT,fin=t===Infinity;lagHp=Math.max(v,lagHp-HDT*.25);
  box(W-448,8,440,62);g.textAlign='left';g.font='700 14px '+FD;g.fillStyle='#ffffff';g.fillText(b.nm,W-438,26);
  g.textAlign='right';g.font='700 15px '+FD;g.fillStyle=fin||t>60?'#ffd24a':t>30?'#ff9a3d':(Math.sin(T*10)>0?'#ff4d5e':'#ffffff');g.fillText(cleared?'Beaten':fin?'No time limit':oqClk(t),W-18,26);
@@ -13127,7 +13148,7 @@ function oqpTick(){const v=OQPV,dt=Math.min(DT,.05);if(v.T===T)return;
 function oqpAng(ang,w,sp,k0){const v=OQPV;
  if(w===3)return ang-v.rl;
  if(sp||k0)return ang;
- if(P.dash>0)return -1.42;
+ if(P.dash>0||v.dv)return -1.42;
  const a=lerp(ang,-v.rl*.85-.1,v.k*Math.min(1,v.s));
  return v.h>0?lerp(a,-1.5,v.h):a}
 /* the cape: it hangs along the back, which is "behind" for a level swimmer; swimming backwards it comes round. And its tail: floating up when still, trailing at speed */
@@ -13139,7 +13160,8 @@ function oqpLegs(tf,kf,tb,kb,sp,k0){const v=OQPV,L=OQPL;L[0]=tf;L[1]=kf;L[2]=tb;
  const s=ease(Math.min(1,v.s)),q=v.ph,a=.3+.12*s,tq=T*4.2;
  let f0=lerp(-.42+Math.sin(tq)*.4,.14+Math.sin(q)*a,s),k1=lerp(.75+.35*Math.max(0,Math.cos(tq)),.1+.42*Math.max(0,Math.cos(q)),s),
   f2=lerp(-.3-Math.sin(tq)*.4,.14-Math.sin(q)*a,s),k3=lerp(.7+.35*Math.max(0,-Math.cos(tq)),.1+.42*Math.max(0,-Math.cos(q)),s);
- if(P.dash>0){const w=Math.sin(T*32)*.09;f0=.06+w;k1=.06;f2=.1-w;k3=.06}
+ if(v.dv){const w=Math.sin(v.ph)*.2;f0=.1+w;k1=.06+.3*Math.max(0,Math.cos(v.ph));f2=.1-w;k3=.06+.3*Math.max(0,-Math.cos(v.ph))}   /* a dive scene (oqvDiver): legs trailing, a slow kick */
+ else if(P.dash>0){const w=Math.sin(T*32)*.09;f0=.06+w;k1=.06;f2=.1-w;k3=.06}
  else if(sp){const w0=eOut(clamp(sp.p/sp.hp,0,1)),e=sp.p<sp.hp?0:eOut(clamp((sp.p-sp.hp)/((1-sp.hp)*.3),0,1)),b=ease(clamp((sp.p-.8)/.2,0,1)),m=(sp.p<sp.hp?w0:1)*(1-b);
   const g0=lerp(-.62,.26,e),g1=lerp(1.05,.05,e),g2=lerp(.42,.5,e),g3=lerp(.5,.08,e);
   f0=lerp(f0,g0,m);k1=lerp(k1,g1,m);f2=lerp(f2,g2,m);k3=lerp(k3,g3,m)}
@@ -13153,7 +13175,7 @@ function oqpLegs(tf,kf,tb,kb,sp,k0){const v=OQPV,L=OQPL;L[0]=tf;L[1]=kf;L[2]=tb;
 function oqpBk(sp,k0){const v=OQPV;if(!v.on||k0||(shK()&&P.blk)||(sp&&sp.sh))return false;
  const s=ease(Math.min(1,v.s)),c=v.ph/(TAU*2),pull=c<.6,u=pull?ease(c/.6):ease((c-.6)/.4);
  let ab=lerp(-1+Math.sin(T*4.2)*.4,pull?lerp(-2.7,.75,u):lerp(.75,-2.7,u),s),rd=lerp(11.5,pull?13.6:13.6-5.5*Math.sin(PI*u),s);
- if(P.dash>0){ab=-2.92;rd=16}
+ if(P.dash>0||v.dv){ab=-2.92;rd=16}
  else if(sp){const m=clamp(sp.st*1.4,0,1);ab=lerp(ab,1,m);rd=lerp(rd,13,m)}
  else if(P.blk){ab=lerp(ab,.5,.7);rd=12}
  if(v.hit>0){const m=clamp(v.hit/OQP.HIT,0,1);ab=lerp(ab,-2.3,m);rd=lerp(rd,14,m)}
@@ -13431,7 +13453,14 @@ function oqvWs(name,o){const b=gs.oqB,k=ST.time+':'+(b?b.t:0);if(oqvWsK[name]===
 const OQVHOLD={crab:['st','dth',.86,1],serp:['st','sink',0,0],hydra:[null,'oqhA',1,2]};
 function oqvBDraw(b,k){const h=b.dead?OQVHOLD[b.key]:null,o=h?(h[0]?b[h[0]]:b):null;if(!o||typeof o[h[1]]!=='number')return b.def.draw(b,k);
  const v=o[h[1]];o[h[1]]=h[3]===1?Math.min(v,h[2]):h[2];try{b.def.draw(b,k);}finally{o[h[1]]=v}}
-function oqvScn(s,b){const t0=s.tick,e0=s.end;
+/* no banner lies over a scene of the quest (the owner's picture: "Island cleared..." half faded across the joined Trident). oqvHush(s, keep): the
+   banner that is up and those that wait are taken down before the scene starts; keep 1: they are said again, in their order and with their whole
+   time, when the scene is over (the reward, the way on, the shore's line); keep 0: they are dropped (a fight's line over its boss's defeat scene).
+   oqvPlay: plays it, and says them at once when the scene cannot play */
+function oqvHush(s,keep){const h=keep?(msg.l>0&&msg.t?[{t:msg.t,s:msg.m}]:[]).concat(qfQ.map(o=>({t:o.t,s:o.s}))):[],e0=s.end;qfQ.forEach(qfUnhint);qfBanClr();
+ s.oqvSay=function(){for(const o of h.splice(0))qfSay(o.t,o.s)};s.end=function(k){try{if(e0)e0.call(s,k)}finally{s.oqvSay()}};return s}
+function oqvPlay(s){oqvHush(s,1);const ok=scPlay(s);if(!ok)s.oqvSay();return ok}
+function oqvScn(s,b){oqvHush(s,0);const t0=s.tick,e0=s.end;
  s.tick=function(dt){if(t0)t0.call(s,dt);oqDropStep(dt)};
  s.end=function(k){if(k)try{for(let i=0;i<s.beats.length;i++){const q=s.beats[i];if(q.length===3&&!s.dn[i]){s.dn[i]=1;q[2](1)}}for(let i=0;i<3;i++)s.tick(1)}catch(e){oqErr=String(e&&e.stack||e)}
   b.oqvStay=1;b.oqvFull=k?0:1;e0.call(s,k)}}
@@ -13443,6 +13472,16 @@ function oqvHud(b){if(b.L!==3)return;const n=gs.oqParts|0;g.save();g.translate(W
  for(let p=0;p<3;p++){g.save();g.translate((p-1)*32,0);oqvPart(p,!(n&(1<<p)));g.restore()}g.restore()}
 /* ----- the dives: the journey 'oqDive', registered again (endCut asks for it by name on the way in, oqDive() between the levels) ----- */
 function oqvBubbles(s,n,x0,x1,sd){g.strokeStyle='rgba(232,250,255,.6)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<n;i++){const h=hsh(i,sd),x=x0+h*(x1-x0)+Math.sin(s.t*2+i)*8,y=(1-((s.t*(.3+h*.35)+hsh(i,sd+2))%1))*(H+40)-20,r=1.5+hsh(i,sd+4)*3;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.stroke()}
+/* the hero of a dive scene: head first, arms and weapon stretched ahead, legs trailing with a slow kick. x,y is the middle of the body on the screen,
+   a the way the head points (0 up, PI/2 ahead, PI straight down), t the scene's clock (the kick). The swim drawing's boost pose (OQPV.dv, read by
+   oqpLegs, oqpBk and oqpAng), drawn with the hero's own drawP under the swim wrapper; P and OQPV are put back as they were. DRAWING ONLY */
+function oqvDiver(x,y,a,t){const v=OQPV,vk=['on','dv','k','s','ph','h','hit','lv','rl','fl','r','hd','dx','dy'],v0=vk.map(n=>v[n]),p0=JNP.map(n=>P[n]);
+ P.x=0;P.y=0;P.f=1;P.mv=false;P.wt=0;P.on=false;P.vy=0;P.lt=0;P.lock=null;P.act='';P.sk0='';P.dash=0;P.hurt=0;P.shOut=null;P.stun=0;P.blk=0;
+ v.on=1;v.dv=1;v.k=1;v.s=1;v.ph=(t*7)%(TAU*2);v.h=v.hit=v.lv=v.hd=v.dx=v.dy=0;v.r=v.rl=a;v.fl=1;
+ g.save();g.translate(x,y);g.rotate(a);g.translate(0,OQP.PIV);
+ try{oqpDP0()}finally{g.restore();vk.forEach((n,i)=>{v[n]=v0[i]});v.on=0;v.dv=0;v.T=-1;JNP.forEach((n,i)=>{P[n]=p0[i]})}}
+/* the way the head points along a path that moves by dx,dy */
+const oqvDvA=(dx,dy)=>Math.atan2(dx,-dy);
 /* the way in: a run down a jetty, the leap, the splash, and down into the blue. y=0 is the surface; cy = the world y at the top of the screen */
 function oqvDiveIn(s){const t=s.t,c=OQVP[1],sk=(s.from&&TH[s.from.th]||TH.lagoon).sky,T0=1,T1=1.6;
  let hx,hy,run=t<T0;
@@ -13465,7 +13504,10 @@ function oqvDiveIn(s){const t=s.t,c=OQVP[1],sk=(s.from&&TH[s.from.th]||TH.lagoon
  if(t>=T1&&t<T1+.7){const u=(t-T1)/.7;g.fillStyle='rgba(240,252,255,'+(1-u).toFixed(2)+')';for(let i=0;i<12;i++){const a=-PI/2+(i-5.5)*.2,v=120+hsh(i,61)*150,x=510+Math.cos(a)*v*u,y=sy+Math.sin(a)*v*u+260*u*u;circ(x,y,2.4+hsh(i,62)*2.6);g.fill()}
   g.strokeStyle='rgba(240,252,255,'+(1-u).toFixed(2)+')';g.lineWidth=3;g.beginPath();g.ellipse(510,sy,20+u*70,3+u*5,0,0,TAU);g.stroke()}
  if(t>=T1){g.strokeStyle='rgba(232,250,255,.7)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<16;i++){const b0=T1+i*.11;if(t<b0)continue;const a=t-b0,x=hx+(hsh(i,63)-.5)*40+Math.sin(a*5+i)*4,y0=440*(1-Math.exp(-(b0-T1)*1.1)),y=y0-a*70-cy;if(y<sy+4||a>2.4)continue;const r=1.4+hsh(i,64)*3;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.stroke()}
- jnHero(hx,hy-cy,run?{mv:true,wt:t*14}:{on:false,vy:t<T0+.3?-200:160,sh:false});
+ if(run)jnHero(hx,hy-cy,{mv:true,wt:t*14});
+ else{let a;if(t<T1){const u=(t-T0)/(T1-T0);a=oqvDvA(110,-150*(1-2*u)+92*u)*clamp(u/.25,.35,1)}   /* the leap: the body follows the arc, from a lean at the take-off to head first at the water */
+  else{const q=t-T1;a=lerp(oqvDvA(110,242),PI-.12+Math.sin(t*1.7)*.07,jnE(q/1.1))}   /* under water: it straightens to head down, with a slow sway */
+  oqvDiver(hx,hy-cy-OQP.PIV,a,t)}
  if(t>=T1&&hy>30){g.fillStyle='rgba(16,96,150,.2)';g.fillRect(0,Math.max(0,sy),W,H)}}
 /* between the levels: down a shaft of rock into darker water; kelp (to the trench) or a broken arch (to the ruin) rises to meet the hero */
 function oqvDiveDown(s){const L=s.oqvL,u=s.u,a=OQVP[Math.max(1,L-1)].sky,b=OQVP[L].sky,cn=OQVP[L].near,o=-H*1.4*jnE(u);
@@ -13483,7 +13525,7 @@ function oqvDiveDown(s){const L=s.oqvL,u=s.u,a=OQVP[Math.max(1,L-1)].sky,b=OQVP[
    g.save();g.lineWidth=30;g.strokeStyle=OQV_OL;g.beginPath();g.arc(400,by-50,150,PI,PI*1.7);g.stroke();g.lineWidth=24;g.strokeStyle=mix(OQVP[3].stone[2],b[2],.35);g.stroke();g.restore()}
   else{g.fillStyle=mix(OQVP[1].sand[1],b[2],.4);g.beginPath();g.moveTo(0,H);for(let x=0;x<=W;x+=40)g.lineTo(x,by+60+Math.sin(x*.02)*10);g.lineTo(W,H);g.closePath();g.fill()}}
  oqvBubbles(s,26,120,W-120,7);
- jnHero(W/2+Math.sin(s.t*1.6)*10,110+jnE(u)*200,{on:false,vy:140,sh:false})}
+ oqvDiver(W/2+Math.sin(s.t*1.6)*10,110+jnE(u)*200-OQP.PIV,PI-Math.cos(s.t*1.6)*.16,s.t)}   /* head first down the shaft, leaning with its drift */
 jnDef('oqDive',{pick:()=>0,dur:s=>s.from&&s.from.goal==='oq'?3.4:4,
  start(s){s.oqvL=clamp((s.to&&s.to.oq)|0,1,3);s.oqvIn=!(s.from&&s.from.goal==='oq')},
  step(s,dt){if(s.oqvIn){jnAt(s,'r',.05,'oqv_jetty_run');jnAt(s,'j',1,'oqv_dive_leap');jnAt(s,'a',1.6,'oq_dive')}else{jnAt(s,'a',.05,'oq_dive');jnAt(s,'b',2.3,'oqv_dive_deep')}},
@@ -13492,7 +13534,7 @@ jnDef('oqDive',{pick:()=>0,dur:s=>s.from&&s.from.goal==='oq'?3.4:4,
 const oqvFail0=oqFail;oqFail=function(){const was=oqIn()&&!cleared;oqvFail0();
  if(!(was&&CUR.oqOut&&mode==='play'&&!noScene()))return;
  const st={w:0,fo:[]};
- scPlay({d:3.2,k:'oq',o:null,z:1.12,fx:P.x+60,fy:G-60,here:()=>!!CUR.oqOut,over:()=>false,end(){},
+ oqvPlay({d:3.2,k:'oq',o:null,z:1.12,fx:P.x+60,fy:G-60,here:()=>!!CUR.oqOut,over:()=>false,end(){},
   go(){scHero(P.x,P.y+20,{rot:-PI/2,f:1})},
   beats:[[0,()=>sfx('oqv_wave_break')],[0,1.7,u=>{st.w=u}],[1.2,()=>sfx('oqv_wave_draw_back')],[1.75,()=>sfx('oqv_hero_cough',{x:P.x})],
    [1.9,2.9,u=>{const e=jnE(u);if(PZ){PZ.rot=-PI/2*(1-e);PZ.y=20*(1-e)}}],[2.9,()=>{PZ=null}]],
@@ -13503,8 +13545,8 @@ const oqvFail0=oqFail;oqFail=function(){const was=oqIn()&&!cleared;oqvFail0();
    g.fillStyle='rgba(245,253,255,.8)';for(let i=0;i<14;i++){const x=cam+hsh(i,81)*W*(1-e*.6),y=G+2-hsh(i,82)*10*(1-e);circ(x,y,2+hsh(i,83)*3*(1-e));g.fill()}}})};
 /* ----- the trident is joined: right after the Hydra's defeat scene has run to its end. The frame gives the reward first (oqWin: the trident or
    the skill points are saved before a frame of this is shown, so a page closed in the middle loses nothing, and the suite's ocean-hydra-scene
-   test, which wants the level cleared the moment the defeat scene is over, holds); the banner of the reward ("The three parts join...") is on
-   screen while the scene shows it. The same scene for a player who already owns the trident. A player who skipped the defeat scene with Enter
+   test, which wants the level cleared the moment the defeat scene is over, holds); the banner of the reward ("The three parts join...") comes
+   when the scene is over (oqvPlay). The same scene for a player who already owns the trident. A player who skipped the defeat scene with Enter
    gets no second scene (b.oqvFull is set only by a scene that ran to its end) ----- */
 /* A beaten sea boss crumbles as the Count and the mini bosses do (the owner: "do that for all boss and mini bosses"). At its win, after a defeat
    scene (b.oqvStay), each of its two layers is painted as oqvBDraw holds it and cut into grains (rmMake): b.oqvRm={bk,fr}, drawn by oqBoth in place
@@ -13528,7 +13570,7 @@ const oqvWin0=oqWin;oqWin=function(key){const b=gs.oqB,go=!!b&&b.key===key&&key=
   src=go?[0,1,2].map(p=>{const d=(gs.oqDr||[]).find(q=>q.p===p);return d?{x:d.x,y:d.y}:{x:P.x,y:P.y-34}}):null;
  oqvWin0(key);
  if(b&&b.key===key&&b.oqvStay===1&&b.oqvRm===undefined&&cleared&&gs.oqB===b)oqvRmTake(b);
- if(go&&cleared)try{scPlay(oqvJoin(b,src))}catch(e){oqErr=String(e&&e.stack||e)}};
+ if(go&&cleared)try{oqvPlay(oqvJoin(b,src))}catch(e){oqErr=String(e&&e.stack||e)}};
 function oqvJoin(b,src){const mx=clamp(P.x,cam+150,cam+W-150),my=clamp(P.y-150,96,G-170),q=src.map(o=>({x:o.x,y:o.y,a:-.5})),st={sc:1.3,gl:0,jn:0,A:0,mx,my},
   ringAt=(p,u)=>{const a=p*TAU/3+u*3.4;return{x:mx+Math.cos(a)*46,y:my+Math.sin(a)*30}},line=()=>{for(let p=0;p<3;p++){q[p].x=st.mx+Math.cos(st.A)*(p-1)*30*st.sc;q[p].y=st.my+Math.sin(st.A)*(p-1)*30*st.sc;q[p].a=st.A}};
  return{d:3.5,k:'oq',o:null,z:1.2,fx:mx,fy:(my+P.y)/2-10,here:()=>gs.oqB===b,over:()=>false,end(){},
