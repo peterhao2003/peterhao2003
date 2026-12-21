@@ -2174,7 +2174,7 @@ function scFin(o){
     const ok=lie?rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t):skip?rmTake(c,()=>scPic(c,1,0,0,0),2.4):false;if(!ok)B.scGone=skip||s.body?0:1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
    /* a mini boss's remains crumble the same way where the scene left it (rms), while its death runs as before (asked for: "do that for all boss
       and mini bosses"). Without remains, the old endings: a scene without body() has faded it; skipped, or if the hand-over fails, its ghost rises */
-   const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest)),rm=lie?rmMake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t,1):skip?rmMake(c,()=>scPic(c,1,0,0,0),2.4,1):null;
+   const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest)),rm=lie?rmMake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t,1):skip?(s.skp&&s.skp(),rmMake(c,()=>scPic(c,1,0,0,0),2.4,1)):null;
    o.inv=inv;const n=ghosts.length,kx=o.x,ky=o.y;o.x=x0;o.y=y0;kill(o);o.x=kx;o.y=ky;
    if(rm)rms.push(rm);if(rm||!skip&&!s.body)ghosts=ghosts.filter((q,i)=>i<n||!q.scD)}});   /* the pieces are gone: no whole ghost of him rises */
  scSnap(c);if(cnt)B.scGone=1;else o.inv=1;   /* the scene draws him from now on */
@@ -9948,6 +9948,37 @@ prompt=function(){if(SCN)return;return rfPr.apply(this,arguments)};
    its own floor (the ground, or the ledge it stood on): to the side with room for it to lie there (the hero strikes from the other side then), the kick
    shorter where that floor ends. The hero stays at the boss's floor height (beside a narrow ledge they drop when it ends). No blood: lightning and white sparks.
    The Count has his own (srCntFin: his head comes off). 3.6 s ===== */
+/* the hole it leaves. The owner: "make it so that when mini boss is finished by storm's rage there will be a axe hole in their chests". SRHO: its shape, the axe's
+   blade, the roots round its head and a piece of the haft (SRWD's own shapes, so it is this axe's; without the hammer block, which stays outside: with it the
+   shape reads as a cross); m its middle in the axe's units, at where that goes in the boss's, k its size there at most, a how far from level at most; rim:
+   a line just outside the shape, all round it. A boss can die in any pose of any move, so srHoFit finds the place: as big and as near to at as can be (.02 smaller weighs as much as one unit away), so that its rim, and
+   a second one a little further out, lie on the body all round (looked up in the body's picture at one pixel a unit, closely enough to see the gap between an
+   arm and the body), or the hole would break its outline */
+const SRHO={k:.44,m:[40,10.5],at:[-.6,-26.6],a:.35,golem:{k:.6,at:[-.5,-28]},haft:new Path2D('M42 -3.3L17.5 -3.3Q14.4 0 17.5 3.3L42 3.3Z'),
+ rim:[10,0,14,-7.2,22,-7.4,30,-7.4,36,-9.5,42,-10.6,49,-10.6,56,-8.5,64,-4.5,67,0,64.5,4.5,57,9,59.5,15,64,20.5,69,25.5,62,29.6,54,32,46,32.6,38,31.6,30,29.4,23.5,25.8,28.5,19.5,32.5,13.5,34.5,8.6,26,7.4,18,7.4,13,6]};
+const srHoRim=()=>SRHO.pts||(SRHO.pts=(()=>{const R=SRHO.rim,n=R.length,L=[];for(const f of [1,1.15])for(let i=0;i<n;i+=2)for(let j=0;j<4;j++)L.push((lerp(R[i],R[(i+2)%n],j/4)-SRHO.m[0])*f,(lerp(R[i+1],R[(i+3)%n],j/4)-SRHO.m[1])*f);return L})());   /* both rims, closely, from the middle */
+function srHoFit(p,t,A){const Z=Object.assign({},SRHO,SRHO[t]),cv=document.createElement('canvas'),w=cv.width=Math.ceil(p.w),h=cv.height=Math.ceil(p.h),x=cv.getContext('2d',{willReadFrequently:true});x.drawImage(p.cv,0,0,p.w,p.h);
+ const d=x.getImageData(0,0,w,h).data,co=Math.cos(A),si=Math.sin(A),R=srHoRim(),n=R.length,on=(x,y)=>{const X=Math.round(x-p.ox),Y=Math.round(y-p.oy);return X>=0&&Y>=0&&X<w&&Y<h&&d[(Y*w+X)*4+3]>230};let best=null;
+ for(let e=0;e<=18;e++)for(let r=0;r<=Math.min(e,7);r++)for(let i=0,m=r?8*r:1,k=Z.k-.02*(e-r);i<m&&k>.23;i++){const a=i/m*TAU,cx=Z.at[0]+r*Math.cos(a),cy=Z.at[1]+r*Math.sin(a);let bad=0;
+  for(let j=0;j<n&&(!best||bad<best.bad);j+=2){const u=R[j]*k,v=R[j+1]*k;if(!on(cx-co*u+si*v,cy+si*u+co*v))bad++}
+  if(!best||bad<best.bad){best={k,at:[cx,cy],bad};if(!bad)return best}}
+ return best}
+/* srHole(c,A): the boss's picture with that shape cut clean through its chest at the angle A. The edge is charred with a cold blue line on it, and the
+   thickness of the body shows along one side; glow, a picture of its own, is the heat of the edge, which the scene lets cool. All of it stays on the body,
+   and there is no blood, as in the rest of this finisher */
+function srHole(c,A){
+ const p=scSnap(c),Z=srHoFit(p,c.t,A),W0=p.cv.width,H0=p.cv.height,q=W0/p.w,co=Math.cos(A)*Z.k,si=Math.sin(A)*Z.k,u=1/Z.k,
+  mk=()=>{const cv=document.createElement('canvas');cv.width=W0;cv.height=H0;const x=cv.getContext('2d');x.lineJoin='round';return x},
+  /* the axe's units in the picture's: it comes from the side the boss faces (+x), where the hero is */
+  at=(x,dx,dy)=>{x.setTransform(q,0,0,q,(Z.at[0]+dx-p.ox)*q,(Z.at[1]+dy-p.oy)*q);x.transform(-co,si,si,co,0,0);x.translate(-SRHO.m[0],-SRHO.m[1])},
+  all=(x,f)=>{for(const s of [SRWD.blade,SRWD.knot,SRWD.top,SRHO.haft])x[f](s)},lay=(x,cv)=>{x.setTransform(1,0,0,1,0,0);x.drawImage(cv,0,0)},
+  line=(x,L)=>{for(const [col,l] of L){x.strokeStyle=col;x.lineWidth=l*u;all(x,'stroke')}},x=mk(),w=mk(),h=mk(),out=x=>({cv:x.canvas,ox:p.ox,oy:p.oy,w:p.w,h:p.h});
+ lay(x,p.cv);x.globalCompositeOperation='source-atop';at(x,0,0);line(x,[['rgba(20,12,18,.28)',5.4],['rgba(16,9,14,.5)',3.6],['#0d0810',2.4],['#54749c',.9]]);
+ x.globalCompositeOperation='destination-out';all(x,'fill');
+ at(w,0,0);w.fillStyle='#2a1a24';all(w,'fill');w.globalCompositeOperation='destination-out';at(w,.9,1.1);all(w,'fill');w.globalCompositeOperation='destination-in';lay(w,p.cv);
+ x.globalCompositeOperation='source-over';lay(x,w.canvas);
+ at(h,0,0);line(h,[['#4f9cff',2],['#eef7ff',.9]]);h.globalCompositeOperation='destination-out';all(h,'fill');h.globalCompositeOperation='destination-in';lay(h,p.cv);
+ return{pic:out(x),glow:out(h),fit:Z}}
 FIN[7]=c=>{
  if(c.cnt)return srCntFin(c);
  const C=AUC[7],X=c.x,Yb=c.y=scFloor(c.x,c.top+c.h-2),hb=c.h,top=Yb-hb,ps=c.ps,D=3.6,BL=46,T1=.82,TP=1.52,TK=1.92,TL=2.5;   /* top: its top once it stands
@@ -9967,7 +9998,10 @@ FIN[7]=c=>{
  const S0=[c.hx,c.hy],a0=S0[1]<scFloor(S0[0],S0[1]-2)-2?1:0,far=Math.abs(S0[0]-X),z0=clamp(W*.86/(far+150),1,1.22),yS=Q[1]+24,xS=reach(X+hs*(c.hw+36),yS,LA),Ye=Yb,xH=reach(X+hs*(c.hw+40),Ye,LH),xE=cx(xH+fh*6);
  const ty=Yb-c.py,q={pf:hs,pv:[-pvx/ps,0],rot:0,dx:0,dy:0,a:1,wh:0};   /* the picture faces the hero, comes down to the floor (ty: killed in the air) and
    turns about its back heel, onto its back; what goes below the floor then (a banner behind it) is cut off there, as in FIN[1] */
- const upd=t=>{q.dx=0;q.rot=0;q.dy=ty*ease(t/.3);q.clip=undefined;q.wh=t>=T1&&t<T1+.2?1-(t-T1)/.2:0;
+ /* the hole, at the angle the axe is held at while it is stuck (from T1+.24 to TP) */
+ const hole=(()=>{const k=PZ;try{scHero(xH,Ye,Object.assign({f:fh},LH));faAim(PZ,Q);const h=faHand(PZ);return srHole(c,clamp(Math.atan2(h.dy,Math.abs(h.dx)),-SRHO.a,SRHO.a))}finally{PZ=k}})();
+ const upd=t=>{q.dx=0;q.rot=0;q.dy=ty*ease(t/.3);const gl=t>=TP?clamp(1-(t-TP)/1.9,0,1):0;q.pic=t>=TP?hole.pic:undefined;   /* the axe comes out: the hole is there, its edge still hot */
+  q.ov=gl>0?a=>{const p=hole.glow;g.globalAlpha=a*gl;g.drawImage(p.cv,p.ox,p.oy,p.w,p.h)}:null;q.clip=undefined;q.wh=t>=T1&&t<T1+.2?1-(t-T1)/.2:0;
   if(t>=T1&&t<TP)q.dx=Math.sin(t*95)*1.1;   /* the lightning running through it */
   if(t>=TK){const u=clamp((t-TK)/.38,0,1),v=clamp((t-TK-.03)/(TL-TK-.03),0,1);q.dx=-hs*KX*eOut(u);q.rot=-1.45*v*v;q.clip=Yb+1;
    if(t>=TL)q.rot=-1.45+.07*Math.sin(PI*clamp((t-TL)/.22,0,1))}};
@@ -10000,7 +10034,8 @@ FIN[7]=c=>{
   [3.05,()=>sfx('fin_axe_shoulder',{x:xE})],[3.3,()=>sfx('fin_end')]];
  return{d:D,beats,rest:3,
   go(){P.x=xE;P.y=Ye;P.on=true;P.vy=0;P.dash=0;P.f=fh;SCN.fx=(S0[0]+X)/2;SCN.fy=Math.min(Yb,S0[1])-70;upd(0);pose0(0)},   /* the camera between them until the leap */
-  body(){faPic(c,Object.assign({},q,{a:1,wh:0}))},   /* the remains, handed over at the end (rms): it lies on its back where it fell */
+  body(){faPic(c,Object.assign({},q,{a:1,wh:0,ov:null}))},   /* the remains, handed over at the end (rms): it lies on its back where it fell, the hole in it */
+  skp(){c.pic=hole.pic},   /* skipped before that: its picture as it stood crumbles, with the hole all the same */
   tick(dt){upd(SCN.t);scTick(c,dt)},
   bk(){faPic(c,q);const t=SCN.t;if(t>=T1&&t<TP+.3)halo(Q[0],Q[1],34,C[0],.75*(1-clamp((t-TP)/.3,0,1)));scGhosts(c,C[1])},
   fr(){scParts(c)}}};
