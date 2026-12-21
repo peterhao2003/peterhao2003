@@ -5247,7 +5247,7 @@ function bqHand(u,off,ang){const v=BQV,sx=11.5-Math.cos(ang)*(5+off),sy=-36-Math
 /* after the arrow has left: the string hand flies back past the cheek, then drops */
 function bqFling(tq,o0,rc){const v=BQV,fx0=-8-6*rc,fy0=-33;v.bk=1;
  if(tq<.5){const q=eOut(tq/.5);v.bx=lerp(6.5-o0,fx0,q);v.by=lerp(-36,fy0,q)}else{const q=ease((tq-.5)/.5);v.bx=lerp(fx0,-5.5,q);v.by=lerp(fy0,-26,q)}}
-function bqPose(sp,aim,no){const v=BQV,z=BQZ;v.on=v.bk=v.gr=0;if(no)return null;
+function bqPose0(sp,aim,no){const v=BQV,z=BQZ;v.on=v.bk=v.gr=0;if(no)return null;
  z.dy=0;
  if(sp&&P.act==='L'){const a=WP[3].L,rc=P.bqRc||0,o0=3+16*rc,tl=sp.tilt*.5;
   if(!P.did){z.off=o0+1.5*clamp(P.e/a.h,0,1);z.ang=aim+tl-.03-.09*rc;z.lean=-.03-.08*rc;z.dx=-1.5*rc;z.st=.25+.3*rc;v.on=1;v.n=bqShow(0);v.c=rc;v.vib=0;v.fl=0;v.hv=0}
@@ -7442,6 +7442,90 @@ const SWFA={L:[{t:'thr',an:.45,pull:-7,push:13,lg:3},{t:'thr',an:-.4,pull:-7,pus
 SWG[6]={L:[{t:'tthr',tr:1,an:-.05,pull:-12,push:34,lg:6},{t:'twirl',tr:1,lg:2},{t:'fork',tr:1,hop:7,lg:7}],H:[{t:'pin',tr:1,lg:11},{t:'surge',tr:1,lg:9}]};
 SWGA[6]={L:[{t:'tthr',tr:1,an:.6,pull:-10,push:32,lg:3},{t:'twirl',tr:1,lg:2},{t:'tthr',tr:1,an:.95,pull:-12,push:36,lg:4}],H:[{t:'pin',tr:1,air:1,lg:6}]};
 SWS[6]=SWS[1];
+/* ---- the Sword's, the Axe's, the Daggers' and the bare fists' swings as motions of the whole body (the owner: "also imrpove all weapon's animations"; 2026-12-22) ----
+   Only the drawing: when a blow lands, its reach, damage and cost are WP's as before, and the rows of SWG, SWGA, SWF and SWFA are untouched (the ocean still
+   draws them plainly). A row that has key frames here (WAM) is drawn from them by waPose, called at the end of swingPose. A key is a moment u of the attack
+   (0 it begins, 1 the blow lands, 2 the follow-through ends, 3 the attack ends) and what is new at it, by name (WAN): an the weapon's angle, aa and rd where
+   the weapon hand is from its shoulder, ln the lean, dx dy the shift of the body, ba br the back hand from its shoulder, tf kf tb kb the legs, g2 how fully the
+   back hand is on the grip (sword, axe: `two` along the weapon from the front hand) or the angle of the blade in the back hand (daggers: d2), tw the back
+   shoulder coming forward, rl a roll of the whole body, sp a turn of the body. Between keys the pose runs on a smooth curve through them in real time, so the
+   weapon is fastest as the blow lands and is seen there in that frame. The weapon's angle and the legs may end away from rest (psm blends them on; the next
+   step of a chain starts from where the last one ended: waQ, the main draw only); the hand, the lean and the shift end at rest. a0 a1: the sweep the trail
+   and the blur follow; mb: when the blur shows (in u). */
+const WAN=['an','aa','rd','ln','dx','dy','ba','br','tf','kf','tb','kb','g2','tw','rl','sp'],WAR=[-.3,.14,9.8,0,0,0,0,13.2,0,0,0,0,0,0,0,0],WAO=[0,-1,-1,-1,-1,-1,-1,-1,1,2,3,4,-1,-1,-1,-1],
+ WAA=[0,-.6,1,.2,1.05],WAL=[-.4,.35,.35,.2],WAM=new Map(),waQ={i:-1,e:0,c:-9,v:null,s:null,r:null,li:-1,lc:0};
+function waSet(row,K,o){let p=WAR.slice();const L=[[0].concat(p)];for(const k of K){p=p.slice();WAN.forEach((n,i)=>{if(k[n]!==undefined)p[i]=k[n]});L.push([k.u].concat(p))}WAM.set(row,Object.assign({K:L,mb:[.5,1.6]},o))}
+function waPose(o,v,a){const W=WAM.get(v);if(!W||oqpOn()||P.sb)return;
+ const K=W.K,n=K.length,hp=o.hp,s=Math.min(.2,(1-hp)*.55),p=o.p,X=W.X||(W.X=K.map(k=>{const u=k[0];return u<=1?u*hp:u<=2?hp+(u-1)*s:hp+s+(u-2)*(1-hp-s)}));
+ let S0=null;if(PSMD){if(waQ.i!==P.aid||P.e<waQ.e){const d=PSC-waQ.c;waQ.s=waQ.v&&d>=0&&d<.05?waQ.v:null;waQ.i=P.aid}S0=waQ.s}   /* a chain: from where the last swing ended */
+ const val=(i,c)=>i===0&&WAO[c-1]>=0&&(S0||P.air&&c>1)?(S0||WAA)[WAO[c-1]]:K[i][c];   /* in the air the legs start from a jump's, not from standing */
+ let i=0;while(i<n-2&&p>=X[i+1])i++;
+ const h=X[i+1]-X[i],t=clamp((p-X[i])/h,0,1),t2=t*t,t3=t2*t,R=[];
+ for(let c=1;c<=16;c++){const y0=val(i,c),y1=K[i+1][c],d=(y1-y0)/h,dl=i>0?(y0-val(i-1,c))/(X[i]-X[i-1]):0,dr=i<n-2?(K[i+2][c]-y1)/(X[i+2]-X[i+1]):0,
+   m0=dl*d>0?2*dl*d/(dl+d):0,m1=dr*d>0?2*dr*d/(dr+d):0;   /* the slope at a key: none at a turning point, so nothing overshoots */
+  R.push((2*t3-3*t2+1)*y0+(t3-2*t2+t)*h*m0+(3*t2-2*t3)*y1+(t3-t2)*h*m1)}
+ if(P.air&&P.on){let k=1;if(PSMD){if(waQ.li!==P.aid){waQ.li=P.aid;waQ.lc=PSC}k=ease(clamp((PSC-waQ.lc)/.1,0,1))}   /* a swing begun in the air that lands before it ends: the roll runs out and the legs stand, over 0.1 s */
+  R[14]=lerp(R[14],R[14]>PI?TAU:0,k);R[5]=lerp(R[5],0,k);for(let c=0;c<4;c++)R[8+c]=lerp(R[8+c],WAL[c],k)}else if(PSMD)waQ.li=-1;
+ const u=p<hp?p/hp:o.q<1?1+o.q:2+o.r,e=ease(clamp(Math.min(P.e/.05,(a.t-P.e)/.07),0,1)),rd=Math.min(R[2],16.2);
+ o.ang=R[0];o.off=0;o.lean=R[3];o.dx=R[4];o.dy=R[5];o.spin=R[15];o.rl=R[14];o.st=e;if(W.t)o.t=W.t;if(W.a0!==undefined){o.a0=W.a0;o.a1=W.a1}
+ o.wa={hx:Math.cos(R[1])*rd,hy:Math.sin(R[1])*rd,ba:R[6],br:R[7],lg:[R[8],R[9],R[10],R[11]],gp:W.d2?0:R[12],two:W.two||0,tw:R[13],e,d2:W.d2&&!P.fst&&P.w===4&&P.dg>=2?{a:R[12]}:null,fs:P.fst?1:0,bt:W.bt||null};o.mb=!o.wa.d2&&u>W.mb[0]&&u<W.mb[1]?1:0;
+ if(PSMD){waQ.v=[R[0],R[8],R[9],R[10],R[11]];waQ.c=PSC;waQ.e=P.e}}
+/* the back hand of such a swing: where the keys put it (on the grip by gp), within reach of its shoulder, eased in from and out to where it would be
+   anyway (e). Past the chest the arm is drawn in front of the body (fr) */
+function waBk(wa,bX,bY,bsy,hX,hY,ca,sa){const sx=-3.9+wa.tw;let x=sx-wa.br*Math.sin(wa.ba),y=bsy+wa.br*Math.cos(wa.ba);
+ if(wa.gp>0){x=lerp(x,hX+ca*wa.two,wa.gp);y=lerp(y,hY+sa*wa.two,wa.gp)}
+ const d=Math.hypot(x-sx,y-bsy);if(d>16.2){x=sx+(x-sx)*16.2/d;y=bsy+(y-bsy)*16.2/d}
+ x=lerp(bX,x,wa.e);y=lerp(bY,y,wa.e);wa.fr=x>=7.5;return wa.B=[lerp(-3.9,sx,wa.e),bsy,x,y]}
+/* the second dagger: in the back hand (it leaves the front hand as the swing begins and is back there as it ends) */
+function waDg(wa,wX,wY,ang){const e=wa.e,B=wa.B;g.save();g.translate(lerp(wX,B[2],e),lerp(wY,B[3],e));g.rotate(lerp(ang,wa.d2.a,e));weapon2(0,lerp(11,5,e),0,4,0,1,(P.en&&P.en[4])|0);g.restore()}
+/* in front of the body: the back arm when it is past the chest, its dagger or fist; and what the tests read (waQ.r, the hero's own space) */
+function waFr(wa,arm2,c1,c2,skin,wX,wY,ang,hX,hY){const B=wa.B;
+ if(B&&wa.fr)arm2(B[0],B[1],B[2],B[3],c1,c2);
+ if(wa.d2&&B&&(wa.fr||wa.e<1))waDg(wa,wX,wY,ang);
+ if(B&&wa.fr&&wa.fs){g.fillStyle=skin;circ(B[2],B[3],3.7);g.fill();g.stroke()}
+ if(PSMD)waQ.r={f:[hX,hY],b:B?[B[2],B[3]]:null,sb:B?[B[0],B[1]]:null,fr:!!wa.fr,c:PSC}}
+/* the trail of a blow made with the back hand (bt: its kind, the sweep or the direction, 1 = the front hand's trail as well) */
+function waTr(sp){const wa=sp.wa,bt=wa.bt,B=wa.B;if(!bt||!B)return false;const fa=sp.q<1?1:Math.max(0,1-sp.r*1.7);if(!(fa>0))return !bt[3];
+ g.globalAlpha=fa*.9;const a=wa.d2?wa.d2.a:bt[2];
+ if(bt[0]==='arc'){const d=sgn(bt[2]-bt[1]),cur=sp.q<1?a:bt[2],as=cur-d*Math.min(Math.abs(cur-bt[1]),2.7);crescent(B[2],B[3],sp.R*.85,as,cur,sp.col,1,.3)}
+ else thrustFx(B[2],B[3],Math.cos(a),Math.sin(a),(wa.d2?34:2)+16+(P.act==='H'?14:0),sp.col,P.aid);
+ g.globalAlpha=1;return !bt[3]}
+waSet(SWG[0].L[0],[{u:.45,an:-2.15,aa:-1.15,rd:11,ln:-.06,dx:-1,ba:-.7,br:12,tf:-.15,kf:.2,tb:.2,kb:.2},{u:1,an:.3,aa:.05,rd:15.5,ln:.13,dx:4,ba:.7,tf:-.5,kf:.35,tb:.45,kb:.1},{u:1.6,an:.95,aa:.75,rd:13,ln:.17,dx:5,ba:1},{u:3,an:.75,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:-2.15,a1:.95});
+waSet(SWG[0].L[1],[{u:.5,an:1.1,aa:1.9,rd:9,ln:.1,dx:1,ba:-.2,tf:-.45,kf:.6,tb:.35,kb:.45,tw:2},{u:1,an:-.1,aa:-.2,rd:15.5,ln:.02,dx:4,ba:.9,tf:-.4,kf:.25,tb:.4,kb:.05,tw:0},{u:1.3,an:-.45,aa:-.45},{u:2,an:-1.55,aa:-1,rd:14,ln:-.08,dx:4,dy:-2,ba:1.2},{u:3,an:-1.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:1.1,a1:-1.55});
+waSet(SWG[0].L[2],[{u:.5,an:-.1,aa:.9,rd:4,ln:-.08,dx:-4,ba:-1.2,br:13,tf:-.2,kf:.35,tb:.25,kb:.35},{u:1,an:0,aa:-.02,rd:16.2,ln:.2,dx:9,ba:1.45,br:14,tf:-.95,kf:.75,tb:.75,kb:.05},{u:1.8,an:.02,dx:10},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,br:13.2,tf:-.3,kf:.2,tb:.26,kb:.08}],{});
+waSet(SWG[0].H[0],[{u:.3,an:-1.3,aa:-.9,rd:11,ln:.05,tf:-.5,kf:.9,tb:.3,kb:.8,g2:1},{u:.7,an:-3.3,aa:-1.75,rd:13.5,ln:-.14,dx:2,dy:-9,tf:-.3,kf:.5,tb:.5,kb:.6},{u:1,an:.5,aa:.45,rd:15,ln:.3,dx:8,dy:0,tf:-.8,kf:1,tb:.6,kb:.5,tw:3},{u:1.5,an:.78,aa:.6,rd:14,ln:.34},{u:2.3,an:.8},{u:3,an:.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.3,kf:.2,tb:.26,kb:.08,g2:0,tw:0}],{a0:-3.3,a1:.78,two:-6,mb:[.7,1.4]});
+waSet(SWG[0].H[1],[{u:.35,an:2.5,aa:2,rd:9,ln:.08,ba:-.9,tf:-.4,kf:.7,tb:.4,kb:.6,tw:2},{u:.6,an:2.3,sp:0},{u:1,an:.05,aa:-.05,rd:16,ln:.1,dx:6,ba:1.2,tf:-.6,kf:.4,tb:.55,kb:.1,tw:0,sp:6.283},{u:1.6,an:.9,aa:.8,rd:13,ln:.16},{u:3,an:.5,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{});
+waSet(SWGA[0].L[0],[{u:.45,an:-2.4,aa:-1.3,rd:11,ln:-.1,ba:-1.6,br:12,tf:-.9,kf:1.25,tb:-.05,kb:1.3},{u:1,an:.5,aa:.5,rd:15.5,ln:.2,ba:1.3,tf:-.5,kf:.7,tb:.4,kb:.9,rl:.25},{u:1.6,an:1.5,aa:1.1,rd:13,ln:.25,tf:-.3,kf:.3,tb:.7,kb:.6,rl:.3},{u:3,an:1,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{a0:-2.4,a1:1.5});
+waSet(SWGA[0].L[1],[{u:.5,an:-1.5,aa:-1.3,rd:14,ba:-.4,br:9,tf:-1.1,kf:1.6,tb:-.5,kb:1.7,rl:.75},{u:1,an:-1.2,aa:-1.1,rd:16,rl:1.7},{u:2,an:-1,rl:3.5},{u:3,an:-.6,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:6.283}],{t:'arc',a0:-3.2,a1:-1});
+waSet(SWGA[0].L[2],[{u:.5,an:1.9,aa:1.5,rd:10,ln:.15,ba:-.5,tf:-.2,kf:.9,tb:.5,kb:1},{u:1,an:0,aa:-.2,rd:15.5,ln:-.05,ba:1,tf:-.9,kf:.3,tb:.1,kb:.7,rl:-.1},{u:1.3,an:-.4,aa:-.45},{u:2,an:-1.8,aa:-1.3,rd:14,ln:-.1,tf:-1.1,kf:.2,tb:-.1,kb:.5,rl:-.3},{u:3,an:-1.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{a0:1.9,a1:-1.8});
+waSet(SWGA[0].H[0],[{u:.35,an:-2,aa:-1.5,rd:12,tf:-.6,kf:1.2,tb:-.1,kb:1.4,g2:1,rl:-.2},{u:.75,an:-3.5,aa:-1.9,rd:13.5,ln:-.1,tf:.2,kf:1.3,tb:.5,kb:1.5,rl:-.5},{u:1,an:.35,aa:.3,rd:15.5,ln:.2,tf:-1.2,kf:.5,tb:-.9,kb:.6,tw:3,rl:.4},{u:1.6,an:1,aa:.8,rd:14,rl:.5},{u:3,an:.6,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:0,tw:0,rl:0}],{a0:-3.5,a1:1,two:-6,mb:[.75,1.4]});
+waSet(SWG[2].L[0],[{u:.55,an:-2,aa:-1.2,rd:12,ln:-.1,dx:-2,ba:-.9,br:12,tf:-.2,kf:.25,tb:.25,kb:.3},{u:1.1,an:.05,aa:.05,rd:15.5,ln:.14,dx:3,ba:.6,tf:-.5,kf:.45,tb:.45,kb:.15},{u:1.35,an:.3,aa:.3},{u:1.7,an:.9,aa:.9,rd:13.5,ln:.3,dx:6,ba:1.1,tf:-.6,kf:.7,tb:.5,kb:.3},{u:2.3,an:.95,ln:.28},{u:3,an:.7,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:-2,a1:.9});
+waSet(SWG[2].L[1],[{u:.5,an:1.15,aa:1.5,rd:10,ln:.2,dx:1,ba:.5,tf:-.5,kf:.7,tb:.4,kb:.5},{u:1.1,an:-.2,aa:-.3,rd:15.5,ln:-.02,dx:3,ba:.9,tf:-.4,kf:.2,tb:.4,kb:.1},{u:1.4,an:-.6,aa:-.6,rd:15,ln:-.06},{u:2.1,an:-2.1,aa:-1.3,rd:13,ln:-.16,dx:1,dy:-2,ba:.2},{u:2.5,an:-2.4,aa:-1.4,rd:11,ln:-.14},{u:3,an:-2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:1.15,a1:-2});
+waSet(SWG[2].L[2],[{u:.2,an:-1.6,aa:-1.2,rd:10,ln:-.05,ba:-.8,tf:-.3,kf:.5,tb:.3,kb:.5,sp:0},{u:1.05,an:.05,aa:.05,rd:16,ln:.12,dx:5,ba:1,tf:-.55,kf:.4,tb:.5,kb:.1,sp:6.283},{u:1.35,an:-.15,aa:-.1},{u:2.1,an:-1.3,aa:-.9,rd:13,ln:-.06,dx:6},{u:3,an:-.9,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{t:'spin'});
+waSet(SWG[2].H[0],[{u:.25,an:-.9,aa:-.6,rd:11,ln:.08,tf:-.5,kf:.9,tb:.3,kb:.8,g2:1},{u:.6,an:-3.7,aa:-1.9,rd:13,ln:-.2,dx:-2,dy:-3,tf:-.3,kf:.5,tb:.4,kb:.6},{u:.82,an:-3.2,aa:-1.8,rd:14,ln:-.1,dx:3,dy:-13,tf:-.9,kf:1.2,tb:.2,kb:1.3},{u:1,an:.42,aa:.4,rd:15,ln:.3,dx:9,dy:0,tf:-.9,kf:1.1,tb:.7,kb:.6,tw:3},{u:1.4,an:.58,aa:.55,rd:14,ln:.36},{u:2.2,an:.56},{u:2.6,an:.3,aa:.3,rd:11,ln:.1,dx:5},{u:3,an:.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.3,kf:.2,tb:.26,kb:.08,g2:0,tw:0}],{a0:-3.2,a1:.58,two:-8,mb:[.82,1.3]});
+waSet(SWG[2].H[1],[{u:.3,an:2.5,aa:2.2,rd:10,ln:.14,dx:-2,tf:-.5,kf:.8,tb:.4,kb:.7,g2:1},{u:.7,an:2.35,aa:2,rd:11,ln:.2,dx:-3},{u:1,an:.25,aa:.35,rd:15.5,ln:.1,dx:5,tf:-.5,kf:.4,tb:.5,kb:.2,tw:3},{u:1.5,an:-1.6,aa:-1.2,rd:14.5,ln:-.14,dx:6,dy:-9,tf:-.4,kf:.6,tb:.2,kb:.7},{u:2.2,an:-2.1,aa:-1.5,rd:12,ln:-.08,dy:0,tf:-.4,kf:.5,tb:.35,kb:.4},{u:3,an:-1.4,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.3,kf:.2,tb:.26,kb:.08,g2:0,tw:0}],{t:'arc',a0:2.35,a1:-1.6,two:-8,mb:[.7,1.5]});
+waSet(SWGA[2].L[0],[{u:.5,an:-2.6,aa:-1.5,rd:12,ln:-.1,ba:-1.4,tf:-1.1,kf:1.5,tb:-.4,kb:1.6,rl:-.15},{u:1.1,an:.25,aa:.3,rd:15.5,ln:.2,ba:1.2,tf:-.2,kf:.3,tb:.6,kb:.7,rl:.3},{u:1.4,an:.6,aa:.6},{u:2.1,an:1.7,aa:1.2,rd:13,rl:.45},{u:3,an:1.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{t:'arc',a0:-2.6,a1:1.7});
+waSet(SWGA[2].L[1],[{u:.25,an:-.3,aa:-.2,rd:13,ba:1.2,tf:-.9,kf:1.2,tb:-.2,kb:1.4,sp:0},{u:1.05,an:.2,aa:.15,rd:16,ln:.16,dy:-3,tf:-.7,kf:.9,tb:.3,kb:1,rl:.12,sp:6.283},{u:1.4,an:.3,aa:.25},{u:2,an:.7,aa:.6,rd:13,rl:.2},{u:3,an:.4,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{t:'spin'});
+waSet(SWGA[2].L[2],[{u:.5,an:2.1,aa:1.7,rd:11,ln:.2,ba:-.4,tf:-.3,kf:1,tb:.5,kb:1.1,rl:.2},{u:1.1,an:.05,aa:-.1,rd:15.5,ln:-.05,ba:1,tf:-1,kf:.3,tb:0,kb:.6,rl:-.1},{u:1.4,an:-.35,aa:-.4},{u:2.1,an:-2,aa:-1.4,rd:14,ln:-.12,tf:-1.2,kf:.2,tb:-.3,kb:.4,rl:-.4},{u:3,an:-1.6,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{a0:2.1,a1:-2});
+waSet(SWGA[2].H[0],[{u:.3,an:-2.2,aa:-1.6,rd:12,tf:-.4,kf:1,tb:.2,kb:1.2,g2:1,rl:-.25},{u:.5,an:-2.4,aa:-1.7,rd:13,tf:-1.2,kf:1.7,tb:-.6,kb:1.8,rl:-.3},{u:1,an:.75,aa:.5,rd:15.5,ln:.1,tf:-.5,kf:.4,tb:.5,kb:.6,tw:3,rl:6.283},{u:1.6,an:1.2,aa:.8,rd:14},{u:3,an:.8,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:0,tw:0}],{t:'arc',a0:-2.4,a1:1.2,two:-8,mb:[.8,1.4]});
+waSet(SWG[4].L[0],[{u:.35,an:-1.4,aa:-.8,rd:8,ln:-.03,ba:-1.9,br:8,tf:-.15,kf:.2,tb:.15,kb:.2,g2:-1.2,tw:4},{u:.92,an:.1,aa:0,rd:15.5,ln:.12,dx:4,ba:-1.8,tf:-.5,kf:.4,tb:.45,kb:.15,g2:-1.1},{u:1.6,an:.3,aa:.12,dx:5},{u:2.3,an:.95,aa:.6,rd:12},{u:3,an:.5,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{a0:-1.4,a1:.95,d2:1});
+waSet(SWG[4].L[1],[{u:.35,an:.5,aa:.9,rd:8,ba:-1.9,br:10,g2:-1.3,tw:5},{u:.92,an:.4,aa:1.4,rd:6,ln:.14,dx:5,ba:-1.55,br:16.2,tf:-.55,kf:.45,tb:.5,kb:.15,g2:.05,tw:7},{u:1.6,dx:6,ba:-1.45,g2:.25},{u:2.3,ba:-1.1,br:13,g2:.9,tw:6},{u:3,an:.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,g2:.3,tw:0}],{d2:1,bt:['arc',-1.3,.9]});
+waSet(SWG[4].L[2],[{u:.35,an:-.1,aa:.6,rd:6,ln:-.04,dx:-1,ba:-1.1,br:8,tf:-.2,kf:.3,tb:.2,kb:.3,g2:.1,tw:4},{u:.92,an:-.08,aa:-.1,rd:16.2,ln:.2,dx:8,ba:-1.4,br:16.2,tf:-.85,kf:.7,tb:.65,kb:.05,g2:.12,tw:7},{u:1.6,dx:9},{u:2.3,aa:0,rd:12,dx:6,ba:-1.3,br:12},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,g2:0,tw:0}],{d2:1,bt:['thr',0,.12,1]});
+waSet(SWG[4].H[0],[{u:.5,an:-2.4,aa:-1.9,rd:8,ln:-.1,dx:-2,ba:-.5,br:9,tf:-.3,kf:.6,tb:.3,kb:.6,g2:2.2,tw:5},{u:1,an:.3,aa:.2,rd:15.5,ln:.2,dx:6,ba:-1.8,br:16,tf:-.7,kf:.6,tb:.6,kb:.2,g2:-.3,tw:7},{u:1.3,an:.55,aa:.4,ba:-1.95,g2:-.6},{u:1.9,an:1.2,aa:.9,rd:13,ln:.24,dx:7,ba:-2.4,br:14,g2:-1.4},{u:3,an:.4,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,g2:0,tw:0}],{a0:-2.4,a1:1.2,d2:1});
+waSet(SWG[4].H[1],[{u:.4,an:2.6,aa:2,rd:8,ln:.1,ba:.9,br:10,tf:-.4,kf:.7,tb:.4,kb:.6,g2:2.8,sp:0},{u:1,an:.05,aa:0,rd:16,ln:.12,dx:5,ba:-1.35,br:15,tf:-.6,kf:.4,tb:.5,kb:.1,g2:.2,tw:6,sp:6.283},{u:1.3,an:.15,aa:.1,g2:.1},{u:1.9,an:.7,aa:.5,rd:14,ba:-2,br:13,g2:-.6},{u:3,an:.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,g2:0,tw:0}],{d2:1});
+waSet(SWGA[4].L[0],[{u:.35,an:-1.2,aa:-1,rd:10,ba:-2.1,br:10,tf:-.9,kf:1.3,tb:-.1,kb:1.3,g2:-1.2,tw:4},{u:.92,an:.45,aa:.4,rd:15.5,ln:.2,ba:-1.2,br:15.5,tf:-.4,kf:.5,tb:.5,kb:.8,g2:.6,tw:6,rl:.2},{u:1.6,an:.65,aa:.55,ba:-1.1,g2:.8},{u:2.3,an:1.6,aa:1.1,rd:13,ba:-.5,br:13,g2:1.7,rl:.3},{u:3,an:.6,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:.6,tw:0,rl:0}],{a0:-1.2,a1:1.6,d2:1});
+waSet(SWGA[4].L[1],[{u:.3,an:-.4,aa:-.3,rd:12,ba:.6,br:11,tf:-.9,kf:1.3,tb:-.2,kb:1.4,g2:1.9,sp:0},{u:.92,an:.1,aa:.05,rd:16,ln:.1,dx:3,dy:-2,ba:1,br:12,tf:-1,kf:1.5,tb:-.3,kb:1.5,g2:2.7,sp:6.283},{u:1.6,an:.2,aa:.15,g2:2.75},{u:2.3,an:1,aa:.7,rd:13,ba:.7,br:12,tf:-.6,kf:.9,tb:.2,kb:1,g2:2.2},{u:3,an:.5,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:.5}],{d2:1});
+waSet(SWGA[4].L[2],[{u:.35,an:.8,aa:.9,rd:9,ba:-2.1,br:10,tf:-.3,kf:.9,tb:.3,kb:1,g2:-1.2,tw:4,rl:.1},{u:.92,an:-.25,aa:-.2,rd:15.5,ln:.05,dx:5,dy:-2,ba:-1.3,br:15.5,tf:-.9,kf:.4,tb:.5,kb:.6,g2:.5,tw:6,rl:-.1},{u:1.6,an:-.45,aa:-.35,ba:-1.2,g2:.7},{u:2.3,an:-1.4,aa:-1,rd:13,ba:-.7,br:13,g2:1.4,rl:-.2},{u:3,an:-.8,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:.6,tw:0,rl:0}],{t:'cross',a0:.8,a1:-1.4,d2:1});
+waSet(SWGA[4].H[0],[{u:.45,an:-2.7,aa:-2.2,rd:14,ln:-.1,ba:1.6,br:14,tf:.2,kf:1.2,tb:.5,kb:1.4,g2:2.9,rl:-.35},{u:1,an:.3,aa:.25,rd:15.5,ln:.2,ba:-1.35,br:16,tf:-1.2,kf:.5,tb:-.9,kb:.6,g2:.1,tw:7,rl:.4},{u:1.3,an:.5,aa:.4,ba:-1.45,g2:-.1},{u:1.9,an:1.3,aa:.9,rd:13,ba:-1.7,br:13,g2:-.4,rl:.5},{u:3,an:.8,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,g2:.3,tw:0,rl:0}],{a0:-2.7,a1:1.3,d2:1});
+waSet(SWF.L[0],[{u:.35,an:-.05,aa:-.45,rd:9,ln:.02,ba:-2,br:8,tf:-.2,kf:.25,tb:.2,kb:.2,tw:5},{u:.92,aa:-.08,rd:16.2,ln:.1,dx:4,tf:-.5,kf:.4,tb:.45,kb:.15},{u:1.6,dx:5},{u:2.3,aa:-.4,rd:9,dx:3},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{});
+waSet(SWF.L[1],[{u:.35,an:-.02,aa:-.5,rd:8,ba:-1.8,br:9,tw:4},{u:.92,aa:-.9,rd:6,ln:.16,dx:6,ba:-1.5,br:16.2,tf:-.6,kf:.45,tb:.55,kb:.1,tw:8},{u:1.6,dx:7},{u:2.3,dx:4,ba:-1.8,br:10,tw:5},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{bt:['thr',0,-.02]});
+waSet(SWF.L[2],[{u:.35,an:-.4,aa:1,rd:10,ln:.1,dx:1,ba:-2,br:8,tf:-.35,kf:.5,tb:.3,kb:.45,tw:5},{u:.92,an:-.5,aa:.75,rd:15.5,ln:.2,dx:6,tf:-.75,kf:.85,tb:.55,kb:.55},{u:1.6,an:-.6,aa:.6,dx:7},{u:2.3,an:-.9,aa:-.3,rd:12,ln:.02,tf:-.5,kf:.4,tb:.4,kb:.2},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{});
+waSet(SWF.H[0],[{u:.55,an:.3,aa:-.2,rd:14,ln:-.14,dx:-3,ba:1.9,br:12,tf:-.2,kf:.4,tb:.3,kb:.5,tw:-3},{u:.85,aa:.3,rd:10,ba:3.7,tw:3},{u:1,an:.35,aa:1.2,rd:7,ln:.24,dx:8,ba:4.75,br:16.2,tf:-.8,kf:.6,tb:.65,kb:.1,tw:8},{u:1.3,dx:9,ba:4.85},{u:1.9,ln:.28,ba:5.3,br:14},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:6.283,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{bt:['thr',0,.35]});
+waSet(SWF.H[1],[{u:.55,an:-1.2,aa:1.5,rd:11,ln:.22,ba:-2,br:8,tf:-.7,kf:1.2,tb:.5,kb:1,tw:5},{u:1,an:-1.25,aa:-.35,rd:15.5,ln:-.02,dx:5,dy:-4,tf:-.4,kf:.3,tb:.3,kb:.2},{u:1.3,aa:-.6,dy:-7},{u:1.8,an:-1.4,aa:-1.3,rd:16,ln:-.12,dx:6,dy:-11,tf:-.5,kf:.6,tb:.1,kb:.7},{u:2.5,aa:-.8,rd:10,ln:0,dy:0,tf:-.4,kf:.5,tb:.35,kb:.4},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.4,kf:.35,tb:.35,kb:.2,tw:0}],{});
+waSet(SWFA.L[0],[{u:.35,an:.35,aa:-.9,rd:11,ba:-1.5,br:9,tf:-.9,kf:1.3,tb:-.1,kb:1.3,tw:4},{u:.92,an:1,aa:.45,rd:16,ln:.2,ba:.9,br:12,tf:-.4,kf:.5,tb:.5,kb:.8,tw:0,rl:.2},{u:1.6,aa:.6},{u:2.3,aa:1,rd:13,rl:.3},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,tw:0,rl:0}],{});
+waSet(SWFA.L[1],[{u:.35,an:.5,aa:-.5,rd:8,ba:-1.8,br:9,tw:4},{u:.92,aa:-1,rd:6,ln:.2,ba:-1.1,br:16.2,tf:-.8,kf:.9,tb:.5,kb:.6,tw:8,rl:.15},{u:1.6,ba:-1.05},{u:2.3,ba:-1.5,br:10,tw:5},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,tw:0,rl:0}],{bt:['thr',0,.5]});
+waSet(SWFA.L[2],[{u:.35,an:.3,aa:-.7,rd:12,ba:-2,br:13,tf:-.2,kf:1,tb:.3,kb:1.1,tw:5,rl:-.1},{u:.92,an:.9,aa:.3,rd:16,ln:.2,ba:-1.3,br:16.2,tf:-.9,kf:.6,tb:-.5,kb:.7,tw:7,rl:.25},{u:1.6,aa:.45,ba:-1.2},{u:2.3,aa:.9,rd:13,ba:-.8,br:13,rl:.35},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,tw:0,rl:0}],{bt:['thr',0,.9,1]});
+waSet(SWFA.H[0],[{u:.5,an:.3,aa:-2.6,rd:7,ln:-.1,ba:-1.6,br:12,tf:-1.1,kf:1.6,tb:-.5,kb:1.7,tw:4,rl:-.3},{u:1,aa:-.25,rd:16.2,ln:.15,ba:1.2,br:13,tf:.3,kf:.2,tb:.6,kb:.4,tw:0,rl:.75},{u:1.7,rl:.85},{u:3,an:-.3,aa:.14,rd:9.8,ln:0,dx:0,dy:0,tf:-.5,kf:.8,tb:.2,kb:.9,rl:0}],{});
 /* Storm's Rage's own swings (the owner: "make a better animation for the new weapons", chosen as heavy two-handed swings). Only the drawing: when a blow lands,
    how far it reaches and what it does are WP[7]'s, as before. Both hands stay on the haft: high up they are apart, and as the axe comes down the far hand
    slides to the near one while the near one slides to the end of the haft, as with a real felling axe. On the ground, light: a chop that stops at the floor, a
@@ -7555,6 +7639,140 @@ function trTrail(sp,px,py,hX,hY,ca,sa,ang){
   /* drops shed along the arc */
   g.fillStyle='#bff8ee';for(let i=0;i<6;i++){const u=hsh(P.aid,30+i),a=lerp(as,cur,u),rr0=R*(1.02+.1*hsh(P.aid,40+i))+sp.r*14;g.globalAlpha=al*(1-sp.r)*.9;circ(px+Math.cos(a)*rr0,py+Math.sin(a)*rr0,1.6+hsh(P.aid,50+i)*1.4);g.fill()}
   g.globalAlpha=al}}
+/* ---------- wb: attacks drawn with the whole body, for the Spear, the rapier, the bow and the shield moves (the owner: "also imrpove all weapon's
+   animations"; 2026-12-22). Only the drawing: when a blow lands, what it reaches, costs and does stay with WP and strike(). A row of the swing book
+   that names a track (zk) is drawn from that track by wbPose instead of its plain type; the row keeps its type and numbers for its trail, and for
+   the ocean, where the plain type is drawn as before (oqpOn). The Trident with a shield shares the Spear's shield rows and keeps the plain moves.
+   A track is a list of keys in time: t runs from -1 (the key is pressed) over 0 (the blow lands) to 1 (the attack ends); before the first key and
+   after the last the hero is at rest, so a chain flows from one step into the next. A key says, in the hero's own space (x ahead, y up negative, feet 0):
+     g  the weapon hand          a  the weapon's angle (aN: the angle it leaves this key with, after a full turn)
+     s  where along the weapon that hand holds it (0 = the grip; the Spear slides through the hand)
+     b  the other hand: a number = on the shaft, that far from the grip; [x,y] = free
+     l  the lean of the upper body from the waist (+ forward; the legs stay as L says)        d  [x,y] shift of the whole hero (a step, a hop)
+     L  the legs [front thigh, front knee, back thigh, back knee], as PZ.legs (not kept from key to key: the legs go evenly from one key that says L to the next)                 e  how the weapon and hands reach it: 'i' faster and faster, 'o' slowing, 'l' evenly (else eased; the body eased, the legs evenly, always)
+     sh the shield [x,y,turn,size] (shield moves)       sp a turn of the body (0..TAU)
+   What a key leaves out stays as the key before left it. Hands are kept within reach of their shoulders. ---------- */
+const WBM={
+ /* Spear, ground. Light: a two-handed thrust, the shaft sliding through the front hand; a rising sweep from the grass to over the head; a long lunge on
+    one hand, held by the very end. Heavy: the spear whirled once over the head, couched at the hip and driven home; a vault on the planted spear and a stab down from the top of it */
+ s1:[{t:-.5,g:[8,-33],a:-.02,s:26,b:2,l:-.1,d:[-2,0]},{t:0,e:'i',g:[17,-33.5],a:-.03,s:8,b:-9,l:.2,d:[5,0]},{t:.25,g:[17.5,-33.5],s:7,d:[6,0],L:[-.95,.8,.6,.05]},
+  {t:.7,g:[14,-35],a:-.12,s:10,b:-6,l:.06,d:[2,0],L:[-.5,.4,.4,.15]}],
+ s2:[{t:-.45,g:[10,-33],a:.48,s:34,b:10,l:.12,d:[0,0]},{t:0,e:'i',g:[15,-35],a:-.08,s:26,b:4,l:0,d:[4,0]},
+  {t:.3,g:[12,-42],a:-.85,s:24,b:2,l:-.14,L:[-.8,.6,.55,.1]},{t:.7,g:[13,-38],a:-.5,s:10,b:-8,l:-.04,d:[1,0],L:[-.4,.3,.35,.15]}],
+ s3:[{t:-.5,g:[5,-36],a:-.05,s:10,b:[-2,-30],l:-.12,d:[-3,0]},{t:0,e:'i',g:[17,-26],a:.1,s:-6,b:[-17,-36],l:.42,d:[4,1]},{t:.4,d:[5,1],L:[-1.25,1.15,.95,.1]},
+  {t:.75,g:[13,-34],a:-.15,s:2,b:[-8,-28],l:.1,d:[2,0],L:[-.6,.5,.5,.2]}],
+ h1:[{t:-.85,g:[4,-50],a:-1.2,s:32,b:[-12,-34],l:-.05,d:[-2,0],L:[-.3,.3,.4,.3]},{t:-.35,e:'l',g:[2,-52],a:-7.483,aN:-1.2},
+  {t:-.12,g:[2,-31],a:-.04,s:30,b:12,l:-.16,d:[-5,0],L:[-.45,.2,.3,.85]},{t:0,e:'i',g:[17.5,-32],a:-.02,s:4,b:-10,l:.3,d:[11,-3],L:[-1.2,1.05,.85,.05]},
+  {t:.3,g:[18,-32],s:3,l:.32,d:[13,0]},{t:.75,g:[14,-35],a:-.12,s:10,b:-4,l:.08,d:[4,0],L:[-.55,.45,.45,.15]}],
+ h2:[{t:-.7,g:[14,-30],a:.75,s:52,b:38,l:.15,d:[2,0],L:[-.6,.5,.4,.4]},{t:-.3,g:[11.7,-24.9],a:1.05,s:46,b:34,l:.45,d:[8,-24],L:[-1.3,1.6,-.5,1.7]},
+  {t:-.1,g:[6,-44],a:.55,s:30,b:14,l:.1,d:[12,-28],L:[-1,1.7,.2,1.9]},{t:0,e:'i',g:[17,-37],a:.28,s:6,b:-8,l:.4,d:[14,-10],L:[-.6,1,.6,1.4]},
+  {t:.2,g:[17,-35],a:.26,l:.35,d:[14,0],L:[-1.2,1.2,.6,.9]},{t:.7,g:[14,-35],a:-.1,s:10,b:-4,l:.08,d:[5,0],L:[-.5,.4,.4,.2]}],
+ /* Spear, in the air. Light: a dive behind the point, the legs thrown back; a reaping sweep under the drawn-up knees; a jab upward on one hand with a kick.
+    Heavy: raised over the head, then the whole body stretched in one line behind the spear */
+ sa:[{t:-.5,g:[6,-36],a:.5,s:26,b:4,l:.1,d:[0,-2]},{t:0,e:'i',g:[15.5,-28],a:.55,s:6,b:-10,l:.5,d:[2,0]},{t:.3,d:[3,0],L:[.7,.1,1.2,.4]},
+  {t:.75,g:[13,-34],a:.1,s:10,b:-4,l:.15,d:[0,0],L:[-.5,.6,.4,.8]}],
+ sb:[{t:-.5,g:[12,-36],a:-.1,s:30,b:8,l:-.1},{t:0,e:'i',g:[13,-27],a:.85,l:.1},{t:.35,g:[5,-24],a:2.3,l:.2,L:[-1.2,1.7,-.6,1.8]},
+  {t:.8,g:[12,-33],a:.4,s:14,b:-2,l:.05,L:[-.6,.8,.3,1]}],
+ sc:[{t:-.5,g:[4,-34],a:-.25,s:8,b:[-6,-30],l:-.1},{t:0,e:'i',g:[16,-40],a:-.25,s:-6,b:[-15,-30],l:-.25},{t:.3,d:[1,0],L:[-1.2,.15,.6,.9]},
+  {t:.75,g:[13,-36],a:-.3,s:2,b:[-8,-30],l:-.08,d:[0,0],L:[-.6,.6,.4,.8]}],
+ sd:[{t:-.75,g:[2,-50],a:.6,s:40,b:26,l:-.2,d:[0,-3],L:[-1.2,1.7,-.4,1.8]},{t:-.15,g:[0,-52],a:.7,s:44,b:30,l:-.3,L:[-.9,1.3,-.2,1.4]},
+  {t:0,e:'i',g:[15,-27],a:.7,s:4,b:-10,l:.7,d:[3,2],L:[.6,.3,.9,.4]},{t:.35,d:[4,3],L:[1,.05,1.2,.15]},{t:.8,g:[13,-34],a:.2,s:10,b:-4,l:.2,d:[0,0],L:[-.4,.6,.4,.8]}],
+ /* the rapier, ground: a fencer's, the free hand held up behind. Light: a lunge; a feint high, then under and in low; the blade raised in salute, a hop and a thrust
+    that ends in a flick of the wrist. Heavy: drawn back by the cheek, the free hand pointing, then the long lunge (zj: the track rides the step forward that the blow gives the hero, so the
+    hero glides into it); a cut from over the head, on the toes, down to the grass */
+ r1:[{t:-.5,g:[6,-35],a:-.12,b:[-10,-45],l:-.06,d:[-1,0]},{t:0,e:'i',g:[19,-35],a:-.14,b:[-16,-33],l:.28,d:[7,0]},{t:.3,g:[19.5,-35],d:[9,0],L:[-1.05,.9,.8,.05]},
+  {t:.7,g:[14,-35],a:-.2,b:[-10,-42],l:.08,d:[3,0],L:[-.5,.45,.4,.3]}],
+ r2:[{t:-.4,g:[14,-42],a:-.5,b:[-9,-44],l:0,d:[1,0]},{t:0,e:'i',g:[18,-27],a:.22,b:[-13,-40],l:.2,d:[6,0]},{t:.3,g:[18.5,-27],d:[7,0],L:[-.9,.95,.65,.3]},
+  {t:.7,g:[13,-34],a:-.15,b:[-9,-42],l:.06,d:[2,0],L:[-.45,.4,.4,.3]}],
+ r3:[{t:-.45,g:[7,-41],a:-1.45,b:[-8,-30],l:-.1,d:[-2,0]},{t:0,e:'i',g:[19.5,-36],a:-.06,b:[-16,-40],l:.34,d:[8,-2]},
+  {t:.3,g:[20,-36],a:-.02,d:[12,0],L:[-1.15,1,.95,.1]},{t:.55,g:[17,-39],a:-.6,b:[-12,-44],l:.15,d:[8,0],L:[-.8,.7,.6,.15]},{t:.85,g:[14,-36],a:-.3,b:[-8,-36],l:.04,d:[2,0],L:[-.4,.35,.3,.2]}],
+ r4:[{t:-.55,g:[-1,-40],a:-.04,b:[13,-37],l:-.18,d:[-6,0],L:[-.55,.15,.2,.85]},{t:-.15,g:[-2,-40],a:-.02,d:[-7,0]},{t:0,e:'i',g:[19,-35],a:0,b:[-3,-36],l:.36,d:[14,-2],L:[-.9,.7,.75,.2]},
+  {t:.3,g:[20,-34.5],b:[-16,-34],l:.4,d:[16,0],L:[-1.25,1.15,1,.08]},{t:.75,g:[14,-35],a:-.2,b:[-10,-42],l:.08,d:[4,0],L:[-.5,.45,.4,.3]}],
+ r5:[{t:-.6,g:[10,-48],a:-1.6,b:[-11,-30],l:-.05,d:[-2,-1],L:[-.3,.25,.3,.3]},{t:-.3,g:[4,-52],a:-2.7,b:[-13,-36],l:-.16,d:[-3,-3],L:[-.35,.2,.3,.45]},
+  {t:0,e:'i',g:[17,-38],a:-.1,b:[-15,-42],l:.2,d:[7,0],L:[-.85,.7,.6,.1]},{t:.25,g:[16,-32],a:.5,l:.3,d:[9,0],L:[-1,.9,.7,.1]},{t:.7,g:[13,-35],a:-.1,b:[-10,-40],l:.08,d:[3,0],L:[-.5,.45,.4,.3]}],
+ /* the rapier, in the air. Light: a stoop behind the point, one knee up; a cut down past the feet, the legs scissoring; a thrust upward, the back arched.
+    Heavy: one turn in the air with the blade raised, then the dive, stretched out behind the point */
+ ra:[{t:-.5,g:[7,-37],a:.3,b:[-9,-44],l:.1},{t:0,e:'i',g:[18,-30],a:.5,b:[-15,-44],l:.4,d:[2,0]},{t:.3,d:[3,0],L:[-1.2,1.3,.9,.3]},
+  {t:.75,g:[13,-35],a:.1,b:[-9,-40],l:.12,d:[0,0],L:[-.6,.7,.4,.8]}],
+ rb:[{t:-.55,g:[6,-50],a:-1.5,b:[-12,-34],l:-.15},{t:0,e:'i',g:[16,-36],a:.1,b:[-14,-44],l:.2},{t:.3,g:[11,-26],a:1.5,l:.35,L:[.2,.2,1.1,.4]},
+  {t:.75,g:[13,-34],a:.3,b:[-9,-40],l:.1,L:[-.5,.6,.4,.8]}],
+ rc:[{t:-.5,g:[8,-32],a:.2,b:[-8,-40],l:.05},{t:0,e:'i',g:[17,-43],a:-.4,b:[-14,-28],l:-.22},{t:.3,g:[17.5,-44],d:[1,-1],L:[-.3,.2,.5,1.3]},
+  {t:.75,g:[13,-37],a:-.4,b:[-9,-36],l:-.05,d:[0,0],L:[-.6,.6,.4,.8]}],
+ rd:[{t:-.8,g:[8,-44],a:-1.3,b:[-10,-38],l:-.1,L:[-1,1.5,-.3,1.5]},{t:-.2,e:'l',g:[6,-42],a:-.9,sp:6.2832},{t:0,e:'i',g:[18,-29],a:.65,b:[-15,-46],l:.6,d:[3,2],L:[.5,.3,.9,.4]},
+  {t:.35,d:[4,3],L:[.9,.05,1.15,.15]},{t:.8,g:[13,-35],a:.2,b:[-9,-40],l:.15,d:[0,0],L:[-.4,.6,.4,.8]}],
+ /* the shield moves (zx: the track moves the body and the shield, the weapon arm stays the plain move's). The bash: tucked behind the shield, then a step and the whole
+    body driven in behind it. The slam (sword): a hop with the shield lifted over the head, brought down edge first into the ground from a deep crouch. The braced thrust
+    (spear): the shield set ahead, the body low behind it, the spear drawn back over its rim and driven out */
+ k1:[{t:-.45,sh:[2,-33,.2,.95],l:-.1,d:[-3,0]},{t:0,e:'i',sh:[24,-34,-.06,1.22],l:.3,d:[8,0]},{t:.3,sh:[27,-34,-.04,1.25],d:[10,0],L:[-1.05,.9,.75,.1]},
+  {t:.75,sh:[10,-32,-.08,.95],l:.08,d:[3,0],L:[-.5,.4,.4,.2]}],
+ k2:[{t:-.6,sh:[-2,-60,-.5,1.15],l:-.14,d:[-2,-6],L:[-.5,.9,.3,.9]},{t:-.2,sh:[1,-62,-.2,1.25],l:-.1,d:[3,-16],L:[-.9,1.5,.1,1.5]},{t:0,e:'i',sh:[23,-17,.9,1.25],l:.38,d:[8,0],L:[-1.15,1.5,.5,1.6]},
+  {t:.35,sh:[23,-15,.95,1.25],d:[9,0]},{t:.8,sh:[10,-30,0,.95],l:.1,d:[3,0],L:[-.5,.5,.4,.3]}],
+ k3:[{t:-.6,g:[2,-36],a:-.04,s:22,sh:[14,-30,-.06,1.18],l:.1,d:[-2,0],L:[-.7,.7,.5,.5]},{t:-.15,g:[0,-36],a:-.03,s:26,sh:[17,-29,-.04,1.2],l:.16,d:[-3,0],L:[-.8,.85,.55,.6]},
+  {t:0,e:'i',g:[17,-36],a:-.02,s:-2,sh:[19,-29,-.04,1.2],l:.3,d:[6,0],L:[-1.05,.95,.8,.1]},{t:.3,g:[17.5,-36],d:[8,0]},{t:.75,g:[13,-36],a:-.12,s:6,sh:[8,-31,-.08,.95],l:.08,d:[3,0],L:[-.5,.4,.4,.2]}]};
+/* which row is drawn from which track; a row that is a sweep now also takes the sweep's trail (and is one in the ocean) */
+{const Z=(r,k,x)=>Object.assign(r,x,{zk:k});
+ Z(SWG[1].L[0],'s1');Z(SWG[1].L[1],'s2',{t:'arc',a0:.48,a1:-.85,a2:-.5});Z(SWG[1].L[2],'s3');Z(SWG[1].H[0],'h1');Z(SWG[1].H[1],'h2',{t:'thr',an:.28,pull:-14,push:34});
+ Z(SWG[5].L[0],'r1');Z(SWG[5].L[1],'r2');Z(SWG[5].L[2],'r3');Z(SWG[5].H[0],'r4',{zj:1});Z(SWG[5].H[1],'r5',{a0:-2.7,a1:.5,a2:-.1,zq:74});
+ Z(SWGA[5].L[0],'ra');Z(SWGA[5].L[1],'rb',{a0:-1.5,a1:1.5,a2:.3});Z(SWGA[5].L[2],'rc');Z(SWGA[5].H[0],'rd',{zj:1});
+ Z(SWS[0].L,'k1',{zx:1});Z(SWS[1].L,'k1',{zx:1});Z(SWS[0].H,'k2',{zx:1});Z(SWS[1].H,'k3');
+ Z(SWGA[1].L[0],'sa');Z(SWGA[1].L[1],'sb',{t:'arc',a0:-.1,a1:2.3,a2:.4});Z(SWGA[1].L[2],'sc');Z(SWGA[1].H[0],'sd')}
+const wbL=(a,b,u)=>a+(b-a)*u,WBJ={x:0,j:0,did:0};
+function wbPose(o,v){const M=WBM[v.zk];if(!M||P.w===6)return;
+ const A=WP[mvW()][P.act],t=P.e<A.h?P.e/A.h-1:Math.min(1,(P.e-A.h)/(A.t-A.h)),mv=P.mv&&P.on,air=!P.on,vy=clamp(P.vy/420,-1,1),st=o.st,
+  ra=-.3+(mv?Math.sin(P.wt)*.16:(air?-.5+vy*.45:Math.sin(T*2.2)*.05)),aa=clamp(ra,-2.8,1.8)*.7+.35,ab=mv?-.75*Math.sin(P.wt):(air?(vy<0?-2.3:-1.4-vy*.3):-.55*st),
+  lok=P.on?!mv:!!P.air,
+  R={t:-1,g:[3.9+Math.cos(aa)*9.8,-38.6+Math.sin(aa)*9.8],a:ra,s:0,b:[-3.9-13.2*Math.sin(ab),-38.9+13.2*Math.cos(ab)],l:0,d:[0,0],sh:[8,-30.6,-.08,.84],sp:0};
+ let k0=R,k1=null;for(const k of M){const m=Object.assign({},k0,k);m.L=undefined;if(k.aN===undefined)m.aN=undefined;if(k.sp===undefined&&k0.sp>6.28)m.sp=0;if(k.e===undefined)m.e=undefined;if(k.t>t){k1=m;break}k0=m}
+ if(!k1)k1=Object.assign({},R,{t:1});
+ const u0=clamp((t-k0.t)/Math.max(1e-6,k1.t-k0.t),0,1),u=k1.e==='i'?u0*(.4+.6*u0):k1.e==='o'?eOut(u0):k1.e==='l'?u0:ease(u0),a0=k0.aN!==undefined?k0.aN:k0.a,
+  org=(k,a)=>[k.g[0]-Math.cos(a)*k.s,k.g[1]-Math.sin(a)*k.s],bp=(k,a)=>{if(typeof k.b!=='number')return k.b;const q=org(k,a);return [q[0]+Math.cos(a)*k.b,q[1]+Math.sin(a)*k.b]};
+ const fl=P.flip>0?0:1,ub=ease(u0),ln=wbL(k0.l,k1.l,ub)*(mv?.5:1)*fl,an=wbL(a0,k1.a,u)+o.j*.04*Math.cos(t*PI/2),s=wbL(k0.s,k1.s,u),gx=wbL(k0.g[0],k1.g[0],u),gy=wbL(k0.g[1],k1.g[1],u),
+  c=Math.cos(ln),sn=Math.sin(ln),tb=(x,y)=>[x*c+(y+30)*sn,-x*sn+(y+30)*c-30],on=typeof k0.b==='number'&&typeof k1.b==='number',ab2=an-ln,ca=Math.cos(ab2),sa=Math.sin(ab2);
+ if(!v.zx){   /* the weapon hand, within reach of its shoulder; the weapon goes with it */
+ let F=tb(gx,gy);{const dx=F[0]-2.9,dy=F[1]+38.6,d=Math.hypot(dx,dy);if(d>16){F=[2.9+dx/d*16,-38.6+dy/d*16]}}
+ const O=[F[0]-ca*s,F[1]-sa*s];let B;
+ if(on){let b=wbL(k0.b,k1.b,u);const px=-3.9-O[0],py=-38.9-O[1],pr=px*ca+py*sa,pp=Math.abs(-px*sa+py*ca),h=pp<15.5?Math.sqrt(15.5*15.5-pp*pp):0;b=clamp(b,pr-h,pr+h);B=[O[0]+ca*b,O[1]+sa*b]}
+ else{const p=bp(k0,a0),q=bp(k1,k1.a);B=tb(wbL(p[0],q[0],u),wbL(p[1],q[1],u));const dx=B[0]+3.9,dy=B[1]+38.9,d=Math.hypot(dx,dy);if(d>16)B=[-3.9+dx/d*16,-38.9+dy/d*16]}
+ o.zw=O;o.zf=F;o.zb=B;o.zy=on||(typeof k1.b==='number'?u>.6:typeof k0.b==='number'&&u<.4);o.ang=ab2;o.off=0}
+ else o.ang-=ln;
+ o.lean=0;o.rl=ln;if(v.zq)o.R=v.zq*(1+o.j*.07);   /* zq: the trail's reach, where the blade is shorter than the blow's reach */
+ if(o.sh){const x=wbL(k0.sh[0],k1.sh[0],u),y=wbL(k0.sh[1],k1.sh[1],u),p=tb(x,y);o.sh={x:p[0],y:p[1],rot:wbL(k0.sh[2],k1.sh[2],u)-ln,sc:wbL(k0.sh[3],k1.sh[3],u)};if(o.sa!==undefined)o.sa=Math.max(o.sa0,Math.atan2(p[1]+39,p[0]-5))}   /* the slam's trail follows the shield */
+ let dx=wbL(k0.d[0],k1.d[0],ub);const dy=wbL(k0.d[1],k1.d[1],ub);
+ if(v.zj){const J=WBJ;if(!P.did){J.x=P.x;J.j=0;J.did=0}else if(!J.did){J.did=1;J.j=(P.x-J.x)*P.f}dx-=J.j*(1-ease(clamp(t/.45,0,1)))}   /* the blow moved the hero (the rapier's long lunge): drawn as a glide, not a jump */
+ o.dx=dx*c+dy*sn;o.dy=-dx*sn+dy*c;
+ if(k0.sp||k1.sp)o.spin=wbL(k0.sp>6.28?0:k0.sp,k1.sp,u);
+ if(lok){   /* the legs go evenly from one key that says L to the next; before the first and after the last they are drawP's own (weight 0) */
+  let a=null,b=null;for(const k of M){if(!k.L)continue;if(k.t>t){b=k;break}a=k}
+  const ta=a?a.t:-1,tb2=b?b.t:1,x=clamp((t-ta)/Math.max(1e-6,tb2-ta),0,1),La=(a||b).L,Lb=(b||a).L,w=wbL(a?1:0,b?1:0,x),L=[0,1,2,3].map(i=>wbL(La[i],Lb[i],x));o.zg=[L[0],L[1],L[2],L[3],w,ln*w];
+  if(P.on&&ln){const e=(a,k)=>11*Math.cos(a)+14*Math.cos(a+k);o.dy+=(Math.max(e(L[0]-ln,L[1]),e(L[2]-ln,L[3]))-Math.max(e(L[0],L[1]),e(L[2],L[3])))*.9*w}}}
+/* the bow (its own pose is bqPose; a row's zk names a stance here): every shot has a stance of its own, taken as the string comes back and left again after the
+   arrow has gone. L the legs, ln the lean, d a step or a rise, up [how far the bow is lifted, how far it is tipped up] early in a heavy draw and brought down
+   and level as the string comes back. The arrow leaves where it always did: the bow hand makes up for a body that sinks (a knee, a long stance), and is level and in place before the arrow goes.
+   Ground, light: feet apart, square; down on one knee; a step back, the front leg straight. Heavy: the bow lifted high and drawn down with the whole back; a long low stance, leaning in.
+   Air, light: sitting back, the knees ahead; a split; the shins folded back. Heavy: a leap, arched, the bow lifted and drawn down */
+const WBB={b1:{L:[-.5,.12,.5,.12],ln:-.04,d:[0,0]},b2:{L:[-1.25,1.5,.45,2.1],ln:0,d:[2,0]},b3:{L:[-.8,.05,.15,.8],ln:-.05,d:[-3,0]},
+ b4:{L:[-.65,.25,.6,.3],ln:-.1,d:[-1,0],up:[-11,-.55]},b5:{L:[-1.15,1.25,1,.15],ln:.1,d:[4,0]},
+ ba:{L:[-1.3,.9,-.9,1.2],ln:-.05,d:[0,-2]},bb:{L:[-1.1,.2,.9,.4],ln:.05,d:[0,0]},bc:{L:[.1,1.9,.4,1.7],ln:.05,d:[2,1]},bd:{L:[-1.3,.3,1.1,.9],ln:-.2,d:[0,-4],up:[-9,-.45]}},
+ WBQ={zg:null,hx:0,hy:0};
+{const Z=(r,k)=>{r.zk=k};Z(SWG[3].L[0],'b1');Z(SWG[3].L[1],'b2');Z(SWG[3].L[2],'b3');Z(SWG[3].H[0],'b4');Z(SWG[3].H[1],'b5');Z(SWGA[3].L[0],'ba');Z(SWGA[3].L[1],'bb');Z(SWGA[3].L[2],'bc');Z(SWGA[3].H[0],'bd')}
+function wbBow(z,sp,aim){const q=WBQ;q.zg=null;q.hx=q.hy=0;if(!z||BQV.gr||oqpOn()||!(sp||P.bqDr>0))return z;
+ const air=sp?!!P.air:!P.on,k=sp?P.act:'L',vs=(air?SWGA:SWG)[3][k],B=WBB[vs[(sp?P.sv:(P.sv|0)+1)%vs.length].zk];if(!B)return z;
+ const A=WP[3][k],tq=sp&&P.did?clamp((P.e-A.h)/(A.t-A.h),0,1):0,out=1-clamp((tq-.4)/.6,0,1),w0=clamp(P.e/A.h,0,1);
+ /* s: how far the stance is taken (the body, eased), sl the same for the legs (evenly, so they never whip); hb: the string hand is on its way to the string or from it */
+ const p0=k==='H'||(P.bqRc||0)>0?1:clamp(A.h/.12,0,1);   /* how far a light shot's stance is as the arrow goes: all the way after a draw, most of it on a tap */
+ let sl=!sp?clamp(P.bqDr/.12,0,1):P.did?Math.min(1,p0+tq*2)*out:k==='H'?clamp(P.e/(A.h*.3),0,1):p0<1?clamp(P.e/.12,0,1):1;const s=ease(sl);let hb=0;
+ if(!sp)hb=ease(clamp((.4+.6*clamp(P.bqDr/.1,0,1))*2-1,0,1));else if(P.did)hb=1-clamp(tq/.5,0,1);else if(k==='H')hb=ease(clamp(w0/.24*2-1,0,1));else hb=1;
+ z.lean+=B.ln*s;z.dx+=B.d[0]*s;z.dy+=B.d[1]*s;if(k==='H')z.ang-=B.ln*s;q.hx=clamp(-B.d[0]-30*B.ln,-5.5,5.5)*s;q.hy=-B.d[1]*s;   /* the bow stays where the arrow starts and level with the shot, whatever the body does */
+ if(B.up&&sp&&!P.did){const r=Math.sin(PI*clamp((w0-.24)/.55,0,1));q.hy+=B.up[0]*r;z.ang+=B.up[1]*r}
+ if(P.on?!P.mv:!!(sp&&P.air&&!(P.flip>0))){q.zg=[B.L[0],B.L[1],B.L[2],B.L[3],sl,0];   /* in the air the stance is taken in the shot itself (a draw held in a jump leaves the legs to the jump) */
+  if(P.on){const st=z.st,R=[-.46*st,.3*st,.4*st,.12*st],G=R.map((v,i)=>wbL(v,B.L[i],sl)),e=(a,k)=>11*Math.cos(a)+14*Math.cos(a+k);q.hy+=(Math.max(e(G[0],G[1]),e(G[2],G[3]))-Math.max(e(R[0],R[1]),e(R[2],R[3])))*.9}}   /* the body sinks: the bow hand stays at the arrow's height */
+ if(BQV.bk&&sp&&P.did){   /* the string hand flies back from where it held the string (bqFling starts it from a level bow at rest) */
+  const rc=P.bqRc||0,o0=k==='H'?22:3+16*rc,off=k==='H'?22:o0+1.5,ap=aim+(k==='H'?sp.tilt-.07-B.ln*s:sp.tilt*.5-.03-.09*rc),w=hb*hb;
+  BQV.bx+=(11.5+q.hx-Math.cos(ap)*(5+off)-(6.5-o0))*w;BQV.by+=(q.hy-Math.sin(ap)*(5+off))*w}
+ else if(BQV.bk){BQV.bx+=q.hx*hb;BQV.by+=q.hy*hb}
+ else if(sp&&k==='H'&&!P.did&&z.off<=.5){sp.zb=[11.5+q.hx-Math.cos(z.ang)*(5+z.off),-36+q.hy-Math.sin(z.ang)*(5+z.off)];sp.zy=0}   /* the moment the nock is done and the string has not moved yet: the hand stays on it (it used to drop to the side for a frame) */
+ return z}
+function bqPose(sp,aim,no){return wbBow(bqPose0(sp,aim,no),sp,aim)}
 function swingPose(){
  const w=mvW(),a=WP[w][P.act],fst=w===4&&!!P.fst,vs=(P.air?(fst?SWFA:SWGA[w]):(fst?SWF:SWG[w]))[P.act],ss=fst?SWF.S:SWS[w],v=P.sb&&ss?ss[P.act]:vs[(P.shc&&P.act==='L'&&P.sv>2?2:P.sv)%vs.length],p=clamp(P.e/a.t,0,1),hp=a.h/a.t,s=Math.min(.2,(1-hp)*.55);
  const q=clamp((p-hp)/s,0,1),r=clamp((p-hp-s)/Math.max(.01,1-hp-s),0,1),wd=eOut(clamp(p/hp,0,1)),j=hsh(P.aid,1)*2-1,j2=hsh(P.aid,2)*2-1;
@@ -7571,6 +7789,7 @@ function swingPose(){
  else if(v.tr)trPose(o,v,p,hp,q,r,wd);
   else{const big=v.big?1.3:1;o.off=p<hp?12*big*wd:12*big*(1-eOut(q*2));o.kick=p<hp?0:-(v.big?.3:.16)*Math.sin(clamp(q*.5+r*.5,0,1)*PI);o.tilt=v.tilt*(1-wd)+j*.04;o.lean=p<hp?-.05*wd:.03*(1-r);o.dx=p<hp?-1.5*wd:0;o.chg=v.big&&p<hp?wd:0;if(v.lb){o.lean=-.16+(p<hp?-.05*wd:.04*(1-r));o.kick*=1.6;o.dy=-3*Math.sin(PI*p)}}
  if(v.t==='phal')o.sh={x:p<hp?lerp(-7,17,wd):lerp(19,2,r*r),y:-33,rot:-.06,sc:1.18};
+ waPose(o,v,a);if(v.zk&&!oqpOn())wbPose(o,v);   /* wb: the row's own track */
  return o}
 /* where a weapon rides when it is not in your hand. x,y = where its grip sits, a = its angle, s = its size, hip = worn in front at the belt, sh = kept in a sheath */
 const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-6,y:-26,a:-1.98,s:.7}];STOW[7]=STOW[2];
@@ -7769,7 +7988,9 @@ function drawP(){
  else if(mv){tf=-.64*Math.sin(ph);kf=.1+1.0*Math.max(0,Math.cos(ph));tb=.64*Math.sin(ph);kb=.1+1.0*Math.max(0,-Math.cos(ph))}
  else{tf=-.46*st;kf=.3*st;tb=.4*st;kb=.12*st}
  if(lgL){const w=ease(clamp(lgm.t/LGT.ls,0,1)),q=lgm.q;tf=lerp(tf,-.55*q,w);kf=lerp(kf,1.1*q,w);tb=lerp(tb,.3*q,w);kb=lerp(kb,.9*q,w)}   /* a soft landing: the deep bend's shape, q deep, easing back into the run or the stance */
+ if(sp&&sp.wa&&!k0&&(air?P.air:!mv&&!dh&&!crouch))[tf,kf,tb,kb]=sp.wa.lg;   /* a keyed swing's legs (waPose), where the stance of a swing or the kick of an air swing would be */
  if(pz){if(pz.legs)[tf,kf,tb,kb]=pz.legs;else if(pz.limp){const l=pz.limp;tf=lerp(tf,.1,l);kf=lerp(kf,.3,l);tb=lerp(tb,-.08,l);kb=lerp(kb,.4,l)}}
+ {const z=sp&&sp.zg||(w===3&&!pz&&!camp&&WBQ.zg);if(z&&!mv){const q=z[4];tf=lerp(tf,z[0],q)-z[5];kf=lerp(kf,z[1],q);tb=lerp(tb,z[2],q)-z[5];kb=lerp(kb,z[3],q)}}   /* wb: a track's legs, a bow stance's, over the legs as they are by their weight */
  /* smoother motion (psm): the legs, and the weapon at rest, blend into a new state */
  let srU=0;   /* Storm's Rage: how fully both hands hold it (1 at plain rest; blended back in after an attack, like the weapon, and gone at once into one) */
  {const hm=pz||camp,lm=hm?'pz':k0==='smash'||(k0==='plunge'&&!P.did)?'sm':k0==='plunge'?'pl':k0==='skyshot'?'sk':air&&sp&&P.air?'as':dh?'dh':crouch?'cr':lgL?'ls':air?(P.flip>0?'fl':lgA?lgm.m:'air'):mv?'run':st>0?'st':'idle',
@@ -7841,19 +8062,22 @@ function drawP(){
   g.strokeStyle=GD;g.lineWidth=1.2;g.beginPath();g.moveTo(x-5.2,y+1.4);g.quadraticCurveTo(x,y-.6,x+5.2,y+1.4);g.stroke();g.strokeStyle='rgba(30,36,50,.45)';g.lineWidth=.8;g.beginPath();g.moveTo(x-5.3,y-2);g.quadraticCurveTo(x,y-4.1,x+5.3,y-2);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3};
  /* weapon hand: the arm follows the weapon so slashes swing from the shoulder */
  const shx=3.9,shy=-38.6+by,bsy=-38.9+by,aaB=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35,aa=lerp(srU?lerp(aaB,SRH.aa,srU):aaB,SRGD.aa,srLo),isBow=w===3;
- let px=isBow?11.5:shx+Math.cos(aa)*9.8,py=isBow?-36+by:shy+Math.sin(aa)*9.8;const ca=Math.cos(ang),sa=Math.sin(ang),hs=isBow?0:clamp(off,-10,15);
+ let px=isBow?11.5:shx+Math.cos(aa)*9.8,py=isBow?-36+by:shy+Math.sin(aa)*9.8;const ca=Math.cos(ang),sa=Math.sin(ang),hs=isBow?0:clamp(off,-10,15);if(sp&&sp.wa){px=shx+sp.wa.hx;py=shy+sp.wa.hy}
  let hX=px+ca*hs,hY=py+sa*hs,wX=isBow?px:px+ca*off,wY=isBow?py:py+sa*off;if(hov){hX=hov[0];hY=hov[1]}
   const s2=w===7&&!pz&&!camp&&!k0&&!FG&&!(dw>0)&&!oqpOn()?s2Hold(sp,ang,shx,shy,bsy,hX,hY,0,lerp(SRH.two,SRGD.two,srLo),srU):null;   /* Storm's Rage in a swing, or just out of one: where both hands are on the haft */
   if(s2){hX=s2.x;hY=s2.y;wX=hX+ca*s2.sl;wY=hY+sa*s2.sl;if(sp){px=wX;py=wY}}
  if(dw>0){hX=lerp(hX,sw0.x,dw);hY=lerp(hY,sw0.y+by,dw);wX=hX;wY=hY}
  if(isBow&&BQV.gr){hX=wX=BQV.hx;hY=wY=BQV.hy+by}
+ if(sp&&sp.zw){px=wX=sp.zw[0];py=wY=sp.zw[1]+by;hX=sp.zf[0];hY=sp.zf[1]+by}   /* wb: a track's weapon, and the hand where it holds it */
+ if(isBow&&!pz&&!camp&&(WBQ.hx||WBQ.hy)){px+=WBQ.hx;py+=WBQ.hy;hX=wX=px;hY=wY=py}   /* wb: the bow hand in a stance */
  if(pz){if(pz.hand){hX=pz.hand[0];hY=pz.hand[1]+by;wX=hX;wY=hY}else if(pz.limp&&!isBow){hX=lerp(hX,shx+1.5,pz.limp);hY=lerp(hY,shy+16,pz.limp);wX=hX;wY=hY}}
  /* a shield you can use is worn on the off arm, in front of the body where it shows; it swings clear in an attack */
  const shX=lerp(9.6,3.4,st)+(mv?Math.sin(ph)*1.2:0),shY=-30.6+by+(mv?Math.abs(Math.cos(ph)):0);
  /* back arm: swings against the stride, reaches up in a jump, pulls the bowstring */
  const sleeve=aCh?'#7c8496':(vp?'#4a0c1c':'#1c3c94'),sleeve2=aCh?'#8a92a4':(vp?'#6a1428':'#2a4eb0'),fsl=aCh?'#aab2c2':(vp?'#8a1838':'#3a66dc'),fsl2=aCh?'#b8c0ce':(vp?'#a02444':'#4f80f4');
  P.srHd=null;
- if(isBow&&BQV.bk)arm2(-3.9,bsy,BQV.bx,BQV.by+by,sleeve,sleeve2);
+ if(sp&&sp.zb&&!shFront&&!sp.sh)arm2(-3.9,bsy,sp.zb[0],sp.zb[1]+by,sleeve,sleeve2);   /* wb: a track's other hand */
+ else if(isBow&&BQV.bk)arm2(-3.9,bsy,BQV.bx,BQV.by+by,sleeve,sleeve2);
  else if(pz&&(pz.back||pz.limp)){const b=pz.back;arm2(-3.9,bsy,b?b[0]:-3.4,b?b[1]+by:bsy+13.4,sleeve,sleeve2)}
  else if(hnQarm())arm2(-3.9,bsy,HNQH[0],HNQH[1]+by,sleeve,sleeve2);
  else if(isBow&&off>.5){const sx0=px-ca*(5+off),sy0=py-sa*(5+off);arm2(-3.9,bsy,sx0,sy0,sleeve,sleeve2)}
@@ -7861,9 +8085,9 @@ function drawP(){
   else if(w===6&&trTwo(sp,k0))arm2(-3.9,bsy,hX+ca*trTwo(sp,k0),hY+sa*trTwo(sp,k0),sleeve,sleeve2);   /* both hands on the trident's shaft */
  else if(oqpBk(sp,k0))arm2(-3.9,bsy,OQPV.ax-3.9,OQPV.ay+bsy,sleeve,sleeve2);   /* the ocean: the swim stroke */
  else if(!(sk&&P.blk)&&!(sp&&sp.sh)){const ab=mv?-.75*Math.sin(ph):(air?(vy<0?-2.3:-1.4-vy*.3):(crouch?.5*crouch:-.55*st+Math.sin(T*2.6)*.04));
-  let bX=-3.9-13.2*Math.sin(ab),bY=bsy+13.2*Math.cos(ab),sbx=-3.9,sby=bsy;
+  let bX=-3.9-13.2*Math.sin(ab),bY=bsy+13.2*Math.cos(ab),sbx=-3.9,sby=bsy;if(sp&&sp.wa){const z=waBk(sp.wa,bX,bY,bsy,hX,hY,ca,sa);sbx=z[0];bX=z[2];bY=z[3]}
   if(srU>0){const two=s2?s2.two:lerp(SRH.two,SRGD.two,srLo);if(s2){sbx=-3.9+s2.tw*srU;sby=bsy-s2.up*srU}bX=lerp(bX,hX+ca*two,srU);bY=lerp(bY,hY+sa*two,srU);P.srHd={f:[hX,hY],b:[bX,bY],sf:[shx,shy-(s2?s2.up:0)],sb:[sbx,sby],u:srU}}
-  arm2(sbx,sby,bX,bY,sleeve,sleeve2)}
+  if(!(sp&&sp.wa&&sp.wa.fr))arm2(sbx,sby,bX,bY,sleeve,sleeve2);if(sp&&sp.wa&&sp.wa.d2&&!sp.wa.fr&&sp.wa.e>=1)waDg(sp.wa,0,0,0)}
  if(aCh)pauldron(-5.2,-40.2+by,1);
  leg(tb,kb,vp?'#2a0a14':'#17234c');
  /* neck */
@@ -7945,9 +8169,10 @@ function drawP(){
  if(pz&&pz.xbEg)xbEye(hy,pz.xbEg);
  if(shFront)drawShield(sk,shX,shY,-.08,sk==='lng'?.78:.84,false,P.shSp||0);
  /* motion blur: faint copies of the weapon trail behind a fast swing */
- if(sp&&(sp.s2?sp.mb:sp.q>0&&sp.q<1)&&!isBow){for(let n=2;n>=1;n--){g.globalAlpha=.3/n;
+ if(sp&&(sp.s2||sp.wa?sp.mb:sp.q>0&&sp.q<1)&&!isBow){for(let n=2;n>=1;n--){g.globalAlpha=.3/n;
    if(sp.t==='arc'||sp.t==='cross')weapon2(px,py,ang-sgn(sp.a1-sp.a0)*n*.3,w,0,sx?0:P.dg);else if(sp.t==='thr'||sp.t==='stab2'||sp.t==='phal')weapon2(wX-ca*n*9,wY-sa*n*9,ang,w,0,sx?0:P.dg)}g.globalAlpha=1}
   if(w===7&&PSMD){const N={t:PSC,h:[Math.atan2(hY-shy,hX-shx),Math.hypot(hX-shx,hY-shy),s2?s2.two:lerp(SRH.two,SRGD.two,srLo),s2?s2.sl:0,s2?s2.tw:0,P.ln||0,s2?s2.up:0,ang]};s2Q.l=N;if(sp&&sp.s2)s2Q.e=N}
+  if(sp&&sp.wa)waFr(sp.wa,arm2,sleeve,sleeve2,skin,wX,wY,ang,hX,hY);
   arm2(shx-1,s2?shy-s2.up:shy,hX,hY,fsl,fsl2);
  const wen=sx?0:(P.en&&P.en[w])|0;
  if(ftool==='knife'){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-3,-2,11,4,1.8);g.fill();g.stroke();g.fillStyle=lg(0,-3,0,3,'#f4f8ff','#8e9ab0');g.beginPath();g.moveTo(8,-2.6);g.lineTo(24,-1);g.lineTo(27,2.2);g.lineTo(8,2.6);g.closePath();g.fill();g.stroke();g.restore()}
@@ -7965,13 +8190,14 @@ function drawP(){
   else if(dw>0){const sc=lerp(1,sw0.s,dw),L=(w===1?100:w===6?100-TRGR:w===4?30:w===5?64:w===3?0:55)*sc;g.save();g.translate(wX,wY);g.scale(sc,sc);SRLV=w===7?srLv():0;weapon2(0,0,ang,w,0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,ca*SRK.tip,sa*SRK.tip);g.restore();
   /* the blade catches the light as it comes free */
   if(L&&dw<.85){const gl=Math.sin(clamp((.85-dw)/.85,0,1)*PI);halo(wX+ca*L,wY+sa*L,7+9*gl,'#ffffff',.9*gl);g.fillStyle='#ffffff';star4(wX+ca*L,wY+sa*L,2+6*gl,T*6);g.strokeStyle='rgba(255,255,255,'+(.55*gl).toFixed(2)+')';g.lineWidth=1.4;g.beginPath();g.arc(wX,wY,L,ang-.5,ang+.1);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
- else{SRLV=w===7?srLv():0;weapon2(wX,wY,ang,w,isBow?off:0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,wX+ca*SRK.tip,wY+sa*SRK.tip);   /* SRLV: Storm's Rage lit (srLitDraw), the axe in hand only */
+ else{SRLV=w===7?srLv():0;weapon2(wX,wY,ang,w,isBow?off:0,sx?0:sp&&sp.wa&&sp.wa.d2?1:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,wX+ca*SRK.tip,wY+sa*SRK.tip);   /* SRLV: Storm's Rage lit (srLitDraw), the axe in hand only */
    if(srU>.9&&P.srHd){const b=P.srHd.b;g.strokeStyle=OL;g.lineWidth=1.1;g.fillStyle=skin;circ(b[0],b[1],2.9);g.fill();g.stroke();g.lineWidth=1.3}   /* Storm's Rage: the far hand's fist round the haft */
    if((k0==='srbolt'&&(P.srJ?P.srJ<3:!P.did))||(k0==='plunge'&&w===7&&P.dzk==='sr'&&!P.did&&P.e<SRA.hg)){const u=k0==='plunge'?clamp(P.e/SRA.hg,0,1):P.srJ?1:clamp(P.e/SRK.f,0,1),tx=wX+Math.cos(ang)*SRK.tip,ty=wY+Math.sin(ang)*SRK.tip,q=Math.floor(T*30),r0=4+10*u;halo(tx,ty,6+16*u,AUC[7][0],.4+.6*u);   /* the Thunderbolt gathers at the spike */
     g.strokeStyle=AUC[7][2];g.lineWidth=1;g.beginPath();for(let i=0;i<3;i++){const an=hsh(i,q)*TAU;g.moveTo(tx+Math.cos(an)*r0,ty+Math.sin(an)*r0);g.lineTo(tx+Math.cos(an+.4)*r0*.55,ty+Math.sin(an+.4)*r0*.55);g.lineTo(tx+Math.cos(an-.2)*r0*.2,ty+Math.sin(an-.2)*r0*.2)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
   /* a heavy blow gathers light at the weapon's end while it is wound up */
   if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L,c2=sp.p/sp.hp;halo(cx,cy1,6+16*c2,sp.col,.5+.5*c2);g.fillStyle='#ffffff';star4(cx,cy1,2+5*c2,T*9);
    g.fillStyle=sp.col;for(let i=0;i<5;i++){const t=(T*2.2+i/5)%1,a=i*1.26+P.aid;circ(cx+Math.cos(a)*(1-t)*22,cy1+Math.sin(a)*(1-t)*22,1.6*t+.5);g.fill()}}}
+ if(sp&&sp.zy&&!shFront&&!sp.sh){g.fillStyle=skin;circ(sp.zb[0],sp.zb[1]+by,2.9);g.fill();g.stroke()}   /* wb: the other hand's fist round the shaft */
  g.fillStyle=skin;circ(hX,hY,sp&&w===4&&P.fst?3.7:2.85);g.fill();g.stroke();if(aCh){g.save();g.translate(shx-1.9,shy+1);g.scale(.86,.86);pauldron(0,0);g.restore()}
  if(sp&&sp.chg>0){const tx=px+ca*(38-off),ty=py+sa*(38-off);halo(tx,ty,10+12*sp.chg,'#ff4a4a',.9);g.globalCompositeOperation='lighter';g.fillStyle='#ff4a4a';circ(tx,ty,2+5*sp.chg+Math.sin(T*40));g.fill();g.globalCompositeOperation='source-over'}
  if(sp&&sp.sh&&SAVE.she){const s=sp.sh;arm2(-3.9,bsy,s.x-2,s.y+by,sleeve,sleeve2);drawShield(SAVE.she,s.x,s.y+by,s.rot,s.sc,sp.q>0&&sp.q<1,P.shSp||0)}
@@ -7982,7 +8208,7 @@ function drawP(){
   else{g.strokeStyle=par?'#ffffff':'#6fd0ff';g.fillStyle=par?'rgba(255,255,255,.4)':'rgba(111,208,255,.2)';g.lineWidth=4;g.beginPath();g.arc(14,-33,31,-1.3,1.3);g.fill();g.stroke()}}
  g.restore();
  /* slash trails: shape follows the move, size and angle differ on every swing */
- if(sp&&!isBow&&P.did){const fa=sp.q<1?1:Math.max(0,1-sp.r*1.7);
+ if(sp&&!isBow&&P.did&&!(sp.wa&&waTr(sp))){const fa=sp.q<1?1:Math.max(0,1-sp.r*1.7);
   if(fa>0){g.globalAlpha=fa*.9;const th=.3+.1*Math.abs(sp.j);
    if(sp.t==='arc'||sp.t==='cross'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.7);
     crescent(px,py,sp.R,as,cur,sp.col,1,th);g.globalAlpha=fa*.55;crescent(px,py,sp.R*.8,as+d*.3,cur,'#ffffff',1,.14);
