@@ -49,9 +49,12 @@ try{
  /* God: 1.25 times the health */
  ocean(1,3);const g1=gs.oqB.tg[0].mh;ocean(2,3);const g2=gs.oqB.tg[0].mh;ocean(3,3);const g3=gs.oqB.tg.map(o=>o.mh).join();
  rec('God: 2,250 / 2,625 / 1,000 + 1,125 + 1,250',g1===2250&&g2===2625&&g3==='1000,1125,1250',{g1,g2,g3});
- /* a player who owns the trident plays again: skill points */
- ocean(3,2,()=>{SAVE.wf[6]=1});{const sp=P.sp;killAll();run(.1);rec('with the trident already owned the Hydra pays '+OQ_SPOWN+' skill points more',cleared&&P.sp>=sp+OQ_SPOWN&&SAVE.wf[6]===1&&SAVE.oq===4,{sp,now:P.sp})}
- at11(2,0);SAVE.wf[6]=1;rec('an owner of the trident is offered the quest too, and the card says skill points',routeOpts(wv).length===3&&/skill points instead/.test(isleDesc(routeOpts(wv)[2])),{});
+ /* a player who has won the trident plays again: skill points. An owner who has not won it (a trident forged before the quest went live)
+    has it locked since 2026-12-22, and wins it back: no skill points instead (trident-lock.js) */
+ ocean(3,2,()=>{SAVE.wf[6]=1;SAVE.oq=4});{const sp=P.sp;killAll();run(.1);rec('with the trident won before the Hydra pays '+OQ_SPOWN+' skill points more',cleared&&P.sp>=sp+OQ_SPOWN&&SAVE.wf[6]===1&&SAVE.oq===4,{sp,now:P.sp})}
+ ocean(3,2,()=>{SAVE.wf[6]=1});{const sp=P.sp;killAll();run(.1);rec('an owner who had not won it gets the trident unlocked, and no '+OQ_SPOWN+' skill points instead',cleared&&P.sp<sp+OQ_SPOWN&&SAVE.wf[6]===1&&SAVE.oq===4&&forged(6),{sp,now:P.sp})}
+ at11(2,0);SAVE.wf[6]=1;rec('an owner of the trident who has not won the quest is offered it, and the card says theirs is locked',routeOpts(wv).length===3&&/locked until you win it here/.test(isleDesc(routeOpts(wv)[2])),{});
+ SAVE.oq=4;rec('a player who has won it is offered the quest too, and the card says skill points',routeOpts(wv).length===3&&/skill points instead/.test(isleDesc(routeOpts(wv)[2])),{});SAVE.oq=0;
  /* the clock */
  ocean(1,2,null,1);gs.oqT=60.02;run(.1);rec('a warning at 60 seconds',/60 seconds/.test(msg.t),{m:msg.t});gs.oqT=30.02;run(.1);rec('at 30',/30 seconds/.test(msg.t),{m:msg.t});gs.oqT=10.02;run(.1);rec('and at 10',/10 seconds/.test(msg.t),{m:msg.t});
  {const t0=gs.oqT;run(1);rec('the clock runs in real seconds',near(t0-gs.oqT,1,.02),{});window.__noCamp=0;const pl=scPlay({d:2,beats:[],here:()=>true,over:()=>false,end(){}});const t1=gs.oqT;run(.5);const sc=!!SCN,t2=gs.oqT;run(2);window.__noCamp=1;rec('and stands still during a scene',pl&&sc&&t2===t1&&!SCN,{})}

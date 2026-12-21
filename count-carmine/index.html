@@ -1181,7 +1181,12 @@ const FORGE={1:{iron:10,wood:5},2:{iron:15,wood:5},3:{iron:0,wood:10},4:{iron:6,
    a weapon table it uses the axe's (X[7]=X[2] after each table) */
 var SR_ON=1;function srLive(){return !!(SR_ON||window.__srOn)}
 const axeW=w=>w===2||w===7,wpN=()=>WP.length-(srLive()?0:1);   /* wpN: the weapons the camp counts */
-const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
+const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive())&&(w!==6||!trLock());
+/* the Trident's lock (the owner: "lock the trident for everyone unless they finished the trident quest even if they have it inside their
+   invatory"): while the ocean quest is live the Trident counts as not forged until the Hydra has been beaten once (SAVE.oq bit 4), also for a
+   save that forged one before. Nothing is taken out of the save: wf[6], its enhancement and its place in wl stay (cleanForge), so it is back
+   the moment the quest is won. With the quest off (oqLive() false) this is never true */
+function trLock(){return oqLive()&&!((SAVE.oq|0)&4)}
 /* Storm's Rage at rest is held in both hands (the owner: "two-handed, the axe about 70 degrees from the bottom of the chest to the top, on the
    other side, a bit straighter"). SRH.ang: the haft's angle at rest (-PI/2 points straight up; below that the head leans back over the far
    shoulder), SRH.aa: the way the near arm points from its shoulder (its hand low on the chest), SRH.two: how far up the haft the far hand holds it.
@@ -1196,9 +1201,9 @@ const SRH={ang:-1.92,aa:.6,two:14},SRBT=.18,
    frames, standing, walking and facing either way. Eased in and out by P.srBk */;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
 /* its angle at rest, with a smaller sway than a one-hand weapon's so both hands stay on the haft */
 function srRestAng(mv,ph,air,vy){return SRH.ang+(mv?Math.sin(ph)*.05:(air?(-.5+vy*.45)*.2:Math.sin(T*2.2)*.03))}
-function carried(){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&forged(w)&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}
+function carried(keep){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&(forged(w)||keep&&w===6&&!!SAVE.wf[6]&&trLock())&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}   /* keep: a locked Trident stays in the saved list (cleanForge) */
 /* weapon 5, Carmine's rapier, is not forged: the Count drops it only when he is beaten on Hard or God (see check). A save that already has it keeps it, and nothing here hands it out */
-function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6,7])if(SAVE.wf&&SAVE.wf[k])wf[k]=1;SAVE.wf=wf;SAVE.wl=carried();const m=SAVE.mat||{};SAVE.mat={iron:clamp(m.iron|0,0,9999),wood:clamp(m.wood|0,0,9999)};SAVE.gk=clamp(SAVE.gk|0,0,999999)}
+function cleanForge(){const wf={};for(const k of [1,2,3,4,5,6,7])if(SAVE.wf&&SAVE.wf[k])wf[k]=1;SAVE.wf=wf;SAVE.wl=carried(1);const m=SAVE.mat||{};SAVE.mat={iron:clamp(m.iron|0,0,9999),wood:clamp(m.wood|0,0,9999)};SAVE.gk=clamp(SAVE.gk|0,0,999999)}
 const SH={
  std:{n:"Knight's Shield",d:'Longer parry window and cheaper blocks.'},
  thr:{n:'Throwing Shield',d:'X throws it: it bounces from one foe to the next, then flies back to you, hurting the foes in its way for 60% of its damage. It can be thrown again 3 seconds after a throw. No parry bonus.'},
@@ -1713,7 +1718,7 @@ function srDiveLand(){const C=AUC[7];sfx('sw2_zap',{x:P.x,v:.6});spark(P.x,P.y-6
    follow-through after it, v its speed, r its reach, d damage (the throw, the yank and the way home), st the stun, bv its speed coming back, c the catch distance, sp its spin, gm the grip to
    its middle, hl its middle to the blade's, sa its angle stuck in a foe, pl how far the planted blade is drawn above the floor; the yank: pv how
    fast the foe is dragged, pd how far in front of the hero it stops, pt the longest it lasts (its stun: pt and 0.4 s more) */
-const SRT={q:4,w:.1,f:.24,v:700,r:430,d:30,st:2,bv:950,c:30,sp:20,gm:25,hl:23,sa:.95,pl:7,pv:700,pd:48,pt:.6};
+const SRT={q:4,w:.1,f:.24,v:700,r:430,d:30,st:2,bv:950,c:30,sp:20,gm:25,hl:23,sa:.95,pl:7,pv:700,pd:48,pt:.6,ms:.25};
 const srNear=(q,x,y)=>!(q.t==='wraith'&&q.phz)&&Math.abs(q.x-x)<26+10*((q.sc||1)-1)&&Math.abs(cy(q)-y)<34*(q.sc||1);
 const srComing=()=>!!P.srX&&(P.srX.s==='back'||P.srX.s==='pull');   /* called back already: a second Q does nothing */
 const srQok=()=>P.srX?!srComing():!(P.srQ>0)&&!(P.srW>0);
@@ -1748,15 +1753,24 @@ function srStick(x,q){x.hit.push(q);let ok=false;SRQ=1;try{ok=hurtFoe(q,SRT.d,'Q
 /* Q with the axe stuck in a foe (the owner, 2026-12-21: "the enemy that the axe is stuck with gets pulled towards you", "enemy being pulled
    towards you also does damage"): the yank hurts it (SRT.d as 'Q', under SRQ: blue, and a storm's charge counts), then drags it by the axe
    until it stands SRT.pd px in front of the hero, staggered meanwhile, a leash of lightning to the hand; then the axe tears loose and comes home,
-   hurting nobody on that short way. A foe a stun does not work on (a boss, a mini boss, a totem, the sea's) is not dragged: it is hurt and the
+   hurting nobody on that short way. A foe a stun does not work on (the Count, a heavy mini boss, a totem, the sea's: srDrag below) is not dragged: it is hurt and the
    axe comes straight home. */
 const srPull=o=>!(o===B||o.mini||o.oq||o.t==='totem');
+/* who the return pull drags (the owner, 2026-12-22: "make it so that stomr's rage axe return pull works on mages and enmies with little muscle. it will
+   not work on dracula  some aides are level 9 level 16 level 19 boses will be effected"): every foe srPull names, as before, and now the three slight
+   mini bosses too (SRPM: the Archmage and the Necromancer, mages; the Duelist, lean and quick: the islands shown as levels 9, 16 and 19). The
+   Warlord, the Golem and the Champion are too heavy, and never the Count. srPull itself stays as it was: the trident's bubble asks it (trWrap).
+   stun() leaves a mini boss standing, so srYank staggers a dragged one by hand, as quakeDaze does, for the drag and SRT.ms s after it (a stagger it
+   already had runs its own time: x.mt), so it cannot walk, blink or rush off the leash; its move in hand is dropped. Not when the yank did not land,
+   began its phase change (roar) or found it within SRT.pd already (nothing to drag: no stagger either): then the axe comes straight home */
+const SRPM={archmage:1,necro:1,duelist:1},srDrag=o=>srPull(o)||(o!==B&&!!o.mini&&SRPM[o.t]===1);
 function srTear(x){x.zh=[x.o];x.o=null;srHd(x,0);x.s='back';x.t=0;x.rh=0;spark(x.x,x.y,AUC[7][2],8)}
-function srYank(x,o){SRQ=1;try{hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
+function srYank(x,o){let ok=false;SRQ=1;try{ok=hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
  if(P.srX!==x)return;   /* the blow began a scene (a finisher): the axe is home already */
  const C=AUC[7];spark(x.x,x.y,C[2],12);ring(x.x,x.y,40,C[1]);sfx('dagger_pull',{x:x.x,p:.75});sfx('sw2_zap',{x:x.x,v:.7,p:1.1});
- if(!foes().includes(o)||!srPull(o)){srTear(x);return}
- stun(o,SRT.pt+.4);x.s='pull';x.t=0;x.lz=0}
+ if(!foes().includes(o)||!srDrag(o)||(o.mini&&(!ok||o.s==='roar'||o.guard>0||Math.abs(o.x-P.x)<=SRT.pd))){srTear(x);return}
+ x.mt=0;if(o.mini){x.mt=o.s==='stagger'?o.tm||0:0;o.s='stagger';o.tm=Math.max(x.mt,SRT.pt+SRT.ms);o.run=null;o.inv=0;o.roll=0}else stun(o,SRT.pt+.4);
+ x.s='pull';x.t=0;x.lz=0}
 /* an axe stuck in its foe: the blade deep in, the haft up and out towards where it came from (SRT.sa, so it stays clear of a hero who
    comes to punch), turning with the foe */
 const srStA=x=>{const d=x.sd*(((x.o&&x.o.f)||1)*x.f0);return d>0?SRT.sa:PI-SRT.sa};
@@ -1796,9 +1810,9 @@ function srXStep(dt){
    for(let i=0;i<3;i++){const a=hsh(i,x.zn)*TAU;srBolt(x.x,x.y,o.x+Math.cos(a)*20,oy+Math.sin(a)*26,{l:.16,w:.42})}
    ring(o.x,oy,30,AUC[7][1]);wtBubble(o.x,oy,3,12);sfx('sw2_zap',{x:o.x,v:.45,p:1.15});srZap(o,SRW.zd);if(P.srX!==x)return;if(!foes().includes(o))srDrop(x,0)}}
  else if(x.s==='pull'){const o=x.o;
-  if(!o||!foes().includes(o)){srTear(x);return}   /* it fell on the way (a pit, another blow) */
+  if(!o||!foes().includes(o)||(o.mini&&o.s!=='stagger')){srTear(x);return}   /* it fell on the way (a pit, another blow), or a mini boss's phase changed */
   const q=o.x-P.x,m=Math.min(SRT.pv*dt,Math.abs(q)-SRT.pd);
-  if(m<=0||x.t>=SRT.pt){srTear(x);return}
+  if(m<=0||x.t>=SRT.pt){if(o.mini)o.tm=Math.min(o.tm,Math.max(SRT.ms,(x.mt||0)-x.t));srTear(x);return}
   o.x=clamp(o.x-Math.sign(q)*m,20,WW-20);if(o.ax!==undefined)o.ax=o.x;x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x);
   if((x.lz-=dt)<=0){x.lz=.06;srBolt(P.x+P.f*10,P.y-34,x.x,x.y,{l:.16,w:.8});spark(x.x,x.y,AUC[7][1],2)}}
  else{const tx=P.x+P.f*10,ty=P.y-34,dx=tx-x.x,dy=ty-x.y,d=Math.hypot(dx,dy),v=SRT.bv*dt;
@@ -11557,7 +11571,7 @@ const oqRO0=routeOpts;routeOpts=function(s){const o=oqRO0(s);return oqOffer(s)?o
 const oqTag=d=>d.oqOut?'The shore':'Side quest · Hard and God only';
 const oqClk=t=>{const s=Math.ceil(t);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
 function oqDesc(d){if(d.oqOut)return'Washed ashore.';
- return'Dive into the ocean and beat three sea beasts in a row: a crab in '+oqClk(OQ_LIM[0])+', a sea serpent in '+oqClk(OQ_LIM[1])+' and a three-headed Hydra in '+oqClk(OQ_LIM[2])+', before you drown. The Hydra holds the Trident'+(SAVE.wf[6]?' (you own it: '+OQ_SPOWN+' skill points instead)':'')+'. Run out of time and you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% health. One try in a run; afterwards the journey goes on from here.'+(OQ_FISHFREE&&P&&P.fish?' The sea race cannot drown: no time limit for you.':'')}
+ return'Dive into the ocean and beat three sea beasts in a row: a crab in '+oqClk(OQ_LIM[0])+', a sea serpent in '+oqClk(OQ_LIM[1])+' and a three-headed Hydra in '+oqClk(OQ_LIM[2])+', before you drown. The Hydra holds the Trident'+((SAVE.oq|0)&4?' (you have won it: '+OQ_SPOWN+' skill points instead)':SAVE.wf[6]?' (yours is locked until you win it here)':'')+'. Run out of time and you are washed ashore with '+Math.round(OQ_ASHORE*100)+'% health. One try in a run; afterwards the journey goes on from here.'+(OQ_FISHFREE&&P&&P.fish?' The sea race cannot drown: no time limit for you.':'')}
 /* endCut: a quest level keeps the island number; and its journey is always the dive */
 const oqS=w=>NEXT&&NEXT.oq?NEXT.s:w,oqJn=()=>CUR.goal==='oq'&&!CUR.oqOut?'oqDive':undefined;
 /* the touch pad's Hide button shows only in the ocean */
@@ -11678,15 +11692,15 @@ function oqFail(){
    usual reward (clearStage) and the trident */
 function oqWin(key){const b=gs.oqB;if(!b||b.key!==key||cleared||!oqIn())return;const L=b.L;
  b.dead=1;b.won=0;b.gone=1;for(const o of b.tg)o.dead=1;gs.oqW=[];eshots=[];zones=[];P.oqHid=0;
- SAVE.oq=(SAVE.oq|0)|(1<<(L-1));
+ const won0=(SAVE.oq|0)&4;SAVE.oq=(SAVE.oq|0)|(1<<(L-1));
  if(L<3){cleared=true;exit=false;BOFF=null;heal();gainSP(OQ_SPL,true);gs.oqNx=OQ_NEXT;save();say(b.nm+' is beaten! You are healed. Deeper now...',3);saveRun();return}
  for(const d of gs.oqDr)oqTake(d);gs.oqDr=[];
- clearStage();oqGive()}
+ clearStage();oqGive(won0)}
 /* the dive from a beaten level to the next: the next level is set up at once and the dive journey plays (as endCut does after a walk off an island) */
 function oqDive(L){const jf=CUR,d=oqDef(L);setupStage(d.s,d);jnBegin(jf,'oqDive')}
-/* the final unlock: the trident, or skill points for a player who already owns it */
-function oqGive(){SAVE.oq=(SAVE.oq|0)|4;
- if(!SAVE.wf[6]){SAVE.wf[6]=1;sfx('weapon_unlock',{v:.75});say('The three parts join: the Trident is yours! Carry it from the Inventory in the camp',5)}
+/* the final unlock: the trident (also for a player whose forged one was locked), or skill points for a player who had won it before (won0) */
+function oqGive(won0){const own=!!SAVE.wf[6];SAVE.oq=(SAVE.oq|0)|4;
+ if(!own||!won0){SAVE.wf[6]=1;sfx('weapon_unlock',{v:.75});say(own?'The three parts join: your Trident is unlocked! Carry it from the Inventory in the camp':'The three parts join: the Trident is yours! Carry it from the Inventory in the camp',5)}
  else{gainSP(OQ_SPOWN,true);say('The Hydra falls again. You already own the Trident: +'+OQ_SPOWN+' skill points',4.4)}
  save();saveRun()}
 /* a part of the trident (0 the shaft's back, 1 the middle, 2 the head) drops at x,y, sinks to the sea floor and is picked up by touching it */
@@ -12924,9 +12938,9 @@ function oqvJoin(b,src){const mx=clamp(P.x,cam+150,cam+W-150),my=clamp(P.y-150,9
    if(st.jn){const k=(SCN?SCN.t:0)-1.8;if(k<1.4)for(let i=0;i<3;i++){g.save();g.translate(st.mx,st.my);g.rotate(i*TAU/3+k*.8);pillar(0,0,26,150+40*Math.sin(k*5+i),'#bff4ea',.3*clamp(1.4-k,0,1));g.restore()}}
    for(let p=0;p<3;p++){g.save();g.translate(q[p].x,q[p].y);g.rotate(q[p].a);g.scale(st.sc,st.sc);oqvPart(p);g.restore()}}}}
 /* ----- the trident and the forge (THE ONE RULE this block changes, on the owner's word): while the quest is live the trident is won in the
-   ocean, so the forge does not offer it to a player who does not own one; a player who forged one before keeps it, and sees it as forged.
-   With the quest switched off (oqLive() false) this is never true and forging the trident is as it always was ----- */
-const oqvWon=w=>+w===6&&oqLive()&&!SAVE.wf[6];
+   ocean, so the forge does not offer it, and it is locked (trLock) until the Hydra has been beaten once, also for a player who forged one
+   before. With the quest switched off (oqLive() false) this is never true and forging the trident is as it always was ----- */
+const oqvWon=w=>+w===6&&trLock();
 /* sound: a counter bumped once a step (platStep runs every step of play), so several ledges breaking or coming back in the same step make one sound */
 let sw5F=0,sw5BP=-1,sw5LR=-1,sw5TS=-1;
 function platStep(dt){sw5F++;
@@ -14455,7 +14469,7 @@ function render(){
    /* Storm's Rage: nothing while it is switched off; until it is yours, the black card (the owner: "pure black, no description, obtain: unknown"),
       not dimmed like a locked card: it tells nothing, not even its name */
    if(i===7&&!forged(7))return srLive()?card('','Weapon · ???','???','Obtain: unknown','','srk'):'';
-   if(!forged(i))return card(icon('weapon',i),i===5?'Weapon · dropped by Count Carmine on Hard or God':oqvWon(i)?'Weapon · won in the ocean quest on Hard or God':'Weapon · not forged yet',w.n,hdD('w',i,w.info+(i===5||oqvWon(i)?'':' Forging it takes '+costText(i)+'.')),'','lk');
+   if(!forged(i))return card(icon('weapon',i),i===5?'Weapon · dropped by Count Carmine on Hard or God':oqvWon(i)?(SAVE.wf[i]?'Weapon · locked until you win the ocean quest on Hard or God':'Weapon · won in the ocean quest on Hard or God'):'Weapon · not forged yet',w.n,hdD('w',i,w.info+(i===5||oqvWon(i)?'':' Forging it takes '+costText(i)+'.')),'','lk');
    const en=(P.en&&P.en[i])|0;
    const ca=cw.includes(i),b=ca?'<button data-w="'+i+'" class="'+(P.w===i?'on':'')+'">'+(P.w===i?'In hand':'Use')+'</button>'+(cw.length>1?'<button data-wc="'+i+'">Put away</button>':''):'<button data-wc="'+i+'"'+(cw.length>=2?' disabled':'')+'>'+(cw.length>=2?'Carry (put one away first)':'Carry')+'</button>';
    return card(icon('weapon',i),(ca?'Weapon · carried, key '+(cw.indexOf(i)+1):'Weapon · in the armory')+(en?' · enhanced +'+en*10+'% this run':''),w.n,hdD('w',i,w.info),b,P.w===i?'eq':'')}).join('')+'</div>';

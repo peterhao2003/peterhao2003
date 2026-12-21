@@ -4,8 +4,8 @@
    Checked: the wind-up, then the flight (no knife); the first foe in its path (point-blank too) taking its blow, blue, and the stun, and carrying
    the axe as it moves and turns; the recall and the catch (since 2026-12-21, the owner:
    "the enemy that the axe is stuck with gets pulled towards you", "if there is no enemy returning the axe will do damage on the way back", "enemy
-   being pulled towards you also does damage": out of a foe it yanks it, hurting it and dragging it to just in front of the hero, staggered; a boss
-   or a mini boss is hurt but not dragged; from the floor it hurts each foe on its way, once, without a stun); the recharge (longer than the stun); a kill dropping it to the floor, and the recall
+   being pulled towards you also does damage": out of a foe it yanks it, hurting it and dragging it to just in front of the hero, staggered; the Count
+   or a heavy mini boss is hurt but not dragged (the three slight ones are: storms-rage-pull.js); from the floor it hurts each foe on its way, once, without a stun); the recharge (longer than the stun); a kill dropping it to the floor, and the recall
    from there; a throw at nothing lying at its reach; a ledge below catching it and letting it fall when the ledge breaks; the island's end (a
    pit) sending it home; a raised guard broken; an elite shield glancing it off (no stun, nothing stuck); the Count vanishing with it in him
    letting it drop where it was; a new island, a walk and a finisher bringing it home (the finisher the axe's, not the fists'); a weapon change
