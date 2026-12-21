@@ -1,6 +1,7 @@
 /* Storm's Rage, step 2 of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its own look and aura, and the two-hand
    hold at rest. It draws differently from the axe; its aura has rows of its own (the axe keeps its own) and draws at every stage, the same picture
-   twice at one moment (no random numbers). At plain rest (standing, both ends of a stride, jumping up, falling) both hands hold the haft, each
+   twice at one moment (no random numbers). The seams between its blade's panels hold blue light in the plain axe too, brighter with each stage
+   (since 2026-12-21, the patterns on its blade, hammer and binding). At plain rest (standing, both ends of a stride, jumping up, falling) both hands hold the haft, each
    within reach of its shoulder (an arm is two 8.3 px segments), the far hand higher up the haft. An attack and a skill hold it in one hand
    as the axe does (its moves come in step 3); its guard holds it across the body in both hands (since 2026-12-21, SRGD); and the axe and
    the other weapons are held as before. */
@@ -21,6 +22,14 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('its aura draws at every stage, and one moment draws the same picture twice (no random numbers)',!err&&same.length===18&&same.every(n=>n===0),{err,same});
  const fl=[1,2,3].map(k=>diff(shot(7,5,1+k*.05),shot(7,5,1)));out.data.flicker=fl;
  rec('at stage 5 its thunder moves from moment to moment',fl.some(n=>n>20),{fl});
+
+ /* A2. the light in the seams between its blade's panels (SRWD.seam): blue in the plain axe, brighter with each stage; read along the seams at 4x */
+ const SP=[];for(let y=8;y<=20.5;y+=1.5)SP.push([44,y],[48,y]);for(let q=37;q<=43;q++)SP.push([q,14.1]);for(let q=49;q<=55;q++)SP.push([q,14.1]);
+ const c4=document.createElement('canvas');c4.width=800;c4.height=480;const x4=c4.getContext('2d');
+ const seam=en=>{T=1.234;x4.setTransform(1,0,0,1,0,0);x4.fillStyle='#204030';x4.fillRect(0,0,800,480);const g0=g;g=x4;try{x4.setTransform(4,0,0,4,0,0);weapon2(60,60,0,7,0,2,en)}finally{g=g0}
+  let bl=0,lu=0;for(const [a,b] of SP){const d=x4.getImageData(Math.round((60+a)*4-.5),Math.round((60+b)*4-.5),1,1).data;bl+=d[2]-d[0];lu+=.299*d[0]+.587*d[1]+.114*d[2]}return{bl:+(bl/SP.length).toFixed(1),lu:+(lu/SP.length).toFixed(1)}};
+ const SM=[0,1,3,5].map(seam);out.data.seam=SM;
+ rec('the seams between its blade\'s panels hold blue light in the plain axe, and shine brighter with each stage (1, 3, 5)',SM[0].bl>=40&&SM[1].lu>SM[0].lu&&SM[2].lu>SM[1].lu&&SM[3].lu>SM[2].lu&&SM[3].lu>=SM[0].lu+30,{SM});
 
  /* B. the hold, in the game */
  setupStage(5);cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];fade=0;flash=0;shake=0;
