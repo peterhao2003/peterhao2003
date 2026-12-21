@@ -12,7 +12,8 @@
         "title": "Count Carmine: The Velvet Duel",
         "width": 1280,
         "height": 800,
-        "backgroundColor": "#000000"
+        "backgroundColor": "#000000",
+        "create": false
       }
     ],
     "security": {
