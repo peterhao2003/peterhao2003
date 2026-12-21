@@ -13,7 +13,8 @@
         "width": 1280,
         "height": 800,
         "backgroundColor": "#000000",
-        "create": false
+        "create": false,
+        "useHttpsScheme": false
       }
     ],
     "security": {
