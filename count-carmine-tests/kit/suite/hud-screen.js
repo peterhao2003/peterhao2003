@@ -59,9 +59,11 @@ try{window.__noCamp=1;window.__oqOn=1;
  /* 4. weapon bar */
  isle({forge:true},()=>{SAVE.mat.iron=7;SAVE.mat.wood=4});P.en=P.en||{};P.en[0]=2;set('full');F=look(2);set('simple');S=look(2);
  rec('full: +20% and Iron/Wood',F.tx.includes('+20%')&&F.tx.includes('Iron 7')&&F.tx.includes('Wood 4'),{tx:F.tx});
- rec('simple with foes left: the slot number only',S.tx.join()==='1',{tx:S.tx});
- enemies=[];cleared=true;S=look(2);rec('simple, forge island cleared: Iron and Wood show, +20% does not',S.tx.includes('Iron 7')&&S.tx.includes('Wood 4')&&!S.tx.includes('+20%'),{tx:S.tx});
+ rec('simple with foes left: the slot number and the enhance percent, no Iron/Wood',S.tx.join()==='1,+20%',{tx:S.tx});
+ {const e0=P.en;P.en={};const r=['full','simple'].map(m=>{set(m);return look(2).tx.some(q=>/%/.test(q))});P.en=e0;set('simple');rec('a weapon not enhanced shows no percent on either screen',!r[0]&&!r[1],{r})}
+ enemies=[];cleared=true;S=look(2);rec('simple, forge island cleared: Iron and Wood show, and +20% stays',S.tx.includes('Iron 7')&&S.tx.includes('Wood 4')&&S.tx.includes('+20%'),{tx:S.tx});
  isle();enemies=[];cleared=true;S=look(2);rec('simple, cleared island without a forge: no Iron/Wood',S.tx.join()==='1',{tx:S.tx});
+ isle({},()=>{SAVE.wf[1]=1;SAVE.wl=[0,1]});P.en={0:1,1:4};S=look(2);rec('two carried weapons: each slot shows its own percent',S.tx.join()==='1,+10%,2,+40%',{tx:S.tx});
  fresh(()=>{SAVE.mat.iron=7;SAVE.mat.wood=4});{let dR=null;for(let i=2;i<=NS&&!dR;i++){const o=routeOpts(i);for(const d of o)if(d.goal==='rest'||d.kind==='rest')dR=[i,d]}
   /* routeOpts keeps its answer per island, so one look is all a run gives; about 1 run in 6 has no rest stop on the way, then one is made as mkDef makes it */
   if(!dR)dR=[5,{s:5,kind:'rest',goal:'rest',th:'meadow',name:'Rest',haz:'',tall:false,forge:true,chest:false}];{setupStage(dR[0],dR[1]);cut=null;for(let i=0;i<60;i++)step(1/120);set('simple');S=look(2);rec('simple, at a rest stop (its forge is usable): Iron and Wood show',!!CUR.forge&&cleared&&S.tx.includes('Iron 7')&&S.tx.includes('Wood 4'),{tx:S.tx,forge:CUR.forge,cleared,goal:CUR.goal})}}
