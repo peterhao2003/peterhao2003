@@ -1810,9 +1810,9 @@ function srXStep(dt){
    for(let i=0;i<3;i++){const a=hsh(i,x.zn)*TAU;srBolt(x.x,x.y,o.x+Math.cos(a)*20,oy+Math.sin(a)*26,{l:.16,w:.42})}
    ring(o.x,oy,30,AUC[7][1]);wtBubble(o.x,oy,3,12);sfx('sw2_zap',{x:o.x,v:.45,p:1.15});srZap(o,SRW.zd);if(P.srX!==x)return;if(!foes().includes(o))srDrop(x,0)}}
  else if(x.s==='pull'){const o=x.o;
-  if(!o||!foes().includes(o)||(o.mini&&o.s!=='stagger')){srTear(x);return}   /* it fell on the way (a pit, another blow), or a mini boss's phase changed */
+  if(!o||!foes().includes(o)||(o.mini&&o.s!=='stagger')){if(x.t>=.12)sfx('sr_tear',{x:x.x});srTear(x);return}   /* it fell on the way (a pit, another blow), or a mini boss's phase changed */
   const q=o.x-P.x,m=Math.min(SRT.pv*dt,Math.abs(q)-SRT.pd);
-  if(m<=0||x.t>=SRT.pt){if(o.mini)o.tm=Math.min(o.tm,Math.max(SRT.ms,(x.mt||0)-x.t));srTear(x);return}
+  if(m<=0||x.t>=SRT.pt){if(o.mini)o.tm=Math.min(o.tm,Math.max(SRT.ms,(x.mt||0)-x.t));if(x.t>=.12)sfx('sr_tear',{x:x.x});srTear(x);return}
   o.x=clamp(o.x-Math.sign(q)*m,20,WW-20);if(o.ax!==undefined)o.ax=o.x;x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x);
   if((x.lz-=dt)<=0){x.lz=.06;srBolt(P.x+P.f*10,P.y-34,x.x,x.y,{l:.16,w:.8});spark(x.x,x.y,AUC[7][1],2)}}
  else{const tx=P.x+P.f*10,ty=P.y-34,dx=tx-x.x,dy=ty-x.y,d=Math.hypot(dx,dy),v=SRT.bv*dt;
@@ -2167,6 +2167,7 @@ function rmNb(p,s){const k=p.cv.width/p.w,cv=document.createElement('canvas');cv
  x.globalCompositeOperation='destination-out';x.globalAlpha=1;x.fillStyle='#000000';x.fillRect(((s<0?-63:19)-p.ox)*k,(-24-p.oy)*k,44*k,12*k);return{cv,ox:p.ox,oy:p.oy,w:p.w,h:p.h}}
 function rmStep(r,dt){const x=r.cv.getContext('2d'),q=r.q;r.t+=dt;
  if(r.t<r.d*RM.still+.3){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(24,8,16,'+Math.min(1,dt*.6).toFixed(4)+')';x.fillRect(0,0,r.cv.width,r.cv.height);x.globalCompositeOperation='source-over'}   /* it chars */
+ if(!r.i&&!r.sea&&r.gr.length&&r.gr[0].t<=r.t)sfx('rm_crumble',{x:r.x+r.w/2});
  while(r.i<r.gr.length&&r.gr[r.i].t<=r.t){const k=r.gr[r.i++],wx=r.x+(k.x+r.cs/2)/q,wy=r.y+(k.y+r.cs/2)/q;x.clearRect(k.x,k.y,r.cs,r.cs);r.hot.push({x:wx,y:wy,t:r.t});
   if(rnd()<.5)r.ash.push({x:wx,y:wy,vx:(rnd()-.5)*24,vy:-10-rnd()*30,l:.6+rnd()*.9,m:0,s:1+rnd()*1.5,c:k.c,e:rnd()<.25})}
  for(const a of r.ash){a.m+=dt;a.vy-=12*dt;a.vx+=Math.sin(a.m*4+a.y*.07)*10*dt;a.x+=a.vx*dt;a.y+=a.vy*dt}
@@ -4706,7 +4707,7 @@ function trZHold(o,dt){const z=o.trZ,q=o.a||0;if(o.s==='stagger'&&(o.tm-=dt)<=0)
    (c: 0 to 1 over TRH). Let go, or full: a spout under every bubble throws it up and it flies to the hero from wherever it was; TRZ.tf s after that the bubbles
    pop and the tornado bursts (trBurst): what it brought is hurt and stunned there. That is timed by the clock f, not by the foes: some may die on the way.
    With every bubble gone it bursts at once */
-function trTwist(dt){const q=P.trTo||(P.trTo={t:0,c:0,f:-1}),all=()=>(P.trZs||[]).filter(o=>o.trZ);q.t+=dt;if(!P.on)P.vy=Math.min(P.vy,60);
+function trTwist(dt){const q=P.trTo||(sfx('tri_twister',{x:P.x}),P.trTo={t:0,c:0,f:-1}),all=()=>(P.trZs||[]).filter(o=>o.trZ);q.t+=dt;if(!P.on)P.vy=Math.min(P.vy,60);
  if(q.f<0){P.ht+=dt;q.c=Math.min(1,P.ht/TRH);P.hf=1-q.c;if(K.g&&P.ht<TRH)return;
   P.hf=0;const L=all();if(L.length){q.f=0;trLift(L)}else{P.trTo=null;trBurst(q.c);heldEnd()}
   return}
@@ -4727,7 +4728,7 @@ function trCarry(q){const lo=Math.max(24,GX0+24),hi=WW-24,e=P.x+P.f*TRZ.n1,sd=e<
 /* a foe swept along for l seconds at v (the bubble, the burst, the tide, the undertow): never a mini boss, the Count or a totem */
 function trPush(o,v,l){if(!o||o===B||o.mini||o.t==='totem'||o.dead||o.s==='down')return;const L=P.trCar||(P.trCar=[]),c=L.find(q=>q.o===o);if(c){c.v=v;c.l=l}else L.push({o,v,l})}
 function trKeys(){trSync();
- if(trGone()){if(D.e>0||D.r>0||D.g>0||D.q>0){tap('e');tap('r');tap('g');tap('q');if(!(P.trPop>0)){P.trPop=.5;pops.push({x:P.x,y:P.y-66,t:'The trident is still flying',l:1.2,c:'#8ff0dc'})}}return}
+ if(trGone()){if(D.e>0||D.r>0||D.g>0||D.q>0){tap('e');tap('r');tap('g');tap('q');if(!(P.trPop>0)){P.trPop=.5;sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'The trident is still flying',l:1.2,c:'#8ff0dc'})}}return}
  if(D.q>0){tap('q');if(!(P.trQ>0)){P.trW=.1;P.trQ=TRQ}}}   /* a short wind-up, then it flies */
 const trSh=()=>P.sheath?1.3:1;   /* the Homing Sheath relic: the thrown trident flies 30% faster, out and back, like a thrown shield (1.6.1) */
 function trLoose(){
@@ -4753,7 +4754,7 @@ function trTideStep(t,dt){
  if(t.f>0){t.f-=dt;return t.f>0}   /* a spent wave sinks away */
  if(t.fall){/* spilling over a ledge's end */
   t.x+=t.d*TRTV*.45*dt;t.vy+=2400*dt;t.y+=t.vy*dt;const fl=trFloor(t.x,t.y-t.vy*dt);
-  if(t.y>=fl){t.y=fl;t.fall=0;t.x0=t.x;t.x1=trEnd(t.x,t.y,t.d,t.xe);shake=Math.max(shake,5);
+  if(t.y>=fl){t.y=fl;t.fall=0;t.x0=t.x;t.x1=trEnd(t.x,t.y,t.d,t.xe);shake=Math.max(shake,5);sfx('tri_tide_land',{x:t.x,p:t.z>1?.8:1});
    if(fx.length<630)for(let i=0;i<10;i++)fx.push({x:t.x+(rnd()-.5)*30,y:t.y-3,vx:(rnd()-.5)*240+t.d*80,vy:-100-rnd()*220,l:.4+rnd()*.3,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2+rnd()*2.5,rd:1})}
   return true}
  t.x+=t.d*TRTV*dt;if(t.y>wtLv+10&&wtY()!==null&&rnd()<dt*40)wtBubble(t.x-t.d*10,t.y-8,2,26);   /* under water it leaves bubbles */
@@ -4820,7 +4821,7 @@ function trStep(dt){
  if(P.trTo&&!(P.sk0==='aegis'&&P.hk))P.trTo=null;   /* the move was cut short */
  if(P.trGy&&P.trGy.length)P.trGy=P.trGy.filter(q=>(q.l-=dt)>0);
  trZStep(dt);
- if(P.trA>0){P.trAt=(P.trAt||0)+dt;trAegis();if(!(P.sk0==='aegis'&&P.hk)&&(P.trA-=dt)<=0){P.trA=0;ring(P.x,P.y-30,TRAR,'#8ff0dc');spark(P.x,P.y-30,'#bff8ee',10)}}
+ if(P.trA>0){P.trAt=(P.trAt||0)+dt;trAegis();if(!(P.sk0==='aegis'&&P.hk)&&(P.trA-=dt)<=0){P.trA=0;sfx('tri_aegis_down',{x:P.x});ring(P.x,P.y-30,TRAR,'#8ff0dc');spark(P.x,P.y-30,'#bff8ee',10)}}
  if(P.trW>0&&(P.trW-=dt)<=0){P.trW=0;trLoose()}
  const o=P.trO;
  if(o){o.t+=dt;
@@ -4834,6 +4835,16 @@ function trStep(dt){
   if(P.trO)for(let i=tk60(o,dt);i>0;i--){o.hx.push(o.x,o.y);if(o.hx.length>16)o.hx.splice(0,2)}}
  if(P.trCar&&P.trCar.length)P.trCar=P.trCar.filter(c=>{const q=c.o;if(q.dead||q.s==='down'||!enemies.includes(q))return false;q.x=clamp(q.x+c.v*dt,20,WW-20);return(c.l-=dt)>0});
  if(P.trTd&&P.trTd.length)P.trTd=P.trTd.filter(t=>trTideStep(t,dt))}
+/* the sounds of eight moments that showed something and asked for nothing (2026-12-22; recipe format: see the comment above the SFX table); each is asked for once, where its moment begins */
+sfxDef({
+ tri_twister:{w:'trident in water, G held: the water tornado rises round the hero and swells, a rushing whirl that climbs until the spouts lift',g:'Trident',vr:[.4,8],L:[{noise:'pink',bp:[240,1150],q:1.5,trem:[7,.5],a:.55,h:.3,d:1.25,c:1.4,v:.5},{noise:'white',bp:[1100,3400],q:2.2,trem:[11,.55],t:.15,a:.65,d:1.1,c:1.4,v:.14},{tone:'sine',f:[62,150],vib:[5,.5],a:.6,h:.2,d:1.2,c:1.5,v:.2}]},
+ tri_tide_land:{v:.6,w:'trident Air Smash on a ledge: the wave spills over the ledge\'s end and lands on the floor below, a short heavy splash',g:'Trident',vr:[1,10],L:[{tone:'sine',f:[96,44],d:.24,c:2.5,v:.5},{noise:'pink',bp:[1900,480],q:.8,a:.004,d:.36,c:1.8,v:.4},{noise:'white',hp:3600,trem:[31,.5],t:.03,a:.02,d:.3,c:1.8,v:.1}]},
+ tri_aegis_down:{v:.72,w:'trident skill: the Tidal Aegis runs out by itself, the bubble round the hero lets go with a soft wet pop that falls',g:'Trident',vr:[.8,10],L:[{tone:'sine',f:[720,250],fm:[2,.4],a:.012,d:.3,c:2,v:.25},{noise:'white',bp:[2600,850],q:2,a:.02,d:.26,c:1.8,v:.13},{ring:'glass',f:1050,d:.22,v:.06}]},
+ sr_tear:{w:'the thrown axe, called back: at the end of the pull it tears out of the foe it dragged and starts home, a short scrape of metal and one crackle',g:'Weapons, blows and skills',vr:[1,10],L:[{noise:'white',bp:[2100,5200],q:3,a:.012,d:.15,c:1.6,v:.3},{ring:'metal',f:1480,t:.02,d:.24,v:.11},{noise:'white',hp:3200,trem:[72,.9],t:.07,a:.004,d:.1,c:2,v:.22}]},
+ rm_crumble:{w:'after a finisher: the body of a boss or mini boss begins to crumble to ash, a dry sandy crumble that thins out (lower and softer in the sea)',g:'Finishing moves: shared by every weapon',vr:[.8,8],L:[{noise:'pink',bp:[2700,1300],q:.9,trem:[23,.75],a:.18,h:.5,d:2.3,c:1.7,v:.4},{noise:'white',hp:[5200,3600],trem:[37,.8],t:.1,a:.3,d:1.9,c:1.9,v:.1},{noise:'brown',lp:[520,240],trem:[9,.5],a:.25,d:1.5,c:1.5,v:.25},{ring:'wood',f:880,t:.22,n:6,s:.27,fa:.8,ps:[0,-4,3,-7,-2,-9],d:.05,v:.07}]},
+ c_smash_leap:{w:'Count Carmine: each further leap of his repeated Jump Smash, cape and air rushing up (a little higher every time)',g:'Count Carmine',vr:[.3,8],L:[{noise:'pink',bp:[340,1750],q:1.3,a:.06,d:.3,c:1.5,v:.45},{noise:'white',bp:[1600,4200],q:2,trem:[28,.55],t:.03,a:.05,d:.22,c:1.6,v:.1},{tone:'sine',f:[68,140],a:.01,d:.18,c:2,v:.2}]},
+ ck_reset:{w:'climb island: after a fall the hero stands at the foot of the rock again, healed, a soft rising chime',g:'The mountain climb',v:.85,rv:.2,vr:[0,6],L:[{tone:'sine',f:392,n:3,s:.09,ps:[0,5,12],a:.012,d:.28,c:2,v:.2},{ring:'glass',f:1568,t:.19,d:.3,v:.05},{noise:'white',hp:6000,a:.08,d:.34,c:1.5,v:.035}]},
+ oqh_head_fade:{w:'Hydra: a head that dropped off dissolves on the sea floor, a quiet stream of small bubbles going up',g:'The ocean quest: the Hydra',vr:[1.5,12],L:[{tone:'sine',f:[420,900],n:9,s:.11,ps:[0,3,-2,5,1,7,2,9,4],fa:.93,a:.008,d:.07,c:2,v:.14},{tone:'sine',f:[660,1300],t:.06,n:6,s:.17,ps:[0,-3,4,-1,6,2],fa:.9,a:.006,d:.05,c:2,v:.08},{noise:'pink',bp:[480,950],q:1.5,trem:[13,.6],a:.3,d:1.1,c:1.5,v:.1}]}});
 /* the HUD's weapon bar: a mark by the trident while the tide bonus is on */
 function trHudW(cw,x0){const i=cw.indexOf(6);if(i<0||!trWet())return;const x=x0+i*38+17,t='Tide +'+Math.round(TRW*100)+'%';
  g.font='bold 8px '+FB;g.textAlign='center';g.lineWidth=2.5;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x,H-42);g.fillStyle=P.w===6?'#8ff0dc':'#5fa89c';g.fillText(t,x,H-42);g.textAlign='left'}
@@ -6359,7 +6370,7 @@ function upB(dt){
   if(B.u>=1){B.y=G-34;B.sn--;sfx('c_smash_land',{x:B.x,v:B.sn>0?.8:1});if(B.smz){B.smz.t=Math.min(B.smz.t,0);B.smz=null}shake=Math.max(shake,18);hst=Math.max(hst,.05);
    if(B.sn<=0&&B.ph>1){wave(B.x,360,bd(14),BRED);wave(B.x,-360,bd(14),BRED)}
    if(B.sn>0){B.s='sm3';B.t=[0,.3,.26,.2][B.ph]}else{B.s='recover';B.t=1.25;B.f=P.x>B.x?1:-1;B.ng=.6}}}
- else if(s0==='sm3'){B.t-=dt;B.f=P.x>B.x?1:-1;if(B.t<=0)smashJump()}
+ else if(s0==='sm3'){B.t-=dt;B.f=P.x>B.x?1:-1;if(B.t<=0){smashJump();sfx('c_smash_leap',{x:B.x,p:Math.max(.9,1.25-.06*B.sn)})}}
  else if(s0==='nova1'){B.t-=dt;B.base+=(G-160-B.base)*Math.min(1,dt*5);B.x+=(WW/2-B.x)*Math.min(1,dt*3);if(B.t<=0){B.s='nova2';B.t=1.3;B.nv=0}}
  else if(s0==='nova2'){B.t-=dt;
   if(B.nv<(B.t<=.75?2:1)){const off=B.nv*.5,n=10;B.nv++;sfx('c_nova_ring',{x:B.x,v:B.nv>1?.85:1});for(let i=0;i<n;i++){const an=(i+off)*TAU/n;eshots.push({kind:'orb',x:B.x,y:B.y-10,vx:Math.cos(an)*230,vy:Math.sin(an)*230,d:bd(13),sz:BPR[B.ph]})}blasts.push({x:B.x,y:B.y-10,r:70,c:BRED,l:.45,m:.45,dl:0});shake=Math.max(shake,8)}
@@ -11486,7 +11497,7 @@ function ckDie(){const c=gs.ck;if(!c||CUR.goal!=='climb'||cleared||mode!=='play'
 function ckReset(){const c=gs.ck;c.foes.forEach((t,i)=>{if(!enemies.some(o=>o.ckI===i&&!o.dead))c.kd[i]=1});c.tries++;c.dead=0;c.go=0;c.face=0;c.air=0;c.no=0;c.kt=0;c.lie=0;c.man=0;c.at=0;c.sl=0;c.lg=0;c.shk=0;c.fy=G;
  enemies=[];eshots=[];zones=[];knives=[];ghosts=[];rms=[];pw=[];bolts=[];P.shOut=null;ckSpawn();
  P.x=80;P.y=G;P.vy=0;P.on=true;P.f=1;P.hp=P.mh;P.st=P.ms;P.hurt=0;P.stun=0;P.ivx=0;P.swUsed=0;P.hlUsed=0;P.dg=2;P.act='';P.sk0='';P.lock=null;if(typeof bqFill==='function')bqFill();c.hp=P.hp;
- hz.t=2.6;hz.g=0;fade=Math.max(fade,noScene()?0:.8);qfSafe();spark(P.x,P.y-30,'#7dff9b',18);
+ hz.t=2.6;hz.g=0;fade=Math.max(fade,noScene()?0:.8);qfSafe();spark(P.x,P.y-30,'#7dff9b',18);sfx('ck_reset',{x:P.x});
  say('You are back at the foot of the rock, healed. The climb starts again',3.2)}
 function ckOff(kt){const c=gs.ck;c.face=0;c.air=1;c.fy=P.y;c.kt=kt||0;c.at=0;c.lg=0;P.on=false}
 /* landing after a fall of h pixels (net drop) */
@@ -13034,7 +13045,7 @@ function oqhFall(b,h,dt){if(h.gone||h.att)return;h.dt+=dt;const fy=G-30;
   if(h.y>=fy){h.y=fy;h.ang=PI;h.ld=h.dt;sfx('oqh_head_fall',{x:h.x});shake=Math.max(shake,7);spark(h.x,G-8,'#d8c890',8);ring(h.x,G-10,60,'#bfeaff')}
   return}
  const u=(h.dt-h.ld-OQH.LIE)/OQH.FADE;h.jaw+=(.08-h.jaw)*Math.min(1,dt*8);
- if(u>0){h.al=Math.max(0,1-u);if(rnd()<dt*26)wtBubble(h.x+(rnd()-.5)*90,h.y-rnd()*30,1,10);if(u>=1)h.gone=1}}
+ if(u>0){if(!(h.al<1))sfx('oqh_head_fade',{x:h.x});h.al=Math.max(0,1-u);if(rnd()<dt*26)wtBubble(h.x+(rnd()-.5)*90,h.y-rnd()*30,1,10);if(u>=1)h.gone=1}}
 function oqhAi(b,dt){const st=b.st;
  if(!st.in){if(P.x<OQH.SEE)st.cd=Math.max(st.cd,3.2);else{st.in=1;say('The Hydra! Only its heads can be hurt, and only the one that is awake',3.6);sfx('oqh_rise')}}   /* it sleeps until the hero has come into its hall */
  for(const h of st.hd){if(h.m===2){oqhFall(b,h,dt);continue}if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;
@@ -13739,6 +13750,7 @@ function oqvRmTake(b){const sec=Math.min(b.oqvFull?RM.t:2.4,b.L<3?OQ_NEXT-.4:RM.
  if(n)b.oqvRm=r}
 function oqvRmStep(dt){const b=gs.oqB,r=b&&b.oqvRm;if(!r)return;
  for(const k of ['bk','fr']){const q=r[k];if(!q)continue;rmStep(q,dt);if(q.hot.length&&rnd()<dt*16){const h=q.hot[(rnd()*q.hot.length)|0];wtBubble(h.x,h.y,1,10)}if(q.t>=q.d&&!q.ash.length)r[k]=null}
+ if(!r.sn&&((r.bk&&r.bk.i)||(r.fr&&r.fr.i))){r.sn=1;const q=r.bk&&r.bk.i?r.bk:r.fr;sfx('rm_crumble',{x:q.x+q.w/2,p:.55,v:.85})}   /* sn: asked for (r goes with the body) */
  if(!r.bk&&!r.fr)b.oqvRm=0}
 const oqvGoal0=oqGoal;oqGoal=function(dt){oqvGoal0(dt);try{oqvRmStep(dt)}catch(e){oqErr=String(e&&e.stack||e)}};
 const oqvWin0=oqWin;oqWin=function(key){const b=gs.oqB,go=!!b&&b.key===key&&key==='hydra'&&b.oqvFull===1&&!cleared&&oqIn()&&!noScene(),

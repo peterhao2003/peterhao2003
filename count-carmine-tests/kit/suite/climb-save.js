@@ -29,7 +29,7 @@ try{
  P.x=gs.top.x1+30;P.on=false;const yt=gs.top.y;run(.2);run(4,()=>P.on);run(.1);rec('falling off the summit after the win costs no health',P.on&&P.y>yt+120&&P.hp===P.mh&&!(gs.ck.lie>0),{y:P.y,hp:P.hp});
  press('w');run(1);rec('and the rock can be climbed again',gs.ck.face===1&&P.y<G-40,{y:P.y});rel('w');
  /* sounds: every name of this feature is unknown to the sound table and silent */
- const names=['ck_grab','ck_hold','ck_mantle','ck_catch','ck_lunge','ck_swipe','ck_swipe_miss','ck_slip','ck_low','ck_grip_fail','ck_fall_roll','ck_fall_land','ck_restart','ck_rock_loose','ck_rock_warn','ck_rock_fall','ck_rock_hit','ck_rock_swat','ck_rock_break','ck_arrow_swat','ck_wx_warn','ck_gust','ck_rain','ck_ice','ck_summit'];
+ const names=['ck_grab','ck_hold','ck_mantle','ck_catch','ck_lunge','ck_swipe','ck_swipe_miss','ck_slip','ck_low','ck_grip_fail','ck_fall_roll','ck_fall_land','ck_restart','ck_reset','ck_rock_loose','ck_rock_warn','ck_rock_fall','ck_rock_hit','ck_rock_swat','ck_rock_break','ck_arrow_swat','ck_wx_warn','ck_gust','ck_rain','ck_ice','ck_summit'];
  let thrown='';const res=names.map(n=>{try{sfx(n);sfx(n,{x:100,v:.5});return snPlay(n,{},true)}catch(e){thrown=String(e);return'threw'}});
  rec('a sound name of this feature that has no recipe is silent and harmless',!thrown&&res.every(r=>r===false),{thrown,res});
  const src=document.documentElement.innerHTML,used=[...new Set((src.match(/sfx\('ck_[a-z_]+'/g)||[]).map(s=>s.slice(5,-1)))].concat(['ck_gust','ck_rain','ck_ice','ck_fall_roll','ck_fall_land']);
