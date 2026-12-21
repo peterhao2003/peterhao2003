@@ -46,8 +46,9 @@ try{
  rec('the fall costs max health x (drop - 120) / 1000',near(P.mh-P.hp,exp,1.5)&&exp>0,{h,lost:P.mh-P.hp,exp});
  rec('after the fall the hero lies for a moment and cannot be hurt',c().lie>0&&P.hurt>0,{lie:c().lie});
  run(1.2);rec('then the hero is up again',!(c().lie>0),{});
- /* fall damage by height; none for a short drop; none for a Sylph */
- const drop=(h,race)=>{stage(6,0);if(race){SAVE.race=race;if(!SAVE.races.includes(race))SAVE.races.push(race);stats();P.hp=P.mh}P.x=400;P.y=G-h;P.on=false;P.vy=0;gs.ck.fy=P.y;gs.ck.air=1;gs.ck.no=1;run(3,()=>P.on);run(3*DT);return{lost:P.mh-P.hp,mh:P.mh,mode,dead:gs.ck.dead,tries:gs.ck.tries}};
+ /* fall damage by height; none for a short drop; none for a Sylph. No ledges: they stand at random, and one that reaches past x 394 catches the
+    hero falling at x 400 on the way (rarely, so the check failed about once in a few hundred runs) */
+ const drop=(h,race)=>{stage(6,0);PL=[];if(race){SAVE.race=race;if(!SAVE.races.includes(race))SAVE.races.push(race);stats();P.hp=P.mh}P.x=400;P.y=G-h;P.on=false;P.vy=0;gs.ck.fy=P.y;gs.ck.air=1;gs.ck.no=1;run(3,()=>P.on);run(3*DT);return{lost:P.mh-P.hp,mh:P.mh,mode,dead:gs.ck.dead,tries:gs.ck.tries}};
  const f100=drop(100),f370=drop(370),f700=drop(700),fs=drop(700,'sylph');out.data.falls={f100,f370,f700,fs};
  rec('a drop of 100 costs nothing',f100.lost===0,f100);
  rec('a drop of 370 costs a quarter of max health',near(f370.lost,f370.mh*.25,1.5),f370);
