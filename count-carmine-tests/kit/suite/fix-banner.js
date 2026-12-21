@@ -95,8 +95,9 @@ try{
  rec('when the web fonts have loaded every cached picture is painted again (kbHeal) and my text sizes are measured again',kbHeals===h0+1&&dirty===true&&qfFG===g0+1&&msg.qfL!==q0,{h0,h:kbHeals,dirty});
  rec('nothing in this page called for that repaint by itself',h0===0,{h0});
  /* ---- sound: an unknown name is silent and harmless ---- */
- let thrown='';let pl=null;try{sfx('qf_safe',{x:100});pl=[snPlay('qf_safe',{x:100},false),snPlay('qf_safe',{x:100},true),snPlay('qf_nothing_here',undefined,true)]}catch(e){thrown=String(e)}
- rec('sfx with a name that has no sound yet does not throw and plays nothing (snPlay says false)',!thrown&&pl&&pl.every(x=>x===false)&&!SFX.qf_safe,{thrown,pl});
+ /* until 2026-12-22 qf_safe was such a name (this check wanted it without a recipe); it has its sound now, so the unknown name is qf_nothing_here */
+ let thrown='';let pl=null;try{sfx('qf_safe',{x:100});sfx('qf_nothing_here',{x:100});pl=[snPlay('qf_nothing_here',{x:100},false),snPlay('qf_nothing_here',{x:100},true),snPlay('qf_nothing_here',undefined,true)]}catch(e){thrown=String(e)}
+ rec('sfx with a name that has no sound does not throw and plays nothing (snPlay says false), and the safe arrival has its sound',!thrown&&pl&&pl.every(x=>x===false)&&!SFX.qf_nothing_here&&!!SFX.qf_safe&&Array.isArray(SFX.qf_safe.L),{thrown,pl});
  window.__qfQ=0;
 }catch(e){rec('threw',false,String(e&&e.stack||e).slice(0,600))}
 finish()})();
