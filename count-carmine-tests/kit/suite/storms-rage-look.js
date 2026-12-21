@@ -1,8 +1,9 @@
 /* Storm's Rage, step 2 of its build (the owner's secret thunder axe, weapon 7, switched on for this test): its own look and aura, and the two-hand
    hold at rest. It draws differently from the axe; its aura has rows of its own (the axe keeps its own) and draws at every stage, the same picture
    twice at one moment (no random numbers). At plain rest (standing, both ends of a stride, jumping up, falling) both hands hold the haft, each
-   within reach of its shoulder (an arm is two 8.3 px segments), the far hand higher up the haft. An attack, a block and a skill hold it in one hand
-   as the axe does (its moves come in step 3), and the axe and the other weapons are held as before. */
+   within reach of its shoulder (an arm is two 8.3 px segments), the far hand higher up the haft. An attack and a skill hold it in one hand
+   as the axe does (its moves come in step 3); its guard holds it across the body in both hands (since 2026-12-21, SRGD); and the axe and
+   the other weapons are held as before. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
@@ -28,10 +29,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  P.w=7;stats();const R={stand:pose(),step1:pose({mv:true,wt:PI/2}),step2:pose({mv:true,wt:3*PI/2}),up:pose({on:false,y:G-60,vy:-420}),down:pose({on:false,y:G-60,vy:420})};
  const bad=Object.keys(R).filter(k=>!reach(R[k]));out.data.hold=R;
  rec('at rest both hands hold it (standing, both ends of a stride, jumping up, falling): each within reach of its shoulder, the far hand higher up the haft',!bad.length,{bad,R});
- /* an attack, a block and a skill: one hand, as the axe (its own moves come in step 3) */
+ /* an attack, a heavy attack and a skill: one hand, as the axe (its own moves come in step 3); its guard (since 2026-12-21, the owner's picture):
+    both hands, across the body (SRGD), each within reach of its shoulder, the far hand further up the haft */
  const act=(press,hold)=>{pose();if(press)D[press]=.15;let h=1;for(let i=0;i<8;i++){if(hold)K[hold]=1;step(DT)}T+=.02;draw();h=P.srHd;keys();for(let i=0;i<150;i++)step(DT);return h};
  P.cds[7]=0;const busy={attack:act('e'),heavy:act('r'),block:act(null,'f'),skill:act('g')};
- rec('an attack, a heavy attack, a block and its skill hold it in one hand (as the axe, for now)',Object.values(busy).every(h=>h===null),busy);
+ const bk=busy.block;
+ rec('an attack, a heavy attack and its skill hold it in one hand (as the axe, for now); its guard holds it across the body in both hands, each within reach, the far hand further up',
+  busy.attack===null&&busy.heavy===null&&busy.skill===null&&!!bk&&bk.u===1&&bk.b[1]<bk.f[1]&&Math.hypot(bk.f[0]-bk.sf[0],bk.f[1]-bk.sf[1])<=16.6&&Math.hypot(bk.b[0]-bk.sb[0],bk.b[1]-bk.sb[1])<=16.6,busy);
  /* the other weapons are held as before */
  const others=[0,1,2,3,4,5,6].filter(w=>{SAVE.wl=[w,7];P.w=w;stats();P.dg=2;return pose()!==null});SAVE.wl=[7,2];P.w=7;stats();
  rec('no other weapon is held in two hands at rest',!others.length,{others});
