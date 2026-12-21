@@ -11616,6 +11616,7 @@ const oqUpP0=upP;upP=function(dt){
  if(!oqIn())return;
  if(P.oqHid){P.x+=(P.oqPx-P.x)*Math.min(1,dt*12);P.ivx=0}
  if(P.y<OQ_TOP){P.y=OQ_TOP;if(P.vy<0)P.vy=0}
+ {const b=gs.oqB,xr=b&&!b.gone&&b.def.xr;if(xr&&P.x>xr){P.x=xr;if(P.ivx>0)P.ivx=0}}   /* a boss whose body is solid (the Hydra): no further right while it lives */
  if(!d0&&P.dash>0){P.dash*=OQ_DASHT;if(P.phantom||P.vamp)P.hurt=Math.max(P.hurt,P.dash+.06);sfx('oq_swim_boost',{x:P.x});wtBubble(P.x,P.y-30,6,24)}
  if(P.dash>0&&rnd()<dt*40)wtBubble(P.x-P.dd*12,P.y-30,1,22)};
 /* an attack pose under water: a registered oqPose(w,k,fn) gets the land pose and returns the one to draw */
@@ -11755,7 +11756,7 @@ oqBoss('hydra',oqPh('The Hydra (placeholder)',[800,900,1000],'#9a7ae0',[[300,200
 const OQC={hp:1800,hx:310,hy:60,r:30,
  snap:{t:1,pc:.16,r:46},chg:{t:1.2,pc:.2,h:60,len:420,near:280,ad:.45},bub:{t:1.2,t2:1.1,pc:.14,w:44,per:110,top:170},slam:{t:.85,pc:.15,h:36,w:230},
  spin:{t:1.35,pc:.22,r:84,ad:.6},toll:{t:3,pc:.38,every:6},pnc:{t:1.8,lock:.95,pc:.24,r:60,up:230,jump:.35},
- rest:[1.3,1],cd:[1.1,.7],god:.85,walk:[90,120],dk:'#160d12',sh:'#e0603e',pale:'#f7b39a'};
+ rest:[1.3,1],cd:[1.1,.7],god:.85,walk:[90,120],dk:'#160d12',sh:'#b9342a',pale:'#dc8f76'};
 let oqcC=null;
 function oqcSetup(b){const st=b.st;
  Object.assign(st,{cd:2.6,s:'idle',ph:1,n:0,tn:-2,last:'',k:'',tc:'r',f:-1,x:WW-OQC.hx,y:G-OQC.hy,u:0,rt:0,ad:0,an:0,wk:0,w:null,wm:0,hit:0,rg:9,v2:0,cols:[],crk:0,stg:0,dth:0,res:0,ax:0,bx:0,jx:0,jy:0,jp:0,wx:0,wv:0,wt:0,bcx:0,bcf:1});
@@ -11837,7 +11838,8 @@ function oqcBell(){if(oqcC&&oqcC.s===S&&oqcC.gc===groundCv)return oqcC.c;if(oqcC
  for(let k=0;k<2;k++){const p=mkCv(128,124);onto(p[1],()=>{g.save();g.translate(64,112);g.lineJoin='round';g.lineCap='round';
    g.strokeStyle=OQC.dk;g.lineWidth=7;circ(0,-98,8);g.stroke();g.strokeStyle='#c08a30';g.lineWidth=3;g.stroke();   /* the crown ring */
    const bp=()=>{g.beginPath();g.moveTo(-58,0);g.quadraticCurveTo(-40,-6,-37,-34);g.bezierCurveTo(-35,-72,-22,-92,0,-92);g.bezierCurveTo(22,-92,35,-72,37,-34);g.quadraticCurveTo(40,-6,58,0);g.quadraticCurveTo(0,12,-58,0);g.closePath()};
-   bp();g.fillStyle=lg(-56,0,56,0,'#6a4a1a','#c08a30','#e8c064','#b47a26','#5e3e14');g.fill();g.save();g.clip();
+   g.fillStyle='#4a4652';g.strokeStyle=OQC.dk;g.lineWidth=2.5;for(const q of [[-26,-78,-.6],[26,-78,.6],[-38,-46,-1.05],[38,-46,1.05]]){g.save();g.translate(q[0],q[1]);g.rotate(q[2]);g.beginPath();g.moveTo(-7,3);g.lineTo(0,-20);g.lineTo(7,3);g.closePath();g.fill();g.stroke();g.restore()}   /* iron spikes on its shoulders */
+   bp();g.fillStyle=lg(-56,0,56,0,'#3a280e','#8f6420','#c9a04a','#86591c','#33210b');g.fill();g.save();g.clip();
    g.fillStyle='rgba(60,170,140,.5)';for(const q of [[-34,-74,9,20],[-6,-90,9,12],[24,-66,7,22],[36,-30,7,12]]){g.beginPath();g.ellipse(q[0],q[1],q[2],q[3],0,0,TAU);g.fill()}   /* green patina */
    g.fillStyle='rgba(60,34,8,.5)';g.beginPath();g.moveTo(-60,2);g.quadraticCurveTo(0,-10,60,2);g.lineTo(60,14);g.lineTo(-60,14);g.closePath();g.fill();   /* the lip */
    g.strokeStyle='rgba(70,40,10,.6)';g.lineWidth=2.5;g.beginPath();g.moveTo(-42,-22);g.quadraticCurveTo(0,-13,42,-22);g.moveTo(-38,-30);g.quadraticCurveTo(0,-21,38,-30);g.stroke();
@@ -11850,11 +11852,14 @@ function oqcBell(){if(oqcC&&oqcC.s===S&&oqcC.gc===groundCv)return oqcC.c;if(oqcC
     g.lineWidth=2.5;g.beginPath();g.moveTo(30,-26);g.lineTo(20,-40);g.lineTo(28,-54);g.lineTo(14,-68);g.lineTo(20,-80);g.lineTo(8,-91);g.moveTo(20,-40);g.lineTo(6,-36);g.moveTo(14,-68);g.lineTo(-2,-72);g.stroke()}
    g.restore()});out.push(p[0])}
  oqcC={s:S,gc:groundCv,c:out};return out}
-/* a claw: palm at x,y, scale sc, dir 1 right / -1 left, rot its tilt, open 0..1 */
+/* a claw: palm at x,y, scale sc, dir 1 right / -1 left, rot its tilt, open 0..1. Long hooked fingers with teeth on the inside, thorns on the knuckle */
 function oqcClaw(x,y,sc,dir,rot,open,col){g.save();g.translate(x,y);g.scale(dir*sc,sc);g.rotate(rot);g.fillStyle=col;g.strokeStyle=OQC.dk;g.lineWidth=3/sc;
- g.save();g.rotate(-open*.75);g.beginPath();g.moveTo(-6,-10);g.quadraticCurveTo(22,-34,50,-6);g.quadraticCurveTo(26,-10,8,3);g.closePath();g.fill();g.stroke();g.restore();
- g.save();g.rotate(open*.3);g.beginPath();g.moveTo(-4,10);g.quadraticCurveTo(20,22,40,3);g.quadraticCurveTo(20,5,8,-3);g.closePath();g.fill();g.stroke();g.restore();
- circ(0,0,13);g.fill();g.stroke();g.restore()}
+ g.save();g.rotate(-open*.75);g.beginPath();g.moveTo(-6,-10);g.quadraticCurveTo(22,-38,58,-4);g.quadraticCurveTo(28,-10,8,3);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#f4f0dc';g.lineWidth=1.4/sc;g.beginPath();for(const q of [[19,-2.5],[31,-5.3],[42,-6]]){g.moveTo(q[0]-3.5,q[1]);g.lineTo(q[0]+.5,q[1]+7);g.lineTo(q[0]+3.5,q[1])}g.fill();g.stroke();g.restore();
+ g.fillStyle=col;g.lineWidth=3/sc;g.save();g.rotate(open*.3);g.beginPath();g.moveTo(-4,10);g.quadraticCurveTo(20,24,47,4);g.quadraticCurveTo(22,6,8,-3);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#f4f0dc';g.lineWidth=1.4/sc;g.beginPath();for(const q of [[25,3.2],[35,4.3]]){g.moveTo(q[0]-3.2,q[1]);g.lineTo(q[0],q[1]-6);g.lineTo(q[0]+3.2,q[1])}g.fill();g.stroke();g.restore();
+ g.fillStyle=col;g.lineWidth=2/sc;for(const a of [-2.2,-2.9,2.6]){g.beginPath();g.moveTo(Math.cos(a-.35)*11,Math.sin(a-.35)*11);g.lineTo(Math.cos(a)*23,Math.sin(a)*23);g.lineTo(Math.cos(a+.35)*11,Math.sin(a+.35)*11);g.closePath();g.fill();g.stroke()}
+ g.lineWidth=3/sc;circ(0,0,13);g.fill();g.stroke();g.restore()}
 /* the crab itself. Everything is drawn from b.st; the defeat scene only moves st.dth (0..1) */
 function oqcBody(b){const st=b.st,o=b.oqcO,C=OQC,f=st.f,p2=st.ph>1,k=st.k,s=st.s,wd=s==='wind',act=s==='act',wu=wd?clamp(st.u/Math.max(.01,st.wm),0,1):0,au=act?clamp(st.u/Math.max(.01,st.ad),0,1):0,
   d=st.dth,hf=o.hf>0&&!b.dead,col=hf?'#ffffff':C.sh,fl=Math.max(20,Math.min(C.hy,G-st.y));   /* fl: how far the floor is below the body (the legs dangle when it is off the floor) */
@@ -11872,19 +11877,23 @@ function oqcBody(b){const st=b.st,o=b.oqcO,C=OQC,f=st.f,p2=st.ph>1,k=st.k,s=st.s
  g.save();g.translate(st.x,st.y+sq+Math.sin(st.an*2)*1.2*(d>0?0:1)+dr*34);g.lineJoin='round';g.lineCap='round';if(sx!==1)g.scale(sx||.02,1);
  if(dr>0)g.rotate(-f*Math.PI*dr);   /* defeat: it tips over onto its back */
  /* legs: three a side, dark first and colour over it */
- for(let pass=0;pass<2;pass++){g.strokeStyle=pass?col:C.dk;g.lineWidth=pass?5.5:10;g.beginPath();
+ for(let pass=0;pass<2;pass++){g.strokeStyle=pass?col:C.dk;g.lineWidth=pass?7:12;g.beginPath();
   for(let i=0;i<6;i++){const sd=i<3?-1:1,j=i%3,ph=st.wk+j*2.1+(sd>0?1:0),hx=sd*(22+j*8),hy=14,lift=d>0?(4+Math.sin(st.an*22+i*1.3)*5)*(d>.3?1:0)*(1-tuck*.6):Math.max(0,Math.cos(ph))*7*(s==='walk'||s==='climb'||k==='chg'?1:0),
     fx=(sd*(54+j*17)+Math.sin(ph)*6*(lift?1:0))*(1-tuck*.55),fy=(fl-sq-lift)*(1-tuck*.5);
    g.moveTo(hx,hy);g.lineTo(hx+sd*(20+j*9)*(1-tuck*.5),hy-20-j*6+tuck*14);g.lineTo(fx,fy)}
   g.stroke()}
+ g.fillStyle=col;g.strokeStyle=C.dk;g.lineWidth=2;for(let i=0;i<6;i++){const sd=i<3?-1:1,j=i%3,kx=sd*(22+j*8)+sd*(20+j*9)*(1-tuck*.5),ky=-6-j*6+tuck*14;g.beginPath();g.moveTo(kx-sd*6,ky+2);g.lineTo(kx+sd*10,ky-15);g.lineTo(kx+sd*6,ky+5);g.closePath();g.fill();g.stroke()}   /* a thorn on every knee */
  /* the tiny claw on the far side, the arm of the big one */
  oqcClaw(-f*44,10,.34,-f,-.3+Math.sin(st.an*5)*.15,.5+.5*Math.sin(st.an*6),col);
  const bs=p2?.48:1,ex=f*(58+8*ext),ey=-2-raise*26,cx=ex+f*24*ext*bs,cy=ey-8-raise*30*bs;
  if(!(p2&&st.crk>.9)){g.strokeStyle=C.dk;g.lineWidth=p2?9:13;g.beginPath();g.moveTo(f*34,6);g.lineTo(ex,ey);g.lineTo(cx,cy);g.stroke();g.strokeStyle=p2&&!hf?C.pale:col;g.lineWidth=p2?5:8;g.stroke()}
  /* the soft body: the weak spot */
  g.fillStyle=col;g.strokeStyle=C.dk;g.lineWidth=3;g.beginPath();g.ellipse(0,9,46,21,0,0,TAU);g.fill();g.stroke();
- g.fillStyle=hf?'#ffffff':'#f7b890';g.beginPath();g.ellipse(0,15,30,10,0,0,TAU);g.fill();
- g.strokeStyle=C.dk;g.lineWidth=2;g.beginPath();g.moveTo(-9,12);g.lineTo(-4,19);g.moveTo(9,12);g.lineTo(4,19);g.moveTo(-14,22);g.quadraticCurveTo(0,d>0?17:26,14,22);g.stroke();
+ g.fillStyle=hf?'#ffffff':'#d99a78';g.beginPath();g.ellipse(0,15,30,10,0,0,TAU);g.fill();
+ /* the maw: a dark gape full of teeth between two tusks (slack when it is beaten) */
+ {const gp=d>0?2:5+Math.sin(st.an*3)*1.2;g.fillStyle='#35060e';g.strokeStyle=C.dk;g.lineWidth=2;g.beginPath();g.moveTo(-17,16);g.quadraticCurveTo(0,12,17,16);g.quadraticCurveTo(0,16+gp*2.2,-17,16);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#f4f0dc';g.lineWidth=1.2;g.beginPath();for(const x of [-11,-5.5,0,5.5,11]){g.moveTo(x-2.7,15.2);g.lineTo(x,15+gp);g.lineTo(x+2.7,15.2)}g.fill();g.stroke();
+  g.lineWidth=1.8;for(const sd of [-1,1]){g.beginPath();g.moveTo(sd*21,11);g.quadraticCurveTo(sd*26,22,sd*11,28);g.quadraticCurveTo(sd*18,21,sd*15,12);g.closePath();g.fill();g.stroke()}}
  /* the bell and the eyes that come through it */
  g.save();g.translate(0,-1);g.rotate(tilt);
  if(!(d>.45))blit(oqcBell()[p2?1:0],-64,-112);
@@ -11904,7 +11913,7 @@ function oqcBody(b){const st=b.st,o=b.oqcO,C=OQC,f=st.f,p2=st.ph>1,k=st.k,s=st.s
 function oqcEyes(b,ret,tell,hy){const st=b.st,C=OQC,f=st.f,p2=st.ph>1,d=st.dth;
  for(let i=0;i<2;i++){const sd=i?1:-1,hx=sd*17,a=(hy>0?1.5708:-1.5708)+sd*(hy>0?-1:1)*(.55+.22*Math.sin(st.an*1.3+i*2.3)),L=(i?38:54)*(1-ret)+5,ex=hx+Math.cos(a)*L,ey=hy+Math.sin(a)*L;
   g.strokeStyle=C.dk;g.lineWidth=7;g.beginPath();g.moveTo(hx,hy);g.quadraticCurveTo(hx-sd*5,hy-L*.6,ex,ey);g.stroke();g.strokeStyle=C.sh;g.lineWidth=3.5;g.stroke();
-  g.fillStyle=p2?'#ffd9cf':'#fff7e0';g.strokeStyle=C.dk;g.lineWidth=2;circ(ex,ey,8.5);g.fill();g.stroke();
+  g.fillStyle=p2?'#ff9a6a':'#ffd75a';g.strokeStyle=C.dk;g.lineWidth=2;circ(ex,ey,8.5);g.fill();g.stroke();
   if(d>.2){g.beginPath();g.moveTo(ex-4,ey-4);g.lineTo(ex+4,ey+4);g.moveTo(ex+4,ey-4);g.lineTo(ex-4,ey+4);g.stroke();continue}
   /* the eye on the hero's side watches the hero; the other one looks at what comes next */
   const me=(sd===f)||!tell;let tx,ty;
@@ -11917,7 +11926,8 @@ function oqcEyes(b,ret,tell,hy){const st=b.st,C=OQC,f=st.f,p2=st.ph>1,d=st.dth;
   else{tx=st.w?st.w.x:st.wx;ty=st.w?st.w.y:0}
   const dx=tx-st.x-ex,dy=ty-st.y-ey,dl=Math.hypot(dx,dy)||1,px=ex+dx/dl*3.6,py=ey+dy/dl*3.6;
   if(!me){g.fillStyle=TELC[st.tc];circ(px,py,5.2);g.fill()}
-  g.fillStyle=C.dk;circ(px,py,3.2);g.fill()}}
+  g.fillStyle=C.dk;circ(px,py,3.2);g.fill();
+  g.strokeStyle=C.dk;g.lineWidth=4;g.beginPath();g.moveTo(ex+sd*10,ey-11);g.lineTo(ex-sd*8,ey-5);g.stroke()}}   /* the brow: down towards the middle, so it glares */
 /* in front of everything: the rings of the tolling bell and the bubbles that rise where a column will burst */
 function oqcFx(b){const st=b.st,C=OQC;
  if(st.k==='toll'&&(st.s==='wind'||st.s==='act')&&st.rg<.9){const q=st.rg/.9;g.strokeStyle=TELC.r;g.lineWidth=3;g.globalAlpha=(1-q)*.7;circ(st.x,st.y-50,40+q*(st.s==='act'?900:380));g.stroke();g.globalAlpha=(1-q)*.35;circ(st.x,st.y-50,20+q*(st.s==='act'?700:260));g.stroke();g.globalAlpha=1}
@@ -12084,32 +12094,34 @@ function oqsDraw(b,L){const st=b.st,o=b.oqsHd,sk=st.sink||0,pale=st.ph===2,hit=o
  if(any){
   g.fillStyle='#04121e';g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i)+2.6;g.moveTo(X[i]+r,Y[i]);g.arc(X[i],Y[i],r,0,TAU)}g.fill();
   /* tail fin and back fins: triangles that lean away from the direction of travel */
-  g.fillStyle=pale?'#ff6a3d':'#ff9a3d';g.strokeStyle='#04121e';g.lineWidth=2;g.lineJoin='round';g.beginPath();
+  g.fillStyle=pale?'#ff4a2e':'#c8372c';g.strokeStyle='#04121e';g.lineWidth=2;g.lineJoin='round';g.beginPath();
   for(let i=OQS_N-1;i>=1;i-=2)if(SL[i]===L){const px=i>0?X[i-1]:st.hx,py=i>0?Y[i-1]:st.hy,dx=px-X[i],dy=py-Y[i],l=Math.hypot(dx,dy)||1,ux=dx/l,uy=dy/l,r=oqsRad(i),up=ux>0?-1:1,nx=-uy*up,ny=ux*up,
-    h=i===OQS_N-1?16:r*.95;
+    h=i===OQS_N-1?20:r*1.45;
    g.moveTo(X[i]+ux*6+nx*(r-2),Y[i]+uy*6+ny*(r-2));g.lineTo(X[i]-ux*(8+h*.7)+nx*(r+h),Y[i]-uy*(8+h*.7)+ny*(r+h));g.lineTo(X[i]-ux*7+nx*(r-2),Y[i]-uy*7+ny*(r-2));
    if(i===OQS_N-1){g.moveTo(X[i]+ux*4-nx*(r-2),Y[i]+uy*4-ny*(r-2));g.lineTo(X[i]-ux*20-nx*(r+12),Y[i]-uy*20-ny*(r+12));g.lineTo(X[i]-ux*8,Y[i]-uy*8)}}
   g.stroke();g.fill();
-  g.fillStyle=hit?'#ffffff':pale?'#c9f27a':'#63d45c';g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i);g.moveTo(X[i]+r,Y[i]);g.arc(X[i],Y[i],r,0,TAU)}g.fill();
-  g.fillStyle=pale?'#6fae3e':'#2f9a52';g.beginPath();for(let i=OQS_N-2;i>=0;i-=2)if(SL[i]===L){const r=oqsRad(i)*.62;g.moveTo(X[i]+r,Y[i]-r*.3);g.arc(X[i],Y[i]-r*.3,r,0,TAU)}g.fill();
-  g.fillStyle='#f6f0b4';g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i)*.42;g.moveTo(X[i]+r,Y[i]+oqsRad(i)*.5);g.arc(X[i],Y[i]+oqsRad(i)*.5,r,0,TAU)}g.fill();
+  g.fillStyle=hit?'#ffffff':pale?'#a6d94e':'#2f8f4c';g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i);g.moveTo(X[i]+r,Y[i]);g.arc(X[i],Y[i],r,0,TAU)}g.fill();
+  g.fillStyle=pale?'#5e9a36':'#16523a';g.beginPath();for(let i=OQS_N-2;i>=0;i-=2)if(SL[i]===L){const r=oqsRad(i)*.62;g.moveTo(X[i]+r,Y[i]-r*.3);g.arc(X[i],Y[i]-r*.3,r,0,TAU)}g.fill();
+  g.fillStyle='#d6cc96';g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i)*.42;g.moveTo(X[i]+r,Y[i]+oqsRad(i)*.5);g.arc(X[i],Y[i]+oqsRad(i)*.5,r,0,TAU)}g.fill();
   if(st.grey>0){g.fillStyle='#93a7a4';g.globalAlpha=(1-sk)*st.grey*.85;g.beginPath();for(let i=OQS_N-1;i>=0;i--)if(SL[i]===L){const r=oqsRad(i);g.moveTo(X[i]+r,Y[i]);g.arc(X[i],Y[i],r,0,TAU)}g.fill();g.globalAlpha=1-sk}   /* the defeat scene: the colour leaves it */
   if(st.zap){g.strokeStyle=TELC.s;g.lineWidth=2.4;g.globalAlpha=(1-sk)*(.55+.45*Math.sin(b.t*40));g.beginPath();   /* the storm: a crackling line along the body */
    for(let i=2;i<OQS_N;i++)if(SL[i]===L){const z=(hsh(i,Math.floor(b.t*18))-.5)*22;if(i===2)g.moveTo(X[i],Y[i]+z);else g.lineTo(X[i],Y[i]+z)}g.stroke();g.globalAlpha=1-sk}}
  if(st.lay!==L)return;
- /* the head: a long wedge with a jaw that opens, an eye, back-swept fins. Drawn along its heading, never upside down */
- const hx=o.oqx,hy=o.oqy,fl=Math.cos(st.a)<0?-1:1,mo=st.mo||0,ti=st.s==='ti'&&!b.dead;
- g.save();g.translate(hx,hy);g.rotate(st.a);g.scale(1,fl);g.lineJoin='round';g.strokeStyle='#04121e';g.lineWidth=2.6;
- g.fillStyle=pale?'#ff6a3d':'#ff9a3d';g.beginPath();g.moveTo(-6,-14);g.lineTo(-40,-32);g.lineTo(-24,-8);g.lineTo(-44,-6);g.lineTo(-20,6);g.closePath();g.stroke();g.fill();   /* the crest, leaning back */
- g.save();g.translate(-8,6);g.rotate(mo*.5);g.fillStyle=hit?'#ffffff':'#f6f0b4';g.beginPath();g.moveTo(-14,-4);g.lineTo(40,-2);g.lineTo(36,5);g.quadraticCurveTo(12,13,-16,10);g.closePath();g.stroke();g.fill();   /* the lower jaw */
- g.fillStyle='#ffffff';g.beginPath();for(let x=10;x<36;x+=9){g.moveTo(x,-2);g.lineTo(x+3,-9);g.lineTo(x+6,-2)}g.fill();g.restore();
- if(mo>.15){g.fillStyle='#7a1430';g.beginPath();g.moveTo(-8,4);g.lineTo(30,2);g.lineTo(30,2+mo*16);g.closePath();g.fill()}   /* the open mouth */
- g.fillStyle=hit?'#ffffff':st.grey>.6?'#a9bdb0':pale?'#c9f27a':'#63d45c';g.beginPath();g.moveTo(-24,-17);g.quadraticCurveTo(4,-27,32,-13);g.lineTo(44,-5);g.lineTo(41,3);g.lineTo(-6,6);g.lineTo(-24,14);g.closePath();g.stroke();g.fill();   /* the skull */
- g.fillStyle='#ffffff';g.beginPath();for(let x=14;x<40;x+=9){g.moveTo(x,4);g.lineTo(x+3,11);g.lineTo(x+6,4)}g.fill();
- g.fillStyle=pale?'#6fae3e':'#2f9a52';g.beginPath();g.moveTo(-18,-16);g.quadraticCurveTo(0,-22,14,-18);g.lineTo(4,-12);g.closePath();g.fill();
- g.fillStyle=st.s==='at'&&(st.atk==='lu'||st.atk==='ro')||pale?'#ff5a3a':'#ffe14a';circ(18,-8,6);if(b.dead)g.fillStyle='#f6f0b4';g.fill();g.lineWidth=1.8;g.stroke();   /* the eye: red when it means harm */
- g.fillStyle='#04121e';if(b.dead){g.lineWidth=2;g.beginPath();g.moveTo(14,-12);g.lineTo(22,-4);g.moveTo(22,-12);g.lineTo(14,-4);g.stroke()}else if(ti){g.fillRect(12,-9.5,12,3)}else{g.beginPath();g.ellipse(19,-8,2,4.6,0,0,TAU);g.fill()}
- g.lineWidth=2.6;g.beginPath();g.moveTo(9,-16);g.lineTo(27,-12);g.stroke();   /* the brow */
+ /* the head: a long wedge with a jaw that opens, a horn and a frill swept back, fangs (the front ones long), a narrow eye under a heavy brow.
+    Drawn along its heading, never upside down, a fifth larger than first drawn */
+ const hx=o.oqx,hy=o.oqy,fl=Math.cos(st.a)<0?-1:1,mo=st.mo||0,ti=st.s==='ti'&&!b.dead,skn=hit?'#ffffff':st.grey>.6?'#a9bdb0':pale?'#a6d94e':'#2f8f4c',bone=hit?'#ffffff':'#e9e2c6';
+ g.save();g.translate(hx,hy);g.rotate(st.a);g.scale(1.2,1.2*fl);g.lineJoin='round';g.strokeStyle='#04121e';g.lineWidth=2.4;
+ g.fillStyle=pale?'#ff4a2e':'#c8372c';g.beginPath();g.moveTo(-6,-14);g.lineTo(-50,-36);g.lineTo(-27,-9);g.lineTo(-56,-6);g.lineTo(-27,3);g.lineTo(-46,17);g.lineTo(-18,9);g.closePath();g.stroke();g.fill();   /* the frill, leaning back */
+ g.fillStyle=bone;g.beginPath();g.moveTo(-16,-17);g.quadraticCurveTo(-30,-38,-56,-44);g.quadraticCurveTo(-34,-27,-4,-20);g.closePath();g.stroke();g.fill();   /* a horn */
+ g.save();g.translate(-8,6);g.rotate(mo*.5);g.fillStyle=hit?'#ffffff':'#d6cc96';g.beginPath();g.moveTo(-14,-4);g.lineTo(40,-2);g.lineTo(36,5);g.quadraticCurveTo(12,13,-16,10);g.closePath();g.stroke();g.fill();   /* the lower jaw */
+ g.fillStyle='#ffffff';g.lineWidth=1.2;g.beginPath();for(const q of [[9,7],[17,8],[25,8],[33,12]]){g.moveTo(q[0],-2);g.lineTo(q[0]+3,-2-q[1]);g.lineTo(q[0]+6,-2)}g.fill();g.stroke();g.restore();g.lineWidth=2.4;
+ if(mo>.15){g.fillStyle='#5e0f1e';g.beginPath();g.moveTo(-8,4);g.lineTo(30,2);g.lineTo(30,2+mo*16);g.closePath();g.fill()}   /* the open mouth */
+ g.fillStyle=skn;g.beginPath();g.moveTo(-24,-17);g.quadraticCurveTo(4,-27,32,-13);g.lineTo(44,-5);g.lineTo(41,3);g.lineTo(-6,6);g.lineTo(-24,14);g.closePath();g.stroke();g.fill();   /* the skull */
+ g.fillStyle='#ffffff';g.lineWidth=1.2;g.beginPath();for(const q of [[11,7],[19,8],[27,9],[35,14]]){g.moveTo(q[0],4);g.lineTo(q[0]+3,4+q[1]);g.lineTo(q[0]+6,4)}g.fill();g.stroke();g.lineWidth=2.4;
+ g.fillStyle=pale?'#5e9a36':'#16523a';g.beginPath();g.moveTo(-18,-16);g.quadraticCurveTo(0,-22,14,-18);g.lineTo(4,-12);g.closePath();g.fill();
+ g.fillStyle=st.s==='at'&&(st.atk==='lu'||st.atk==='ro')||pale?'#ff5a3a':'#ffe14a';g.beginPath();g.moveTo(10,-7);g.quadraticCurveTo(18,-17,28,-10);g.quadraticCurveTo(19,-2,10,-7);g.closePath();if(b.dead)g.fillStyle='#d6cc96';g.fill();g.lineWidth=1.8;g.stroke();   /* the eye: red when it means harm */
+ g.fillStyle='#04121e';if(b.dead){g.lineWidth=2;g.beginPath();g.moveTo(14,-12);g.lineTo(22,-4);g.moveTo(22,-12);g.lineTo(14,-4);g.stroke()}else if(ti){g.fillRect(13,-9.5,11,2.6)}else{g.beginPath();g.ellipse(19,-8.6,1.6,4,.2,0,TAU);g.fill()}
+ if(!b.dead){g.fillStyle=pale?'#5e9a36':'#16523a';g.lineWidth=2;g.beginPath();g.moveTo(5,-19);g.lineTo(31,-13);g.lineTo(30,-9);g.lineTo(6,-14);g.closePath();g.fill();g.stroke()}   /* the brow */
  g.fillStyle='#04121e';circ(39,-5,1.6);g.fill();
  g.restore();
  if(ti){g.strokeStyle='#fff3a0';g.lineWidth=2;g.beginPath();for(let j=0;j<3;j++){const a=b.t*5+j*TAU/3,x=hx+Math.cos(a)*20,y=hy-34+Math.sin(a)*6;g.moveTo(x-4,y);g.lineTo(x+4,y);g.moveTo(x,y-4);g.lineTo(x,y+4)}g.stroke()}   /* winded: stars turn over its head */
@@ -12138,7 +12150,9 @@ oqScene('serp',b=>{const st=b.st;return{d:3,
   [2.3,3,u=>{st.sink=u}]],
  tick(dt){oqsDeadPose(b,dt)}}});
 /* ---------- the Hydra (oqh): the boss of ocean level 3. One block, registered over the placeholder with oqBoss('hydra',...) ----------
-   A body as large as a third of the level stands at the right edge; it cannot be hurt and is no target. Three heads on long necks are the three
+   The level is a massive hall, OQH.W wide. The whole beast stands in its last screen: the chest at OQH.BX, the tail's fin at the right wall. The body
+   cannot be hurt, is no target, and is solid while the Hydra lives: the hero swims no further right than OQH.XR. It sleeps until the hero comes
+   as near as OQH.SEE (the first attack waits for that), and the camera looks ahead to it (oqLead). Three heads on long necks are the three
    targets (800, 900, 1,000 health on Hard; God times 1.25 inside oqTgt), made in this order and never more than these three.
    Stages: 1 the Biter (head 1) is awake, the other two sleep against the body and cannot be hurt (inv). A beaten head drops its part of the trident
    (oqDrop: 0 the back of the shaft, 1 the middle, 2 the three prongs), and stays as a WOUNDED head: it hangs back, cannot be hurt any more and keeps
@@ -12151,11 +12165,12 @@ oqScene('serp',b=>{const st=b.st;return{d:3,
    not help: it is dodged by swimming out of its shape.
    Every attack is an oqWarn; damage is always a share of max health (pc, with d:1): bite 18%, wounded bite 14%, sweep 25%, bolt 12%, beam 28%,
    bash 24%, the attack to hide from 40%. Bite and bash reach OQH.RCH from the neck's root: a hero far to the left is out of their reach. */
-const OQH={W:960,PIL:[165,470,790],HP:[800,900,1000],R:30,RCH:440,BX:590,
- NK:[[668,-112],[694,-196],[738,-250]],   /* where each neck leaves the body: x, y above the sea floor */
- HOME:[[540,-66],[546,-128],[552,-190]],   /* where an awake head rests: in reach of a hero who stands beside the middle pillar */
- SLP:[[628,-60],[630,-164],[674,-214]],   /* asleep against the body */
- BACK:[[618,-44],[636,-150],[660,-236]],   /* a wounded head hangs back here */
+const OQH={W:2000,PIL:[165,450,735,1020,1310],HP:[800,900,1000],R:44,RCH:440,BX:1480,
+ XR:1470,SEE:850,HS:1.5,SWP:560,   /* the hero's right bound while it lives; it wakes when the hero is this far in; how much larger the heads and necks are drawn than their first drawing; how far along the floor the sweep reaches */
+ NK:[[1556,-128],[1586,-196],[1640,-238]],   /* where each neck leaves the body: x, y above the sea floor */
+ HOME:[[1400,-70],[1406,-136],[1412,-204]],   /* where an awake head rests: in reach of a hero who stands beside the middle pillar */
+ SLP:[[1500,-64],[1506,-170],[1560,-236]],   /* asleep against the body */
+ BACK:[[1492,-50],[1516,-150],[1546,-236]],   /* a wounded head hangs back here */
  GAP:[2.4,2,1.7],GODG:.85,   /* seconds from the start of one attack to the start of the next, by stage; on God times GODG */
  LAND:.7,HAFT:1.6,HGAP:9,WAKE:2,DAZE:2.2,REEL:3,   /* see the header; WAKE: a head that wakes does not attack for this long; DAZE: a head whose bite or bash was parried; REEL: a head just wounded */
  ORD:[[0],[1,0],[2,0,2,1]],   /* whose turn it is, by stage */
@@ -12169,9 +12184,13 @@ const OQH={W:960,PIL:[165,470,790],HP:[800,900,1000],R:30,RCH:440,BX:590,
   beam:{f:'beam',t:2.2,h:38,pc:.28,rec:.5},
   bash:{f:'bash',t:1.6,fz:.8,r:70,pc:.24,cost:26,rec:.7},
   hide:{f:'hide',t:3.4,pc:.4,rec:1.4}},
- C:{sk:['#5cae52','#4aa888','#c274d6'],dk:['#2c6e44','#236a5c','#7a3f92'],cr:['#e0483a','#ffd24a','#ff9a3d'],wd:'#56705f',bel:'#ecd98a',ol:'#04121e',
+ C:{sk:['#4fa254','#479a58','#409057'],dk:['#236040','#205a44','#1c523f'],cr:['#e0483a','#ffd24a','#ff9a3d'],wd:'#56705f',bel:'#ecd98a',ol:'#04121e',
   hd:['#ffb38a','#c8ff6a','#e2b8ff']}};   /* skin, shade and crest of each head; wounded skin; belly; outline; the colour of each head's attack to hide from */
 let oqhBC=null;
+/* the camera's look ahead in the Hydra's hall: none in the far half, up to 250 px as the hero nears it, so that from about 330 px before the chest
+   the whole beast is on the screen (its last 800 px). Drawing only: no rule reads the camera */
+function oqhLead(){const u=clamp((P.x-(OQH.W-1500))/500,0,1);return 250*u*u*(3-2*u)}
+function oqLead(){const b=oqIn()&&mode==='play'?gs.oqB:null;return b&&b.def.lead?b.def.lead():0}
 function oqhSetup(b){const st=b.st;st.cd=3.2;st.turn=0;st.land=-9;st.hideT=-99;st.stg=1;st.hd=[];
  for(let i=0;i<3;i++){const p=i?OQH.SLP[i]:OQH.HOME[0],o=oqTgt(b,{x:p[0],y:G+p[1],r:OQH.R,hp:OQH.HP[i]});if(i)o.inv=1;
   st.hd.push({i,o,m:i?0:1,x:p[0],y:G+p[1],tx:p[0],ty:G+p[1],k:3,jaw:0,jt:0,ang:i?2.3:PI,a:null,n:0,daze:0,wk:0,ph:i*2.1})}}
@@ -12185,7 +12204,7 @@ function oqhAim(h,w){const n=OQH.NK[h.i],bx=n[0],by=G+n[1],dx=P.x-bx,dy=P.y-26-b
 function oqhGo(b,h,k){const A=OQH.A[k],f=A.f,a=h.a={f,A,ws:[],rec:0,by:0},cx=P.x,cy=P.y-26,on=(w,res)=>oqhHit(b,h,a,w,res);
  if(f==='bite'||f==='bash'){const w=oqWarn('w',{x:cx,y:cy,r:A.r,d:1,pc:A.pc,cost:A.cost||12,on},A.t);oqhAim(h,w);a.ws.push(w)}
  else if(f==='volley')for(let i=0;i<A.n;i++)a.ws.push(oqWarn('w',{x:cx,y:cy,r:A.r,d:1,pc:A.pc,on},A.t+i*A.gap));
- else if(f==='sweep')a.ws.push(oqWarn('s',{x:0,y:G-A.h,w:WW,h:A.h+12,d:1,pc:A.pc,hide:false,on},A.t));   /* over the sea floor: swim above it */
+ else if(f==='sweep')a.ws.push(oqWarn('s',{x:OQH.BX-OQH.SWP,y:G-A.h,w:OQH.SWP+40,h:A.h+12,d:1,pc:A.pc,hide:false,on},A.t));   /* over the sea floor as far as the neck reaches: swim above it */
  else if(f==='beam'){a.by=clamp(cy,OQ_TOP-30,G-24);a.ws.push(oqWarn('s',{x:0,y:a.by-A.h/2,w:OQH.BX,h:A.h,d:1,pc:A.pc,hide:false,on},A.t))}   /* a line at the hero's height: swim above or below it */
  else a.ws.push(oqWarn('r',{x:0,y:0,w:WW,h:G+12,d:1,pc:A.pc,on},A.t));   /* the whole level: hide behind a pillar */
  /* the two purple attacks are dodged by swimming, not by hiding: said once each in a fight */
@@ -12194,9 +12213,9 @@ function oqhGo(b,h,k){const A=OQH.A[k],f=A.f,a=h.a={f,A,ws:[],rec:0,by:0},cx=P.x
 /* a warning of head h went off */
 function oqhHit(b,h,a,w,res){if(h.a!==a)return;const f=a.f;sfx('oqh_'+f+'_hit',{x:h.x});
  if(f==='hide'){const c=OQH.C.hd[h.i];ring(h.x,h.y,260,c);ring(h.x,h.y,150,'#ffffff');shake=Math.max(shake,12);flash=Math.max(flash,.16)}
- else if(f==='sweep'){shake=Math.max(shake,8);for(let x=cam+40;x<cam+W;x+=110)spark(x,G-8,'#d8c890',2)}
+ else if(f==='sweep'){shake=Math.max(shake,8);for(let x=OQH.BX-OQH.SWP+30;x<OQH.BX;x+=110)spark(x,G-8,'#d8c890',2)}
  else if(f==='bash')shake=Math.max(shake,7);
- if(res===2&&(f==='bite'||f==='bash')){h.daze=OQH.DAZE;pops.push({x:h.x,y:h.y-46,t:'Dazed!',l:1,c:'#ffd24a'});sfx('oqh_daze',{x:h.x})}}
+ if(res===2&&(f==='bite'||f==='bash')){h.daze=OQH.DAZE;pops.push({x:h.x,y:h.y-66,t:'Dazed!',l:1,c:'#ffd24a'});sfx('oqh_daze',{x:h.x})}}
 /* the head's moves during its attack */
 function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=h.m===1?OQH.HOME[h.i]:OQH.BACK[h.i],hx=p[0],hy=G+p[1];let live=0;
  for(const q of ws)if(!q.done){live++;if(A.fz&&q.t>A.fz){if(f==='volley'){q.x=P.x;q.y=P.y-26}else oqhAim(h,q)}}
@@ -12205,7 +12224,7 @@ function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=h.m===1?OQH.HO
  if(f==='bite'){if(live&&w.t>.2){h.tx=hx+34;h.ty=hy-34;h.jt=1}else{h.tx=w.x+16;h.ty=w.y;h.k=28;h.jt=live?1:0}}
  else if(f==='bash'){if(live&&w.t>.16){h.tx=w.x+12;h.ty=Math.max(44,w.y-120);h.jt=.3}else{h.tx=w.x+8;h.ty=w.y;h.k=32;h.jt=0}}
  else if(f==='volley'){const q=ws.find(v=>!v.done);h.tx=hx+18;h.ty=hy-10;h.jt=q&&q.t<.5?.9:.25}
- else if(f==='sweep'){h.ty=G-30;if(live&&w.t>.25){h.tx=OQH.BX+20;h.jt=.45}else{h.tx=OQH.BX+20-560*(live?1-w.t/.25:1);h.k=40;h.jt=.2}}   /* it crosses the floor in the last quarter second */
+ else if(f==='sweep'){h.ty=G-30;if(live&&w.t>.25){h.tx=OQH.BX+20;h.jt=.45}else{h.tx=OQH.BX+20-OQH.SWP*(live?1-w.t/.25:1);h.k=40;h.jt=.2}}   /* it crosses the floor in the last quarter second */
  else if(f==='beam'){h.tx=OQH.BX+16;h.ty=a.by;h.jt=live?.3+.5*(1-w.t/w.m):.9}
  else{if(live){h.tx=hx+30;h.ty=Math.max(70,hy-70);h.jt=.2+.8*(1-w.t/w.m)}else{h.tx=hx;h.ty=hy+22;h.jt=.5}}}
 /* THE scheduler: whose turn, which attack, and the three rules of the header */
@@ -12220,7 +12239,7 @@ function oqhNext(b){const st=b.st,ord=OQH.ORD[st.stg-1],n=ord.length;
   if(k==='hide'){st.hideT=st.land;st.cd=A.t+OQH.HAFT}else st.cd=OQH.GAP[st.stg-1]*(DIFF>=3?OQH.GODG:1)+(A.n>1?A.gap*(A.n-1):0);
   return}}
 function oqhAi(b,dt){const st=b.st;
- if(!st.in){st.in=1;say('The Hydra! Only its heads can be hurt, and only the one that is awake',3.6);sfx('oqh_rise')}
+ if(!st.in){if(P.x<OQH.SEE)st.cd=Math.max(st.cd,3.2);else{st.in=1;say('The Hydra! Only its heads can be hurt, and only the one that is awake',3.6);sfx('oqh_rise')}}   /* it sleeps until the hero has come into its hall */
  for(const h of st.hd){if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;
   if(h.a)oqhAct(b,h,dt);else oqhRest(b,h);
   const e=Math.min(1,dt*h.k);h.x+=(h.tx-h.x)*e;h.y+=(h.ty-h.y)*e;h.jaw+=(h.jt-h.jaw)*Math.min(1,dt*12);
@@ -12228,7 +12247,7 @@ function oqhAi(b,dt){const st=b.st;
   if(!h.o.dead){h.o.oqx=h.x;h.o.oqy=h.y}}
  st.cd-=dt;if(st.cd<=0)oqhNext(b)}
 /* a head is beaten: its part of the trident, its own warnings are taken back, it stays as a wounded head, and the next one wakes */
-function oqhDown(b,o){const st=b.st,h=st.hd[o.oqi];oqDrop(o.oqi,o.x,o.y);
+function oqhDown(b,o){const st=b.st,h=st.hd[o.oqi];oqDrop(o.oqi,Math.min(o.x,OQH.XR-12),o.y);
  if(h.a){const l=h.a.ws;for(const w of l)if(!w.done){w.x=-1e5;w.on=null}gs.oqW=gs.oqW.filter(w=>l.indexOf(w)<0||w.done);h.a=null}
  h.m=2;h.daze=0;h.wk=OQH.REEL;h.n=0;sfx('oqh_head_down',{x:h.x});
  st.stg=Math.min(3,st.hd.filter(q=>q.m===2).length+1);st.turn=0;
@@ -12238,59 +12257,90 @@ function oqhDown(b,o){const st=b.st,h=st.hd[o.oqi];oqDrop(o.oqi,o.x,o.y);
 /* marks on the health bar where a head ends */
 function oqhBar(b,x,y,w,h){let m=0,s=0;for(const o of b.tg)m+=o.mh;if(!m)return;g.fillStyle='#120a22';for(let i=2;i>0;i--){s+=b.tg[i].mh;g.fillRect(x+w*s/m-1,y-1,2,h+2)}}
 /* ----- drawing ----- */
-/* the body: painted once (and again with the island's layers), 380 x 310, its left edge at x OQH.W-370, its foot on the sea floor */
-function oqhBodyCv(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC.c;if(oqhBC)oqhBC.c.width=oqhBC.c.height=0;const p=mkCv(380,310),C=OQH.C;
- onto(p[1],()=>{g.lineJoin='round';g.lineCap='round';
-  /* the fins of the back, behind the mass */
-  g.fillStyle='#c8453a';g.strokeStyle=C.ol;g.lineWidth=3;
-  for(const q of [[150,62,26],[196,34,32],[246,22,34],[298,24,30],[346,32,26]]){g.beginPath();g.moveTo(q[0]-16,q[1]+12);g.lineTo(q[0]+6,q[1]-q[2]);g.lineTo(q[0]+22,q[1]+10);g.closePath();g.fill();g.stroke()}
+/* the body: painted once (and again with the island's layers), 540 x 330, its left edge at x OQH.W-540, the sea floor at its y 320. The whole
+   beast, lean and reared up on its forelegs: a deep chest (at OQH.BX) with armour plates, a narrow waist, clawed legs with open water under the
+   belly, sabre spikes down the spine, and a long tail that ends in a blade at the wall */
+function oqhBodyCv(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC.c;if(oqhBC)oqhBC.c.width=oqhBC.c.height=0;const p=mkCv(540,330),C=OQH.C;
+ onto(p[1],()=>{g.lineJoin='round';g.lineCap='round';const BONE='#e9e2c6',RED='#b8322c';
+  const torso=()=>{g.beginPath();g.moveTo(74,262);g.quadraticCurveTo(24,214,56,150);g.quadraticCurveTo(78,84,150,66);g.quadraticCurveTo(244,58,328,118);g.quadraticCurveTo(378,150,398,196);g.quadraticCurveTo(404,232,378,252);g.quadraticCurveTo(318,222,262,226);g.quadraticCurveTo(176,250,136,284);g.quadraticCurveTo(100,292,74,262);g.closePath()};
+  const fore=(dx,f)=>{g.beginPath();g.moveTo(92+dx,236);g.quadraticCurveTo(58+dx,252,58+dx,284);g.quadraticCurveTo(30+dx,290,14+dx,306);g.quadraticCurveTo(6+dx,318,18+dx,320);g.lineTo(112+dx,320);g.quadraticCurveTo(128+dx,300,116+dx,284);g.quadraticCurveTo(142+dx,262,138+dx,236);g.closePath();g.fillStyle=f;g.fill();g.stroke()};
+  const hind=(dx,f)=>{g.beginPath();g.moveTo(318+dx,180);g.quadraticCurveTo(284+dx,222,306+dx,262);g.quadraticCurveTo(300+dx,286,296+dx,298);g.quadraticCurveTo(272+dx,298,258+dx,310);g.quadraticCurveTo(252+dx,319,262+dx,320);g.lineTo(354+dx,320);g.quadraticCurveTo(364+dx,300,346+dx,286);g.quadraticCurveTo(392+dx,262,398+dx,214);g.quadraticCurveTo(396+dx,168,356+dx,162);g.quadraticCurveTo(332+dx,164,318+dx,180);g.closePath();g.fillStyle=f;g.fill();g.stroke()};
+  const claws=(l,f)=>{g.fillStyle=f;g.lineWidth=2.5;for(const x of l){g.beginPath();g.moveTo(x-3,304);g.quadraticCurveTo(x-13,310,x-14,323);g.lineTo(x+7,317);g.closePath();g.fill();g.stroke()}};
+  const spike=(x,y,h,f)=>{g.beginPath();g.moveTo(x-13,y+8);g.quadraticCurveTo(x-6,y-h*.55,x+h*.42,y-h);g.quadraticCurveTo(x+10,y-h*.3,x+15,y+12);g.closePath();g.fillStyle=f;g.fill();g.stroke()};
+  g.strokeStyle=C.ol;
+  /* the tail, behind everything: its blade, its spikes, then the tail itself */
+  g.lineWidth=3;g.beginPath();g.moveTo(506,232);g.quadraticCurveTo(494,188,516,146);g.quadraticCurveTo(540,186,530,236);g.closePath();g.fillStyle=RED;g.fill();g.stroke();
+  for(const q of [[416,188,24],[446,214,20],[470,250,15]])spike(q[0],q[1],q[2],RED);
+  g.beginPath();g.moveTo(384,176);g.quadraticCurveTo(440,194,468,248);g.quadraticCurveTo(486,290,502,268);g.quadraticCurveTo(512,246,516,214);g.quadraticCurveTo(548,270,516,306);g.quadraticCurveTo(488,330,446,300);g.quadraticCurveTo(416,270,380,250);g.closePath();
+  g.fillStyle=lg(0,176,0,322,'#3a8a4c','#22624a','#123f3a');g.fill();g.lineWidth=4;g.stroke();
+  g.strokeStyle='rgba(4,18,30,.32)';g.lineWidth=2;for(const q of [[424,226],[450,262],[478,296],[508,288]]){g.beginPath();g.arc(q[0],q[1],7,.15*PI,.85*PI);g.stroke()}
+  /* the legs of the far side, in the body's shadow */
+  g.strokeStyle=C.ol;g.lineWidth=3.5;fore(50,'#184638');hind(-52,'#184638');claws([64,84,104],'#a9a48e');claws([208,226,244],'#a9a48e');
+  /* the sabre spikes of the spine, behind the mass */
+  g.strokeStyle=C.ol;g.lineWidth=3;for(const q of [[238,72,50],[280,88,48],[320,112,42],[356,140,36],[384,172,28]])spike(q[0],q[1],q[2],RED);
   /* the mass */
-  g.beginPath();g.moveTo(22,306);g.quadraticCurveTo(4,226,60,168);g.quadraticCurveTo(78,88,150,60);g.quadraticCurveTo(206,14,292,28);g.lineTo(384,44);g.lineTo(384,306);g.closePath();
-  g.fillStyle=lg(0,20,0,300,'#62b458','#3f8f50','#2a6a48','#1e5040');g.fill();g.lineWidth=4;g.stroke();
+  torso();g.fillStyle=lg(0,60,0,290,'#58aa56','#35824a','#1f5a44','#123a36');g.fill();g.lineWidth=4;g.stroke();
+  g.save();torso();g.clip();
+  /* dark bands down from the spine, the shadow of the belly */
+  g.fillStyle='rgba(6,26,32,.3)';for(const q of [[214,60,26,74],[262,72,26,80],[308,98,24,70],[350,128,22,60]]){g.beginPath();g.moveTo(q[0]-q[2],q[1]-10);g.lineTo(q[0]+q[2],q[1]+6);g.lineTo(q[0]+6,q[1]+q[3]);g.closePath();g.fill()}
+  g.fillStyle=lg(0,200,0,290,'rgba(4,14,24,0)','rgba(4,14,24,.38)');g.fillRect(0,200,420,100);
   /* scales */
-  g.strokeStyle='rgba(4,18,30,.3)';g.lineWidth=2;
-  for(let i=0;i<46;i++){const x=120+hsh(i,3)*250,y=70+hsh(i,8)*220;if(y<110-(x-120)*.2)continue;g.beginPath();g.arc(x,y,9,.15*PI,.85*PI);g.stroke()}
-  /* the belly plates at the front */
-  g.beginPath();g.moveTo(26,306);g.quadraticCurveTo(14,232,62,180);g.quadraticCurveTo(112,214,116,306);g.closePath();g.fillStyle=lg(0,180,0,306,C.bel,'#c9b266');g.fill();g.strokeStyle=C.ol;g.lineWidth=3;g.stroke();
-  g.strokeStyle='rgba(4,18,30,.45)';g.lineWidth=2;for(let y=208;y<300;y+=24){g.beginPath();g.moveTo(30-(y-208)*.06,y);g.quadraticCurveTo(70,y+12,106+(y-208)*.08,y-2);g.stroke()}
-  /* light from above */
-  g.fillStyle='rgba(255,255,255,.13)';g.beginPath();g.ellipse(226,70,96,22,-.08,0,TAU);g.fill();
+  g.strokeStyle='rgba(4,18,30,.3)';g.lineWidth=2;for(let i=0;i<60;i++){const x=110+hsh(i,3)*290,y=80+hsh(i,8)*190;g.beginPath();g.arc(x,y,8,.15*PI,.85*PI);g.stroke()}
+  g.restore();
+  /* the armour of the chest and the belly: plates from the throat down and back to the waist */
+  g.beginPath();g.moveTo(58,152);g.quadraticCurveTo(26,214,76,262);g.quadraticCurveTo(100,290,136,284);g.quadraticCurveTo(176,250,262,226);g.quadraticCurveTo(188,224,142,250);g.quadraticCurveTo(106,262,94,230);g.quadraticCurveTo(82,194,94,158);g.closePath();
+  g.fillStyle=lg(0,150,0,290,'#d9c477','#b89a52','#8f7440');g.fill();g.strokeStyle=C.ol;g.lineWidth=3;g.stroke();
+  g.strokeStyle='rgba(4,18,30,.5)';g.lineWidth=2;for(const q of [[52,178,92,184],[46,204,92,210],[50,230,96,236],[66,254,108,256],[96,280,124,258],[136,282,150,248],[176,262,186,236],[218,244,224,228]]){g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke()}
+  /* the near hind leg: the haunch, the shin, the foot */
+  g.strokeStyle=C.ol;g.lineWidth=3.5;hind(0,lg(0,160,0,320,'#4c9c52','#2f7a48','#1a5040'));
+  g.strokeStyle='rgba(4,18,30,.3)';g.lineWidth=2;for(const q of [[336,196],[366,184],[378,222],[346,232],[322,238]]){g.beginPath();g.arc(q[0],q[1],8,.15*PI,.85*PI);g.stroke()}
+  g.strokeStyle=C.ol;claws([266,286,306],BONE);
   /* the shoulders the necks grow from */
-  g.strokeStyle=C.ol;g.lineWidth=4;for(let i=0;i<3;i++){const n=OQH.NK[i];g.fillStyle=C.dk[0];circ(n[0]-(OQH.W-370),300+n[1],24);g.fill();g.stroke()}
-  /* a clawed flipper on the sea floor */
-  g.fillStyle='#3f8f50';g.lineWidth=3;g.beginPath();g.moveTo(96,306);g.quadraticCurveTo(40,262,6,288);g.quadraticCurveTo(0,300,10,306);g.closePath();g.fill();g.stroke();
-  g.fillStyle='#f4f0dc';for(const x of [8,22,36]){g.beginPath();g.moveTo(x-5,298);g.lineTo(x-9,308);g.lineTo(x+3,304);g.closePath();g.fill();g.stroke()}});
+  g.lineWidth=4;for(let i=0;i<3;i++){const n=OQH.NK[i];g.fillStyle=C.dk[0];circ(n[0]-(OQH.W-540),320+n[1],33);g.fill();g.stroke()}
+  /* the near foreleg, planted in front of the chest */
+  g.lineWidth=3.5;fore(0,lg(0,236,0,320,'#44924e','#27694a','#17483c'));claws([20,42,64],BONE)});
  oqhBC={s:S,gc:groundCv,c:p[0]};return p[0]}
-/* a neck: from the shoulder to the back of the head, one curve, with the outline, a band of ribs and four fins */
-function oqhNeck(h,dy){const n=OQH.NK[h.i],C=OQH.C,bx=n[0],by=G+n[1]+dy,ex=h.x-Math.cos(h.ang)*20,ey=h.y+dy-Math.sin(h.ang)*20,d=Math.hypot(ex-bx,ey-by),
+/* a neck: from the shoulder to the back of the head, one curve, with the outline, a band of ribs and four fins; OQH.HS thicker than first drawn */
+function oqhNeck(h,dy){const n=OQH.NK[h.i],C=OQH.C,z=OQH.HS,bx=n[0],by=G+n[1]+dy,ex=h.x-Math.cos(h.ang)*20*z,ey=h.y+dy-Math.sin(h.ang)*20*z,d=Math.hypot(ex-bx,ey-by),
   cx=(bx+ex)/2+14,cy=(by+ey)/2-(34+Math.max(0,170-d)*.55),wh=h.o.hf>0&&!h.o.dead;
  g.lineCap='round';g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(cx,cy,ex,ey);
- g.strokeStyle=C.ol;g.lineWidth=32;g.stroke();g.strokeStyle=wh?'#ffffff':h.m===2?C.wd:C.dk[h.i];g.lineWidth=25;g.stroke();
- g.strokeStyle=wh?'#ffffff':h.m===2?'#6b8572':C.sk[h.i];g.lineWidth=13;g.stroke();
- g.fillStyle=h.m===2?'#7a6a66':C.cr[h.i];g.strokeStyle=C.ol;g.lineWidth=2.5;
- for(let i=1;i<5;i++){const t=i/5,u=1-t,x=u*u*bx+2*u*t*cx+t*t*ex,y=u*u*by+2*u*t*cy+t*t*ey,tx=2*u*(cx-bx)+2*t*(ex-cx),ty=2*u*(cy-by)+2*t*(ey-cy),l=Math.hypot(tx,ty)||1,nx=ty/l,ny=-tx/l,s=nx*0+ny<0?1:-1;
-  g.beginPath();g.moveTo(x+nx*s*13-tx/l*8,y+ny*s*13-ty/l*8);g.lineTo(x+nx*s*27,y+ny*s*27);g.lineTo(x+nx*s*13+tx/l*8,y+ny*s*13+ty/l*8);g.closePath();g.fill();g.stroke()}}
-/* a head: snout along +x, turned to h.ang, mirrored when it looks left so that the eye stays on top */
-function oqhHead(h,dy){const o=h.o,C=OQH.C,wh=o.hf>0&&!o.dead,wd=h.m===2,sk=wh?'#ffffff':wd?C.wd:C.sk[h.i],dk=wh?'#ffffff':wd?'#3c5246':C.dk[h.i],s=h.i===2?1.18:1,j=h.jaw*.8;
- g.save();g.translate(h.x,h.y+dy);g.rotate(h.ang);g.scale(s,Math.cos(h.ang)<0?-s:s);g.lineJoin='round';g.lineCap='round';g.strokeStyle=C.ol;g.lineWidth=3;
+ g.strokeStyle=C.ol;g.lineWidth=32*z;g.stroke();g.strokeStyle=wh?'#ffffff':h.m===2?C.wd:C.dk[h.i];g.lineWidth=32*z-7;g.stroke();
+ g.strokeStyle=wh?'#ffffff':h.m===2?'#6b8572':C.sk[h.i];g.lineWidth=13*z;g.stroke();
+ g.fillStyle=h.m===2?'#7a6a66':C.cr[h.i];g.strokeStyle=C.ol;g.lineWidth=3;
+ for(let i=1;i<5;i++){const t=i/5,u=1-t,x=u*u*bx+2*u*t*cx+t*t*ex,y=u*u*by+2*u*t*cy+t*t*ey,tx=2*u*(cx-bx)+2*t*(ex-cx),ty=2*u*(cy-by)+2*t*(ey-cy),l=Math.hypot(tx,ty)||1,nx=ty/l,ny=-tx/l,s=nx*0+ny<0?1:-1,a=13*z,e=27*z,w=8*z;
+  g.beginPath();g.moveTo(x+nx*s*a-tx/l*w,y+ny*s*a-ty/l*w);g.lineTo(x+nx*s*e,y+ny*s*e);g.lineTo(x+nx*s*a+tx/l*w,y+ny*s*a+ty/l*w);g.closePath();g.fill();g.stroke()}}
+/* a head: snout along +x, turned to h.ang, mirrored when it looks left so that the eye stays on top. Bone horns swept back over the crest, a horn on
+   the nose, fangs (the front ones long), spikes under the chin, a narrow eye under a heavy brow. A wounded head has lost its horns' points */
+function oqhHead(h,dy){const o=h.o,C=OQH.C,wh=o.hf>0&&!o.dead,wd=h.m===2,sk=wh?'#ffffff':wd?C.wd:C.sk[h.i],dk=wh?'#ffffff':wd?'#3c5246':C.dk[h.i],s=(h.i===2?1.18:1)*OQH.HS,j=h.jaw*.8,
+  bone=wh?'#ffffff':wd?'#9a9484':'#e9e2c6';
+ g.save();g.translate(h.x,h.y+dy);g.rotate(h.ang);g.scale(s,Math.cos(h.ang)<0?-s:s);g.lineJoin='round';g.lineCap='round';g.strokeStyle=C.ol;g.lineWidth=2.6;
+ /* horns */
+ g.fillStyle=bone;for(const q of wd?[[-20,-19,-44,-27]]:[[-20,-19,-68,-30],[-10,-23,-52,-52]]){g.beginPath();g.moveTo(q[0]-7,q[1]+7);g.quadraticCurveTo((q[0]+q[2])/2-6,q[1]-14,q[2],q[3]);g.quadraticCurveTo((q[0]+q[2])/2+6,q[1]+2,q[0]+9,q[1]+2);g.closePath();g.fill();g.stroke()}
  /* crest */
  g.fillStyle=wh?'#ffffff':wd?'#7a6a66':C.cr[h.i];g.beginPath();g.moveTo(-28,-4);
- if(wd){g.lineTo(-36,-22);g.lineTo(-20,-18);g.lineTo(-16,-28);g.lineTo(-6,-20)}else{g.lineTo(-46,-30);g.lineTo(-22,-20);g.lineTo(-24,-44);g.lineTo(-6,-24);g.lineTo(2,-40);g.lineTo(10,-20)}
+ if(wd){g.lineTo(-36,-22);g.lineTo(-20,-18);g.lineTo(-16,-28);g.lineTo(-6,-20)}else{g.lineTo(-48,-28);g.lineTo(-24,-20);g.lineTo(-28,-46);g.lineTo(-8,-24);g.lineTo(0,-44);g.lineTo(10,-20)}
  g.closePath();g.fill();g.stroke();
  /* the open mouth */
- if(j>.06){g.fillStyle='#7a1626';g.beginPath();g.moveTo(-14,6);g.lineTo(36,2);g.lineTo(-14+44*Math.cos(j),6+44*Math.sin(j));g.closePath();g.fill()}
- /* lower jaw */
- g.save();g.translate(-14,6);g.rotate(j);g.fillStyle=dk;g.beginPath();g.moveTo(-8,-4);g.lineTo(46,-1);g.quadraticCurveTo(44,11,22,13);g.quadraticCurveTo(0,16,-10,6);g.closePath();g.fill();g.stroke();
- g.fillStyle='#f4f0dc';g.lineWidth=1.5;g.beginPath();for(const x of [18,28,38]){g.moveTo(x-4,-1);g.lineTo(x,-10);g.lineTo(x+4,-1)}g.fill();g.stroke();g.restore();
- /* skull */
- g.lineWidth=3;g.fillStyle=sk;g.beginPath();g.moveTo(-30,6);g.quadraticCurveTo(-36,-24,-8,-25);g.quadraticCurveTo(14,-25,24,-14);g.lineTo(37,-11);g.quadraticCurveTo(43,-3,37,4);g.lineTo(-8,8);g.closePath();g.fill();g.stroke();
- g.fillStyle='#f4f0dc';g.lineWidth=1.5;g.beginPath();for(const x of [14,24,33]){g.moveTo(x-4,5);g.lineTo(x,14);g.lineTo(x+4,4)}g.fill();g.stroke();
+ if(j>.06){g.fillStyle='#5e0f1e';g.beginPath();g.moveTo(-14,6);g.lineTo(36,2);g.lineTo(-14+44*Math.cos(j),6+44*Math.sin(j));g.closePath();g.fill();
+  g.fillStyle='#b8323e';g.beginPath();g.moveTo(-10,7);g.quadraticCurveTo(8,10+10*j,-14+30*Math.cos(j*.6),6+30*Math.sin(j*.6));g.lineTo(-12,10);g.closePath();g.fill()}   /* the tongue */
+ /* lower jaw: chin spikes, the jaw, its fangs */
+ g.save();g.translate(-14,6);g.rotate(j);
+ g.fillStyle=bone;g.lineWidth=1.8;for(const x of [8,20]){g.beginPath();g.moveTo(x-5,11);g.lineTo(x-9,22);g.lineTo(x+5,12);g.closePath();g.fill();g.stroke()}
+ g.lineWidth=2.6;g.fillStyle=dk;g.beginPath();g.moveTo(-8,-4);g.lineTo(46,-1);g.quadraticCurveTo(44,11,22,13);g.quadraticCurveTo(0,16,-10,6);g.closePath();g.fill();g.stroke();
+ g.fillStyle='#f4f0dc';g.lineWidth=1.4;g.beginPath();for(const q of [[14,8],[23,9],[32,9],[41,13]]){g.moveTo(q[0]-3.6,-1);g.lineTo(q[0]+.6,-1-q[1]);g.lineTo(q[0]+3.6,-1)}g.fill();g.stroke();g.restore();
+ /* skull, with the horn of the nose */
+ g.lineWidth=2.6;g.fillStyle=bone;g.beginPath();g.moveTo(25,-13);g.lineTo(37,-27);g.lineTo(38,-10);g.closePath();g.fill();g.stroke();
+ g.fillStyle=sk;g.beginPath();g.moveTo(-30,6);g.quadraticCurveTo(-36,-24,-8,-25);g.quadraticCurveTo(14,-25,24,-14);g.lineTo(37,-11);g.quadraticCurveTo(43,-3,37,4);g.lineTo(-8,8);g.closePath();g.fill();g.stroke();
+ g.fillStyle=dk;g.globalAlpha=.55;g.beginPath();g.moveTo(-29,4);g.quadraticCurveTo(-10,-2,37,2);g.lineTo(37,4);g.lineTo(-8,8);g.lineTo(-30,6);g.closePath();g.fill();g.globalAlpha=1;   /* the shade along the lip */
+ g.fillStyle='#f4f0dc';g.lineWidth=1.4;g.beginPath();for(const q of [[4,8],[12,9],[20,10],[28,10],[35,15]]){g.moveTo(q[0]-3.6,5-q[0]*.03);g.lineTo(q[0]+.8,5+q[1]);g.lineTo(q[0]+3.6,4-q[0]*.03)}g.fill();g.stroke();
  g.fillStyle=C.ol;circ(33,-6,1.8);g.fill();
- /* eye: shut when asleep, a scar when wounded, a slit under an angry brow when awake */
- g.lineWidth=2.5;
+ /* eye: shut when asleep, a scar when wounded, a narrow slit under a heavy brow when awake */
+ g.lineWidth=2.4;
  if(!h.m){g.beginPath();g.arc(4,-12,6,.1*PI,.9*PI);g.stroke()}
  else if(wd){g.beginPath();g.moveTo(-2,-17);g.lineTo(10,-7);g.moveTo(10,-17);g.lineTo(-2,-7);g.stroke()}
- else{g.fillStyle=wh?'#ffffff':h.daze>0?'#ffffff':'#ffe14a';circ(4,-11,6.5);g.fill();g.stroke();g.fillStyle=C.ol;g.beginPath();g.ellipse(5,-11,2,5,0,0,TAU);g.fill();g.lineWidth=3.5;g.beginPath();g.moveTo(-6,-21);g.lineTo(13,-15);g.stroke()}
+ else{g.fillStyle=wh?'#ffffff':h.daze>0?'#ffffff':'#ffdc3c';g.beginPath();g.moveTo(-6,-10);g.quadraticCurveTo(3,-20,15,-13);g.quadraticCurveTo(5,-5,-6,-10);g.closePath();g.fill();g.stroke();
+  g.fillStyle=C.ol;g.beginPath();g.ellipse(6,-12,1.6,4.2,.25,0,TAU);g.fill();
+  g.fillStyle=dk;g.lineWidth=2.2;g.beginPath();g.moveTo(-10,-23);g.lineTo(17,-16);g.lineTo(16,-12);g.lineTo(-9,-17);g.closePath();g.fill();g.stroke()}
  g.restore()}
 /* the three parts of the trident, each its own picture (drawn under the frame's plain line): 0 the back of the shaft with its pommel, 1 the middle
    with two gold bands, 2 the head with its three prongs */
@@ -12304,13 +12354,13 @@ function oqhPart(p){const ol=OQH.C.ol;g.lineCap='round';g.lineJoin='round';
 function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
  if(k==='bk'){
   if(b.oqhA!==undefined)g.globalAlpha=clamp(b.oqhA,0,1);
-  if(cam+W>OQH.W-380)blit(oqhBodyCv(),OQH.W-370,G-300+dy);
+  if(cam+W>OQH.W-550)blit(oqhBodyCv(),OQH.W-540,G-320+dy);
   for(let i=2;i>=0;i--){const h=hd[i];oqhNeck(h,dy);oqhHead(h,dy)}
   return}
  /* in front: what the attacks throw, the stars of a dazed head, the sleepers' breath, and the parts of the trident */
- for(const h of hd){const a=h.a,C=OQH.C,mx=h.x+Math.cos(h.ang)*30,my=h.y+Math.sin(h.ang)*30;
-  if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1;g.globalAlpha=.8*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.5;circ(h.x-26-u*8,h.y-18-u*30,3+u*4);g.stroke();g.globalAlpha=1}
-  if(h.daze>0){g.fillStyle='#ffd24a';g.strokeStyle=C.ol;g.lineWidth=1.5;for(let i=0;i<3;i++){const q=b.t*5+i*2.09;circ(h.x+Math.cos(q)*22,h.y-40+Math.sin(q)*6,3.5);g.fill();g.stroke()}}
+ for(const h of hd){const a=h.a,C=OQH.C,z=OQH.HS,mx=h.x+Math.cos(h.ang)*30*z,my=h.y+Math.sin(h.ang)*30*z;
+  if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1;g.globalAlpha=.8*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.5;circ(h.x-(26+u*8)*z,h.y-(18+u*30)*z,(3+u*4)*z);g.stroke();g.globalAlpha=1}
+  if(h.daze>0){g.fillStyle='#ffd24a';g.strokeStyle=C.ol;g.lineWidth=1.5;for(let i=0;i<3;i++){const q=b.t*5+i*2.09;circ(h.x+Math.cos(q)*22*z,h.y-(40-Math.sin(q)*6)*z,3.5*z);g.fill();g.stroke()}}
   if(!a)continue;const w=a.ws[0];
   if(a.f==='volley'){g.strokeStyle=C.ol;g.lineWidth=2.5;for(const q of a.ws)if(!q.done&&q.t<.3){const u=1-q.t/.3,x=mx+(q.x-mx)*u,y=my+(q.y-my)*u;halo(x,y,22,'#c8ff6a',.7);g.fillStyle='#c8ff6a';circ(x,y,8);g.fill();g.stroke();g.fillStyle='#ffffff';circ(x-2,y-2,3);g.fill()}}
   else if(a.f==='beam'){const u=1-w.t/w.m,y=a.by;
@@ -12318,18 +12368,18 @@ function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
    else if(w.fl>0){const q=clamp(w.fl/.22,0,1),hh=a.A.h;g.globalAlpha=q;g.fillStyle='#ff5a3a';g.fillRect(cam-10,y-hh/2,mx-cam+10,hh);g.fillStyle='#fff3d0';g.fillRect(cam-10,y-hh/4,mx-cam+10,hh/2);g.globalAlpha=1}}
   else if(a.f==='hide'&&!w.done){const u=1-w.t/w.m,c=C.hd[h.i];halo(mx,my,20+50*u,c,.9);g.strokeStyle=c;g.lineWidth=3;for(let i=0;i<3;i++){const q=1-((b.t*.9+i/3)%1);g.globalAlpha=.7*(1-q);circ(mx,my,20+q*150);g.stroke()}g.globalAlpha=1}}
  for(const d of gs.oqDr||[]){g.save();g.translate(d.x,d.y+Math.sin(d.a*3)*3);g.rotate(-.5);oqhPart(d.p);g.restore()}}
-oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
+oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,xr:OQH.XR,lead:oqhLead,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
 /* the defeat scene (3.6 s; the frame makes it skippable and never plays it with scenes off): the three heads rear up and scream, fall to the sea
    floor one after the other, then the whole beast sinks away in a cloud of bubbles. It only moves the heads and two drawing fields of b */
-oqScene('hydra',b=>{const hd=b.st.hd,p0=hd.map(h=>({x:h.x,y:h.y})),p1=[{},{},{}],fx=[486,548,604],E=u=>u*u*(3-2*u),bt=[
+oqScene('hydra',b=>{const hd=b.st.hd,p0=hd.map(h=>({x:h.x,y:h.y})),p1=[{},{},{}],fx=[1336,1418,1500],E=u=>u*u*(3-2*u),bt=[
   [0,()=>{for(const h of hd){h.a=null;h.daze=0;h.m=2}sfx('oqh_death_roar');shake=Math.max(shake,16)}],
   [0,.9,u=>{hd.forEach((h,i)=>{const r=E(Math.min(1,u*2.5));h.x=p0[i].x+(OQH.HOME[i][0]+30-p0[i].x)*r+Math.sin(u*22+i*2)*9;h.y=p0[i].y+(G-150-i*50-p0[i].y)*r+Math.sin(u*30+i)*6;h.ang=-2+Math.sin(u*18+i*1.7)*.3;h.jaw=1;p1[i].x=h.x;p1[i].y=h.y;p1[i].a=h.ang})}]];
  for(let i=0;i<3;i++){const t0=.9+i*.35;
-  bt.push([t0,t0+.5,u=>{const h=hd[i],q=p1[i];h.x=q.x+(fx[i]-q.x)*u;h.y=q.y+(G-20-q.y)*u*u;h.ang=q.a+(-PI-q.a)*u;h.jaw=1-.85*u}]);
+  bt.push([t0,t0+.5,u=>{const h=hd[i],q=p1[i];h.x=q.x+(fx[i]-q.x)*u;h.y=q.y+(G-30-q.y)*u*u;h.ang=q.a+(-PI-q.a)*u;h.jaw=1-.85*u}]);
   bt.push([t0+.5,()=>{sfx('oqh_head_fall',{x:fx[i]});shake=Math.max(shake,9);spark(fx[i],G-8,'#d8c890',8);ring(fx[i],G-10,60,'#bfeaff')}])}
  bt.sort((m,n)=>m[0]-n[0]);
  bt.push([2.3,()=>sfx('oqh_sink')]);
- bt.push([2.3,3.5,u=>{b.oqhSink=80*u*u;b.oqhA=1-u;if(rnd()<.5)wtBubble(OQH.W-340+rnd()*300,G-20-rnd()*220,2,30)}]);
+ bt.push([2.3,3.5,u=>{b.oqhSink=80*u*u;b.oqhA=1-u;if(rnd()<.5)wtBubble(OQH.BX+20+rnd()*440,G-20-rnd()*220,2,30)}]);
  return{d:3.6,beats:bt}});
 /* ---------- the hero in the ocean (oqp): the swim pose, the swim boost, the attack poses under water, the pose behind a pillar ----------
    DRAWING ONLY: nothing here is read by a rule of play, nothing is saved, and it never asks rnd() for a number (hsh only), so play is the same with or without it.
@@ -15513,7 +15563,7 @@ function frame(ts){
   if(mode==='lose'||mode==='win')for(const k in D)D[k]=0;lastMode=mode}
  if(svT>0)svT-=dt;autoStep(dt);
  {const tv=mode==='title'&&!menuOpen,te=$('title');if(te.hidden!==!tv)te.hidden=!tv;if(tv){const sig=titleSig();if(sig!==TSIG){TSIG=sig;renderTitle()}}}
- const tc=clamp(P.x-W/2,0,Math.max(0,WW-W));   /* the camera stays on the island during the cutscene too: there are no stepping stones beyond its edges any more */
+ const tc=clamp(P.x-W/2+oqLead(),0,Math.max(0,WW-W));   /* the camera stays on the island during the cutscene too: there are no stepping stones beyond its edges any more */
  cam+=(tc-cam)*Math.min(1,dt*8);camY+=((CUR.tall&&mode==='play'?Math.min(0,P.y-270):0)-camY)*Math.min(1,dt*6);
  for(let i=fx.length-1;i>=0;i--){const p=fx[i];p.l-=dt;if(p.l<=0){fx.splice(i,1);continue}if(!p.nog)p.vy+=600*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
  ghosts=ghosts.filter(o=>(o.dl-=dt)>0);bursts=bursts.filter(b=>(b.l-=dt)>0);pops=pops.filter(p=>(p.l-=dt)>0);cracks=cracks.filter(k=>(k.l-=dt)>0);dzfx=dzfx.filter(q=>(q.l-=dt)>0);rings=rings.filter(r=>(r.l-=dt)>0);bolts=bolts.filter(b=>(b.l-=dt)>0);fxStep(dt);

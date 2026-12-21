@@ -8,6 +8,8 @@ Done since the bosses: the sea's own scenery for each level, the dives (way in, 
 
 Still open:
 - The whole quest played once more with scenes on, on the final page (`kit/work/quest/f-quest.js` and `f-out.js` of the integrator), and the three budget robots run alone.
+- The Hydra's level was rebuilt as a massive hall after the robots' last run (2,000 wide, the body solid, the beast asleep until the hero has swum in, the sweep only as far as the neck: `ocean-hydra-hall.js`). The Hydra's budget robot (`kit/work/hydra/bot.js` of the integrator) was run again on the hall, 2026-12-21, sword and spear, 4 runs each, all 16 won: 131 to 149 s on Hard (limit 330), 165 to 178 s on God; the swim to the beast is in those times. The crab's and the serpent's rules did not change with their new looks.
+- The owner (2026-12-21): the Trident is locked for everyone who has not finished the quest, also for a player who already owns one. Not built yet; it belongs to the switch-on.
 - The help sentences below go into the How to play text (`#helptx`, a section "The ocean quest"), and the sentence "The trident takes 14 iron and 8 wood" and `WP[6].info` must stop speaking of forging.
 - A player on Easy or Normal cannot get a Trident at all once the quest is live (the quest is offered on Hard and God only). The owner's call.
 - The joining scene plays after the reward is given, because `ocean-hydra-scene.js` wants the level cleared when the defeat scene ends. A player who skips the defeat scene gets no joining scene.
