@@ -1135,7 +1135,7 @@ const WP=[
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
  {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."},
- {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again to call it back. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with lightning. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking lowers the axe and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again to call it back. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with yellow and blue lightning. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking brings the axe across your body in both hands and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
@@ -1184,13 +1184,15 @@ const forged=w=>w===0||!!SAVE.wf[w]&&(w!==7||srLive());
 /* Storm's Rage at rest is held in both hands (the owner: "two-handed, the axe about 70 degrees from the bottom of the chest to the top, on the
    other side, a bit straighter"). SRH.ang: the haft's angle at rest (-PI/2 points straight up; below that the head leans back over the far
    shoulder), SRH.aa: the way the near arm points from its shoulder (its hand low on the chest), SRH.two: how far up the haft the far hand holds it.
-   Only plain rest is held so (standing, walking, in the air): attacks, skills, a block, scenes, the camp and swimming keep their own poses */
+   Only plain rest is held so (standing, walking, in the air), and the guard in its own way (SRGD): attacks, skills, scenes, the camp and
+   swimming keep their own poses */
 const SRH={ang:-1.92,aa:.6,two:14},SRBT=.18,
- SRLO={ang:-.16,off:-6,aa:1.2,lean:0}   /* its low hold while it guards (the owner: "make you hold the axe much lower"): the axe's angle (0 ahead, PI/2
-   straight down; at rest SRH.ang points it up past the helmet), how far the grip slides along it, the arm's angle from the shoulder (the hand down
-   by the hip) and the body's lean, which takes the place of the walk's forward lean (that one tipped the blade into the floor). The axe then lies
-   low, its head tipped a little up, its spike about 55 px lower than at rest and its blade about 8 px over the floor standing, 4 px at the bottom
-   of a stride (storms-rage-block.js check 15 measures it in real frames). Eased in and out by P.srBk */;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
+ SRGD={ang:-.95,off:-8,aa:1.3,two:8,lean:0}   /* its guard (the owner's picture, 2026-12-21: the axe held across the body as you block; it took the place of
+   the morning's low one-handed hold, "make you hold the axe much lower"), in both hands: the axe's angle (0 ahead, -PI/2 straight up: it points up
+   and forward, its head up by the helmet in front and its blade out toward the foe), how far the grip slides along it (the end of the haft low
+   behind the hip), the near arm's angle from its shoulder (its hand low on the belly), how far up the haft the far hand holds it (that arm reaches
+   across the chest) and the body's lean, which takes the place of the walk's forward lean. storms-rage-block.js check 15 measures it in real
+   frames, standing, walking and facing either way. Eased in and out by P.srBk */;   /* SRBT: back to rest after an attack it blends twice as long as other weapons (PSMT), as its rest is far from where attacks end */
 /* its angle at rest, with a smaller sway than a one-hand weapon's so both hands stay on the haft */
 function srRestAng(mv,ph,air,vy){return SRH.ang+(mv?Math.sin(ph)*.05:(air?(-.5+vy*.45)*.2:Math.sin(T*2.2)*.03))}
 function carried(){const l=(Array.isArray(SAVE.wl)?SAVE.wl:[]).filter((w,i,a)=>Number.isInteger(w)&&w>=0&&w<WP.length&&forged(w)&&a.indexOf(w)===i).slice(0,2);return l.length?l:[0]}
@@ -1860,14 +1862,14 @@ const shK=()=>(P.w<2||P.w===6||dgF())&&SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.
    ask it: a foe's melee blow (foeHit), the ordinary shots and the two hooks. Area bursts all round the hero (the archmage's hand, the
    sea's) keep every weapon's rule; ground waves and blasts need a big shield's perfect parry (smax), which it never has.
    rx, ry: the half bubble of lightning it draws (srGuardDraw): its reach in front of the hero's middle and its half-height (its foot on the floor);
-   up, dn: seconds for the guard to go up (the bubble grows, the axe drops to its low hold SRLO) and to go down again (P.srBk, srBkStep) */
+   up, dn: seconds for the guard to go up (the bubble grows, the axe comes across the body, SRGD) and to go down again (P.srBk, srBkStep) */
 const SRG={fr:1,dz:8,v:40,rx:40,ry:42,up:.1,dn:.16};
 const bkF=(x,vx)=>!!P.blk&&(P.w!==7||!SRG.fr||(Math.abs(vx||0)>SRG.v?vx*P.f<0:(x-P.x)*P.f>-SRG.dz));
 /* the Throwing Shield's spikes (P.shSp, drawShield's spk): out fast while you block, swing or use a skill with it on your arm and while it flies,
    slowly back in after; the owner: "the spikes come out when you block attk or throw. when not equipt it retracts". step() runs it after upP,
    which returns early on a climb rock, and sets it to 0 while a scene, a walk or the forge holds the game still */
-/* Storm's Rage's guard going up (P.srBk to 1 in SRG.up s) and down (to 0 in SRG.dn s): it grows and fades the half bubble of lightning and lowers
-   the axe to its low hold (SRLO) and back. step() runs it beside shSpStep, and sets it to 0 with the spikes while the game is held still */
+/* Storm's Rage's guard going up (P.srBk to 1 in SRG.up s) and down (to 0 in SRG.dn s): it grows and fades the half bubble of lightning and brings
+   the axe across the body (SRGD) and back. step() runs it beside shSpStep, and sets it to 0 with the spikes while the game is held still */
 function srBkStep(dt){const v=P.srBk||0;P.srBk=P.blk&&P.w===7?Math.min(1,v+dt/SRG.up):Math.max(0,v-dt/SRG.dn)}
 /* Storm's Rage lit with lightning (2026-12-21, the owner: "make it so that the whole axe lights in lighting when you use m2 ariel g skils"): while
    its heavy attack (right click, on the ground or in the air), its Air Smash (on a flooded island too, where it has no bolt and P.dzk is ''),
@@ -1905,17 +1907,21 @@ function srRodHit(z){const r=srRestTip(),t=P.srTp||[P.x+P.f*r[0],P.y+r[1]],x=t[0
  if(!(P.srChg>0))pops.push({x:P.x,y:P.y-72,t:'Charged!',l:1,c:C[1]});P.srChg=SRC.t}
 /* the picture, over the axe in its own frame (weapon2 calls it last, over its aura): every part of it filled again in blue light, a glow round
    the head and the haft, the head's outline burning white, arcs of lightning down the haft, over the blade to its edge, over the hammer and up
-   through the top (changing 24 times a second: hsh and T, no rnd), and sparks off its points. Brighter than its aura at stage 5 */
+   through the top (changing 24 times a second: hsh and T, no rnd), and sparks off its points. Brighter than its aura at stage 5. Its lightning is
+   yellow mixed with the blue (the owner, 2026-12-21: "yellow lighting mixed with blue"): at any moment about half the arcs are yellow (SRY) and
+   half blue, each changing colour 12 times a second, with a yellow glow in the blade and some of the sparks yellow */
 function srLitDraw(u){const e=ease(clamp(u,0,1));if(e<=.01)return;const C=AUC[7],q=Math.floor(T*24),al=g.globalAlpha,o=auPath(7,0);
  g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*e*.3;g.fillStyle=C[0];for(const k of SRLP)g.fill(SRWD[k]);
- g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-10,13,C[0],.3*e);halo(14,0,20,C[0],.16*e);g.globalCompositeOperation='source-over';
+ g.globalAlpha=al;halo(46,13,22,C[0],.36*e);halo(46,-10,13,C[0],.3*e);halo(14,0,20,C[0],.16*e);halo(44,12,12,SRY[1],.3*e);g.globalCompositeOperation='source-over';
  g.lineCap='round';g.lineJoin='round';g.globalAlpha=al*e*.6;g.strokeStyle=C[1];g.lineWidth=1.6;g.stroke(o);g.globalAlpha=al*e;g.strokeStyle=C[2];g.lineWidth=.6;g.stroke(o);
  const arc=(x0,y0,x1,y1,n,amp,k)=>{const L=Math.hypot(x1-x0,y1-y0),nx=-(y1-y0)/L,ny=(x1-x0)/L;g.moveTo(x0,y0);for(let j=1;j<n;j++){const t=j/n,h=(hsh(q*7+j,k)-.5)*2*amp;g.lineTo(x0+(x1-x0)*t+nx*h,y0+(y1-y0)*t+ny*h)}g.lineTo(x1,y1)};
- g.beginPath();arc(-14,0,40,0,9,1.5,1);arc(44,5,34+hsh(q,2)*12,25,5,3,3);arc(48,5,52+hsh(q,4)*10,25,5,3,5);arc(46,-5,46,-19,4,2.4,6);arc(54,0,62.4,0,3,1.6,7);
- g.globalAlpha=al*e*.45;g.strokeStyle=C[0];g.lineWidth=2.4;g.stroke();g.globalAlpha=al*e;g.strokeStyle=C[1];g.lineWidth=1.1;g.stroke();g.strokeStyle='#ffffff';g.lineWidth=.55;g.stroke();
- g.fillStyle='#ffffff';for(const [x,y,k] of SRLS)if(hsh(q,k+50)>.35)star4(x,y,1.8+2.4*hsh(q,k+60),T*9+k);
+ const A=[[-14,0,40,0,9,1.5,1],[44,5,34+hsh(q,2)*12,25,5,3,3],[48,5,52+hsh(q,4)*10,25,5,3,5],[46,-5,46,-19,4,2.4,6],[54,0,62.4,0,3,1.6,7],[-12,1,30,-1,8,1.8,8],[36,8,58,14,5,2.2,9]],h=q>>1;
+ for(const y of [0,1]){g.beginPath();A.forEach((a,i)=>{if(((i+h)&1)===y)arc(...a)});   /* y 1: the yellow ones this moment: bolder, with a pale yellow core, to hold their own against the blue */
+  g.globalAlpha=al*e*(y?.7:.45);g.strokeStyle=y?SRY[0]:C[0];g.lineWidth=y?2.8:2.4;g.stroke();g.globalAlpha=al*e;g.strokeStyle=y?SRY[1]:C[1];g.lineWidth=y?1.4:1.1;g.stroke();g.strokeStyle=y?SRY[2]:'#ffffff';g.lineWidth=y?.5:.55;g.stroke()}
+ for(const [x,y,k] of SRLS)if(hsh(q,k+50)>.35){g.fillStyle=hsh(q,k+70)>.5?SRY[2]:'#ffffff';star4(x,y,1.8+2.4*hsh(q,k+60),T*9+k)}
  g.restore()}
-const SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[42,-20,4],[50,-20,5],[-15.6,0,6]];
+const SRY=['#ffb81f','#ffe14a','#fff3a6'],   /* its yellow lightning: the glow, the arc, a spark */
+ SRLP=['haft','root','top','knot','ham','face','blade'],SRLS=[[64.2,24.6,1],[28.4,24.6,2],[62.6,0,3],[42,-20,4],[50,-20,5],[-15.6,0,6]];
 function shSpStep(dt){const t=shK()==='thr'&&(P.blk||P.act||P.sk0)||P.shOut?1:0,v=P.shSp||0;P.shSp=v+(t-v)*Math.min(1,dt*(t>v?18:6))}
 const shL=()=>{const k=shK();return k?SAVE.shs[k]|0:0};
 const PCD=1;   /* seconds without a parry after a missed one */
@@ -7419,8 +7425,8 @@ function drawP(){
  else if(k0==='skyshot'){ang=.95;off=P.e<.16?15*(P.e/.16):15*(1-clamp((P.e-.16)/.06,0,1));lean-=.12;st=.6}
  if(w===6&&!FG){const z=trPoseK(k0,sp);trTw=sp&&sp.tw||0;if(z){ang=z.ang;off=z.off;lean+=z.lean||0;if(z.st!==undefined)st=z.st}}   /* the trident's skill, Air Smash and throw poses */
  if(P.w===7&&!FG&&!pz&&!camp){const z=srPoseK(k0,sp);if(z){ang=z.ang;off=z.off;lean+=z.lean}}   /* Storm's Rage: the throw's wind-up and follow-through */
- const srLo=w===7&&P.srBk>0&&!sp&&!k0&&!FG&&!pz&&!camp?ease(P.srBk):0;if(srLo){ang=lerp(ang,SRLO.ang,srLo);off=lerp(off,SRLO.off,srLo);lean=lerp(lean,SRLO.lean,srLo)}   /* Storm's Rage's guard: the axe
-   down to its low hold as the guard goes up, and back up as it goes down (P.srBk). Its own ease: psm leaves an angle turned by a move unblended */
+ const srLo=w===7&&P.srBk>0&&!sp&&!k0&&!FG&&!pz&&!camp?ease(P.srBk):0;if(srLo){ang=lerp(ang,SRGD.ang,srLo);off=lerp(off,SRGD.off,srLo);lean=lerp(lean,SRGD.lean,srLo)}   /* Storm's Rage's guard: the axe
+   comes across the body as the guard goes up, and back to rest as it goes down (P.srBk). Its own ease: psm leaves an angle turned by a move unblended */
  if(w===3){const z=bqPose(sp,aim,!!(k0||FG||camp||pz));if(z){ang=z.ang;off=z.off;lean+=z.lean;dx=z.dx;dy=z.dy;st=z.st}}   /* the bow's draw, shots and taking-up */
   /* at the forge: a carving knife, tongs at the furnace, the hammer at the anvil, the weapon itself on the whetstone, a block of wax on the bowstring */
  if(oqpOn()){ang=oqpAng(ang,w,sp,k0);dx+=OQPV.dx;dy+=OQPV.dy}   /* the ocean: the weapon's angle on a turned body */
@@ -7462,7 +7468,7 @@ function drawP(){
  {const hm=pz||camp,lm=hm?'pz':k0==='smash'||(k0==='plunge'&&!P.did)?'sm':k0==='plunge'?'pl':k0==='skyshot'?'sk':air&&sp&&P.air?'as':dh?'dh':crouch?'cr':lgL?'ls':air?(P.flip>0?'fl':lgA?lgm.m:'air'):mv?'run':st>0?'st':'idle',
    L=psm('lg',lm,[tf,kf,tb,kb],!hm);tf=L[0];kf=L[1];tb=L[2];kb=L[3];
    const am=hm?'pz':ang!==ang0?'a':air?'air':mv?'run':'idle';ang=psm('an',am,[ang],am!=='a'&&am!=='pz',w===7?SRBT:0)[0];
-    if(w===7){const r=am!=='a'&&am!=='pz'&&!sp&&!k0&&!(dw>0)&&!oqpOn()&&!P.blk;srU=psm('sr2',am==='pz'?'pz':r?'r':'a',[r?1:0],r,SRBT)[0]}}   /* 'pz': out of a pose made by hand the hands snap with the weapon */
+    if(w===7){const r=(srLo>0||am!=='a'&&!P.blk)&&am!=='pz'&&!sp&&!k0&&!(dw>0)&&!oqpOn();srU=psm('sr2',am==='pz'?'pz':r?'r':'a',[r?1:0],r,SRBT)[0]}}   /* 'pz': out of a pose made by hand the hands snap with the weapon */
  const LT=11,LS=14,ext=(t,k)=>LT*Math.cos(t)+LS*Math.cos(t+k),hipY=air?0:(LT+LS-Math.max(ext(tf,kf),ext(tb,kb)))*.9,bob=mv||air?0:Math.sin(T*2.6)*.7;
  let sy=1;if(P.dk>0)sy=.6;else if(crouch)sy=1-crouch*.1;else if(lgL)sy=1-lgc*.1;else if(air&&P.jt<.14)sy=1+.12*(1-P.jt/.14);else if(air)sy=1+Math.abs(vy)*.03;
  const bs=spin?Math.cos(spin):1,bsx=(bs<0?-1:1)*Math.max(.3,Math.abs(bs));
@@ -7527,7 +7533,7 @@ function drawP(){
   g.fillStyle=dark?lg(x-6,y-6,x+6,y+4,'#b4bccb','#5e6678'):lg(x-6,y-6,x+6,y+4,'#f6f8fc','#8a92a4');g.beginPath();g.moveTo(x-6,y+2.6);g.quadraticCurveTo(x-6.4,y-5.2,x,y-5.8);g.quadraticCurveTo(x+6.4,y-5.2,x+6,y+2.6);g.quadraticCurveTo(x,y+.5,x-6,y+2.6);g.closePath();g.fill();g.stroke();
   g.strokeStyle=GD;g.lineWidth=1.2;g.beginPath();g.moveTo(x-5.2,y+1.4);g.quadraticCurveTo(x,y-.6,x+5.2,y+1.4);g.stroke();g.strokeStyle='rgba(30,36,50,.45)';g.lineWidth=.8;g.beginPath();g.moveTo(x-5.3,y-2);g.quadraticCurveTo(x,y-4.1,x+5.3,y-2);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3};
  /* weapon hand: the arm follows the weapon so slashes swing from the shoulder */
- const shx=3.9,shy=-38.6+by,bsy=-38.9+by,aaB=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35,aa=lerp(srU?lerp(aaB,SRH.aa,srU):aaB,SRLO.aa,srLo),isBow=w===3;
+ const shx=3.9,shy=-38.6+by,bsy=-38.9+by,aaB=sp&&sp.aa!==undefined?sp.aa:clamp(ang,-2.8,1.8)*.7+.35,aa=lerp(srU?lerp(aaB,SRH.aa,srU):aaB,SRGD.aa,srLo),isBow=w===3;
  const px=isBow?11.5:shx+Math.cos(aa)*9.8,py=isBow?-36+by:shy+Math.sin(aa)*9.8,ca=Math.cos(ang),sa=Math.sin(ang),hs=isBow?0:clamp(off,-10,15);
  let hX=px+ca*hs,hY=py+sa*hs,wX=isBow?px:px+ca*off,wY=isBow?py:py+sa*off;if(hov){hX=hov[0];hY=hov[1]}
  if(dw>0){hX=lerp(hX,sw0.x,dw);hY=lerp(hY,sw0.y+by,dw);wX=hX;wY=hY}
@@ -7547,7 +7553,7 @@ function drawP(){
  else if(oqpBk(sp,k0))arm2(-3.9,bsy,OQPV.ax-3.9,OQPV.ay+bsy,sleeve,sleeve2);   /* the ocean: the swim stroke */
  else if(!(sk&&P.blk)&&!(sp&&sp.sh)){const ab=mv?-.75*Math.sin(ph):(air?(vy<0?-2.3:-1.4-vy*.3):(crouch?.5*crouch:-.55*st+Math.sin(T*2.6)*.04));
   let bX=-3.9-13.2*Math.sin(ab),bY=bsy+13.2*Math.cos(ab);
-  if(srU>0){bX=lerp(bX,hX+ca*SRH.two,srU);bY=lerp(bY,hY+sa*SRH.two,srU);P.srHd={f:[hX,hY],b:[bX,bY],sf:[shx,shy],sb:[-3.9,bsy],u:srU}}
+  if(srU>0){const two=lerp(SRH.two,SRGD.two,srLo);bX=lerp(bX,hX+ca*two,srU);bY=lerp(bY,hY+sa*two,srU);P.srHd={f:[hX,hY],b:[bX,bY],sf:[shx,shy],sb:[-3.9,bsy],u:srU}}
   arm2(-3.9,bsy,bX,bY,sleeve,sleeve2)}
  if(aCh)pauldron(-5.2,-40.2+by,1);
  leg(tb,kb,vp?'#2a0a14':'#17234c');

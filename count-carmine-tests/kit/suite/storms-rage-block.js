@@ -8,8 +8,11 @@
    unchanged; no shield ever, even with one equipped (it stays slung on the back, as with the Axe); its text. Since 2026-12-21 (the owner: "the
    axe block should be half" of a sphere of lightning, "yes only from front and make you hold the axe much lower. ofc animation"): the bubble
    only in front of the hero's middle, its foot on the floor and its top over the helmet, facing the way the hero faces, growing and fading,
-   brighter in the parry window; the axe much lower while guarding, nothing of it under the floor, eased into that hold and out of it; a
-   swing started while the guard still fades the same swing as from rest. */
+   brighter in the parry window; a swing started while the guard still fades the same swing as from rest. Since later that day (the owner's
+   picture: "please make the axe block look like this when block", a figure holding an axe across the body) the axe is held across the body in
+   both hands while guarding (SRGD, in place of the low one-handed hold): its spike up in front over the helmet, the end of its haft low behind
+   the hero's middle, both hands on the haft, nothing of it under the floor, standing or walking, facing either way; eased into that hold and out
+   of it. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
@@ -69,7 +72,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   try{reset(7);r.k7=shK();P.srX=lying();r.k7a=shK();P.srX=null;drawShield=function(k,x){if(inP){if(x>0)n++;else nb++}return s0.apply(this,arguments)};drawP=function(){inP=1;try{return d0.apply(this,arguments)}finally{inP=0}};
    K.f=1;fr(8);r.drawn7=n;r.back7=nb;K.f=0;fr(2);reset(0);r.k0=shK();n=0;nb=0;K.f=1;fr(8);r.drawn0=n;K.f=0;fr(2)}finally{drawShield=s0;drawP=d0;SAVE.she='';keys()}
   rec('12. no shield ever, even with one equipped: it blocks with its lightning and the shield stays slung on its back, as with the Axe (the sword still raises it)',r.k7===''&&r.k7a===''&&r.drawn7===0&&r.back7>0&&r.k0==='std'&&r.drawn0>0,r)});
- own('13',()=>{const t=WP[7].info;rec('13. its text tells of the half bubble of lightning that guards the front only, and of the axe lowered, and nothing is left "still being made"',/half a bubble of lightning/.test(t)&&/lowers the axe/.test(t)&&/front only/.test(t)&&!/still being made/.test(t),{t})});
+ own('13',()=>{const t=WP[7].info;rec('13. its text tells of the half bubble of lightning that guards the front only, and of the axe brought across the body in both hands, and nothing is left "still being made"',/half a bubble of lightning/.test(t)&&/brings the axe across your body in both hands/.test(t)&&/front only/.test(t)&&!/still being made/.test(t),{t})});
  /* the guard's picture alone (T fixed: its veins and rim move with T), drawn into a canvas with the hero's feet at (ox,oy): its opaque box
     (alpha over 24) in the hero's frame, and its light (each pixel's brightness times its alpha, summed) */
  const gbox=(u,par)=>{const W0=240,H0=200,ox=80,oy=150,c=document.createElement('canvas');c.width=W0;c.height=H0;const x=c.getContext('2d'),o0=g,on=P.on,T0=T;
@@ -83,27 +86,30 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   out.data.bubble=b;
   rec('14. the guard\'s picture is the front half of a bubble: nothing further behind the hero\'s middle than the guard reaches (SRG.dz), its foot on the floor, its top over the helmet, its front as far as SRG.rx, turned the way the hero faces',
    b.n>500&&b.x0>=-SRG.dz&&b.y1<=1&&b.y1>=-3&&b.y0<=-2*SRG.ry+4&&b.y0<-70&&b.x1>=SRG.rx-2&&b.x1<=SRG.rx+8&&sc.join()==='1,-1',{b,sc})});
- /* the axe in hand as the game draws it, in real frames: after 1.5 s (the guard held or not, standing or walking right) so every smoothing has
-    settled, then over 40 more frames, from each frame's own drawing: its spike tip and its grip (weapon2's transform) and the bottom of its
-    lowest drawn pixel (the axe alone drawn again with that transform), in world px under the floor below the hero's feet (so -3 is 3 px
-    above it); the lowest and the highest of them over those frames */
- const axeF=(guard,walk)=>{reset(7);let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
+ /* the axe in hand as the game draws it, in real frames: after 1.5 s (the guard held or not, standing or walking, facing f) so every smoothing
+    has settled, then over 40 more frames, from each frame's own drawing (weapon2's transform): its spike tip (ty: height over the feet, tx: how
+    far ahead of the hero's middle, the way it faces), its grip (gy), the end of its haft (ex ahead, ey height), and the bottom of its lowest drawn
+    pixel (the axe alone drawn again with that transform), in world px under the floor below the hero's feet (so -3 is 3 px above it); and the
+    hands (P.srHd: hu, how fully both hold it; hl, how far the far hand is off the haft's line). The extremes over those frames */
+ const axeF=(guard,walk,f)=>{reset(7,{f:f||1});let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
   const w0=weapon2,d0=drawP,cv2=document.createElement('canvas');cv2.width=cv.width;cv2.height=cv.height;const x=cv2.getContext('2d');let C=null,R=null,inP=0;
   drawP=function(){C=g.getTransform();inP=1;try{return d0.apply(this,arguments)}finally{inP=0}};
-  weapon2=function(X,Y,ang,w){if(w===7&&inP&&!R)R={M:g.getTransform(),a:[...arguments],C,px:P.x,py:P.y};return w0.apply(this,arguments)};
+  weapon2=function(X,Y,ang,w){if(w===7&&inP&&!R)R={M:g.getTransform(),a:[...arguments],C,px:P.x,py:P.y,f:P.f};return w0.apply(this,arguments)};
   const F=[];
-  try{K.f=guard?1:0;K.d=walk?1:0;fr(90);
+  try{K.f=guard?1:0;if(walk){if((f||1)>0)K.d=1;else K.a=1}fr(90);
    for(let i=0;i<40;i++){R=null;fr(1);if(!R)continue;const X=R.a[0],Y=R.a[1],ang=R.a[2],off=R.a[4]||0,m=R.M.translate(X+off,Y).rotate(ang*180/PI),Ci=R.C.inverse(),
-     wp=p=>Ci.transformPoint(m.transformPoint(new DOMPoint(p[0],p[1]))),tp=wp([SRK.tip,0]),gp=wp([0,0]);
+     wp=q=>Ci.transformPoint(m.transformPoint(new DOMPoint(q[0],q[1]))),tp=wp([SRK.tip,0]),gp=wp([0,0]),ep=wp([-15,0]);
     x.setTransform(1,0,0,1,0,0);x.clearRect(0,0,cv2.width,cv2.height);const g0=g;g=x;try{x.setTransform(R.M);w0.apply(null,R.a)}finally{g=g0}
     const d=x.getImageData(0,0,cv2.width,cv2.height).data;let low=-1;for(let j=3;j<d.length;j+=4)if(d[j]>24)low=Math.max(low,Math.floor((j-3)/4/cv2.width));
-    const fy=R.C.transformPoint(new DOMPoint(R.px,R.py)).y,sc=Math.hypot(R.C.c,R.C.d);
-    F.push({low:low<0?null:(low+1-fy)/sc,ty:tp.y-R.py,gy:gp.y-R.py,ang})}}finally{weapon2=w0;drawP=d0;keys()}
-  const v=k=>F.map(f=>f[k]),r1=n=>+n.toFixed(1);if(!F.length||F.some(f=>f.low===null))return null;
-  return{n:F.length,low:r1(Math.max(...v('low'))),lowMin:r1(Math.min(...v('low'))),ty:r1(Math.max(...v('ty'))),tyMin:r1(Math.min(...v('ty'))),gy:r1(Math.max(...v('gy'))),ang:+F[F.length-1].ang.toFixed(3)}};
- own('15',()=>{const rest=axeF(0,0),lo=axeF(1,0),lw=axeF(1,1);out.data.hold={rest,lo,lw};
-  rec('15. guarding, the axe is held much lower: its spike tip at least 45 px lower than at rest and the hand lower too, and nothing of it within 2 px of the floor, standing or walking (every frame of a stride)',
-   !!rest&&!!lo&&!!lw&&lo.tyMin-rest.ty>=45&&lo.gy>rest.gy&&lo.low<=-2&&lw.low<=-2,{rest,lo,lw})});
+    const fy=R.C.transformPoint(new DOMPoint(R.px,R.py)).y,sc=Math.hypot(R.C.c,R.C.d),h=P.srHd;
+    const hl=h?Math.abs((h.b[0]-h.f[0])*Math.sin(ang)-(h.b[1]-h.f[1])*Math.cos(ang)):99;
+    F.push({low:low<0?null:(low+1-fy)/sc,ty:tp.y-R.py,tx:(tp.x-R.px)*R.f,gy:gp.y-R.py,ex:(ep.x-R.px)*R.f,ey:ep.y-R.py,hu:h?h.u:0,hl,ang})}}finally{weapon2=w0;drawP=d0;keys()}
+  const v=k=>F.map(q=>q[k]),r1=n=>+n.toFixed(1);if(!F.length||F.some(q=>q.low===null))return null;
+  return{n:F.length,low:r1(Math.max(...v('low'))),lowMin:r1(Math.min(...v('low'))),ty:r1(Math.max(...v('ty'))),tyMin:r1(Math.min(...v('ty'))),txMin:r1(Math.min(...v('tx'))),
+   gy:r1(Math.max(...v('gy'))),exMax:r1(Math.max(...v('ex'))),eyMin:r1(Math.min(...v('ey'))),hu:+Math.min(...v('hu')).toFixed(3),hl:r1(Math.max(...v('hl'))),ang:+F[F.length-1].ang.toFixed(3)}};
+ own('15',()=>{const rest=axeF(0,0),gs=axeF(1,0),gw=axeF(1,1),gl=axeF(1,0,-1),gwl=axeF(1,1,-1),G4=[gs,gw,gl,gwl];out.data.hold={rest,gs,gw,gl,gwl};
+  rec('15. guarding, the axe is held across the body in both hands (the owner\'s picture): its spike up in front over the helmet, the end of its haft low behind the hero\'s middle, both hands on the haft, and nothing of it within 2 px of the floor, standing or walking, facing either way (every frame of a stride)',
+   !!rest&&G4.every(h=>!!h&&h.hu>=.99&&h.hl<1.5&&h.txMin>=25&&h.ty<=-60&&h.exMax<=-3&&h.eyMin>=-18&&h.low<=-2),{rest,gs,gw,gl,gwl})});
  /* the axe's angle as drawP draws it in hand (not the HUD), frame by frame */
  const angs=f=>{reset(7);let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};const w0=weapon2,d0=drawP;let inP=0;const st={cur:null};
   weapon2=function(x,y,ang,w){if(w===7&&inP)st.cur=ang;return w0.apply(this,arguments)};drawP=function(){inP=1;try{return d0.apply(this,arguments)}finally{inP=0}};
@@ -111,8 +117,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const restA=()=>srRestAng(0,0,0,0);   /* the angle at rest at this moment (it sways a little with T) */
  own('16',()=>{const A=angs((fr,st)=>{const A=[];fr(30);A.push(['rest',st.cur,P.srBk||0,restA()]);K.f=1;fr(1);A.push(['1 frame',st.cur,P.srBk,restA()]);fr(1);A.push(['2 frames',st.cur,P.srBk,restA()]);fr(10);A.push(['held',st.cur,P.srBk,restA()]);
    K.f=0;fr(1);A.push(['let go, 1 frame',st.cur,P.srBk,restA()]);fr(20);A.push(['after',st.cur,P.srBk,restA()]);fr(30);A.push(['later',st.cur,P.srBk,restA()]);return A});
-  const v=k=>A.find(a=>a[0]===k),lo=SRLO.ang,btw=k=>{const a=v(k)[1],r0=v(k)[3];return a>Math.min(r0,lo)+.02&&a<Math.max(r0,lo)-.02};out.data.anim=A;
-  rec('16. it moves into the low hold and out of it, not at once: a frame into the guard the axe is on its way down, held it is in the low hold (SRLO), a frame after letting go on its way back, then at rest again',
+  const v=k=>A.find(a=>a[0]===k),lo=SRGD.ang,btw=k=>{const a=v(k)[1],r0=v(k)[3];return a>Math.min(r0,lo)+.02&&a<Math.max(r0,lo)-.02};out.data.anim=A;
+  rec('16. it moves into the guard hold and out of it, not at once: a frame into the guard the axe is on its way there, held it is in the guard hold (SRGD), a frame after letting go on its way back, then at rest again',
    Math.abs(v('rest')[1]-v('rest')[3])<.01&&btw('1 frame')&&btw('2 frames')&&Math.abs(v('held')[1]-lo)<1e-6&&v('held')[2]===1&&btw('let go, 1 frame')&&v('after')[2]===0&&Math.abs(v('later')[1]-v('later')[3])<.01,{A,lo})});
  own('17',()=>{const B=[0,.25,.5,1].map(u=>gbox(u)),p=gbox(1,1);out.data.grow={B,par:p};
   rec('17. the bubble grows out from the hero\'s middle as the guard goes up (nothing at 0, wider, taller and lower as it rises) and shines brighter in the parry window',
