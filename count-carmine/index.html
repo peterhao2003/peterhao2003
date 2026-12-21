@@ -7508,6 +7508,7 @@ function swingPose(){
  return o}
 /* where a weapon rides when it is not in your hand. x,y = where its grip sits, a = its angle, s = its size, hip = worn in front at the belt, sh = kept in a sheath */
 const STOW=[{x:-2,y:-45,a:2.02,s:.74,sh:1},{x:-7,y:-27,a:-1.85,s:.74},{x:-7.5,y:-26,a:-1.9,s:.7},{x:-8.5,y:-33,a:.28,s:.74},{x:2,y:-24.5,a:1.95,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-6,y:-26,a:-1.98,s:.7}];STOW[7]=STOW[2];
+const CKXS=STOW.map(s=>Object.assign({},s,{a:Math.PI-s.a}));   /* the same places, leaning the other way: ckPose's ckX, in drawP */
 /* PZ: a pose a scene gives the hero (scenes). PZ=null: the hero is drawn exactly as always. drawP also uses P.scKO, the pose an execution leaves the
    hero lying in under the "Defeated" panel. While PZ is set the swing, skill, dash, bat form, block and blink poses are off. Every field is optional:
    x,y    shift of the whole hero in world units (y<0 lifts them; the ground shadow follows x only). Scenes keep P.x,P.y still and move the hero with these
@@ -7744,7 +7745,7 @@ function drawP(){
   if(sto.sh&&dn&&P.en&&P.en[ow]){const st=enhSt(P.en[ow]);halo(-4,0,9*(.6+.4*ENG[st]),WP[ow].lc,.9*ENK[st])}   /* a sheathed blade shows its stage at the hilt */
   g.restore();g.strokeStyle=OL;g.lineWidth=1.3;g.lineJoin='round';g.lineCap='round'};
  if(cwl.includes(3)){g.save();g.translate(-7.6,-37+by);g.rotate(.5);g.fillStyle=lg(-3,0,3,0,'#8a5630','#5a3418');rr(-3.2,-2,6.4,17,2.2);g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(-3.2,1,6.4,1.6);for(let i=0;i<3;i++){g.fillStyle=['#d64a4a','#f4efe6','#d64a4a'][i];g.fillRect(-2.5+i*1.9,-7,1.4,5.4)}g.restore()}
- if(sto&&!sto.hip&&!(ow===6&&trGone())&&!(ow===7&&srOut()))stowW(ow,sto);if((cp>=0||pz&&pz.hnSt)&&!sx&&!STOW[w].hip)stowW(w,STOW[w]);   /* sx: Storm's Rage is away, the hands are bare */
+ if(sto&&!sto.hip&&!(ow===6&&trGone())&&!(ow===7&&srOut()))stowW(ow,sto);if((cp>=0||pz&&pz.hnSt)&&!sx&&!STOW[w].hip)stowW(w,pz&&pz.ckX&&sto&&!sto.hip&&!(ow===6&&trGone())&&!(ow===7&&srOut())&&Math.abs(sto.a-STOW[w].a)<.3?CKXS[w]:STOW[w]);   /* sx: Storm's Rage is away, the hands are bare */
  if(she2&&(!sk||pz))drawShield(she2,-8.6,-33+by,.2,.76);
  /* legs: a tapered thigh, a calf and a boot with a heel, a toe and a folded cuff. Leggings add thigh plates and knee guards; armored boots are steel with a spur */
  const leg=(th,kn,c,front)=>{const hi=mix(c,'#ffffff',front?.2:.08),stl=front?'#98a0b2':'#6c7486',stl2=front?'#eef2f8':'#aab2c2';
@@ -10967,7 +10968,12 @@ function ckGoal(dt){
  if(done){poofAll();c.rk.forEach(r=>ckBreak(r,0));c.rk=[];c.wx=null;c.sum=2.6;c.shk=0;sfx('ck_summit')}
  return done}
 /* the hero's poses on the climb (drawP takes them as it takes a scene's pose) */
-function ckPose(){
+/* on the rock the weapon in hand is not gone: it is slung on the back, or sheathed at the hip (the owner: "when your climbing mountain your held
+   weapon should not disapear but will be held in some way"). drawP stows it there for a pose that says hnSt/fcSt, as it does on the hunt and at
+   camp, inside the hero's own turn and stretch, so it rolls, lies and falls with the body. Not while it swings from the rock (nw 0), and not a
+   weapon that is away: a thrown trident, Storm's Rage out of the hand (drawP's sx), a thrown dagger (stowW sheathes only those still carried) */
+function ckPose(){const z=ckPose0();if(z&&z.nw&&!(P.w===6&&trGone())&&!(P.w===7&&srOut())){z.hnSt=1;z.fcSt=1;z.ckX=1}return z}
+function ckPose0(){
  const c=gs.ck;if(!c||CUR.goal!=='climb'||cut||SCN||FG||mode!=='play')return null;
  if(c.dead>0)return{rot:PI/2,y:-4,piv:14,legs:[.2,.3,-.3,.5],hand:[16,-30],back:[-14,-34],nw:1,shut:1,nb:1};
  if(c.lie>0){const u=1-c.lie/c.lt;
