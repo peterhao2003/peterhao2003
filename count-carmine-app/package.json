@@ -1,0 +1,13 @@
+{
+  "name": "count-carmine-app",
+  "private": true,
+  "version": "0.0.0",
+  "scripts": {
+    "prep": "node scripts/prep.js",
+    "dev": "node scripts/prep.js && tauri dev",
+    "build": "node scripts/prep.js && tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2"
+  }
+}
