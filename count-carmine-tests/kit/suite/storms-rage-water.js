@@ -97,7 +97,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  own('20',()=>{reset(true);const g0=foe(400);g0.guard=1;const r=Z(g0,8);const a=foe(500);hst=0;const sh0=shake;pops=[];Z(a,8);const h=hst,s1=shake,blue=pops.some(q=>q.c===WP[7].hc);const la=lost(a);P.srChg=5;Z(a,8);const c=+(lost(a)-la).toFixed(3);
   rec('20. a small shock breaks no raised guard, holds no frame, shakes nothing, shows blue, and a storm\'s charge counts for it',r===false&&lost(g0)===0&&g0.guard>0&&h===0&&s1===sh0&&blue&&near(la,8*mu())&&near(c,8*1.35*mu()),{r,g:g0.guard,h,s1,sh0,blue,la,c})});
  own('21',()=>{reset(true);const t=foe(900,G,'totem');P.x=300;srSmash(1);out.data.totem=lost(t);rec('21. a totem standing in the water takes the smash\'s share as the foes do, and no stun',near(lost(t),W.sm*mu())&&t.s!=='stagger',{lost:lost(t),s:t.s})});
- own('22',()=>{reset(true);const a=hdVar('air');PL=[mkPlat({x:200,y:G-110,w:200})];P.y=G-110;const b=hdVar('air');reset(false);const c=hdVar('air');rec('22. the Air Smash\'s storm icon shows in water and on dry land, the plain one on a dry ledge of a flooded island',a==='airT'&&b==='air'&&c==='airT',{a,b,c})});
+ own('22',()=>{reset(true);const seen=[];const look=()=>{const v=hdVar('air');if(!seen.includes(v))seen.push(v)};look();K.w=1;D.w=.15;let top=0;run(1.5,()=>{look();top=Math.max(top,G-P.y)});keys();reset(true,{srX:lying()});const f=hdVar('air');reset(false);const c=hdVar('air');
+  rec('22. the Air Smash\'s storm icon stays the same all through a jump out of the water and back in, as on dry land; the plain one with the axe away',seen.join()==='airT'&&top>50&&f==='air'&&c==='airT',{seen,top,f,c})});
  rec('23. none of it ever hurt the hero',hero.length===0,hero);
 
  /* 24: the sea: everything played, nothing thrown */

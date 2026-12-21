@@ -73,6 +73,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('on a flooded island it is the plain Air Smash: no second part, no bolt',R6.dzk===''&&!R6.bolt,{dzk:R6.dzk,bolt:R6.bolt})}
  /* 7. the HUD icon */
  {reset(7);const a7=hdVar('air');reset(2);const a2=hdVar('air');reset(7);const a7w=flood(()=>hdVar('air'));
-  rec('its own air icon (a bolt down to the floor); the axe keeps the plain one; over a flooded island\'s water, the plain one',a7==='airT'&&typeof HDG.airT==='function'&&a2==='air'&&a7w==='air',{a7,a2,a7w})}
+  rec('its own air icon (a bolt down to the floor); the axe keeps the plain one; the same on a flooded island (its smash shocks the water there)',a7==='airT'&&typeof HDG.airT==='function'&&a2==='air'&&a7w==='airT',{a7,a2,a7w})}
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();
