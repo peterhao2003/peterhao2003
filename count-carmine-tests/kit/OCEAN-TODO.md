@@ -9,6 +9,7 @@ Done since the bosses: the sea's own scenery for each level, the dives (way in, 
 Still open:
 - The whole quest played once more with scenes on, on the final page (`kit/work/quest/f-quest.js` and `f-out.js` of the integrator), and the three budget robots run alone.
 - The Hydra's level was rebuilt as a massive hall after the robots' last run (2,000 wide, the body solid, the beast asleep until the hero has swum in, the sweep only as far as the neck: `ocean-hydra-hall.js`). The Hydra's budget robot (`kit/work/hydra/bot.js` of the integrator) was run again on the hall, 2026-12-21, sword and spear, 4 runs each, all 16 won: 131 to 149 s on Hard (limit 330), 165 to 178 s on God; the swim to the beast is in those times. The crab's and the serpent's rules did not change with their new looks.
+- After that run the Hydra's rule changed once more (the owner: a beaten head drops off and attacks no more, so one head attacks at a time). The robot was run again on that build, 2026-12-21, sword and spear, 4 runs each, all 16 won: 135 to 161 s on Hard, 165 to 188 s on God (limit 330).
 - The owner (2026-12-21): the Trident is locked for everyone who has not finished the quest, also for a player who already owns one. Not built yet; it belongs to the switch-on.
 - The help sentences below go into the How to play text (`#helptx`, a section "The ocean quest"), and the sentence "The trident takes 14 iron and 8 wood" and `WP[6].info` must stop speaking of forging.
 - A player on Easy or Normal cannot get a Trident at all once the quest is live (the quest is offered on Hard and God only). The owner's call.
@@ -36,7 +37,7 @@ Still open:
 
 ### The Hydra
 - The Hydra has three heads and only the head that is awake can be hurt; its body cannot.
-- A beaten head drops a part of the trident and stays wounded: it cannot be hurt any more but still bites or spits, and the next head wakes.
+- A beaten head drops a part of the trident and falls off its neck: it attacks no more, and the next head wakes.
 - Against the Hydra, blue attacks can be blocked or parried (a parried bite dazes the head), red means hide behind a pillar, and purple means swim out of the marked shape: over the sweep along the sea floor, above or below the beam.
 
 ### The frame

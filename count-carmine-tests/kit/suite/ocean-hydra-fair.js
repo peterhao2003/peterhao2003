@@ -50,7 +50,7 @@ try{
   out.data.afterHide={next:nx&&nx.k,warn:nx&&nx.m}}
  /* blue attacks out of the longest heavy swing: the shield is still up in time */
  {const wl=WP.map((q,i)=>[q.H.t,i]).filter(q=>q[1]!==3).sort((m,n)=>n[0]-m[0])[0][1];out.data.slowW=wl;
-  for(const k of ['bite','bash','volley','wbite','bolt']){b=slowest(1384,G,wl);st=b.st;const h=k==='volley'||k==='bolt'?st.hd[1]:st.hd[0];oqhGo(b,h,k);const l=gs.oqW.slice();swingH();const a0=P.act;press('f');run(5,()=>l.every(q=>q.done));rel('f');keys();
+  for(const k of ['bite','bash','volley']){b=slowest(1384,G,wl);st=b.st;const h=k==='volley'?st.hd[1]:st.hd[0];oqhGo(b,h,k);const l=gs.oqW.slice();swingH();const a0=P.act;press('f');run(5,()=>l.every(q=>q.done));rel('f');keys();
    rec(k+': started together with the longest heavy swing (weapon '+wl+'), a held block still takes every hit',a0==='H'&&l.every(q=>q.res===2||q.res===3)&&P.hp===P.mh,{a0,res:l.map(q=>q.res)})}}
  out.data.oqErr=oqErr||undefined;rec('no error inside an oq hook',!oqErr,oqErr);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}

@@ -12155,37 +12155,34 @@ oqScene('serp',b=>{const st=b.st;return{d:3,
    as near as OQH.SEE (the first attack waits for that), and the camera looks ahead to it (oqLead). Three heads on long necks are the three
    targets (800, 900, 1,000 health on Hard; God times 1.25 inside oqTgt), made in this order and never more than these three.
    Stages: 1 the Biter (head 1) is awake, the other two sleep against the body and cannot be hurt (inv). A beaten head drops its part of the trident
-   (oqDrop: 0 the back of the shaft, 1 the middle, 2 the three prongs), and stays as a WOUNDED head: it hangs back, cannot be hurt any more and keeps
-   one attack that can be blocked. Then the next head wakes. So one head attacks in stage 1, two in stage 2 (the Spitter and the wounded Biter),
-   three in stage 3 (the Roarer and both wounded heads).
-   Fairness, all in oqhNext (ONE scheduler for all heads; b.st.cd is its only countdown): one attack starts at a time; two attacks never go off
+   (oqDrop: 0 the back of the shaft, 1 the middle, 2 the three prongs) and DROPS OFF its neck: it sinks to the sea floor, lies there OQH.LIE s and
+   dissolves, and only a stump stays on the body (the owner: "the heads drop off and only a small part of the neck remains"). It attacks no more.
+   Then the next head wakes. So one head attacks at a time, each stage faster than the one before (OQH.GAP).
+   Fairness, all in oqhNext (ONE scheduler; b.st.cd is its only countdown): one attack starts at a time; two attacks never go off
    within OQH.LAND seconds of each other (the bolts of one volley are OQH.A.volley.gap apart and all blue); an attack to hide from starts only when no
    other warning is live, nothing else starts until OQH.HAFT after it went off, and two of them are at least OQH.HGAP apart.
    Colours: blue can be blocked and parried; red is the attack to hide from (the only red one); purple (sweep, beam) cannot be blocked and a pillar does
    not help: it is dodged by swimming out of its shape.
-   Every attack is an oqWarn; damage is always a share of max health (pc, with d:1): bite 18%, wounded bite 14%, sweep 25%, bolt 12%, beam 28%,
+   Every attack is an oqWarn; damage is always a share of max health (pc, with d:1): bite 18%, sweep 25%, a bolt of the volley 12%, beam 28%,
    bash 24%, the attack to hide from 40%. Bite and bash reach OQH.RCH from the neck's root: a hero far to the left is out of their reach. */
 const OQH={W:2000,PIL:[165,450,735,1020,1310],HP:[800,900,1000],R:44,RCH:440,BX:1480,
  XR:1470,SEE:850,HS:1.5,SWP:560,   /* the hero's right bound while it lives; it wakes when the hero is this far in; how much larger the heads and necks are drawn than their first drawing; how far along the floor the sweep reaches */
  NK:[[1556,-128],[1586,-196],[1640,-238]],   /* where each neck leaves the body: x, y above the sea floor */
  HOME:[[1400,-70],[1406,-136],[1412,-204]],   /* where an awake head rests: in reach of a hero who stands beside the middle pillar */
  SLP:[[1500,-64],[1506,-170],[1560,-236]],   /* asleep against the body */
- BACK:[[1492,-50],[1516,-150],[1546,-236]],   /* a wounded head hangs back here */
  GAP:[2.4,2,1.7],GODG:.85,   /* seconds from the start of one attack to the start of the next, by stage; on God times GODG */
- LAND:.7,HAFT:1.6,HGAP:9,WAKE:2,DAZE:2.2,REEL:3,   /* see the header; WAKE: a head that wakes does not attack for this long; DAZE: a head whose bite or bash was parried; REEL: a head just wounded */
- ORD:[[0],[1,0],[2,0,2,1]],   /* whose turn it is, by stage */
- PAT:[['bite','bite','sweep','bite','hide'],['volley','beam','volley','hide'],['bash','hide','bash','bash']],   /* what an awake head does, in a loop */
- WPAT:[['wbite'],['bolt'],['wbite']],   /* what a wounded head does */
+ LAND:.7,HAFT:1.6,HGAP:9,WAKE:2,DAZE:2.2,LIE:1.6,FADE:1.1,   /* see the header; WAKE: a head that wakes does not attack for this long; DAZE: a head whose bite or bash was parried; LIE, FADE: a head that dropped off lies on the sea floor this long, then dissolves in this time */
+ PAT:[['bite','bite','sweep','bite','hide'],['volley','beam','volley','hide'],['bash','hide','bash','bash']],   /* what the awake head does, in a loop */
  /* every blue warning is longer than the longest heavy swing under water (1.3 s), so a hero can always still raise the shield */
  /* t warning; fz: the shape follows the hero until this long before it goes off; r radius; h height; pc share of max health; rec: how long the head stays out afterwards */
- A:{bite:{f:'bite',t:1.5,fz:.6,r:54,pc:.18,rec:.6},wbite:{f:'bite',t:1.5,fz:.65,r:50,pc:.14,rec:.6},
+ A:{bite:{f:'bite',t:1.5,fz:.6,r:54,pc:.18,rec:.6},
   sweep:{f:'sweep',t:2,h:66,pc:.25,rec:.45},
-  volley:{f:'volley',t:1.5,n:3,gap:.55,fz:.5,r:40,pc:.12,rec:.3},bolt:{f:'volley',t:1.5,n:1,gap:0,fz:.5,r:40,pc:.12,rec:.3},
+  volley:{f:'volley',t:1.5,n:3,gap:.55,fz:.5,r:40,pc:.12,rec:.3},
   beam:{f:'beam',t:2.2,h:38,pc:.28,rec:.5},
   bash:{f:'bash',t:1.6,fz:.8,r:70,pc:.24,cost:26,rec:.7},
   hide:{f:'hide',t:3.4,pc:.4,rec:1.4}},
  C:{sk:['#4fa254','#479a58','#409057'],dk:['#236040','#205a44','#1c523f'],cr:['#e0483a','#ffd24a','#ff9a3d'],wd:'#56705f',bel:'#ecd98a',ol:'#04121e',
-  hd:['#ffb38a','#c8ff6a','#e2b8ff']}};   /* skin, shade and crest of each head; wounded skin; belly; outline; the colour of each head's attack to hide from */
+  hd:['#ffb38a','#c8ff6a','#e2b8ff']}};   /* skin, shade and crest of each head; the skin of a head that has dropped off; belly; outline; the colour of each head's attack to hide from */
 let oqhBC=null;
 /* the camera's look ahead in the Hydra's hall: none in the far half, up to 250 px as the hero nears it, so that from about 330 px before the chest
    the whole beast is on the screen (its last 800 px). Drawing only: no rule reads the camera */
@@ -12194,8 +12191,8 @@ function oqLead(){const b=oqIn()&&mode==='play'?gs.oqB:null;return b&&b.def.lead
 function oqhSetup(b){const st=b.st;st.cd=3.2;st.turn=0;st.land=-9;st.hideT=-99;st.stg=1;st.hd=[];
  for(let i=0;i<3;i++){const p=i?OQH.SLP[i]:OQH.HOME[0],o=oqTgt(b,{x:p[0],y:G+p[1],r:OQH.R,hp:OQH.HP[i]});if(i)o.inv=1;
   st.hd.push({i,o,m:i?0:1,x:p[0],y:G+p[1],tx:p[0],ty:G+p[1],k:3,jaw:0,jt:0,ang:i?2.3:PI,a:null,n:0,daze:0,wk:0,ph:i*2.1})}}
-/* m: 0 asleep, 1 awake (the one that can be hurt), 2 wounded. Where a head with nothing to do hangs */
-function oqhRest(b,h){const t=b.t+h.ph,p=h.m===1?OQH.HOME[h.i]:h.m===2?OQH.BACK[h.i]:OQH.SLP[h.i],k=h.m===1?1:h.m===2?.6:.25;
+/* m: 0 asleep, 1 awake (the one that can be hurt), 2 dropped off (oqhFall). Where a head with nothing to do hangs */
+function oqhRest(b,h){const t=b.t+h.ph,p=h.m===1?OQH.HOME[h.i]:OQH.SLP[h.i],k=h.m===1?1:.25;
  h.tx=p[0]+Math.sin(t*.9)*7*k;h.ty=G+p[1]+Math.sin(t*1.5)*9*k;h.k=3;h.jt=h.m===1?.14+.1*Math.sin(t*2):0;
  if(h.daze>0){h.ty+=16;h.jt=.5}}
 /* a point of the hero inside the reach of head h's neck (bite, bash) */
@@ -12217,7 +12214,7 @@ function oqhHit(b,h,a,w,res){if(h.a!==a)return;const f=a.f;sfx('oqh_'+f+'_hit',{
  else if(f==='bash')shake=Math.max(shake,7);
  if(res===2&&(f==='bite'||f==='bash')){h.daze=OQH.DAZE;pops.push({x:h.x,y:h.y-66,t:'Dazed!',l:1,c:'#ffd24a'});sfx('oqh_daze',{x:h.x})}}
 /* the head's moves during its attack */
-function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=h.m===1?OQH.HOME[h.i]:OQH.BACK[h.i],hx=p[0],hy=G+p[1];let live=0;
+function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=OQH.HOME[h.i],hx=p[0],hy=G+p[1];let live=0;
  for(const q of ws)if(!q.done){live++;if(A.fz&&q.t>A.fz){if(f==='volley'){q.x=P.x;q.y=P.y-26}else oqhAim(h,q)}}
  if(!live){a.rec+=dt;if(a.rec>=A.rec){h.a=null;oqhRest(b,h);return}}
  h.k=5;
@@ -12227,33 +12224,39 @@ function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=h.m===1?OQH.HO
  else if(f==='sweep'){h.ty=G-30;if(live&&w.t>.25){h.tx=OQH.BX+20;h.jt=.45}else{h.tx=OQH.BX+20-OQH.SWP*(live?1-w.t/.25:1);h.k=40;h.jt=.2}}   /* it crosses the floor in the last quarter second */
  else if(f==='beam'){h.tx=OQH.BX+16;h.ty=a.by;h.jt=live?.3+.5*(1-w.t/w.m):.9}
  else{if(live){h.tx=hx+30;h.ty=Math.max(70,hy-70);h.jt=.2+.8*(1-w.t/w.m)}else{h.tx=hx;h.ty=hy+22;h.jt=.5}}}
-/* THE scheduler: whose turn, which attack, and the three rules of the header */
-function oqhNext(b){const st=b.st,ord=OQH.ORD[st.stg-1],n=ord.length;
- for(let j=0;j<n;j++){const h=st.hd[ord[(st.turn+j)%n]];if(!h.m||h.a||h.daze>0||h.wk>0)continue;
-  const pat=h.m===1?OQH.PAT[h.i]:OQH.WPAT[h.i];let k=pat[h.n%pat.length];
-  if(k==='hide'){if(b.t-st.hideT<OQH.HGAP){h.n++;k=pat[h.n%pat.length]}   /* too soon after the last one: its next attack instead */
-   else if(gs.oqW.some(w=>!w.done))return}   /* it waits until every other warning has gone off */
-  const A=OQH.A[k];
-  if(k!=='hide'&&b.t+A.t<st.land+OQH.LAND){st.cd=st.land+OQH.LAND-b.t-A.t;return}
-  oqhGo(b,h,k);h.n++;st.turn=(st.turn+j+1)%n;st.land=b.t+A.t+(A.n>1?A.gap*(A.n-1):0);
-  if(k==='hide'){st.hideT=st.land;st.cd=A.t+OQH.HAFT}else st.cd=OQH.GAP[st.stg-1]*(DIFF>=3?OQH.GODG:1)+(A.n>1?A.gap*(A.n-1):0);
-  return}}
+/* THE scheduler: the awake head's next attack, and the three rules of the header */
+function oqhNext(b){const st=b.st,h=st.hd.find(q=>q.m===1);if(!h||h.a||h.daze>0||h.wk>0)return;
+ const pat=OQH.PAT[h.i];let k=pat[h.n%pat.length];
+ if(k==='hide'){if(b.t-st.hideT<OQH.HGAP){h.n++;k=pat[h.n%pat.length]}   /* too soon after the last one: its next attack instead */
+  else if(gs.oqW.some(w=>!w.done))return}   /* it waits until every other warning has gone off */
+ const A=OQH.A[k];
+ if(k!=='hide'&&b.t+A.t<st.land+OQH.LAND){st.cd=st.land+OQH.LAND-b.t-A.t;return}
+ oqhGo(b,h,k);h.n++;st.land=b.t+A.t+(A.n>1?A.gap*(A.n-1):0);
+ if(k==='hide'){st.hideT=st.land;st.cd=A.t+OQH.HAFT}else st.cd=OQH.GAP[st.stg-1]*(DIFF>=3?OQH.GODG:1)+(A.n>1?A.gap*(A.n-1):0)}
+/* a head that has dropped off: it sinks to the sea floor in front of the chest, lies there OQH.LIE s and dissolves in bubbles over OQH.FADE s */
+function oqhFall(b,h,dt){if(h.gone||h.att)return;h.dt+=dt;const fy=G-30;
+ if(!h.ld){h.dv=Math.min(300,h.dv+520*dt);h.y+=h.dv*dt;h.x+=(Math.min(h.x,OQH.BX-40)-h.x)*Math.min(1,dt*6);h.ang+=(((PI-h.ang+PI*3)%TAU+TAU)%TAU-PI)*Math.min(1,dt*5);h.jaw+=(.25-h.jaw)*Math.min(1,dt*8);
+  if(h.y>=fy){h.y=fy;h.ang=PI;h.ld=h.dt;sfx('oqh_head_fall',{x:h.x});shake=Math.max(shake,7);spark(h.x,G-8,'#d8c890',8);ring(h.x,G-10,60,'#bfeaff')}
+  return}
+ const u=(h.dt-h.ld-OQH.LIE)/OQH.FADE;h.jaw+=(.08-h.jaw)*Math.min(1,dt*8);
+ if(u>0){h.al=Math.max(0,1-u);if(rnd()<dt*26)wtBubble(h.x+(rnd()-.5)*90,h.y-rnd()*30,1,10);if(u>=1)h.gone=1}}
 function oqhAi(b,dt){const st=b.st;
  if(!st.in){if(P.x<OQH.SEE)st.cd=Math.max(st.cd,3.2);else{st.in=1;say('The Hydra! Only its heads can be hurt, and only the one that is awake',3.6);sfx('oqh_rise')}}   /* it sleeps until the hero has come into its hall */
- for(const h of st.hd){if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;
+ for(const h of st.hd){if(h.m===2){oqhFall(b,h,dt);continue}if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;
   if(h.a)oqhAct(b,h,dt);else oqhRest(b,h);
   const e=Math.min(1,dt*h.k);h.x+=(h.tx-h.x)*e;h.y+=(h.ty-h.y)*e;h.jaw+=(h.jt-h.jaw)*Math.min(1,dt*12);
   const a=h.a,want=!h.m?2.3:a&&(a.f==='beam'||a.f==='sweep')?PI:a&&a.f==='bash'&&!a.ws[0].done?1.9:Math.atan2(P.y-26-h.y,P.x-h.x),da=((want-h.ang+PI*3)%TAU+TAU)%TAU-PI;h.ang+=da*Math.min(1,dt*7);
   if(!h.o.dead){h.o.oqx=h.x;h.o.oqy=h.y}}
  st.cd-=dt;if(st.cd<=0)oqhNext(b)}
-/* a head is beaten: its part of the trident, its own warnings are taken back, it stays as a wounded head, and the next one wakes */
+/* a head is beaten: its part of the trident, its own warnings are taken back, it drops off its neck (oqhFall), and the next one wakes. The last
+   head stays on its neck (att): the defeat scene lets it scream and drop, and without a scene the beast crumbles as it stands */
 function oqhDown(b,o){const st=b.st,h=st.hd[o.oqi];oqDrop(o.oqi,Math.min(o.x,OQH.XR-12),o.y);
  if(h.a){const l=h.a.ws;for(const w of l)if(!w.done){w.x=-1e5;w.on=null}gs.oqW=gs.oqW.filter(w=>l.indexOf(w)<0||w.done);h.a=null}
- h.m=2;h.daze=0;h.wk=OQH.REEL;h.n=0;sfx('oqh_head_down',{x:h.x});
- st.stg=Math.min(3,st.hd.filter(q=>q.m===2).length+1);st.turn=0;
+ h.m=2;h.daze=0;h.wk=0;h.n=0;h.dt=0;h.dv=0;h.ld=0;h.al=1;h.gone=0;h.att=b.tg.every(q=>q.dead)?1:0;sfx('oqh_head_down',{x:h.x});
+ st.stg=Math.min(3,st.hd.filter(q=>q.m===2).length+1);
  const nx=st.hd.find(q=>q.m===0&&!q.o.dead);if(!nx)return;
  nx.m=1;nx.o.inv=0;nx.wk=OQH.WAKE;st.cd=Math.max(st.cd,OQH.WAKE);sfx('oqh_wake',{x:nx.x});
- say(nx.i===1?'The second head wakes: the Spitter! The wounded one still bites':'The last head wakes: the Roarer! All three strike now',3.4)}
+ say(nx.i===1?'A head falls! The second one wakes: the Spitter':'Another head falls! The last one wakes: the Roarer',3.4)}
 /* marks on the health bar where a head ends */
 function oqhBar(b,x,y,w,h){let m=0,s=0;for(const o of b.tg)m+=o.mh;if(!m)return;g.fillStyle='#120a22';for(let i=2;i>0;i--){s+=b.tg[i].mh;g.fillRect(x+w*s/m-1,y-1,2,h+2)}}
 /* ----- drawing ----- */
@@ -12279,7 +12282,8 @@ function oqhBodyCv(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC.c;i
   /* the sabre spikes of the spine, behind the mass */
   g.strokeStyle=C.ol;g.lineWidth=3;for(const q of [[238,72,50],[280,88,48],[320,112,42],[356,140,36],[384,172,28]])spike(q[0],q[1],q[2],RED);
   /* the mass */
-  torso();g.fillStyle=lg(0,60,0,290,'#58aa56','#35824a','#1f5a44','#123a36');g.fill();g.lineWidth=4;g.stroke();
+  {const sh=()=>{g.beginPath();for(const n of OQH.NK){const x=n[0]-(OQH.W-540),y=320+n[1];g.moveTo(x+33,y);g.arc(x,y,33,0,TAU)}};   /* the mass and the shoulders the necks grow from are one shape: both outlines first, then both fills over their inner halves, so no ring shows on the body */
+   g.lineWidth=7;torso();g.stroke();sh();g.stroke();g.fillStyle=lg(0,60,0,290,'#58aa56','#35824a','#1f5a44','#123a36');sh();g.fill();torso();g.fill()}
   g.save();torso();g.clip();
   /* dark bands down from the spine, the shadow of the belly */
   g.fillStyle='rgba(6,26,32,.3)';for(const q of [[214,60,26,74],[262,72,26,80],[308,98,24,70],[350,128,22,60]]){g.beginPath();g.moveTo(q[0]-q[2],q[1]-10);g.lineTo(q[0]+q[2],q[1]+6);g.lineTo(q[0]+6,q[1]+q[3]);g.closePath();g.fill()}
@@ -12295,23 +12299,46 @@ function oqhBodyCv(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC.c;i
   g.strokeStyle=C.ol;g.lineWidth=3.5;hind(0,lg(0,160,0,320,'#4c9c52','#2f7a48','#1a5040'));
   g.strokeStyle='rgba(4,18,30,.3)';g.lineWidth=2;for(const q of [[336,196],[366,184],[378,222],[346,232],[322,238]]){g.beginPath();g.arc(q[0],q[1],8,.15*PI,.85*PI);g.stroke()}
   g.strokeStyle=C.ol;claws([266,286,306],BONE);
-  /* the shoulders the necks grow from */
-  g.lineWidth=4;for(let i=0;i<3;i++){const n=OQH.NK[i];g.fillStyle=C.dk[0];circ(n[0]-(OQH.W-540),320+n[1],33);g.fill();g.stroke()}
   /* the near foreleg, planted in front of the chest */
   g.lineWidth=3.5;fore(0,lg(0,236,0,320,'#44924e','#27694a','#17483c'));claws([20,42,64],BONE)});
  oqhBC={s:S,gc:groundCv,c:p[0]};return p[0]}
-/* a neck: from the shoulder to the back of the head, one curve, with the outline, a band of ribs and four fins; OQH.HS thicker than first drawn */
-function oqhNeck(h,dy){const n=OQH.NK[h.i],C=OQH.C,z=OQH.HS,bx=n[0],by=G+n[1]+dy,ex=h.x-Math.cos(h.ang)*20*z,ey=h.y+dy-Math.sin(h.ang)*20*z,d=Math.hypot(ex-bx,ey-by),
-  cx=(bx+ex)/2+14,cy=(by+ey)/2-(34+Math.max(0,170-d)*.55),wh=h.o.hf>0&&!h.o.dead;
- g.lineCap='round';g.beginPath();g.moveTo(bx,by);g.quadraticCurveTo(cx,cy,ex,ey);
- g.strokeStyle=C.ol;g.lineWidth=32*z;g.stroke();g.strokeStyle=wh?'#ffffff':h.m===2?C.wd:C.dk[h.i];g.lineWidth=32*z-7;g.stroke();
- g.strokeStyle=wh?'#ffffff':h.m===2?'#6b8572':C.sk[h.i];g.lineWidth=13*z;g.stroke();
- g.fillStyle=h.m===2?'#7a6a66':C.cr[h.i];g.strokeStyle=C.ol;g.lineWidth=3;
- for(let i=1;i<5;i++){const t=i/5,u=1-t,x=u*u*bx+2*u*t*cx+t*t*ex,y=u*u*by+2*u*t*cy+t*t*ey,tx=2*u*(cx-bx)+2*t*(ex-cx),ty=2*u*(cy-by)+2*t*(ey-cy),l=Math.hypot(tx,ty)||1,nx=ty/l,ny=-tx/l,s=nx*0+ny<0?1:-1,a=13*z,e=27*z,w=8*z;
-  g.beginPath();g.moveTo(x+nx*s*a-tx/l*w,y+ny*s*a-ty/l*w);g.lineTo(x+nx*s*e,y+ny*s*e);g.lineTo(x+nx*s*a+tx/l*w,y+ny*s*a+ty/l*w);g.closePath();g.fill();g.stroke()}}
+/* a neck: one curve from the shoulder to the back of the head, tapering toward the head, its back lighter than its underside as the skull is lighter
+   than the jaw. It has no round ends to show (the owner: "remove those rings and make the heads connect better"): at the body its colours and its
+   outline fade in over the shoulder, and at the head oqhNeck(h,dy,1), called after the head is drawn, lays the neck's last stretch over the back of
+   the head without an outline, as far as the neck comes in from behind it, so the two are one shape. Four fins along its back */
+function oqhNeck(h,dy,top){const n=OQH.NK[h.i],C=OQH.C,z=OQH.HS,bx=n[0],by=G+n[1]+dy,ex=h.x-Math.cos(h.ang)*20*z,ey=h.y+dy-Math.sin(h.ang)*20*z,d=Math.hypot(ex-bx,ey-by),
+  cx=(bx+ex)/2+14,cy=(by+ey)/2-(34+Math.max(0,170-d)*.55),wh=h.o.hf>0&&!h.o.dead,lt=wh?'#ffffff':C.sk[h.i],dk=wh?'#ffffff':C.dk[h.i],
+  sd=ex<bx?-1:1,N=18,i0=top?15:0,ins=top?1.8:0,U=[],D=[],M=[],
+  at=t=>{const u=1-t,tx=2*u*(cx-bx)+2*t*(ex-cx),ty=2*u*(cy-by)+2*t*(ey-cy),l=Math.hypot(tx,ty)||1;return{x:u*u*bx+2*u*t*cx+t*t*ex,y:u*u*by+2*u*t*cy+t*t*ey,tx:tx/l,ty:ty/l,nx:ty/l*sd,ny:-tx/l*sd,w:(23-6*t)*z}};
+ for(let i=0;i<=N;i++){const p=at(i/N),w=p.w-ins;U.push([p.x+p.nx*w,p.y+p.ny*w]);D.push([p.x-p.nx*w,p.y-p.ny*w]);M.push([p.x-p.nx*p.w*.1,p.y-p.ny*p.w*.1])}
+ const e=at(1),poly=(A,B)=>{g.beginPath();g.moveTo(A[i0][0],A[i0][1]);for(let i=i0+1;i<=N;i++)g.lineTo(A[i][0],A[i][1]);for(let i=N;i>=i0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath()};
+ if(top){if(e.tx*Math.cos(h.ang)+e.ty*Math.sin(h.ang)<.55)return;   /* only a neck that comes in from behind the head (all or nothing: half a patch would smear the skull's outline) */
+  g.fillStyle=dk;poly(M,D);g.fill();g.fillStyle=lt;poly(U,M);g.fill();return}
+ const a0=at(0),fx=a0.tx||a0.ty?a0.tx:-1,fa=c=>{const q=g.createLinearGradient(bx,by,bx+fx*14,by+a0.ty*14);q.addColorStop(0,hexA(c,0));q.addColorStop(1,c);return q},
+  aU=Math.atan2(e.ny,e.nx),cw=Math.cos(aU+PI/2-Math.atan2(e.ty,e.tx))>0;
+ g.lineCap='butt';g.lineJoin='round';
+ /* the whole neck in the dark of its underside, with a round end that the head covers; then its lighter back */
+ g.fillStyle=fa(dk);g.beginPath();g.moveTo(U[0][0],U[0][1]);for(let i=1;i<=N;i++)g.lineTo(U[i][0],U[i][1]);g.arc(e.x,e.y,e.w,aU,aU+(cw?PI:-PI),!cw);for(let i=N;i>=0;i--)g.lineTo(D[i][0],D[i][1]);g.closePath();g.fill();
+ g.fillStyle=fa(lt);poly(U,M);g.fill();
+ g.strokeStyle=fa(C.ol);g.lineWidth=3.5;for(const A of [U,D]){g.beginPath();g.moveTo(A[0][0],A[0][1]);for(let i=1;i<=N;i++)g.lineTo(A[i][0],A[i][1]);g.stroke()}
+ g.lineCap='round';g.fillStyle=C.cr[h.i];g.strokeStyle=C.ol;g.lineWidth=3;
+ for(let i=1;i<5;i++){const p=at(i/5),a=p.w-3*z,f=p.w+11*z,w=8*z;
+  g.beginPath();g.moveTo(p.x+p.nx*a-p.tx*w,p.y+p.ny*a-p.ty*w);g.lineTo(p.x+p.nx*f,p.y+p.ny*f);g.lineTo(p.x+p.nx*a+p.tx*w,p.y+p.ny*a+p.ty*w);g.closePath();g.fill();g.stroke()}}
+/* the stump a head leaves on the body when it drops off (the owner: "the heads drop off and only a small part of the neck remains"): the first of
+   its neck, torn off in a jagged edge seen from the side (no cut face and no blood), swaying a little, with one fin */
+function oqhStump(h,dy,t){const n=OQH.NK[h.i],C=OQH.C,z=OQH.HS,bx=n[0],by=G+n[1]+dy,a=-2.2+Math.sin(t*1.1+h.ph)*.07,ux=Math.cos(a),uy=Math.sin(a),nx=-uy,ny=ux,
+  L=38*z,w0=23*z,w1=20*z,ex=bx+ux*L,ey=by+uy*L,Z=[[-1,0],[-.72,5],[-.44,-3],[-.16,5],[.12,-3],[.4,5],[.68,-3],[1,1]].map(q=>[ex-nx*w1*q[0]+ux*q[1]*z,ey-ny*w1*q[0]+uy*q[1]*z]),
+  U0=[bx+nx*w0,by+ny*w0],D0=[bx-nx*w0,by-ny*w0],M0=[bx-nx*w0*.1,by-ny*w0*.1],
+  fa=c=>{const q=g.createLinearGradient(bx,by,bx+ux*14,by+uy*14);q.addColorStop(0,hexA(c,0));q.addColorStop(1,c);return q},
+  path=(k,end)=>{g.beginPath();g.moveTo(U0[0],U0[1]);for(let i=0;i<k;i++)g.lineTo(Z[i][0],Z[i][1]);g.lineTo(end[0],end[1])};
+ g.lineCap='round';g.lineJoin='round';
+ g.fillStyle=fa(C.dk[h.i]);path(8,D0);g.closePath();g.fill();g.fillStyle=fa(C.sk[h.i]);path(5,M0);g.closePath();g.fill();
+ g.strokeStyle=fa(C.ol);g.lineWidth=3.5;path(8,D0);g.stroke();
+ {const px=bx+ux*L*.5,py=by+uy*L*.5,w=(w0+w1)/2,f0=w-3*z,f1=w+11*z,s=8*z;g.fillStyle=C.cr[h.i];g.strokeStyle=C.ol;g.lineWidth=3;
+  g.beginPath();g.moveTo(px+nx*f0-ux*s,py+ny*f0-uy*s);g.lineTo(px+nx*f1,py+ny*f1);g.lineTo(px+nx*f0+ux*s,py+ny*f0+uy*s);g.closePath();g.fill();g.stroke()}}
 /* a head: snout along +x, turned to h.ang, mirrored when it looks left so that the eye stays on top. Bone horns swept back over the crest, a horn on
-   the nose, fangs (the front ones long), spikes under the chin, a narrow eye under a heavy brow. A wounded head has lost its horns' points */
-function oqhHead(h,dy){const o=h.o,C=OQH.C,wh=o.hf>0&&!o.dead,wd=h.m===2,sk=wh?'#ffffff':wd?C.wd:C.sk[h.i],dk=wh?'#ffffff':wd?'#3c5246':C.dk[h.i],s=(h.i===2?1.18:1)*OQH.HS,j=h.jaw*.8,
+   the nose, fangs (the front ones long), spikes under the chin, a narrow eye under a heavy brow. A head that has dropped off is grey and has lost its horns' points */
+function oqhHead(h,dy){const o=h.o,C=OQH.C,wh=o.hf>0&&!o.dead,wd=h.m===2&&!h.att,sk=wh?'#ffffff':wd?C.wd:C.sk[h.i],dk=wh?'#ffffff':wd?'#3c5246':C.dk[h.i],s=(h.i===2?1.18:1)*OQH.HS,j=h.jaw*.8,
   bone=wh?'#ffffff':wd?'#9a9484':'#e9e2c6';
  g.save();g.translate(h.x,h.y+dy);g.rotate(h.ang);g.scale(s,Math.cos(h.ang)<0?-s:s);g.lineJoin='round';g.lineCap='round';g.strokeStyle=C.ol;g.lineWidth=2.6;
  /* horns */
@@ -12331,7 +12358,7 @@ function oqhHead(h,dy){const o=h.o,C=OQH.C,wh=o.hf>0&&!o.dead,wd=h.m===2,sk=wh?'
  /* skull, with the horn of the nose */
  g.lineWidth=2.6;g.fillStyle=bone;g.beginPath();g.moveTo(25,-13);g.lineTo(37,-27);g.lineTo(38,-10);g.closePath();g.fill();g.stroke();
  g.fillStyle=sk;g.beginPath();g.moveTo(-30,6);g.quadraticCurveTo(-36,-24,-8,-25);g.quadraticCurveTo(14,-25,24,-14);g.lineTo(37,-11);g.quadraticCurveTo(43,-3,37,4);g.lineTo(-8,8);g.closePath();g.fill();g.stroke();
- g.fillStyle=dk;g.globalAlpha=.55;g.beginPath();g.moveTo(-29,4);g.quadraticCurveTo(-10,-2,37,2);g.lineTo(37,4);g.lineTo(-8,8);g.lineTo(-30,6);g.closePath();g.fill();g.globalAlpha=1;   /* the shade along the lip */
+ {const ga=g.globalAlpha;g.fillStyle=dk;g.globalAlpha=ga*.55;g.beginPath();g.moveTo(-29,4);g.quadraticCurveTo(-10,-2,37,2);g.lineTo(37,4);g.lineTo(-8,8);g.lineTo(-30,6);g.closePath();g.fill();g.globalAlpha=ga}   /* the shade along the lip */
  g.fillStyle='#f4f0dc';g.lineWidth=1.4;g.beginPath();for(const q of [[4,8],[12,9],[20,10],[28,10],[35,15]]){g.moveTo(q[0]-3.6,5-q[0]*.03);g.lineTo(q[0]+.8,5+q[1]);g.lineTo(q[0]+3.6,4-q[0]*.03)}g.fill();g.stroke();
  g.fillStyle=C.ol;circ(33,-6,1.8);g.fill();
  /* eye: shut when asleep, a scar when wounded, a narrow slit under a heavy brow when awake */
@@ -12355,11 +12382,12 @@ function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
  if(k==='bk'){
   if(b.oqhA!==undefined)g.globalAlpha=clamp(b.oqhA,0,1);
   if(cam+W>OQH.W-550)blit(oqhBodyCv(),OQH.W-540,G-320+dy);
-  for(let i=2;i>=0;i--){const h=hd[i];oqhNeck(h,dy);oqhHead(h,dy)}
+  for(let i=2;i>=0;i--){const h=hd[i];if(h.m===2&&!h.att){oqhStump(h,dy,b.t);continue}oqhNeck(h,dy);oqhHead(h,dy);oqhNeck(h,dy,1)}
+  for(const h of hd)if(h.m===2&&!h.att&&!h.gone){const ga=g.globalAlpha;g.globalAlpha=ga*h.al;oqhHead(h,dy);g.globalAlpha=ga}   /* the heads that have dropped off: sinking, or lying on the sea floor */
   return}
  /* in front: what the attacks throw, the stars of a dazed head, the sleepers' breath, and the parts of the trident */
  for(const h of hd){const a=h.a,C=OQH.C,z=OQH.HS,mx=h.x+Math.cos(h.ang)*30*z,my=h.y+Math.sin(h.ang)*30*z;
-  if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1;g.globalAlpha=.8*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.5;circ(h.x-(26+u*8)*z,h.y-(18+u*30)*z,(3+u*4)*z);g.stroke();g.globalAlpha=1}
+  if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1,x=h.x-(26+u*8)*z,y=h.y-(18+u*30)*z,r=(2.4+u*2.6)*z;g.globalAlpha=.85*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.8;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(x-r,y-r);g.lineTo(x+r,y-r);g.lineTo(x-r,y+r);g.lineTo(x+r,y+r);g.stroke();g.globalAlpha=1}   /* asleep: a Z */
   if(h.daze>0){g.fillStyle='#ffd24a';g.strokeStyle=C.ol;g.lineWidth=1.5;for(let i=0;i<3;i++){const q=b.t*5+i*2.09;circ(h.x+Math.cos(q)*22*z,h.y-(40-Math.sin(q)*6)*z,3.5*z);g.fill();g.stroke()}}
   if(!a)continue;const w=a.ws[0];
   if(a.f==='volley'){g.strokeStyle=C.ol;g.lineWidth=2.5;for(const q of a.ws)if(!q.done&&q.t<.3){const u=1-q.t/.3,x=mx+(q.x-mx)*u,y=my+(q.y-my)*u;halo(x,y,22,'#c8ff6a',.7);g.fillStyle='#c8ff6a';circ(x,y,8);g.fill();g.stroke();g.fillStyle='#ffffff';circ(x-2,y-2,3);g.fill()}}
@@ -12369,14 +12397,19 @@ function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
   else if(a.f==='hide'&&!w.done){const u=1-w.t/w.m,c=C.hd[h.i];halo(mx,my,20+50*u,c,.9);g.strokeStyle=c;g.lineWidth=3;for(let i=0;i<3;i++){const q=1-((b.t*.9+i/3)%1);g.globalAlpha=.7*(1-q);circ(mx,my,20+q*150);g.stroke()}g.globalAlpha=1}}
  for(const d of gs.oqDr||[]){g.save();g.translate(d.x,d.y+Math.sin(d.a*3)*3);g.rotate(-.5);oqhPart(d.p);g.restore()}}
 oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,xr:OQH.XR,lead:oqhLead,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
-/* the defeat scene (3.6 s; the frame makes it skippable and never plays it with scenes off): the three heads rear up and scream, fall to the sea
-   floor one after the other, then the whole beast sinks away in a cloud of bubbles. It only moves the heads and two drawing fields of b */
-oqScene('hydra',b=>{const hd=b.st.hd,p0=hd.map(h=>({x:h.x,y:h.y})),p1=[{},{},{}],fx=[1336,1418,1500],E=u=>u*u*(3-2*u),bt=[
-  [0,()=>{for(const h of hd){h.a=null;h.daze=0;h.m=2}sfx('oqh_death_roar');shake=Math.max(shake,16)}],
-  [0,.9,u=>{hd.forEach((h,i)=>{const r=E(Math.min(1,u*2.5));h.x=p0[i].x+(OQH.HOME[i][0]+30-p0[i].x)*r+Math.sin(u*22+i*2)*9;h.y=p0[i].y+(G-150-i*50-p0[i].y)*r+Math.sin(u*30+i)*6;h.ang=-2+Math.sin(u*18+i*1.7)*.3;h.jaw=1;p1[i].x=h.x;p1[i].y=h.y;p1[i].a=h.ang})}]];
- for(let i=0;i<3;i++){const t0=.9+i*.35;
-  bt.push([t0,t0+.5,u=>{const h=hd[i],q=p1[i];h.x=q.x+(fx[i]-q.x)*u;h.y=q.y+(G-30-q.y)*u*u;h.ang=q.a+(-PI-q.a)*u;h.jaw=1-.85*u}]);
-  bt.push([t0+.5,()=>{sfx('oqh_head_fall',{x:fx[i]});shake=Math.max(shake,9);spark(fx[i],G-8,'#d8c890',8);ring(fx[i],G-10,60,'#bfeaff')}])}
+/* the defeat scene (3.6 s; the frame makes it skippable and never plays it with scenes off): the heads still on their necks rear up and scream, then
+   drop to the sea floor one after the other (a head that dropped a moment ago finishes its fall); then the whole beast sinks away in a cloud of
+   bubbles. It only moves the heads and two drawing fields of b */
+oqScene('hydra',b=>{const hd=b.st.hd,E=u=>u*u*(3-2*u),fx=[1336,1418,1500],fy=G-30,up=hd.filter(h=>h.m!==2||!h.dt),air=hd.filter(h=>h.m===2&&h.dt>0&&!h.ld&&!h.gone),
+  p0=hd.map(h=>({x:h.x,y:h.y,a:h.ang})),p1=[{},{},{}],
+  land=(h,x)=>{h.ld=h.dt||.01;h.y=fy;h.ang=PI;sfx('oqh_head_fall',{x});shake=Math.max(shake,9);spark(x,G-8,'#d8c890',8);ring(x,G-10,60,'#bfeaff')},bt=[
+  [0,()=>{for(const h of up){h.a=null;h.daze=0;h.m=2;h.att=1;h.dt=0;h.dv=0;h.ld=0;h.gone=0;h.al=1}sfx('oqh_death_roar');shake=Math.max(shake,16)}],
+  [0,.9,u=>{for(const h of up){const i=h.i,r=E(Math.min(1,u*2.5));h.x=p0[i].x+(OQH.HOME[i][0]+30-p0[i].x)*r+Math.sin(u*22+i*2)*9;h.y=p0[i].y+(G-150-i*50-p0[i].y)*r+Math.sin(u*30+i)*6;h.ang=-2+Math.sin(u*18+i*1.7)*.3;h.jaw=1;p1[i].x=h.x;p1[i].y=h.y;p1[i].a=h.ang}
+   for(const h of air){const q=p0[h.i],v=Math.min(1,u/.5),x=Math.min(q.x,OQH.BX-40);h.x=q.x+(x-q.x)*v;h.y=q.y+(fy-q.y)*v*v;h.ang=q.a+(((PI-q.a+PI*3)%TAU+TAU)%TAU-PI)*v;if(v>=1&&!h.ld)land(h,h.x)}}]];
+ up.forEach((h,k)=>{const i=h.i,t0=.9+k*.35;
+  bt.push([t0,()=>{h.att=0}]);
+  bt.push([t0,t0+.5,u=>{const q=p1[i];h.x=q.x+(fx[i]-q.x)*u;h.y=q.y+(fy-q.y)*u*u;h.ang=q.a+(-PI-q.a)*u;h.jaw=1-.85*u}]);
+  bt.push([t0+.5,()=>land(h,fx[i])])});
  bt.sort((m,n)=>m[0]-n[0]);
  bt.push([2.3,()=>sfx('oqh_sink')]);
  bt.push([2.3,3.5,u=>{b.oqhSink=80*u*u;b.oqhA=1-u;if(rnd()<.5)wtBubble(OQH.BX+20+rnd()*440,G-20-rnd()*220,2,30)}]);

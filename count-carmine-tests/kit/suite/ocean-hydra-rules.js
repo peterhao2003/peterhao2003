@@ -52,12 +52,12 @@ try{
    if(L.some(v=>v!==q&&v.t>q.t-q.m+.02&&v.t<q.t+OQH.HAFT+.9))bad+=' something went off around the hide attack of '+q.t.toFixed(1)}
   const nh=L.filter(q=>q.hide).length;
   out.data[DIFN[d]+' stage '+sg]={n:L.length,hides:nh,minGap:+minGap.toFixed(2),minBlue:+minBlue.toFixed(2),minHide:+minHide.toFixed(1),heads:[...hs].join('')};
-  rec(DIFN[d]+', stage '+sg+': '+sg+' head(s) attack; two attacks never go off within '+OQH.LAND+' s unless both are blue (then '+OQH.A.volley.gap+' s); hide attacks alone and at least '+OQH.HGAP+' s apart',
-   hs.size===sg&&L.length>20&&nh>=3&&minGap>=OQH.LAND-.02&&minBlue>=OQH.A.volley.gap-.02&&minHide>=OQH.HGAP&&!bad&&L.every(q=>!q.hide||q.m>=OQ_HMIN),{bad,minGap,minBlue,minHide,nh,hs:[...hs],n:L.length})}
+  rec(DIFN[d]+', stage '+sg+': only the awake head attacks (the heads beaten before have dropped off); two attacks never go off within '+OQH.LAND+' s unless both are blue (then '+OQH.A.volley.gap+' s); hide attacks alone and at least '+OQH.HGAP+' s apart',
+   hs.size===1&&hs.has(sg-1)&&L.length>20&&nh>=3&&minGap>=OQH.LAND-.02&&minBlue>=OQH.A.volley.gap-.02&&minHide>=OQH.HGAP&&!bad&&L.every(q=>!q.hide||q.m>=OQ_HMIN),{bad,minGap,minBlue,minHide,nh,hs:[...hs],n:L.length})}
  /* damage caps on the mid-journey hero: each attack taken in full */
  {const caps={};
-  for(const k of Object.keys(OQH.A)){b=mid(2,0);st=b.st;st.cd=1e9;if(k==='wbite'||k==='bolt'){kill(b.tg[0]);st.cd=1e9}
-   const h=k==='wbite'?st.hd[0]:k==='bolt'?(kill(b.tg[1]),st.cd=1e9,st.hd[1]):st.hd[0];
+  for(const k of Object.keys(OQH.A)){b=mid(2,0);st=b.st;st.cd=1e9;
+   const h=st.hd[0];
    P.x=1320;P.y=G;P.hurt=0;P.hp=P.mh;oqhGo(b,h,k);let lo=0;run(OQH.A[k].t+2.4,()=>{P.x=1320;P.y=G;P.vy=0;if(P.hp<P.mh){lo=Math.max(lo,(P.mh-P.hp)/P.mh);P.hp=P.mh;P.hurt=0}});caps[k]=+lo.toFixed(3)}
   out.data.caps=caps;
   rec('each attack takes exactly its share of max health; ordinary at most 30%, the hide attack at most 45%',Object.keys(OQH.A).every(k=>near(caps[k],OQH.A[k].pc,.004)&&caps[k]<=(k==='hide'?.45:.3)),caps)}
