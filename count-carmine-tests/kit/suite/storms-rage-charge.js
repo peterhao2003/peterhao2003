@@ -16,9 +16,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const ALL={1:1,2:1,3:1,4:1,5:1,6:1,7:1};
  localStorage.clear();readSave(1);cleanSave();SAVE.wf=Object.assign({},ALL);SAVE.wl=[7,0];SAVE.she='';save();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;
- /* island 5: a storm island (weather lightning) or a calm meadow; no foes, chest or event; its goal check off */
+ /* island 5: a storm island (weather lightning) or a calm meadow, flat (no ledges); no foes, chest or event; its goal check off */
  const isle=th=>{th=th||'storm';goalStep=()=>{};keys();setupStage(5,{s:5,kind:'normal',goal:'clear',th,name:'Test',haz:th==='storm'?'lightning':'',chest:false,forge:false});
-  cut=null;SCN=null;gs.ev=null;enemies=[];zones=[];eshots=[];chests=[];bolts=[];pops=[];hz.t=1e9;fade=0};
+  cut=null;SCN=null;gs.ev=null;enemies=[];zones=[];eshots=[];chests=[];bolts=[];pops=[];PL=[];hz.t=1e9;fade=0};   /* PL: no ledges (a random one under the hero caught the Air Smash once) */
  /* the hero holding weapon w (the other carried), in the middle at full health, nothing pressed */
  const hero=(w,o)=>{keys();SAVE.wl=w===7?[7,0]:[w,7];P.w=w;stats();P.hp=P.mh=5000;P.st=P.ms;P.x=WW/2;P.y=G;P.on=true;P.vy=0;P.vx=0;P.f=1;P.act='';P.sk0='';P.blk=0;P.dash=0;P.hurt=0;P.stun=0;
   P.e=0;P.did=0;P.dzk='';P.dg=2;P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);P.acd=0;P.srX=null;P.srW=0;P.srQ=0;P.srGs=gs;P.srBk=0;P.srLit=0;P.srChg=0;P.srTp=null;P.dcd=0;P.crit=0;P.lust=0;P.cbn=0;
