@@ -5,11 +5,14 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  let ts=1e6;const play=sec=>{for(let t=0;t<sec;t+=1/60){ts+=1000/60;frame(ts)}};
  const isle=(s,t,goal)=>{setupStage(s,{s,kind:'normal',goal:goal||'clear',th:t||'dusk',name:'Violet Reach',haz:'',chest:false,forge:false});cut=null;gs.ev=null;enemies=[];fade=0;P.x=300;P.y=G;P.on=true};
  const px=(x,y)=>{const d=g.getImageData(Math.round(x*S),Math.round(y*S),1,1).data;return d[0]+d[1]+d[2]};
+ /* the mean of a 7 x 7 block of screen pixels: for the ledge, whose texture has grains a pixel wide */
+ const pxm=(x,y)=>{const d=g.getImageData(Math.round(x*S)-3,Math.round(y*S)-3,7,7).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/49)};
  /* what the screen shows: sky, far hills, ground, the middle of the first ledge in view */
- const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:px(400,G+40),ledge:p?px(p.x+p.w/2-cam,p.y+16):99}};
+ const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:px(400,G+40),ledge:p?pxm(p.x+p.w/2-cam,p.y+16):99}};
  const lit=o=>o.sky>30&&o.hill>30&&o.ground>30&&o.ledge>30;
- /* the same picture: sky, hills and ground to the value; the ledge within a margin, because a ledge bobs by parts of a pixel and the one
-    pixel looked at then falls on a neighbouring grain of its texture (that made this check fail in about one run of six) */
+ /* the same picture: sky, hills and ground to the value; the ledge within a margin, because a ledge bobs by parts of a pixel. One pixel of
+    it fell on a neighbouring grain of its texture now and then (the check failed in about one run of six, and once more by 70 against 60 in a
+    full suite run on 2026-12-22), so the ledge is read as the mean of a block of pixels (pxm) */
  const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&a.ground===b.ground&&Math.abs(a.ledge-b.ledge)<=60;
  const layers=()=>[groundCv,decorCv,grassCv,BGC&&BGC.far.cv,BGC&&BGC.h0&&BGC.h0.cv,BGC&&BGC.h1&&BGC.h1.cv,BGC&&BGC.cloud].concat(PL.map(p=>p.cv),PL.map(p=>p.gv)).filter(c=>c);
  const heals=()=>typeof kbHeals==='number'?kbHeals:0;

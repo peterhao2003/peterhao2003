@@ -29,8 +29,9 @@ go(0);throwQ();P.blk=1;rec('no throw arm while blocking',!hnQarm());P.blk=0;P.ac
 go(0);throwQ();startCut('leave');rec('no throw arm frozen into the walk to the next island',!hnQarm()&&hnQlean()===0);cut=null;
 /* the trident and the vampire's orbs keep their own Q */
 go(6);P.hnQt=9;D.q=.1;run(.03);rec('the trident Q is not a knife throw',!hnQarm());
-/* an unknown sound name is silent and harmless */
-let thr=0;try{sfx('hn_chest_kneel');sfx('hn_no_such_sound',{x:5})}catch(e){thr=1}rec('new sound names are silent and harmless',!thr&&!SFX.hn_chest_kneel);
+/* an unknown sound name is silent and harmless. Until 2026-12-22 hn_chest_kneel was such a name (this check wanted it without a recipe);
+   it has its sound now, so the unknown name is one that nobody asks for */
+let thr=0;try{sfx('hn_chest_kneel');sfx('hn_no_such_sound',{x:5})}catch(e){thr=1}rec('an unknown sound name is silent and harmless, and the chest scene\'s kneel has its sound',!thr&&!SFX.hn_no_such_sound&&!!SFX.hn_chest_kneel&&Array.isArray(SFX.hn_chest_kneel.L));
 /* frames draw through every state */
 go(0);throwQ();for(let i=0;i<30;i++){step(1/120);T+=1/120;draw()}rec('frames draw during a knife throw',true);
 }catch(e){rec('threw',false,String(e.stack||e))}finish()})();
