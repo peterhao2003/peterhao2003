@@ -56,8 +56,8 @@ try{
  {const b=ocean(3,2,()=>{SAVE.wf[6]=1},1);const sp0=SAVE.sp;for(const o of b.tg)kill(o);b.st.cd=1e9;window.__noCamp=0;
   /* with scenes on the last head: redo */
  }
- {const b=ocean(3,2,()=>{SAVE.wf[6]=1},1);kill(b.tg[0]);kill(b.tg[1]);run(.2);window.__noCamp=0;const sp0=P.sp;kill(b.tg[2]);run(8,()=>!SCN);step(DT);step(DT);const on=!!SCN;
-  rec('an owner of the trident sees the same scene and has the skill points the frame gives',on&&cleared&&SAVE.wf[6]===1&&P.sp>=sp0+OQ_SPOWN,{on,sp0,sp:P.sp});
+ {const b=ocean(3,2,()=>{SAVE.wf[6]=1;SAVE.oq=4},1);kill(b.tg[0]);kill(b.tg[1]);run(.2);window.__noCamp=0;const sp0=P.sp;kill(b.tg[2]);run(8,()=>!SCN);step(DT);step(DT);const on=!!SCN;
+  rec('a player who has won the trident before sees the same scene and has the skill points the frame gives',on&&cleared&&SAVE.wf[6]===1&&P.sp>=sp0+OQ_SPOWN,{on,sp0,sp:P.sp});
   run(1);D.enter=.15;run(.2);keys();rec('Enter skips the joining scene',!SCN&&!PZ&&cleared&&!scErr,{scn:!!SCN,scErr});window.__noCamp=1}
  {const b=ocean(3,2,null,1);kill(b.tg[0]);kill(b.tg[1]);run(.2);window.__noCamp=0;kill(b.tg[2]);run(.6);D.enter=.15;run(.2);keys();run(.3);
   rec('a skipped defeat scene is not followed by the joining scene',!SCN&&cleared&&SAVE.wf[6]===1,{scn:!!SCN});window.__noCamp=1}
@@ -78,7 +78,10 @@ try{
  /* ---- 8. the forge (quest live) ---- */
  {ocean(1,2,()=>{SAVE.mat.iron=99;SAVE.mat.wood=99},1);
   rec('quest live, no trident: it cannot be forged; the other weapons can',oqvWon(6)&&canForge(6)===false&&canForge(1)===true,{c6:canForge(6),c1:canForge(1)});
-  SAVE.wf[6]=1;rec('quest live, owner: nothing changes for the owner (forged, carried, not "won")',!oqvWon(6)&&forged(6)&&canForge(6)===false);
+  /* since 2026-12-22 (the owner: "lock the trident for everyone unless they finished the trident quest even if they have it inside their invatory"):
+     a forged trident is locked until the Hydra is beaten once; before, nothing changed for an owner. trident-lock.js has the rest */
+  {const q0=SAVE.oq;SAVE.wf[6]=1;SAVE.oq=0;rec('quest live, an owner who has not won the quest: the trident is locked (not forged, not forgeable, to be won)',oqvWon(6)&&!forged(6)&&canForge(6)===false);
+   SAVE.oq=4;rec('quest live, an owner who has beaten the Hydra: forged, carried, not "won"',!oqvWon(6)&&forged(6)&&canForge(6)===false);SAVE.oq=q0}
   SAVE.wf[6]=0;window.__oqOn=0;rec('quest off again: canForge(6) is true',!oqLive()&&canForge(6)===true);window.__oqOn=1}
  out.data.oqErr=oqErr||undefined;out.data.scErr=scErr||undefined;rec('no error inside an oq hook or a scene',!oqErr&&!scErr,oqErr+scErr);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
