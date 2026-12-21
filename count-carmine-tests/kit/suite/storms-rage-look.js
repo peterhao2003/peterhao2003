@@ -33,7 +33,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('the seams between its blade\'s panels hold blue light in the plain axe, and shine brighter with each stage (1, 3, 5)',SM[0].bl>=40&&SM[1].lu>SM[0].lu&&SM[2].lu>SM[1].lu&&SM[3].lu>SM[2].lu&&SM[3].lu>=SM[0].lu+30,{SM});
 
  /* B. the hold, in the game */
- setupStage(5);cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];fade=0;flash=0;shake=0;
+ setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0;flash=0;shake=0;   /* one flat island, the same every run: setupStage(5) alone picks an island at random (water, wind or a storm on it changes the moves) */
  const pose=o=>{keys();P.x=400;P.y=G;P.on=true;P.vy=0;P.mv=false;P.act='';P.sk0='';P.hurt=0;P.blk=0;P.f=1;P.wt=0;P.wsw=0;P.e=0;P.dash=0;Object.assign(P,o||{});T=1.234;draw();return P.srHd};
  const reach=h=>!!h&&Math.hypot(h.f[0]-h.sf[0],h.f[1]-h.sf[1])<=16.6&&Math.hypot(h.b[0]-h.sb[0],h.b[1]-h.sb[1])<=16.6&&h.b[1]<h.f[1]-6&&h.u===1;
  P.w=7;stats();const R={stand:pose(),step1:pose({mv:true,wt:PI/2}),step2:pose({mv:true,wt:3*PI/2}),up:pose({on:false,y:G-60,vy:-420}),down:pose({on:false,y:G-60,vy:420})};

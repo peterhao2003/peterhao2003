@@ -50,7 +50,9 @@ try{
    rec(t+': a snow cap over every ledge top',B.every(b=>b.white>.85),B);
    rec(t+': icicles hang under every ledge\'s lip',sig.every(n=>n>=3),sig)}
   else{
-   rec(t+': no grass carpet: the weather\'s moss covers part of each top, the bare stone shows between',B.every(b=>b.moss<.92)&&B.some(b=>b.moss>.1),B);
+   /* the island's six tops together: the moss falls at random, and one top alone is nearly full by chance now and then (the old grass cap covered them all) */
+   const mm=B.reduce((a,b)=>a+b.moss,0)/B.length;
+   rec(t+': no grass carpet: the weather\'s moss covers part of the tops, the bare stone shows between',mm<.85&&B.some(b=>b.moss>.1),{B,mean:+mm.toFixed(3)});
    if(k==='leaf')rec(t+': fallen leaves on the ledges',sig.reduce((a,b)=>a+b,0)>=12,sig);
    if(k==='glow')rec(t+': glowing mushrooms on the ledges',sig.reduce((a,b)=>a+b,0)>=6,sig)}
   rec(t+': the island\'s weather picks the ledges\' look ('+k+')',k===({snow:'snow',rain:'wet',leaves:'leaf',fireflies:'glow',pollen:'moss'})[th.amb],{k,amb:th.amb})}
@@ -84,9 +86,10 @@ try{
  rec('a gust bends the tufts and blows bits off the tops (around the ledges only)',dg.inn>=60&&dg.outn===0,dg);
  rec('a wet frame drawn twice is the same picture (the drops follow the moment)',same2);
 
- /* 5. the summit */
+ /* 5. the summit (its pictures taken with the drifting particles cleared: initAmb places them at random, and a pollen mote or a snowflake
+    over the pennant's pixel once turned its red light) */
  const sum=()=>PL[PL.length-1];
- const atTop=()=>{DT=0;fade=0;flash=0;shake=0;hurtV=0;const t=gs.top;P.x=t.x1-30;P.y=t.y;P.on=true;P.vy=0;cam=0;camY=Math.min(0,P.y-270);qfBanClr();draw();return gl.getImageData(0,0,cv.width,cv.height).data};
+ const atTop=()=>{DT=0;fade=0;flash=0;shake=0;hurtV=0;amb.length=0;const t=gs.top;P.x=t.x1-30;P.y=t.y;P.on=true;P.vy=0;cam=0;camY=Math.min(0,P.y-270);qfBanClr();draw();return gl.getImageData(0,0,cv.width,cv.height).data};
  const at=(F,x,y)=>{const i=(Math.round((y-camY)*k2)*cv.width+Math.round((x-cam)*k2))*4;return[F[i],F[i+1],F[i+2]]};
  for(const t of ['meadow','snow','storm','night']){isle(t);CUR.haz='';const p=sum(),top=p.y,keep=p.cv,F1=atTop();p.cv=mkCv(1,1)[0];const F2=atTop();p.cv=keep;atTop();
   let under=0,tot=0;for(let x=gs.top.x-100;x<=gs.top.x+100;x+=5)for(let y=top+20;y<=top+60;y+=4){tot++;if(dist(at(F1,x,y),at(F2,x,y))>6)under++}
