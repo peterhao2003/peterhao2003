@@ -23,7 +23,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let rows=null,ii=0,hook=null,pd=null,cur='';
  /* a row per frame; dr: the hero was drawn in it (psm hands out a new array each time it runs: not while the hero blinks after a hit or a slam) */
  const run=sec=>{for(let n=0;n<Math.round(sec*HZ);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an,dr=!!L&&L.d!==pd;pd=L?L.d:null;
-   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128, Storm's Rage thrown 256 */
+   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',e:P.e,sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128, Storm's Rage thrown 256 */
     fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0)|(P.srX||P.srW>0?256:0),
     lgv:P.lg?P.lg.m:'',du:fx.reduce((a,f)=>a+(f.lgd?1:0),0),ct:cut?1:0});   /* lgv: the ledge move running (LGA), du: its dust in the air, ct: a walk holds the game */if(hook)hook(ii,rows);ii++}};
  const walk=(on,h)=>{HZ=120;PSM=on;start();rows=[];ii=0;pd=null;hook=h||null;
@@ -61,7 +61,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   full();act('w',.1,'j');run(.15);act('w',.08,'flip');run(1);   /* a double jump: the somersault */
   full();act('c',.05,'c1');run(.5);cur='';press('d');run(.2);full();act('c',.05,'c2');run(.4);rel('d');run(.4);   /* dashes */
   for(const k in K)K[k]=0;PSM=1;return rows};
- const MOV={},WN=['sword','spear','axe','bow','daggers','rapier','trident','storm'],seen=new Set(),seenOff=new Set(),W={};let pathBad=null,actBad=null,pzBad=null,afterBad=null,stride=0,nAct=0,nPz=0,nAfter=0;
+ const MOV={},WN=['sword','spear','axe','bow','daggers','rapier','trident','storm'],seen=new Set(),seenOff=new Set(),W={};let pathBad=null,actBad=null,pzBad=null,afterBad=null,stride=0,nAct=0,nPz=0,nAfter=0,nUp=0,nBlow=0;
  const BW=PSMT+1.5/60;   /* a blend lasts PSMT on its clock (PSC, which stands still in a hit-stop), plus the frame it starts on */
  for(let w=0;w<8;w++){const a=walkW(0,w),b=walkW(1,w),d={onLg:0,offLg:0,onAn:0,offAn:0,at:''};
   a.forEach(r=>seenOff.add(r.lm));b.forEach(r=>seen.add(r.lm));
@@ -70,7 +70,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    if(!pathBad&&(!o||o.x!==n.x||o.y!==n.y||o.dr!==n.dr||(n.dr&&(o.am!==n.am||(n.lm!=='dh'&&o.lm!==n.lm)))))pathBad={w:WN[w],i,off:o,on:n};
    if(!n.dr||!o.dr)continue;   /* the hero is not drawn in this frame: nothing to compare */
    const p=pv,q=qv;pv=n;qv=o;
-   if(o.am==='a'||o.am==='pz'){nAct++;if(!actBad&&Math.abs(o.an-n.an)>1e-9)actBad={w:WN[w],i,off:o,on:n}}
+   /* Storm's Rage's own swings (2026-12-21) are raised from wherever it is held, a blend on its way included: free until the blow begins (.06 s
+       before a light attack lands, .15 or more before a heavy one), exact from there on */
+    const raise=w===7&&n.act&&n.act===o.act&&n.e<WP[7][n.act].h-(n.act==='L'?.06:.15);if(raise)nUp++;
+    if((o.am==='a'||o.am==='pz')&&!raise){nAct++;if(w===7&&n.act)nBlow++;if(!actBad&&Math.abs(o.an-n.an)>1e-9)actBad={w:WN[w],i,off:o,on:n}}
    if(o.lm==='pz'){nPz++;if(!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'in',off:o,on:n}}
    if(p&&p.lm==='pz'&&n.lm!=='pz'&&n.lm!=='dh'&&!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'out',off:o,on:n};
    if(p&&p.am==='pz'&&n.am!=='pz'&&!pzBad&&Math.abs(o.an-n.an)>1e-9)pzBad={w:WN[w],i,what:'weapon out',off:o,on:n};
@@ -91,7 +94,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  const need=['idle','run','air','fl','cr','st','as','sm','pl','sk','dh','pz'];
  rec('the weapon walks visit every state of the legs: standing, running, jump, somersault, landing, stance, air swing, Air Smash, downslam, Sky Shot, dash, a pose made by hand',need.every(m=>seen.has(m))&&!seenOff.has('dh'),{seen:[...seen],missing:need.filter(m=>!seen.has(m)),offDh:seenOff.has('dh')});
  rec('with every weapon the hero goes the same way with and without: only the drawing changes',!pathBad,pathBad);
- rec('every weapon: in every attack, skill, throw and block the weapon is exactly where the move puts it, from its first frame (no blend into a move)',!actBad&&nAct>200,actBad||{nAct});
+ rec('every weapon: in every attack, skill, throw and block the weapon is exactly where the move puts it, from its first frame (no blend into a move; Storm\'s Rage from the start of its blow)',!actBad&&nAct>200&&nBlow>20&&nUp<nBlow*3,actBad||{nAct,nUp,nBlow});
  rec('a pose made by hand (throws, downslams, the forge, climbing, scenes) is drawn exactly as before, going in and coming out',!pzBad&&nPz>0,pzBad||{nPz});
  rec('every weapon: 0.1 s after each change of state the legs and the weapon are exactly as before',!afterBad&&nAfter>2000,afterBad||{nAfter});
  /* a blend (smoothstep over PSMT) moves at most 1.5 x the distance / PSMT: 1.5 rad back from an Air Smash is 25 a second at its fastest,
