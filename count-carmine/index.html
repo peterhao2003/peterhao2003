@@ -1684,6 +1684,9 @@ const srNear=(q,x,y)=>!(q.t==='wraith'&&q.phz)&&Math.abs(q.x-x)<26+10*((q.sc||1)
 const srComing=()=>!!P.srX&&(P.srX.s==='back'||P.srX.s==='pull');   /* called back already: a second Q does nothing */
 const srQok=()=>P.srX?!srComing():!(P.srQ>0)&&!(P.srW>0);
 function srHome(){if(P){P.srX=null;P.srW=0}}
+/* every tick of a scene, a walk or the forge (step): back in hand, and a punch or a bare-handed Air Smash under way ends, so it cannot go on, or
+   turn into a swing of the axe, once the game runs again */
+function srScene(){srHome();if(P.w===7&&P.fst){P.fst=false;P.act='';if(P.sk0==='plunge')heldEnd()}}
 function srSync(){if(P.srGs!==gs){P.srGs=gs;srHome()}}   /* a new island: back in hand. First of all, before a Q press too (as trSync), or the first tick's throw would be lost */
 function srHd(x,h){if((x.h|0)===h)return;const k=h?SRT.hl:-SRT.hl;x.x+=Math.cos(x.a)*k;x.y+=Math.sin(x.a)*k;x.h=h}
 function srQkey(){srSync();const x=P.srX;
@@ -1878,8 +1881,9 @@ const dgF=()=>P.w===4&&P.dg<=0;
 /* bare fists: those, or Storm's Rage while the axe is away (never with a shield: the owner wants none with it) */
 const fists=()=>dgF()||P.w===7&&srOut();
 /* the weapon whose moves the hands make: Storm's Rage with the axe away punches as the daggers do with none in hand (weapon 4). A swing
-   or an Air Smash keeps what it began with (P.fst), so one under way when the axe is caught ends as a punch */
-const mvW=()=>P.w===7&&(P.act||P.sk0==='plunge'?!!P.fst:srOut())?4:P.w;
+   or an Air Smash keeps what it began with (P.fst), so one under way when the axe is caught ends as a punch. Not in a scene (SCN): there the axe
+   is back in hand (srHome), and a finisher won with a punch showed the hero empty-handed (the owner found it, 2026-12-21; srScene) */
+const mvW=()=>P.w===7&&(!SCN&&(P.act||P.sk0==='plunge')?!!P.fst:srOut())?4:P.w;
 const shK=()=>(P.w<2||P.w===6||dgF())&&SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'';
 /* Storm's Rage's guard (step 4b). The owner: no shield, and the block makes a lightning shield in front only (since 2026-12-21 the front half of
    a bubble of lightning, the owner: "the axe block should be half" of a glowing sphere of lightning round a figure, "yes only from front"). It guards the front
@@ -14987,7 +14991,7 @@ function draw(){sgCur();
 /* ================= simulation step and loop ================= */
 function step(dt){
  ST.time+=dt;SS.time+=dt;
- if((SCN||cut||FG)&&P){P.shSp=0;P.srBk=0;P.srLit=0;P.lg=null;srHome()}   /* the Throwing Shield's spikes go in, Storm's Rage comes back to the hand, and a ledge move (LGA) ends, while a scene, a walk or the forge holds the game still: upP, which moves them, does not run then */
+ if((SCN||cut||FG)&&P){P.shSp=0;P.srBk=0;P.srLit=0;P.lg=null;srScene()}   /* the Throwing Shield's spikes go in, Storm's Rage comes back to the hand (and a punch ends), and a ledge move (LGA) ends, while a scene, a walk or the forge holds the game still: upP, which moves them, does not run then */
  if(SCN){scStep(dt);return}   /* a scripted scene holds the game still (scenes) */
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}

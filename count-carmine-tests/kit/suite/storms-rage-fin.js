@@ -9,7 +9,9 @@
    owner: "chop off his head", no blood): his own scene plays to its end, the blade's middle passes through his neck at the blow, no blood drops but
    bats, and at rest his body lies on its back with nothing standing up out of it (his rapier gone from his hand) and his head apart from it, away
    from the hero; the picture of him without his blade has none of it. The crumble itself is mini-remains.js's and count-remains.js's (weapon 7 is
-   in their lists; count-remains also plays him near and pinned to either wall, and skipped). */
+   in their lists; count-remains also plays him near and pinned to either wall, and skipped). And killed with the fists while the axe is away (the owner,
+   2026-12-21: "a bug where the storm's rage disapears if you kill a mini boss or boss with your fists"): the finisher is the axe's and shows it
+   in the hand on every frame, and no punch goes on after it; and the scene where a boss beats a hero who was punching shows it as if it had never been away. */
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/120,BL=46;   /* BL: the grip to the blade's middle */
@@ -122,6 +124,29 @@ try{
  own('8 nob',()=>{const c={cnt:1,o:B},strip=p=>{const k=p.cv.width/p.w,d=p.cv.getContext('2d').getImageData(Math.round((19-p.ox)*k),Math.round((-24-p.oy)*k),Math.round(44*k),Math.round(12*k)).data;
    let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>48)n++;return n},na=strip(faCnt(c,'scx',0)),nb=strip(faCnt(c,'scx',1));
   rec('8. his picture without his blade (faCnt nob, also the axe finisher\'s once his rapier flies) has none of it, where the picture with it has it',na>100&&nb===0,{na,nb})});
+ /* 13: the killing blow with the fists, by the real keys, the axe lying on the floor or stuck in the foe itself; drawn at 60 frames a second, which
+    weapons the hero's own drawing (drawP; not the weapon bar's icons) gives weapon2 is noted on every frame of the scene. 14: the hero beaten in
+    mid-punch (scExe) holds the axe as long as one beaten with it in hand */
+ let wd=[],inP=0;const WPN=weapon2,DRP=drawP;weapon2=function(){if(inP)wd.push(arguments[3]);return WPN.apply(this,arguments)};
+ drawP=function(){inP++;try{return DRP.apply(this,arguments)}finally{inP--}};
+ let ts=performance.now();const fr=()=>{ts+=1000/60;last=ts-1000/60;wd=[];frame(ts);return wd};
+ const lay=(x,o)=>{P.srX={s:o?'stuck':'floor',h:1,x,y:G,a:1.05,sd:1,vx:0,vy:0,on:!o,t:0,dd:0,hit:o?[o]:[],o:o||null,f0:o?o.f||1:1,dx:0,dy:0,el:0}};
+ const watch=()=>{let sc=0,no=0,t=0,after=0,punch=0,k=null;while(t++<700){const w=fr();if(SCN){sc++;if(k===null)k=window.__finK;if(!w.includes(7))no++}else if(sc){if(P.act)punch++;if(++after>=30)break}else if(t>60)break}
+  return {frames:sc,without:no,fin:k,punch,srX:!!P.srX,mv:mvW()}};
+ const bare=(n,o,key,air,stuck)=>own('13 '+n,()=>{keys();hst=0;   /* the steps above run without frames, so the Count's blows would still hold the game */
+  P.hp=P.mh=9999;lay(P.x-100,stuck?o:null);if(air){P.y=G-70;P.vy=0;P.on=false}window.__finK=null;window.__noCamp=0;o.hp=1;D[key]=.15;
+  const fs0=fists(),r=watch();window.__noCamp=1;out.data[n]=r;
+  rec('13. '+n+': the axe finisher, the axe in the hand on every frame of it, and no punch goes on after it',fs0&&r.frames>90&&r.fin==='7'&&r.without===0&&r.punch===0&&!r.srX&&r.mv===7,Object.assign({fs0},r))});
+ for(const [n,key,air,stuck] of [['a warlord killed with a jab','e',0,0],['a warlord killed with a straight','r',0,0],['a warlord killed by a bare-handed Air Smash','r',1,0],['a champion killed with a jab, the axe stuck in it','e',0,1]])
+  bare(n,setup(n.includes('champion')?'champion':'warlord',500,466),key,air,stuck);
+ {localStorage.clear();readSave(1);cleanSave();for(const q of [0,1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[7,0];SAVE.she='';readRun(1);save();startPlay();cut=null;keys();DIFF=0;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
+  P.w=7;stats();P.srX=null;P.srGs=gs;P.x=470;P.y=G;P.on=true;P.vy=0;P.f=1;for(let i=0;i<60;i++){B.s='idle';B.t=99;B.x=500;step(DT)}B.guard=0;bare('the Count killed with a jab',B,'e',0,0)}
+ own('14',()=>{const beat=punch=>{const o=setup('warlord',500,466);if(punch)lay(P.x-100,null);hst=0;window.__noCamp=0;D.e=.15;fr();const act0=P.act,fst0=!!P.fst;P.hp=1;P.hurt=0;P.trA=0;P.bt=1;hurtP(99999);
+   const s=SCN,r=watch();window.__noCamp=1;r.act0=act0;r.fst0=fst0;r.exe=!!(s&&s.k==='exe');return r};
+  const a=beat(0),b=beat(1);out.data.beaten={swinging:a,punching:b};   /* in that scene the hero loses the weapon part of the way in: the axe is in the hand on as many frames as when it was never away */
+  rec('14. beaten by a warlord in mid-punch, the axe away: the scene shows the axe in the hand on as many frames as when it is beaten in mid-swing with it',
+   a.exe&&b.exe&&a.act0==='L'&&b.act0==='L'&&!a.fst0&&b.fst0&&a.frames-a.without>30&&Math.abs((a.frames-a.without)-(b.frames-b.without))<=1,{a,b})});
+ weapon2=WPN;drawP=DRP;
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();
