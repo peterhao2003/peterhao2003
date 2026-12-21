@@ -14694,7 +14694,7 @@ function hud(k){
  if(mode==='play'){const cw=hudCw(),x0=hdX0();cw.forEach((i,n)=>{const x=x0+n*38,on=P.w===i;g.fillStyle=on?'rgba(90,58,26,.9)':'rgba(18,10,34,.7)';rr(x,H-40,34,32,6);g.fill();g.strokeStyle=on?'#ffd24a':'rgba(255,255,255,.25)';g.lineWidth=on?2:1;g.stroke();
    g.save();g.translate(x+17,H-22);g.rotate(-.6);g.scale(.36,.36);weapon2(i===3?0:-22,0,0,i,0,2);g.restore();
    g.fillStyle=on?'#ffd24a':'#c8c0d8';g.font='bold 9px '+FB;g.textAlign='left';g.fillText(''+(n+1),x+3,H-31);
-   const en=(P.en&&P.en[i])|0;if(en&&!hdOn()){g.fillStyle='#8fdcff';g.textAlign='right';g.fillText('+'+en*10+'%',x+32,H-11)}});
+   const en=(P.en&&P.en[i])|0;if(en){const t='+'+en*10+'%';g.textAlign='right';g.lineWidth=2.5;g.strokeStyle='rgba(0,0,0,.85)';g.strokeText(t,x+32,H-11);g.fillStyle='#8fdcff';g.fillText(t,x+32,H-11)}});   /* the forge's Enhance, on both screens (the owner: "add back the weapon enchance %") */
   trHudW(cw,x0);bqHud(cw,x0);   /* the trident's tide bonus */
    /* materials for the forge */
   if(hdMat()){g.fillStyle='rgba(18,10,34,.7)';rr(x0+82,H-40,76,32,6);g.fill();g.strokeStyle='rgba(255,255,255,.25)';g.lineWidth=1;g.stroke();matIcon('iron',x0+95,H-27,.7);matIcon('wood',x0+95,H-12,.62);
