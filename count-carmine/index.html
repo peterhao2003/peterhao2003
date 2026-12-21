@@ -7415,6 +7415,8 @@ function scPZ(pz){
    and a slow glint that runs over the fins and scales. Armour never hides any of it. Under water (wetP) the fins spread a little.
    The camp picture (fiPic) uses the same colours */
 const fiCol={sk:'#5cb8a0',skD:'#3c8a7c',th:'#e2f6ec',sc:'rgba(20,80,70,.55)',fin:'rgba(255,138,106,.95)',ray:'#a83c26',dk:'#1f4a44',ring:'#ffd86a'};
+/* the hero's skin and its shaded side, by race: wolfkin grey fur (paws too), sylph ice blue, as in the race pictures in the camp */
+const heroSkin=()=>P.gob?['#8fce6a','#6aa84a']:P.vamp?['#f1e4ea','#cdb8c4']:P.wolf?['#7a7e90','#5c6072']:P.sylph?['#e6f4ff','#b4cde4']:P.fish?[fiCol.sk,fiCol.skD]:['#f2cfa6','#d9a878'];
 let fiSp=1;   /* how far the fins are spread: 1 on land, a little more under water (set once per frame by fiBack, the first fish hook drawP calls) */
 /* a fin: spines from the base points b to the tips t ([x,y,x,y,...]), a coral membrane with a scalloped edge between them and an outline.
    The glint (gl, 0 = none, as in the camp picture) is one light stroke that walks from spine to spine */
@@ -7590,7 +7592,7 @@ function drawP(){
  if(wq&&!sp&&!k0){const q=T*5.5;tf=-.3+Math.sin(q)*.45;kf=.45+.35*Math.max(0,Math.cos(q));tb=-.3-Math.sin(q)*.45;kb=.45+.35*Math.max(0,-Math.cos(q))}   /* water: swimming off the ground, the cape drifts and the legs flutter-kick */
  if(oqpOn()){const L=oqpLegs(tf,kf,tb,kb,sp,k0);tf=L[0];kf=L[1];tb=L[2];kb=L[3]}   /* the ocean: the swim kick */
  const aBt=worn('boots'),aLg=worn('legs'),aCh=worn('chest'),aHm=worn('helm'),GD='#ffd24a';
- let skin=P.gob?'#8fce6a':(vp?'#f1e4ea':(P.wolf?'#7a7e90':(P.sylph?'#e6f4ff':(P.fish?fiCol.sk:'#f2cfa6')))),skinD=P.gob?'#6aa84a':(vp?'#cdb8c4':(P.wolf?'#5c6072':(P.sylph?'#b4cde4':(P.fish?fiCol.skD:'#d9a878'))));   /* wolfkin: grey fur (paws too), sylph: ice blue, as in the race pictures in the camp */
+ let [skin,skinD]=heroSkin();
  if(pz&&pz.pal){skin=mix(skin,'#d6dae2',pz.pal);skinD=mix(skinD,'#a8aebb',pz.pal)}   /* a scene's pallor */
  /* race traits: sylph wings, wolfkin tail */
  if(P.sylph){const fp=Math.sin(T*(air?22:7))*.35;g.fillStyle='rgba(160,240,255,.55)';g.strokeStyle='rgba(60,140,170,.85)';g.lineWidth=1;for(const k of [0,1]){g.save();g.translate(-5,-39+by);g.rotate(-.5-k*.5+fp);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-15,-17,-29,-9);g.quadraticCurveTo(-15,-2,0,3);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(-14,-9,-25,-8);g.stroke();g.strokeStyle='rgba(60,140,170,.85)';g.restore()}g.strokeStyle=OL;g.lineWidth=1.3}
@@ -7603,7 +7605,7 @@ function drawP(){
   g.strokeStyle='rgba(0,0,0,.2)';g.beginPath();g.moveTo(-6.6,-36+by);g.quadraticCurveTo(-12-cs*.7,-28+by-lift*.2,tx+3.6,ty-6);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
  if(P.wolf)wtail();if(P.fish)fiBack(by,cs,cw);
  /* what you carry shows on your body: the weapon you are not holding hangs on your back or at your belt (blades in their sheaths), a quiver rides behind a bow, and a shield you cannot use with this weapon is slung over the cape */
- const cwl=FG?[]:hudCw(),ow=pz&&pz.bare?undefined:cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
+ const cwl=FG?[]:hudCw(),ow=cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
  const stowW=(ow,sto)=>{const dn=ow===4?P.dg:2;   /* only the daggers you still have go back in their sheaths */
   g.save();g.translate(sto.x,sto.y+by);g.scale(sto.s,sto.s);g.rotate(sto.a);weapon2(0,0,0,ow,0,dn,sto.sh?0:(P.en&&P.en[ow])|0);g.lineJoin='round';
   if(ow===0){g.fillStyle=lg(0,-4.6,0,4.6,'#8a5630','#4a2a12');rr(4.4,-4.7,51,9.4,2.4);g.fill();g.strokeStyle='#2a1608';g.lineWidth=1.1;g.stroke();g.fillStyle='#caa24a';rr(48,-4.7,7.4,9.4,2.4);g.fill();g.fillRect(4.4,-4.7,3.2,9.4)}
@@ -7613,7 +7615,7 @@ function drawP(){
   g.restore();g.strokeStyle=OL;g.lineWidth=1.3;g.lineJoin='round';g.lineCap='round'};
  if(cwl.includes(3)){g.save();g.translate(-7.6,-37+by);g.rotate(.5);g.fillStyle=lg(-3,0,3,0,'#8a5630','#5a3418');rr(-3.2,-2,6.4,17,2.2);g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(-3.2,1,6.4,1.6);for(let i=0;i<3;i++){g.fillStyle=['#d64a4a','#f4efe6','#d64a4a'][i];g.fillRect(-2.5+i*1.9,-7,1.4,5.4)}g.restore()}
  if(sto&&!sto.hip&&!(ow===6&&trGone())&&!(ow===7&&srOut()))stowW(ow,sto);if((cp>=0||pz&&pz.hnSt)&&!sx&&!STOW[w].hip)stowW(w,STOW[w]);   /* sx: Storm's Rage is away, the hands are bare */
- if(she2&&(!sk||pz)&&!(pz&&pz.bare))drawShield(she2,-8.6,-33+by,.2,.76);
+ if(she2&&(!sk||pz))drawShield(she2,-8.6,-33+by,.2,.76);
  /* legs: a tapered thigh, a calf and a boot with a heel, a toe and a folded cuff. Leggings add thigh plates and knee guards; armored boots are steel with a spur */
  const leg=(th,kn,c,front)=>{const hi=mix(c,'#ffffff',front?.2:.08),stl=front?'#98a0b2':'#6c7486',stl2=front?'#eef2f8':'#aab2c2';
   g.save();g.translate(front?1.3:-1.5,-23+hipY);g.rotate(th);
@@ -7630,9 +7632,8 @@ function drawP(){
   else{g.strokeStyle='rgba(255,255,255,.22)';g.lineWidth=1;g.beginPath();g.moveTo(4.6,9.6);g.quadraticCurveTo(7.4,10,7.8,11.6);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
   g.fillStyle=aLg?stl2:hi;circ(.3,-.2,aLg?3:2.4);g.fill();g.stroke();if(aLg){g.fillStyle=GD;circ(.3,-.2,1.05);g.fill()}
   g.restore()};
- /* arms: upper arm and forearm bend at an elbow, with a bracer and a hand; the chestplate adds mail sleeves and spiked shoulder plates.
-    fl turns the elbow to its other side (a pose's ef: the front arm on the Victory throne bends outward) */
- const arm2=(sx,sy0,hx,hy,cu,cf,fl)=>{const L=8.3,ax=hx-sx,ay=hy-sy0,d=Math.hypot(ax,ay)||.01,l=Math.max(L,d/2+.05),h=Math.sqrt(Math.max(0,l*l-d*d/4))*(fl?-1:1),ex=sx+ax/2-ay/d*h,ey=sy0+ay/2+ax/d*h;
+ /* arms: upper arm and forearm bend at an elbow, with a bracer and a hand; the chestplate adds mail sleeves and spiked shoulder plates */
+ const arm2=(sx,sy0,hx,hy,cu,cf)=>{const L=8.3,ax=hx-sx,ay=hy-sy0,d=Math.hypot(ax,ay)||.01,l=Math.max(L,d/2+.05),h=Math.sqrt(Math.max(0,l*l-d*d/4)),ex=sx+ax/2-ay/d*h,ey=sy0+ay/2+ax/d*h;
   for(const q of [[sx,sy0,ex,ey,5.3,cu],[ex,ey,hx,hy,4.6,cf]]){g.strokeStyle=OL;g.lineWidth=q[4]+2;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke();g.strokeStyle=q[5];g.lineWidth=q[4];g.stroke()}
   const ux=hx-ex,uy=hy-ey,ul=Math.hypot(ux,uy)||1;g.strokeStyle=aCh?'#eef2f8':GD;g.lineWidth=4.7;g.lineCap='butt';g.beginPath();g.moveTo(hx-ux/ul*5.4,hy-uy/ul*5.4);g.lineTo(hx-ux/ul*2.5,hy-uy/ul*2.5);g.stroke();g.lineCap='round';
   g.strokeStyle=OL;g.lineWidth=1.1;g.fillStyle=cu;circ(sx,sy0,3.6);g.fill();g.stroke();if(P.fish)fiWeb(hx,hy,ux/ul,uy/ul);g.fillStyle=skin;circ(hx,hy,2.9);g.fill();g.stroke();g.lineWidth=1.3};
@@ -7745,7 +7746,7 @@ function drawP(){
  /* motion blur: faint copies of the weapon trail behind a fast swing */
  if(sp&&sp.q>0&&sp.q<1&&!isBow){for(let n=2;n>=1;n--){g.globalAlpha=.3/n;
    if(sp.t==='arc'||sp.t==='cross')weapon2(px,py,ang-sgn(sp.a1-sp.a0)*n*.3,w,0,sx?0:P.dg);else if(sp.t==='thr'||sp.t==='stab2'||sp.t==='phal')weapon2(wX-ca*n*9,wY-sa*n*9,ang,w,0,sx?0:P.dg)}g.globalAlpha=1}
- arm2(shx-1,shy,hX,hY,fsl,fsl2,pz&&pz.ef);
+ arm2(shx-1,shy,hX,hY,fsl,fsl2);
  const wen=sx?0:(P.en&&P.en[w])|0;
  if(ftool==='knife'){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-3,-2,11,4,1.8);g.fill();g.stroke();g.fillStyle=lg(0,-3,0,3,'#f4f8ff','#8e9ab0');g.beginPath();g.moveTo(8,-2.6);g.lineTo(24,-1);g.lineTo(27,2.2);g.lineTo(8,2.6);g.closePath();g.fill();g.stroke();g.restore()}
  else if(ftool==='hammer'){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-4,-1.8,30,3.6,1.6);g.fill();g.stroke();g.fillStyle=lg(0,-9,0,9,'#e8edf4','#6c7486');rr(22,-9,12,18,2.5);g.fill();g.stroke();g.restore()}
@@ -14902,19 +14903,144 @@ function panel(title,lines){
  g.fillStyle='rgba(18,10,34,.92)';rr(90,86,620,276,14);g.fill();g.strokeStyle='#ffd24a';g.lineWidth=2;g.stroke();g.strokeStyle='rgba(255,93,122,.6)';g.lineWidth=1;rr(96,92,608,264,10);g.stroke();
  g.textAlign='center';g.fillStyle='#ffd24a';g.font='900 36px '+FD;glow('#ff3b5c',12);g.fillText(title,W/2,140);noGlow();
  g.fillStyle='#ffffff';g.font='14px '+FB;lines.forEach((l,i)=>g.fillText(l,W/2,178+i*24))}
-const WINX=400,WINS=2.2;   /* where the seated hero's feet are on the Victory screen (on the upper step, in the middle of the throne), and the hero's size there
-   (1.7 until the owner's throne pose: at that size the arms only just reached the throne's arms, held out straight) */
-/* the hero sits like the camp's sit (jcRpose): both thighs forward and level, so that the seat, and with it the arms, stay as high as before, the
-   shins straight down and the feet on the upper step; the helmet as in play. The owner: "the legs of the victory screen and the lower body and helmet
-   is so weird please just make it look normal": until then one thigh went forward and one back ("a foot on each side"), which the side-on drawing
-   shows as the splits, and a crown sat on the helmet. The hands rest on the throne's arms (buildCastle draws them 358..372 and 428..442 wide, their tops at
-   G-70) like a king sitting back: a hand over each one's front end, at WINHL and WINHR in the world, both elbows bent outward to about 115-120 degrees (the owner: "his arms
-   look weird give him this pose", with a picture of a man on a throne, his arms laid on its arms; hands further out than this leave the
-   arms almost straight, the old look). ef turns the front arm's elbow outward too:
-   arm2's own bend would point it in at the body. jaHero's sp keeps the hands there through the seated hips and the breath.
-   bare: no weapon or shield slung on the back (the bow's quiver stays) */
-const WINHL=[369,G-72],WINHR=[431,G-72];
-const winPZ=()=>({legs:[-1.5,1.5,-1.5,1.7],lean:0,hand:[(WINHR[0]-WINX)/WINS,(WINHR[1]-(G-26))/WINS],back:[(WINHL[0]-WINX)/WINS,(WINHL[1]-(G-26))/WINS],nw:1,bare:1,sp:1,ef:1});
+/* The hero on the Victory throne, drawn from the front (the owner, with a picture of a man on a throne: "i want my character to sit like this with
+   his legs positioned correctly and everything postioned corrently", "the victory screen is when the character sits straights and looks into the
+   screen"). drawP draws the hero from the side, and no pose of a side view sits on a throne that faces the player: the legs always came out to the
+   right. So this is a drawing of its own, vtHero, used only here: the same race, armor and colours as drawP (heroSkin, fiCol), sitting straight, the
+   face to the player, the knees apart, the shins straight down, both boots flat on the upper step under the knees, each forearm along an arm of
+   the throne (buildCastle: 358..372 and 428..442, tops at G-70) with the hand hanging over its front end. Only the chest, the head, the plume and
+   the tail move, so the hands and the feet stay put. WINX, WINY: where the soles stand, WINS: how many times as big as in play */
+const WINX=400,WINY=G-23.5,WINS=2.1;
+/* outlines in the hero's own units: x outward from the middle (the halves are drawn twice, mirrored), y up from the soles; the head's from its middle */
+const VTD={
+ cape:'M1.5,-37Q11,-36.8 14,-27.4Q15.2,-19.6 12.8,-14L9.4,-13L1.5,-13Z',
+ wingU:'M4,-33.3Q14,-54.3 28,-51.3Q26,-38.3 5,-29.3Z',wingL:'M4,-29.3Q17,-36.3 25,-29.9Q20.6,-20.3 5,-25.3Z',
+ shin:'M5.9,-13.4Q5.2,-10 6,-7L10.8,-7Q12.2,-10 12.2,-13.4Z',
+ boot:'M5.8,-8.8L10.8,-8.8L10.7,-5.5Q11.3,-4.4 11.2,-1.1L5,-1.1Q4.8,-4.1 5.9,-5.4Z',
+ sole:'M4.7,-1.6L11.5,-1.6L11.5,-.4Q11.5,.1 10.9,.1L5.3,.1Q4.7,.1 4.7,-.4Z',
+ toe:'M5.9,-3.1Q8.2,-5.2 10.4,-3.2',
+ thigh:'M1,-19.6Q6.2,-21.2 10.8,-18.9Q14,-17.2 13.8,-13.9Q13.4,-10.4 9.9,-10.2Q6.9,-10.2 5.4,-12.2Q4,-13.8 1,-14.2Z',
+ thighHi:'M9.1,-19.4Q11.7,-18.6 12.6,-16.2',
+ torso:'M0,-37.9L3.2,-38.1Q8,-37.9 10.3,-35.5Q11,-32.3 9.5,-28.7Q7.7,-24.3 7.2,-18.1L-7.2,-18.1Q-7.7,-24.3 -9.5,-28.7Q-11,-32.3 -10.3,-35.5Q-8,-37.9 -3.2,-38.1Z',
+ fold:'M7.4,-34.3Q7.6,-27.9 5.4,-22.3',
+ shirt:'M-3,-38.2L0,-33.7L3,-38.2Z',pipe:'M-4.3,-37.9L0,-32.3L4.3,-37.9',
+ crest:'M0,-30.9L2.7,-27.5L0,-24.1L-2.7,-27.5Z',
+ gorget:'M-5.6,-37.5Q0,-32.7 5.6,-37.5',ridge:'M0,-34.7L0,-21.7',pecs:'M-9.2,-30.9Q-4.6,-25.9 0,-29.1Q4.6,-25.9 9.2,-30.9',lame:'M-7.9,-24.7Q0,-22.9 7.9,-24.7',
+ tabard:'M-3.8,-18L3.8,-18L4.3,-10L0,-7.4L-4.3,-10Z',tabHem:'M-4.1,-11.2L0,-8.6L4.1,-11.2',
+ flap:'M1,-19.8L6.4,-20.6Q9.6,-20.6 9.9,-19.4Q10,-15.2 5.4,-12.3Q3.7,-13.4 1,-13.8Z',flapHem:'M9.7,-19Q9.6,-15.2 5.4,-12.7',
+ mantle:'M3,-38.9Q8.2,-39.7 12.2,-36.1L10.8,-33.9Q7.2,-36.7 3.4,-36.5Z',
+ pad:'M5,-33.9Q4.8,-40.1 10.4,-40.1Q15.8,-39.5 15.6,-32.7Q10.2,-35.3 5,-33.9Z',padRim:'M5.8,-34.7Q10.4,-35.9 15,-33.5',padLine:'M5.8,-37.1Q10.6,-38.9 14.8,-35.9',spike:'M12.8,-39.3L18,-43.3L15.2,-36.9Z',
+ hand:'M14,-21.6Q14,-23.8 16.7,-23.8Q19.4,-23.8 19.4,-21.6L19.3,-18.2Q19.2,-16.8 18.1,-17Q17.5,-16.1 16.7,-16.7Q15.8,-16 15.2,-17.1Q14,-17.2 14.1,-18.6Z',
+ fing:'M15.8,-19.4L15.7,-17.4M17.5,-19.4L17.6,-17.3',thumb:'M14.6,-22Q12.7,-21 13.2,-18.8Q14.1,-18 14.8,-19.4Z',
+ /* the head */
+ face:'M-6.1,-1.6Q-6.5,3 -3.7,5.4Q0,7.6 3.7,5.4Q6.5,3 6.1,-1.6Q5,-6.6 0,-6.6Q-5,-6.6 -6.1,-1.6Z',
+ jaw:'M-5.9,1.6Q-5.2,4.6 -2.9,5.9Q-4.6,2.6 -4.6,-1.4L-6,-1.4Z',
+ neckG:'M5,-2.4Q8.2,1.6 6.8,6.6L3.2,4.8L3.6,-2.4Z',
+ dome:'M-7.2,-2.4Q-7.6,-10.2 0,-10.4Q7.6,-10.2 7.2,-2.4Z',ridgeH:'M-1.2,-10.2Q0,-11 1.2,-10.2L1,-4L-1,-4Z',shine:'M2.6,-8.9Q5.2,-7.8 5.7,-5',
+ nose:'M-1.05,-2.2L1.05,-2.2L.95,2.2Q0,3.3 -.95,2.2Z',
+ cheek:'M7.1,-1.8L7.2,2.8Q6.4,6.2 3.4,6.2L4.5,3.2L4.6,-1.8Z',
+ plume:'M1.7,-9.6Q2.6,-15 -2.6,-16.3Q-8.6,-17.2 -13,-12.6Q-11.2,-13.2 -9.8,-12.7Q-11.8,-11.2 -12.2,-8.8Q-9.6,-11.2 -7.2,-11.2Q-8,-10.2 -8,-9Q-5.4,-11 -1.7,-9.6Q0,-10.4 1.7,-9.6Z',plumeHi:'M.4,-11Q0,-14 -3.4,-14.8Q-7.4,-15.4 -10.4,-13.2M-1.6,-11.6Q-4.4,-13.2 -8,-12.2',
+ hairV:'M-6.5,3.6Q-7.6,-1 -6.5,-3.4Q-5,-8.2 0,-8.2Q5,-8.2 6.5,-3.4Q7.6,-1 6.5,3.6Q6,-.2 4.6,-2.6Q2.6,-4.4 0,-1.9Q-2.6,-4.4 -4.6,-2.6Q-6,-.2 -6.5,3.6Z',
+ collO:'M8.8,7.6L12.2,-4.4L3.2,6.4Z',collI:'M7.8,7.2L10.4,-1.6L3.6,6.6Z',
+ earG:'M5.4,-2.2L16,-7.4L6,3.6Z',earGi:'M6.6,-1.4L13.4,-5.6L6.6,1.8Z',
+ earW:'M2.3,-8.2L7,-17.4L7.6,-5.6Z',earWi:'M4,-8.6L6.6,-14.4L6.7,-7Z',
+ ruff:'M-4.6,4.4L-5.2,6.6L-3.4,6.3L-2.2,8.2L0,6.9L2.2,8.2L3.4,6.3L5.2,6.6L4.6,4.4Z',
+ snout:'M-2.5,2.6Q-1.6,1.2 0,1.2Q1.6,1.2 2.5,2.6Q4,4 3.6,5.5Q2.4,7.6 0,7.6Q-2.4,7.6 -3.6,5.5Q-4,4 -2.5,2.6Z',
+ hairS:'M2,-6Q9.4,-6 9.2,3Q9.4,10.4 7.6,15L6.2,10.8L4.6,13Q4.8,6 4.2,2Z',hairSl:'M4.4,-3Q8,-.6 7.4,10.6',lock:'M4.7,-2.4Q7.1,-1.6 6.7,3Q6.4,5.4 5.5,6.8Q5.9,2.6 4.9,-.2Z'};
+const VTP={};for(const k in VTD)VTP[k]=new Path2D(VTD[k]);
+/* fill and outline a part; a line in a part's own colour; a pair drawn as mirror images */
+const vtF=(k,c)=>{g.fillStyle=c;g.fill(VTP[k]);g.stroke(VTP[k])},vtL=(k,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(VTP[k]);g.strokeStyle=OL;g.lineWidth=1.3},
+ vt2=fn=>{for(const s of [-1,1]){g.save();g.scale(s,1);fn(s);g.restore()}};
+/* the hero from the front, seated: the soles' middle at x,y, sc times as big as in play */
+function vtHero(x,y,sc){
+ const vp=P.vamp,aBt=worn('boots'),aLg=worn('legs'),aCh=worn('chest'),aHm=worn('helm'),GD='#ffd24a',[skin,skinD]=heroSkin(),
+  br=Math.sin(T*2.2)*.3,sw=Math.sin(T*1.6),blink=(T*.31+.2)%1<.04;   /* the breath, the slow sway of plume and hair, the blink of play */
+ const limb=(x0,y0,x1,y1,w,c)=>{g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.strokeStyle=OL;g.lineWidth=w+2;g.stroke();g.strokeStyle=c;g.lineWidth=w;g.stroke();g.strokeStyle=OL;g.lineWidth=1.3};
+ const stl=lg(3,0,13,0,'#eef2f8','#98a0b2'),stlT=lg(-10,0,10,0,'#8a92a4','#eef2f8','#8a92a4'),cloth=vp?'#5a0e22':'#2a4eb0',hem=vp?'rgba(255,90,120,.7)':'rgba(255,214,90,.95)',cape=vp?lg(0,-37,0,-12,'#14060c','#7a1030'):lg(0,-37,0,-12,'#5c0c20','#b02440');
+ g.save();g.translate(x,y);g.scale(sc,sc);g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;
+ g.fillStyle='rgba(10,6,20,.38)';g.beginPath();g.ellipse(0,.1,14.5,1.5,0,0,TAU);g.fill();
+ /* behind the hero: a sylph's wings, the cape (its lining shows on both sides of the body), a wolf's or a fish's tail over the seat's edge */
+ if(P.sylph)vt2(()=>{const q=1+Math.sin(T*3)*.03;g.scale(q,1);g.lineWidth=1;g.strokeStyle='rgba(60,140,170,.85)';for(const k of ['wingL','wingU']){g.fillStyle='rgba(160,240,255,.55)';g.fill(VTP[k]);g.stroke(VTP[k])}
+  g.strokeStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(6,-31);g.quadraticCurveTo(15,-44,25,-46);g.moveTo(6,-26);g.quadraticCurveTo(15,-29,22.6,-26.6);g.stroke()});
+ vt2(()=>vtF('cape',cape));
+ if(P.wolf){g.save();g.translate(12.6,-14);g.rotate(sw*.05);g.fillStyle='#7a7e90';g.beginPath();g.moveTo(-1.6,-2.6);g.quadraticCurveTo(6.4,-4.6,8.6,1.6);g.quadraticCurveTo(10.2,7.4,6.4,11.4);g.quadraticCurveTo(5.4,7,2.8,4.6);g.quadraticCurveTo(.6,3,-1.6,2.4);g.closePath();g.fill();g.stroke();
+  g.fillStyle='#c8ccd8';g.beginPath();g.moveTo(6.4,11.4);g.quadraticCurveTo(9.4,8.4,9.1,5);g.quadraticCurveTo(7.4,6.6,5.4,6.4);g.quadraticCurveTo(6.3,8.6,6.4,11.4);g.fill();g.restore()}
+ if(P.fish){g.save();g.translate(12.8,-14.4);g.rotate(sw*.05);g.fillStyle=fiCol.sk;g.beginPath();g.moveTo(-1,-2.4);g.quadraticCurveTo(4,-3,6.2,2.4);g.lineTo(3.6,4);g.quadraticCurveTo(2,1.6,-1,1.8);g.closePath();g.fill();g.stroke();fiFan(4.9,2.6,.5,2.1,[9,6.4,4.8,6.4,9],.04,1,0,1.1);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+ if(P.w===3||carried().includes(3)){g.save();g.translate(10.2,-39.4);g.rotate(.38);g.fillStyle=lg(-3,0,3,0,'#8a5630','#5a3418');rr(-3.2,-2,6.4,15,2.2);g.fill();g.stroke();g.fillStyle='#caa24a';g.fillRect(-3.2,1,6.4,1.6);for(let i=0;i<3;i++){g.fillStyle=['#d64a4a','#f4efe6','#d64a4a'][i];g.fillRect(-2.5+i*1.9,-7,1.4,5.4)}g.restore()}
+ /* the legs: shins straight down, the boots flat on the step, the thighs coming forward to knees held apart */
+ const lc=vp?'#3a0e1c':'#21306a',lh=mix(lc,'#ffffff',.2);
+ vt2(()=>{vtF('shin',aLg?stl:lc);
+  vtF('boot',aBt?lg(0,-9,0,-1,'#eef2f8','#98a0b2'):(vp?lg(0,-9,0,-1,'#3c1c24','#22101a'):lg(0,-9,0,-1,'#7a5230','#4e3018')));g.fillStyle='#1c120c';g.fill(VTP.sole);
+  vtL('toe',aBt?'rgba(30,36,50,.45)':'rgba(255,255,255,.25)',1);
+  g.fillStyle=aBt?GD:(vp?'#5a1a26':'#9a6c3c');rr(5,-10.3,6.7,2.6,1.1);g.fill();g.stroke();
+  vtF('thigh',aLg?stl:lg(1,0,13,0,mix(lc,'#000000',.25),lc));
+  vtL('thighHi',aLg?'rgba(255,255,255,.75)':lh,1.1);
+  g.fillStyle=aLg?'#eef2f8':lh;circ(10.1,-14.1,aLg?3.3:2.8);g.fill();g.stroke();if(aLg){g.fillStyle=GD;circ(10.1,-14.1,1.25);g.fill()}});
+ /* the body, breathing a little */
+ g.save();g.translate(0,br*.5);
+ vtF('torso',aCh?stlT:(vp?lg(-10,0,10,0,'#6a1026','#b0203f','#6a1026'):lg(-10,0,10,0,'#2548a8','#4f80f4','#2548a8')));
+ if(aCh){g.fillStyle='rgba(255,255,255,.4)';for(const s of [-1,1]){g.beginPath();g.ellipse(s*4.8,-32.1,2.7,2.5,-s*.3,0,TAU);g.fill()}
+  for(const k of ['ridge','pecs','lame'])vtL(k,'rgba(40,46,60,.5)',1);vtL('gorget',GD,2);g.fillStyle='#8fdcff';circ(0,-32.9,1.35);g.fill();g.stroke()}
+ else{vt2(()=>vtL('fold','rgba(0,0,0,.2)',1.1));g.fillStyle='#f4efe6';g.fill(VTP.shirt);vtL('pipe',GD,1.3);g.fillStyle=GD;g.fill(VTP.crest);g.fillStyle=vp?'#5a0e22':'#2548a8';circ(0,-27.5,1);g.fill()}
+ g.restore();
+ /* the skirt of the tunic, or the chestplate's hip plates, over the thighs, and a tabard hanging between the knees; the belt */
+ vt2(()=>{vtF('flap',aCh?lg(3,0,11,0,'#e4e9f2','#9aa2b2'):cloth);vtL('flapHem',aCh?GD:hem,1.1)});
+ vtF('tabard',aCh?lg(-4,0,4,0,'#9aa2b2','#eef2f8','#9aa2b2'):(vp?lg(0,-16,0,-6,'#7a1430','#5a0e22'):lg(0,-16,0,-6,'#3a66dc','#2a4eb0')));vtL('tabHem',aCh?GD:hem,1.3);
+ g.fillStyle='#5a3a1e';rr(-7.7,-21.5,15.4,3.6,1.2);g.fill();g.stroke();g.fillStyle='#7a5230';rr(-8.3,-20.2,3.5,3.6,1.1);g.fill();g.stroke();g.fillStyle=GD;rr(-2.2,-22.2,4.4,5,1);g.fill();g.stroke();g.fillStyle='#5a3a1e';g.fillRect(-.9,-20.8,1.8,2.2);
+ /* the arms: elbows out, the forearms along the throne's arms, the hands over their front ends */
+ const cu=aCh?'#aab2c2':(vp?'#8a1838':'#3a66dc'),cf=aCh?'#b8c0ce':(vp?'#a02444':'#4f80f4'),shy=-33.9+br*.5,ex=16.2,ey=-28.4;
+ vt2(()=>{vtF('mantle',vp?'#4a0c1c':'#c42642');
+  limb(9.9,shy,ex,ey,5.7,cu);limb(ex,ey,16.7,-22.4,5,cf);g.strokeStyle='rgba(255,255,255,.28)';g.lineWidth=1.1;g.beginPath();g.moveTo(12.4,shy-.2);g.lineTo(16.6,-29.8);g.stroke();
+  g.strokeStyle=aCh?'#eef2f8':GD;g.lineWidth=5.2;g.lineCap='butt';g.beginPath();g.moveTo(16.5,-26.2);g.lineTo(16.65,-23.6);g.stroke();g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.1;
+  g.fillStyle=cu;circ(9.9,shy,3.9);g.fill();g.stroke();g.lineWidth=1.3;
+  if(P.fish)fiFin([18.6,-28.6,19,-26.8,19.2,-25],[23,-30.4,23.6,-27.6,22.6,-24.8],0,0);
+  g.lineWidth=1.1;vtF('thumb',skin);g.lineWidth=1.1;vtF('hand',skin);g.strokeStyle='rgba(22,16,32,.6)';g.lineWidth=.8;g.stroke(VTP.fing);g.strokeStyle=OL;g.lineWidth=1.3;
+  if(aCh){g.save();g.translate(0,br*.5);vtF('spike',lg(12,-41,16,-35,'#f6f8fc','#9aa2b2'));vtF('pad',lg(5,-38,15,-31,'#f6f8fc','#8a92a4'));vtL('padRim',GD,1.3);vtL('padLine','rgba(30,36,50,.45)',.8);g.restore()}
+  else{g.fillStyle=GD;circ(5.6,-36.9+br*.5,1.8);g.fill();g.stroke()}});
+ g.fillStyle=P.fish?fiCol.th:skinD;rr(-2.6,-41+br*.6,5.2,5,1.6);g.fill();g.stroke();
+ vtHead(-45.4+br,skin,skinD,sw,blink,aHm);
+ g.restore()}
+/* the head from the front, its middle at 0,hy: the face looks straight out of the screen; hair, ears and helmet as in play */
+function vtHead(hy,skin,skinD,sw,blink,aHm){const vp=P.vamp,GD='#ffd24a';
+ g.save();g.translate(0,hy);
+ const hm0=aHm?'#fff0b0':'#f4f8ff',hm1=aHm?'#c8962a':'#8e9ab0',hm2=aHm?'#a87a1c':'#6c7890';
+ if(vp)vt2(()=>{vtF('collO','#1a060c');g.fillStyle='#7a1030';g.fill(VTP.collI)});
+ if(P.sylph)vt2(()=>{g.save();g.rotate(sw*.02);vtF('hairS',lg(0,-6,0,14,'#c8f2ff','#5fb6e6'));vtL('hairSl','rgba(255,255,255,.6)',.9);g.restore()});
+ if(P.gob)vt2(()=>{g.save();g.rotate(Math.sin(T*3)*.02);vtF('earG',skin);g.fillStyle=skinD;g.fill(VTP.earGi);g.restore()});
+ if(P.fish){vt2(s=>fiFan(5.2,1.2,-.75,.6,[7.4,9.6,8],.04,1,0,s>0?.7:0));g.strokeStyle=OL;g.lineWidth=1.3}
+ if(!vp)vt2(()=>vtF('neckG',hm2));
+ vtF('face',skin);g.save();g.globalAlpha*=.4;g.fillStyle=skinD;g.fill(VTP.jaw);g.restore();
+ if(P.wolf)vtF('ruff',skin);
+ if(P.fish){g.save();g.clip(VTP.face);g.strokeStyle=fiCol.sc;g.lineWidth=.6;for(const s of [-1,1]){g.beginPath();g.arc(s*3.1,3,.8,.2,PI-.2);g.stroke()}
+  g.strokeStyle=fiCol.dk;g.lineWidth=.7;g.beginPath();for(const s of [-1,1])for(const d of [0,1.1]){g.moveTo(s*(5.2-d),2.2);g.quadraticCurveTo(s*(5.5-d),3.5,s*(4.8-d),4.7)}g.stroke();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+ /* the mouth */
+ if(!P.wolf){g.strokeStyle=P.fish?fiCol.dk:'rgba(90,40,30,.9)';g.lineWidth=.95;g.beginPath();if(P.fish){g.moveTo(-2.7,4.3);g.quadraticCurveTo(0,5.6,2.7,4.3)}else if(vp){g.moveTo(-2.3,4);g.quadraticCurveTo(0,4.7,2.3,4)}else{g.moveTo(-1.8,4.4);g.quadraticCurveTo(0,5.1,1.8,4.3)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
+ if(P.gob){g.fillStyle='#ffffff';g.beginPath();g.moveTo(-1.5,4.6);g.lineTo(-1,3.3);g.lineTo(-.5,4.8);g.closePath();g.moveTo(1.5,4.5);g.lineTo(1,3.2);g.lineTo(.5,4.8);g.closePath();g.fill()}
+ /* the eyes */
+ for(const s of [-1,1]){const x=s*(P.wolf?3.15:2.95),y=P.wolf?.25:.7;
+  if(vp){halo(x,y,5,'#ff2a4a',.8);g.fillStyle='#ff2a4a';g.beginPath();g.ellipse(x,y,1.6,blink?.3:1.25,s*.18,0,TAU);g.fill();if(!blink){g.fillStyle='#ffe0e6';circ(x-.35,y-.35,.35);g.fill()}
+   g.fillStyle='#ffffff';g.beginPath();g.moveTo(s*.7,4.2);g.lineTo(s*1.15,6.2);g.lineTo(s*1.65,4.1);g.closePath();g.fill()}
+  else if(P.fish){g.fillStyle=fiCol.ring;g.strokeStyle=fiCol.dk;g.lineWidth=.7;circ(x,y,2);g.fill();g.stroke();g.fillStyle='#0e1a22';circ(x,y+.1,1.15);g.fill();g.fillStyle='#ffffff';circ(x-.4,y-.5,.42);g.fill()}
+  else if(blink){g.strokeStyle='#1a1024';g.lineWidth=1.1;g.beginPath();g.moveTo(x-1.4,y+.2);g.lineTo(x+1.4,y+.2);g.stroke()}
+  else{g.fillStyle=P.wolf?'#ffd24a':'#ffffff';g.beginPath();g.ellipse(x,y,1.6,1.85,0,0,TAU);g.fill();g.fillStyle='#1a1024';g.beginPath();g.ellipse(x-s*.15,y+.1,P.wolf?.65:1,1.45,0,0,TAU);g.fill();g.fillStyle='#ffffff';g.fillRect(x-s*.15-.65,y-.75,.7,.7)}
+  if(!P.fish){g.strokeStyle=vp?'#14060c':P.wolf?'#2e3040':(P.sylph?'#3f8fc0':'#5a3a1e');g.lineWidth=1.1;g.beginPath();g.moveTo(s*1.35,y-1.75);g.lineTo(s*4.8,y-2.55);g.stroke()}}
+ g.strokeStyle=OL;g.lineWidth=1.3;
+ if(P.sylph&&!aHm)vt2(()=>{g.lineWidth=.8;g.strokeStyle='#3f8fc0';g.fillStyle='#8fdcff';g.fill(VTP.lock);g.stroke(VTP.lock);g.strokeStyle=OL;g.lineWidth=1.3});
+ if(vp){vtF('hairV','#14060c');g.strokeStyle='rgba(255,255,255,.2)';g.lineWidth=1;g.beginPath();g.arc(0,-1.4,5.4,PI*1.2,PI*1.45);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3;
+  if(aHm){g.beginPath();g.moveTo(-6.9,-2.6);g.quadraticCurveTo(0,-7.6,6.9,-2.6);g.lineWidth=3.5;g.stroke();g.strokeStyle=GD;g.lineWidth=1.9;g.stroke();g.strokeStyle=OL;g.lineWidth=1.3;halo(0,-5.4,6,'#8fdcff',.6);g.fillStyle='#8fdcff';circ(0,-5.4,1.7);g.fill();g.stroke()}}
+ else{/* the helmet: the crest's plume behind the dome, the brow band with its rivets, the nose guard; the Warded Helm's cheek guards and ward stone */
+  g.save();g.translate(0,-9.6);g.rotate(sw*.03);g.translate(0,9.6);vtF('plume',lg(-12,-16,0,-8,'#ff5a3a','#ffb020'));vtL('plumeHi','rgba(255,255,255,.45)',1);g.restore();
+  if(P.fish){const b=[],t=[];for(let i=0;i<5;i++){const a=PI*(1.34+i*.08),L=14.4-Math.abs(i-2)*1.5;b.push(Math.cos(a)*7,-2.6+Math.sin(a)*7);t.push(Math.cos(a)*L*.9,-2.4+Math.sin(a)*L)}fiFin(b,t,0,1.5);g.strokeStyle=OL;g.lineWidth=1.3}
+  vtF('dome',lg(0,-10.4,0,-2.4,hm0,hm1));vtF('ridgeH',hm2);vtL('shine','rgba(255,255,255,.65)',1.2);
+  if(aHm)vt2(()=>vtF('cheek',lg(4,0,8,6,'#f0c858','#a87a1c')));
+  vtF('nose',hm1);g.fillStyle=hm2;rr(-7.7,-4.5,15.4,2.6,1.1);g.fill();g.stroke();g.fillStyle=aHm?'#fff3c0':'#eef2f8';for(const x of [-5.7,-2.6,2.6,5.7]){circ(x,-3.2,.62);g.fill()}
+  if(aHm){halo(0,-6.9,7+1.5*Math.sin(T*4),'#8fdcff',.8);g.fillStyle='#8fdcff';circ(0,-6.9,1.9);g.fill();g.stroke()}
+  if(P.wolf){vtF('snout','#d8dae4');g.fillStyle='#1a1024';g.beginPath();g.ellipse(0,2.6,1.5,1.05,0,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.7)';g.fillRect(-.8,2,.8,.5);g.strokeStyle='rgba(26,16,36,.8)';g.lineWidth=.9;g.beginPath();g.moveTo(0,3.6);g.lineTo(0,5.3);g.moveTo(-2.2,5.2);g.quadraticCurveTo(-1,6.4,0,5.3);g.quadraticCurveTo(1,6.4,2.2,5.2);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3;vt2(()=>{vtF('earW','#7a7e90');g.fillStyle='#565a6c';g.fill(VTP.earWi)})}}
+ g.restore()}
+/* the throne's seat and the fronts of its arms, drawn over buildCastle's flat ones, so that the hands and the thighs rest on something */
+function vtSeat(){g.save();g.strokeStyle='rgba(22,16,32,.55)';g.lineWidth=1.6;g.fillStyle=lg(372,0,428,0,'#7a5c22','#caa24a','#7a5c22');rr(371,G-40,58,16,2);g.fill();g.stroke();
+ g.fillStyle=lg(0,G-54,0,G-37,'#d63a5c','#8a1534');rr(371,G-54,58,17,6);g.fill();g.stroke();g.strokeStyle='rgba(255,170,190,.45)';g.lineWidth=1.4;g.beginPath();g.moveTo(376,G-50.5);g.lineTo(424,G-50.5);g.stroke();
+ for(const x of [358,428]){g.fillStyle=lg(x,0,x+14,0,'#8a6a2a','#e6be5e','#9a7830');rr(x,G-70,14,46,3);g.fill();g.strokeStyle='rgba(22,16,32,.6)';g.lineWidth=1.5;g.stroke();g.strokeStyle='rgba(90,62,16,.55)';g.lineWidth=1.2;rr(x+3.4,G-50,7.2,22,2);g.stroke()}g.restore()}
 /* the weapons put down on the throne's steps: the one from the hand on the right (in front of the hero), the other on the left, handles toward the
    throne. Each lies as it would come to rest there, worked out once from the weapons' outlines: it touches the steps or the floor at two points on
    either side of its middle and never sinks into them. WINL[w] = [x, y, angle] of the weapon's origin on the right side, at size WINSW; the left side
@@ -14929,11 +15055,10 @@ function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
  const sv=B;B=null;castleLive();B=sv;
  g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10);
- /* the hero on the throne: the hero's own drawing (race, armor, cape, a shield slung on the back) seated, the helmet as in play. The owner asked for it to match
-    "your current character's armor race and more", then: "make it so that the weapons are droped on the staors amd you sit straight looking with your
-    hands on the chairs two side". So the hero sits up straight, looking ahead, a hand on each arm of the throne (winPZ), and the weapons lie on the
-    steps in front (winArms), a trident still in flight among them. jaHero clears a duck and the like; the quiver arm (BQV.bk) is put back after */
- if(P){const tO=P.trO,tW=P.trW,bk=BQV.bk,sX=P.srX;P.trO=null;P.trW=0;BQV.bk=0;P.srX=null;try{jaHero(WINX,G-26,WINS,winPZ(),{f:1})}finally{P.trO=tO;P.trW=tW;BQV.bk=bk;P.srX=sX}winArms()}
+ /* the hero on the throne. The owner asked for it to match "your current character's armor race and more", then: "make it so that the weapons are droped
+    on the staors amd you sit straight looking with your hands on the chairs two side": the hero from the front (vtHero), and the weapons on the
+    steps (winArms), one still in flight among them */
+ if(P){vtSeat();vtHero(WINX,WINY,WINS);winArms()}
  halo(400,G-70,220,'#ffd264',.4);
  fx.forEach(p=>{g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s||4,(p.s||4)*.6)});
  box(14,60,262,268);g.textAlign='left';g.fillStyle='#ffd24a';g.font='700 15px '+FD;g.fillText('Run statistics',28,84);g.fillStyle='#ffffff';g.font='13px '+FB;
