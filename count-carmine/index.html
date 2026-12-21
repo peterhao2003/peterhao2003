@@ -1135,7 +1135,7 @@ const WP=[
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
  {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more."},
- {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again. Called back, the axe yanks the foe it is stuck in toward you and hurts it (a boss or a mini boss is hurt but stays where it is); with no foe on it, it flies back and hurts every foe on its way. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with yellow and blue lightning. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking brings the axe across your body in both hands and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again. Called back, the axe yanks the foe it is stuck in toward you and hurts it (a boss or a mini boss is hurt but stays where it is); with no foe on it, it flies back and hurts every foe on its way. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with yellow and blue lightning. In water everything but its light attack shocks the foes near the blow: Thunderbolt splits into three, the Air Smash and its skills burst wider and hurt every foe in that water a little, and the thrown axe shocks the foes it passes and keeps shocking the one it sticks in, which stays stunned for 4 seconds. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking brings the axe across your body in both hands and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
@@ -1560,7 +1560,7 @@ function hurtFoe(o,a,k){a*=trMul(k)*srMul(k)*bqArmour(o);   /* the trident's tid
   if(o.duck>0&&k!=='H'&&k!=='Q'){pops.push({x:o.x,y:cy(o)-26,t:'Ducked',l:.7,c:'#bbbbbb'});return false}
   if(warded(o)){if(k!=='X'&&!(o.wp>0)){o.wp=.6;sfx('hit_elite_shield',{x:o.x,v:.5,p:1.3});pops.push({x:o.x,y:cy(o)-30,t:'Warded',l:.7,c:'#c58bff'})}return false}
   if(o.esh>0){if(k!=='X')sw2One('hit_elite_shield',{x:o.x,v:k==='H'||k==='Q'?1:.7});o.esh-=a*P.mul*(k==='H'||k==='Q'?2:1);o.hf=.08;spark(o.x,cy(o),'#6fb8ff',6);if(o.esh<=0){o.esh=0;sw2One('guard_break',{x:o.x,p:1.2});ring(o.x,cy(o),50,'#6fb8ff');pops.push({x:o.x,y:cy(o)-30,t:'Shield broken',l:.8,c:'#6fb8ff'})}return false}}
- const col=k==='L'?WP[P.w].lc:k==='H'?WP[P.w].hc:k==='X'?'#ffe14a':SRQ?WP[7].hc:'#ffd24a';
+ const col=k==='L'?WP[P.w].lc:k==='H'?WP[P.w].hc:k==='X'?SRQ===2?WP[7].hc:'#ffe14a':SRQ?WP[7].hc:'#ffd24a';
  if(o.guard>0){
   if(k==='H'||k==='A'||k==='Q'){o.guard=0;shake=Math.max(shake,10);hst=Math.max(hst,.08);flash=Math.max(flash,.12);spark(o.x,cy(o),'#ff3b5c',24);ring(o.x,cy(o),60,'#ff3b5c');say('Guard broken! Strike now',1.2);
    if(o===B){B.s='stagger';B.t=2.4;B.sb=6;sfx('c_shield_break',{x:B.x});B.combo=0;B.base=G-34;dmg(B,12/P.mul,col)}
@@ -1582,8 +1582,8 @@ function hurtFoe(o,a,k){a*=trMul(k)*srMul(k)*bqArmour(o);   /* the trident's tid
  afterHit(o);return true}
 /* ---------- Storm's Rage's lightning (the owner: "all attacks are blue thunder") ----------
    srBolt: a bolt from x0,y0 to x,y, kept in bolts with the storm's own and drawn by srBoltDraw. l: its life in seconds (m: the same, for the
-   fade), w: its width, hd: a glow where it leaves the axe. Its seed sd is drawn once, here, so every frame draws the same bolt (srBoltDraw
-   uses hsh and T, never rnd). It is never a zone: the storm's lightning that counts towards finding this axe is the weather's (z.bolt) alone */
+   fade), w: its width, hd: a glow where it leaves the axe, bw: how far its middle curves to the side (0: straight). Its seed sd is drawn
+   once, here, so every frame draws the same bolt (srBoltDraw uses hsh and T, never rnd). It is never a zone: the storm's lightning that counts towards finding this axe is the weather's (z.bolt) alone */
 function srBolt(x0,y0,x,y,o){const b=Object.assign({x0,y0,x,y,l:.26,w:1,ft:1,sd:rnd()*1000|0},o);b.m=b.m||b.l;bolts.push(b);return b}
 /* finding Storm's Rage. The owner: unlock every other weapon, then be "hit by storm weather lightning 10 times in one level".
    srStruck runs when a strike of the storm's lightning really hurts the hero (the zones step calls it only if hurtP left P.hurt set: a strike the
@@ -1603,7 +1603,7 @@ function srStruck(){
  flash=Math.max(flash,.45);shake=Math.max(shake,14);sfx('weapon_unlock',{v:.75});
  qfSay(sgTx("The storm chose you! Storm's Rage is yours: carry it from the Inventory in the camp."),5,3)}
 function srBoltDraw(b){const w=b.w||1,u=clamp(b.l/b.m,0,1),dx=b.x-b.x0,dy=b.y-b.y0,L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,n=Math.max(3,Math.min(14,Math.round(L/24))),amp=Math.min(26,L*.14)*w,C=AUC[7];
- const pts=[[b.x0,b.y0]];for(let i=1;i<n;i++){const t=i/n,o=(hsh(i,b.sd)-.5)*2*amp*Math.sqrt(Math.sin(t*PI));pts.push([b.x0+dx*t+nx*o,b.y0+dy*t+ny*o])}pts.push([b.x,b.y]);
+ const pts=[[b.x0,b.y0]];for(let i=1;i<n;i++){const t=i/n,o=(hsh(i,b.sd)-.5)*2*amp*Math.sqrt(Math.sin(t*PI))+(b.bw||0)*Math.sin(t*PI);pts.push([b.x0+dx*t+nx*o,b.y0+dy*t+ny*o])}pts.push([b.x,b.y]);
  g.save();g.lineJoin='round';g.lineCap='round';const al=Math.min(1,u*1.8)*(.78+.22*hsh(Math.floor(T*40),b.sd));
  g.beginPath();g.moveTo(pts[0][0],pts[0][1]);for(let i=1;i<=n;i++)g.lineTo(pts[i][0],pts[i][1]);
  g.globalAlpha=al*.35;g.strokeStyle=C[0];g.lineWidth=9*w;g.stroke();g.globalAlpha=al;g.strokeStyle=C[1];g.lineWidth=3.6*w;g.stroke();g.strokeStyle='#ffffff';g.lineWidth=1.5*w;g.stroke();
@@ -1623,6 +1623,38 @@ let SRQ=0;   /* set while Storm's Rage's skill hurts a foe: hurtFoe shows the hi
    (the held Thunderfall is the next step). Near Quake Slam: 34 damage, the same 8 s recharge */
 const SRK={c:.14,f:.19,t:.42,r:420,d:34,s:1,e:16,er:56,off:6,tip:64,lo:.42,
  hn:5,hx:1.5,hc:.27,hd:16,hs:.6,jv:620,jt:.4,ap:.1,dv:1250,sr:240,sd:44,cn:6,ce:10,ld:.45};   /* Thunderfall: hn more bolts, hx times quicker, a cycle ending at hc, each hd damage and hs s of stun; the leap (jv up, at most jt s, ap s at the top, dv down); the smash (reaching sr to each side, sd damage), cn strikes along the cracks of ce each; ld s to rise after it */
+/* ---------- Storm's Rage in water (2026-12-21) ----------
+   The owner: "when a storm's rage is in water using any skill except light atk will shock the water. The axe will have lighting coming out of it a
+   small aoe wherever it strikes. When inside the water, throwing a lighting bolt will split into 3 and hit wherever you aim. When you throw the axe
+   there will be a tiny lighting bolt doing a 360 small aoe where it goes. When stuck inside an enemy, it will repeatedly shock them, increasing the
+   stun to 4 seconds. The g and ariel smash inside the water will be both 35% bigger and do some damage throughout the entire body of water."
+   In water is wtIn (a flooded island, or the sea): the hero's own middle for what the hands do, the axe's own point once it is thrown.
+   The heavy attack (strike): a shock round the blow, SRW.x ahead (srShock: SRW.d within SRW.r, so past the blade's own reach too).
+   Thunderbolt: three bolts, one along the aim, the two others SRW.fan to its sides or, while a foe not yet struck is within SRW.wd of the aim,
+   curving to the nearest (foes on the sea floor stand in a row: a straight side bolt would go into the sand or over their heads). A foe is struck by
+   one of them at most and splashed at most once; each burst is SRW.big times as wide; then the whole water takes it (srSea, SRW.sb). Thunderfall's
+   bolts split too (the whole water only at the first, the tap's); its smash and the Air Smash burst SRW.big times as wide, then the whole water
+   (SRW.sm, SRW.sa). Bigger is size only: the blow's own damage stays.
+   The throw: a small bolt runs round the flying axe, out and home (srXAura: SRW.ad to each foe within SRW.ar, once a way); stuck in a foe, the axe
+   shocks it SRW.zn times, every SRW.zi s (SRW.zd), and the stun is SRW.st s: as long as the throw's recharge, so in water one foe can be kept
+   stunned by throws.
+   All the small shocks are srZap: indirect hits ('X') in the axe's blue, so they break no guard, never crit and hold no frame; a boss, a mini boss
+   or a totem is shocked but not stunned. None of it ever hurts the hero, and the fists never shock (the axe away) */
+const SRW={r:90,d:8,x:70,fan:.22,wd:.55,big:1.35,sb:6,sm:14,sa:10,ar:46,ad:6,zn:8,zi:.5,zd:4,st:4};
+/* the foes in the water with the hero (one body of water: an island's flood from end to end, or the sea); a flyer above it or a foe on a dry ledge is not */
+const wtFoes=()=>foes().filter(o=>wtIn(o));
+/* one small shock (SRQ 2: hurtFoe shows this indirect hit in the axe's blue; a storm's charge counts for it too). No hit-stop and no shake of its own */
+function srZap(o,d){const h=hst,k=shake;SRQ=2;try{return hurtFoe(o,d,'X')}finally{SRQ=0;if(foes().includes(o)){hst=h;shake=k}}}
+/* n thin bolts from x,y out to all sides, about r long and a little flat (hsh, no rnd) */
+function srWeb(x,y,r,n,w){for(let i=0;i<n;i++){const a=(i+hsh(i,x|0)*.8)/n*TAU,q=r*(.6+.4*hsh(i+9,y|0));srBolt(x,y,x+Math.cos(a)*q,y+Math.sin(a)*q*.75,{l:.24,w})}}
+/* the water round x,y takes a shock: lightning crawls out through it, and every foe in the water within r is hurt d */
+function srShock(x,y,r,d){const C=AUC[7];srWeb(x,y,r,6,.55);ring(x,y,r,C[1]);spark(x,y,C[2],8);wtBubble(x,y,7,r);sfx('sw2_zap',{x,v:.7,p:.9});
+ for(const o of wtFoes())if(Math.hypot(o.x-x,cy(o)-y)<r+(o===B?30:12*Math.max(0,(o.sc||1)-1)))srZap(o,d)}
+/* the whole body of water takes it: lightning runs from x,y both ways through it to its ends (or the picture's), thinner for a small d, and every foe in
+   it that the blow itself did not reach (ex) is struck for d */
+function srSea(x,y,d,ex){const sea=oqIn(),y0=sea?y-50:wtLv+12,y1=sea?y+50:G-10,xa=Math.max(GX0+6,cam-60),xb=Math.min(WW-6,cam+W+60),w=d<10?.32:.6;
+ for(const q of [-1,1]){let px=x,py=clamp(y,y0,y1);for(let i=0;i<16;i++){const qx=px+q*(60+60*hsh(i,q+3)),qy=lerp(y0,y1,hsh(i+5,q+3));if(qx<xa||qx>xb)break;srBolt(px,py,qx,qy,{l:.3+.02*i,w});px=qx;py=qy}}
+ for(const o of wtFoes())if(!ex.includes(o)){const oy=cy(o);srBolt(o.x+24*(hsh(o.x|0,1)-.5),Math.max(y0,oy-60),o.x,oy,{l:.28,w:.6});wtBubble(o.x,oy,4,14);srZap(o,d)}}
 /* the axe's top spike, hero-relative (facing right), for a weapon angle a pushed out by off: drawP's hand round the shoulder (aa), then the haft */
 function srTip(a,off){const aa=clamp(a,-2.8,1.8)*.7+.35,L=off+SRK.tip;return[3.9+Math.cos(aa)*9.8+Math.cos(a)*L,-38.6+Math.sin(aa)*9.8+Math.sin(a)*L]}
 /* the bolt's angle, hero-relative (0 ahead, + down), from the shoulder; ex: foes already struck, aimed at only when there is no other. Standing,
@@ -1644,7 +1676,8 @@ function srTurn(hd){if(hd){P.f=hd;return}if(sgAim())return;const fo=foes().filte
    through SRQ). It strikes BEFORE the landing (the axe's wave strikes after), so it leaves the foe as it found it: no stun, and a raised
    guard stops it (the landing breaks the guard, as for every weapon): a staggered foe takes 1.6 times the cut and the landing, which would
    lift the move over the Air Smash's share. Pressed low, the spike is already through the floor: no bolt is drawn under it, the burst still
-   comes. Over a pit the bolt runs off the bottom with no burst. Off on flooded islands, like every downslam: there it is the plain Air Smash */
+   comes. Over a pit the bolt runs off the bottom with no burst. Off on flooded islands, like every downslam: there it is the
+   plain Air Smash, bigger and shocking the whole water where it lands in it (SRW, plungeLand) */
 const SRA={hg:.14,ang:1.5,off:2,br:60,w:2.2};
 const plHang=()=>P.dzk==='sr'?SRA.hg:.09;
 /* the floor the hero lands on from (x,y), by land()'s own rule: the nearest live ledge under the feet (none while it drops through them,
@@ -1673,9 +1706,9 @@ function srDiveLand(){const C=AUC[7];sfx('sw2_zap',{x:P.x,v:.6});spark(P.x,P.y-6
    It comes home unasked only when the place of the fight is gone: a new island (P.srGs), a walk, a scene (scFin and scExe call srHome
    before scCtx, so a finisher is the axe's, not the fists'), the forge, a fall into a pit or the sea. P is new on every run.
    It strikes the first foe it touches ('Q', blue through SRQ: it breaks a raised guard), stuns it SRT.st s (stun: never a boss or a mini
-   boss) and sticks. A throw that does not land (a ward, an elite shield, a roaring mini boss) glances off and falls; one that kills, or a
+   boss; in water SRW.st s, and it goes on shocking it) and sticks. A throw that does not land (a ward, an elite shield, a roaring mini boss) glances off and falls; one that kills, or a
    foe that leaves the fight any other way (down, gone, a boss that vanishes or changes), lets it drop there.
-   SRT: q the throw's recharge (longer than the stun and the yank's together, so one foe cannot be kept stunned by throws), w the wind-up, f the
+   SRT: q the throw's recharge (longer than the stun and the yank's together, so one foe cannot be kept stunned by throws; in water, SRW, it can), w the wind-up, f the
    follow-through after it, v its speed, r its reach, d damage (the throw, the yank and the way home), st the stun, bv its speed coming back, c the catch distance, sp its spin, gm the grip to
    its middle, hl its middle to the blade's, sa its angle stuck in a foe, pl how far the planted blade is drawn above the floor; the yank: pv how
    fast the foe is dragged, pd how far in front of the hero it stops, pt the longest it lasts (its stun: pt and 0.4 s more) */
@@ -1692,10 +1725,10 @@ function srHd(x,h){if((x.h|0)===h)return;const k=h?SRT.hl:-SRT.hl;x.x+=Math.cos(
 function srQkey(){srSync();const x=P.srX;
  if(x){   /* the recall: out of a foe it yanks it (srYank); from anywhere else it flies home and hurts every foe on its way, once each (x.rh) */
   if(x.s==='stuck'&&foes().includes(x.o))return srYank(x,x.o);
-  srHd(x,0);x.s='back';x.t=0;x.o=null;x.hit=[];x.rh=1;sfx('sw2_zap',{x:x.x,v:.6,p:1.3});spark(x.x,x.y,AUC[7][2],8);return}
+  srHd(x,0);x.s='back';x.t=0;x.o=null;x.hit=[];x.zh=[];x.rh=1;sfx('sw2_zap',{x:x.x,v:.6,p:1.3});spark(x.x,x.y,AUC[7][2],8);return}
  P.srW=SRT.w;P.srQ=SRT.q;sfx('swing_axe_heavy',{p:.9})}
 function srLoose(){const an=aimAng(),x=P.x+P.f*18,y=P.y-34;
- P.srX={s:'fly',h:0,x,y,vx:P.f*Math.cos(an)*SRT.v,vy:Math.sin(an)*SRT.v,a:P.f>0?-2.2:PI+2.2,t:0,dd:0,o:null,f0:1,dx:0,dy:0,sd:P.f,el:0,hit:[],on:false};
+ P.srX={s:'fly',h:0,x,y,vx:P.f*Math.cos(an)*SRT.v,vy:Math.sin(an)*SRT.v,a:P.f>0?-2.2:PI+2.2,t:0,dd:0,o:null,f0:1,dx:0,dy:0,sd:P.f,el:0,hit:[],zh:[],on:false};
  P.srF=SRT.f;sfx('sw2_zap',{x,v:.8,p:1.1});spark(x,y,AUC[7][2],8)}
 function srCatch(){P.srX=null;const C=AUC[7],x=P.x+P.f*10,y=P.y-34;sfx('sw2_axe_ground',{v:.5,p:1.3});sfx('sw2_zap',{v:.5});spark(x,y,C[2],10);rings.push({x,y,l:.2,m:.2,R:26,c:C[1]})}
 /* the floor met going down from py to y at x: the ground, or a ledge that is still up (land()'s rule); null for none */
@@ -1708,7 +1741,7 @@ function srStick(x,q){x.hit.push(q);let ok=false;SRQ=1;try{ok=hurtFoe(q,SRT.d,'Q
  const C=AUC[7];spark(x.x,x.y,C[2],10);
  if(!ok){srDrop(x,1);return}   /* it did not land: it glances off */
  if(!foes().includes(q)){srDrop(x,0);return}   /* it killed or floored the foe: it drops there */
- stun(q,SRT.st);x.s='stuck';x.o=q;x.h=1;x.f0=q.f||1;x.sd=x.vx<0?-1:1;
+ const wet=wtIn(x);stun(q,wet?SRW.st:SRT.st);x.zn=wet?SRW.zn:0;x.zt=SRW.zi*.9;x.s='stuck';x.o=q;x.h=1;x.f0=q.f||1;x.sd=x.vx<0?-1:1;
  x.dx=clamp(x.x-q.x,-6,6)*x.f0;x.dy=clamp(x.y-cy(q),-10*(q.sc||1),4*(q.sc||1));x.a=srStA(x);
  ring(x.x,x.y,44,C[1]);sfx('sw2_zap',{x:x.x});hst=Math.max(hst,.06)}
 /* Q with the axe stuck in a foe (the owner, 2026-12-21: "the enemy that the axe is stuck with gets pulled towards you", "enemy being pulled
@@ -1717,7 +1750,7 @@ function srStick(x,q){x.hit.push(q);let ok=false;SRQ=1;try{ok=hurtFoe(q,SRT.d,'Q
    hurting nobody on that short way. A foe a stun does not work on (a boss, a mini boss, a totem, the sea's) is not dragged: it is hurt and the
    axe comes straight home. */
 const srPull=o=>!(o===B||o.mini||o.oq||o.t==='totem');
-function srTear(x){x.o=null;srHd(x,0);x.s='back';x.t=0;x.rh=0;spark(x.x,x.y,AUC[7][2],8)}
+function srTear(x){x.zh=[x.o];x.o=null;srHd(x,0);x.s='back';x.t=0;x.rh=0;spark(x.x,x.y,AUC[7][2],8)}
 function srYank(x,o){SRQ=1;try{hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
  if(P.srX!==x)return;   /* the blow began a scene (a finisher): the axe is home already */
  const C=AUC[7];spark(x.x,x.y,C[2],12);ring(x.x,x.y,40,C[1]);sfx('dagger_pull',{x:x.x,p:.75});sfx('sw2_zap',{x:x.x,v:.7,p:1.1});
@@ -1726,12 +1759,20 @@ function srYank(x,o){SRQ=1;try{hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
 /* an axe stuck in its foe: the blade deep in, the haft up and out towards where it came from (SRT.sa, so it stays clear of a hero who
    comes to punch), turning with the foe */
 const srStA=x=>{const d=x.sd*(((x.o&&x.o.f)||1)*x.f0);return d>0?SRT.sa:PI-SRT.sa};
+/* in water a small bolt runs round the flying axe, out and home (its head at the angle x.za, drawn by srXDraw), and shocks every foe within SRW.ar, once
+   a way (x.zh; the foe just yanked is spared). False: a shock began a scene, and the axe is home */
+function srXAura(x,dt){const L=x.zh||(x.zh=[]);x.za=(x.za||0)+dt*22;
+ if((x.zl=(x.zl||0)-dt)<=0){x.zl=.06;wtBubble(x.x,x.y,1,20)}
+ for(const o of wtFoes())if(!L.includes(o)&&Math.hypot(o.x-x.x,cy(o)-x.y)<SRW.ar+(o===B?30:12*Math.max(0,(o.sc||1)-1))){L.push(o);
+  spark(o.x,cy(o),AUC[7][1],5);srBolt(x.x,x.y,o.x,cy(o),{l:.14,w:.5});sfx('sw2_zap',{x:o.x,v:.4,p:1.3});srZap(o,SRW.ad);if(P.srX!==x)return false}
+ return true}
 /* every tick, whatever is in hand */
 function srXStep(dt){
  srSync();
  if(P.srQ>0)P.srQ=Math.max(0,P.srQ-dt);if(P.srF>0)P.srF-=dt;
  if(P.srW>0&&(P.srW-=dt)<=0){P.srW=0;srLoose()}
  const x=P.srX;if(!x)return;x.t+=dt;
+ if((x.s==='fly'||x.s==='back')&&wtIn(x)&&!srXAura(x,dt))return;
  if(x.s==='fly'){
   for(let i=0;i<2&&P.srX===x&&x.s==='fly';i++){const h=dt/2,q=foes().find(o=>!x.hit.includes(o)&&srNear(o,x.x,x.y));
    if(q){srStick(x,q);break}
@@ -1749,7 +1790,10 @@ function srXStep(dt){
   if(x.y>H+40)srHome()}   /* a pit: home */
  else if(x.s==='stuck'){const o=x.o;
   if(!o||!foes().includes(o)){srDrop(x,0);return}   /* the foe is down, dead, gone or busy: it drops out there */
-  x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x)}
+  x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x);
+  if(x.zn>0&&(x.zt-=dt)<=0){x.zt+=SRW.zi;x.zn--;const oy=cy(o);   /* in water it goes on shocking its foe */
+   for(let i=0;i<3;i++){const a=hsh(i,x.zn)*TAU;srBolt(x.x,x.y,o.x+Math.cos(a)*20,oy+Math.sin(a)*26,{l:.16,w:.42})}
+   ring(o.x,oy,30,AUC[7][1]);wtBubble(o.x,oy,3,12);sfx('sw2_zap',{x:o.x,v:.45,p:1.15});srZap(o,SRW.zd);if(P.srX!==x)return;if(!foes().includes(o))srDrop(x,0)}}
  else if(x.s==='pull'){const o=x.o;
   if(!o||!foes().includes(o)){srTear(x);return}   /* it fell on the way (a pit, another blow) */
   const q=o.x-P.x,m=Math.min(SRT.pv*dt,Math.abs(q)-SRT.pd);
@@ -1767,7 +1811,10 @@ function srXDraw(){const x=P&&P.srX;if(!x||P.srGs!==gs||FG)return;
  const C=AUC[7],en=(P.en&&P.en[7])|0,a=x.a,lo=x.s==='floor'||x.s==='fall'?SRT.pl:0,mx=x.h?x.x-Math.cos(a)*SRT.hl:x.x,my=(x.h?x.y-Math.sin(a)*SRT.hl:x.y)-lo,fl=x.s==='fly'||x.s==='back';
  if(fl){halo(mx,my,34,C[0],.55);const q=Math.floor(T*24);g.lineCap='round';g.lineJoin='round';
   for(let k=0;k<3;k++){const a0=hsh(q,k)*TAU,r=20+8*hsh(q,k+5);g.strokeStyle=k?C[1]:C[2];g.lineWidth=k?1.4:2;g.beginPath();
-   for(let j=0;j<=4;j++){const b=a0+j*.45,rj=r+(hsh(q*5+j,k)-.5)*10,px=mx+Math.cos(b)*rj,py=my+Math.sin(b)*rj;if(j)g.lineTo(px,py);else g.moveTo(px,py)}g.stroke()}}
+   for(let j=0;j<=4;j++){const b=a0+j*.45,rj=r+(hsh(q*5+j,k)-.5)*10,px=mx+Math.cos(b)*rj,py=my+Math.sin(b)*rj;if(j)g.lineTo(px,py);else g.moveTo(px,py)}g.stroke()}
+  if(x.za!==undefined&&wtIn(x)){const al=g.globalAlpha,R=SRW.ar*.86,z=x.za,q2=Math.floor(T*30),pt=i=>{const b=z-2.2*(1-i/10),rr=R+(i%10?(hsh(q2+i*7,9)-.5)*13:0);return[mx+Math.cos(b)*rr,my+Math.sin(b)*rr]};   /* in water a small bolt runs round it (srXAura): bright at its head, thin at its tail */
+   for(const [w,c,k] of [[7,C[0],.4],[3.4,C[1],.95],[1.5,'#ffffff',1]])for(let i=0;i<10;i++){const p=pt(i),n=pt(i+1);g.globalAlpha=al*k*(.25+.75*i/9);g.strokeStyle=c;g.lineWidth=w*(.45+.55*i/9);g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(n[0],n[1]);g.stroke()}
+   g.globalAlpha=al;const h=pt(10);halo(h[0],h[1],15,C[1],.95);halo(h[0],h[1],6,'#ffffff',1)}}
  else halo(x.x,x.y-lo,22,C[0],.24+.1*Math.sin(T*4));
  const m=x.s==='stuck'||x.s==='pull'?(Math.cos(a)<0?-1:1):(x.sd<0?-1:1),la=m<0?PI-a:a;
  g.save();g.translate(mx,my);g.scale(m,1);weapon2(-Math.cos(la)*SRT.gm,-Math.sin(la)*SRT.gm,la,7,0,1,en);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
@@ -1783,13 +1830,13 @@ function srBoltStep(ld,hd,dt){
  if(!P.did){P.srA=srAim(P.hk?P.hs:null);if(P.e>=SRK.f){P.did=1;srBoltFire(P.srA,P.hk)}}
  if(!P.hk){   /* the tap; G still held at 0.3 s: Thunderfall (skEnd pops its name and sets the long recharge) */
   if(P.e>=.3&&P.gh&&K.g)skEnd(.3);else if(P.e>=SRK.t)skEnd(SRK.t);
-  if(P.hk){P.hf=1;P.srA0=P.srA;P.e=0;P.did=0;if(P.srHit)P.hs.push(P.srHit);srTurn(hd)}return}   /* the tap's target counts as struck */
+  if(P.hk){P.hf=1;P.srA0=P.srA;P.e=0;P.did=0;for(const o of P.srHs||[])P.hs.push(o);srTurn(hd)}return}   /* the tap's target counts as struck (in water, all three) */
  /* Thunderfall: SRK.hn more bolts, each raised from where the last one pointed, each at a foe not yet struck while there is one (P.hs); after the last,
     or as soon as G is let go after a bolt, the leap */
  if(P.e>=SRK.hc){P.hn++;P.hf=1-P.hn/SRK.hn;if(P.hn>=SRK.hn||!K.g)return srJump();P.srA0=P.srA;P.e=0;P.did=0;srTurn(hd)}}
 /* Thunderfall's leap: up with the axe raised (SRK.jv), at the top a bolt from the sky strikes the axe and the hero hangs (SRK.ap), then the dive
    (SRK.dv) and the smash where it lands. Nothing landed on within 1.8 s (off the island): it ends, as the Jump Smash does. In water (a flood
-   or the ocean) there is no leap: the smash bursts where the hero is, without cracks; a dive that ends in water bursts there the same way */
+   or the ocean) there is no leap: the smash bursts where the hero is, without cracks, and wider (SRW); a dive that ends in water bursts there the same way */
 function srJump(){P.hf=0;P.e=0;P.did=0;
  if(oqIn()||wtIn(P)){P.srJ=4;srSmash(1);return}
  P.srJ=1;P.vy=-SRK.jv;P.on=false;sfx('swing_axe_heavy',{v:.8,p:.75});spark(P.x,P.y-6,AUC[7][1],12)}
@@ -1802,13 +1849,13 @@ function srJumpStep(ld){
 /* the smash: a blue blast SRK.sr wide (SRK.sd as 'Q', and Quake Slam's daze), lightning bursting out of the blow, cracks, Quake Slam's two
    ground waves and its rule for the ledges around, and SRK.cn bolts striking along the cracks one after another, both ways, on the ground it
    landed on (a ledge: only along the ledge). wet: in water, the blast and the bolts out of it only */
-function srSmash(wet){const x=P.x,y=P.y,C=AUC[7],R=SRK.sr;
+function srSmash(wet){const x=P.x,y=P.y,C=AUC[7],R=SRK.sr*(wet?SRW.big:1),st=[];
  sfx('skill_quake',{p:.7});sfx('thunder_strike',{x,v:1});shake=Math.max(shake,26);hst=Math.max(hst,.12);flash=Math.max(flash,.3);
  blast(x,R*.8,C[0],y,1);ring(x,y-4,R,C[1]);   /* 1: no crack of blast()'s own (on dry ground the smash makes its big one below, as Quake Slam does) */
  ring(x,y-4,R*.6,C[2]);spark(x,y-10,C[2],30);
  for(let i=0;i<8;i++){const a=PI+(i+.5)/8*PI,d=R*(.5+.4*hsh(i,x|0));srBolt(x,y-8,x+Math.cos(a)*d,y-8+Math.sin(a)*d*.5,{l:.32,w:.8})}
- SRQ=1;try{foes().forEach(o=>{if(Math.abs(o.x-x)<R+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(cy(o)-(y-26))<120&&hurtFoe(o,SRK.sd,'Q'))quakeDaze(o,1.6)})}finally{SRQ=0}
- if(wet)return;
+ SRQ=1;try{foes().forEach(o=>{if(Math.abs(o.x-x)<R+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(cy(o)-(y-26))<120*(wet?SRW.big:1)&&hurtFoe(o,SRK.sd,'Q')){st.push(o);quakeDaze(o,1.6)}})}finally{SRQ=0}
+ if(wet){srWeb(x,y-20,R*.6,8,.9);wtBubble(x,y-20,16,R);srSea(x,y-20,SRW.sm,st);return}
  debris(x,y,th.dirt[0],28);cracks.push({x,y,l:7,big:1});
  if(y>G-130)pw.push({x,vx:430,d:16,l:.95,hit:[],sr:1},{x,vx:-430,d:16,l:.95,hit:[],sr:1});   /* sr: Storm's Rage's own (srPwHit) */
  PL.forEach(p=>{if(!p.dead&&Math.abs(p.y-y)>2&&Math.abs(p.x+p.w/2-x)<240&&Math.abs(p.y-y)<200)breakPlat(p,12)});
@@ -1817,19 +1864,27 @@ function srSmash(wet){const x=P.x,y=P.y,C=AUC[7],R=SRK.sr;
 function srCrackStrike(x,y){if(mode!=='play')return;const C=AUC[7];srBolt(x+(rnd()-.5)*40,Math.min(-10,y-460),x,y-2,{l:.22,w:1});cracks.push({x,y,l:2.5});ring(x,y-4,46,C[1]);spark(x,y-8,C[2],10);blasts.push({x,y,r:44,c:C[0],l:.3,m:.3,dl:0});sfx('sw2_zap',{x,v:.6});
  SRQ=1;try{foes().forEach(o=>{if(Math.abs(o.x-x)<44+((o.sc||1)>1?14*(o.sc-1):0)&&Math.abs(fy(o)-y)<70)hurtFoe(o,SRK.ce,'Q')})}finally{SRQ=0}}
 function srBoltFire(a,held){
- const t=srTip(a,SRK.off),x0=P.x+P.f*t[0],y0=P.y+t[1],ux=P.f*Math.cos(a),uy=Math.sin(a),bk=SRK.off+SRK.tip;
- let L=SRK.r,hit=null;if(y0>=G-2)L=0;else if(uy>.02)L=Math.min(L,(G-y0)/uy);   /* down to the ground */
- if(ux>0)L=Math.min(L,Math.max(0,(WW-10-x0)/ux));else if(ux<0)L=Math.min(L,Math.max(0,(GX0+10-x0)/ux));   /* not past the island's ends */
- for(const o of foes()){const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6,k=al+(held&&P.hs.includes(o)?1e6:0);   /* along the haft too (bk back from the spike to the hand); a held bolt passes over the foes already struck while there is another in its path */
-  if(al>-bk-rad&&al<L+rad&&sd<rad&&(!hit||k<hit.k))hit={o,t:al,k}}
- P.srHit=hit?hit.o:null;
- const x1=hit?hit.o.x:x0+ux*L,y1=hit?cy(hit.o):y0+uy*L,C=AUC[7];   /* it ends on the foe it strikes */
- srBolt(x0,y0,x1,y1,{l:.3,w:1.25,hd:1});
- sfx('thunder_strike',{x:x1,v:.8});flash=Math.max(flash,.14);shake=Math.max(shake,10);hst=Math.max(hst,.05);
- ring(x1,y1,SRK.er+10,C[1]);spark(x1,y1,C[2],14);blasts.push({x:x1,y:y1,r:SRK.er,c:C[0],l:.3,m:.3,dl:0});
- if(y1>=G-4){debris(x1,G,th.dirt[0],8);cracks.push({x:x1,y:G,l:2.5})}
- SRQ=1;try{if(hit){if(held)P.hs.push(hit.o);if(hurtFoe(hit.o,held?SRK.hd:SRK.d,'Q'))stun(hit.o,held?SRK.hs:SRK.s)}
-  for(const o of foes())if(o!==(hit&&hit.o)&&Math.hypot(o.x-x1,cy(o)-y1)<SRK.er+(o===B?30:0))hurtFoe(o,SRK.e,'Q')}finally{SRQ=0}}
+ const t=srTip(a,SRK.off),x0=P.x+P.f*t[0],y0=P.y+t[1],bk=SRK.off+SRK.tip,C=AUC[7],wet=wtIn(P),er=SRK.er*(wet?SRW.big:1),st=[],ends=[];   /* st: the foes struck, each by one bolt (three in water, SRW.fan apart) */
+ for(const da of wet?[0,-SRW.fan,SRW.fan]:[0]){const ux=P.f*Math.cos(a+da),uy=Math.sin(a+da);
+  let L=SRK.r,hit=null;if(y0>=G-2)L=0;else if(uy>.02)L=Math.min(L,(G-y0)/uy);   /* down to the ground */
+  if(ux>0)L=Math.min(L,Math.max(0,(WW-10-x0)/ux));else if(ux<0)L=Math.min(L,Math.max(0,(GX0+10-x0)/ux));   /* not past the island's ends */
+  for(const o of foes()){if(st.includes(o))continue;const ox=o.x-x0,oy=cy(o)-y0,al=ox*ux+oy*uy,sd=Math.abs(ox*uy-oy*ux),rad=o===B?44:22*(o.sc||1)+6,k=al+(held&&P.hs.includes(o)?1e6:0),bend=da&&Math.hypot(ox,oy)<SRK.r&&Math.abs(Math.atan2(oy,ox*P.f)-a)<SRW.wd;   /* along the haft too (bk back from the spike to the hand); a held bolt passes over the foes already struck while there is another in its path */
+   if((bend||al>-bk-rad&&al<L+rad&&sd<rad)&&(!hit||k<hit.k))hit={o,t:al,k}}
+  if(!da)P.srHit=hit?hit.o:null;
+  if(hit)st.push(hit.o);
+  ends.push({o:hit?hit.o:null,x:hit?hit.o.x:x0+ux*L,y:hit?cy(hit.o):y0+uy*L,s:hit?Math.sign(da):0})}   /* it ends on the foe it strikes */
+ P.srHs=st;
+ const e0=ends[0],an=Math.atan2(e0.y-y0,e0.x-x0),fk=wet?Math.min(40,Math.hypot(e0.x-x0,e0.y-y0)*.3):0,xk=x0+Math.cos(an)*fk,yk=y0+Math.sin(an)*fk;   /* in water it leaves the axe as one bolt and forks (at xk,yk) */
+ if(wet)srBolt(x0,y0,xk,yk,{l:.3,w:1.4,hd:1});
+ for(const e of ends){const q=Math.min(46,Math.hypot(e.x-xk,e.y-yk)*.2);   /* bw: the curve of a side bolt, over the first foe or under it (not into the floor) */
+  srBolt(xk,yk,e.x,e.y,wet?{l:.3,w:1,bw:P.f*(e.s>0?Math.min(q,Math.max(0,G-6-Math.max(yk,e.y))):-q*(e.s<0))}:{l:.3,w:1.25,hd:1})}
+ sfx('thunder_strike',{x:e0.x,v:.8});flash=Math.max(flash,.14);shake=Math.max(shake,10);hst=Math.max(hst,.05);
+ for(const e of ends){ring(e.x,e.y,er+10,C[1]);spark(e.x,e.y,C[2],14);blasts.push({x:e.x,y:e.y,r:er,c:C[0],l:.3,m:.3,dl:0});if(wet)wtBubble(e.x,e.y,6,24);
+  if(e.y>=G-4){debris(e.x,G,th.dirt[0],8);cracks.push({x:e.x,y:G,l:2.5})}}
+ const sp=st.slice();   /* struck or splashed: once each */
+ SRQ=1;try{for(const e of ends)if(e.o){if(held)P.hs.push(e.o);if(hurtFoe(e.o,held?SRK.hd:SRK.d,'Q'))stun(e.o,held?SRK.hs:SRK.s)}
+  for(const e of ends)for(const o of foes())if(!sp.includes(o)&&Math.hypot(o.x-e.x,cy(o)-e.y)<er+(o===B?30:0)){sp.push(o);hurtFoe(o,SRK.e,'Q')}}finally{SRQ=0}
+ if(wet&&!held)srSea(x0,y0,SRW.sb,sp)}
 function zap(o){sfx('sw2_zap',{x:o.x});const L=P.stm,x=o.x,y=cy(o);bolts.push({x,y,l:.22,sd:rnd()*100});flash=Math.max(flash,.1);
  defer(()=>{foes().forEach(t=>{if(Math.abs(t.x-x)<75&&Math.abs(cy(t)-y)<90)hurtFoe(t,14+5*L,'X')})})}
 function clearEnemies(){enemies.forEach(o=>{if(!o.dead&&o.stuck>0){for(let i=0;i<o.stuck;i++)dropDagger(o.x,cy(o));o.stuck=0}if(!o.dead&&o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0}});enemies=[]}
@@ -1918,7 +1973,7 @@ function srLitStep(dt){const v=P.srLit||0;P.srLit=srLitOn()?Math.min(1,v+dt/SRL.
    mark down to the axe's spike (srRodHit) instead of striking the mark: no one is hurt there, the unlock's count is not touched (the axe is
    yours already), and P.srChg is set to SRC.t s (a new bolt starts it again: it never stacks). While it runs, srMul gives every Storm's Rage
    hit SRC.b more damage: its swings (L and H with the axe in hand, not the fists') and every blow of its own made under SRQ (Thunderbolt,
-   Thunderfall with its smash's two ground waves, the Air Smash's bolt, the throw; not the Razor Dash boon's cut, a light hit too, as trMul). The axe in hand glows SRC.gl
+   Thunderfall with its smash's two ground waves, the Air Smash's bolt, the throw, its shocks in water; not the Razor Dash boon's cut, a light hit too, as trMul). The axe in hand glows SRC.gl
    meanwhile (srLv: at least that much of srLitDraw, flickering in its last 1.5 s), and its marks turn the axe's blue while it is held
    (drawBoltZone). The bolt ends on the spike where the main draw last drew it (P.srTp, a world point: srWp maps the drawing's own transform
    back to the one drawP began in, so a guard, a swing, a lean or a turn are all followed), else on the spike at rest (srRestTip: srTip is
@@ -4951,13 +5006,14 @@ const TRSEA='#3fc8f0';
 /* on the way down the blade cuts whatever it passes through, for half the damage */
 function plungeCut(){const h=plungeHit();foes().forEach(o=>{if(!P.hs.includes(o)&&Math.abs(o.x-P.x)<30+((o.sc||1)>1?12*(o.sc-1):0)&&cy(o)>P.y-40&&cy(o)<P.y+40){P.hs.push(o);hurtFoe(o,h.d*.5,'H')}})}
 function plungeLand(){if(P.w===6)trTide(P.x,P.y);   /* the trident's Air Smash sends a tide */
- const h=plungeHit(),x=P.x;sfx('air_smash',{v:Math.min(1,.6+h.r/250),p:Math.sqrt(95/h.r)});shake=Math.max(shake,13);hst=Math.max(hst,.06);flash=Math.max(flash,.1);blast(x,h.r,h.col,P.y);ring(x,P.y-4,h.r,h.col);ring(x,P.y-4,h.r*.55,'#ffffff');debris(x,P.y,th.dirt[0],14);cracks.push({x,y:P.y,l:3});
+ const h=plungeHit(),x=P.x,wet=P.w===7&&!P.fst&&wtIn(P),st=[];if(wet)h.r*=SRW.big;   /* Storm's Rage landing in water: wider, and the whole water takes it (SRW) */sfx('air_smash',{v:Math.min(1,.6+h.r/250),p:Math.sqrt(95/h.r)});shake=Math.max(shake,13);hst=Math.max(hst,.06);flash=Math.max(flash,.1);blast(x,h.r,h.col,P.y);ring(x,P.y-4,h.r,h.col);ring(x,P.y-4,h.r*.55,'#ffffff');debris(x,P.y,th.dirt[0],14);cracks.push({x,y:P.y,l:3});
  /* the trident: a crown of water thrown up around the blow: drops that rise and fall, a foam ring and a wide pale ring */
  if(P.w===6){ring(x,P.y-4,h.r*1.3,'#bff4ff');ring(x,P.y-10,h.r*.8,'#ffffff');if(fx.length<600)for(let i=0;i<26;i++)fx.push({x:x+(rnd()-.5)*h.r*1.3,y:P.y-4,vx:(rnd()-.5)*420,vy:-200-rnd()*340,l:.5+rnd()*.4,c:i%3?'#bff4ff':'#ffffff',s:2.5+rnd()*3,rd:1})}
  for(let i=0;i<10;i++)fx.push({x:x+(rnd()-.5)*h.r*1.4,y:P.y-2,vx:(rnd()-.5)*260,vy:-80-rnd()*200,l:.35+rnd()*.2,c:h.col,s:3+rnd()*2,rd:1,gl:1,nog:1});
  foes().forEach(o=>{const dx=o.x-x,big=(o.sc||1)>1;
-  if(Math.abs(dx)<h.r+(big?14*(o.sc-1):0)&&Math.abs(fy(o)-P.y)<70&&hurtFoe(o,P.hs.includes(o)?h.d*.5:h.d,'H')){stun(o,.5);
-   if(o!==B&&!o.mini&&!o.dead&&o.t!=='totem'&&!FLY[o.t]&&Math.abs(dx)<46)o.x=clamp(x+(dx>=0?1:-1)*46,20,WW-20)}})}
+  if(Math.abs(dx)<h.r+(big?14*(o.sc-1):0)&&Math.abs(fy(o)-P.y)<70&&hurtFoe(o,P.hs.includes(o)?h.d*.5:h.d,'H')){st.push(o);stun(o,.5);
+   if(o!==B&&!o.mini&&!o.dead&&o.t!=='totem'&&!FLY[o.t]&&Math.abs(dx)<46)o.x=clamp(x+(dx>=0?1:-1)*46,20,WW-20)}});
+ if(wet){srWeb(x,P.y-20,h.r*.9,8,.8);sfx('thunder_strike',{x,v:.8});srSea(x,P.y-20,SRW.sa,st)}}
 function skyShot(){sfx('sky_shot');
  const a=WP[3].H,t=P.lock&&foes().includes(P.lock)&&cy(P.lock)>P.y-20?P.lock:null;
  const tx=t?t.x:P.x+P.f*clamp((G-P.y)*.6,60,170),ty=t?cy(t):G,an=sgAng(Math.atan2(ty-(P.y-30),tx-P.x),12,-30);
@@ -4987,6 +5043,7 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
   if(dd>-15&&dd<r+20+(big?12*(o.sc-1):0)&&cy(o)-(P.y-26)<(P.air?90:55)+(big?20:0)&&(P.y-26)-cy(o)<55+(big?20:0)){   /* a swing begun in the air also reaches down below you */
    if(hurtFoe(o,d,kk)){if(mw===7)srArc(o);if(axeW(mw)&&k==='H'&&!FLY[o.t])stun(o,.8);
     if(stn){stun(o,stn);if(o!==B&&!o.mini&&!o.dead&&o.s!=='down'&&o.t!=='totem')o.x=clamp(o.x+P.f*kb,20,WW-20)}}}});
+ if(mw===7&&k==='H'&&wtIn(P))srShock(P.x+P.f*SRW.x,P.y-24,SRW.r,SRW.d);   /* Storm's Rage in water: lightning bursts out of the blow, a little past its reach */
  if(P.sb){sfx('shield_bash',{v:k==='L'?.75:1,p:k==='L'?1.1:.85});const sx=clamp(P.x+P.f*30,10,WW-10);ring(sx,P.y-28,k==='L'?40:70,'#dff0ff');spark(sx,P.y-28,'#dff0ff',k==='L'?8:14);shake=Math.max(shake,k==='L'?5:11);
   if(k==='H'&&P.w===0){ring(sx,P.y-4,90,'#ff4a4a');debris(sx,P.y,th.dirt[0],14);spark(sx,P.y-6,'#ff4a4a',10);cracks.push({x:sx,y:P.y,l:3})}}
  if(fx.length<650){const col=mw===4&&P.fst?'#f4f0ff':k==='L'?WP[mw].lc:WP[mw].hc;for(let i=0;i<(k==='H'?8:4);i++)fx.push({x:P.x+P.f*(28+rnd()*r*.6),y:P.y-30+(rnd()-.5)*44,vx:P.f*(120+rnd()*220),vy:(rnd()-.5)*170,l:.16+rnd()*.16,c:col,s:2+rnd()*2.5,rd:1,gl:1,nog:1})}
@@ -14433,7 +14490,7 @@ const HDG={
   g.beginPath();g.arc(-.2,0,6.4,-PI*.42,PI*.3);g.stroke();g.beginPath();g.moveTo(4.6,2.2);g.lineTo(5.9,5.2);g.lineTo(2.6,4.7);g.closePath();g.fill();
   g.save();g.strokeStyle=g.fillStyle==='#ffffff'?'#140c1e':HDC.sh;g.lineWidth=.7;g.beginPath();g.arc(-.2,0,2.1,0,TAU);g.stroke();g.restore()}};
 const HDO3=[[0,-3],[-2.9,2],[2.9,2]];
-const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+P.w):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===7?(srOut()?'thR':'thA'):P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':P.w===7&&!fists()&&wtY()===null?'airT':'air'):gl;
+const hdVar=gl=>gl==='sk'?(fists()?'sk':'sk'+P.w):gl==='th'?(P.w===4?'thD':P.w===6?'thT':P.w===7?(srOut()?'thR':'thA'):P.w===5&&P.vamp?'thO':'th'):gl==='air'?(P.w===3?'airS':P.w===5&&P.vamp?'airJ':P.w===7&&!fists()&&!oqIn()?'airT':'air'):gl;
 /* key letters under the icons wherever there is a mouse, and so most likely a keyboard; none on a touch screen */
 const hdKeys=()=>sgFine();
 /* the seconds still to wait, by the same timers as hdCd (0 where it waits for nothing that counts down: daggers to pick up, a trident in flight) */
