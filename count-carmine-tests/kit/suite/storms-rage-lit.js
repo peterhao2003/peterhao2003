@@ -37,6 +37,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('2. its heavy attack in the air (the Air Smash recharging) lights it the same way',r.saw&&good(S.airHeavy),S.airHeavy)});
  own('3',()=>{reset(7);D.w=.15;run(12);D.r=.15;const r=run(150,null,p=>p.sk0==='plunge'&&p.dzk==='sr');S.airSmash=shape(r);
   rec('3. the Air Smash lights it, all the way down to the blow',r.saw&&good(S.airSmash),S.airSmash)});
+ /* 3b: on a flooded island (its water standing at wtLv) the Air Smash has no bolt and no second part (P.dzk ''), but it is still the Air Smash:
+    it lights the axe the same; and so do the heavy attack and Thunderbolt there */
+ own('3b',()=>{const flood=f=>{const hz=CUR.haz;try{CUR.haz='flood';if(wtY()===null)throw new Error('the flood did not take');return f()}finally{CUR.haz=hz}};
+  const R=flood(()=>{const o={};let dz='?';reset(7);D.w=.15;run(12);D.r=.15;const a=run(150,null,p=>{if(p.sk0==='plunge'){dz=p.dzk;return true}});o.smash=shape(a);o.saw=a.saw;o.dzk=dz;
+   reset(7);D.r=.15;const b=run(90,null,p=>p.act==='H');o.heavy=shape(b);o.sawH=b.saw;reset(7);D.g=.15;const c=run(120,null,p=>p.sk0==='srbolt');o.bolt=shape(c);o.sawB=c.saw;return o});S.flood=R;
+  rec('3b. on a flooded island the Air Smash (plain there: no bolt) lights it all the same, and so do the heavy attack and Thunderbolt',R.saw&&R.dzk===''&&good(R.smash)&&R.sawH&&good(R.heavy)&&R.sawB&&good(R.bolt),R)});
  own('4',()=>{reset(7);D.g=.15;const r=run(120,null,p=>p.sk0==='srbolt');S.bolt=shape(r);
   rec('4. Thunderbolt (G) lights it',r.saw&&good(S.bolt),S.bolt)});
  own('5',()=>{reset(7);D.g=.15;let mx=0;const a=run(240,['g'],p=>{mx=Math.max(mx,p.srJ|0);return p.srJ>=1});keys();const r=join(a,run(60));S.fall=shape(r);S.fall.srJ=mx;

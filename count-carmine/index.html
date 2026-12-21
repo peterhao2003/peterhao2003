@@ -1870,12 +1870,13 @@ const bkF=(x,vx)=>!!P.blk&&(P.w!==7||!SRG.fr||(Math.abs(vx||0)>SRG.v?vx*P.f<0:(x
    the axe to its low hold (SRLO) and back. step() runs it beside shSpStep, and sets it to 0 with the spikes while the game is held still */
 function srBkStep(dt){const v=P.srBk||0;P.srBk=P.blk&&P.w===7?Math.min(1,v+dt/SRG.up):Math.max(0,v-dt/SRG.dn)}
 /* Storm's Rage lit with lightning (2026-12-21, the owner: "make it so that the whole axe lights in lighting when you use m2 ariel g skils"): while
-   its heavy attack (right click, on the ground or in the air), its Air Smash, or Thunderbolt and Thunderfall (from the first bolt to the end of
+   its heavy attack (right click, on the ground or in the air), its Air Smash (on a flooded island too, where it has no bolt and P.dzk is ''),
+   or Thunderbolt and Thunderfall (from the first bolt to the end of
    the smash: P.sk0 stays 'srbolt' through the leap) are under way, the axe in hand. P.srLit eases it in (SRL.up s) and out (SRL.dn s); step()
    runs srLitStep beside srBkStep and sets it to 0 with it. SRLV: the amount for the weapon2 call drawing the axe in hand (drawP sets it just
    for that call, so the axe thrown, on the back, lying or in an icon never lights) */
 const SRL={up:.08,dn:.3};let SRLV=0;
-const srLitOn=()=>P.w===7&&!P.srX&&(P.act==='H'&&!P.fst||P.sk0==='srbolt'||P.sk0==='plunge'&&P.dzk==='sr');
+const srLitOn=()=>P.w===7&&!P.srX&&(P.act==='H'&&!P.fst||P.sk0==='srbolt'||P.sk0==='plunge'&&!P.fst);
 function srLitStep(dt){const v=P.srLit||0;P.srLit=srLitOn()?Math.min(1,v+dt/SRL.up):Math.max(0,v-dt/SRL.dn)}
 /* the picture, over the axe in its own frame (weapon2 calls it last, over its aura): every part of it filled again in blue light, a glow round
    the head and the haft, the head's outline burning white, arcs of lightning down the haft, over the blade to its edge, over the hammer and up
