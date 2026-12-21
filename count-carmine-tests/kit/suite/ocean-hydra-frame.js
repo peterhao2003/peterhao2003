@@ -16,10 +16,10 @@ try{
  const lv=(w,pre)=>{const b=ocean(3,2,()=>{SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1};SAVE.wl=[w];if(pre)pre()},1);P.w=w;stats();P.hp=P.mh;P.st=P.ms;run(.3);return b};
  let b,o;
  /* mouse aim with the bow: the arrow flies to the pointer, no lock-on */
- b=lv(3);o=b.tg[0];SG.aim=true;P.x=300;P.y=G;{const hp=o.hp;rec('mouse aim is on in the ocean',sgAim()===true,{});
-  let lock=0;run(6,t=>{P.x=300;SG.px=o.x-cam;SG.py=o.y-camY;if(P.lock)lock=1;const ph=t%1.2;if(ph<.75){if(!K.e)press('e')}else rel('e');return o.hp<hp});rel('e');
+ b=lv(3);o=b.tg[0];SG.aim=true;const X0=o.x-240;P.x=X0;P.y=G;{const hp=o.hp;rec('mouse aim is on in the ocean',sgAim()===true,{});
+  let lock=0;run(6,t=>{P.x=X0;SG.px=o.x-cam;SG.py=o.y-camY;if(P.lock)lock=1;const ph=t%1.2;if(ph<.75){if(!K.e)press('e')}else rel('e');return o.hp<hp});rel('e');
   rec('mouse aim: an arrow shot at the pointer hits the awake head, and nothing is locked on',o.hp<hp&&!lock,{hp,now:o.hp,lock});
-  const s1=b.tg[1],h1=s1.hp;run(5,t=>{P.x=300;SG.px=s1.x-cam;SG.py=s1.y-camY;const ph=t%1.2;if(ph<.75){if(!K.e)press('e')}else rel('e')});rel('e');
+  const s1=b.tg[1],h1=s1.hp;run(5,t=>{P.x=X0;SG.px=s1.x-cam;SG.py=s1.y-camY;const ph=t%1.2;if(ph<.75){if(!K.e)press('e')}else rel('e')});rel('e');
   rec('mouse aim: arrows at a sleeping head do nothing to it',s1.hp===h1,{h1,now:s1.hp})}
  SG.aim=false;keys();
  /* the thrown shield */
