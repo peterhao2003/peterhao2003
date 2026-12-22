@@ -43,10 +43,10 @@ function mini(tp,w,op){op=op||{};const {o,s}=setup(tp,w);
  scErr='';window.__finK=null;o.hp=1;window.__noCamp=op.off?1:0;hurtFoe(o,999,'H');
  const sc=SCN,st=!!(SCN&&SCN.k==='fin'),k=window.__finK,d=SCN?SCN.d:0,rest=SCN?SCN.rest:null;let t=0,n=0,deadN=o.dead?0:-1,A=null,box=null,pre=null,ms=0;
  const skip=op.late?(SCN&&rest!=null&&rest+.1<d?rest+.1:null):op.skip;
- while(SCN&&t<9){
+ while(SCN&&t<12){
   if(skip!=null&&!pre&&SCN.t>=skip){if(op.late&&SCN.body)pre=opq(paint(SCN,boxOf(SCN),1));else pre={n:-1};D.enter=.15}
   const t0=performance.now();tick(1);ms=Math.max(ms,performance.now()-t0);t+=DT;n++;if(deadN<0&&o.dead)deadN=n}
- const R=HAS?rms[0]:null,r={st,k,d:r2(d),rest,dur:r2(t),dead:!!o.dead,deadN,endN:n,err:scErr,alive:enemies.filter(e=>!e.dead).length,
+ const R=HAS?rms[0]:null,r={st,k,d:r2(d),rest,ct:sc?r2(sc.t):-1,dur:r2(t),dead:!!o.dead,deadN,endN:n,err:scErr,alive:enemies.filter(e=>!e.dead).length,
   dk:ST.kills-z.k,dss:SS.kills-z.ss,dch:chests.length-z.ch,dmt:mats.length-z.mt,dsp:r2(P.sp+(P.spf||0)-z.sp),
   scGhost:ghosts.some(q=>q.scD),ghost:ghosts.some(q=>q.t===o.t),nrm:HAS?rms.length:-1,ms:Math.round(ms)};
  if(R){r.b0=opq(R.cv);r.rd=R.d;box=boxOf(sc);r.same=R.x===box.x&&R.y===box.y&&R.cv.width===box.cw&&R.cv.height===box.ch;if(pre)r.pre=pre;
@@ -60,8 +60,8 @@ try{
  const DE={},RS={};
  for(const tp of TPS)for(const w of WS){const nm='the '+tp+' killed with the '+WN[w],r=mini(tp,w,{watch:1});RS[tp+' '+WN[w]]=r;
   DE[tp+' '+WN[w]]={k:r.k,dead:r.dead,deadN:r.deadN,endN:r.endN,dk:r.dk,dss:r.dss,dch:r.dch,dmt:r.dmt,dsp:r.dsp,alive:r.alive};
-  rec(nm+': its finisher plays its full length, it dies on that tick (a chest, 5 iron and 7 wood, every other foe down), and its body is handed over\n    whole: remains of pixels, none cut off at the edges of their picture, no ghost of it beside them',
-   r.st&&r.k===String(w)&&Math.abs(r.dur-r.d)<.03&&r.dead&&r.deadN===r.endN&&r.err===''&&r.alive===0&&r.dch===1&&r.dmt===12&&r.nrm===1&&r.b0&&r.b0.n>=150&&r.b0.edge>=2&&!r.scGhost,r);
+  rec(nm+': its finisher plays its full length (its own clock, which its slow moments hold back: 6.4 s at most for the player), it dies on that tick (a chest, 5 iron and 7 wood, every other foe down), and its body is handed over\n    whole: remains of pixels, none cut off at the edges of their picture, no ghost of it beside them',
+   r.st&&r.k===String(w)&&Math.abs(r.ct-r.d)<.03&&r.dur>=r.d-.03&&r.dur<6.4&&r.dead&&r.deadN===r.endN&&r.err===''&&r.alive===0&&r.dch===1&&r.dmt===12&&r.nrm===1&&r.b0&&r.b0.n>=150&&r.b0.edge>=2&&!r.scGhost,r);
   rec(nm+': the remains take over the scene\'s own picture of it as it ends (in a box round it, and at least 97% of their pixels on its body there:\n    not moved, flipped or grown)',r.same===true&&r.cov>=.97,{same:r.same,cov:r.cov,b0:r.b0});
   rec(nm+': they lie still at first, then crumble to ash (60% of the way through, less than 80% is left), and are gone 3.6 s on, once the last ash has\n    settled (by 5.2 s)',r.b2&&r.b2.n<r.b0.n*.8&&r.ash>=10&&r.gone>=RM.t-.05&&r.gone<=5.2&&r.left===0&&r.mode==='play',{b0:r.b0&&r.b0.n,b2:r.b2&&r.b2.n,ash:r.ash,gone:r.gone,left:r.left,mode:r.mode})}
  out.data.deaths=DE;out.data.runs=RS;

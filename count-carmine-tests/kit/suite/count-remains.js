@@ -36,21 +36,22 @@ function kill(w,o){o=o||{};localStorage.clear();readSave(1);cleanSave();SAVE.rac
  const sd=o.wall||o.pin,hx=o.pin?(sd>0?WW-100:100):o.wall?(sd>0?WW-200:200):o.hx||330,bx=o.pin?(sd>0?WW-40:40):o.wall?(sd>0?WW-60:60):o.bx||520;arm(w);P.hp=P.mh;P.x=hx;P.y=G;P.on=true;P.vy=0;P.f=hx<bx?1:-1;B.x=bx;B.s='idle';B.t=99;
  for(let i=0;i<60;i++){B.s='idle';B.t=99;step(DT)}
  if(w==='fists'){arm(w);B.stuck=1;knives.push({x:B.x-300,y:G-40,vx:-900,vy:0,a:0,tr:0,d:16,k:'D',dag:1,hit:[]})}
- const ck=cracks.length;scErr='';window.__finK=null;window.__noCamp=o.off?1:0;B.hp=0;check();const fin=!!(SCN&&SCN.k==='fin'&&SCN.o===B),d=SCN?SCN.d:0,rest=SCN?SCN.rest:null;let t=0,pre=null;
+ const ck=cracks.length;scErr='';window.__finK=null;window.__noCamp=o.off?1:0;B.hp=0;check();const sc=SCN,fin=!!(SCN&&SCN.k==='fin'&&SCN.o===B),d=SCN?SCN.d:0,rest=SCN?SCN.rest:null;let t=0,pre=null;
  if(o.late&&SCN)o.skip=(rest||0)+.1;
- if(o.skip){while(SCN&&t<o.skip){tick(1);t+=DT}if(o.late&&SCN&&SCN.body)pre=bodyNow(SCN);D.enter=.15}
- while(SCN&&t<9){tick(1);t+=DT}
- const b0=B.rm?opq(B.rm.cv):null,r={fin,k:window.__finK,d:r2(d),rest,pre,crk:cracks.length-ck,end:r2(t),rm:!!B.rm,b0,box:B.rm?wbox(B.rm,b0):null,px:r2(P.x),ww:WW,gone:B.scGone,ash:0,t:0};
+ if(o.skip){while(SCN&&(o.late?SCN.t:t)<o.skip){tick(1);t+=DT}if(o.late&&SCN&&SCN.body)pre=bodyNow(SCN);D.enter=.15}
+ while(SCN&&t<12){tick(1);t+=DT}
+ const b0=B.rm?opq(B.rm.cv):null,r={fin,k:window.__finK,d:r2(d),rest,pre,crk:cracks.length-ck,ct:sc?r2(sc.t):-1,end:r2(t),rm:!!B.rm,b0,box:B.rm?wbox(B.rm,b0):null,px:r2(P.x),ww:WW,gone:B.scGone,ash:0,t:0};
  /* the dying: the body, the crumble, the win */
  let b1=null,b2=null,last=null;
  while(mode==='play'&&r.t<6){if(B.rm){r.ash=Math.max(r.ash,B.rm.ash.length);if(!b1&&B.rm.t>=.3)b1=opq(B.rm.cv);if(!b2&&B.rm.t>=B.rm.d*.6)b2=opq(B.rm.cv);if(B.t<1.5*DT)last=opq(B.rm.cv)}tick(1);r.t+=DT}
  Object.assign(r,{t:r2(r.t),b1,b2,last,mode,rmAfter:!!B.rm,err:scErr});window.__noCamp=1;return r}
-/* a mini boss (or the golem) on its own island with weapon w, killed with scenes on: the scene runs its full length without an error */
+/* a mini boss (or the golem) on its own island with weapon w, killed with scenes on: the scene runs its full length without an error (d is
+   in the scene's own clock, ct: its slow moments hold it back, so it lasts longer than that for the player: at most 6.4 s, the Count's 7.2) */
 function mini(tp,w){localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;save();startPlay();cut=null;keys();
  const s=+Object.keys(MINI).find(k=>MINI[k]===tp);setupStage(s);cut=null;gs.ev=null;const o=enemies.find(e=>e.mini);
  o.x=500;o.y=G;o.s='idle';o.tm=9;o.inv=0;o.guard=0;o.esh=0;eshots=[];zones=[];P.x=440;P.y=G;P.on=true;P.vy=0;P.f=1;arm(w);
- scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const st=!!(SCN&&SCN.k==='fin'),k=window.__finK,d=SCN?SCN.d:0;let t=0;
- while(SCN&&t<9){tick(1);t+=DT}for(let i=0;i<30;i++)tick(0);window.__noCamp=1;return{st,k,d:r2(d),dur:r2(t),dead:!!o.dead,err:scErr,rm:!!B&&!!B.rm}}
+ scErr='';window.__finK=null;o.hp=1;window.__noCamp=0;hurtFoe(o,999,'H');const sc=SCN,st=!!(SCN&&SCN.k==='fin'),k=window.__finK,d=SCN?SCN.d:0;let t=0;
+ while(SCN&&t<12){tick(1);t+=DT}for(let i=0;i<30;i++)tick(0);window.__noCamp=1;return{st,k,d:r2(d),ct:sc?r2(sc.t):-1,dur:r2(t),dead:!!o.dead,err:scErr,rm:!!B&&!!B.rm}}
 try{
  const R={},LY={1:1,7:1,fists:1};
  /* every weapon played, the hero left of him; the spear, Storm's Rage and the fists, which lay him flat, also with the hero right of him, near either
@@ -60,7 +61,7 @@ try{
  for(const [w,o] of PL){const sd=(o.wall||o.pin)>0?'right':'left';
   const nm=WN[w]+(o.hx?' (hero right)':o.wall?' (near the '+sd+' wall)':o.pin?' (pinned to the '+sd+' wall)':''),r=kill(w,o);R[nm]=r;
   rec(nm+': the '+WN[w]+' finisher plays its full length, and at its end his body is handed over whole (a body of pixels, none cut off at the edges of its picture)',
-   r.fin&&r.k===String(w)&&Math.abs(r.end-r.d)<.03&&r.rm&&r.b0&&r.b0.n>N(w)&&r.b0.edge>=2&&r.err==='',r);
+   r.fin&&r.k===String(w)&&Math.abs(r.ct-r.d)<.03&&r.end>=r.d-.03&&r.end<7.2&&r.rm&&r.b0&&r.b0.n>N(w)&&r.b0.edge>=2&&r.err==='',r);
   rec(nm+': it lies still at first, then crumbles to ash (60% of the way through less than 70% is left: a lying body keeps most of its grains low, and the crumble\n    goes from the top down; ash drifts), and nothing of it is left at the win',
    r.b1&&r.b1.n>=r.b0.n*.97&&r.b2&&r.b2.n<r.b0.n*.7&&r.ash>=20&&r.last&&r.last.n===0,{b0:r.b0,b1:r.b1,b2:r.b2,last:r.last,ash:r.ash});
   rec(nm+': the Victory screen comes 3.6 s after the scene, and the remains are gone then',r.mode==='win'&&Math.abs(r.t-3.6)<.03&&!r.rmAfter,{t:r.t,mode:r.mode});
@@ -80,13 +81,13 @@ try{
  const LT={};
  for(const w of WS){const r=kill(w,{late:1});LT[WN[w]]=r;const a=r.box,b=r.pre&&r.pre.box;
   rec('skipped late, '+WN[w]+' (0.1 s after he has come to rest): the body the scene shows is handed over (the same box and colour), and the win comes 2.4 s after the skip',
-   r.fin&&r.k===String(w)&&r.rest>0&&r.end<r.d&&r.rm&&a&&b&&Math.max(Math.abs(a.l-b.l),Math.abs(a.r-b.r),Math.abs(a.t-b.t),Math.abs(a.b-b.b))<=4&&
+   r.fin&&r.k===String(w)&&r.rest>0&&r.ct<r.d&&r.rm&&a&&b&&Math.max(Math.abs(a.l-b.l),Math.abs(a.r-b.r),Math.abs(a.t-b.t),Math.abs(a.b-b.b))<=4&&
    Math.abs(r.b0.sat-r.pre.o.sat)<=Math.max(6,.15*r.pre.o.sat)&&r.mode==='win'&&Math.abs(r.t-2.4)<.03&&r.err==='',r)}
  out.data.late=LT;
  /* the hand-over fails (body() throws): the scene still ends, the error is kept, and drawB's old fade shows him whole instead of nothing */
  {const f0=FIN[0];FIN[0]=c=>{const s=f0(c);if(s&&c.cnt)s.body=()=>{throw new Error('count-remains: body() fails on purpose')};return s};let r;try{r=kill(0)}finally{FIN[0]=f0}out.data.fail=r;
   rec('a failed hand-over (body() throws): the scene runs its length, the error is kept in scErr, no remains, drawB draws him (scGone 0), the win 2.4 s after the scene',
-   r.fin&&Math.abs(r.end-r.d)<.03&&!r.rm&&r.err.indexOf('body() fails on purpose')>=0&&r.gone===0&&r.mode==='win'&&Math.abs(r.t-2.4)<.03,r)}
+   r.fin&&Math.abs(r.ct-r.d)<.03&&!r.rm&&r.err.indexOf('body() fails on purpose')>=0&&r.gone===0&&r.mode==='win'&&Math.abs(r.t-2.4)<.03,r)}
  {const r=kill(0,{off:1});out.data.off=r;
   rec('without scenes (every other test): no remains, drawB\'s old fade, the win after 2.4 s',!r.fin&&!r.rm&&r.mode==='win'&&Math.abs(r.t-2.4)<.03,r)}
  {kill(0,{off:1});mode='play';B.s='dying';B.t=1e-4;B.rm=null;step(DT);rec('B.s set to dying by hand (as win-hero.js does): the win comes at once',mode==='win',{mode})}
@@ -94,7 +95,7 @@ try{
     mini-remains.js) */
  const MN={};
  for(const tp of ['duelist','golem'])for(const w of WS){const r=mini(tp,w);MN[tp+' '+WN[w]]=r;
-  rec('the '+tp+' killed with the '+WN[w]+': its finisher plays its full length without an error, and it dies',r.st&&r.k===String(w)&&r.d>0&&Math.abs(r.dur-r.d)<.03&&r.dead&&r.err===''&&!r.rm,r)}
+  rec('the '+tp+' killed with the '+WN[w]+': its finisher plays its full length without an error, and it dies',r.st&&r.k===String(w)&&r.d>0&&Math.abs(r.ct-r.d)<.03&&r.dur>=r.d-.03&&r.dur<6.4&&r.dead&&r.err===''&&!r.rm,r)}
  out.data.minis=MN;
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}

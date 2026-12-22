@@ -66,16 +66,16 @@ try{
  /* 1: every mini boss */
  for(const tp of TPS)own(tp,()=>{const o=setup(tp,500,440),r=fin(o);RS[tp]=r;const mid=(r.x0+r.x1)/2;
   rec('1. the '+tp+' killed with it: FIN[7] plays its full length with no error, and its body is handed over lying on its back on the floor, away from the hero (beyond it), inside the island',
-   r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err===''&&lying(r)&&mid>r.ox&&r.x0>=0&&r.x1<=WW,r)});
+   r.st&&r.k==='7'&&r.dur>=r.d-.03&&r.dur<6.4&&r.err===''&&lying(r)&&mid>r.ox&&r.x0>=0&&r.x1<=WW,r)});
  out.data.runs=RS;
  /* the moves, watched: the bolt on the axe, the blade against the middle of the chest (from its floor: c.y is the floor under it, its picture standing
     there by the blow), the hold, the pull, and the body at rest */
  const moves=o=>{const W={};let c=null,hs=0;
   const r=fin(o,(t,s)=>{c=s.c;const p=headAt();if(!p)return;const hx=P.x+(PZ.x||0);
    if(t>=.22&&t<.3&&!W.bolt){const b=bolts.find(b=>Math.hypot(b.x-p[0],b.y-p[1])<6&&b.y0<p[1]-300);if(b)W.bolt={x:r2(b.x),y:r2(b.y),y0:r2(b.y0)}}
-   if(t>=.84&&t<.9&&W.blow===undefined){hs=Math.sign(hx-c.x);const Q=[c.x+hs*c.hw*.3,c.y-c.h*.58];W.Q=Q.map(r2);W.blow=r2(Math.hypot(p[0]-Q[0],p[1]-Q[1]))}
-   if(t>=1.3&&t<1.4&&W.hold===undefined&&W.Q){W.hold=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));W.holdAir=!!PZ.air;W.holdY=r2(P.y+(PZ.y||0))}
-   if(t>=1.8&&t<1.86&&W.out===undefined&&W.Q)W.out=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));
+   if(t>=1.77&&t<1.83&&W.blow===undefined){hs=Math.sign(hx-c.x);const Q=[c.x+hs*c.hw*.3,c.y-c.h*.58];W.Q=Q.map(r2);W.blow=r2(Math.hypot(p[0]-Q[0],p[1]-Q[1]))}
+   if(t>=2.23&&t<2.33&&W.hold===undefined&&W.Q){W.hold=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));W.holdAir=!!PZ.air;W.holdY=r2(P.y+(PZ.y||0))}
+   if(t>=2.73&&t<2.79&&W.out===undefined&&W.Q)W.out=r2(Math.hypot(p[0]-W.Q[0],p[1]-W.Q[1]));
    if(s.rest!=null&&t>=s.rest&&!W.atRest)W.atRest=bodyBox(s)});
   return {r,W,hs}};
  /* 2-6: on the duelist */
@@ -105,7 +105,7 @@ try{
    r.st&&r.hx!==null&&Math.abs(r.hx-350)<1&&r.fx>350&&r.fx<600&&r.de===''&&r.err===''&&r.err2==='',r)});
  /* 12: a ledge too narrow for it to lie on either side: the scene still plays to its end */
  own('12',()=>{const o=setup('duelist',500,470),L={x:460,y:G-110,w:80,dead:0,warn:0,x0:460};PL=[L];o.y=L.y;P.y=L.y;P.on=true;const r=fin(o);out.data.narrow=r;
-  rec('12. on a ledge too narrow for it to lie on either side: the scene still plays to its end, with no error',r.st&&r.k==='7'&&Math.abs(r.dur-r.d)<.03&&r.err==='',r)});
+  rec('12. on a ledge too narrow for it to lie on either side: the scene still plays to its end, with no error',r.st&&r.k==='7'&&r.dur>=r.d-.03&&r.dur<6.4&&r.err==='',r)});
  /* 8: the Count (step 5b): his head comes off. The hall with Storm's Rage, the hero at hx and the Count at bx, the screen drawn every 3 ticks so the
     scene's drawing runs too; watched: the blade's middle against his neck around the blow (.8-.95 s), the scene's particles, and body() at rest */
  const segs=cv=>{const d=cv.getContext('2d').getImageData(0,0,cv.width,cv.height).data,w=cv.width,h=cv.height,o=[];let a=-1;
@@ -119,7 +119,7 @@ try{
   if(!r.fin){window.__noCamp=1;return r}
   const N=[c.x+r.hs*c.ps,G-34-35.5*c.ps],seen=new Set();let t=0,n=0;
   while(SCN===s&&t<9){step(DT);t+=DT;if(++n%3===0){T+=DT*3;draw()}if(SCN!==s)break;const st=s.t;
-   if(st>=.8&&st<=.95){const p=headAt();if(p)r.neck=Math.min(r.neck,r2(Math.hypot(p[0]-N[0],p[1]-N[1])))}
+   if(st>=1.69&&st<=1.84){const p=headAt();if(p)r.neck=Math.min(r.neck,r2(Math.hypot(p[0]-N[0],p[1]-N[1])))}
    for(const q of c.pt){if(q.k==='drop')r.drops++;if(q.k==='bat'&&!seen.has(q)){seen.add(q);r.bats++}}
    if(st>=s.rest+.05&&!r.atRest){const p=bodyPaint(s),b=opq(p.cv),sg=segs(p.cv).map(([a,e])=>[a+p.x0,e+p.x0]);
     r.atRest={n:b.n,top:p.y0+b.y0,bot:p.y0+b.y1,segs:sg}}}
@@ -129,7 +129,7 @@ try{
   gap=r.hs<0?hd[0]-bd[1]-1:bd[0]-hd[1]-1,hw=hd[1]-hd[0]+1,bw=Math.abs(bd[1]-bd[0])+1;return gap>=3&&hw>=15&&hw<=50&&bw>=60};
  for(const [nm,hx,bx] of [['the hero on his left',330,520],['the hero on his right',700,520]])own('8 '+nm,()=>{const r=hall(hx,bx);out.data['count '+nm]=r;const a=r.atRest;
   rec('8. the Count, '+nm+': killed with it he gets its own finisher (his head comes off), played to its end (4 s) with no error, handing his body over',
-   r.fin&&r.k==='7'&&Math.abs(r.d-4)<.01&&Math.abs(r.dur-r.d)<.03&&r.body&&r.err==='',r);
+   r.fin&&r.k==='7'&&Math.abs(r.d-4.89)<.01&&r.dur>=r.d-.03&&r.dur<7.2&&r.body&&r.err==='',r);
   rec('8. the Count, '+nm+': around the blow the middle of the blade passes through his neck (within 6 px)',r.neck<6,{neck:r.neck});
   rec('8. the Count, '+nm+': no blood (no red drops at all), and bats burst from his neck instead (5 or more)',r.drops===0&&r.bats>=5,{drops:r.drops,bats:r.bats});
   rec('8. the Count, '+nm+': at rest his body lies on its back on the floor with nothing standing up out of it (at most 40 px high: his rapier is gone from his hand), and his head lies apart from it, away from the hero',
@@ -176,8 +176,8 @@ try{
  /* one kill, its pictures: before the pull, once the axe is out, at rest, and its remains. plain: srHole hands back the picture without the hole */
  const sh0=srHole,noHole=function(c,A){const r=sh0(c,A),p=scSnap(c),e=document.createElement('canvas');e.width=p.cv.width;e.height=p.cv.height;return{pic:p,glow:{cv:e,ox:p.ox,oy:p.oy,w:p.w,h:p.h},fit:r.fit}};
  const shots=(mk,skip,plain)=>{const R={};let c=null;srHole=plain?noHole:sh0;try{const r=fin(mk(),(t,s)=>{c=s.c;
-    if(t>=1.4&&t<1.5&&!R.before)R.before=bodyPaint(s,3);
-    if(t>=1.6&&t<1.7&&!R.out){R.out=bodyPaint(s,3);R.ps=c.ps;R.Q=[r2(c.x),r2(c.y-c.h*.58)]}
+    if(t>=2.33&&t<2.43&&!R.before)R.before=bodyPaint(s,3);
+    if(t>=2.53&&t<2.63&&!R.out){R.out=bodyPaint(s,3);R.ps=c.ps;R.Q=[r2(c.x),r2(c.y-c.h*.58)]}
     if(s.rest!=null&&t>=s.rest&&!R.rest)R.rest=bodyPaint(s,3);
     if(skip&&t>=skip&&!R.sk){R.sk=r2(t);D.enter=.15}});
    const M=rms[0];R.rem=M?{cv:M.cv,q:M.q}:null;R.err=r.err;R.dur=r.dur}finally{srHole=sh0}return R};
