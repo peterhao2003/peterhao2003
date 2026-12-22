@@ -1,6 +1,6 @@
 name: Build desktop app
 # Runs when a release tag is pushed: the app's date tag (2026.12.22-app) or a version tag (v1.9.0).
-# The tag is only a name. The version inside the app is `const VERSION` in index.html (version.json).
+# The tag is only a name. The version inside the app is in count-carmine/version.json.
 # Or run it by hand for a release that already exists:
 #   gh workflow run build-app.yml -f tag=2026.12.22-app
 # Builds Windows, macOS (Apple Silicon and Intel) and Linux, puts them on that GitHub Release
@@ -31,7 +31,7 @@ jobs:
         env:
           TAG: ${{ inputs.tag || github.ref_name }}
         run: |
-          VERSION=$(grep -o "const VERSION='[^']*'" count-carmine/index.html | head -1 | cut -d"'" -f2)
+          VERSION=$(python3 -c "import json;print(json.load(open('count-carmine/version.json'))['version'])")
           echo "game version: $VERSION, tag: $TAG"
           echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           case "$VERSION" in *-*) echo "pre=true" >> "$GITHUB_OUTPUT" ;; *) echo "pre=false" >> "$GITHUB_OUTPUT" ;; esac
