@@ -22,7 +22,7 @@ try{
  const look=w=>{seen=[];fade=0;draw();const L=seen;seen=null;const z=ckPose();return{n:L.filter(q=>q[0]===w).length,dg:L.filter(q=>q[0]===w).map(q=>q[1]),all:L.map(q=>[q[0],+q[2].toFixed(2)]),pose:z?{nw:z.nw?1:0,st:z.hnSt?1:0,hip:z.fcSt?1:0}:null}};
  const R={},bad={ground:[],hang:[],tired:[],up:[],fall:[],lie:[],dead:[],swing:[]};
  for(const w of [0,1,2,3,4,5,6,7]){const r=R[WN[w]]={};stage(w);
-  r.ground=look(w);if(!(r.ground.n===1&&!r.ground.pose))bad.ground.push(WN[w]);
+  r.ground=look(w);if(!(r.ground.n===(w===4?2:1)&&!r.ground.pose))bad.ground.push(WN[w]);   /* the daggers: one in each hand */
   grab();r.face=c().face;r.hang=look(w);if(!(c().face===1&&r.hang.n===1&&r.hang.pose&&r.hang.pose.nw&&r.hang.pose.st))bad.hang.push(WN[w]);
   const st0=P.st;P.st=P.ms*.1;r.tired=look(w);P.st=st0;if(r.tired.n!==1)bad.tired.push(WN[w]);
   /* the poses the rock gives next, each set by hand on the same hero */
@@ -34,7 +34,7 @@ try{
   /* a swing from the rock: in the hand, and not on the back as well */
   c().at=.2;r.swing=look(w);Object.assign(c(),k0);if(!(r.swing.n===1&&r.swing.pose&&!r.swing.pose.nw&&!r.swing.pose.st))bad.swing.push(WN[w])}
  out.data.poses=R;
- rec('on the ground every weapon is in the hand, drawn once (the test sees what it should)',!bad.ground.length,bad.ground);
+ rec('on the ground every weapon is in the hand, drawn once, a dagger in each hand (the test sees what it should)',!bad.ground.length,bad.ground);
  rec('hanging on the rock, every one of the eight weapons is drawn once, stowed (the pose says so)',!bad.hang.length,{bad:bad.hang,R});
  rec('and so it is with the arms tired',!bad.tired.length,bad.tired);
  rec('pulling up onto a ledge',!bad.up.length,bad.up);

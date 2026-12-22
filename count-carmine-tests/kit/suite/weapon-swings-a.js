@@ -31,13 +31,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const note=f=>{const C=CAP;CAP=null;if(!C||!C.w.length)return {e:P.e,act:P.act,did:P.did,nd:1};
   const m=C.w[C.w.length-1],o=C.w.length>1?C.w[0]:null,rel=p=>[(p.x-P.x)*f,p.y-P.y],tips=[];
   const tp=(c,q)=>{const ca=Math.cos(c.ang),sa=Math.sin(c.ang);return rel(c.M.transformPoint({x:c.x+ca*q[0]-sa*q[1],y:c.y+sa*q[0]+ca*q[1]}))};
-  for(const c of C.w){if(HW===4){if(c.cnt>=1)tips.push(tp(c,[32,-4]));if(c.cnt>=2)tips.push(tp(c,[32,7]))}else tips.push(tp(c,TIPS[HW][0]))}
+  for(const c of C.w){if(HW===4){if(c.cnt===1)tips.push(tp(c,[32.8,0]));if(c.cnt>=2)tips.push(tp(c,[32.8,-5]),tp(c,[32.8,6]))}else tips.push(tp(c,TIPS[HW][0]))}
   for(const p of C.c)tips.push([(p[0]-P.x)*f,p[1]-P.y]);
-  const t1=tips.length?(HW===4&&!m.cnt?tp(m,[0,0]):tp(m,HW===4?[32,-4]:TIPS[HW][0])):tp(m,[0,0]);if(!tips.length)tips.push(t1);
+  const t1=tips.length?(HW===4&&!m.cnt?tp(m,[0,0]):tp(m,HW===4?[32.8,m.cnt>1?-5:0]:TIPS[HW][0])):tp(m,[0,0]);if(!tips.length)tips.push(t1);
   let t2=tips[0];for(const t of tips)if(t[0]>t2[0])t2=t;
   let d=null;if(o){const Q=m.M.inverse().multiply(o.M),p=Q.transformPoint({x:o.x,y:o.y}),p2=Q.transformPoint({x:o.x+Math.cos(o.ang),y:o.y+Math.sin(o.ang)});d=[p.x,p.y,Math.atan2(p2.y-p.y,p2.x-p.x)]}
   const r=HASWA&&waQ.r&&waQ.r.c===PSC&&P.act?waQ.r:null;
-  const tb=o?tp(o,[32,-4]):r&&r.b&&HW===4&&!m.cnt?rel(m.M.transformPoint({x:r.b[0],y:r.b[1]})):t1;
+  const tb=o?tp(o,[32.8,0]):r&&r.b&&HW===4&&!m.cnt?rel(m.M.transformPoint({x:r.b[0],y:r.b[1]})):t1;
   return {e:P.e,act:P.act,did:P.did,g:[m.x,m.y],a:m.ang,t1,t2,tb,n:C.w.length,cnt:m.cnt,d,b:r&&r.b?r.b.slice():null,fr:r?r.fr:false,sh:rel(m.M.transformPoint({x:0,y:-38})),rot:Math.atan2(-m.M.c*f,m.M.d),on:P.on,lg:P.psm&&P.psm.lg?P.psm.lg.d.slice():null}};
  /* one attack in real play, from the frame before its key to the rest again. sv: which of its row; at: a foe this far ahead */
  const play=(wn,k,sv,f,air,at,dg)=>{hero(wn,f,air,dg);const n=k==='e'?3:2;P.cmb=(sv+n-1)%n;P.hv=(sv+1)%2;const z=at?dummy(P.x+f*at):null,zx=z?z.x:0,s0=P.st;const F=[note(f)];D[k]=.15;let ended=0,cost=null,hit=null,ih=-1,v=null;
@@ -99,11 +99,11 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('9. as the blow lands the end of the weapon is ahead of the hero and inside what the blow hits: 30 px or more ahead (a fist 14) and reach + 20 at most, within 55 of the chest (in the air down to 90 under it)',!b.length,b.map(n=>[n,AT[n]]));
  b=NM.filter(n=>{const p=R[n].F,q=L[n].F;return !(p.length===q.length&&p.every((a,i)=>!a.nd===!q[i].nd&&(a.nd||(ds(a.t1,q[i].t1)<.6&&ds(a.t2,q[i].t2)<.6&&ds(a.tb,q[i].tb)<.6&&ds(a.sh,q[i].sh)<.6))))});
  rec('10. facing left every swing is the mirror of facing right (the ends of the weapons and the chest within 0.6 px, every frame)',!b.length,b);
- /* the daggers: one in each hand during a swing, both in the front hand at rest; with one dagger left, one blade and an empty back hand */
+ /* the daggers: one in each hand, in a swing and at rest (at rest both were in the front hand until 2026-12-22); with one dagger left, one blade and an empty back hand */
  {const r=R['daggers light 2'],sw=r.F.filter(a=>a.act&&!a.nd),two=sw.filter(a=>a.n===2&&a.cnt===1&&a.d).length,rest=r.F[r.F.length-1],o=play('daggers','e',1,1,0,0,1),one=o.F.filter(a=>a.act&&!a.nd);
   let apart=0;for(const a of sw)if(a.d)apart=Math.max(apart,ds(a.d,a.g));
-  rec('11. the daggers: in a swing one blade is drawn in each hand (two calls of one blade each, up to 12 px or more apart), at rest both in the front hand (one call of two); with one dagger left one blade is drawn and the back hand still moves',
-   two>=sw.length-1&&apart>=12&&rest.n===1&&rest.cnt===2&&one.length>3&&one.every(a=>a.n===1&&a.cnt===1)&&span(o.F,'b')>=5,{sw:sw.length,two,apart:r1(apart),rest:[rest.n,rest.cnt],one:one.map(a=>[a.n,a.cnt]).slice(0,4)})}
+  rec('11. the daggers: in a swing and at rest one blade is drawn in each hand (two calls of one blade each, in the swing up to 12 px or more apart); with one dagger left one blade is drawn and the back hand still moves',
+   two>=sw.length-1&&apart>=12&&rest.n===2&&rest.cnt===1&&one.length>3&&one.every(a=>a.n===1&&a.cnt===1)&&span(o.F,'b')>=5,{sw:sw.length,two,apart:r1(apart),rest:[rest.n,rest.cnt],one:one.map(a=>[a.n,a.cnt]).slice(0,4)})}
  /* a swing begun in a short hop lands before it ends (a real fall, not held): the rolls run out and the hero stands */
  {const LD={},land=(wn,ks,up)=>{hero(wn,1,up||34);T=0;const F=[note(1)];let j=0,idle=0,ground=0,tilt=0,low=0;for(let i=0;i<200;i++){P.st=P.ms;P.acd=9;if(far){far.x=40;far.vx=0}if(!P.act&&j<ks.length)D[ks[j]]=.15;const i0=P.aid;fr(1);if(P.aid!==i0)j++;const a=note(1);F.push(a);
     if(P.on&&P.act&&P.air&&!a.nd){ground++;if(ground>7)tilt=Math.max(tilt,Math.abs(a.rot));low=Math.max(low,a.sh[1]+38)}if(!P.act&&j>=ks.length&&++idle>14)break}const big=[];for(let i=1;i<F.length;i++)if(!F[i].nd&&!F[i-1].nd&&turn(F[i].rot,F[i-1].rot)>.5)big.push([i,+F[i-1].rot.toFixed(2),+F[i].rot.toFixed(2),F[i].on,+F[i].e.toFixed(2)]);return Object.assign(jumps(F),{n:j,ground,tilt:+tilt.toFixed(2),low:r1(low),big})};
