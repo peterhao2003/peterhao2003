@@ -23,7 +23,7 @@ There is one version, `const VERSION` in `count-carmine/index.html`, recorded in
 
 - The app carries its own copy of the game. It does not load the web one, so it also works offline.
 - The web game (GitHub Pages) and the app are separate builds of the same file. They match when they are built from the same commit.
-- The tag must be `v` plus the version (`v1.7.0-beta.1`). The workflow fails when they differ, because the updater compares the version inside the app.
+- The release tag is only a name (a date such as `2026.12.22-app` works). The updater compares the version inside the app, so a new build is offered to installed apps only when `VERSION` is higher than theirs.
 - As the project rules say, only the owner changes `VERSION`, tags and releases.
 
 ## Updates
@@ -41,7 +41,7 @@ If the private key is lost, installed apps can never update again. A new key mea
 ## Release steps (owner)
 
 1. Run `python3 scripts/version.py set 1.7.0-beta.1` in a pull request and merge it.
-2. Push the tag: `git tag v1.7.0-beta.1 && git push origin v1.7.0-beta.1`.
+2. Create the release with a tag that ends in `-app` (a date such as `2026.12.22-app`) or starts with `v`: `gh release create 2026.12.22-app --target main --title ... --notes-file ...`. The tag is only a name; the version inside the app is `VERSION`. If the release already exists and no build ran, start one: `gh workflow run build-app.yml -f tag=2026.12.22-app`.
 3. The workflow `.github/workflows/build-app.yml` builds:
    - Windows: `Count-Carmine.exe` (NSIS installer). No `.msi`: it cannot have a version like `beta.1`.
    - macOS: `Count-Carmine.dmg`, one file that runs on Apple Silicon and Intel.
