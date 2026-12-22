@@ -1,8 +1,7 @@
 # Count Carmine: The Velvet Duel
 
-> [!WARNING]
-> Heavy vibe coded <br>
-> ## **AI SLOP**
+>
+> Heavy vibe coded
 
 A sword action game that runs in your browser. You cross twenty-two sky islands, then storm the castle to face Count Carmine, a vampire who fights back harder in every phase.
 
