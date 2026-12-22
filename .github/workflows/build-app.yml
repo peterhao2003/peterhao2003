@@ -4,7 +4,7 @@ name: Build desktop app
 # Or run it by hand for a release that already exists:
 #   gh workflow run build-app.yml -f tag=2026.12.22-app
 # Builds Windows, macOS (Apple Silicon and Intel) and Linux, puts them on that GitHub Release
-# (marked pre-release only while the version has a stage), and refreshes the update feed the app reads.
+# (never marked pre-release, so it shows as the latest release), and refreshes the update feed the app reads.
 # Installed apps update when the version inside is higher than theirs, so a rebuild of the same version
 # is not offered to anyone: raise the version first (scripts/version.py set).
 on:
@@ -83,9 +83,9 @@ jobs:
         with:
           projectPath: count-carmine-app
           tagName: ${{ inputs.tag || github.ref_name }}
-          releaseName: Count Carmine ${{ needs.check.outputs.version }} (app ${{ inputs.tag || github.ref_name }})
+          releaseName: Count Carmine app ${{ inputs.tag || github.ref_name }}
           releaseDraft: false
-          prerelease: ${{ needs.check.outputs.pre == 'true' }}
+          prerelease: false
           # one file per platform, no version in its name: Count-Carmine.dmg, .exe, .AppImage
           # (the update files get the same name: .app.tar.gz, .sig). The version is in the release's tag and title.
           releaseAssetNamePattern: Count-Carmine[ext]
