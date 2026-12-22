@@ -140,7 +140,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   const d=[h[0]-a.hp,h[1]-b.hp,h[2]-far.hp].map(v=>+v.toFixed(4));out.data.home=d;
   rec('31. called back from the floor it flies home hurting each foe on its way once (30, blue), without a stun, and nobody beyond it',s1==='back'&&Math.abs(d[0]-T4.d*P.mul)<1e-6&&Math.abs(d[1]-T4.d*P.mul)<1e-6&&d[2]===0&&!st&&c>=0,{s1,d,want:T4.d*P.mul,st,c})});
  own('32',()=>{fresh();reset(7);const a=foe(520);q();run(.6);const s1=S();const b=foe(325),hb=b.hp;q();run(1.6);
-  rec('32. yanked out of a foe, the axe hurts nobody else on its short way home',s1==='stuck'&&b.hp===hb&&!P.srX&&a.hp>0,{s1,lost:hb-b.hp,s:S()})});
+  rec('32. yanked out of a foe, the axe hurts another one on its way home, once (30; storms-rage-return.js has the rest)',s1==='stuck'&&Math.abs(hb-b.hp-T4.d*P.mul)<1e-6&&!P.srX&&a.hp>0,{s1,lost:hb-b.hp,want:T4.d*P.mul,s:S()})});
  own('33',()=>{fresh();reset(7);const a=foe(520);q();run(.6);const h0=a.hp;P.srChg=5;q();tk(1);const d=+(h0-a.hp).toFixed(4);P.srChg=0;
   rec('33. a storm\'s charge counts for the yank (35% more)',Math.abs(d-T4.d*P.mul*1.6*1.35)<1e-3,{d,want:T4.d*P.mul*1.6*1.35})});
  own('34',()=>{fresh();reset(7);const a=foe(560);q();run(.6);q();tk(1);const s1=S(),x1=a.x;keys();q();tk(2);const s2=S();run(1.6);

@@ -33,12 +33,13 @@ try{
    rel('a');rel('d');if(d>far[1])press(dx>0?'d':'a');else if(d<far[0]&&P.x>80&&P.x<WW-80)press(dx>0?'a':'d');
    if(held>=0&&t>=up){mu(window,held);held=-1}
    if(held<0&&t>=nx&&d<(w===3?520:95)){held=(clicks%5===4)?2:0;clicks++;md(cv,held);up=t+.12;nx=t+.3}
+   const rl=()=>typeof rpHold==='function'&&rpHold(),h0=rl();   /* held in this step: the rapier's light attacks go to the nearest foe and keep their direction (rapier-lock.js) */
    step(DT);t+=DT;
    /* health kept up: this checks the pointer and the buttons, not how well a bot that walks into the zombies fights (it takes 30 or more
       in every spear fight, and the spear bot died in about 1 fight in 100); the damage is reported as took */
    if(P.hp>0&&P.hp<P.mh){took+=P.mh-P.hp;P.hp=P.mh}
    /* while free he must face the pointer */
-   if(d>20&&!P.sk0&&!(P.dash>0)&&!(P.stun>0)){turned++;if(P.f!==(dx>0?1:-1))bad++}
+   if(d>20&&!P.sk0&&!(P.dash>0)&&!(P.stun>0)&&!h0&&!rl()){turned++;if(P.f!==(dx>0?1:-1))bad++}
    if(P.lock)bad+=1000}
   if(held>=0)mu(window,held);rel('a');rel('d');
   return{w:NM[w],t:+t.toFixed(1),left:foes().length,hp:Math.round(P.hp),took:Math.round(took),mode,bad,turned,clicks}}
