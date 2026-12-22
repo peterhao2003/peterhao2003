@@ -1,9 +1,10 @@
+/* the forge's work in the world itself, which goes on when the close view (forge-scenes.js) is off or has failed: FG.bad=1 keeps the close view away */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.oq|=4;readRun(1);startPlay();cut=null;   /* SAVE.oq 4: the quest is won, so the Trident is not locked and the forge lists it */
 const SF=[2.9,-38.6],SB=[-3.9,-38.9],dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
 const go=(w,enh,scenes)=>{window.__noCamp=1;for(const k of [1,2,3,4,5,6])SAVE.wf[k]=1;if(!enh)delete SAVE.wf[w];SAVE.wl=enh?[w,w===0?1:0]:[0];SAVE.mat.iron=99;SAVE.mat.wood=99;
- setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:true});cut=null;gs.ev=null;enemies=[];cleared=true;P.w=enh?w:0;P.en={};P.x=gs.fx-50;P.y=G;P.on=true;P.vy=0;stats();if(scenes)window.__noCamp=0;startForge(w,enh)};
+ setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:true});cut=null;gs.ev=null;enemies=[];cleared=true;P.w=enh?w:0;P.en={};P.x=gs.fx-50;P.y=G;P.on=true;P.vy=0;stats();if(scenes)window.__noCamp=0;startForge(w,enh);if(scenes&&FG){FG.bad=1;P.x=gs.fx-50}};
 /* one run of a job: tap every `every` steps; watch reach and jumps of the pose all the way, also after the forge is left */
 function job(w,enh,every,leave){go(w,enh,1);const tag=(enh?'enhance ':'make ')+WP[w].n+' every '+every+(leave?' leave':'')+': ';
  let gap=0,gone=0,n=0,mxF=0,mxB=0,jump=0,prev=null,i=0,left=0,barOk=true,pb=0,wsw=0;const i0=SAVE.mat.iron,w0=SAVE.mat.wood;

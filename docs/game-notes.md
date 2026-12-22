@@ -71,6 +71,28 @@ The `hn` block in front of the forge holds: the forge's own dry ledge on a flood
 
 **Their pictures** are the `jxo` block (2026-12-22, the owner: "also improve animations of the platform's forging castle and more"): the smithy with its furnace, bellows, anvil and grindstone (`jxoForge`, `jxoFront` for the firelight on the hero), the chests (`jxoChest`, `jxoChFx`), the camp (`jxoCamp`) and the Count's hall (`jxoCastle` painted once, `jxoWin` its windows for each phase of the duel, `jxoLive` the candles, banners and dust). It is drawing only: every rule, time, key and text is as before. What does not move is painted once into `JXO` (`jxoLay`), and what moves is worked out from the clock and the job's own numbers, never from `rnd()`. The throne and its steps must keep their places (358 to 442 wide, tops at `G-70`, `G-26`, `G-14`): the Victory screen seats the hero there, and `win-hero.js` checks it.
 
+## The smithy seen close up
+The owner, 2026-12-22: "also for the forge shall have difrrent enchance animations for diffrent weapons. it will also have diffrent forge animations for diffrent weapons." So every weapon has a job of its own, played in a close view of the smithy (the `fs` block in front of `startForge`): four are made (Spear, Axe, Bow, Daggers), eight are enhanced. The rules are the old ones and stand in `fsStep` and `fgPay`: a tap is worth `FSN` (.06, so 17 in a row finish it), waiting costs .12 a second but never a stage already reached, Tab costs nothing, only finished work is paid for.
+
+| Weapon | Making | Enhancing | How it ends |
+| --- | --- | --- | --- |
+| Sword | (has it from the start) | grindstone, then polish | a dash past three candles; their tops slide off a moment later |
+| Spear | bellows, hammer the blade, drive the shaft in | hardened in the fire, whetted | made: whirled, thrust, set down; enhanced: through three hanging rings |
+| Axe | iron melted, poured into a stone mould, the mould broken | its cracks hammered open, the ember blown awake | made: thrown up, caught, into the floor; enhanced: a leap, a log falls apart, then the block under it |
+| Bow | carved, bent over steam, strung | string waxed, signs rubbed awake | made: an arrow of light through a ring; enhanced: plucked once, and everything in the room swings |
+| Daggers | two bars, left and right, ground on each other | honed on a standing steel | made: juggled, an X cut; enhanced: an apple falls in slices |
+| Rapier | (from the Count) | bent till it sings, polished with silk | nine thrusts leave a rose in the air |
+| Trident | (from the ocean quest) | stirred in a basin of sea water, drawn up | the little tornado bursts |
+| Storm's Rage | (never made here) | splits a storm stone, catches its lightning | all of it driven back into the floor |
+
+- **A job** is one object in `FSJ` (`f` + weapon made, `e` + weapon enhanced): its title, its stages (`st`: from which progress, what to do, where the hero stands, with which tool) and small painters (`bk`, `fr`, `tool`, `pose`, and for the end `fin`, `ev`, `fbk`, `ffr`, `ftool`). `FG.j` is the one in hand. A new weapon needs one more such object; without it `fsInit` falls back to the sword's or the spear's.
+- **The stage** is measured in the hero's own units round the anvil's foot (x -181 to 151, y -163 to 24). `fsAt` turns a place on it into the hero's own place for a hand, `fsHand` the other way round; `fsTick` holds every hand within the arm's reach. `fsFar` draws what the far hand holds.
+- **The weapon is always its own picture** (`weapon2`): hot iron is that picture multiplied with a heat colour (`fsWpn`), never a tint laid over it, which looks like glass.
+- **The room** (`fsRoomPic`) is painted once for the job; the doorway shows the isle outside from its own background strips. All pictures are given back when the job ends (`fsFree`). The tools on the rail and the chain swing with `f.sw`, the fire ducks with `f.dk`.
+- **It looks like this on purpose:** streaks that are long, flat and pointed, few colours, no balls and no glow soup; sea water in the lagoon's own colours (`fsSea`), not white; sparks are needles, wood falls in bent slivers.
+- **Safety:** an error in a painter closes only the view (`FG.bad`), the work goes on in the world as before 2026-12-23; with scenes off (`noScene()`, most tests) that is also what runs. The end can be left with Enter or a click, but only after .45 s without a tap, so the last taps of the work do not cut it off.
+- `forge-scenes.js` plays all twelve jobs; `anim-forge.js` checks the work in the world.
+
 ## Throwing Shield spikes
 The Throwing Shield has eight spikes that stand out of the notches in its rim: `drawShield`'s 7th argument `spk`, from 0 (in) to 1 (out), which only the `thr` drawing uses. `P.shSp` holds how far out they are. `shSpStep` moves it toward 1 while you block, swing or use a skill with the Throwing Shield on your arm, and while it flies; they come out fast and go back in slowly. `step()` runs it right after `upP`, because `upP` returns early on a climb rock, and sets it to 0 while a scene, a walk or the forge holds the game still. The shield on the arm, in a shield move and in flight passes `P.shSp`. The shield on the back, the inventory picture and the shield on the Victory steps pass nothing, so their spikes are always in. `shield-spikes.js` checks all of this.
 
