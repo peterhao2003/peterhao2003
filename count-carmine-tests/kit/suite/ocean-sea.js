@@ -19,11 +19,15 @@ try{
  {SAVE.mat.iron=99;SAVE.mat.wood=99;rec('quest off: canForge(6) is true with the materials',canForge(6)===true)}
  window.__oqOn=1;
  /* ---- 2. scenery: each level paints its own layers; pillars are where and as wide as the frame put them ---- */
- for(const L of [1,2,3]){const b=ocean(L,2,null,1);oqErr='';draw();draw();const C=oqvCache(),pc=oqPilCv();
+ const look={};for(const L of [1,2,3]){const b=ocean(L,2,null,1);oqErr='';draw();draw();const C=oqvCache(),pc=oqPilCv(gs.oqPil[0]),pd=oqPilCv(gs.oqPil[1]);
   const pil=(b.def.pil||[200,500,800]);
   rec('level '+L+': own layers painted, no error; pillars unchanged ('+gs.oqPil.map(p=>p.x)+', 44 wide), picture 64 x '+(G-20),
-   oqvSea()&&C.L===L&&!!groundCv&&!!decorCv&&BGC&&BGC.far&&BGC.h0&&BGC.h1&&!oqErr&&!scErr&&gs.oqPil.length===pil.length&&gs.oqPil.every((p,i)=>p.x===pil[i]&&p.w===44)&&pc.lw===64&&pc.lh===G-20&&PL.length===0&&WW===(b.def.W||1000),{oqErr,pil:gs.oqPil,lw:pc.lw,lh:pc.lh,WW});
-  const c1=oqvCache();draw();rec('level '+L+': the small pictures are cached (same object on the next frame)',oqvCache()===c1&&oqPilCv()===pc)}
+   oqvSea()&&C.L===L&&!!groundCv&&IZM.T===IZO[L]&&groundCv.oy===206&&BGC&&BGC.far&&BGC.m1&&pc!==pd&&pd.lw===64&&pd.lh===G-20&&!oqErr&&!scErr&&gs.oqPil.length===pil.length&&gs.oqPil.every((p,i)=>p.x===pil[i]&&p.w===44)&&pc.lw===64&&pc.lh===G-20&&PL.length===0&&WW===(b.def.W||1000),{oqErr,pil:gs.oqPil,lw:pc.lw,lh:pc.lh,WW});
+  const c1=oqvCache();draw();rec('level '+L+': the small pictures are cached (same object on the next frame)',oqvCache()===c1&&oqPilCv(gs.oqPil[0])===pc);
+  /* the plants that sway keep clear of the pillars, or they would hide where to hide */
+  rec('level '+L+': no swaying plant within 46 px of a pillar',C.at.length>3&&C.at.every(q=>gs.oqPil.every(p=>Math.abs(p.x-q.x)>=46)),C.at.map(q=>Math.round(q.x)));
+  look[L]=[...groundCv.getContext('2d').getImageData(0,0,groundCv.width,groundCv.height).data.filter((v,i)=>i%997===0)].join()}
+ rec('the three levels look different',look[1]!==look[2]&&look[2]!==look[3]&&look[1]!==look[3])
  /* leaving the sea: a land island gets land layers again */
  {ocean(1,2,null,1);draw();setupStage(13,def(13,'clear','meadow'));cut=null;draw();rec('after the sea a land island is painted by the game itself',!oqvSea()&&!!groundCv&&!oqErr&&BGC&&!BGC.h1===false||!oqvSea(),{})}
  /* ---- 3. warning sounds at most once per step ---- */
