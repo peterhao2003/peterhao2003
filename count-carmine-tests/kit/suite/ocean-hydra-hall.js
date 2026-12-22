@@ -21,7 +21,9 @@ try{
  {const c=oqhBodyCv(),x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data;let x0=w,x1=-1,y0=h,edge=0;
   for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)if(d[(yy*w+xx)*4+3]>40){if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(xx===0||xx===w-1||yy===0)edge++}
   const q=w/c.lw;out.data.body={w:c.lw,h:c.lh,x0:x0/q,x1:x1/q,y0:y0/q};
-  rec('the whole beast is painted: a picture '+c.lw+' wide, nothing cut by its left, right or top edge (painted from x '+(x0/q).toFixed(0)+' to '+(x1/q).toFixed(0)+', top '+(y0/q).toFixed(0)+')',c.lw===540&&edge===0&&x0/q>2&&x1/q>500&&x1/q<538&&y0/q>2,{edge,x0,x1,y0,q});
+  rec('the whole beast is painted: a picture '+c.lw+' wide, nothing cut by its left, right or top edge (painted from x '+(x0/q).toFixed(0)+' to '+(x1/q).toFixed(0)+', top '+(y0/q).toFixed(0)+')',c.lw===540&&edge===0&&x0/q>2&&x1/q>395&&x1/q<538&&y0/q>2,{edge,x0,x1,y0,q});
+  {const c=hbTailCv(),x=c.getContext('2d'),w=c.width,h=c.height,d=x.getImageData(0,0,w,h).data;let n=0,e=0;for(let yy=0;yy<h;yy++)for(let xx=0;xx<w;xx++)if(d[(yy*w+xx)*4+3]>40){n++;if(yy===0||xx===w-1)e++}
+   rec('its tail is a picture of its own (since 2026-12-22 it can dive into the sand): painted, not cut at its top or right',n>w*h*.1&&e===0,{n,e,w,h})}
   rec('it stands in the last screen of the hall: from the chest to the wall is less than one screen ('+(OQH.W-OQH.BX)+' px), and the resting heads are in it too',OQH.W-OQH.BX<W-200&&OQH.HOME.every(p=>p[0]>OQH.W-W+40),{})}
  rec('heads and necks are drawn '+OQH.HS+' times larger, and a head can be hit as large as it looks (radius '+b.tg[0].oqr+')',OQH.HS===1.5&&OQH.R===44&&b.tg.every(o=>o.oqr===44),{r:b.tg.map(o=>o.oqr)});
  /* ---- 2. the body is solid while it lives ---- */
@@ -37,8 +39,8 @@ try{
  rec('at x '+OQH.SEE+' it wakes (the banner names it) and its first attack starts '+(t1===null?'never':t1.toFixed(2))+' s later (3.2)',woke&&said&&t1!==null&&t1>3&&t1<3.4,{woke,said,t1});
  {let n=0;run(12,()=>{P.x=300;P.hp=P.mh;n=Math.max(n,gs.oqW.length)});rec('once awake it stays awake when the hero flees to the far end',n>0&&st.in===1,{n})}
  /* ---- 4. the sweep reaches as far as the neck ---- */
- for(const [x,hit] of [[OQH.BX-OQH.SWP-30,0],[OQH.BX-OQH.SWP+30,1],[OQH.BX-200,1],[OQH.XR,1]]){b=ocean(3,1,x);st=b.st;P.hurt=0;oqhGo(b,st.hd[0],'sweep');const w=gs.oqW[0];run(3,()=>{P.x=x;P.y=G;P.vy=0;return !!w.done});
-  rec('sweep: a hero on the floor at x '+x+' is '+(hit?'hit':'out of its reach'),w.done&&w.res===hit&&w.x===OQH.BX-OQH.SWP&&w.w===OQH.SWP+40,{res:w.res,x:w.x,w:w.w})}
+ for(const [x,hit] of [[OQH.BX-OQH.SWP-30,0],[OQH.BX-OQH.SWP+30,1],[OQH.BX-200,1],[OQH.XR,1]]){b=ocean(3,1,x);st=b.st;P.hurt=0;oqhGo(b,st.hd[0],'sweep');const w=gs.oqW[0],x0=w.x,w0=w.w;run(3,()=>{P.x=x;P.y=G;P.vy=0;return !!w.done&&!(w.last>0)});
+  rec('sweep: a hero on the floor at x '+x+' is '+(hit?'hit':'out of its reach'),w.done&&w.res===hit&&x0===OQH.BX-OQH.SWP&&w0===OQH.SWP+40,{res:w.res,x0,w0})}
  /* ---- 5. the camera looks ahead in this hall only ---- */
  {b=ocean(3,1);const at=x=>{P.x=x;return oqLead()};let mono=1,last=-1;for(let x=30;x<=OQH.XR;x+=10){const v=at(x)+x;if(v<last)mono=0;last=v}
   const tc=x=>{P.x=x;return clamp(P.x-W/2+oqLead(),0,WW-W)};
@@ -64,7 +66,7 @@ try{
  {b=ocean(3,1,1300);st=b.st;const h=st.hd[0],y0=h.y,hold=()=>{P.x=1300;P.y=G;P.hp=P.mh};kill(b.tg[0]);
   rec('a beaten head is off its neck at once, and the next head wakes',h.m===2&&!h.att&&st.hd[1].m===1&&st.stg===2,{m:h.m,att:h.att,stg:st.stg});
   let tl=null;run(3,t=>{hold();if(h.ld&&tl===null){tl=t;return true}});
-  rec('it sinks to the sea floor in front of the chest (down after '+(tl===null?'never':tl.toFixed(2))+' s, at x '+h.x.toFixed(0)+')',tl!==null&&tl<2&&Math.abs(h.y-(G-30))<.01&&h.x<=OQH.BX-40+.01&&h.y>y0,{tl,x:h.x,y:h.y,y0});
+  rec('it sinks to the sea floor in front of the chest (down after '+(tl===null?'never':tl.toFixed(2))+' s, at x '+h.x.toFixed(0)+')',tl!==null&&tl<2&&Math.abs(h.y-(G-HBLIE[0]))<.01&&h.x<=OQH.BX-40+.01&&h.y>y0,{tl,x:h.x,y:h.y,y0});
   run(OQH.LIE-.1,hold);const lying=!h.gone&&h.al===1;run(OQH.FADE+.3,hold);
   rec('it lies there '+OQH.LIE+' s, then dissolves within '+OQH.FADE+' s',lying&&h.gone===1,{lying,gone:h.gone,al:h.al});
   st.cd=0;const hs=new Set();run(40,()=>{hold();for(const q of st.hd)if(q.a)hs.add(q.i)});
