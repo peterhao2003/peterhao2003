@@ -4853,7 +4853,7 @@ jnDef('jcGate',{pick:(f,t)=>t.goal==='mini'&&MB[t.mini]?3:0,dur:6,
    /* stepping over the boulder, the skull or the glove: a small hop as he passes it */
    const cx=JCG.HS+50,hop=s.cm!=='stick'&&t>4.4?Math.max(0,1-Math.abs(x-cx)/26)*(s.cm==='roll'?16:6):0;
    jcHero(x,hy-hop,1,pz);
-   if(t>=2.6&&t<2.95&&P.w!==3){const L=(P.w===1||P.w===6?100:P.w===4?30:P.w===5?64:55),h=jcPt(x,hy,1,pz,pz.hand||[13,-35]),a=(pz.ang||0)+(pz.lean||0),u=(t-2.6)/.35,tx=h[0]+Math.cos(a)*L*(.3+.7*u),ty=h[1]+Math.sin(a)*L*(.3+.7*u);
+   if(t>=2.6&&t<2.95&&P.w!==3){const L=(P.w===1||P.w===6?100:P.w===4?27:P.w===5?64:55),h=jcPt(x,hy,1,pz,pz.hand||[13,-35]),a=(pz.ang||0)+(pz.lean||0),u=(t-2.6)/.35,tx=h[0]+Math.cos(a)*L*(.3+.7*u),ty=h[1]+Math.sin(a)*L*(.3+.7*u);
     halo(tx,ty,16,'#ffffff',.8*(1-u));g.fillStyle='#ffffff';star4(tx,ty,7*(1-u*.6),t*3)}
    /* in the arch the hero is lit from inside */
    if(x>520)halo(x,hy-30,40,col,.3*clamp((x-520)/30,0,1));
@@ -8636,7 +8636,7 @@ function drawP(){
  else if(pz&&pz.nw){}
  else if(FG){g.save();g.translate(wX,wY);g.rotate(ang);g.fillStyle='#7a4a22';rr(-4,-1.8,30,3.6,1.6);g.fill();g.stroke();g.fillStyle=lg(0,-9,0,9,'#e8edf4','#6c7486');rr(22,-9,12,18,2.5);g.fill();g.stroke();g.restore()}
  else if(w===6&&trGone()){}   /* the trident is flying: an empty hand */
-  else if(dw>0){const sc=lerp(1,sw0.s,dw),L=(w===1?100:w===6?100-TRGR:w===4?30:w===5?64:w===3?0:55)*sc;g.save();g.translate(wX,wY);g.scale(sc,sc);SRLV=w===7?srLv():0;weapon2(0,0,ang,w,0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,ca*SRK.tip,sa*SRK.tip);g.restore();
+  else if(dw>0){const sc=lerp(1,sw0.s,dw),L=(w===1?100:w===6?100-TRGR:w===4?27:w===5?64:w===3?0:55)*sc;g.save();g.translate(wX,wY);g.scale(sc,sc);SRLV=w===7?srLv():0;weapon2(0,0,ang,w,0,sx?0:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,ca*SRK.tip,sa*SRK.tip);g.restore();
   /* the blade catches the light as it comes free */
   if(L&&dw<.85){const gl=Math.sin(clamp((.85-dw)/.85,0,1)*PI);halo(wX+ca*L,wY+sa*L,7+9*gl,'#ffffff',.9*gl);g.fillStyle='#ffffff';star4(wX+ca*L,wY+sa*L,2+6*gl,T*6);g.strokeStyle='rgba(255,255,255,'+(.55*gl).toFixed(2)+')';g.lineWidth=1.4;g.beginPath();g.arc(wX,wY,L,ang-.5,ang+.1);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
  else{SRLV=w===7?srLv():0;weapon2(wX,wY,ang,w,isBow?off:0,sx?0:dgB||sp&&sp.wa&&sp.wa.d2?1:P.dg,wen);SRLV=0;if(srM0)P.srTp=srWp(srM0,wX+ca*SRK.tip,wY+sa*SRK.tip);   /* SRLV: Storm's Rage lit (srLitDraw), the axe in hand only */
@@ -12858,11 +12858,12 @@ GXH[0]=(b,u,R,a)=>{const c='#8fd0ff';halo(0,0,R*1.35,c,a*.75);g.globalAlpha=a;gx
  g.strokeStyle='#ffffff';g.lineWidth=1.4*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.4+.8*u),R*(.3+.55*u),0,0,TAU);g.stroke()};
 /* ===== the daggers, after a picture the owner sent ("use this design for daggers"), drawn our own way: a straight, two-edged blade with a groove down to
    the middle and a ridge from there to its point, a slim steel guard whose arms lean forward and end in small knobs, a wedge of steel over the root of the
-   blade, a leather grip that swells in the hand, a round pommel with rings turned into it. From -13.5 to 32.8, as long as before.
+   blade, a leather grip that swells in the hand, a round pommel with rings turned into it. From -13.5 to 28.8 (the owner, 2026-12-22: "the daggers
+   are slighly too long, make the slighly shorter"; it was 32.8). Only the picture: how far they reach did not change.
    gxDagr draws one along +x with the guard at 0,0; stuck: only as much of the blade as stands out of what it is stuck in ===== */
 const GXDAG={
- blade:new Path2D('M2.4 -2.8L22.5 -2Q28.8 -1.4 32.8 0Q28.8 1.4 22.5 2L2.4 2.8Z'),up:new Path2D('M2.4 -2.8L22.5 -2Q28.8 -1.4 32.8 0L2.4 0Z'),
- ful:new Path2D('M3 -1.05L17 -.72Q20 -.5 21.4 0Q20 .5 17 .72L3 1.05Z'),
+ blade:new Path2D('M2.4 -2.8L19.6 -2Q25.4 -1.4 28.8 0Q25.4 1.4 19.6 2L2.4 2.8Z'),up:new Path2D('M2.4 -2.8L19.6 -2Q25.4 -1.4 28.8 0L2.4 0Z'),
+ ful:new Path2D('M3 -1.05L14.8 -.72Q17.5 -.5 18.8 0Q17.5 .5 14.8 .72L3 1.05Z'),
  guard:new Path2D('M-.7 -1.5Q.3 -1.9 .5 -4.2L.6 -5L2.3 -5L2.2 -4Q2.3 -2.4 3.1 -1.5L5.4 0L3.1 1.5Q2.3 2.4 2.2 4L2.3 5L.6 5L.5 4.2Q.3 1.9 -.7 1.5Z'),
  knob:new Path2D('M.1 -6.1Q1.5 -6.7 2.9 -6.1L2.7 -4.9L.3 -4.9ZM.1 6.1Q1.5 6.7 2.9 6.1L2.7 4.9L.3 4.9Z'),
  grip:new Path2D('M-8.8 -1.5Q-4.6 -2.7 -.5 -2L-.5 2Q-4.6 2.7 -8.8 1.5Z')};
@@ -12874,9 +12875,9 @@ function gxDagr(stuck){
  g.strokeStyle='rgba(24,10,4,.7)';g.lineWidth=.45;g.beginPath();for(let i=0;i<7;i++){const x=-7.8+i*1.05,h=1.7+.5*Math.sin(PI*(i+1)/8);g.moveTo(x,-h);g.quadraticCurveTo(x+.45,0,x,h)}g.stroke();
  g.strokeStyle='rgba(255,214,176,.4)';g.lineWidth=.5;g.beginPath();g.moveTo(-7.6,-1.3);g.quadraticCurveTo(-4.4,-1.9,-1.4,-1.4);g.stroke();
  if(stuck){g.save();g.beginPath();g.rect(-20,-20,32,40);g.clip()}
- g.fillStyle=lg(2,0,33,0,'#76839a','#9aa8bd','#d3dce8');g.fill(GXDAG.blade);g.fillStyle=lg(2,0,33,0,'#d3dcea','#f3f7fc','#ffffff');g.fill(GXDAG.up);
- g.fillStyle=lg(0,-1,0,1,'#4b586e','#97a5bb');g.fill(GXDAG.ful);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.45;g.beginPath();g.moveTo(3.4,1.12);g.lineTo(17.4,.78);g.moveTo(21,0);g.lineTo(31.6,0);g.stroke();
- g.strokeStyle='#ffffff';g.lineWidth=.65;g.beginPath();g.moveTo(3.4,-2.35);g.lineTo(22.4,-1.6);g.quadraticCurveTo(28,-1.05,31.4,-.2);g.stroke();
+ g.fillStyle=lg(2,0,29,0,'#76839a','#9aa8bd','#d3dce8');g.fill(GXDAG.blade);g.fillStyle=lg(2,0,29,0,'#d3dcea','#f3f7fc','#ffffff');g.fill(GXDAG.up);
+ g.fillStyle=lg(0,-1,0,1,'#4b586e','#97a5bb');g.fill(GXDAG.ful);g.strokeStyle='rgba(255,255,255,.85)';g.lineWidth=.45;g.beginPath();g.moveTo(3.4,1.12);g.lineTo(15.2,.78);g.moveTo(18.4,0);g.lineTo(27.7,0);g.stroke();
+ g.strokeStyle='#ffffff';g.lineWidth=.65;g.beginPath();g.moveTo(3.4,-2.35);g.lineTo(19.5,-1.6);g.quadraticCurveTo(24.6,-1.05,27.5,-.2);g.stroke();
  g.strokeStyle='#1d2430';g.lineWidth=.85;g.stroke(GXDAG.blade);if(stuck)g.restore();
  g.fillStyle=lg(0,-6,0,6,'#f4f7fc','#aeb9c9','#5a6474');g.fill(GXDAG.guard);g.stroke(GXDAG.guard);g.fillStyle=lg(0,-6,0,6,'#ffffff','#8d98a8');g.fill(GXDAG.knob);g.lineWidth=.7;g.stroke(GXDAG.knob);
  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.45;g.beginPath();g.moveTo(1.1,-4.4);g.quadraticCurveTo(1.1,-2.4,.2,-1.2);g.moveTo(.6,-.5);g.lineTo(3.9,-.35);g.stroke()}
@@ -12888,17 +12889,17 @@ GXB[4]=(off,cnt)=>{const n=cnt===undefined?2:cnt;for(let i=0;i<n&&i<2;i++){g.sav
 /* one alone lies in the middle of the hand; two in one hand (only while they are drawn, in the icon and on the steps) one over the other */
 const gxDagY=(n,i)=>n>1?(i?6:-5):0;
 GXA[4]=x=>{const {st,k,gr,bz,c,mid,cnt}=x,n=Math.min(2,cnt===undefined?2:cnt);if(!n)return;for(let i=0;i<n;i++)auOut(auPath(4,gxDagY(n,i)),st,k,gr,c,.6);
- const cy0=n>1?.5:0;mid(16,cy0,Math.min(10,4+1.2*st),.6);if(bz)auRing(16,cy0,5,12,n>1?6:2.5,n>1?13:7,bz,c)};
-GXO[4]=(p,dy)=>{p.moveTo(2.4,dy-2.8);p.lineTo(22.5,dy-2);p.quadraticCurveTo(28.8,dy-1.4,32,dy);p.quadraticCurveTo(28.8,dy+1.4,22.5,dy+2);p.lineTo(2.4,dy+2.8);p.closePath()};
+ const cy0=n>1?.5:0;mid(14,cy0,Math.min(10,4+1.2*st),.6);if(bz)auRing(14,cy0,5,12,n>1?6:2.5,n>1?13:7,bz,c)};
+GXO[4]=(p,dy)=>{p.moveTo(2.4,dy-2.8);p.lineTo(19.6,dy-2);p.quadraticCurveTo(25.4,dy-1.4,28.1,dy);p.quadraticCurveTo(25.4,dy+1.4,19.6,dy+2);p.lineTo(2.4,dy+2.8);p.closePath()};
 /* enhanced: blood. The groove fills with red light, both edges run red, a crimson thread winds along the blade, the edges beat like a heart, drops fall from the points */
 GXE[4]=x=>{const {st,k,gr,al,nd,cnt,c}=x,n=Math.min(2,cnt===undefined?2:cnt);
- for(let i=0;i<n;i++){const dy=gxDagY(n,i),E=s=>[2.8,dy+s*2.7,12,dy+s*2.35,22.5,dy+s*1.9,28,dy+s*1.2,32.8,dy];
-  g.globalAlpha=al*Math.min(1,.55+.1*st);g.strokeStyle=c[0];g.lineWidth=1.7;g.beginPath();g.moveTo(3.6,dy);g.lineTo(20.6,dy);g.stroke();g.strokeStyle=c[2];g.lineWidth=.6;g.stroke();g.globalAlpha=al;
-  halo(30,dy,Math.min(6,(4+Math.sin(T*9+i))*gr),c[0],.9*k);gxEdge([E(-1),E(1)],st,k,al,c,.68);
-  if(st>1)auCur(4,28,dy,0,1.15,4,st,k,al,c);
-  if(st>2){auGlint([E(-1),E(1)],st,k,c);auDrift([[31,dy+.6],[22,dy-1.9],[12,dy-2.4]],Math.ceil(nd/2),4,c,k,al)}
+ for(let i=0;i<n;i++){const dy=gxDagY(n,i),E=s=>[2.8,dy+s*2.7,10.6,dy+s*2.35,19.6,dy+s*1.9,24.6,dy+s*1.2,28.8,dy];
+  g.globalAlpha=al*Math.min(1,.55+.1*st);g.strokeStyle=c[0];g.lineWidth=1.7;g.beginPath();g.moveTo(3.6,dy);g.lineTo(18,dy);g.stroke();g.strokeStyle=c[2];g.lineWidth=.6;g.stroke();g.globalAlpha=al;
+  halo(26.4,dy,Math.min(6,(4+Math.sin(T*9+i))*gr),c[0],.9*k);gxEdge([E(-1),E(1)],st,k,al,c,.68);
+  if(st>1)auCur(4,24.6,dy,0,1.15,4,st,k,al,c);
+  if(st>2){auGlint([E(-1),E(1)],st,k,c);auDrift([[27.2,dy+.6],[19.3,dy-1.9],[10.6,dy-2.4]],Math.ceil(nd/2),4,c,k,al)}
   if(st>3){const v=(T*1.1)%1,hb=Math.max(0,1-Math.abs(v-.08)*14)+Math.max(0,1-Math.abs(v-.26)*14)*.7;if(hb>0){g.beginPath();for(const s of [-1,1]){const L=E(s);g.moveTo(L[0],L[1]);for(let j=2;j<L.length;j+=2)g.lineTo(L[j],L[j+1])}g.strokeStyle=c[0];g.globalAlpha=al*k*.7*hb;g.lineWidth=3;g.stroke();g.globalAlpha=al}}
-  auStar([[32.8,dy]],st,k,al,c)}};
+  auStar([[28.8,dy]],st,k,al,c)}};
 /* auEdge, drawn w times as wide */
 function gxEdge(L,st,k,al,c,w){g.beginPath();for(const q of L){g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1])}
  if(st>3){g.strokeStyle=c[1];g.globalAlpha=al*.5*k;g.lineWidth=(2.4+.5*st)*w;g.stroke()}g.strokeStyle=c[2];g.globalAlpha=al*(.4+.6*k);g.lineWidth=(.8+.22*st)*w;g.stroke();g.globalAlpha=al}
@@ -14147,21 +14148,32 @@ GXS.skeleton=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=q.up?-.3:.1,b=ease(Math.min
 GXJ.bone=(a,c)=>{const r=a.rot||0;g.save();g.translate(a.x,a.y);g.strokeStyle='rgba(240,232,214,.32)';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.arc(0,0,8.5,r-1.7,r-.2);g.stroke();
  g.strokeStyle='rgba(240,232,214,.18)';g.beginPath();g.arc(0,0,8.5,r+1.5,r+2.9);g.stroke();g.rotate(r);g.scale(1.35,1.35);gxSkeRib('#f3ecd8');g.beginPath();g.arc(6,-.6,1.2,0,TAU);gxFill('#f3ecd8',.9);g.restore()};
 GXD.skeleton={k:'apart',c:['#fbf6e8','#ddd3ba','#8f8570'],cut:[[-10,-64,16,-42],[-12,-42,10,-26],[-12,-26,10,-14],[-22,-22,-6,2],[-6,-14,6,2],[6,-14,18,2],[10,-30,30,-14],[18,-14,52,0]]};
-/* ===== the slime: living jelly. See-through, with a bright rim and a dark outline, a darker heart that lags behind its body, two things it has
-   swallowed floating in it (a bone, a coin, a key, a fish's bones), a cheeky little face with one big and one small eye under tilted lids, a crooked
-   grin with one small tooth, a drip that runs down its back. It breathes and wobbles; just before a hop it gathers itself flat, it stretches tall as it
-   rises, leans into the fall, spreads wide as it lands and then wobbles to rest. Dazed, it sags and its eyes turn to crosses.
-   Five colours by its own number (q.n): green, blue, pink, amber, violet; the violet one wears a tiny crown ===== */
+/* ===== the slime: a small, round, cheerful jelly (the owner, 2026-12-22: "can you make the slime look cuter?"). See-through, with a bright rim and a dark
+   outline, two big shining eyes set low and wide, rosy cheeks, a little smile that opens when it hops, one thing it has found floating in it (a leaf, a
+   coin, a key, a flower). It breathes and wobbles; just before a hop it gathers itself flat, it stretches tall as it rises, leans into the fall, spreads
+   wide as it lands, its eyes squeezed shut, and then wobbles to rest. Dazed, it sags and its eyes turn to crosses.
+   Five colours by its own number (q.n), each with something of its own on its head: green a sprout, blue a daisy, pink a bow, amber an acorn's cap, violet a
+   tiny crown ===== */
 const GXSLI=[{c:'#4fd684',l:'#d2ffe0',d:'#17603a',o:'#0c3320'},{c:'#56b4ee',l:'#d8f1ff',d:'#1b4f8a',o:'#0c2748'},{c:'#f07ab4',l:'#ffdcec',d:'#8a2458',o:'#460e2c'},{c:'#f2b23e',l:'#fff2c4',d:'#8a5210',o:'#462806'},{c:'#a87af2',l:'#e9dcff',d:'#4a2890',o:'#241048'}];
-GXSLI.forEach(v=>{v.f=[hexA(mix(v.c,'#ffffff',.5),.72),hexA(v.c,.72),hexA(mix(v.c,v.d,.55),.88)];v.h=[hexA(mix(v.d,v.c,.25),.9),hexA(v.d,.75),hexA(v.d,0)];v.r=hexA(v.l,.8);v.k=mix(v.c,v.d,.45)});
-/* what it has swallowed, drawn small round 0,0: 0 a bone, 1 a coin, 2 a key, 3 a fish's bones */
+GXSLI.forEach(v=>{v.f=[hexA(mix(v.c,'#ffffff',.42),.9),hexA(v.c,.9),hexA(mix(v.c,v.d,.34),.95)];v.r=hexA(v.l,.8)});
+/* what it has found, drawn small round 0,0: 0 a leaf, 1 a coin, 2 a key, 3 a flower */
 function gxSliThing(k){
- const w='rgba(255,253,238,.86)';g.lineCap='round';g.lineJoin='round';
- if(k===0){g.strokeStyle=w;g.lineWidth=1.5;g.beginPath();g.moveTo(-3,0);g.lineTo(3,0);g.stroke();g.fillStyle=w;g.beginPath();for(const [x,y] of [[-3.4,-1],[-3.4,1],[3.4,-1],[3.4,1]]){g.moveTo(x+1.15,y);g.arc(x,y,1.15,0,TAU)}g.fill()}
+ g.lineCap='round';g.lineJoin='round';
+ if(k===0){g.beginPath();g.moveTo(-3.6,1.6);g.quadraticCurveTo(-2.6,-3,3.8,-2.4);g.quadraticCurveTo(2.6,2.8,-3.6,1.6);g.fillStyle='rgba(190,240,120,.9)';g.fill();g.strokeStyle='rgba(60,120,40,.75)';g.lineWidth=.7;g.stroke();g.beginPath();g.moveTo(-4.6,2.4);g.quadraticCurveTo(-1,.6,2.6,-1.7);g.stroke()}
  else if(k===1){g.beginPath();g.ellipse(0,0,2.6,3,0,0,TAU);g.fillStyle='rgba(255,214,84,.92)';g.fill();g.strokeStyle='rgba(140,90,10,.8)';g.lineWidth=.8;g.stroke();g.beginPath();g.ellipse(-.3,0,1.2,1.6,0,0,TAU);g.stroke()}
  else if(k===2){g.strokeStyle='rgba(255,226,120,.92)';g.lineWidth=1.3;g.beginPath();g.arc(-2.6,0,1.7,0,TAU);g.moveTo(-.9,0);g.lineTo(4.2,0);g.moveTo(2.4,0);g.lineTo(2.4,1.9);g.moveTo(4,0);g.lineTo(4,1.7);g.stroke()}
- else{g.strokeStyle=w;g.lineWidth=.9;g.beginPath();g.moveTo(-3.6,0);g.lineTo(2,0);for(let i=0;i<4;i++){const x=-2.4+i*1.3,h=2.1-i*.3;g.moveTo(x-.5,-h);g.lineTo(x,0);g.lineTo(x-.5,h)}g.moveTo(-3.4,0);g.lineTo(-5.4,-1.8);g.moveTo(-3.4,0);g.lineTo(-5.4,1.8);g.stroke();
-  g.fillStyle=w;g.beginPath();g.moveTo(1.8,-1.9);g.quadraticCurveTo(5.4,-1,5.6,.2);g.quadraticCurveTo(4,1.8,1.8,1.9);g.closePath();g.fill();g.fillStyle='rgba(20,30,30,.7)';g.beginPath();g.arc(3.6,-.3,.55,0,TAU);g.fill()}}
+ else gxSliDaisy(1.9,'rgba(255,236,246,.92)','rgba(150,90,130,.55)')}
+/* a daisy round 0,0, q the length of a petal */
+function gxSliDaisy(q,c,ol){g.fillStyle=c;g.strokeStyle=ol;g.lineWidth=.6;for(let i=0;i<7;i++){const a=i*TAU/7;g.beginPath();g.ellipse(Math.cos(a)*q*.95,Math.sin(a)*q*.95,q*.82,q*.5,a,0,TAU);g.fill();g.stroke()}g.beginPath();g.arc(0,0,q*.62,0,TAU);g.fillStyle='#ffc832';g.fill();g.stroke()}
+/* what each colour wears, standing on the top of its head (0,0) */
+function gxSliHat(k,v){
+ if(k===0){g.strokeStyle='#1d5a26';g.lineCap='round';g.lineWidth=2.2;g.beginPath();g.moveTo(0,1.6);g.quadraticCurveTo(-.5,-1.6,.5,-4);g.stroke();g.strokeStyle='#58b83e';g.lineWidth=1;g.stroke();
+  for(const [d,c] of [[-1,'#6fce48'],[1,'#a4ee6a']]){g.beginPath();g.moveTo(.4,-3.7);g.bezierCurveTo(d*1.4,-7.4,d*5.6,-8.2,d*7.2,-5.6);g.bezierCurveTo(d*5.4,-3,d*2.4,-2.6,.4,-3.7);g.closePath();gxFill(c,.9,'#1d5a26');g.beginPath();g.moveTo(d*1.4,-4.4);g.quadraticCurveTo(d*3.4,-5.4,d*5.4,-5.6);g.strokeStyle='rgba(29,90,38,.5)';g.lineWidth=.6;g.stroke()}}
+ else if(k===1){g.translate(-5.4,1);g.rotate(-.3);gxSliDaisy(2.7,'#ffffff','#4a6a94')}
+ else if(k===2){g.translate(-4.6,.6);g.rotate(-.34);for(const d of [-1,1]){g.beginPath();g.moveTo(0,-.2);g.bezierCurveTo(d*2,-4,d*6.6,-4.6,d*6.4,-.6);g.bezierCurveTo(d*6.4,3.2,d*2,3,0,.2);g.closePath();gxFill(d<0?'#e83a62':'#ff5c80',.95,'#6a1030');g.beginPath();g.moveTo(d*1.6,-.4);g.lineTo(d*4,-1);g.strokeStyle='rgba(106,16,48,.6)';g.lineWidth=.7;g.stroke()}g.beginPath();g.ellipse(0,0,1.5,1.8,0,0,TAU);gxFill('#ff86a0',.9,'#6a1030')}
+ else if(k===3){g.beginPath();g.moveTo(.4,-4.6);g.quadraticCurveTo(.6,-6.8,2,-7.6);g.strokeStyle='#3c2210';g.lineCap='round';g.lineWidth=2.4;g.stroke();g.strokeStyle='#8a5a30';g.lineWidth=1.1;g.stroke();
+  const p=()=>{g.beginPath();g.moveTo(-8,1.7);g.bezierCurveTo(-7.8,-3.4,-3.6,-5.4,0,-5.4);g.bezierCurveTo(3.6,-5.4,7.8,-3.4,8,1.7);g.quadraticCurveTo(0,4,-8,1.7);g.closePath()};p();gxFill(lg(0,-5,0,3,'#b47c44','#7c4e26'),1.1,'#3c2210');g.save();p();g.clip();g.strokeStyle='rgba(60,34,16,.5)';g.lineWidth=.6;g.beginPath();for(let i=-5;i<6;i++){g.moveTo(i*2.4-4,3.4);g.lineTo(i*2.4+4,-6);g.moveTo(i*2.4+4,3.4);g.lineTo(i*2.4-4,-6)}g.stroke();g.restore()}
+ else{g.translate(-1.2,.4);g.rotate(-.16);gxPoly([-4.4,0,-5.2,-5.4,-2.3,-2.8,0,-6.6,2.3,-2.8,5.2,-5.4,4.4,0]);gxFill(gxGold(-4,-6,4,1),1.1);g.fillStyle='#ff4a6a';g.beginPath();g.arc(0,-1.7,1,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();for(const [x,y] of [[-5.2,-5.6],[0,-6.9],[5.2,-5.6]]){g.moveTo(x+.8,y);g.arc(x,y,.8,0,TAU)}g.fill()}}
 GXF.slime=(o,q)=>{
  const v=GXSLI[q.n%5],t=q.t,n=q.n,env=gxS(o,'ar',q.air?1:0,q.air?30:4.2),u=1-env;
  /* how tall it stands (1 at rest) and how far its top leans forward */
@@ -14169,36 +14181,34 @@ GXF.slime=(o,q)=>{
  if(q.st){sq=.82+Math.sin(t*5+q.a)*.05;sk=Math.sin(t*5+q.a)*1.6;ex=2}
  else if(q.air){sq=q.vy<0?1.3:1.14;sk=q.vy<0?2.6:3.6}
  else{sq-=env*.36*Math.cos(u*13);sk+=env*2*Math.sin(u*13);const tm=o.tm;if(tm>=0&&tm<.3){const k=ease(1-tm/.3);sq-=.3*k;sqz=k;sk-=1.5*k}}
- const s=clamp(gxS(o,'sq',sq,q.air?13:40),.58,1.42),kx=1/Math.sqrt(s),w=16*kx,h=24*s,K=gxS(o,'sk',sk,14),bb=gxS(o,'bb',q.air?2.6:0,20),wb=Math.sin(t*5+q.a)*1.3,wb2=Math.sin(t*5+q.a+1.7)*.9,
+ const s=clamp(gxS(o,'sq',sq,q.air?13:40),.58,1.42),kx=1/Math.sqrt(s),w=16*kx,h=23.4*s,K=gxS(o,'sk',sk,14),bb=gxS(o,'bb',q.air?2.6:0,20),wb=Math.sin(t*5+q.a)*1.3,wb2=Math.sin(t*5+q.a+1.7)*.9,
   X=(x,y)=>x*kx+K*(-y/24)+wb*.5*(-y/24),Y=y=>y*s,
-  path=()=>{g.beginPath();g.moveTo(-w,-.4);g.bezierCurveTo(-w*1.17-wb2*.4,-h*.6,-w*.62+K+wb,-h,K+wb*.6,-h);g.bezierCurveTo(w*.62+K+wb,-h,w*1.17+wb2*.4,-h*.6,w,-.4);g.quadraticCurveTo(w*.98,.6+bb*.4,w-2-bb,.6+bb);g.lineTo(-w+2+bb,.6+bb);g.quadraticCurveTo(-w*.98,.6+bb*.4,-w,-.4);g.closePath()};
- /* the drip on its back */
- {const du=(t*.55+q.a)%1,x=-w*(1.06-.1*du)+K*.3,y=-h*(.56-.44*du);g.beginPath();g.moveTo(x,y-3.4*(1-du*.4));g.quadraticCurveTo(x+2.1,y+.6,x,y+1.9);g.quadraticCurveTo(x-2.1,y+.6,x,y-3.4*(1-du*.4));g.closePath();gxFill(v.c,1.1,v.o)}
+  bx=w*(1.02-.11*bb),by=.7+bb*.9,path=()=>{g.beginPath();g.moveTo(0,by);g.bezierCurveTo(-bx,by,-w*1.06-wb2*.3,by-h*.03,-w*1.05-wb2*.3,-h*.29);g.bezierCurveTo(-w*1.07-wb2*.4,-h*.72,-w*.64+K+wb,-h,K+wb*.6,-h);g.bezierCurveTo(w*.64+K+wb,-h,w*1.07+wb2*.4,-h*.72,w*1.05+wb2*.3,-h*.29);g.bezierCurveTo(w*1.06+wb2*.3,by-h*.03,bx,by,0,by);g.closePath()};
  path();gxFill(o.hf>0?'#ffffff':lg(0,-h,0,0,v.f[0],v.f[1],v.f[2]),1.4,v.o);   /* struck: solid, so that the white flash shows */
  g.save();path();g.clip();
- /* its heart hangs back when the body moves */
- {const hx=gxS(o,'hx',q.air?-4:-1.5-sqz*2,5),hy=gxS(o,'hy',q.air?(q.vy<0?-5:-15):-9.4,6)*Math.min(1.1,s),pu=1+.07*Math.sin(t*4.2+q.a);g.fillStyle=radg(hx,hy,.5,7.4*pu,v.h[0],v.h[1],v.h[2]);g.beginPath();g.arc(hx,hy,7.4*pu,0,TAU);g.fill();
-  g.fillStyle=hexA(v.l,.35);g.beginPath();g.ellipse(hx-1.6,hy-1.8,1.7,1,-.5,0,TAU);g.fill()}
- /* two things it has swallowed drift and turn slowly */
- for(let i=0;i<2;i++){const k=(n+i*(1+(n>>2)%3))%4,bx=i?8.4:-8.2,by=i?-4.2:-7.6;g.save();g.translate(X(bx,by)+Math.sin(t*1.3+i*2+n)*1.1-K*.25,Y(by)+Math.cos(t*1.7+i+n)*.9);g.rotate((i?-.5:.7)+Math.sin(t*.9+i*3+n)*.45);g.scale(.92,.92);gxSliThing(k);g.restore()}
+ /* a glow low in its belly, that hangs back when the body moves */
+ {const hx=gxS(o,'hx',q.air?-3:-sqz*1.5,5),hy=gxS(o,'hy',q.air?(q.vy<0?-3:-9):-3.4,6);g.fillStyle=radg(hx,hy,1,15*kx,hexA(v.l,.62),hexA(v.l,.24),hexA(v.l,0));g.fillRect(-w*1.3,-h-2,w*2.6,h+8)}
+ /* what it has found drifts and turns slowly behind its face */
+ {const k=(n+(n>>2))%4;g.save();g.translate(X(-10.3,-11.6)+Math.sin(t*1.3+n)*.7-K*.25,Y(-11.6)+Math.cos(t*1.7+n)*.7);g.rotate(.5+Math.sin(t*.9+n)*.45);g.scale(.8,.8);g.globalAlpha*=.85;gxSliThing(k);g.restore()}
  /* bubbles, the bright rim, the shine on its brow */
- g.fillStyle='rgba(255,255,255,.4)';g.beginPath();for(let i=0;i<3;i++){const b=(t*.4+i*.37+q.a)%1,x=X(-9+i*8+Math.sin(t*2+i)*1.4,-3-b*14),y=Y(-3-b*15),r=(1+i*.35)*(1-b*.6);g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.fill();
+ g.fillStyle='rgba(255,255,255,.4)';g.beginPath();for(let i=0;i<2;i++){const b=(t*.4+i*.43+q.a)%1,x=X([-12.6,13][i]+Math.sin(t*2+i)*.7,-3-b*14),y=Y(-2-b*(i?15:5)),r=(.9+i*.35)*(1-b*.6);g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.fill();
  path();g.strokeStyle=v.r;g.lineWidth=3;g.stroke();
- g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(X(-7,-18),Y(-18.4),4.3*kx,2.1*s,-.55,0,TAU);g.fill();g.beginPath();g.arc(X(-11.6,-13.4),Y(-13.4),1.1,0,TAU);g.fill();
+ g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.ellipse(X(-5,-19.3),Y(-19.3),4.1*kx,1.7*s,-.36,0,TAU);g.fill();g.beginPath();g.ellipse(X(-10.4,-16.5),Y(-16.5),1.15,.9,-.7,0,TAU);g.fill();
  g.restore();
- /* the face: a big eye in front, a small one behind, lids that tilt cheekily, a crooked grin */
- g.lineCap='round';
- for(const [x0,y0,r,d] of [[-1.4,-13.4,2.7,-1],[6.6,-14.2,4.2,1]]){const x=X(x0,y0),y=Y(y0);
-  if(ex===2){gxLines([[x-r*.7,y-r*.7,x+r*.7,y+r*.7],[x+r*.7,y-r*.7,x-r*.7,y+r*.7]],v.o,1.4);continue}
-  if(q.bk){gxLines([[x-r,y,x,y+.9,x+r,y]],v.o,1.3);continue}
-  g.beginPath();g.arc(x,y,r,0,TAU);gxFill('#ffffff',1,v.o);
-  g.fillStyle=v.o;g.beginPath();g.arc(x+r*.3,y+.2+clamp(q.lk*2.4+(q.air?(q.vy<0?-.8:1.2):0),-1.4,1.4),r*.5,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x-r*.05,y-r*.3,r*.2,0,TAU);g.fill();
-  /* the lid */
-  const lo=y-r*(.5-sqz*.3),hi=y-r*.95;g.save();g.beginPath();g.arc(x,y,r+.5,0,TAU);g.clip();g.beginPath();g.moveTo(x-r-1,y-r-1.2);g.lineTo(x+r+1,y-r-1.2);g.lineTo(x+r+1,d>0?hi:lo);g.lineTo(x-r-1,d>0?lo:hi);g.closePath();g.fillStyle=v.k;g.fill();g.restore();gxLines([[x-r-1.2,d>0?lo:hi,x+r+1.2,d>0?hi:lo]],v.o,1.5)}
- {const x=X(5.6,-7.8),y=Y(-7.8),m=q.air?1.6:ex?1.2:.5+sqz;g.beginPath();g.moveTo(x-4.4,y-1.3);g.quadraticCurveTo(x,y+.6,x+5,y-2.1);g.quadraticCurveTo(x+2.4,y+1.4+m,x-1.6,y+1+m);g.quadraticCurveTo(x-3.6,y+.4,x-4.4,y-1.3);g.closePath();g.fillStyle='#8a3450';g.fill();g.strokeStyle=v.o;g.lineWidth=.9;g.stroke();
-  g.fillStyle='#ffffff';g.beginPath();g.moveTo(x+1.7,y-.5);g.lineTo(x+1.9,y+.9);g.lineTo(x+3.3,y+.6);g.lineTo(x+3.4,y-1.1);g.fill()}
- /* the violet one is a little king */
- if(n%5===4){g.save();g.translate(K+wb*.6-1.5,-h+1.2);g.rotate(-.22+wb*.03);gxPoly([-4.4,0,-5.2,-5.4,-2.3,-2.8,0,-6.6,2.3,-2.8,5.2,-5.4,4.4,0]);gxFill(gxGold(-4,-6,4,1),1.1);g.fillStyle='#ff4a6a';g.beginPath();g.arc(0,-1.7,1,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(-5.2,-5.6,.8,0,TAU);g.arc(0,-6.9,.8,0,TAU);g.arc(5.2,-5.6,.8,0,TAU);g.fill();g.restore()}};
+ /* the face, turned a little the way it goes: cheeks, two big eyes full of light, a small smile */
+ g.lineCap='round';g.lineJoin='round';const FX=2.6,shut=!ex&&!q.air&&env>.5,lk=clamp(q.lk*1.6+(q.air?(q.vy<0?-.9:.9):0),-1.2,1.2);
+ g.fillStyle=n%5===2?'rgba(255,60,120,.5)':'rgba(255,110,140,.55)';g.beginPath();for(const x0 of [-7.6,7.8]){const x=X(FX+x0,-6.2),y=Y(-6.2);g.moveTo(x+2.3,y);g.ellipse(x,y,2.3,1.35,0,0,TAU)}g.fill();
+ for(const x0 of [-5.2,5.4]){const x=X(FX+x0,-10.8),y=Y(-10.8)+lk*.5,rx=2.95,ry=3.75,d=x0<0?1:-1;
+  if(ex===2){gxLines([[x-2.1,y-2.1,x+2.1,y+2.1],[x+2.1,y-2.1,x-2.1,y+2.1]],v.o,1.5);continue}
+  if(shut){gxLines([[x-d*2,y-1.9,x+d*1.7,y,x-d*2,y+1.9]],v.o,1.5);continue}
+  if(q.bk){g.strokeStyle=v.o;g.lineWidth=1.5;g.beginPath();g.moveTo(x-2.6,y-.3);g.quadraticCurveTo(x,y+2,x+2.6,y-.3);g.stroke();continue}
+  g.beginPath();g.ellipse(x,y,rx,ry,0,0,TAU);g.fillStyle=lg(0,y-ry,0,y+ry,v.o,v.o,mix(v.o,v.d,.9));g.fill();g.strokeStyle=v.o;g.lineWidth=.6;g.stroke();
+  g.fillStyle=hexA(v.c,.75);g.beginPath();g.ellipse(x+.2,y+2.3,1.65,.9,0,0,TAU);g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.ellipse(x-.8,y-1.45+lk*.3,1.2,1.45,0,0,TAU);g.fill();g.beginPath();g.arc(x+1.25,y+.75+lk*.2,.55,0,TAU);g.fill()}
+ {const x=X(FX+.2,-6.6),y=Y(-6.6),m=q.air?2.7:ex?1.1:sqz*1.4;
+  if(m<.4){g.strokeStyle=v.o;g.lineWidth=1.15;g.beginPath();g.moveTo(x-2.1,y-.7);g.quadraticCurveTo(x,y+1.7,x+2.1,y-.7);g.stroke()}
+  else{const mo=()=>{g.beginPath();g.moveTo(x-2.4,y-.9);g.quadraticCurveTo(x,y-.3,x+2.4,y-.9);g.bezierCurveTo(x+2.5,y+m*1.12,x-2.5,y+m*1.12,x-2.4,y-.9);g.closePath()};mo();g.fillStyle='#93304e';g.fill();g.save();g.clip();g.fillStyle='#ff90a6';g.beginPath();g.ellipse(x,y+m*.86,1.7,.4+m*.34,0,0,TAU);g.fill();g.restore();mo();g.strokeStyle=v.o;g.lineWidth=.95;g.stroke()}}
+ g.save();g.translate(K+wb*.6,-h+.4);g.rotate(K*.035+wb*.04);gxSliHat(n%5,v);g.restore()};
 GXD.slime={k:'splash',cs:GXSLI.map(q=>[q.c,mix(q.c,q.d,.45),q.l])};
 /* ===== the sniper: a tall, still marksman. A long crimson cloak with a shoulder cape and a high collar hides all but its boots; a hat with a wide drooping
    brim (or a deep hood, or a flat-brimmed hat), a golden eye glass that glows over one eye, a case of golden arrows on the back, and an enormous dark bow
