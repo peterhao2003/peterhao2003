@@ -83,8 +83,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   const whole=(charged,dx,setup,act,ticks,each)=>{isle('meadow');hero(7);Z=dummy(WW/2+dx);dmg={};if(setup)setup();const x0=Z.x;act();
     for(let i=0;i<ticks;i++){if(charged)P.srChg=SRC.t;if(each)each(i);Z.x=x0;tk(1)}return dmg};
   const both=(...a)=>{const p=whole(false,...a),c=whole(true,...a),r={};for(const t of new Set([...Object.keys(p),...Object.keys(c)]))r[t]={plain:p[t]||0,charged:c[t]||0,k:p[t]?+((c[t]||0)/p[t]).toFixed(4):null};return r};
-  let R;try{R={airSmash:both(20,()=>{P.y=G-140;P.on=false;P.vy=0},()=>{D.r=.15},180),thunderfall:both(60,null,()=>{D.g=.15},420,i=>{K.g=i<200?1:0})}}
-  finally{hurtFoe=H0;for(const f in F0)window[f]=F0[f]}
+  let R;try{R={airSmash:both(20,()=>{P.y=G-140;P.on=false;P.vy=0},()=>{D.r=.15},180),thunderfall:both(60,null,()=>{D.g=.15},420,i=>{K.g=i<200?1:0;
+   /* the last smash comes down at the pointer: here where the hero stood, 60 px from the dummy, so that a crack strikes it too */
+   const a=P.srJ>0;SG.aim=SG.pin=a;if(a){SG.px=WW/2-cam;SG.py=G-20-camY}})}}
+  finally{SG.aim=SG.pin=false;hurtFoe=H0;for(const f in F0)window[f]=F0[f]}
   S.boost2=R;const ok=(m,need)=>need.every(t=>m[t]&&m[t].plain>0)&&Object.values(m).every(v=>v.plain>0&&Math.abs(v.k-(1+SRC.b))<.005);
   rec('7b. whole moves, part by part, do 35% more: the Air Smash (its bolt and its landing) and Thunderfall (its bolts, the smash, its two ground waves and the cracks)',
    ok(R.airSmash,['smash bolt','smash landing'])&&ok(R.thunderfall,['bolts','the smash','cracks','ground waves']),R)});

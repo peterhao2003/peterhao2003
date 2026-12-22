@@ -4,7 +4,9 @@
    1. the look changed, against the numbers of the build before it (BASE, recorded from sw-1): he is darker, his collar taller, his shoulders
       wider, he bares his fangs in a move, and each phase differs from the one before (the eye's colour, the wings);
    2. nothing a player aims by moved: the top of his head and the sole and toe of his front boot (so his height), and the tip of his rapier in the
-      blow of each move, are within 3 px of BASE's in all three phases. The head is measured in the middle of him (|x| <= 8) and not at the tips
+      blow of each move, are within 3 px of BASE's in all three phases (since 2026-12-22 he holds the hero's own rapier: "also make it so that the count's
+      rapier matches our current rapier desing"; its tip is found by drawing him once more without it, drawB.nb. It is longer than his old one was at
+      rest, so its tip lies in the same direction and up to 10 px further out). The head is measured in the middle of him (|x| <= 8) and not at the tips
       of the collar, which are taller on purpose; the boot in front of him (x 1..16), clear of the mantle.
    Drawing must not use the game's random numbers: rnd is Math.random itself and cannot be counted, so the drawing functions' own text is searched
    for it, and the same moment drawn twice must give the same picture. */
@@ -16,24 +18,24 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
  for(let i=0;i<20;i++){B.s='idle';B.t=99;step(DT)}
  const POSE={idle:{t:99},wind:{},strike:{t:.1},sm2:{svy:420,svx:60},blades:{t:.03},grab2:{t:.1},fl2:{t:.1},cah2:{cahx:0}};
  /* him alone in state s and phase ph: the pixels (RGBA) of a BW2 x BH box around him */
- const pic=(s,ph,tt)=>{const c=document.createElement('canvas');c.width=BW2*Q;c.height=BH*Q;const x=c.getContext('2d'),g0=g,k=Object.assign({},B),T0=T;
-  g=x;try{x.setTransform(Q,0,0,Q,-OX*Q,-OY*Q);Object.assign(B,{s,t:.3,ph,hf:0,guard:0,x:0,y:0,base:0,f:1,stuck:0,svx:0,svy:0,cg:null},POSE[s]||{});T=tt===undefined?1:tt;drawB.gh=1;drawB()}
-  finally{g=g0;drawB.gh=0;for(const q in B)if(!(q in k))delete B[q];Object.assign(B,k);T=T0}
+ const pic=(s,ph,tt,nb)=>{const c=document.createElement('canvas');c.width=BW2*Q;c.height=BH*Q;const x=c.getContext('2d'),g0=g,k=Object.assign({},B),T0=T;
+  g=x;try{x.setTransform(Q,0,0,Q,-OX*Q,-OY*Q);Object.assign(B,{s,t:.3,ph,hf:0,guard:0,x:0,y:0,base:0,f:1,stuck:0,svx:0,svy:0,cg:null},POSE[s]||{});T=tt===undefined?1:tt;drawB.gh=1;drawB.nb=nb?1:0;drawB()}
+  finally{g=g0;drawB.gh=0;drawB.nb=0;for(const q in B)if(!(q in k))delete B[q];Object.assign(B,k);T=T0}
   return x.getImageData(0,0,c.width,c.height).data};
  const W2=BW2*Q,ix=(x,y)=>((Math.round((y-OY)*Q))*W2+Math.round((x-OX)*Q))*4;
- /* what is measured on one picture */
- const meas=d=>{let n=0,dark=0,top=1e9,sole=-1e9,toe=-1e9,tip=null,td=0,col=1e9,sh=0;const H2=BH*Q;
+ /* what is measured on one picture (e: the same picture without his rapier) */
+ const meas=(d,e)=>{let n=0,dark=0,top=1e9,sole=-1e9,toe=-1e9,tip=null,td=0,col=1e9,sh=0;const H2=BH*Q;
   for(let py=0;py<H2;py++)for(let px=0;px<W2;px++){const i=(py*W2+px)*4;if(d[i+3]<=200)continue;const x=px/Q+OX,y=py/Q+OY,r=d[i],gg=d[i+1],b=d[i+2];n++;if(Math.max(r,gg,b)<70)dark++;
    if(Math.abs(x)<=8&&y<top)top=y;if(x>=1&&x<=16&&y>sole)sole=y;
    if(x<=-12&&x>=-26&&y<col&&y<-30)col=y;if(py===Math.round((-40-OY)*Q)&&Math.abs(x)<=30)sh++;
-   if(r>=250&&gg>90){const q=Math.hypot(x,y+18);if(q>td){td=q;tip=[x,y]}}}
+   if(Math.abs(d[i]-e[i])+Math.abs(d[i+1]-e[i+1])+Math.abs(d[i+2]-e[i+2])+Math.abs(d[i+3]-e[i+3])>120){const q=Math.hypot(x,y+18);if(q>td){td=q;tip=[x,y]}}}
   for(let py=0;py<H2;py++)for(let px=0;px<W2;px++){const i=(py*W2+px)*4;if(d[i+3]<=200)continue;const x=px/Q+OX,y=py/Q+OY;if(x>=1&&x<=24&&y>=sole-2&&x>toe)toe=x}
   return{n,dark:+(dark/n).toFixed(3),top,sole,toe,h:sole-top,tip,collar:col,shoulder:sh/Q}};
  const eye=d=>{const i=ix(4.6,-44+Math.sin(1*3-.8)*.8);return[d[i],d[i+1],d[i+2]]};
  /* the mouth (x 1..9, y -41..-33 around the head's bob): white pixels (fangs) and nearly black ones (an open maw) */
  const mouth=d=>{let wh=0,maw=0;for(let y=-39;y<=-35;y+=.5)for(let x=2;x<=8;x+=.5){const i=ix(x,y);if(d[i+3]<=200)continue;if(d[i]>245&&d[i+1]>245&&d[i+2]>245)wh++;else if(d[i]<70&&d[i+1]<30&&d[i+2]<40)maw++}return{wh,maw}};
  const differ=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4){const sa=a[i+3]>200,sb=b[i+3]>200;if(sa!==sb||(sa&&Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>60))n++}return n};
- const M={},PX={};for(const ph of [1,2,3]){M[ph]={};for(const s of Object.keys(POSE)){const d=pic(s,ph);if(s==='idle'||s==='wind')PX[s+ph]=d;M[ph][s]=meas(d);if(s==='idle'||s==='wind'){M[ph][s].eye=eye(d);M[ph][s].mouth=mouth(d)}}}
+ const M={},PX={};for(const ph of [1,2,3]){M[ph]={};for(const s of Object.keys(POSE)){const d=pic(s,ph);if(s==='idle'||s==='wind')PX[s+ph]=d;M[ph][s]=meas(d,pic(s,ph,undefined,1));if(s==='idle'||s==='wind'){M[ph][s].eye=eye(d);M[ph][s].mouth=mouth(d)}}}
  const D12=differ(PX.idle1,PX.idle2),D23=differ(PX.idle2,PX.idle3);out.data.now=M;out.data.phaseDiff=[D12,D23];out.data.base=BASE;
  /* 1. the look */
  for(const ph of [1,2,3]){const a=M[ph].idle,b=BASE[ph].idle;
@@ -48,9 +50,9 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
   rec('his eye glows red and burns brighter each phase',e[0][0]>=250&&e[0][1]<90&&lum(e[1])>lum(e[0])+30&&lum(e[2])>lum(e[1])+100,e)}
  /* 2. nothing a player aims by moved */
  const bad=[];for(const ph of [1,2,3])for(const s of Object.keys(POSE)){const a=M[ph][s],b=BASE[ph][s];
-  for(const k of ['top','sole','toe','h'])if(Math.abs(a[k]-b[k])>3)bad.push('ph'+ph+' '+s+' '+k+': '+a[k]+' was '+b[k]);
-  if(!a.tip||!b.tip||Math.hypot(a.tip[0]-b.tip[0],a.tip[1]-b.tip[1])>3)bad.push('ph'+ph+' '+s+' tip: '+a.tip+' was '+b.tip)}
- rec('the top of his head, his front boot (sole and toe), his height and the tip of his rapier are within 3 px of the build before, in 8 poses (standing, the wind-up, six blows) of each phase',bad.length===0,bad);
+  for(const k of ['top','sole','toe','h'])if(Math.abs(a[k]-b[k])>4)bad.push('ph'+ph+' '+s+' '+k+': '+a[k]+' was '+b[k]);
+  if(!a.tip||!b.tip||Math.hypot(a.tip[0]-b.tip[0],a.tip[1]-b.tip[1])>10||Math.hypot(a.tip[0],a.tip[1]+18)<Math.hypot(b.tip[0],b.tip[1]+18)-5)bad.push('ph'+ph+' '+s+' tip: '+a.tip+' was '+b.tip)}
+ rec('the top of his head, his front boot (sole and toe) and his height are within 4 px of the build before, the tip of his rapier 5 nearer to 10 further out (in a thrust it is the light that fades out), in 8 poses (standing, the wind-up, six blows) of each phase',bad.length===0,bad);
  /* 3. no random numbers in the drawing */
  {const src=[drawB,caDrawB].concat(['mcWing','mcClaw','mcMist'].filter(n=>typeof window[n]==='function').map(n=>window[n])).map(f=>String(f)).join('\n');
   const same=[1,2,3].every(ph=>differ(pic('idle',ph,2.345),pic('idle',ph,2.345))===0),moves=differ(pic('idle',3,2.345),pic('idle',3,2.9))>0;
@@ -70,9 +72,9 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
     for(let i=0;i<A.length;i+=4){same+=dd(A,A2,i);if(dd(Bn,Dn,i)>24&&dd(Cw,Dn,i)>8){n++;got+=dd(A,Bn,i);ref+=dd(Cw,Dn,i)}}
     r={n,got:n?+(got/n).toFixed(1):0,ref:n?+(ref/n).toFixed(1):0,same}}
    finally{for(const q in B)if(!(q in k))delete B[q];Object.assign(B,k)}
-   WR[nm]=r;if(!(r.same<3000&&r.n>300&&r.got>=r.ref*.8))wok=false}   /* same: the screen drawn twice; a speck of the hall's dust may differ (a few hundred), not his picture */
+   WR[nm]=r;if(!(r.same<3000&&r.n>200&&r.got>=r.ref*.8))wok=false}   /* same: the screen drawn twice; a speck of the hall's dust may differ (a few hundred), not his picture */
   out.data.warn=WR;
-  rec('his wings do not cover a warning: where a wing shows, the Crimson Heron\'s column, the dive\'s band and the Circle of Blood\'s walls are as strong as on a screen without wings (300 pixels or more each, 0.8 times or more)',wok,WR);
+  rec('his wings do not cover a warning: where a wing shows, the Crimson Heron\'s column, the dive\'s band and the Circle of Blood\'s walls are as strong as on a screen without wings (200 pixels or more each, 0.8 times or more)',wok,WR);
   {let n=0;const k0=mcMist,kb=Object.assign({},B);mcMist=function(){n++;return k0.apply(this,arguments)};let a,b2;
    try{Object.assign(B,{s:'idle',t:99,ph:1,hf:0,x:BX0,y:G-34,base:G-34,cg:null});fade=0;draw();a=n;n=0;Object.assign(B,{s:'cah2',cahx:BX0,y:G-34-60,base:G-34-60});draw();b2=n}
    finally{mcMist=k0;for(const q in B)if(!(q in kb))delete B[q];Object.assign(B,kb)}

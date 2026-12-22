@@ -28,7 +28,7 @@ try{
  /* quiet */
  b=ocean(3,2,null,1);run(20);rec('quiet (b.st.cd=1e9): no attack in 20 s',gs.oqW.length===0,{n:gs.oqW.length});
  /* stages and parts */
- b=ocean(3,2);st=b.st;P.x=1090;run(.2);
+ b=ocean(3,2);st=b.st;P.x=1090;run(3);   /* it rears up and roars first (OQH.RR) */
  rec('heads follow oqx/oqy: head 1 rests beside the last pillar',Math.abs(b.tg[0].x-OQH.HOME[0][0])<12&&Math.abs(b.tg[0].y-(G+OQH.HOME[0][1]))<14&&b.tg[0].x-gs.oqPil[4].x<120,{x:b.tg[0].x,y:b.tg[0].y});
  st.cd=0;run(.05);const w0=gs.oqW[0];rec('stage 1: the Biter attacks first with a blue bite',st.stg===1&&w0&&w0.k==='w'&&st.hd[0].a&&st.hd[0].a.f==='bite',{});
  kill(b.tg[0]);
@@ -45,7 +45,7 @@ try{
    for(const h of st.hd)if(h.a)hs.add(h.i);
    for(const w of gs.oqW){if(!seen.has(w)){seen.add(w);starts.push({t:b.t,hide:w.hide,k:w.k,n:gs.oqW.filter(q=>!q.done&&q!==w).length});
      if(w.hide&&w.unb&&gs.oqW.some(q=>!q.done&&q!==w))bad+=' hide started with a live warning at '+b.t.toFixed(1)}
-    if(w.done&&!w.oqhT){w.oqhT=b.t;L.push({t:b.t,k:w.k,hide:w.hide,unb:w.unb,m:w.m})}}});
+    if(w.done&&!w.oqhT){w.oqhT=b.t;const q=L.find(v=>v.k===w.k&&v.t===b.t);if(!q)L.push({t:b.t,k:w.k,hide:w.hide,unb:w.unb,m:w.m})}}});   /* a row of jets goes off as one */
   L.sort((p,q)=>p.t-q.t);let minGap=9,minBlue=9,minHide=99,lastHide=-99;
   for(let i=1;i<L.length;i++){const g0=L[i].t-L[i-1].t;if(!L[i].unb&&!L[i-1].unb)minBlue=Math.min(minBlue,g0);else minGap=Math.min(minGap,g0)}
   for(const q of L)if(q.hide){minHide=Math.min(minHide,q.t-lastHide);lastHide=q.t;
@@ -59,7 +59,7 @@ try{
  {const caps={};
   for(const k of Object.keys(OQH.A)){b=mid(2,0);st=b.st;st.cd=1e9;
    const h=st.hd[0];
-   P.x=1320;P.y=G;P.hurt=0;P.hp=P.mh;oqhGo(b,h,k);let lo=0;run(OQH.A[k].t+2.4,()=>{P.x=1320;P.y=G;P.vy=0;if(P.hp<P.mh){lo=Math.max(lo,(P.mh-P.hp)/P.mh);P.hp=P.mh;P.hurt=0}});caps[k]=+lo.toFixed(3)}
+   P.x=1320;P.y=G;P.hurt=0;P.hp=P.mh;oqhGo(b,h,k);const w0=gs.oqW[0],hx=k==='whirl'?w0.x:1320,hy=k==='whirl'?w0.y+26:G;let lo=0;run(OQH.A[k].t+2.4,()=>{P.x=hx;P.y=hy;P.vy=0;if(P.hp<P.mh){lo=Math.max(lo,(P.mh-P.hp)/P.mh);P.hp=P.mh;P.hurt=0}});caps[k]=+lo.toFixed(3)}
   out.data.caps=caps;
   rec('each attack takes exactly its share of max health; ordinary at most 30%, the hide attack at most 45%',Object.keys(OQH.A).every(k=>near(caps[k],OQH.A[k].pc,.004)&&caps[k]<=(k==='hide'?.45:.3)),caps)}
  /* bite and bash end where the neck ends */

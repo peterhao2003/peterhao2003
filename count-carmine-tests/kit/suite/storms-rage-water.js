@@ -59,7 +59,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  own('9',()=>{const sm=wet=>{reset(wet);P.x=600;const a=foe(900),b=foe(1050),led=foe(1300,G-110);PL=[mkPlat({x:1200,y:G-110,w:200})];srSmash(wet?1:0);return{a:lost(a),b:lost(b),led:lost(led),st:a.s}},w=sm(true),l=sm(false);out.data.smash={w,l};
   rec('9. Thunderfall\'s smash in water reaches 35% farther (a foe 300 px off is struck in full and dazed; on land not), and the rest of the water takes some',
    near(w.a,SRK.sd*mu())&&w.st==='stagger'&&near(w.b,W.sm*mu())&&w.led===0&&l.a===0&&l.b===0,{w,l})});
- own('10',()=>{reset(true);const far=foe(1450);D.g=.15;K.g=1;let j4=0;run(4,()=>{if(P.srJ===4)j4=1;return j4&&P.sk0===''});K.g=0;heroOk('held');const d=lost(far);out.data.held={d,j4,sk0:P.sk0};
+ own('10',()=>{reset(true);foe(400);const far=foe(1450);   /* the smash comes down on the closest foe, the one at 400 */
+  D.g=.15;K.g=1;let j4=0;run(4,()=>{if(P.srJ===4)j4=1;return j4&&P.sk0===''});K.g=0;heroOk('held');const d=lost(far);out.data.held={d,j4,sk0:P.sk0};
   rec('10. G held in water, played through: a far foe takes the first bolt\'s share and the smash\'s, and the skill is over',j4===1&&P.sk0===''&&near(d,(W.sb+W.sm)*mu()),{d,want:(W.sb+W.sm)*mu(),j4,sk0:P.sk0})});
 
  /* 11-13: the Air Smash (its own reach 115 px) */

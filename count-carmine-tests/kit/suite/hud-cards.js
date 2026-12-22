@@ -40,7 +40,7 @@ try{window.__noCamp=1;
  rec('Still to find: cards have short lines too',!!det(cardOf('avl','Tower Shield'))===false&&!!det(cardOf('avl','Berserker'))&&!!det(cardOf('avl','Quake Boots')),{});
  mtab='race';render();
  rec('race cards: short line, and the lock stays visible',det(cardOf('rcl','Wolfkin')).querySelector('.hds').innerHTML==='Speed and attacks +15%, damage +10% below half health, health -15%.<br>Locked: reach the 5th endless isle.'&&!det(cardOf('rcl','Human'))&&$('rcl').innerHTML.includes(RC.vampire.d),{});
- mtab='skills';render();const sk=$('sl').querySelectorAll('details.hdd');rec('Skills: only Knife Mastery is shortened',sk.length===1&&sk[0].querySelector('.hds').textContent===HDS.sk.kni&&$('sl').textContent.includes(SK[5].d),{n:sk.length});
+ mtab='skills';render();const sk=$('sl').querySelectorAll('details.hdd');rec('Skills: only Projectile Mastery is shortened',sk.length===1&&sk[0].querySelector('.hds').textContent===HDS.sk.kni&&$('sl').textContent.includes(SK[5].d),{n:sk.length});
  closeMenu();
  /* the island is not cleared: buttons are locked, Details still work */
  camp(rich,1);openMenu('inv');c=cardOf('invl','Sword');d=det(c);d.querySelector('summary').click();

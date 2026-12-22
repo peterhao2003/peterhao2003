@@ -1,11 +1,14 @@
 /* the trident in water (2026-12-21), the owner: "When the trident is in water the g skill and aerial smash will change. Inside the water the g not held will
    wrap all enemies in water in a bubble and slowly do damage. Atkins the bubble before it pops will do 45% more of your atk. The hold g will start by
    putting enemies in bubbles but then there will be a water tornado and blasting them up in the air and all the way to you. The aerial smash in the water
-   will create a small tsunami doing 30% more damage and 70% larger wave then currently." Checked on a flooded island, beside the same on dry land: who gets a
+   will create a small tsunami doing 30% more damage and 70% larger wave then currently." And on 2026-12-22, of the held move: "i want you to throw them
+   inside the water tornnado then the torndo shooting them back to the ground", "remove the bubbles and don't make it bend. just lanch the enimies
+   everywhere 360", "it's too white make it match the water color more". Checked on a flooded island, beside the same on dry land: who gets a
    bubble (every foe in the water, however far; not one on a dry ledge, a flyer above, a totem); its slow hurt, without a hit-stop; a held foe neither moves
    nor strikes, and does again after; a guard is down until the pop; a blow of any kind and any weapon on a bubble deals 45% more, exactly, and only then; the
-   bubble's end; G with nobody in the water is the hero's own bubble; the held move: the tornado blocks every blow, throws the foes up and sets them all
-   down in front of the hero (behind him at a wall), hurt once and stunned; a mini boss is wrapped and hurt but not carried; a move cut short, a new island, a
+   bubble's end; G with nobody in the water is the hero's own bubble; the held move: the tornado blocks every blow and pulls the foes into itself while G
+   is held; let go, it bursts and flings them to every side at once, down on to the ground, hurt once and stunned, inside the island at its ends too; it
+   has the water's own colour; a mini boss is gripped and hurt but not carried; a move cut short, a new island, a
    scene leave no bubble; the tsunami's size, damage and reach; a landing on a dry ledge; a sniper
    that was brought stays where it is set down; the words; the surface rising over the tsunami; in the sea nothing throws; every kind of enemy goes on
    after its bubble; and real keys on held enemies. */
@@ -13,7 +16,7 @@
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const DT=1/60;
  const own=(n,f)=>{try{return f()}catch(e){rec(n,false,{err:String(e&&e.stack||e).slice(0,400)});return undefined}};
- const Z=typeof TRZ==='object'?TRZ:{l:3.2,d:4,i:.5,hit:.45,up:12,tf:.95,ht:130,n0:48,n1:126,z:1.7,tw:1.3};   /* its numbers (an older build has none: each check then fails on its own) */
+ const Z=typeof TRZ==='object'?TRZ:{l:3.2,d:4,i:.5,hit:.45,up:12,tm:1.05,wu:.2,fs:.36,n0:110,n1:330,z:1.7,tw:1.3};   /* its numbers (an older build has none: each check then fails on its own) */
  const isle=wet=>{setupStage(5,{s:5,kind:'normal',goal:'clear',th:wet?'lagoon':'meadow',name:'T',haz:wet?'flood':'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0};
  localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[6,0];SAVE.she='';save();readRun(1);startPlay();cut=null;SCN=null;goalStep=()=>{};
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
@@ -61,26 +64,30 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* 9-14: the tornado */
  const hold=(o,pre,c)=>{reset(true,o);const L=pre();D.g=2;K.g=1;let i=0;while(!P.hk&&i++<60)tk(1);if(c)run(c);return L};
- const letGo=L=>{const top=L.map(()=>1e9);K.g=0;let n=0;const l0=L.map(lost);while(P.sk0&&n++<200){tk(1);L.forEach((o,i)=>{top[i]=Math.min(top[i],o.y)})}return{n,top,l0}};
- own('9',()=>{let q=0;const L=hold({},()=>[foe('goblin',820),foe('knight',1000),foe('skeleton',420),foe('brute',1500),foe('zombie',Math.min(WW-60,2050)),foe('wolf',120)]),B0=L.every(inB),lab=pops.some(p=>p.t==='Water Tornado!');run(.6);
-  const own0=!(P.trA>0)&&!(P.trSw>0),c1=P.trTo?P.trTo.c:-1,x0=L.map(o=>o.x);const hp=P.hp;hurtP(50);const blocked=P.hp===hp&&pops.some(p=>p.t==='Blocked');run(1);
-  /* full by now: it let go by itself */
-  const r=letGo(L),d=L.map((o,i)=>o.x-P.x),got=L.map((o,i)=>lost(o)-r.l0[i]),st=L.map(o=>o.s),want=TRBD*2*wet*mu(),up=r.top.map(y=>wtLv-y);tk(20);const d2=L.map(o=>o.x-P.x);out.data.tornado={d:d.map(Math.round),up:up.map(Math.round),got,want,c1};
-  rec('9. G held: first the bubbles, then the tornado round the hero, which swells and blocks every blow (without his own bubble)',B0&&lab&&own0&&c1>.3&&c1<.8&&blocked,{B0,lab,own0,c1,blocked});
-  rec('10. then it throws them high above the water and brings them all to the hero, from wherever they were, onto the floor in front of him',up.every(u=>u>80)&&d.every(x=>x>=Z.n0-1&&x<=Z.n1+1)&&L.every(o=>o.y>G-1)&&d2.every((x,i)=>near(x,d[i],1)),{up,d,d2,y:L.map(o=>o.y)});
-  rec('11. there it bursts: each is hurt once ('+TRBD*2+' when full, 25% more in water, not the 45%) and stunned, the bubbles are gone and the hero can move',got.every(g=>near(g,want))&&st.every(s=>s==='stagger')&&!L.some(inB)&&P.sk0===''&&!P.trTo,{got,want,st,sk:P.sk0})});
- own('12',()=>{const L=hold({},()=>[foe('goblin',1200)]);K.g=0;tk(1);const f=P.trTo&&P.trTo.f;const l0=lost(L[0]);let n=0;while(P.sk0&&n++<200)tk(1);const got=lost(L[0])-l0;
-  rec('12. let go at once it comes at once, with the least damage, '+Z.tf+' s in the air',f===0&&near(got,TRBD*wet*mu(),TRBD*.12)&&near(n*DT,Z.tf,.05),{f,got,n:n*DT,want:TRBD*wet*mu()})});
- own('13',()=>{const at=(x,f)=>{const L=hold({x,f},()=>[foe('goblin',700),foe('zombie',900),foe('skeleton',1100)]);const r=letGo(L);return L.map(o=>o.x-P.x)};const a=at(60,-1),b=at(WW-60,1);
-  rec('13. with his face to a wall they come down behind him, inside the island',a.every(x=>x>=Z.n0-1&&x<=Z.n1+1)&&b.every(x=>-x>=Z.n0-1&&-x<=Z.n1+1),{a,b})});
- own('14',()=>{let m,s;hold({},()=>[m=foe('warlord',1150,G,{hp:90000,mh:90000,tm:9}),s=foe('goblin',900)]);const hv=inB(m)&&!(m.trZ&&m.trZ.h);const l0=lost(m);hurtFoe(m,20,'L');const more=lost(m)-l0;m.trZ&&(m.trZ.l=3);const x0=m.x,l1=lost(m);K.g=0;let n=0,ym=0;while(P.sk0&&n++<200){tk(1);ym=Math.max(ym,G-m.y)}const got=lost(m)-l1;
-  rec('14. a mini boss gets a bubble and is hurt, 45% more too, but it is not held, thrown up or brought',hv&&near(more,20*wet*1.45*mu())&&got>=TRBD*wet*mu()&&ym<40&&Math.abs(m.x-x0)<150&&Math.abs(m.x-P.x)>200,{hv,more,got,ym,dx:m.x-x0})});
- own('15',()=>{const L=hold({},()=>[foe('goblin',1200),foe('zombie',1300)]);K.g=0;run(.45);const up=L.map(o=>G-o.y);P.sk0='';P.hk=0;tk(2);const free=!L.some(inB)&&!P.trTo;run(1.5);const y=L.map(o=>o.y);
+ /* let go (keep: G stays down until it lets go by itself), then on to the burst (n frames); then until the last of them has struck the ground (m frames) */
+ const letGo=(L,keep)=>{if(!keep)K.g=0;let n=0,m=0;while(!P.trTo&&P.sk0&&n<20){tk(1);n++}while(P.trTo&&n++<300)tk(1);K.g=0;const top=L.map(o=>o.y),l0=L.map(lost),sk=P.sk0;while(L.some(inB)&&m++<200){tk(1);L.forEach((o,i)=>{top[i]=Math.min(top[i],o.y)})}return{n,m,top,l0,sk}};
+ const slow=()=>Z.d*wet*mu(),once=(got,want)=>[0,1,2].some(k=>near(got,want+k*slow(),.02));   /* the bubble's slow hurt goes on inside the tornado: a tick or two may fall into the flight */
+ own('9',()=>{const L=hold({},()=>[foe('goblin',820),foe('knight',1000),foe('skeleton',420),foe('brute',1500),foe('zombie',Math.min(WW-60,2050)),foe('wolf',120)]),B0=L.every(inB),lab=pops.some(p=>p.t==='Water Tornado!');run(.6);
+  const own0=!(P.trA>0)&&!(P.trSw>0),c1=P.trTo?P.trTo.c:-1,hp=P.hp;hurtP(50);const blocked=P.hp===hp&&pops.some(p=>p.t==='Blocked');run(.4);
+  const c2=P.trTo?P.trTo.c:-1,inn=L.map(o=>[Math.round(o.x-P.x),Math.round(wtLv-o.y)]);
+  /* it is full after TRH seconds and lets go by itself */
+  const r=letGo(L,1),d=L.map(o=>o.x-P.x),got=L.map((o,i)=>lost(o)-r.l0[i]),st=L.map(o=>o.s),want=TRBD*2*wet*mu();tk(20);const y=L.map(o=>o.y),d2=L.map(o=>o.x-P.x);out.data.tornado={inn,d:d.map(Math.round),n:r.n,m:r.m,got,want,c1,c2};
+  rec('9. G held: every enemy in the water is caught, then the tornado rises round the hero; it grows while G is held and blocks every blow (without his own bubble)',B0&&lab&&own0&&c1>.3&&c1<.7&&c2>c1+.2&&blocked,{B0,lab,own0,c1,c2,blocked});
+  rec('10. it pulls all of them into itself, from wherever they were, and lifts them out of the water',inn.every(q=>Math.abs(q[0])<140&&q[1]>0),{inn});
+  rec('11. then it bursts and flings them to every side at once, down on to the ground: hurt once ('+TRBD*2+' when full, 25% more in water, not the 45%) and stunned, and they stay where they fell; the bubbles are gone and the hero can move',
+   d.filter(x=>x<0).length>1&&d.filter(x=>x>0).length>1&&d.every(x=>Math.abs(x)>=51&&Math.abs(x)<=Z.n1+1)&&y.every(v=>v>G-1)&&d2.every((x,i)=>near(x,d[i],1))&&got.every(q=>once(q,want))&&st.every(s=>s==='stagger')&&!L.some(inB)&&r.sk===''&&P.sk0===''&&!P.trTo&&r.m*DT<.7,{d,d2,y,got,want,st,sk:[r.sk,P.sk0],m:r.m})});
+ own('12',()=>{const L=hold({},()=>[foe('goblin',1200)]);const r=letGo(L),got=lost(L[0])-r.l0[0];
+  rec('12. let go at once it still takes them in first, and bursts '+(Z.tm+Z.wu).toFixed(2)+' s after the press with the least damage',near(got,TRBD*wet*mu(),TRBD*.12)&&near(r.n*DT,Z.tm+Z.wu,.07),{got,n:r.n*DT,want:TRBD*wet*mu()})});
+ own('13',()=>{const at=(x,f)=>{const L=hold({x,f},()=>[foe('goblin',700),foe('zombie',900),foe('skeleton',1100),foe('knight',500)]);letGo(L);return L.map(o=>[Math.round(o.x),Math.round(Math.abs(o.x-P.x))])};const a=at(60,-1),b=at(WW-60,1);
+  rec('13. at the island\'s ends it flings them inwards: nobody lands outside the island or on the hero',a.concat(b).every(q=>q[0]>=20&&q[0]<=WW-20&&q[1]>=30),{a,b})});
+ own('14',()=>{let m,s;hold({},()=>[m=foe('warlord',1150,G,{hp:90000,mh:90000,tm:9}),s=foe('goblin',900)]);const hv=inB(m)&&!(m.trZ&&m.trZ.h);const l0=lost(m);hurtFoe(m,20,'L');const more=lost(m)-l0;const x0=m.x,l1=lost(m);K.g=0;let n=0,ym=0;while(!P.trTo&&n++<20)tk(1);while(P.trTo&&n++<300){tk(1);ym=Math.max(ym,G-m.y)}tk(1);const got=lost(m)-l1;
+  rec('14. a mini boss is gripped and hurt, 45% more too, but it is not held, lifted or flung away',hv&&near(more,20*wet*1.45*mu())&&got>=TRBD*wet*mu()&&ym<40&&Math.abs(m.x-x0)<150&&Math.abs(m.x-P.x)>200&&!inB(m),{hv,more,got,ym,dx:m.x-x0,b:inB(m)})});
+ own('15',()=>{const L=hold({},()=>[foe('goblin',1200),foe('zombie',1300)]);run(.6);const up=L.map(o=>G-o.y);P.sk0='';P.hk=0;tk(2);const free=!L.some(inB)&&!P.trTo;run(1.5);const y=L.map(o=>o.y);
   reset(true);const a=foe('goblin',900);tapG();const b0=inB(a);isle(true);tk(1);const b1=inB(a),n1=(P.trZs||[]).length;reset(true);const c=foe('goblin',900);tapG();cut={t:0,k:'x'};try{trDraw()}finally{cut=null}
   rec('15. a move cut short lets them fall back to the floor; a new island and a walk or scene leave no bubble',up.every(u=>u>40)&&free&&y.every(v=>v===G)&&b0&&!b1&&n1===0&&!inB(c),{up,free,y,b0,b1,n1,c:inB(c)})});
- own('16',()=>{let sn;hold({},()=>[sn=foe('sniper',1250,G,{ax:1250})]);letGo([sn]);run(2.2);const d=Math.abs(sn.x-P.x);
+ own('16',()=>{let sn;hold({},()=>[sn=foe('sniper',1250,G,{ax:1250})]);letGo([sn]);const x0=sn.x;run(2.2);const d=Math.abs(sn.x-x0),dh=Math.abs(sn.x-P.x);
   reset(true,{w:7});const s2=foe('sniper',900,G,{ax:900});let d2=null;if(typeof srStick==='function'){P.srX={s:'fly',h:1,x:900,y:cy(s2),a:0,sd:1,vx:600,vy:0,on:false,t:0,dd:0,hit:[],o:null,f0:1,dx:0,dy:0,el:0};srStick(P.srX,s2);tk(5);D.q=.15;run(6);d2=Math.abs(s2.x-P.x)}   /* long enough for its stun in water (4 s) to end: it used to jump back to its old place then */
-  rec('16. a sniper brought by the tornado, or pulled by Storm\'s Rage, stays where it was set down',d<=Z.n1+2&&d2!==null&&d2<150,{d,d2})});
+  rec('16. a sniper flung by the tornado, or pulled by Storm\'s Rage, stays where it was set down',d<3&&dh<=Z.n1+2&&d2!==null&&d2<150,{d,dh,d2})});
 
  /* 17-19: the tsunami */
  const smash=(w,o,L)=>{reset(w,Object.assign({y:G-160,on:false},o||{}));const F=L.map(q=>foe(...q)),hold=F.map(e=>[e.x,e.y]);P.sk0='';D.r=.15;let i=0,t=null,hi=0;while(i++<240){tk(1);F.forEach((e,j)=>{e.x=hold[j][0];if(FLY[e.t])e.y=hold[j][1]});if(P.trTd&&P.trTd.length){const q=P.trTd[0];if(!t)t={z:q.z,x0:q.x0,x1:q.x1};if(typeof wtWave==='function'&&w&&!(q.f>0)&&Math.abs(q.x-q.x0)>90)hi=Math.max(hi,wtLv-wtWave(q.x))}else if(t)break}return{l:F.map(lost),t,hi}};
@@ -93,13 +100,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  /* 21: words */
  own('21',()=>{const i=WP[6].info,n=t=>i.includes(t),h=document.getElementById('helptx').textContent;
   rec('21. the card and How to play tell of it, with the game\'s own numbers',n('bubble for '+Z.l+' seconds')&&n(Math.round(Z.hit*100)+'% more until it pops')&&n('wave '+Math.round((Z.z-1)*100)+'% larger that deals '+Math.round((Z.tw-1)*100)+'% more')&&/water tornado/.test(h)&&/45% more until it pops/.test(h)&&/tsunami/.test(h),{i:i.slice(-420)})});
- /* 22: real frames: the same moment drawn with and without the bubble, and with and without the tornado (well above the hero, where the bubble of dry land does not reach) */
- own('22',()=>{let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<(n||1);i++){ts+=1000/60;hst=0;frame(ts)}};
-  reset(true);const a=foe('zombie',860);fr(5);D.g=2;K.g=1;let i=0;while(!P.trTo&&i++<90)fr();fr(40);
-  const k=cv.width/W,get=(x0,y0,w,h)=>g.getImageData(Math.round((x0-cam)*k),Math.round((y0-camY)*k),Math.round(w*k),Math.round(h*k)).data;
-  const B1=[a.x-40,G-80,80,80],T1=[P.x-70,G-214,140,64],F1=[P.x-300,G-214,140,64],seen=f=>{shake=0;hst=0;fx=[];rings=[];pops=[];a.hf=0;draw();const A=[B1,T1,F1].map(r=>get(...r)),back=f();draw();const C=[B1,T1,F1].map(r=>get(...r));back();return A.map((d,q)=>{let n=0;for(let z=0;z<d.length;z+=4)if(Math.abs(d[z]-C[q][z])+Math.abs(d[z+1]-C[q][z+1])+Math.abs(d[z+2]-C[q][z+2])>24)n++;return +(n*4/d.length).toFixed(3)})};
-  const bub=seen(()=>{const z=a.trZ;a.trZ=null;return()=>{a.trZ=z}}),tor=seen(()=>{const q=P.trTo;P.trTo=null;return()=>{P.trTo=q}});out.data.px={bub,tor};
-  rec('22. the bubble is drawn round its enemy and the tornado round the hero, high above the water, and nothing beside them',bub[0]>.3&&bub[1]<.02&&bub[2]<.02&&tor[1]>.3&&tor[2]<.02,{bub,tor})});
+ /* 22: real frames: the same moment drawn with and without the bubble (G tapped), and with and without the tornado (G held; well above the hero, where the bubble of dry land does not reach) */
+ own('22',()=>{let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<(n||1);i++){ts+=1000/60;hst=0;frame(ts)}},k=cv.width/W,get=(x0,y0,w,h)=>g.getImageData(Math.round((x0-cam)*k),Math.round((y0-camY)*k),Math.round(w*k),Math.round(h*k)).data;let white=0;
+  const seen=(R,f)=>{shake=0;hst=0;fx=[];rings=[];pops=[];for(const o of enemies)o.hf=0;draw();const A=R.map(q=>get(...q)),back=f();draw();const C=R.map(q=>get(...q));back();white=0;return A.map((d,q)=>{let n=0,w=0;for(let z=0;z<d.length;z+=4)if(Math.abs(d[z]-C[q][z])+Math.abs(d[z+1]-C[q][z+1])+Math.abs(d[z+2]-C[q][z+2])>24){n++;if(d[z]>228&&d[z+1]>228&&d[z+2]>228)w++}if(n&&w/n>white)white=w/n;return +(n*4/d.length).toFixed(3)})};
+  reset(true);const a=foe('zombie',860);fr(5);D.g=.15;let i=0;while(!inB(a)&&i++<60)fr();fr(20);const bub=seen([[a.x-40,G-80,80,80],[P.x-300,G-214,140,64]],()=>{const z=a.trZ;a.trZ=null;return()=>{a.trZ=z}});
+  reset(true);foe('zombie',860);fr(5);D.g=2;K.g=1;i=0;while(!P.trTo&&i++<90)fr();fr(48);const T1=[P.x-60,G-220,120,120],tor=seen([T1,[P.x-300,G-214,140,64]],()=>{const q=P.trTo;P.trTo=null;return()=>{P.trTo=q}}),wh=+white.toFixed(3);out.data.px={bub,tor,wh};
+  rec('22. the bubble is drawn round its enemy and the tornado round the hero, high above the water, and nothing beside them; the tornado has the water\'s colour: hardly any white in it',bub[0]>.3&&bub[1]<.02&&tor[0]>.3&&tor[1]<.02&&wh<.1,{bub,tor,wh})});
  /* 23: the sea */
  own('23',()=>{window.__oqOn=1;let r='';try{localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[6,0];save();readRun(1);startPlay();cut=null;SCN=null;setupStage(OQ_AT-1,oqDef(1));cut=null;P.w=6;stats();P.hp=P.mh=5000;let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;hst=0;frame(ts)}};
    const oq0=enemies.filter(o=>o.oq).length;fr(30);D.g=.15;fr(40);const w1=(P.trZs||[]).length;fr(220);P.cds=P.cds.map(()=>0);D.g=2;K.g=1;fr(100);K.g=0;fr(90);P.acd=0;P.y-=120;P.on=false;P.vy=0;D.r=.15;fr(150);r='sea foes '+oq0+', wrapped '+w1+', oqIn '+oqIn()+', left '+(P.trZs||[]).length+', sk '+P.sk0}finally{window.__oqOn=0}out.data.sea=r;

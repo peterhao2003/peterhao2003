@@ -30,7 +30,7 @@ try{
  b=lv(0);o=b.tg[0];{const hp=o.hp;o.bl=2;o.bld=10;run(1);const a=hp-o.hp;rec('bleed ticks on a head',a>8&&a<12,{a});
   const s=b.tg[1],h1=s.hp;out.data.burnKeys=Object.keys(o).filter(k=>/^b/.test(k)).join()}
  /* a skill: the sword's Whirl Slash */
- b=lv(0);o=b.tg[0];{const hp=o.hp,s1=b.tg[1].hp;P.x=o.x-46;P.y=G;P.f=1;P.cds[0]=0;D.g=.15;run(1.6,()=>{P.x=o.x-46});
+ b=lv(0);b.st.in=1;b.st.hd[0].rr=0;run(.6);o=b.tg[0];{const hp=o.hp,s1=b.tg[1].hp;P.x=o.x-46;P.y=G;P.f=1;P.cds[0]=0;D.g=.15;run(1.6,()=>{P.x=o.x-46});
   rec('the sword\'s skill hurts the awake head and not a sleeping one',o.hp<hp&&b.tg[1].hp===s1,{hp,now:o.hp})}
  /* melee on a head that has dropped off does nothing, and the awake one beside it is hit */
  b=lv(1);{const k=q=>{q.hp=1;hurtFoe(q,5,'X')};k(b.tg[0]);b.st.cd=1e9;run(2.5);const w=b.st.hd[0],o2=b.tg[1],hp=o2.hp;

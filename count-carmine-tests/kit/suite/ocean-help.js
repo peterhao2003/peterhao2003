@@ -9,7 +9,8 @@ try{
  const $=id=>document.getElementById(id);
  const hs=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+':'+h};
  /* recorded on the build before this change, quest off */
- const BASE={help:'8247:1688221288',title:'8247:1688221288',chips:'A D W S C E R F Q X G V I Tab 1 2 O Enter',info:'1427:4240496537',invCard:'1655:1562985200',invOwn:'1586:3551139823',forgeCard:'1588:780704054',rows:'366:2129787921',short:'152:357388318'};
+ /* help, title, info and the three cards recorded anew on 2026-12-22: the Trident's water tornado and Thunderfall's last smash got new words */
+ const BASE={help:'8297:223824929',title:'8297:223824929',chips:'A D W S C E R F Q X G V I Tab 1 2 O Enter',info:'1438:1238728328',invCard:'1666:3689986081',invOwn:'1597:131706302',forgeCard:'1599:3410381415',rows:'366:2129787921',short:'152:357388318'};
  const fresh=d=>{localStorage.clear();sgLoad();sgApply();readSave(1);cleanSave();readRun(1);SAVE.dsel=d;DIFF=d;cleanSave();save();startPlay();cut=null;for(const k in HDO)delete HDO[k]};
  const help=()=>$('helptx').textContent,chips=r=>[...r.querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
  const title=()=>{const m=mode,v=TS.view;mode='title';TS.view='how';renderTitle();const el=$('title').querySelector('.how'),r={t:el.textContent,c:chips(el),n:el.querySelectorAll('[data-oqh="s"]').length};TS.view=v;mode=m;return r};
