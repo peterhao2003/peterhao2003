@@ -2083,8 +2083,10 @@ function scPlay(s){
     out or nearly, and the next attack click skipped the scene as it began. Found on 2026-12-22 while looking for the owner's report "if the boss
     dies to ariel smash the finisher doesn't play": one cause that was reproduced, not known to be the only one. Now a bound button's click in a
     finisher's first 1.2 s never skips it, and a click within 1.2 s of such a click goes on as before (sgBurst). A click after a pause, a button
-    that is not bound, a finger, or Enter still skips */
- if(s.k==='fin')SG.mt=sgNow();if(s.fx===undefined){s.fx=P.x;s.fy=P.y-40}s.fxs=s.fx;s.fys=s.fy;s.dn=[];s.ml=msg.l;
+    that is not bound, a finger, or Enter still skips. The sea's scenes ('oq': a sea boss's defeat, the trident joined, thrown ashore) had the
+    same gap: 33 of 48 attack clicks in the first 1.2 s of a defeat skipped it, and with the Hydra's the joining scene was lost too. The hero's
+    execution by a boss ('exe') keeps the old rule: a player who falls again and again wants it over quickly */
+ if(s.k==='fin'||s.k==='oq')SG.mt=sgNow();if(s.fx===undefined){s.fx=P.x;s.fy=P.y-40}s.fxs=s.fx;s.fys=s.fy;s.dn=[];s.ml=msg.l;
  D.enter=0;
  try{if(s.go)s.go()}catch(e){scErr=String(e&&e.stack||e);scEnd(true)}
  return true}
