@@ -12728,18 +12728,18 @@ function gxDead(o){
   g.save();g.globalAlpha=al*fa;g.translate(x,y-(ph-(ph-L)*lie)*sc);g.rotate(e.sd*(roll?PI*.94:PI/2)*lie);g.scale(o.f*sc,sc);g.translate(0,ph);g.drawImage(e.cv,-EX,-EY,w,hh);g.restore();
   dust(x,e.fy,tl,e.big?1.4:1);motes(x-e.sd*4,e.fy-2,52*sc,12*sc,Math.max(tl,e.d*.42),e.big?26:18)}
  g.restore();g.globalAlpha=al}
-/* ===== the goblin: a wiry little thug. Hunched, a big head with long ears that twitch, a long nose, crooked teeth, bare clawed feet, a patched leather
-   vest over a pot belly, a pouch and a rat's skull on the belt, and a club full of nails. It scampers bent forward, draws the club back over its head with
+/* ===== the goblin: a wiry little thug. Hunched, a big head with long ears that twitch, a long nose, two buck teeth, big round eyes, bare clawed feet, a patched leather
+   vest over a pot belly, a pouch and a big brass button on the belt, and a club with a few short studs. It scampers bent forward, draws the club back over its head with
    both hands (or low behind it for a rising blow), throws its whole body after it, ducks flat with its hands over its head, and squints when dazed.
    Three kinds of skin, vest and headgear by its own number (q.n) ===== */
 const GXGOB=[{s:['#a6d46a','#6fa544','#3d6a2c'],v:['#8a5a30','#5a361a'],h:0},{s:['#8ecb7c','#549a58','#2c6040'],v:['#9a4a34','#5e2418'],h:1},{s:['#c4cf62','#8f9c3a','#566022'],v:['#6a6a4a','#3c3c28'],h:2}];
-/* the club in the hand at 0,0, along +x: a crooked root, wound with rag at the grip, two iron bands, nails with bright heads. 29 long */
+/* the club in the hand at 0,0, along +x: a crooked root, wound with rag at the grip, two iron bands, short blunt studs. 29 long */
 function gxGobClub(){
  g.beginPath();g.moveTo(-5,-1.6);g.quadraticCurveTo(6,-2.6,13,-4);g.quadraticCurveTo(20,-7.4,26,-5.6);g.quadraticCurveTo(30.6,-3,29.4,1.4);g.quadraticCurveTo(28,6.6,21,5.6);g.quadraticCurveTo(14,3.6,6,2.2);g.lineTo(-5,1.8);g.closePath();gxFill(gxWood(10,-6,14,6),1.2);
  gxLines([[9,-1.6,16,-2.8,23,-3.4],[12,1.4,18,1.2],[20,3,25,2.4]],'rgba(38,20,8,.55)',.8);
  g.fillStyle='#cbb389';g.beginPath();for(let i=0;i<4;i++){const x=-3.6+i*2.7;g.moveTo(x,-2.1);g.lineTo(x+2,-2.2);g.lineTo(x+1.1,2.2);g.lineTo(x-.9,2.1);g.closePath()}g.fill();
  g.beginPath();g.moveTo(14.2,-4.7);g.lineTo(16.8,-5.8);g.lineTo(17.4,4.5);g.lineTo(14.8,3.7);g.closePath();gxFill(gxIron(15,-5,16,4),.7);
- for(const p of [[20.5,-6.4,20,-11],[26.6,-5.2,29.6,-9.4],[29.6,.6,34.4,1.4],[25,5.6,27,10],[19.6,5,18.6,9]]){const a=Math.atan2(p[3]-p[1],p[2]-p[0]),c=Math.cos(a+PI/2)*1.25,s=Math.sin(a+PI/2)*1.25;g.beginPath();g.moveTo(p[0]+c,p[1]+s);g.lineTo(p[2],p[3]);g.lineTo(p[0]-c,p[1]-s);g.closePath();gxFill('#dfe5ee',.7)}}
+ for(const p of [[20.5,-6.4,20.2,-9],[26.6,-5.2,28.4,-7.7],[29.6,.6,32.4,1.1],[25,5.6,26.2,8.2],[19.6,5,19,7.4]]){const a=Math.atan2(p[3]-p[1],p[2]-p[0]),c=Math.cos(a+PI/2)*1.4,s=Math.sin(a+PI/2)*1.4;g.beginPath();g.moveTo(p[0]+c,p[1]+s);g.lineTo(p[2]+c*.6,p[3]+s*.6);g.lineTo(p[2]-c*.6,p[3]-s*.6);g.lineTo(p[0]-c,p[1]-s);g.closePath();gxFill('#dfe5ee',.7)}}
 /* the head, its middle at 0,0. m: how far the mouth is open; e: 0 calm, 1 wild, 2 dazed; k: skin; h: headgear; ear: how the ears lie */
 function gxGobHead(q,k,h,m,e,ear){
  const [li,sk,dk]=k,tw=Math.max(0,Math.sin(q.t*2.1+q.n)-.86)*7*Math.sin(q.t*40);
@@ -12747,18 +12747,18 @@ function gxGobHead(q,k,h,m,e,ear){
  g.save();g.translate(4.6,-7);g.rotate(-.35+ear*.5-tw*.05);g.beginPath();g.moveTo(-3,2.6);g.quadraticCurveTo(0,-7,8.4,-12.4);g.quadraticCurveTo(8,-3,3.4,3.4);g.closePath();gxFill(dk,1.1);g.restore();
  /* skull and jaw */
  gxPoly([-9.6,-1.6,-8,-9.2,.4,-11.8,8.2,-8.8,10.2,-1.6,9.8,4.6+m,5,9.6+m*1.6,-2.4,9.4+m*.8,-8.4,5.6],1);gxFill(radg(2,-6,1,17,li,sk,dk),1.3);
- /* the mouth: a crooked grin, or wide open; teeth like splinters */
- {const y=5.1,o=1.1+m*3.4;g.beginPath();g.moveTo(-2.4,y-.4);g.quadraticCurveTo(3.6,y+1.2,9.8,y-1.2);g.quadraticCurveTo(8.2,y+o+.6,3,y+o+.8);g.quadraticCurveTo(-1,y+o,-2.4,y-.4);g.closePath();g.fillStyle='#3a1016';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ /* the mouth: a crooked grin, or wide open; two buck teeth */
+ {const y=5.1,o=1.1+m*3.4;g.beginPath();g.moveTo(-2.4,y-.4);g.quadraticCurveTo(3.6,y+1.2,9.8,y-1.2);g.quadraticCurveTo(8.2,y+o+.6,3,y+o+.8);g.quadraticCurveTo(-1,y+o,-2.4,y-.4);g.closePath();g.fillStyle='#7a2c40';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
   if(m>.4){g.fillStyle='#c2505a';g.beginPath();g.ellipse(3.6,y+o-.4,2.8,1.2,0,0,TAU);g.fill()}
-  g.fillStyle='#f6eed2';g.beginPath();for(const t of [[-.8,.1,1.7],[2,.7,2.2],[5,.5,1.8],[7.6,0,1.9]]){g.moveTo(t[0]-.9,y+t[1]-.1);g.lineTo(t[0]+.1,y+t[1]+t[2]);g.lineTo(t[0]+1,y+t[1]-.1)}for(const x of [.6,6.2]){g.moveTo(x-1.1,y+o+.7);g.lineTo(x+.2,y+o-2);g.lineTo(x+1.2,y+o+.6)}g.fill()}
- /* the eyes: yellow, with slits; crosses when dazed */
- for(const [x,y,r] of [[3.2,-1.6,2.75],[9,-1.9,2]]){
+  g.fillStyle='#fff8e2';g.beginPath();g.rect(3.4,y+.5,1.9,2.1);g.rect(5.7,y+.3,1.9,2);g.fill();g.strokeStyle=OL;g.lineWidth=.5;g.stroke()}
+ /* the eyes: big, round and white, with an amber iris; wide with small pupils when it is wild; crosses when dazed */
+ for(const [x,y,r] of [[3.2,-1.5,2.9],[9,-1.8,2.1]]){
   if(e===2){gxLines([[x-1.5,y-1.5,x+1.5,y+1.5],[x+1.5,y-1.5,x-1.5,y+1.5]],OL,1.3);continue}
   if(q.bk&&!e){gxLines([[x-r,y+.4,x,y+1.1,x+r,y+.2]],OL,1.2);continue}
-  g.beginPath();g.moveTo(x-r-.4,y+.7);g.quadraticCurveTo(x-.4,y-r*(e?1.5:1.15),x+r+.3,y-.2);g.quadraticCurveTo(x+.2,y+r*1.15,x-r-.4,y+.7);g.closePath();g.fillStyle='#ffe14a';g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
-  g.fillStyle='#1a0c08';g.beginPath();g.ellipse(x+.7,y+.1+q.lk*.8,e?.55:.8,r*.72,0,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x-.4,y-.7,.5,0,TAU);g.fill()}
- /* the brow, low over the eyes */
- g.beginPath();g.moveTo(-1.4,-4.2+(e===1?.6:0));g.quadraticCurveTo(3,-6.6,6.4,-3.6+(e===1?.9:0));g.quadraticCurveTo(9,-5.8,12,-4.2);g.lineTo(11,-2.9);g.quadraticCurveTo(9,-4,6.4,-1.8);g.quadraticCurveTo(3,-4.6,-1.4,-4.2);g.closePath();g.fillStyle=dk;g.fill();
+  g.beginPath();g.arc(x,y,r*(e?1.08:1),0,TAU);g.fillStyle='#ffffff';g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
+  g.fillStyle='#f0a020';g.beginPath();g.arc(x+.6,y+.2+q.lk*.8,r*(e?.5:.62),0,TAU);g.fill();g.fillStyle='#1a0c08';g.beginPath();g.arc(x+.7,y+.2+q.lk*.8,r*(e?.26:.36),0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x-.5,y-.8,r*.22,0,TAU);g.fill()}
+ /* the brow: one cheeky bar that tilts when it is wild */
+ {const b=e===1?1:0;g.beginPath();g.moveTo(-1.2,-5.4+b*.3);g.quadraticCurveTo(3,-7.4,6.4,-4.6+b*1.3);g.quadraticCurveTo(9,-6.2,11.6,-5.2);g.lineTo(11.2,-4.2);g.quadraticCurveTo(9,-5,6.4,-3.4+b*1.3);g.quadraticCurveTo(3,-6.2,-1.2,-5.4+b*.3);g.closePath();g.fillStyle=dk;g.fill()}
  /* the nose, long and bent, with a wart */
  g.beginPath();g.moveTo(5.2,-2.2);g.quadraticCurveTo(11,-3.4,17.4,1.2);g.quadraticCurveTo(19.4,4,16.4,5);g.quadraticCurveTo(12.6,5.2,10,3.6);g.quadraticCurveTo(7.4,4.6,5.4,2.8);g.closePath();gxFill(lg(8,-3,12,6,li,sk),1);g.fillStyle=dk;g.beginPath();g.arc(12.6,.2,.9,0,TAU);g.arc(9.2,3.1,.7,0,TAU);g.fill();
  /* the near ear: long, notched, with a ring; pink inside */
@@ -12767,7 +12767,7 @@ function gxGobHead(q,k,h,m,e,ear){
  g.strokeStyle='#ffd24a';g.lineWidth=1.3;g.beginPath();g.arc(-9.4,1.2,2,-.6,4.4);g.stroke();g.restore();
  /* headgear: a tuft of hair, a leather cap with a spike, a dented cooking pot */
  if(h===0){g.fillStyle='#2c2018';g.beginPath();g.moveTo(-5,-9.4);for(const [x,y] of [[-9.6,-14.6],[-4.4,-12.4],[-4.6,-18.4],[-.6,-13],[2.6,-17.4],[3.2,-11.4]])g.lineTo(x+Math.sin(q.t*6+y)*.5-Math.min(3,q.sp*.5),y);g.quadraticCurveTo(-1,-12.4,-5,-9.4);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke()}
- else if(h===1){g.beginPath();g.moveTo(-9.8,-3.6);g.quadraticCurveTo(-10.4,-13.8,.6,-13.9);g.quadraticCurveTo(9.4,-13.4,10,-6);g.quadraticCurveTo(0,-9.4,-9.8,-3.6);g.closePath();gxFill(gxHide(-4,-14,2,-4),1.2);gxLines([[-7.4,-6.4,-2,-8.4,4.4,-8.8]],'rgba(255,220,170,.45)',.8);g.beginPath();g.moveTo(-1.8,-13.6);g.lineTo(.8,-20);g.lineTo(3,-13.4);g.closePath();gxFill(gxIron(-1,-18,3,-14),.9)}
+ else if(h===1){g.beginPath();g.moveTo(-9.8,-3.6);g.quadraticCurveTo(-10.4,-13.8,.6,-13.9);g.quadraticCurveTo(9.4,-13.4,10,-6);g.quadraticCurveTo(0,-9.4,-9.8,-3.6);g.closePath();gxFill(gxHide(-4,-14,2,-4),1.2);gxLines([[-7.4,-6.4,-2,-8.4,4.4,-8.8]],'rgba(255,220,170,.45)',.8);g.beginPath();g.moveTo(-1.8,-13.6);g.lineTo(-.2,-17.6);g.quadraticCurveTo(.8,-19.2,1.8,-17.6);g.lineTo(3,-13.4);g.closePath();gxFill(gxIron(-1,-18,3,-14),.9)}
  else{g.save();g.rotate(-.16);g.beginPath();g.moveTo(-10,-6.4);g.lineTo(-9.4,-15);g.quadraticCurveTo(0,-18.4,8.4,-15);g.lineTo(9.6,-6.4);g.quadraticCurveTo(0,-9.4,-10,-6.4);g.closePath();gxFill(gxIron(-6,-17,6,-6),1.2);gxLines([[-7.6,-13.4,-7.8,-9]],'rgba(255,255,255,.5)',1.4);gxLines([[2,-12.4,4.6,-10.6,7,-12]],'rgba(20,16,26,.6)',.9);g.restore()}}
 /* one arm, or one leg with its big clawed foot */
 function gxGobLeg(hx,hy,fx,fy,r,k,far){const c=far?k[2]:k[1],a=gxLimb(hx,hy,fx-1.4,fy-3,8.4,8.4,-1,3.5,2.7,2.3,far?k[2]:lg(hx-3,0,hx+4,0,k[0],k[1]),1.2);
@@ -12804,10 +12804,10 @@ GXF.goblin=(o,q)=>{
  g.beginPath();g.moveTo(-1.4,-18.6);g.quadraticCurveTo(-8.6,-17.6,-9,-8.6);g.quadraticCurveTo(-9,-1.8,-7.2,1.6);g.lineTo(1.4,1.6);g.quadraticCurveTo(.6,-8,3.8,-17);g.quadraticCurveTo(1.6,-19.2,-1.4,-18.6);g.closePath();gxFill(lg(3,-16,-9,0,v.v[0],v.v[1]),1.1);
  g.fillStyle='rgba(255,226,170,.28)';g.beginPath();g.moveTo(-7,-7.6);g.lineTo(-2.4,-8.6);g.lineTo(-1.8,-4);g.lineTo(-6.4,-3.2);g.closePath();g.fill();
  gxLines([[-7.6,-6.8,-6.6,-8.4],[-4.6,-9,-4.4,-7.4],[-1.6,-7,-2.8,-6.2],[-3.8,-4.6,-4,-3],[1.6,-13,2.9,-12.4],[1,-9.6,2.2,-9.2],[.8,-6,2,-5.8]],'rgba(255,232,190,.75)',.8);
- /* the belt, a pouch behind, a small skull in front */
+ /* the belt, a pouch behind, a big brass button in front */
  g.beginPath();g.moveTo(-8.6,-1);g.quadraticCurveTo(0,2,8.6,-2.2);g.lineTo(8,.8);g.quadraticCurveTo(0,4.8,-7.8,2);g.closePath();gxFill('#3a2212',1);
  g.beginPath();g.ellipse(-6.4,3.4+sway*.1,3.1,3.6,.1,0,TAU);gxFill(gxHide(-9,0,-4,7),1);gxLines([[-8.6,2.4,-4.2,2.2]],'#d9a83a',.9);
- g.beginPath();g.arc(2.6,1.6,2.5,PI*.86,PI*2.14);g.lineTo(4,4);g.lineTo(1.4,4);g.closePath();gxFill('#efe6cc',.9);g.fillStyle='#1a0c08';g.beginPath();g.arc(1.8,1.8,.65,0,TAU);g.arc(3.6,1.8,.65,0,TAU);g.fill();g.restore();
+ g.beginPath();g.arc(2.6,1.8,2.5,0,TAU);gxFill('#f0c040',.9);g.fillStyle='#7a4a10';g.beginPath();g.arc(1.8,1.8,.6,0,TAU);g.arc(3.5,1.8,.6,0,TAU);g.fill();g.restore();
  /* the loincloth in front */
  {const a=at(-3.4,2.2),b=at(6.8,.8);g.beginPath();gxRag(a[0],a[1],b[0],b[1],7,3,sway,q.n+7);gxFill(lg(0,a[1],0,a[1]+7,v.v[0],v.v[1]),1.1)}
  /* the head, on a thin neck */
@@ -13036,7 +13036,7 @@ function gxArcHead(q,v,ex,sw){
  else{const n=ex?.62:1;g.beginPath();g.moveTo(.2,-1);g.quadraticCurveTo(2.6,-1-2.9*n,4.9,-1.3);g.quadraticCurveTo(2.6,-1+2.2*n,.2,-1);
   if(!ex){g.moveTo(5.5,-1.3);g.quadraticCurveTo(6.7,-3.3,7.9,-1.5);g.quadraticCurveTo(6.7,.4,5.5,-1.3)}g.closePath();g.fillStyle='#ffffff';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
   const lx=clamp(q.lk,-.4,.4)*.9;g.fillStyle=v.e;g.beginPath();g.arc(3.1,-1.2+lx,1.25*Math.min(1,n+.2),0,TAU);if(!ex)g.arc(7,-1.5+lx,.9,0,TAU);g.fill();
-  g.fillStyle='#120a10';g.beginPath();g.arc(3.3,-1.2+lx,.6,0,TAU);if(!ex)g.arc(7.1,-1.5+lx,.45,0,TAU);g.fill();
+  g.fillStyle='#120a10';g.beginPath();g.arc(3.3,-1.2+lx,.6,0,TAU);if(!ex)g.arc(7.1,-1.5+lx,.45,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(2.5,-1.8+lx,.4,0,TAU);g.fill();   /* a small highlight */
   if(ex)gxLines([[5.5,-1.5,6.7,-.9,7.9,-1.6]],OL,1.1)}
  gxLines([[.2,-4.6-(ex===1?-.5:0),4.8,-3.7],[5.6,-3.8,7.8,-3.4-(ex===1?-.4:0)]],k===2?'#1a1210':mix(v.hr,'#201010',.45),1.1);
  if(k===2){gxPoly([-5,1.8,2,1.2,7,.2,10.6,2.4,7.4,4.6,4,9.4,-3.6,8],0);gxFill(lg(6,1,-2,9,h0,h1),1);gxLines([[-2,3.4,3,2.8,7,2],[-1,6,3,5.6]],h2,.8)}
@@ -13213,12 +13213,12 @@ GXH[2]=(b,u,R,a)=>{const c='#ff8a2a',n=b.big?7:5,X=R*(1.25+.7*u),Wd=R*(.5+.25*u)
  gxLens(R*.1,R*(1+.4*u),R*.11*(1-u*.6),'#fffbe8');
  g.fillStyle='#e0c8a8';for(let i=0;i<(b.big?8:5);i++){const w=hsh(i,(b.x|0)+3),an=(w-.5)*2.3+(i%4===3?PI:0),r=R*(.3+(.9+.7*w)*u*1.3),s=R*.085*(1+w)*(1-u*.6);g.save();g.rotate(an);g.translate(r,0);g.rotate(i+u*5);g.beginPath();g.moveTo(-s,-s*.7);g.lineTo(s*.9,-s*.4);g.lineTo(s*.6,s*.8);g.lineTo(-s*.8,s*.5);g.closePath();g.fill();g.restore()}
  g.strokeStyle='#ffd9a0';g.lineWidth=1.6*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.4+.8*u),R*(.3+.55*u),0,0,TAU);g.stroke()};
-/* ===== the bat: a furry little horror that flies at the hero (its middle is at 0,0, about 44 wide). A round fur body that is mostly head, ears as big
-   as the head with veins, a pig snout, two fangs, ember eyes under angry lids, tiny clawed feet, and wings with an arm and three finger bones each: the
+/* ===== the bat: a fluffy little pest that flies at the hero (its middle is at 0,0, about 44 wide). A round fur body that is mostly head, ears as big
+   as the head, a pig snout, two small blunt teeth, big round shining eyes, tiny feet, and wings with an arm and three finger bones each: the
    skin between them is scalloped, lighter where the light shines through, and it fans out on the way up and folds on the way down (o.a is the beat).
    It bobs against its beat, leans into its flight, screeches with its mouth wide when the hero is near, and hangs limp and cross-eyed when dazed.
-   Three kinds by its own number (q.n): brown, black-violet, bone white. gxBat(o) is the light one for swarms (10 fills and strokes) ===== */
-const GXBAT=[{f:['#b07a4e','#73482c','#3e2616'],m:['#c8785a','#6a3424'],e:'#ff8a2a'},{f:['#6a5296','#3a2858','#1c1232'],m:['#8a58b0','#33204e'],e:'#ff4a5a'},{f:['#f6f0e2','#cdc4b0','#8a826e'],m:['#f0c8c0','#a8847e'],e:'#ff3a4a'}];
+   Three kinds by its own number (q.n): brown, black-violet, bone white. gxBat(o) is the light one for swarms (11 fills and strokes) ===== */
+const GXBAT=[{f:['#cc9460','#93613a','#573620'],m:['#dc9070','#8a4a34'],e:'#f0a020'},{f:['#8c74c2','#584488','#30224e'],m:['#a878cc','#4c3270'],e:'#e8b820'},{f:['#fbf6ea','#d8d0be','#968e7a'],m:['#f6d2ca','#b8948e'],e:'#e8708c'}];
 /* a wing's corner points on side s (1 right, -1 left) at beat f (1 up, -1 down), k its size: shoulder, elbow, wrist, three finger tips, where the skin meets the body */
 function gxBatWing(s,f,k){const a=-.35-f*.85,sp=.72+.12*f,S=[3.2,-2.4],E=[S[0]+Math.cos(a-.35)*5.6*k,S[1]+Math.sin(a-.35)*5.6*k],W=[E[0]+Math.cos(a+.25)*5.8*k,E[1]+Math.sin(a+.25)*5.8*k],P=[S,E,W];
  for(let i=0;i<3;i++){const b=a+.12+i*sp,l=(11.4-i*.7)*k;P.push([W[0]+Math.cos(b)*l,W[1]+Math.sin(b)*l])}P.push([2.4,5.6]);for(const p of P)p[0]*=s;return P}
@@ -13232,45 +13232,47 @@ GXF.bat=(o,q)=>{
  /* the wings: skin, the light through it, the bones */
  for(const s of [1,-1]){const W=gxBatWing(s,f,s>0?.94:1),w=W[2];g.beginPath();gxBatSkin(W);gxFill(radg(w[0],w[1],1,15,v.m[0],v.m[1]),1.2);
   g.fillStyle='rgba(255,214,190,.2)';g.beginPath();for(let i=3;i<5;i++){g.moveTo(lerp(w[0],W[i][0],.25),lerp(w[1],W[i][1],.25));g.lineTo(lerp(w[0],W[i][0],.8),lerp(w[1],W[i][1],.8));g.lineTo(lerp(w[0],W[i+1][0],.8),lerp(w[1],W[i+1][1],.8));g.closePath()}g.fill();
-  g.strokeStyle=k[2];g.lineWidth=1.5;g.lineCap='round';g.lineJoin='round';g.beginPath();gxBatBones(W);g.stroke();g.fillStyle='#efe6cc';g.beginPath();g.moveTo(w[0]-1,w[1]);g.lineTo(w[0]+s*.6,w[1]-3.2);g.lineTo(w[0]+1,w[1]-.4);g.closePath();g.fill()}
+  g.strokeStyle=k[2];g.lineWidth=1.5;g.lineCap='round';g.lineJoin='round';g.beginPath();gxBatBones(W);g.stroke();g.fillStyle='#efe6cc';g.beginPath();g.arc(w[0],w[1]-.6,1.1,0,TAU);g.fill()}
  /* the feet */
  gxLines([[-2.6,7,-3.4,10.4],[-2.6,7,-2.2,10.8],[-2.6,7,-1,10.2],[2.6,7,1.8,10.4],[2.6,7,3,10.8],[2.6,7,4.2,10.2]],OL,1.4);
- /* the ears: big, veined, pink inside */
+ /* the ears: big, pink inside */
  for(const s of [-1,1]){g.save();g.translate(s*4.6+1,-5);g.rotate(s*(.2+et));g.scale(s*(s>0?.9:1),1);g.beginPath();g.moveTo(-2.6,1.6);g.quadraticCurveTo(-3.4,-6,3.2,-11.4);g.quadraticCurveTo(5.4,-4,3,2);g.closePath();gxFill(lg(-2,-8,4,0,k[0],k[1]),1.2);
-  g.beginPath();g.moveTo(-.8,.6);g.quadraticCurveTo(-1,-4.6,2.6,-8.6);g.quadraticCurveTo(3.4,-3.6,1.8,.6);g.closePath();g.fillStyle='#d98a8e';g.fill();gxLines([[.6,.2,1.6,-5.4],[1.2,-2.4,2.6,-4]],'rgba(120,30,50,.6)',.6);g.restore()}
+  g.beginPath();g.moveTo(-.8,.6);g.quadraticCurveTo(-1,-4.6,2.6,-8.6);g.quadraticCurveTo(3.4,-3.6,1.8,.6);g.closePath();g.fillStyle='#f0a0a4';g.fill();g.restore()}
  /* the body: a ball of fur with a paler ruff */
  {const L=[];for(let i=0;i<18;i++){const a=i/18*TAU,r=(i%2?8.6:7.3)+(a>.4&&a<2.7?1:0)*(i%2?1:0);L.push(Math.cos(a)*r*1.02+.4,1+Math.sin(a)*r*.98)}gxPoly(L,0);gxFill(radg(-2,-3,1,13,k[0],k[1],k[2]),1.2)}
  g.fillStyle=k[0];g.globalAlpha*=.55;g.beginPath();g.moveTo(-5,5);g.lineTo(-3.4,8.2);g.lineTo(-1.6,6);g.lineTo(.4,9);g.lineTo(2.2,6);g.lineTo(4.2,8.2);g.lineTo(5.6,5);g.quadraticCurveTo(.4,3.4,-5,5);g.closePath();g.fill();g.globalAlpha/=.55;
- /* the mouth with two fangs, the snout over it */
- {const y=3,d=1+m*3.6;g.beginPath();g.moveTo(-2.6,y);g.quadraticCurveTo(1.2,y+.8,5.2,y);g.quadraticCurveTo(4.4,y+d+.6,1.2,y+d+.8);g.quadraticCurveTo(-1.8,y+d+.4,-2.6,y);g.closePath();g.fillStyle='#3a0e18';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ /* the mouth with two small blunt teeth, the snout over it */
+ {const y=3,d=1+m*3.6;g.beginPath();g.moveTo(-2.6,y);g.quadraticCurveTo(1.2,y+.8,5.2,y);g.quadraticCurveTo(4.4,y+d+.6,1.2,y+d+.8);g.quadraticCurveTo(-1.8,y+d+.4,-2.6,y);g.closePath();g.fillStyle='#7a2c40';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
   if(m>.4){g.fillStyle='#d8566a';g.beginPath();g.ellipse(1.3,y+d-.2,1.7,.9,0,0,TAU);g.fill()}
-  g.fillStyle='#ffffff';g.beginPath();for(const x of [-1,3.4]){g.moveTo(x-.9,y+.1);g.lineTo(x,y+2.9);g.lineTo(x+.9,y+.2)}g.fill()}
+  g.fillStyle='#ffffff';g.beginPath();for(const x of [-.6,2.9]){g.moveTo(x-.8,y+.2);g.lineTo(x-.7,y+1.3);g.quadraticCurveTo(x,y+1.9,x+.7,y+1.3);g.lineTo(x+.8,y+.3)}g.fill()}
  g.beginPath();g.ellipse(1.3,1.5,2.7,1.9,0,0,TAU);gxFill('#e8a0a0',.9);g.fillStyle='#5a1a2a';g.beginPath();g.ellipse(.3,1.5,.55,.8,0,0,TAU);g.ellipse(2.3,1.5,.55,.8,0,0,TAU);g.fill();
- /* the eyes: embers under angry lids; crosses when dazed */
- if(st)gxLines([[-3.8,-3.4,-1.4,-1],[-1.4,-3.4,-3.8,-1],[3.6,-3.4,6,-1],[6,-3.4,3.6,-1]],v.e,1.1);
- else{g.fillStyle='#1a0c10';g.beginPath();g.ellipse(-2.5,-2.2,2.2,2.1,0,0,TAU);g.ellipse(4.8,-2.2,2,2,0,0,TAU);g.fill();const w=q.bk?.4:1;gxEyes([-2.2,-2+q.lk,1.45*w,5,-2+q.lk,1.3*w],v.e,.8);
-  g.fillStyle=k[2];g.beginPath();g.moveTo(-5.4,-5.2);g.lineTo(0,-2.6);g.lineTo(-.2,-4.2);g.closePath();g.moveTo(7.6,-5.2);g.lineTo(2.4,-2.6);g.lineTo(2.6,-4.2);g.closePath();g.fill()}
+ /* the eyes: big, round and shining, with a coloured iris; crosses when dazed */
+ if(st)gxLines([[-4.4,-4.6,-1.4,-1.6],[-1.4,-4.6,-4.4,-1.6],[3.2,-4.6,6.2,-1.6],[6.2,-4.6,3.2,-1.6]],'#fff4d8',1.3);
+ else if(q.bk)gxLines([[-5,-3,-2.6,-2,-.4,-3],[2.6,-3,4.8,-2,7,-3]],'#fff4d8',1.3);
+ else{g.beginPath();g.arc(-2.6,-3.1,2.9,0,TAU);g.moveTo(7.4,-3.1);g.arc(4.8,-3.1,2.6,0,TAU);gxFill('#ffffff',.8);const lx=.5+near*.3,ly=q.lk*.8;
+  g.fillStyle=v.e;g.beginPath();g.arc(-2.6+lx,-3+ly,2,0,TAU);g.arc(4.8+lx,-3+ly,1.8,0,TAU);g.fill();g.fillStyle='#1a0c10';g.beginPath();g.arc(-2.5+lx,-3+ly,1.25,0,TAU);g.arc(4.9+lx,-3+ly,1.1,0,TAU);g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.arc(-3.3+lx,-3.8+ly,.7,0,TAU);g.arc(4.2+lx,-3.8+ly,.6,0,TAU);g.fill()}
  g.restore()};
 GXD.bat={k:'spin',lie:[9,9],c:['#73482c','#3a2858','#cdc4b0']};
-/* the light bat for swarms and the vampire's dash: seen from the front, o.a its wing beat, o.hf: struck (white). 10 fills and strokes */
+/* the light bat for swarms and the vampire's dash: seen from the front, o.a its wing beat, o.hf: struck (white). 11 fills and strokes */
 function gxBat(o){
  const f=Math.sin(o.a),bb=Math.cos(o.a)*1.2,hf=o.hf>0,C=c=>hf?'#ffffff':c,A=gxBatWing(1,f,.95),B=gxBatWing(-1,f,.95);
  g.save();g.translate(0,bb);g.lineJoin='round';g.lineCap='round';g.strokeStyle='#12061a';g.lineWidth=1.1;
- g.beginPath();gxBatSkin(A);gxBatSkin(B);g.fillStyle=C('#4a2468');g.fill();g.stroke();
+ g.beginPath();gxBatSkin(A);gxBatSkin(B);g.fillStyle=C('#6a3c94');g.fill();g.stroke();
  g.beginPath();gxBatBones(A);gxBatBones(B);g.strokeStyle=C('#a070c8');g.lineWidth=.9;g.stroke();
  g.beginPath();g.moveTo(-2.4,7);g.lineTo(-3,9.8);g.moveTo(2.4,7);g.lineTo(3,9.8);g.strokeStyle='#12061a';g.lineWidth=1.2;g.stroke();
- g.beginPath();g.moveTo(6.6,1);g.arc(0,1,6.6,0,TAU);for(const s of [-1,1]){g.moveTo(s*1.8,-4.4);g.quadraticCurveTo(s*2.6,-10,s*7.2,-12.6);g.quadraticCurveTo(s*8.4,-7,s*6.2,-2.4);g.closePath()}g.fillStyle=C('#3a1650');g.lineWidth=1.1;g.stroke();g.fill();
+ g.beginPath();g.moveTo(6.6,1);g.arc(0,1,6.6,0,TAU);for(const s of [-1,1]){g.moveTo(s*1.8,-4.4);g.quadraticCurveTo(s*2.6,-10,s*7.2,-12.6);g.quadraticCurveTo(s*8.4,-7,s*6.2,-2.4);g.closePath()}g.fillStyle=C('#553078');g.lineWidth=1.1;g.stroke();g.fill();
  g.beginPath();for(const s of [-1,1]){g.moveTo(s*3.6,-5);g.quadraticCurveTo(s*4.4,-8.6,s*6.4,-10.4);g.quadraticCurveTo(s*6.8,-7,s*5.6,-4.2);g.closePath()}g.fillStyle=C('#c0708a');g.fill();
- g.beginPath();g.arc(-2.6,-.8,1.5,0,TAU);g.arc(2.6,-.8,1.5,0,TAU);g.fillStyle=hf?'#ffffff':'#ff4466';g.fill();
+ g.beginPath();g.arc(-2.7,-1,2.1,0,TAU);g.arc(2.7,-1,2.1,0,TAU);g.fillStyle='#ffffff';g.fill();g.beginPath();g.arc(-2.3,-.8,1.05,0,TAU);g.arc(3.1,-.8,1.05,0,TAU);g.fillStyle=C('#1a0c20');g.fill();   /* round white eyes with dark pupils */
  g.beginPath();g.ellipse(0,2.2,2.1,1.4,0,0,TAU);g.fillStyle=C('#d890a0');g.fill();
- g.beginPath();g.moveTo(-2.2,3.6);g.lineTo(-1.4,6.2);g.lineTo(-.6,3.8);g.moveTo(.6,3.8);g.lineTo(1.4,6.2);g.lineTo(2.2,3.6);g.fillStyle='#ffffff';g.fill();
+ g.beginPath();g.rect(-1.9,3.5,1.3,1.4);g.rect(.6,3.5,1.3,1.4);g.fillStyle='#ffffff';g.fill();   /* two small blunt teeth */
  g.restore()}
 /* ===== the bomber: a soot-black mad inventor. Lanky legs in curled boots, a scorched leather coat, a bundle of small charges on its back, thick gloves,
    a big head with singed hair standing up, a pointed nose, a grin full of teeth and brass goggles whose glasses shine (the near one is cracked). It hugs a
    fat iron bomb with a burning fuse. It runs on its toes, leaning back against the weight, knees high, giggling; at rest it hops from foot to foot. Wind-up:
    it heaves the bomb over its head, the fuse eats down and spits sparks, the goggles mirror the fire, bomb and body tremble and glow red.
    Three kinds by its own number (q.n): black hair with ember tips and a brown coat; a leather cap and a green coat; two white tufts and a plum coat ===== */
-const GXBOM=[{s:['#8f8496','#5f5568','#352d3e'],c:['#9a6a3c','#5e3a1e'],hr:'#2a2230',l:['#f2fdff','#8fdcf0','#2f7896'],h:0},{s:['#93897c','#655c52','#3a332c'],c:['#6f8a4a','#3c5228'],hr:'#e6e0d2',l:['#f6ffe0','#b6e86a','#4c8a2a'],h:1},{s:['#8a8ca0','#585a70','#30324a'],c:['#8a4a6e','#4e2640'],hr:'#eee8dc',l:['#fff6e0','#ffc86a','#b8641e'],h:2}];
+const GXBOM=[{s:['#b0a2b4','#84768e','#564a62'],c:['#aa7a48','#6c4424'],hr:'#3a3044',l:['#f6feff','#b4ecf8','#6ab0cc'],h:0},{s:['#b6aa98','#8a7e70','#5a5044'],c:['#7e9c54','#48622e'],hr:'#ece6d8',l:['#fbffec','#d2f29a','#8aba5a'],h:1},{s:['#a8aac0','#787a94','#4c4e6a'],c:['#8a4a6e','#4e2640'],hr:'#eee8dc',l:['#fff6e0','#ffc86a','#b8641e'],h:2}];
 /* the bomb, its middle at 0,0: iron, a riveted seam, a painted grin, a collar, the fuse (fu: 1 whole .. 0 burnt down) with its spark; hot 0..1: it glows */
 function gxBomBomb(q,fu,hot){
  const t=q.t,fl=.75+.25*Math.sin(t*31+q.n);
@@ -13279,7 +13281,7 @@ function gxBomBomb(q,fu,hot){
  g.beginPath();g.arc(0,0,10.6,0,TAU);gxFill(radg(-3.6,-4.4,1,16,mix('#a2aaba','#ffd08a',hot*.7),mix('#4a505e','#e0522c',hot*.75),mix('#1c1f28','#70161a',hot*.75)),1.4);
  g.strokeStyle='rgba(12,10,18,.5)';g.lineWidth=1;g.beginPath();g.ellipse(0,0,10.2,3.4,0,.1,PI-.1);g.stroke();
  g.fillStyle=mix('#c9d0dc','#fff0c0',hot);g.beginPath();for(let i=0;i<5;i++){const a=.35+i*.6,x=Math.cos(a)*9.4,y=Math.sin(a)*3.1+1.4;g.moveTo(x+.8,y);g.arc(x,y,.8,0,TAU)}g.fill();
- gxLines([[-1,-3.6,1,-1.4,3,-3.8,5,-1.6,7,-3.6]],'rgba(240,232,210,.8)',1.1);
+ gxLines([[-.8,-3.4,1,-1.8,3.2,-1.2,5.4,-1.8,7.2,-3.4],[1.2,-6.2,1.3,-6.2],[5.4,-6.2,5.5,-6.2]],'rgba(240,232,210,.85)',1.3);
  g.fillStyle='rgba(255,255,255,.5)';g.beginPath();g.ellipse(-4.6,-5.4,3,1.7,-.7,0,TAU);g.fill();
  /* the fuse and its spark */
  const L=1.5+8.5*fu,w=Math.sin(t*7+q.n)*1.2*fu,tx=3.4*fu+w,ty=-13.6-L;
@@ -13296,7 +13298,7 @@ function gxBomHead(q,v,m,e,fire){
  else{gxPoly([2,-9,3.6+w,-16,5.6,-12,9.4+w,-14.6,8.4,-8]);gxFill(v.hr,1.1)}
  gxPoly([-8.6,-1,-7.6,-8.6,0,-10.6,7,-8.4,9,-2,8.4,4.4+m,4.4,8.8+m*1.6,-2.4,8.4+m,-7.6,5],1);gxFill(radg(2,-5,1,16,li,sk,dk),1.3);
  if(h===2){g.fillStyle='rgba(255,255,255,.3)';g.beginPath();g.ellipse(-1,-8,3,1.2,-.2,0,TAU);g.fill()}
- g.fillStyle='rgba(20,14,26,.35)';g.beginPath();g.ellipse(-3.4,3.6,2.6,1.6,.4,0,TAU);g.ellipse(-4.6,-6.4,2,1.2,-.5,0,TAU);g.fill();
+ g.fillStyle='rgba(20,14,26,.2)';g.beginPath();g.ellipse(-3.4,3.6,2.6,1.6,.4,0,TAU);g.ellipse(-4.6,-6.4,2,1.2,-.5,0,TAU);g.fill();
  /* the grin: a crescent of teeth, open when it laughs */
  g.beginPath();g.moveTo(-2,2.8);g.quadraticCurveTo(4,5.8,9.6,1.4);g.quadraticCurveTo(9.4,6.8+m*3,3.6,7.6+m*3.4);g.quadraticCurveTo(-.8,6.4+m*2,-2,2.8);g.closePath();g.fillStyle='#f8f2dc';g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
  if(m>.25){g.fillStyle='#3a1016';g.beginPath();g.ellipse(4,5.8+m*1.5,3.7,m*2.1,-.08,0,TAU);g.fill();g.fillStyle='#d0606a';g.beginPath();g.ellipse(3.6,6.4+m*2.4,2,m*.9,0,0,TAU);g.fill()}
@@ -13310,12 +13312,12 @@ function gxBomHead(q,v,m,e,fire){
  /* the goggles: a strap, two brass rims, the far glass, the near one cracked */
  gxLines([[-8.6,-3.6,-3,-3.2,.6,-2.8]],OL,3.6);gxLines([[-8.4,-3.6,-3,-3.2,.6,-2.8]],'#7a4a26',2);
  const c0=e===2?'#c8c4d0':mix(v.l[0],'#fffbe0',fire),c1=e===2?'#8a8698':mix(v.l[1],'#ffb428',fire),c2=e===2?'#5a566a':mix(v.l[2],'#e04a14',fire);
- if(e!==2)halo(4,-2.6,11+5*fire,c1,.5+.35*fire);
+ if(e!==2)halo(4,-2.6,11+5*fire,c1,.25+.6*fire);
  g.beginPath();g.arc(9.6,-2.8,3.5,0,TAU);g.moveTo(8.6,-2.6);g.arc(3.4,-2.6,5.2,0,TAU);gxFill(gxGold(0,-8,6,3),1.1);
  g.beginPath();g.arc(9.8,-2.8,2.2,0,TAU);g.moveTo(7.2,-2.6);g.arc(3.5,-2.6,3.7,0,TAU);g.fillStyle=radg(2.6,-3.8,.5,6.5,c0,c1,c2);g.fill();g.strokeStyle='rgba(60,34,8,.8)';g.lineWidth=.7;g.stroke();
  if(e===2){g.strokeStyle=OL;g.lineWidth=.9;g.beginPath();for(let i=0;i<=14;i++){const a=i*.75+t*4,r=.3+i*.2;g.lineTo(3.5+Math.cos(a)*r,-2.6+Math.sin(a)*r)}g.stroke()}
  else{if(fire>.15){const f=Math.sin(t*23)*.5;g.fillStyle='#fff8d0';g.beginPath();g.moveTo(2.2,-.6);g.quadraticCurveTo(1.6,-3,3.6+f,-5.4);g.quadraticCurveTo(5.6,-3,4.8,-.6);g.closePath();g.moveTo(9,-1.6);g.quadraticCurveTo(9,-3,10+f*.6,-4.4);g.quadraticCurveTo(10.8,-3,10.6,-1.6);g.closePath();g.globalAlpha*=fire;g.fill();g.globalAlpha/=fire}
-  gxLines([[1.2,-5.4,2.6,-3.4,1.6,-1.6],[2.6,-3.4,4.6,-3.9,5.4,-5.4],[4.6,-3.9,5.6,-1.4]],'rgba(22,16,32,.75)',.7);
+  g.fillStyle='rgba(28,21,40,'+(1-.7*fire).toFixed(2)+')';g.beginPath();if(q.bk&&fire<.1){g.rect(2.2,-2.6,3.6,.8);g.rect(9.4,-2.9,2,.7)}else{g.arc(4.4,-2.4,1.7,0,TAU);g.arc(10.3,-2.7,1.05,0,TAU)}g.fill();
   g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.arc(1.9,-4.6,.9,0,TAU);g.arc(9,-3.9,.6,0,TAU);g.fill()}}
 /* a thin leg in a curled boot; a thick glove with a cuff */
 function gxBomLeg(hx,hy,fx,fy,r,v,far){gxLimb(hx,hy,fx-.6,fy-4.4,12,12,-1,2.9,2.3,2.1,far?'#241e2c':'#3c3446',1.2);
@@ -13456,18 +13458,18 @@ GXH[3]=(b,u,R,a)=>{const c='#9dff7a';halo(0,0,R*1.1,c,a*.6);g.globalAlpha=a;gxLe
  g.fillStyle='#ffffff';star4(0,0,R*.34*(1-u)+1,PI/4);
  g.strokeStyle='#eaffd8';g.lineWidth=1.5*(1-u)+.4;g.globalAlpha=a*.7;g.beginPath();g.ellipse(0,0,R*(.14+.3*u),R*(.4+.75*u),0,0,TAU);g.stroke();
  g.globalAlpha=a;for(let i=0;i<(b.big?8:5);i++){const w=hsh(i,(b.x|0)+3),an=(i%2?1:-1)*(.35+1.5*w)+(i%3?0:PI),r=R*(.3+(1+.7*w)*u*1.2);g.fillStyle=i%2?c:'#5fd04a';g.beginPath();g.ellipse(Math.cos(an)*r,Math.sin(an)*r,R*.14*(1-u*.4),R*.055,an+u*5+i*1.7,0,TAU);g.fill()}};
-/* ===== the brute: an ogre. A mountain of shoulders under a shaggy pelt, a tiny head sunk between them (heavy brow, ember eyes, an underbite with two
-   tusks, one horn broken), arms to the knees with iron bracers and a torn chain, a belly hanging over a rope belt with a row of trophies, short bandy
+/* ===== the brute: an ogre. A mountain of shoulders under a shaggy pelt, a tiny head sunk between them (heavy brow, round brown eyes, a big nose, two
+   blunt teeth, one horn broken), arms to the knees with iron bracers and a torn chain, a belly hanging over a rope belt with an apple and a wooden spoon, short bandy
    legs with flat feet, and a tree trunk bound with iron for a club. At rest it props itself on the trunk and scratches its belly; it walks with the trunk
    on its shoulder and every step rocks the whole body; it heaves the trunk up behind its head with both arms, the back bent, and brings everything down.
    Three kinds by its own number (q.n): moss grey with two horns, ruddy with an iron cap, slate blue with a topknot and a painted band ===== */
-const GXBRU=[{s:['#c3c08e','#8f9162','#4d5338'],f:['#8a5c38','#4e3018','#b98a58'],p:'#6e3a2a',h:0},{s:['#e0aa80','#b4744e','#6c3e2c'],f:['#d9d3c2','#8c877a','#f6f2e6'],p:'#4a4e66',h:1},{s:['#a9bccb','#70899d','#3b4e62'],f:['#463c4c','#221c2a','#6c5f78'],p:'#7a2c30',h:2}];
+const GXBRU=[{s:['#dadc9c','#a9b46e','#6a7a4a'],f:['#9a6a40','#5e3c20','#c99a64'],p:'#8a4a34',h:0},{s:['#f0bc8e','#cc8a5c','#86523a'],f:['#e4dece','#9a9486','#fbf7ec'],p:'#5a6088',h:1},{s:['#bcd4e6','#86a6be','#506a84'],f:['#463c4c','#221c2a','#6c5f78'],p:'#7a2c30',h:2}];
 /* the trunk in the hand at 0,0, along +x, 44 long: a grip cut thin and wound with hide, bark, a branch stub that still has a leaf, two iron bands with
    rivets, spikes on the outer band, the pale rings of the cut at its end */
 function gxBruClub(){
  g.beginPath();g.arc(-7.4,0,3.7,0,TAU);gxFill('#4a2c14',1.2);
  g.beginPath();g.moveTo(22,-6.4);g.lineTo(25.4,-13.4);g.lineTo(28.6,-12);g.lineTo(28.4,-7);g.closePath();gxFill(gxWood(22,-13,29,-8),1.1);
- g.beginPath();for(const s of [-1,1]){g.moveTo(32.6,s*8);g.lineTo(34.2,s*13);g.lineTo(36,s*8)}gxFill('#dfe5ee',.9);
+ g.beginPath();for(const s of [-1,1]){g.moveTo(36.6,s*9.4);g.arc(34.3,s*9.4,2.3,0,TAU)}gxFill('#dfe5ee',.9);
  g.beginPath();g.moveTo(-7,-2.7);g.quadraticCurveTo(8,-3.5,18,-5.8);g.quadraticCurveTo(28,-8.9,40,-8.2);g.lineTo(44,-6.6);g.quadraticCurveTo(46.6,0,44,6.8);g.lineTo(40,8.4);g.quadraticCurveTo(28,8.2,18,5.4);g.quadraticCurveTo(8,3.3,-7,2.9);g.closePath();gxFill(gxWood(20,-9,23,9),1.3);
  gxLines([[20,-3.4,26,-4.6,31,-4.4],[21,1.6,27,2.6],[22.6,5,30,5.6],[38,-4.6,42,-4],[38.4,3.6,42.4,4.4],[9,-.4,13.4,-1]],'rgba(38,20,8,.6)',.9);
  gxLines([[20,-6,27,-7.6],[38,-7,42.6,-6]],'rgba(255,214,150,.4)',.9);
@@ -13483,15 +13485,15 @@ function gxBruHead(q,v,m,e){
  if(h!==1){g.beginPath();g.moveTo(2.4,-6.4);g.lineTo(2.6,-10.4);g.lineTo(4,-9.2);g.lineTo(4.8,-11);g.lineTo(6,-9.4);g.lineTo(7.2,-10.2);g.lineTo(7,-5.4);g.closePath();gxFill(gxBone(3,-12,8,-7),1.1)}
  /* skull and the heavy jaw */
  gxPoly([-7,-1,-6.2,-7.2,0,-8.8,6,-6.8,8.2,-2,9.6,3+m*.6,7.4,8.2+m*2.2,-1,8.8+m*1.5,-6.8,5],1);gxFill(radg(1,-5,1,15,li,sk,dk),1.3);
- /* the mouth and the two tusks of the lower jaw */
+ /* the mouth and its two blunt teeth */
  {const y=3.9,o=.7+m*3.8;g.beginPath();g.moveTo(.4,y);g.quadraticCurveTo(5,y+1,9.6,y-.7);g.quadraticCurveTo(8.8,y+o+.3,5,y+o+.8);g.quadraticCurveTo(1.4,y+o,.4,y);g.closePath();g.fillStyle='#3a1016';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
   if(m>.4){g.fillStyle='#c2505a';g.beginPath();g.ellipse(4.6,y+o-.3,2.6,1.1,0,0,TAU);g.fill()}
-  g.beginPath();g.moveTo(5.3,y+o+.2);g.quadraticCurveTo(6,y+o-3.4,7.9,y+o-6.4);g.quadraticCurveTo(8.6,y+o-3,8.3,y+o);g.closePath();g.moveTo(1.3,y+o+.1);g.quadraticCurveTo(1.8,y+o-2.6,3,y+o-4.8);g.quadraticCurveTo(3.8,y+o-2.4,3.6,y+o+.3);g.closePath();gxFill('#f6eed2',.8)}
+  g.beginPath();g.moveTo(5.5,y+o+.2);g.quadraticCurveTo(5.5,y+o-3.3,7,y+o-3.3);g.quadraticCurveTo(8.5,y+o-3.3,8.4,y+o);g.closePath();g.moveTo(1.5,y+o+.1);g.quadraticCurveTo(1.5,y+o-2.6,2.6,y+o-2.6);g.quadraticCurveTo(3.7,y+o-2.6,3.7,y+o+.3);g.closePath();gxFill('#fbf6e4',.8)}
  /* the eyes, deep under the brow */
- g.fillStyle='rgba(22,10,20,.5)';g.beginPath();g.ellipse(5.4,-1.8,4.4,2,0,0,TAU);g.fill();
- if(e===2)gxLines([[2.6,-3,4.8,-.8],[4.8,-3,2.6,-.8],[6.6,-3,8.4,-1],[8.4,-3,6.6,-1]],'#ffd9a0',1.1);
- else if(q.bk&&!e)gxLines([[2.6,-1.6,4.8,-1.4],[6.6,-1.7,8.4,-1.6]],OL,1.1);
- else gxEyes([3.7,-1.7,e?1.5:1.25,7.5,-1.9,e?1.2:1],e?'#ffd23c':'#ffb23c',.9);
+ g.fillStyle='rgba(60,30,30,.14)';g.beginPath();g.ellipse(5.4,-1.6,4.6,2.4,0,0,TAU);g.fill();
+ if(e===2)gxLines([[2.6,-2.6,4.8,-.4],[4.8,-2.6,2.6,-.4],[6.6,-2.6,8.4,-.6],[8.4,-2.6,6.6,-.6]],'#3a2620',1.1);
+ else if(q.bk&&!e)gxLines([[2.6,-1.2,4.8,-1],[6.6,-1.3,8.4,-1.2]],OL,1.1);
+ else gxSbEyes([3.5,-1.3,e?2.2:2,7.7,-1.5,e?1.9:1.7],'#a8702c',.6,.3);
  {const a=e===1?1.1:0;g.beginPath();g.moveTo(-.8,-4.6);g.quadraticCurveTo(4,-7.2,10.2,-4.6+a);g.lineTo(9.8,-2.4+a);g.quadraticCurveTo(5,-3.9+a*.5,-.4,-2.7);g.closePath();gxFill(dk,.8)}
  gxLines([[1.6,-8,2.6,-5],[3.4,-8.2,3.8,-6.4]],'rgba(255,226,200,.65)',.8);
  /* the flat nose */
@@ -13499,7 +13501,7 @@ function gxBruHead(q,v,m,e){
  /* the near ear, notched */
  g.beginPath();g.moveTo(-3.6,-3.6);g.quadraticCurveTo(-8.6,-6.4,-10.8,-3.6);g.lineTo(-8.6,-2.8);g.lineTo(-9.4,-1);g.quadraticCurveTo(-6.4,1.8,-3.4,1);g.closePath();gxFill(lg(-8,-6,-6,2,li,sk,dk),1.1);gxLines([[-4.6,-2.2,-7.6,-2.8]],'rgba(120,40,52,.55)',1.2);
  /* headgear: a whole horn; an iron cap with a stump of horn; a topknot and a painted band */
- if(h===0){g.beginPath();g.moveTo(-4.6,-6.2);g.quadraticCurveTo(-7,-13.6,-.6,-17.2);g.quadraticCurveTo(-2.6,-11.6,-.2,-7.8);g.closePath();gxFill(gxBone(-6,-14,0,-10),1.2);gxLines([[-4.4,-9,-1.4,-9.6],[-4,-11.6,-2,-12.6]],'rgba(110,90,60,.6)',.8)}
+ if(h===0){g.beginPath();g.moveTo(-4.8,-6.2);g.quadraticCurveTo(-7.4,-12.4,-3.6,-14.8);g.quadraticCurveTo(-.8,-16,-.9,-13);g.quadraticCurveTo(-1.4,-10.4,0,-7.8);g.closePath();gxFill(gxBone(-6,-14,0,-10),1.2);gxLines([[-4.4,-9,-1.4,-9.6],[-4,-11.6,-2,-12.6]],'rgba(110,90,60,.6)',.8)}
  else if(h===1){g.beginPath();g.moveTo(-2.6,-9);g.lineTo(-3,-13.4);g.lineTo(-1.2,-12.2);g.lineTo(.2,-13.8);g.lineTo(.8,-9.4);g.closePath();gxFill(gxBone(-3,-13,1,-10),1);
   g.beginPath();g.moveTo(-7.6,-2.4);g.quadraticCurveTo(-8,-10.6,0,-10.4);g.quadraticCurveTo(7.4,-9.8,8.8,-4.4);g.quadraticCurveTo(0,-7.6,-7.6,-2.4);g.closePath();gxFill(gxIron(-4,-11,3,-3),1.2);g.fillStyle='#c9d0dc';g.beginPath();for(const p of [[-5.4,-5.4],[-1,-7.2],[3.8,-7]]){g.moveTo(p[0]+.8,p[1]);g.arc(p[0],p[1],.8,0,TAU)}g.fill()}
  else{g.fillStyle='#d8483c';g.beginPath();g.moveTo(-6.6,-.4);g.lineTo(-.4,-2.6);g.lineTo(-.6,-.6);g.lineTo(-6.4,1.4);g.closePath();g.fill();
@@ -13507,7 +13509,7 @@ function gxBruHead(q,v,m,e){
 /* a leg: thick and bent, a flat foot with three nails and a wrapped ankle */
 function gxBruLeg(hx,hy,fx,fy,r,k,far){const c=far?k[2]:lg(hx-5,0,hx+6,0,k[0],k[1]);gxLimb(hx,hy,fx-1.6,fy-4,10.2,10.2,-1,6.5,5.5,4.6,c,1.3);
  g.save();g.translate(fx,fy);g.rotate(r);g.beginPath();g.moveTo(-6,.3);g.quadraticCurveTo(-6.8,-6.2,-1.6,-6.8);g.quadraticCurveTo(5.4,-6,9.8,-2.8);g.quadraticCurveTo(11.4,-.2,9.2,.4);g.closePath();gxFill(far?k[2]:k[1],1.2);
- g.fillStyle='#efe6cc';g.beginPath();for(const x of [5,7.4,9.6]){g.moveTo(x-1.3,-1.9);g.lineTo(x+1.8,.3);g.lineTo(x-1.3,.3)}g.fill();
+ g.fillStyle='#efe6cc';g.beginPath();for(const x of [5,7.4,9.6]){g.moveTo(x+1.3,.3);g.arc(x,.3,1.3,PI,TAU)}g.fill();
  if(!far)gxLines([[-5.6,-4.6,1,-5.6],[-6,-2.6,2.6,-3.6]],'#bfa37a',1.5);g.restore()}
 /* an iron bracer on the forearm from (ax,ay) to (bx,by), and the fist at its end */
 function gxBruFist(ax,ay,bx,by,k,far){g.beginPath();gxTap(lerp(ax,bx,.34),lerp(ay,by,.34),5.9,lerp(ax,bx,.78),lerp(ay,by,.78),5.1);gxFill(far?'#2c313c':gxIron(ax-4,ay-4,ax+5,ay+5),1.1);
@@ -13538,16 +13540,16 @@ GXF.brute=(o,q)=>{
  gxLines([[4,-24,10,-21.6,15.4,-23.6],[13.2,-8.6,14.6,-7.4]],k[2],1.2);gxLines([[2,-16,6,-12.6],[3.6,-18,7.6,-14.6],[5.6,-19.4,9,-16.6]],'rgba(255,226,200,.6)',.9);
  /* the strap of the pelt across the chest */
  g.beginPath();g.moveTo(-6,-36);g.lineTo(-2.6,-38);g.lineTo(17.4,-21.4);g.lineTo(15.6,-18.6);g.closePath();gxFill(gxHide(0,-36,10,-20),1);g.fillStyle='#d9a83a';g.beginPath();g.arc(9,-27.6,1.5,0,TAU);g.fill();
- /* the rope belt under the belly and what hangs on it: a skull, a dented helmet, a bone, a small shield */
+ /* the rope belt under the belly and what hangs on it: a wooden spoon, an apple, a dented pot, a small shield */
  g.lineCap='round';g.strokeStyle=OL;g.lineWidth=4.6;g.beginPath();g.moveTo(-18,-3);g.quadraticCurveTo(0,5.6,18.6,-1.6);g.stroke();g.strokeStyle='#c9a66a';g.lineWidth=2.5;g.stroke();
  gxLines([[-14,-1.6,-12.6,.8],[-9,.2,-7.6,2.2],[-3.6,1.4,-2.4,3.2],[2,1.8,3.2,3.4],[7.6,1.4,8.8,2.8],[13,.2,14,1.4]],'rgba(90,60,24,.8)',.9);
  g.restore();
- /* the loincloth in front, then the trophies swinging over it */
+ /* the loincloth in front, then what hangs from the belt swinging over it */
  {const a=at(-6,3.4),b=at(13,2);g.beginPath();gxRag(a[0],a[1],b[0],b[1],9.5,4,sway,q.n+7);gxFill(lg(0,a[1],0,a[1]+11,v.f[0],v.f[1]),1.2);gxLines([[lerp(a[0],b[0],.3)+sway*.3,a[1]+3,lerp(a[0],b[0],.34)+sway*.6,a[1]+7],[lerp(a[0],b[0],.66)+sway*.3,a[1]+2.6,lerp(a[0],b[0],.7)+sway*.6,a[1]+6]],'rgba(255,236,200,.4)',.9)}
  {const p=at(-9.6,2.6),c=at(-1.4,4.4),d=at(6.4,4.2),f=at(13.4,2.2),w=sway*.5;
   g.strokeStyle=OL;g.lineWidth=.9;g.beginPath();g.moveTo(p[0],p[1]);g.lineTo(p[0]+w,p[1]+4);g.moveTo(c[0],c[1]);g.lineTo(c[0]+w,c[1]+3);g.moveTo(d[0],d[1]);g.lineTo(d[0]+w,d[1]+3);g.moveTo(f[0],f[1]);g.lineTo(f[0]+w,f[1]+3);g.stroke();
-  g.save();g.translate(p[0]+w,p[1]+5.4);g.rotate(.9-w*.1);g.beginPath();gxTap(-3.4,0,1.3,3.4,0,1.3);g.moveTo(5,-1);g.arc(4,-1,1.3,0,TAU);g.moveTo(5,1);g.arc(4,1,1.3,0,TAU);g.moveTo(-3,-1);g.arc(-4,-1,1.3,0,TAU);g.moveTo(-3,1);g.arc(-4,1,1.3,0,TAU);gxFill('#efe6cc',.8);g.restore();
-  g.beginPath();g.arc(c[0]+w,c[1]+5.6,3.1,PI*.86,PI*2.14);g.lineTo(c[0]+w+1.8,c[1]+8.8);g.lineTo(c[0]+w-1.6,c[1]+8.8);g.closePath();gxFill('#efe6cc',.9);g.fillStyle='#1a0c08';g.beginPath();g.arc(c[0]+w-.7,c[1]+5.8,.8,0,TAU);g.arc(c[0]+w+1.6,c[1]+5.8,.8,0,TAU);g.fill();
+  g.save();g.translate(p[0]+w,p[1]+5.4);g.rotate(.9-w*.1);g.beginPath();gxTap(-4.4,0,1,2.4,0,1);g.moveTo(6.6,0);g.ellipse(4,0,2.6,2.2,0,0,TAU);gxFill('#d2a468',.8);g.restore();
+  g.beginPath();g.arc(c[0]+w,c[1]+6.2,3.1,0,TAU);gxFill('#e4573e',.9);g.fillStyle='#ffd0b0';g.beginPath();g.arc(c[0]+w-1,c[1]+5,.9,0,TAU);g.fill();g.fillStyle='#7fb84a';g.beginPath();g.ellipse(c[0]+w+1.6,c[1]+2.8,1.7,.8,-.5,0,TAU);g.fill();
   g.beginPath();g.moveTo(d[0]+w-3.4,d[1]+7);g.quadraticCurveTo(d[0]+w-3.6,d[1]+2.4,d[0]+w,d[1]+2.4);g.quadraticCurveTo(d[0]+w+3.6,d[1]+2.4,d[0]+w+3.6,d[1]+7);g.closePath();gxFill(gxIron(d[0]-2,d[1]+2,d[0]+3,d[1]+7),.9);gxLines([[d[0]+w-.4,d[1]+3.6,d[0]+w+1.4,d[1]+5.4]],'rgba(20,16,26,.7)',.9);
   g.beginPath();g.arc(f[0]+w,f[1]+5.6,2.9,0,TAU);gxFill(v.p,.9);g.fillStyle='#ffe9a0';g.beginPath();g.arc(f[0]+w,f[1]+5.6,1,0,TAU);g.fill()}
  /* the small head, low between the shoulders */
@@ -13599,14 +13601,14 @@ GXH.fists=(b,u,R,a)=>{const n=b.big?10:8,k=b.x|0,star=(r,q,f)=>{g.fillStyle=f;g.
  g.fillStyle='#fff0c8';for(let i=0;i<(b.big?6:4);i++){const w=hsh(i,k+2),an=i*TAU/(b.big?6:4)+w*1.2,r=R*(.9+(.5+.5*w)*u*1.2);star4(Math.cos(an)*r,Math.sin(an)*r,R*(.13+.1*w)*(1-u*.5),an+u*3)}
  g.fillStyle='#c8ae8a';g.globalAlpha=a*.55;g.beginPath();for(let i=0;i<9;i++){const an=i*TAU/9+hsh(i,k)*.5,r=R*(.55+.95*u),q=R*(.07+.07*hsh(i,k+5))*(1-u*.4);g.moveTo(Math.cos(an)*r+q,Math.sin(an)*r*.8);g.arc(Math.cos(an)*r,Math.sin(an)*r*.8,q,0,TAU)}g.fill();
  g.strokeStyle='#ffe6b0';g.lineWidth=1.6*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.45+.85*u),R*(.36+.65*u),0,0,TAU);g.stroke()};
-/* ===== the harpy: a storm bird with a face. A feathered body with a ragged leather breast band and a tooth on a thong, a sharp pale face with a hooked
-   beak nose, a stripe of paint across its burning eye and a crest of long feathers, two wings with a bone and three rows of feathers (long flight feathers,
+/* ===== the harpy: a storm bird with a face. A feathered body with a patched leather breast band and a brass bell on a thong, a pale face with a round
+   beak nose, a stripe of paint across its big round eye and a crest of long feathers, two wings with a bone and three rows of feathers (long flight feathers,
    coverts, down) that spread and fold, feathered thighs over great yellow talons, a tail like a fan. Its middle is at 0,0.
    Hover: big beats of both wings (o.a), the wings bend on the way up, the body bobs, the legs hang. Wind-up: it rises and leans back, wings high and
    trembling, talons drawn up, crest on end, and screams. Swoop (o.s==='swoop'): it tilts along its dive, wings folded back to a blade, talons thrown
    forward and open. Dazed: it tumbles head down, wings limp.
-   Three kinds by its own number (q.n): storm violet with a rose crest, sea teal with an amber crest, ash grey with a blood-red crest; each with its own face paint ===== */
-const GXHAR=[['#b99aee','#6f4cb0','#3a2868','#e8508a'],['#a6e6d6','#2f8c96','#1c4658','#ffb03a'],['#ded2ce','#84727a','#3c3038','#e0363e']];
+   Three kinds by its own number (q.n): storm violet with a rose crest, sea teal with an amber crest, dove grey with a poppy-red crest; each with its own face paint ===== */
+const GXHAR=[['#b99aee','#6f4cb0','#3a2868','#e8508a'],['#a6e6d6','#2f8c96','#1c4658','#ffb03a'],['#eadfd8','#9c8a90','#54464e','#f0564e']];
 /* one feather added to the path: from its root (bx,by) along the angle an, len long, w wide */
 function gxHarFea(bx,by,an,len,w){const c=Math.cos(an),s=Math.sin(an),h=w/2;g.moveTo(bx+s*h,by-c*h);g.quadraticCurveTo(bx+c*len*.62+s*w*.95,by+s*len*.62-c*w*.95,bx+c*len,by+s*len);g.quadraticCurveTo(bx+c*len*.72-s*w*.8,by+s*len*.72+c*w*.8,bx-s*h,by+c*h);g.closePath()}
 /* a wing from its shoulder: A the way it points, f how far it is folded (0 spread, 1 shut), k its colours, far: the wing behind the body.
@@ -13626,7 +13628,7 @@ function gxHarLeg(hx,hy,fx,fy,cu,k,far){
  const a=gxIK(hx,hy,fx,fy,6,8,1),d=Math.atan2(a[3]-a[1],a[2]-a[0]),Y=far?'#b98a22':'#ffd23e',T=[],Cl=[];
  for(const [w,l] of [[-.95,5],[-.3,5.8],[.35,5.2],[2.5,4]]){const b=d+w*(1-.35*cu)+(w>2?.3*cu:0),mx=a[2]+Math.cos(b)*l*.6,my=a[3]+Math.sin(b)*l*.6,c=b+(w>2?-1:1)*(.5+1.1*cu),ex=mx+Math.cos(c)*l*.5,ey=my+Math.sin(c)*l*.5;T.push([a[2],a[3],mx,my,ex,ey]);Cl.push(ex,ey,c+(w>2?-.5:.5))}
  T.push([a[0],a[1],a[2],a[3]]);gxLines(T,OL,3.6);gxLines(T,Y,1.9);
- g.beginPath();for(let i=0;i<Cl.length;i+=3){const c=Math.cos(Cl[i+2]),s=Math.sin(Cl[i+2]);g.moveTo(Cl[i]+s*1.1,Cl[i+1]-c*1.1);g.lineTo(Cl[i]+c*3.2,Cl[i+1]+s*3.2);g.lineTo(Cl[i]-s*1.1,Cl[i+1]+c*1.1);g.closePath()}gxFill(far?'#2a1c22':'#3a2630',.8);
+ g.beginPath();for(let i=0;i<Cl.length;i+=3){const c=Math.cos(Cl[i+2]),s=Math.sin(Cl[i+2]);g.moveTo(Cl[i]+s*1.1,Cl[i+1]-c*1.1);g.quadraticCurveTo(Cl[i]+c*2.6,Cl[i+1]+s*2.6,Cl[i]-s*1.1,Cl[i+1]+c*1.1);g.closePath()}gxFill(far?'#4a3840':'#6a5258',.8);   /* short round talons */
  g.beginPath();gxTap(hx,hy,4.2,a[0],a[1],2.7);gxHarFea(a[0]-.6,a[1]-1,d+.5,4.6,3.2);gxHarFea(a[0]+.6,a[1]-1.6,d-.3,4.2,3);gxFill(far?k[2]:k[1],1.1)}
 /* the head, its middle at 0,0: m the mouth, cr how far the crest stands up, ex 2: dazed, d: which kind, bw: how the crest is blown back */
 function gxHarHead(q,k,d,m,cr,ex,bw){
@@ -13635,18 +13637,18 @@ function gxHarHead(q,k,d,m,cr,ex,bw){
  /* the feathered hood, the face, the mouth under the beak */
  gxPoly([-6.4,-1,-5,-6.6,0,-7.8,4,-6.2,2,-2,-1,4.6,-5.6,5],1);gxFill(lg(-4,-7,-4,5,k[1],k[2]),1.2);
  gxPoly([-3.2,-2.6,-1,-6.2,3.4,-6.4,6,-3.4,6.4,.6,4.6,3.4+m*1.4,1.6,6.2+m*3,-2,3.4],1);gxFill(lg(2,-6,-1,5,'#fff1e4','#e6c4b4'),1.1);
- g.beginPath();g.moveTo(1.6,2);g.lineTo(6.4,1.4);g.quadraticCurveTo(5.8,3+m*3.6,3.4,3.4+m*4.6);g.quadraticCurveTo(1.6,3+m*2.4,1.6,2);g.closePath();g.fillStyle='#4a1024';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
- if(m>.4){g.fillStyle='#e0607a';g.beginPath();g.ellipse(3.8,2.6+m*3,1.6,.9+m*.6,.2,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.moveTo(2.4,2.1);g.lineTo(2.9,3.6);g.lineTo(3.5,2);g.moveTo(4.6,1.8);g.lineTo(5.1,3.2);g.lineTo(5.7,1.6);g.fill()}
+ g.beginPath();g.moveTo(1.6,2);g.lineTo(6.4,1.4);g.quadraticCurveTo(5.8,3+m*3.6,3.4,3.4+m*4.6);g.quadraticCurveTo(1.6,3+m*2.4,1.6,2);g.closePath();g.fillStyle='#7a2c40';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ if(m>.4){g.fillStyle='#e0607a';g.beginPath();g.ellipse(3.8,2.6+m*3,1.6,.9+m*.6,.2,0,TAU);g.fill()}
  /* the paint over the eye, the eye, the brow */
  gxLines([[-2.4,-3.9,1.6,-2.9,5.2,-2.3]],hexA(k[3],.9),2.5);
  if(d===0)gxLines([[.4,.4,-.4,2.6],[2,.8,1.6,2.4]],hexA(k[3],.9),.9);else if(d===1){g.fillStyle=k[3];g.beginPath();for(const [x,y] of [[-.4,.6],[1.2,1],[2.8,.8]]){g.moveTo(x+.6,y);g.arc(x,y,.6,0,TAU)}g.fill()}else gxLines([[-.8,0,.4,1.4,1.6,0],[-.8,1.8,.4,3.2,1.6,1.8]],hexA(k[3],.9),.8);
  if(ex===2)gxLines([[.8,-4.2,3.4,-1.6],[3.4,-4.2,.8,-1.6]],OL,1.2);
  else if(q.bk&&m<.3)gxLines([[.2,-2.6,2.2,-2.2,4.2,-3]],OL,1.1);
- else{halo(2.3,-3,4,'#ffe14a',.5);g.beginPath();g.moveTo(-.2,-2.3);g.quadraticCurveTo(2,-5.4,4.6,-3.2);g.quadraticCurveTo(2.4,-1.2,-.2,-2.3);g.closePath();g.fillStyle='#ffe95a';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
-  g.fillStyle='#1a0c08';g.beginPath();g.arc(2.7,-3+q.lk*.5,.85,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(1.7,-3.5,.42,0,TAU);g.fill()}
- gxLines([[-1,-4.6,2,-5.2,5,-3.5]],OL,1.2);
- /* the beak nose, hooked */
- g.beginPath();g.moveTo(4.4,-2.6);g.quadraticCurveTo(9,-2.6,10.6,.4);g.quadraticCurveTo(10.8,2.6,9.4,3.6);g.quadraticCurveTo(9.2,1.4,7,1);g.lineTo(4.8,1.2);g.closePath();gxFill(lg(6,-2.6,7,2,'#fff0b0','#f0b030','#b87414'),1);
+ else{g.beginPath();g.arc(2.2,-3,2.3,0,TAU);gxFill('#ffffff',.8);g.fillStyle='#f0a820';g.beginPath();g.arc(2.7,-2.9+q.lk*.5,1.5,0,TAU);g.fill();
+  g.fillStyle='#1a0c08';g.beginPath();g.arc(2.9,-2.9+q.lk*.5,.85,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(2,-3.6,.55,0,TAU);g.fill()}
+ gxLines([[-.8,-5.6+m*.8,2,-6.3+m*1,5,-5.4+m*1.6]],OL,1.1);
+ /* the beak nose, round at its tip */
+ g.beginPath();g.moveTo(4.4,-2.6);g.quadraticCurveTo(9,-2.6,10.4,.2);g.quadraticCurveTo(10.8,2.4,9,2.6);g.quadraticCurveTo(8.6,1.2,7,1);g.lineTo(4.8,1.2);g.closePath();gxFill(lg(6,-2.6,7,2,'#fff0b0','#f0b030','#b87414'),1);
  gxLines([[6.2,-.7,6.9,-.5]],'rgba(60,30,10,.8)',.8)}
 GXF.harpy=(o,q)=>{
  const d=q.n%3,k=GXHAR[d],t=q.t,a=q.a,G9=(n,x,r)=>gxS(o,n,x,r),sw=o.s==='swoop',e=ease(q.wu),s=Math.sin(a),c=Math.cos(a);
@@ -13665,23 +13667,23 @@ GXF.harpy=(o,q)=>{
  gxFill(lg(-7,0,8,0,k[2],k[1],k[1]),1.3);
  gxPoly([3.6,-7.6,7,-3.6,7.2,2.6,4.4,8.8,.6,6.6,.4,-2],1);g.fillStyle=hexA(k[0],.85);g.fill();
  gxLines([[1.6,3.6,2.8,5,4,3.6],[4,5.6,5,6.8,6,5.4],[2,7.4,3,8.6,4,7.4],[-5,3,-4,4.4,-3,3],[-3,6.6,-2,8,-1,6.6],[-5.6,7.6,-4.6,9,-3.6,7.6],[-1.6,10.2,-.6,11.4,.4,10.2],[4.6,1.4,5.6,2.6,6.6,1.2]],hexA(k[2],.6),.8);
- /* the breast band: torn leather, stitched, a tooth on a thong */
+ /* the breast band: patched leather, a little brass bell on a thong */
  g.beginPath();g.moveTo(-6.8,-6.4);g.lineTo(7.6,-3.6);g.lineTo(7.8,-.4);g.lineTo(5.6,.4);g.lineTo(4.4,-1);g.lineTo(2.4,.6);g.lineTo(.4,-1.4);g.lineTo(-2,-.4);g.lineTo(-3.6,-2.6);g.lineTo(-7.4,-2.6);g.closePath();gxFill(gxHide(0,-6,0,1),1);
  gxLines([[-4.6,-5,-4.4,-3.6],[-1.6,-4.5,-1.4,-3],[1.6,-4,1.8,-2.4],[4.6,-3.4,4.8,-1.8]],'rgba(255,226,180,.7)',.8);
- gxLines([[5.4,-8.6,6.4,-5.6,5.4,-4.4]],'#2e1a0e',.8);g.beginPath();g.moveTo(4.4,-4.6);g.lineTo(6.4,-4.4);g.lineTo(5.6,-.6);g.closePath();gxFill('#f6eed8',.8);
+ gxLines([[5.4,-8.6,6.4,-5.6,5.4,-4.4]],'#2e1a0e',.8);g.beginPath();g.arc(5.4,-2.8,1.9,0,TAU);gxFill('#ffd23e',.8);g.fillStyle='#7a4a10';g.beginPath();g.arc(5.4,-2.1,.6,0,TAU);g.fill();
  gxHarLeg(-1.2,8.8,nx,ny,cU,k,0);
  g.save();g.translate(5,-13);g.rotate(hR);gxHarHead(q,k,d,M,cR,ex,bW);g.restore();
  gxHarWing(-3,-4.6,aN,fO,k,0,t);
  g.restore()};
 GXD.harpy={k:'spin',lie:[15,15],c:['#f3e4d6','#4a4252','#ffd23e']};
-/* ===== the knight: a tower of plate, once splendid. A pointed visor with one glowing slit, a torn plume, huge layered shoulder plates, a barrel
+/* ===== the knight: a tower of plate, once splendid. A pointed visor, in its slit two round lights that blink, a torn plume, huge layered shoulder plates, a barrel
    breastplate under a tabard with a small rayed sun, plated legs with pointed iron shoes, a long shield with a boss and dents, a broad notched sword.
    It walks stiff and upright and rocks from side to side. Guard up: the shield stands in front of everything with a blue rim and the sword rests back
    over the shoulder. Guard broken: the shield hangs low at its side, split in two with a corner gone, no light, and the knight stoops with the sword
    held out. It heaves the sword high behind its head (or low behind it for a rising blow) and comes down with its whole weight.
    Three kinds by its own number (q.n): bright steel, crimson, a torn plume; blued iron, violet, a saw crest; old bronze, green, a stiff brush ===== */
 const GXKNI=[{p:['#f2f5fa','#a7b1c3','#566074'],t:['#d8283e','#86122a'],gl:'#ffd060',pl:['#f0465a','#a3162e'],e:'#ffb040',h:0},
- {p:['#9aa6c6','#525c7a','#272c40'],t:['#7a48c8','#3e1e78'],gl:'#e9d690',pl:['#7a48c8','#3e1e78'],e:'#ff5040',h:1},
+ {p:['#aebadc','#6c7698','#3c425c'],t:['#8a58d8','#4a2888'],gl:'#e9d690',pl:['#8a58d8','#4a2888'],e:'#8fe0ff',h:1},
  {p:['#ecd6a4','#b08e56','#5c4828'],t:['#35a078','#17583e'],gl:'#f6f1dc',pl:['#f6f1dc','#b9ad8c'],e:'#70f0c0',h:2}];
 GXKNI.forEach(v=>{v.d=mix(v.p[1],v.p[2],.62);v.t2=[mix(v.t[0],'#3a3440',.5),mix(v.t[1],'#241e2a',.5)]});
 const GXKNIJ=[1,-21,-1.6,-12,1.6,-7,-1,-1,2,5,-.6,11,.6,21];   /* the line along which the shield splits */
@@ -13722,8 +13724,9 @@ function gxKniHelm(q,v,e,sw){
  gxLines([[-7.2,-5.4,-3.2,-8.4,3.4,-8.4]],'rgba(255,255,255,.6)',1.1);gxLines([[-7.6,2.4,-2.4,4.4,1,7]],'rgba(16,12,26,.4)',.8);
  /* the visor: its point, the slit, breathing holes, the rivet it turns on */
  g.beginPath();g.moveTo(-1.6,-4.9);g.lineTo(6.4,-5);g.quadraticCurveTo(10,-3,13.4,1.3);g.quadraticCurveTo(9,3.8,5.4,6.3);g.lineTo(-.4,7);g.quadraticCurveTo(-3,1,-1.6,-4.9);g.closePath();gxFill(lg(2,-5,7,7,p[0],p[1],p[2]),1.2);
- g.beginPath();g.moveTo(1,-3.1);g.lineTo(9,-2.3);g.lineTo(10.6,-.5);g.lineTo(1,-.9);g.closePath();g.fillStyle='#120a16';g.fill();
- if(!(q.bk&&e<=1)){const x=5.6+clamp(q.lk*2+Math.sin(t*.9+q.n)*1.2,-2.2,2.6),k=Math.min(1.4,e);halo(x,-1.7,6+3*k,v.e,.75*Math.min(1,k)*(.86+.14*Math.sin(t*9)));g.fillStyle=v.e;g.beginPath();g.ellipse(x,-1.75,2.3*Math.min(1.15,.5+k*.5),.85,.08,0,TAU);g.fill();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.ellipse(x+.3,-1.8,1*Math.min(1,k),.4,.08,0,TAU);g.fill()}
+ g.beginPath();g.moveTo(.8,-3.7);g.lineTo(9,-2.9);g.lineTo(11,-.3);g.lineTo(.8,-.1);g.closePath();g.fillStyle='#2c2238';g.fill();
+ if(q.bk&&e<=1)gxLines([[2.6,-1.9,4.6,-1.9],[6.6,-1.7,8.4,-1.7]],v.e,.8);
+ else{const x=clamp(q.lk*.8+Math.sin(t*.9+q.n)*.5,-.8,.9),k=Math.min(1.4,e),z=Math.min(1.15,.7+k*.3);gxEyes([3.6+x,-1.95,1.45*z,7.6+x,-1.75,1.25*z],v.e,.5*Math.min(1,k))}
  g.fillStyle='rgba(16,12,26,.75)';g.beginPath();for(const [x,y] of [[5.2,2],[7.6,2.3],[10,2],[6.4,4.1],[8.6,3.9]]){g.moveTo(x+.6,y);g.arc(x,y,.6,0,TAU)}g.fill();
  gxLines([[2,-4.2,6.4,-4.2,9.4,-2.6]],'rgba(255,255,255,.55)',.8);
  g.beginPath();g.arc(-2.4,.4,1.7,0,TAU);gxFill(gxGold(-4,-1,-1,2),.9)}
@@ -13842,14 +13845,14 @@ GXH[5]=(b,u,R,a)=>{const c='#ff3b5c';halo(0,0,R*1.2,c,a*.7);g.globalAlpha=a;gxLe
  g.globalAlpha=a;g.fillStyle='#ffffff';star4(0,0,R*.22*(1-u)+1,0);
  g.strokeStyle='#ffd0d8';g.lineWidth=1.3*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.arc(0,0,R*(.3+.7*u),0,TAU);g.stroke();
  g.globalAlpha=a;for(let i=0;i<(b.big?9:5);i++){const w=hsh(i,(b.x|0)+5),an=(i%2?1:-1)*(.3+1.3*w)+(i%3?0:PI),r=R*(.3+(1+.7*w)*u*1.2);gxRapPetal(Math.cos(an)*r,Math.sin(an)*r+u*u*R*.25,R*.13*(1-u*.3),an+u*5+i*1.7,i%2?c:'#ff8aa0')}};
-/* ===== the rogue: a cutpurse. Low and wide: it crouches on bent legs with its body far forward, a hood and a mask with only two bright eyes showing,
+/* ===== the rogue: a cutpurse. Low and wide: it crouches on bent legs with its body far forward, a hood and a mask with a strip of face and two big round eyes showing,
    a short cape in two tails, a belt of small knives, a curved blade held backhand and a gold coin on a string that it twirls while it waits.
    It runs bent almost flat with both arms and the cape streaming behind. Wind-up (short): it coils back with one hand on the ground, the blade across its
-   chest, the eyes narrow to slits; the blow is a long lunge that slashes across. With loot it runs upright, looks back over its shoulder and laughs.
+   chest, the eyes narrow slyly; the blow is a long lunge that slashes across. With loot it runs upright, looks back over its shoulder and laughs.
    Three kinds by its own number (q.n): violet with a pointed hood, wine red with two small ear tips, night blue with a knotted headscarf ===== */
-const GXROG=[{h:['#8e62cc','#5a3896','#2e1a58'],b:['#46326a','#261840'],c:['#c04a9c','#6c2064'],e:'#ffe65a',k:0},
+const GXROG=[{h:['#a078dc','#6c48aa','#3c2470'],b:['#564080','#342452'],c:['#c04a9c','#6c2064'],e:'#ffe65a',k:0},
  {h:['#c4506a','#872a42','#4c1224'],b:['#4a2c3a','#281420'],c:['#e09a3e','#8a5018'],e:'#a4ffb4',k:1},
- {h:['#5c80b8','#34507e','#1a2a4e'],b:['#323a56','#181e32'],c:['#8a6ad0','#46307e'],e:'#c4ecff',k:2}];
+ {h:['#6c94cc','#426294','#243a66'],b:['#3e486a','#222a44'],c:['#8a6ad0','#46307e'],e:'#c4ecff',k:2}];
 /* the curved blade in the hand at 0,0, along +x */
 function gxRogBlade(){
  g.beginPath();g.moveTo(3,-2);g.quadraticCurveTo(11,-4.6,19.6,2.4);g.quadraticCurveTo(11.4,1,3,2.2);g.closePath();gxFill(gxSteel(8,-4,10,3),1.1);
@@ -13866,18 +13869,18 @@ function gxRogHead(q,v,ex,sw){
  gxFill(lg(3,-11,-7,8,h0,h1,h2),1.2);
  if(k===2){g.beginPath();g.arc(-7.4,-1.6,1.9,0,TAU);gxFill(h1,.9);gxLines([[-6.6,-7.6,0,-9.2,6.4,-6.6],[-7.6,-4.4,-1,-6.4,7.6,-4.2]],h2,.8)}
  else gxLines([[-6.2,-6,-7,1],[-3,-9.2,-4.4,-5.4]],h2,.8);
- /* the mask over nose and mouth, the dark slot above it */
+ /* the mask over nose and mouth, the strip of face above it */
  gxPoly([-1.6,.6,4,1.8,9,.4,10.8,3,8.6,5.4,5.4,8.6,0,9,-3.4,6],0);gxFill(lg(8,1,-1,9,mix(h0,'#ffffff',.25),h1),1);gxLines([[1,3.6,5,4,8.6,2.8],[1.6,6.2,5,6.4]],h2,.7);
- g.beginPath();g.moveTo(-1.6,-3.6);g.quadraticCurveTo(4,-6,9.2,-3.6);g.lineTo(9.4,.4);g.quadraticCurveTo(4,2.2,-1.6,.6);g.closePath();g.fillStyle='#140c1c';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
- /* the eyes: all one sees of its face */
- const c=v.e;
- if(ex===2)gxLines([[1.4,-3,4,-.4],[4,-3,1.4,-.4],[6,-2.9,8,-.9],[8,-2.9,6,-.9]],c,1.1);
- else if(ex===3)gxLines([[.8,-.8,2.8,-2.8,4.8,-.8],[5.8,-1,7.2,-2.6,8.6,-1]],c,1.3);
- else if(q.bk&&!ex)gxLines([[.8,-1.4,4.8,-1.6],[5.8,-1.6,8.6,-1.8]],c,1);
- else{const n=ex?.38:1;halo(3,-1.6,5,c,.45);halo(7.2,-1.7,4,c,.4);g.fillStyle=c;g.beginPath();
-  for(const [x,y,w] of [[2.9,-1.5,2.3],[7.2,-1.7,1.5]]){g.moveTo(x-w,y+.9);g.quadraticCurveTo(x,y-2.6*n,x+w,y-1);g.quadraticCurveTo(x,y+1.5*n,x-w,y+.9)}g.fill();
-  g.fillStyle='#140c1c';g.beginPath();g.ellipse(3.4,-1.5+q.lk*.5,.55,1.2*n,0,0,TAU);g.ellipse(7.5,-1.7+q.lk*.5,.45,1*n,0,0,TAU);g.fill()}
- gxLines([[.2,-4.4+(ex===1?.9:0),4.8,-3.2+(ex===1?.5:0)],[5.6,-3.4+(ex===1?.5:0),8.8,-4+(ex===1?.8:0)]],h2,1.2)}
+ g.beginPath();g.moveTo(-1.6,-3.6);g.quadraticCurveTo(4,-6,9.2,-3.6);g.lineTo(9.4,.4);g.quadraticCurveTo(4,2.2,-1.6,.6);g.closePath();g.fillStyle='#f4cfa8';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ /* the eyes: round and white with a coloured iris; sly half-moons when it winds up, arcs when it laughs */
+ const c=mix(v.e,'#3a2a10',.35);
+ if(ex===2)gxLines([[1.4,-3,4,-.4],[4,-3,1.4,-.4],[6,-2.9,8,-.9],[8,-2.9,6,-.9]],OL,1.1);
+ else if(ex===3)gxLines([[.8,-.8,2.8,-2.8,4.8,-.8],[5.8,-1,7.2,-2.6,8.6,-1]],OL,1.3);
+ else if(q.bk&&!ex)gxLines([[.8,-1.4,4.8,-1.6],[5.8,-1.6,8.6,-1.8]],OL,1);
+ else{const n=ex?.62:1;g.beginPath();g.ellipse(2.9,-1.5,2.3,2.3*n,0,0,TAU);g.moveTo(8.9,-1.6);g.ellipse(7.3,-1.6,1.6,1.9*n,0,0,TAU);gxFill('#ffffff',.7);
+  g.fillStyle=c;g.beginPath();g.ellipse(3.4,-1.4+q.lk*.5,1.4,1.4*n,0,0,TAU);g.ellipse(7.6,-1.5+q.lk*.5,1.05,1.15*n,0,0,TAU);g.fill();
+  g.fillStyle='#140c1c';g.beginPath();g.arc(3.6,-1.4+q.lk*.5,.75,0,TAU);g.arc(7.8,-1.5+q.lk*.5,.55,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(2.8,-2.1,.5,0,TAU);g.arc(7.2,-2.1,.38,0,TAU);g.fill()}
+ gxLines([[.2,-4.6+(ex===1?1.1:0),4.8,-4.2+(ex===1?1.3:0)],[5.6,-4.2+(ex===1?1.3:0),8.8,-4.4+(ex===1?1:0)]],h2,1.1)}
 /* a leg in tight hose and a soft boot with a pointed toe, bound at the ankle */
 function gxRogLeg(hx,hy,fx,fy,r,v,far){const a=gxLimb(hx,hy,fx-1,fy-3.2,9.8,9.6,-1,3,2.4,1.9,far?v.b[1]:lg(hx-3,0,hx+4,0,v.b[0],v.b[1]),1.2),c=far?v.h[2]:v.h[1];
  g.beginPath();gxTap(lerp(a[0],a[2],.45),lerp(a[1],a[3],.45),2.4,a[2],a[3],2.1);gxFill(c,1.1);
@@ -13971,16 +13974,14 @@ function gxShaMask(q,v,gl,slip){
  gxLines(k===1?[[-6.6,1.4,-3,1],[-6.4,3.4,-3.4,3],[-1,-9.6,3,-9.6],[-.4,7.4,1.6,8.6,3.6,7.2]]:[[-5.6,.6,-3.6,3.4],[-3.8,-.2,-1.8,2.6],[-.6,8.4,1.4,10,3.2,8.2],[6.8,1,7.4,3]],v.p,1.3);
  g.fillStyle=v.p;g.beginPath();for(const [x,y] of [[-3.6,-8.2],[-.6,-9.2],[2.6,-9],[5.4,-8.2]]){g.moveTo(x+.7,y);g.arc(x,y,.7,0,TAU)}g.fill();
  gxLines([[-6.4,-6.4,-4.4,-4.4,-5,-2.6]],'rgba(20,10,4,.55)',.8);gxLines([[-5.4,-7.6,-1,-10,4.6,-9.4]],'rgba(255,255,255,.35)',.9);
- /* eyes and mouth: dark holes, the coal's light in them */
- const eye=()=>{g.beginPath();if(k===1){g.moveTo(1.2,-1.6);g.arc(-1.6,-1.6,2.8,0,TAU);g.moveTo(7.6,-1.8);g.arc(5.7,-1.8,1.9,0,TAU)}
-   else if(k===2){g.moveTo(-5,-3);g.lineTo(.4,-1.2);g.lineTo(-4.2,-.6);g.closePath();g.moveTo(3.8,-1.4);g.lineTo(8,-3.4);g.lineTo(7.4,-1);g.closePath()}
-   else{g.moveTo(-4.6,-3.6);g.quadraticCurveTo(-.6,-3.4,.8,-.6);g.quadraticCurveTo(-2.8,.6,-4.6,-3.6);g.moveTo(3.8,-1);g.quadraticCurveTo(5,-3.6,7.6,-3.8);g.quadraticCurveTo(7.4,-.6,3.8,-1)}
-   g.moveTo(-3.4,4.6);for(const [x,y] of [[-1.6,5.8],[-.4,4.6],[1,6.2],[2.4,4.8],[4,6],[5.2,4.4],[6.8,4.2],[5.8,7],[4.2,8.2],[2.6,7],[1.2,8.6],[-.4,7.2],[-1.8,8]])g.lineTo(x,y);g.closePath()};
- eye();g.fillStyle='#200c06';g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
+ /* a wide carved grin with the coal's light in it; round painted eyes, each kind its own pair */
+ const eye=()=>{g.beginPath();g.moveTo(-3.6,4.4);g.quadraticCurveTo(1.6,6.2,7,4);g.quadraticCurveTo(6.4,8.8,2,9);g.quadraticCurveTo(-2.6,8.8,-3.6,4.4);g.closePath()};
+ eye();g.fillStyle='#4a2012';g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
  if(gl>.05){const a0=g.globalAlpha;halo(-1.8,-1.8,4.2+gl*2.4,'#ff9a3a',.6*gl);halo(5.6,-2,3.2+gl*2,'#ff9a3a',.5*gl);halo(2,6.2,4+gl*2.4,'#ff9a3a',.45*gl);g.globalAlpha=a0*Math.min(1,gl);eye();g.fillStyle=gl>.95?'#fff0b0':'#ffb44a';g.fill();g.globalAlpha=a0}
- if(k===2){g.beginPath();g.moveTo(-2.4,7.6);g.lineTo(-1.4,3.4);g.lineTo(-.2,7.2);g.closePath();g.moveTo(3.8,7.4);g.lineTo(5,3.2);g.lineTo(5.9,6.6);g.closePath();gxFill('#efe6cc',.8)}
+ g.beginPath();g.rect(k===1?.2:-1.4,5.3,1.9,1.9);if(k!==1)g.rect(3.4,5.1,1.9,1.9);gxFill('#fbf6e4',.6);
+ gxSbEyes(k===1?[-1.7,-1.2,2.9,5.6,-1.5,1.9]:k===2?[-1.9,-1.1,2.2,5.5,-1.4,2.6]:[-1.9,-1.2,2.5,5.5,-1.5,2.2],gl>.5?'#f08a1e':'#b0621e',k===2?-.5:.5,.3,q.bk&&gl<.2);
  g.restore()}
-function gxShaHand(x,y,a,c){g.beginPath();g.arc(x,y,2.2,0,TAU);gxFill(c,1.1);g.strokeStyle='#efe6cc';g.lineWidth=1;g.lineCap='round';g.beginPath();for(const d of [-.6,0,.6]){g.moveTo(x+Math.cos(a+d)*1.8,y+Math.sin(a+d)*1.8);g.lineTo(x+Math.cos(a+d*1.3)*4.4,y+Math.sin(a+d*1.3)*4.4)}g.stroke()}
+function gxShaHand(x,y,a,c){g.beginPath();g.arc(x,y,2.2,0,TAU);gxFill(c,1.1);g.strokeStyle='#cfe6b4';g.lineWidth=1.3;g.lineCap='round';g.beginPath();for(const d of [-.6,0,.6]){g.moveTo(x+Math.cos(a+d)*1.8,y+Math.sin(a+d)*1.8);g.lineTo(x+Math.cos(a+d*1.3)*3.2,y+Math.sin(a+d*1.3)*3.2)}g.stroke()}
 GXF.shaman=(o,q)=>{
  const v=GXSHA[q.n%3],S9=GXSHAS,t=q.t,G9=(n,x,r)=>gxS(o,n,x,r),ph=gxWalk(o,q,q.mv?18:1e9),gz=!!o.gz,
   tilt=Math.max(0,Math.sin(t*.9+q.n)-.78)*1.6;
@@ -14013,8 +14014,8 @@ GXF.shaman=(o,q)=>{
  g.fillStyle=v.l;g.beginPath();for(const [x,y,a] of [[-8,-17.6,.5],[1,-20.6,-.3],[-11,-7.6,.9],[-2.6,-11.6,.2],[4.6,-12,-.4],[-6,-1.6,.5],[3.4,-3,.1]]){g.moveTo(x,y);g.quadraticCurveTo(x+2.6+a,y+1.2,x+1.4*a,y+4.8);g.quadraticCurveTo(x-2.6+a,y+1.6,x,y)}g.fill();
  g.fillStyle=v.c[0];g.beginPath();for(const [x,y] of [[-12.6,-13],[-4,-21.6],[-9,-3],[5,-17],[-1,-6.4],[6.4,-7.6]]){g.moveTo(x+1.2,y);g.arc(x,y,1.2,0,TAU)}g.fill();
  gxLines([[-6.4,-27.6,-5,-23.4],[-12.4,-27.4,-8.6,-21.6],[-2.2,-30,-1.6,-24.4]],v.f[1],1.1);
- /* the necklace of small bones */
- gxLines([[4.6,-14.6,7,-8,11.4,-9.4]],'#3a2212',.8);{const B=[[5,-12.6,6.8,-12],[5.6,-10,7.6,-10.2],[7,-7.2,8.4,-8.8],[9,-7.6,9.6,-9.8]];gxLines(B,OL,2.8);gxLines(B,'#f3ead2',1.5)}
+ /* the necklace of bright beads */
+ gxLines([[4.6,-14.6,7,-8,11.4,-9.4]],'#3a2212',.8);{const B=[[5.3,-12.4,5.4,-12.4],[6.2,-10,6.3,-10],[7.6,-8,7.7,-8],[9.6,-8.8,9.7,-8.8]];gxLines(B,OL,3.4);gxLines(B,v.l,2)}
  g.restore();
  /* the staff and the near arm, behind the mask */
  {const k=gxIK(sN[0],sN[1],nX,nY,9.8,9.8,1);g.save();g.translate(k[2],k[3]);g.rotate(A);g.translate(0,-9);gxShaStaff(v,CG);g.restore();
@@ -14033,12 +14034,12 @@ GXJ.bolt=(a,c)=>{const cc=a.c||'#b08aff',an=Math.atan2(a.vy||0,a.vx||1),al=g.glo
  g.fillStyle=hi;g.beginPath();g.moveTo(7,0);g.quadraticCurveTo(3,-4,-2,-3.4);g.quadraticCurveTo(-6,-2,-9.6,0);g.quadraticCurveTo(-6,2,-2,3.4);g.quadraticCurveTo(3,4,7,0);g.fill();
  g.fillStyle='#ffffff';g.beginPath();g.ellipse(1.6,0,3.4,2,0,0,TAU);g.fill();
  g.fillStyle=hi;for(let i=0;i<2;i++){const p=T*15+i*PI;g.beginPath();g.arc(-4+Math.cos(p)*3-i*7,Math.sin(p)*8.4,1.3,0,TAU);g.fill()}g.restore()};
-/* ===== the skeleton: a lanky guard of bare bones. A big skull with angry sockets, ember eyes and a jaw that clacks, neck bones, a rib cage one can see
+/* ===== the skeleton: a lanky guard of bare bones. A big skull with round sockets, a warm spark of an eye in each, rosy cheek bones and a jaw that clacks, neck bones, a rib cage one can see
    through, hips, thin limbs with round joints, a rag of a cape and a loincloth, a long spear bound with cord. It stands with the spear planted, marches
    stiffly like a puppet and rattles, draws the spear far back (beside the skull for the falling thrust, low past the hip for the rising one) while its free
    hand points at the hero, and lunges with its whole length. To throw, it hands the spear to its other hand, pulls a rib out of its chest, looks at it
    and hurls it. Three kinds by its own number (q.n): ivory with a dented helmet and a red rag, grey with a hood, yellowed with a crown askew ===== */
-const GXSKE=[{b:['#fbf6e8','#ddd3ba','#8f8570'],c:['#9a3a30','#521c1e'],h:0,e:'#ff8a2a'},{b:['#eef3f2','#c0cccb','#6c7b7e'],c:['#3a6a66','#1a3a3c'],h:1,e:'#ff6a3a'},{b:['#f8ebc0','#dac48a','#84703c'],c:['#6a489a','#33205a'],h:2,e:'#ffc83a'}];
+const GXSKE=[{b:['#fbf6e8','#ddd3ba','#8f8570'],c:['#9a3a30','#521c1e'],h:0,e:'#ffb03a'},{b:['#eef3f2','#c0cccb','#6c7b7e'],c:['#3f837c','#215054'],h:1,e:'#ffa04a'},{b:['#f8ebc0','#dac48a','#84703c'],c:['#6a489a','#33205a'],h:2,e:'#ffc83a'}];
 /* lines with a dark rim: ribs, fingers, neck */
 function gxSkeStroke(A,w,c){gxLines(A,OL,w+2.1);gxLines(A,c,w)}
 /* a limb of two thin bones with round knobs at shoulder or hip, joint and end */
@@ -14063,19 +14064,19 @@ function gxSkeHead(q,v,m,e){
  const b=v.b,t=q.t;
  if(v.h===1){g.beginPath();g.moveTo(1,-11);g.quadraticCurveTo(-9,-13,-11.6,-4);g.quadraticCurveTo(-15,2,-12.4,7+Math.sin(t*4+q.n)*.8);g.quadraticCurveTo(-8,6,-4,10);g.lineTo(2,9);g.lineTo(2,-6);g.closePath();gxFill(v.c[1],1.2)}
  /* the jaw, hinged under the ear; the dark of the mouth behind it */
- if(m>.08){g.beginPath();g.moveTo(-2,3.4);g.lineTo(7.6,4.6);g.lineTo(7.4-m*2.4,7+m*5);g.closePath();gxFill('#1a0f14',1)}
+ if(m>.08){g.beginPath();g.moveTo(-2,3.4);g.lineTo(7.6,4.6);g.lineTo(7.4-m*2.4,7+m*5);g.closePath();gxFill('#4a3440',1)}
  g.save();g.translate(-3,2.4);g.rotate(m*.5);g.translate(3,-2.4+1.3*Math.min(1,m*3)-1.3);
  gxPoly([-4.6,1.4,-4,7.4,1,10,6.8,9.6,7.6,6.6,2,6.6,-1,1.4],1);gxFill(lg(0,4,2,10,b[1],b[2]),1.2);
  gxLines([[2.6,6.4,2.6,7.9],[4.3,6.4,4.3,7.9],[6,6.4,6,7.8]],'rgba(40,32,24,.7)',.7);g.restore();
  /* the brain case and the face */
  gxPoly([-8.2,-1.5,-7,-8.4,-.5,-10,6.4,-8.2,8.4,-2.5,8,2.4,7.2,5.4,1.2,5.4,-1.2,2.8,-6.2,3.6],1);gxFill(radg(-1,-5,1,13,b[0],b[1],b[2]),1.3);
  gxLines([[2.4,3.4,2.4,5.2],[4.1,3.5,4.1,5.2],[5.8,3.5,5.8,5.1]],'rgba(40,32,24,.7)',.7);
- gxLines([[-4.4,-9,-3,-6.4,-4.6,-4.6],[-3,-6.4,-1.4,-6]],'rgba(60,50,36,.6)',.7);
- /* the sockets: slanted, angry; an ember in each */
- g.fillStyle='#1a0f14';g.beginPath();g.moveTo(-.9,-4.6-(e===1?.6:0));g.quadraticCurveTo(2.6,-4.4,5,-2);g.quadraticCurveTo(5.4,1.2,2.6,2.4);g.quadraticCurveTo(-.6,2.2,-1.2,-.6);g.closePath();
- g.moveTo(6.6,-1.8);g.quadraticCurveTo(7.4,-3.6,9,-4-(e===1?.5:0));g.lineTo(8.9,.6);g.quadraticCurveTo(7.4,2.2,6.4,.4);g.closePath();g.moveTo(6.3,2.3);g.lineTo(7.9,2.6);g.lineTo(7.2,4);g.closePath();g.fill();
- if(e===2){const a=t*9;gxEyes([2+Math.cos(a)*1.3,-.9+Math.sin(a)*1.3,.7,7.7+Math.cos(a+2)*.5,-1+Math.sin(a+2)*1.2,.6],v.e,.4)}
- else{const s=q.bk?.45:e===1?1.25:1;gxEyes([2.4,-.7+q.lk*.9,1.15*s,7.7,-1+q.lk*.8,.9*s],v.e,e===1?1:.75)}
+ g.fillStyle='rgba(255,140,120,.38)';g.beginPath();g.ellipse(4.6,3,1.7,1.1,0,0,TAU);g.fill();   /* a rosy cheek bone */
+ /* the sockets: round and friendly; a warm spark with a highlight in each; they grow when it winds up and circle when it is dazed */
+ {const w=e===1?1.12:1;g.fillStyle='#3e2c3a';g.beginPath();g.ellipse(2.2,-1.1,3*w,3.2*w,0,0,TAU);g.moveTo(9.2,-1.2);g.ellipse(7.7,-1.2,1.5*w,2.3*w,0,0,TAU);g.moveTo(6.3,2.5);g.quadraticCurveTo(7.2,1.7,8,2.7);g.quadraticCurveTo(7.3,3.9,6.3,2.5);g.fill();
+  if(q.bk&&e!==2)gxLines([[.4,-1,2.2,-.2,4,-1],[6.9,-1.1,7.8,-.5,8.6,-1.1]],v.e,.9);
+  else{const a=t*9,d=e===2,x1=d?2.2+Math.cos(a)*1.2:2.6,y1=d?-1.1+Math.sin(a)*1.3:-1+q.lk*.9,x2=d?7.7+Math.cos(a+2)*.4:7.9,y2=d?-1.2+Math.sin(a+2)*1.1:-1.1+q.lk*.8,r=d?1.25:e===1?1.75:1.5;
+   g.fillStyle=v.e;g.beginPath();g.arc(x1,y1,r,0,TAU);g.arc(x2,y2,r*.68,0,TAU);g.fill();g.fillStyle='#fff8e0';g.beginPath();g.arc(x1-.5,y1-.55,r*.38,0,TAU);g.arc(x2-.3,y2-.45,r*.26,0,TAU);g.fill()}}
  /* headgear: a dented helmet with a nose bar, a torn hood, a crown askew */
  if(v.h===0){g.beginPath();g.moveTo(-9.2,-2.6);g.quadraticCurveTo(-9.6,-11.4,-1,-12.2);g.quadraticCurveTo(7.4,-12,9.4,-4.6);g.lineTo(9.9,1.6);g.lineTo(8,1.8);g.lineTo(7,-4.2);g.quadraticCurveTo(0,-6.4,-9.2,-2.6);g.closePath();gxFill(gxIron(-5,-12,3,-2),1.2);
   gxLines([[-6.6,-8.6,-5,-10.2]],'rgba(255,255,255,.55)',1.2);gxLines([[1,-11.4,2.4,-8.6,5,-9.4],[-8.6,-3.6,0,-6.6,7,-5.2]],'rgba(16,14,24,.6)',.8);
@@ -14147,8 +14148,8 @@ GXJ.bone=(a,c)=>{const r=a.rot||0;g.save();g.translate(a.x,a.y);g.strokeStyle='r
  g.strokeStyle='rgba(240,232,214,.18)';g.beginPath();g.arc(0,0,8.5,r+1.5,r+2.9);g.stroke();g.rotate(r);g.scale(1.35,1.35);gxSkeRib('#f3ecd8');g.beginPath();g.arc(6,-.6,1.2,0,TAU);gxFill('#f3ecd8',.9);g.restore()};
 GXD.skeleton={k:'apart',c:['#fbf6e8','#ddd3ba','#8f8570'],cut:[[-10,-64,16,-42],[-12,-42,10,-26],[-12,-26,10,-14],[-22,-22,-6,2],[-6,-14,6,2],[6,-14,18,2],[10,-30,30,-14],[18,-14,52,0]]};
 /* ===== the slime: living jelly. See-through, with a bright rim and a dark outline, a darker heart that lags behind its body, two things it has
-   swallowed floating in it (a bone, a coin, a key, a fish's bones), a mean little face with one big and one small eye under slanting lids, a crooked
-   mouth with two fangs, a drip that runs down its back. It breathes and wobbles; just before a hop it gathers itself flat, it stretches tall as it
+   swallowed floating in it (a bone, a coin, a key, a fish's bones), a cheeky little face with one big and one small eye under tilted lids, a crooked
+   grin with one small tooth, a drip that runs down its back. It breathes and wobbles; just before a hop it gathers itself flat, it stretches tall as it
    rises, leans into the fall, spreads wide as it lands and then wobbles to rest. Dazed, it sags and its eyes turn to crosses.
    Five colours by its own number (q.n): green, blue, pink, amber, violet; the violet one wears a tiny crown ===== */
 const GXSLI=[{c:'#4fd684',l:'#d2ffe0',d:'#17603a',o:'#0c3320'},{c:'#56b4ee',l:'#d8f1ff',d:'#1b4f8a',o:'#0c2748'},{c:'#f07ab4',l:'#ffdcec',d:'#8a2458',o:'#460e2c'},{c:'#f2b23e',l:'#fff2c4',d:'#8a5210',o:'#462806'},{c:'#a87af2',l:'#e9dcff',d:'#4a2890',o:'#241048'}];
@@ -14185,7 +14186,7 @@ GXF.slime=(o,q)=>{
  path();g.strokeStyle=v.r;g.lineWidth=3;g.stroke();
  g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(X(-7,-18),Y(-18.4),4.3*kx,2.1*s,-.55,0,TAU);g.fill();g.beginPath();g.arc(X(-11.6,-13.4),Y(-13.4),1.1,0,TAU);g.fill();
  g.restore();
- /* the face: a big eye in front, a small one behind, lids that slant to a scowl, a crooked mouth */
+ /* the face: a big eye in front, a small one behind, lids that tilt cheekily, a crooked grin */
  g.lineCap='round';
  for(const [x0,y0,r,d] of [[-1.4,-13.4,2.7,-1],[6.6,-14.2,4.2,1]]){const x=X(x0,y0),y=Y(y0);
   if(ex===2){gxLines([[x-r*.7,y-r*.7,x+r*.7,y+r*.7],[x+r*.7,y-r*.7,x-r*.7,y+r*.7]],v.o,1.4);continue}
@@ -14193,9 +14194,9 @@ GXF.slime=(o,q)=>{
   g.beginPath();g.arc(x,y,r,0,TAU);gxFill('#ffffff',1,v.o);
   g.fillStyle=v.o;g.beginPath();g.arc(x+r*.3,y+.2+clamp(q.lk*2.4+(q.air?(q.vy<0?-.8:1.2):0),-1.4,1.4),r*.5,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x-r*.05,y-r*.3,r*.2,0,TAU);g.fill();
   /* the lid */
-  const lo=y-r*(.12-sqz*.3),hi=y-r*.8;g.save();g.beginPath();g.arc(x,y,r+.5,0,TAU);g.clip();g.beginPath();g.moveTo(x-r-1,y-r-1.2);g.lineTo(x+r+1,y-r-1.2);g.lineTo(x+r+1,d>0?hi:lo);g.lineTo(x-r-1,d>0?lo:hi);g.closePath();g.fillStyle=v.k;g.fill();g.restore();gxLines([[x-r-1.2,d>0?lo:hi,x+r+1.2,d>0?hi:lo]],v.o,1.5)}
- {const x=X(5.6,-7.8),y=Y(-7.8),m=q.air?1.6:ex?1.2:.5+sqz;g.beginPath();g.moveTo(x-4.4,y-1.3);g.quadraticCurveTo(x,y+.6,x+5,y-2.1);g.quadraticCurveTo(x+2.4,y+1.4+m,x-1.6,y+1+m);g.quadraticCurveTo(x-3.6,y+.4,x-4.4,y-1.3);g.closePath();g.fillStyle='#2a0e1c';g.fill();g.strokeStyle=v.o;g.lineWidth=.9;g.stroke();
-  g.fillStyle='#ffffff';g.beginPath();g.moveTo(x-2.6,y-.7);g.lineTo(x-1.7,y+1.2);g.lineTo(x-.9,y-.3);g.moveTo(x+2,y-.5);g.lineTo(x+2.9,y+1.3);g.lineTo(x+3.7,y-1.2);g.fill()}
+  const lo=y-r*(.5-sqz*.3),hi=y-r*.95;g.save();g.beginPath();g.arc(x,y,r+.5,0,TAU);g.clip();g.beginPath();g.moveTo(x-r-1,y-r-1.2);g.lineTo(x+r+1,y-r-1.2);g.lineTo(x+r+1,d>0?hi:lo);g.lineTo(x-r-1,d>0?lo:hi);g.closePath();g.fillStyle=v.k;g.fill();g.restore();gxLines([[x-r-1.2,d>0?lo:hi,x+r+1.2,d>0?hi:lo]],v.o,1.5)}
+ {const x=X(5.6,-7.8),y=Y(-7.8),m=q.air?1.6:ex?1.2:.5+sqz;g.beginPath();g.moveTo(x-4.4,y-1.3);g.quadraticCurveTo(x,y+.6,x+5,y-2.1);g.quadraticCurveTo(x+2.4,y+1.4+m,x-1.6,y+1+m);g.quadraticCurveTo(x-3.6,y+.4,x-4.4,y-1.3);g.closePath();g.fillStyle='#8a3450';g.fill();g.strokeStyle=v.o;g.lineWidth=.9;g.stroke();
+  g.fillStyle='#ffffff';g.beginPath();g.moveTo(x+1.7,y-.5);g.lineTo(x+1.9,y+.9);g.lineTo(x+3.3,y+.6);g.lineTo(x+3.4,y-1.1);g.fill()}
  /* the violet one is a little king */
  if(n%5===4){g.save();g.translate(K+wb*.6-1.5,-h+1.2);g.rotate(-.22+wb*.03);gxPoly([-4.4,0,-5.2,-5.4,-2.3,-2.8,0,-6.6,2.3,-2.8,5.2,-5.4,4.4,0]);gxFill(gxGold(-4,-6,4,1),1.1);g.fillStyle='#ff4a6a';g.beginPath();g.arc(0,-1.7,1,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(-5.2,-5.6,.8,0,TAU);g.arc(0,-6.9,.8,0,TAU);g.arc(5.2,-5.6,.8,0,TAU);g.fill();g.restore()}};
 GXD.slime={k:'splash',cs:GXSLI.map(q=>[q.c,mix(q.c,q.d,.45),q.l])};
@@ -14233,7 +14234,8 @@ function gxSniHead(q,v,ex,fl,sw){
  gxPoly([-5.4,-7,5,-7.4,7.2,-1,6.4,4,4,8,-4,8,-6.4,0],1);g.moveTo(6,-2.2);g.lineTo(9.8,1.8);g.lineTo(6.2,2.8);g.closePath();gxFill(lg(7,-6,-3,7,v.s[0],v.s[1]),1.2);
  gxLines([[-.4,-4.5+(ex===1?.5:0),4.8,-3.4],[5.4,-3.5,8,-3.6+(ex===1?.5:0)]],'#2a1418',1.2);
  if(ex===2)gxLines([[1.4,-2.6,3.8,-.2],[3.8,-2.6,1.4,-.2],[5.8,-2.4,7.4,-.6],[7.4,-2.4,5.8,-.6]],OL,1.1);
- else{g.beginPath();g.moveTo(5.5,-1.2);g.quadraticCurveTo(6.7,-2.9,8,-1.5);g.quadraticCurveTo(6.7,-.2,5.5,-1.2);g.closePath();g.fillStyle='#ffffff';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();g.fillStyle='#b01c2c';g.beginPath();g.arc(7,-1.4+q.lk*.4,.75,0,TAU);g.fill()}
+ else if(q.bk&&!ex)gxLines([[5.6,-1.4,6.8,-.8,8,-1.5]],OL,.9);
+ else{g.beginPath();g.arc(6.8,-1.4,1.55,0,TAU);g.fillStyle='#ffffff';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();g.fillStyle='#3a2a4a';g.beginPath();g.arc(7.1,-1.3+q.lk*.4,.9,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(6.8,-1.7+q.lk*.4,.32,0,TAU);g.fill()}
  /* the high collar in front, with a gold clasp */
  g.beginPath();g.moveTo(-3.6,9);g.lineTo(-3,3.4);g.quadraticCurveTo(3,3.4,9.4,-.4);g.lineTo(8.6,5);g.quadraticCurveTo(7,8,4,9.6);g.closePath();gxFill(lg(8,0,-2,9,c0,c1),1.1);gxLines([[-2.4,4.6,3.4,4.4,8.6,1.2]],'#ffd24a',.9);
  /* headgear */
@@ -14248,8 +14250,9 @@ function gxSniHead(q,v,ex,fl,sw){
  /* the eye glass: a gold ring, a lens that glows, its chain; a glint wanders over it */
  {const s=ex===2?Math.sin(q.t*5)*1.6:0,x=ex===2?3.6+s:2.9,y=ex===2?8.6:-1.3,r=2.9,p=((q.t*.23+q.n*.37)%1)*5-1.5;
   gxLines([[x-r*.7,y+r*.7,ex===2?1:-2.4,ex===2?1:3.6]],'#ffd24a',.7);
-  if(ex!==2)halo(x,y,5.4+fl*5.4,'#ffd24a',Math.min(1,.55+fl*.5));
+  if(ex!==2)halo(x,y,5.4+fl*5.4,'#ffd24a',Math.min(1,.22+fl*.85));
   g.beginPath();g.arc(x,y,r,0,TAU);g.fillStyle=ex===2?'#6a5a40':radg(x-.6,y-.6,.3,r,'#ffffff','#ffe9a0','#ffb82a');g.fill();g.strokeStyle=OL;g.lineWidth=2.4;g.stroke();g.strokeStyle='#ffd24a';g.lineWidth=1.2;g.stroke();
+  if(ex!==2&&fl<.9){g.fillStyle='rgba(58,42,74,'+(1-fl).toFixed(2)+')';g.beginPath();if(q.bk&&fl<.05)g.rect(x-1.5,y-.2,3.2,.7);else g.arc(x+.5,y+.1+q.lk*.4,1.35,0,TAU);g.fill()}
   if(ex!==2){g.save();g.beginPath();g.arc(x,y,r-.4,0,TAU);g.clip();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(x-r+p,y-r);g.lineTo(x-r+p+1.4,y-r);g.lineTo(x-r+p-.6,y+r);g.lineTo(x-r+p-2,y+r);g.closePath();g.fill();g.restore();
    if(fl>.75){g.fillStyle='#ffffff';star4(x,y,(fl-.6)*8,q.t*3)}}}}
 function gxSniBoot(x,y,r,c){g.save();g.translate(x,y);g.rotate(r);g.beginPath();g.moveTo(-3.4,.2);g.lineTo(-3.6,-7.6);g.lineTo(1.6,-7.6);g.quadraticCurveTo(2.6,-4,7,-2.2);g.quadraticCurveTo(8.4,-.4,6.6,.3);g.closePath();gxFill(c,1.1);gxLines([[-3.4,-5.4,1.8,-5.4]],'#ffd24a',1);g.restore()}
@@ -14338,14 +14341,13 @@ function gxSolHead(q,v,m,ex){
  /* the eyes: wide and white, the pupils dart about; crosses when dazed */
  const dr=ex?0:(Math.sin(t*1.3+q.n)>.72?-1.1:Math.sin(t*2.9+q.n)*.5);
  for(const [x,y,r,i] of [[2.4,-1.9,2.3,0],[6.6,-2.1,1.7,1]]){
-  if(h===1&&!i)continue;
   if(ex===2){gxLines([[x-1.3,y-1.3,x+1.3,y+1.3],[x+1.3,y-1.3,x-1.3,y+1.3]],OL,1.2);continue}
   if(q.bk&&!ex){gxLines([[x-r,y,x,y+.8,x+r,y]],OL,1.1);continue}
-  g.beginPath();g.ellipse(x,y,r,r*(ex===1?.82:1.08),0,0,TAU);gxFill('#ffffff',.9);g.fillStyle='#1a0c08';g.beginPath();g.arc(x+.6+dr*r*.4,y+.1+q.lk*.9,r*(ex?.42:.36),0,TAU);g.fill()}
+  g.beginPath();g.ellipse(x,y,r,r*(ex===1?.82:1.08),0,0,TAU);gxFill('#ffffff',.9);g.fillStyle='#2a1c14';g.beginPath();g.arc(x+.6+dr*r*.4,y+.1+q.lk*.9,r*(ex?.5:.46),0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x+.2+dr*r*.4,y-.4+q.lk*.9,r*.17,0,TAU);g.fill()}
  /* brows: raised in the middle when he is afraid, drawn down when he shouts */
  if(ex!==2)gxLines(ex===1?[[-.2,-5.4,4.2,-3.6],[5.4,-3.7,8.2,-5]]:[[-.4,-4.4,3.6,-5.6],[5.6,-5.6,8,-4.6]],v.hr,1.3);
  if(h===0){g.beginPath();g.moveTo(8.2,3.2);g.quadraticCurveTo(4,2.2,.6,5);g.quadraticCurveTo(-2.4,6.8,-3.4,4.2);g.quadraticCurveTo(-1.6,5.2,-.2,3.6);g.quadraticCurveTo(3,.6,8,2);g.closePath();gxFill(v.hr,.9)}
- else if(h===1){g.beginPath();g.moveTo(-6.6,-5.2);g.lineTo(6.2,-.2);g.lineTo(5.4,-3.6);g.lineTo(-5.6,-7.6);g.closePath();gxFill('#efe8d6',.9);g.beginPath();g.ellipse(2.6,-1.9,2.5,2.1,.3,0,TAU);gxFill('#efe8d6',.9);gxLines([[1.4,-2.4,3.8,-1.4],[3,-3,2.2,-.9]],'rgba(120,96,70,.6)',.7);
+ else if(h===1){g.fillStyle='rgba(232,96,80,.55)';g.beginPath();g.arc(8.6,1.6,1.5,0,TAU);g.arc(.2,2.2,1.5,0,TAU);g.fill();
   g.fillStyle='rgba(30,20,14,.5)';g.beginPath();for(const [x,y] of [[1.2,5.6],[-.6,4.6],[-2.2,5.6],[-.4,6.4]]){g.moveTo(x+.5,y);g.arc(x,y,.5,0,TAU)}g.fill()}
  else{g.fillStyle='rgba(170,96,50,.6)';g.beginPath();for(const [x,y] of [[.2,1.4],[1.8,2.2],[-1.2,2.4],[.4,3.2]]){g.moveTo(x+.5,y);g.arc(x,y,.5,0,TAU)}g.fill();g.fillStyle=v.hr;g.beginPath();g.moveTo(-6.4,-2.6);g.lineTo(-5,1.6);g.lineTo(-3.4,-2.4);g.lineTo(-2.2,-.2);g.lineTo(-1.4,-4.4);g.closePath();g.fill()}
  /* headgear: the kettle hat with its wide brim (tipped over the brow when dazed), or an open helmet with a neck guard and a knob */
@@ -14466,7 +14468,7 @@ GXH[1]=(b,u,R,a)=>{const c='#ffe45e',n=b.big?11:9;halo(0,0,R*1.4,c,a*.8);g.globa
    it, the sacs on its back empty into its throat, which swells to a huge glowing green bubble, and its eyes squeeze shut; then the body snaps forward with
    the mouth wide and the bubble gone. Dazed: slumped, tongue hanging out.
    Three kinds by its own number (q.n): violet with toadstools on its shoulder, teal with a lily leaf for a hat, rust with a row of spines ===== */
-const GXSPI=[['#c9a2ee','#8f5cc8','#4e2f78','#f1e2c4','#eaff5a'],['#96dcbc','#3f8f7c','#1f4f52','#f3eab0','#ffd24a'],['#e6a878','#a8543a','#5c2622','#f4d9a0','#b8ffea']];
+const GXSPI=[['#dab8f8','#a676e0','#6a4698','#f6ead0','#7ac83a'],['#a8eaca','#54aa94','#2e6c6a','#f6eeb8','#e89a2a'],['#f4bc8c','#c66e50','#7c3c32','#f8e0aa','#3aa8c8']];
 /* a bandy leg with its webbed foot */
 function gxSpiLeg(hx,hy,f,k,far){const c=far?k[2]:lg(hx-4,0,hx+5,0,k[1],k[0]);gxLimb(hx,hy,f[0]-1.5,f[1]-2.6,8.5,8.5,-1,far?4:4.8,3.3,2.5,c,1.2);
  g.save();g.translate(f[0],f[1]);g.rotate(f[2]);g.beginPath();g.moveTo(-4,.4);g.quadraticCurveTo(-4.6,-4,-.6,-4.4);g.lineTo(6.6,-4.6);g.lineTo(5.6,-2.7);g.lineTo(9.4,-2.4);g.lineTo(7.2,-.9);g.lineTo(9.6,.4);g.closePath();gxFill(far?k[2]:k[1],1.1);
@@ -14479,8 +14481,8 @@ function gxSpiEye(x,y,r,k,sq,bl,dz,lk){
  g.beginPath();g.ellipse(x,y,r,r*(1-.22*sq),0,0,TAU);gxFill(k[1],1.2);
  if(dz){gxLines([[x-r*.5,y-r*.5,x+r*.5,y+r*.5],[x+r*.5,y-r*.5,x-r*.5,y+r*.5]],OL,1.2);return}
  if(bl||sq>.6){gxLines([[x-r*.7,y-.4,x,y+r*.34,x+r*.72,y-.6]],OL,1.2);if(sq>.6)gxLines([[x-r*.5,y-r*.55,x,y-r*.2],[x+r*.55,y-r*.6,x+.6,y-r*.2]],hexA(k[2],.8),.8);return}
- halo(x+.5,y-.3,r*1.1,k[4],.5);g.beginPath();g.ellipse(x+.6,y-.3,r*.72,r*.72*(1-.5*sq),0,0,TAU);g.fillStyle=k[4];g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
- g.fillStyle='#160a12';g.beginPath();g.ellipse(x+1.1+lk,y-.2,r*.42,r*.17,0,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x-.4,y-1.2,r*.16,0,TAU);g.fill()}
+ g.beginPath();g.ellipse(x+.6,y-.3,r*.76,r*.76*(1-.5*sq),0,0,TAU);g.fillStyle='#ffffff';g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ g.fillStyle=k[4];g.beginPath();g.ellipse(x+1.3+lk,y-.2,r*.48,r*.48*(1-.5*sq),0,0,TAU);g.fill();g.fillStyle='#1c1528';g.beginPath();g.ellipse(x+1.4+lk,y-.2,r*.27,r*.27*(1-.5*sq),0,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(x+.5+lk,y-1.1,r*.15,0,TAU);g.fill()}
 GXF.spitter=(o,q)=>{
  const d=q.n%3,k=GXSPI[d],[li,sk,dk,be]=k,t=q.t,G9=(n,x,r)=>gxS(o,n,x,r),ph=gxWalk(o,q,q.mv?26:1e9),st=Math.sin(ph),br=q.br,
   wt=q.wd?q.wu:0,w1=G9('w',wt,q.wd?30:40),w2=G9('w2',wt,5),W=ease(w1),sp=q.st?0:clamp((w2-w1)*2.2,0,1);   /* W: how full the throat is; sp: the snap after it has spat */
@@ -14498,7 +14500,7 @@ GXF.spitter=(o,q)=>{
  gxSpiArm(5,-19,fX,fY,dk,W);
  /* the sacs on its back: they empty as the throat fills */
  for(const [x,y,s,i] of [[-11.6,-22,4.2,0],[-13.6,-12.6,5.2,1],[-10.6,-3.4,3.9,2]]){const z=s*(1-.5*W+.12*Math.sin(t*3+i*2+q.a));g.beginPath();g.arc(x,y,z,0,TAU);gxFill(radg(x-z*.3,y-z*.3,z*.1,z*1.1,'#f2ffc4','#8cff5a','#2f9a2a'),1.1)}
- if(d===2){g.beginPath();for(const [x,y] of [[-8,-28],[-11.6,-18.4],[-12.4,-8.4]]){g.moveTo(x+2.4,y-3);g.lineTo(x-5.6,y-2.4);g.lineTo(x+1,y+3)}gxFill(dk,1)}
+ if(d===2){g.beginPath();for(const [x,y] of [[-8,-28],[-11.6,-18.4],[-12.4,-8.4]]){g.moveTo(x+2.4,y-3);g.quadraticCurveTo(x-7.4,y-4.4,x+1,y+3)}gxFill(dk,1)}
  gxSpiEye(8.6,-33,4.3,k,sq,bF,ex,q.lk);
  /* the body and head in one, the belly, its spots, the warts */
  gxPoly([-8,4,-13.5,-5,-13,-16,-9.5,-26,-4,-32,4,-33.5,11,-32,16,-28.5,15.5,-24,12.5,-19,13.5+br*.4,-10,10,2,1,5],1);gxFill(lg(-12,-26,10,0,dk,sk,sk,li),1.3);
@@ -14513,10 +14515,9 @@ GXF.spitter=(o,q)=>{
    halo(cx,cy,R*.92,'#aaff6a',.55*W);g.strokeStyle='rgba(255,255,255,.4)';g.lineWidth=.9;g.beginPath();g.arc(cx,cy,R*.72,-.5,.7);g.stroke()}
   g.fillStyle='rgba(255,255,255,.75)';g.beginPath();g.ellipse(cx-R*.36,cy-R*.42,R*.26,R*.15,-.7,0,TAU);g.fill()}
  /* the mouth: wide, never shut; a tongue when it gapes; a pale lip */
- g.beginPath();g.moveTo(-1.5,-24);g.quadraticCurveTo(7,-23.2,15.2,-26.6);g.quadraticCurveTo(16.4,-25+M*5,12.4,-23.2+M*8);g.quadraticCurveTo(5,-20.8+M*7,-1.5,-24);g.closePath();g.fillStyle='#3a1030';g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
- if(M>.4){g.fillStyle='#e0607a';g.beginPath();g.ellipse(7,-21.4+M*5.4,4.4,1.6+M,-.1,0,TAU);g.fill();if(ex){g.beginPath();g.moveTo(9,-21+M*5);g.quadraticCurveTo(15,-19,14+Math.sin(t*5)*1.2,-9);g.quadraticCurveTo(11,-9,10.6,-17);g.closePath();gxFill('#e0607a',.9)}}
+ g.beginPath();g.moveTo(-1.5,-24);g.quadraticCurveTo(7,-23.2,15.2,-26.6);g.quadraticCurveTo(16.4,-25+M*5,12.4,-23.2+M*8);g.quadraticCurveTo(5,-20.8+M*7,-1.5,-24);g.closePath();g.fillStyle='#6a2848';g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
+ if(M>.4){g.fillStyle='#f07a90';g.beginPath();g.ellipse(7,-21.4+M*5.4,4.4,1.6+M,-.1,0,TAU);g.fill();if(ex){g.beginPath();g.moveTo(9,-21+M*5);g.quadraticCurveTo(15,-19,14+Math.sin(t*5)*1.2,-9);g.quadraticCurveTo(11,-9,10.6,-17);g.closePath();gxFill('#e0607a',.9)}}
  gxLines([[-.6,-25.2,7,-24.5,14.6,-27.8]],hexA(li,.9),1.1);
- {const u=(t*.7+hsh(q.n,3))%1,y=-22.6+M*7+u*u*12;g.fillStyle=hexA('#b8ff7a',.95*(1-u*u));g.beginPath();g.moveTo(11.6,y-2.6-u*2);g.quadraticCurveTo(13.4,y+1.2,11.6,y+1.4);g.quadraticCurveTo(9.8,y+1.2,11.6,y-2.6-u*2);g.fill()}
  gxSpiEye(.4,-33.6,5.2,k,sq,q.bk,ex,q.lk);
  /* toadstools on the shoulder, or a lily leaf with a bud on the head */
  if(d===0){gxLines([[-7.6,-27.6,-9.4,-32.6],[-10.6,-22.6,-14,-25.6]],OL,2.8);gxLines([[-7.6,-27.6,-9.4,-32.6],[-10.6,-22.6,-14,-25.6]],'#f1e2c4',1.4);
@@ -14623,7 +14624,7 @@ GXD.tgob={k:'fall',lie:[20,24],c:['#ffd24a','#fff0b0','#d9a83a']};
    two motes and rising sparks. It never moves. The lower its health (o.hp/o.mh), the more cracks open in it, full of violet light, and near its end it
    trembles. Three kinds by its own number (q.n): oak with horns and a red rag; grey driftwood with three blue toadstools and a blue rag; red cedar with
    two leafy twigs and a green rag ===== */
-const GXTOT=[{w:['#c4955a','#8e6236','#4c2e16'],r:['#d84a4a','#8a2030'],top:0},{w:['#b4b2a4','#7c7a6e','#3c3a36'],r:['#4a9ad8','#1e4a80'],top:1},{w:['#b86a42','#7c4026','#3a1a10'],r:['#5ab86a','#226238'],top:2}];
+const GXTOT=[{w:['#d8aa6a','#a67842','#603c1e'],r:['#d84a4a','#8a2030'],top:0},{w:['#c6c4b4','#8e8c7e','#4e4c46'],r:['#4a9ad8','#1e4a80'],top:1},{w:['#d08054','#945432','#502616'],r:['#5ab86a','#226238'],top:2}];
 const GXTOTV='#c58bff';
 /* the cracks, in the order in which they open */
 const GXTOTC=[[4,-48,2.4,-43,4.6,-39.6,3,-35],[-10.5,-9,-6,-11.6,-7,-14.6,-3.4,-16],[8.5,-28,5,-25.6,6.4,-22,3.6,-19.6],[-9.5,-36,-5.6,-34.4,-6.6,-31,-3,-28.6],[10.5,-3,6.4,-5,7.4,-8.4,3.6,-10.4,5,-13.6],[-2,-48,-.6,-44,-3,-41,-1.6,-37.4,-4,-34,-2,-30]];
@@ -14641,11 +14642,11 @@ GXF.totem=(o,q)=>{
  if(hf>.7)g.translate(Math.sin(t*41)*.35*(hf-.7)/.3,0);
  /* stones and moss at its foot */
  g.beginPath();g.ellipse(-12.6,-1.6,3.6,2.4,0,0,TAU);g.moveTo(15.6,-1.2);g.ellipse(13,-1.2,2.8,1.9,0,0,TAU);gxFill(lg(0,-4,0,1,'#a4a8b4','#5c6070'),1.1);
- /* the wings beat very slowly; a bone hangs from one, a feather from the other */
+ /* the wings beat very slowly; a little bell hangs from one, a feather from the other */
  for(const s of [-1,1]){g.save();g.scale(s,1);g.translate(8.6,-41);g.rotate(-fp*.03*1);
   g.beginPath();g.moveTo(0,-4.4);g.lineTo(9,-9.6);g.lineTo(14.6,-9);g.lineTo(12,-6);g.lineTo(14,-4.6);g.lineTo(10.6,-2.6);g.lineTo(12,-.6);g.lineTo(7,.8);g.lineTo(0,4.6);g.closePath();gxFill(lg(0,-9,4,3,p[0],p[1],p[2]),1.3);gxLines([[2,-3.4,10.6,-7.8],[2,1.6,8.4,-.6]],dk,.8);
   const sw=Math.sin(t*2.2+q.a+s)*.22;g.translate(11.4,-1);g.rotate(sw);gxLines([[0,0,0,6]],'#d9c8a0',.7);
-  if(s<0){g.translate(0,8.4);g.beginPath();gxTap(0,-2.2,1,0,2.2,1);g.moveTo(1.3,-2.8);g.arc(-.9,-2.8,1.2,0,TAU);g.arc(.9,-2.8,1.2,0,TAU);g.moveTo(1.3,2.8);g.arc(-.9,2.8,1.2,0,TAU);g.arc(.9,2.8,1.2,0,TAU);gxFill('#f4ecd6',.9)}
+  if(s<0){g.translate(0,8.4);g.beginPath();g.moveTo(-2.6,1.6);g.quadraticCurveTo(-2.4,-3,0,-3);g.quadraticCurveTo(2.4,-3,2.6,1.6);g.closePath();g.moveTo(.9,2.6);g.arc(0,2.6,.9,0,TAU);gxFill('#f2cf5a',.9)}
   else{g.beginPath();g.moveTo(0,5.4);g.quadraticCurveTo(-2.6,8.6,-.6,13.4);g.quadraticCurveTo(2.6,10,0,5.4);g.closePath();gxFill(lg(-2,6,2,13,v.r[0],v.r[1]),.9);gxLines([[0,6,-.4,12.4]],'rgba(255,255,255,.5)',.6)}
   g.restore()}
  /* what stands on its head */
@@ -14658,12 +14659,11 @@ GXF.totem=(o,q)=>{
  /* grain, old splits, a paler edge on the lit side */
  gxLines([[-7.6,-46,-7.9,-33],[-6.6,-29,-6.8,-18],[-8.6,-14,-8.8,-2]],li,1.1);
  gxLines([[7.4,-45,7,-41,7.6,-36],[-8,-22,-7,-19.6],[6.6,-29.4,6.2,-26],[8.6,-6,8,-2.4],[-4,-2.6,-3.4,-.4],[2,-47.6,2.6,-45.4],[-9.4,-11,-8.4,-8.6]],dk,.8);
- /* the scowling face */
+ /* the grumpy face: round eyes under one heavy brow, a row of blunt teeth */
  {const a=.75+.25*Math.sin(t*5+q.a);g.beginPath();g.moveTo(-8.6,-43.6);g.lineTo(0,-40);g.lineTo(8.6,-43.6);g.lineTo(8.6,-41.2);g.lineTo(0,-37.4);g.lineTo(-8.6,-41.2);g.closePath();g.fillStyle=p[2];g.fill();
-  halo(0,-38.6,11,V,.45*a);g.fillStyle=V;g.beginPath();g.moveTo(-7.2,-39.9);g.lineTo(-1.9,-37.5);g.lineTo(-3,-36.4);g.lineTo(-7,-37.9);g.closePath();g.moveTo(7.2,-39.9);g.lineTo(1.9,-37.5);g.lineTo(3,-36.4);g.lineTo(7,-37.9);g.closePath();g.fill();
-  g.fillStyle='rgba(255,255,255,'+(.85*a).toFixed(3)+')';g.beginPath();g.arc(-4.4,-38,.8,0,TAU);g.arc(4.4,-38,.8,0,TAU);g.fill();
+  halo(0,-38.6,11,V,.3*a);gxSbEyes([-4.6,-37.7,2.1,4.6,-37.7,2.1],'#9a5ae0',Math.sin(t*.8+q.n)*.7,.3,q.bk);
   g.beginPath();g.moveTo(0,-39);g.lineTo(1.9,-35.6);g.lineTo(-1.9,-35.6);g.closePath();gxFill(p[0],.9);
-  g.beginPath();g.rect(-6,-34.9,12,2.3);g.fillStyle='#24100a';g.fill();g.fillStyle='#f4ecd6';g.beginPath();for(let i=0;i<6;i++){const x=-6+i*2;g.moveTo(x,-34.9);g.lineTo(x+1,-33.3);g.lineTo(x+2,-34.9)}g.fill()}
+  g.beginPath();g.rect(-6,-34.9,12,2.3);g.fillStyle='#24100a';g.fill();g.fillStyle='#f4ecd6';g.beginPath();for(let i=0;i<6;i++){const x=-6+i*2;g.rect(x+.25,-34.9,1.5,1.5)}g.fill()}
  /* the sleepy face: heavy lids with a thread of light under them, a mouth that yawns */
  {const yw=Math.max(0,Math.sin(t*.9+q.n))**6;gxLines([[-6.6,-25.2,-4.2,-23.6,-1.8,-25.2],[1.8,-25.2,4.2,-23.6,6.6,-25.2]],V,2.2);gxLines([[-6.8,-25.6,-4.2,-24.3,-1.6,-25.6],[1.6,-25.6,4.2,-24.3,6.8,-25.6],[-7,-28,-2.4,-26.8],[7,-28,2.4,-26.8]],'#24100a',1.3);
   gxLines([[-1,-24,-1.4,-21.4,1.4,-21.4,1,-24]],dk,.9);g.beginPath();g.ellipse(0,-19.2,2.3+yw*.5,.9+yw*1.5,0,0,TAU);g.fillStyle='#24100a';g.fill();gxLines([[-6.6,-20.6,-5,-19.4,-6.4,-18.2],[6.6,-20.6,5,-19.4,6.4,-18.2]],dk,.8)}
@@ -14695,11 +14695,11 @@ GXF.totem=(o,q)=>{
   g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(-w+.6,fy-3);g.lineTo(-w+2,fy-3);g.lineTo(-w+.8,fy+1.4);g.closePath();g.fill();mote(true)}};
 GXD.totem={k:'apart',c:['#c58bff','#8e6236','#f0e0ff'],cut:[[-7.5,-76,7.5,-52],[-27,-60,-10.6,-28],[10.6,-60,27,-28],[-10.6,-52,10.6,-31],[-10.6,-31,10.6,-16],[-18,-16,18,3]]};
 /* ===== the wolf: a lean dire wolf on four real legs (shoulder, elbow, wrist; hip, knee, hock). A deep chest, a tucked belly, a dark mantle of fur that
-   bristles, a long scarred muzzle, one torn ear, burning eyes, a bushy tail that shows its mood. It gallops (the hind pair lands, then the front pair, and
+   bristles, a long freckled muzzle, one bent ear, a big round cheeky eye, a tongue that hangs out, a bushy tail that shows its mood. It gallops (the hind pair lands, then the front pair, and
    the back bends and stretches with them), paws the ground and growls when it waits, crouches with its chest on the ground, its hackles up and its lips
-   drawn back, leaps as one long arrow with claws and jaws open, and shakes its head when dazed.
-   Four kinds by its own number (q.n): grey with a scar over the eye, black with an iron collar and two links of a broken chain, white with a long ruff, rust with a chewed rope ===== */
-const GXWOL=[['#c9ced8','#7d8496','#4b5062','#33374a','#ffd92e'],['#77758a','#413f52','#262432','#16141e','#ffa82e'],['#ffffff','#dde5f0','#a4b0c6','#8794b0','#8fe9ff'],['#e6c79c','#9c5230','#6a301e','#3e1a12','#fff04a']];
+   drawn back in a grin, leaps as one long arrow with paws and jaws open, and shakes its head when dazed.
+   Four kinds by its own number (q.n): grey with freckles over the eye, black with an iron collar and two links of a broken chain, white with a long ruff, rust with a chewed rope ===== */
+const GXWOL=[['#d6dae4','#9399ac','#5e6478','#454a5e','#f0b020'],['#8f8ca4','#5a5770','#3a3748','#282634','#f09a2e'],['#ffffff','#dde5f0','#a4b0c6','#8794b0','#8fe9ff'],['#e6c79c','#9c5230','#6a301e','#3e1a12','#fff04a']];
 /* a straight-sided shape added to the path, turned the same way round as gxTap's pieces, so that overlapping pieces melt into one */
 function gxWolAdd(L){let a=0;const n=L.length;for(let i=0;i<n;i+=2){const j=(i+2)%n;a+=L[i]*L[j+1]-L[j]*L[i+1]}
  if(a>0){g.moveTo(L[0],L[1]);for(let i=2;i<n;i+=2)g.lineTo(L[i],L[i+1])}else{g.moveTo(L[n-2],L[n-1]);for(let i=n-4;i>=0;i-=2)g.lineTo(L[i],L[i+1])}g.closePath()}
@@ -14708,37 +14708,36 @@ function gxWolLeg(hind,ax,ay,f,col,far,cl){
  const L=hind?7:4.6,ph=f[2],k=hind?gxIK(ax,ay,f[0]-Math.sin(ph)*L,f[1]-1.3-Math.cos(ph)*L,9.5,10,-1):gxIK(ax,ay,f[0]-Math.sin(ph)*L,f[1]-1.3-Math.cos(ph)*L,8.5,9.5,1),
   ex=k[2]+Math.sin(ph)*L,ey=k[3]+Math.cos(ph)*L,ta=clamp((hind?.38:.2)-ph,-.4,1.6),c=Math.cos(ta),s=Math.sin(ta),px=ex+c*1.5,py=ey+s*1.5,r1=hind?3.1:2.9,r2=hind?2:2.2;
  g.beginPath();gxTap(ax,ay,hind?(far?5.2:6.4):(far?3.8:4.6),k[0],k[1],r1);gxTap(k[0],k[1],r1,k[2],k[3],r2);gxTap(k[2],k[3],r2,ex,ey,1.8);g.moveTo(px+c*3.1,py+s*3.1);g.ellipse(px,py,3.1,1.8,ta,0,TAU);gxFill(col,1.1);
- if(!far){g.fillStyle='#f3ead0';g.beginPath();for(const d of [-1.1,.2,1.3]){const bx=px+c*2.5-s*d*.8,by=py+s*2.5+c*d*.8;g.moveTo(bx-s*.6,by+c*.6);g.lineTo(bx+c*(1.7+cl*1.6)+s*.3,by+s*(1.7+cl*1.6)+.5-c*.3);g.lineTo(bx+s*.6,by-c*.6)}g.fill();
+ if(!far){g.fillStyle='#f3ead0';g.beginPath();for(const d of [-1.1,.2,1.3]){const bx=px+c*2.5-s*d*.8,by=py+s*2.5+c*d*.8;g.moveTo(bx-s*.6,by+c*.6);g.lineTo(bx+c*(1.2+cl*.7)+s*.3,by+s*(1.2+cl*.7)+.5-c*.3);g.lineTo(bx+s*.6,by-c*.6)}g.fill();
   gxLines([[px+c*.6-s*1.2,py+s*.6+c*1.2,px+c*2.2-s*.2,py+s*2.2+c*.2]],'rgba(20,14,30,.4)',.7)}}
 /* the head, the middle of its skull at 0,0. m: how far the jaws are open; sn: how far the lips are drawn back; eb: the ears laid back; ex 2: dazed; d: which kind */
 function gxWolHead(q,k,d,m,sn,eb,ex){
  const [li,mid,dk,mn,ey]=k,tw=Math.max(0,Math.sin(q.t*1.7+q.n)-.9)*10*Math.sin(q.t*38),ja=m*.62,lp=2.7-sn*1.1;
  g.save();g.translate(-.4,-4.4);g.rotate(.14-eb*.9-tw*.04);gxPoly([-2.6,1,-.4,-9,2.8,-.4]);gxFill(dk,1);g.restore();
- /* the inside of the mouth, the tongue, the lower jaw with its fang */
- if(m>.1){gxPoly([-.5,1.6,14,1.4,.5+12.4*Math.cos(ja),3+12.4*Math.sin(ja),1,4]);g.fillStyle='#3a0f18';g.fill()}
+ /* the inside of the mouth, the tongue, the lower jaw with one small tooth */
+ if(m>.1){gxPoly([-.5,1.6,14,1.4,.5+12.4*Math.cos(ja),3+12.4*Math.sin(ja),1,4]);g.fillStyle='#7a2c40';g.fill()}
  g.save();g.translate(.5,2.4);g.rotate(ja);
- if(m>.1){g.fillStyle='#e0607a';g.beginPath();g.ellipse(6.6+(ex?3:0),-.5,4.6,1.3,ex?.3:.05,0,TAU);g.fill()}
+ if(m>.1){g.fillStyle='#f58ea2';g.beginPath();g.ellipse(7.6+(ex?3:0),-.5,5.2,1.5,ex?.3:.05,0,TAU);g.fill()}
  gxPoly([-1.5,-.7,11.4,-.4,12.9,.5,12.3,1.9,7,2.7,1,3.6,-2.5,2.4]);gxFill(lg(0,-.5,0,3.4,li,mid),1);
- if(m>.1){g.fillStyle='#fff8e6';g.beginPath();for(const [x,h] of [[10.5,2.8],[7.8,1.3],[5.8,1.2]]){g.moveTo(x-.9,-.2);g.lineTo(x,-.3-h);g.lineTo(x+.9,-.2)}g.fill()}
+ if(m>.1){g.fillStyle='#fff8e6';g.beginPath();for(const [x,h] of [[10.5,1.5]]){g.moveTo(x-.9,-.2);g.lineTo(x-.6,-.3-h);g.lineTo(x+.6,-.3-h);g.lineTo(x+.9,-.2)}g.fill()}
  g.restore();
  /* skull, muzzle, the ruff of the cheek */
  g.beginPath();g.moveTo(-6,2);g.quadraticCurveTo(-6.6,-5.4,-1.2,-6.3);g.quadraticCurveTo(3.4,-6.6,5.6,-4.1);g.lineTo(8,-3.1);g.lineTo(14,-2.4);g.quadraticCurveTo(16.7,-2.3,16.7,-.3);g.quadraticCurveTo(16.5,1.7,14.2,1.9);g.lineTo(11,lp-.3);g.lineTo(6,lp);
  g.quadraticCurveTo(2.4,3.2,1.2,5.6);g.lineTo(-.6,9.2);g.lineTo(-1.6,6.4);g.lineTo(-4.8,8.2);g.lineTo(-4.2,4.8);g.lineTo(-7.6,5.2);g.closePath();gxFill(lg(0,-5,0,7,mid,mid,li),1.2);
  gxPoly([6,-3.9,14.4,-2.3,15,-1.3,8.4,-1.4]);g.fillStyle=hexA(dk,.6);g.fill();
- /* gums and teeth */
- if(sn>.25){gxLines([[5.6,lp-.1,11,lp-.5,13.8,1.5]],'#8a2c3c',1.1)}
- g.fillStyle='#fff8e6';g.beginPath();g.moveTo(11.5,lp-.5);g.lineTo(12.4,lp+2+sn*.9);g.lineTo(13.3,lp-.6);if(sn>.2)for(const x of [6.6,8.2,9.8]){g.moveTo(x-.75,lp-.2);g.lineTo(x,lp+1.3*sn);g.lineTo(x+.75,lp-.25)}g.fill();
+ /* one small blunt tooth */
+ g.fillStyle='#fff8e6';g.beginPath();g.moveTo(11.4,lp-.5);g.lineTo(11.7,lp+1.2+sn*.4);g.lineTo(12.9,lp+1.2+sn*.4);g.lineTo(13.2,lp-.6);g.fill();
  g.beginPath();g.ellipse(15.8,-1,1.7,1.45,0,0,TAU);g.fillStyle='#14101a';g.fill();g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(15.4,-1.6,.45,0,TAU);g.fill();
- /* the eye under a heavy brow */
+ /* the eye: round and white, with a coloured iris and a highlight, under a cheeky brow */
  if(ex===2)gxLines([[3,-3.6,5.8,-1],[5.8,-3.6,3,-1]],OL,1.2);
  else if(q.bk&&sn<.2)gxLines([[2.2,-1.8,4.4,-1.4,6.8,-2.4]],OL,1.1);
- else{halo(4.4,-2.4,4.4,ey,.5);g.beginPath();g.moveTo(1.6,-1.2);g.quadraticCurveTo(4.2,-5.4,7.4,-2.7);g.quadraticCurveTo(4.8,.1,1.6,-1.2);g.closePath();g.fillStyle=ey;g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
-  g.fillStyle='#1a0c08';g.beginPath();g.ellipse(5,-2.2+q.lk*.5,.7,1.3,0,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(3.9,-2.9,.5,0,TAU);g.fill()}
- gxLines([[1,-4.2+sn*.3,4.4,-4.7+sn*.5,7.6,-2.9+sn*.4]],mn,1.6);
- /* old scars on the muzzle, and one over the eye */
- gxLines(d===0?[[9.4,-2.9,10.6,.6],[11.4,-2.6,12.2,.2],[3.6,-6.2,5.2,-4.6],[5.4,-.6,6,1.2]]:[[9.4,-2.9,10.6,.6],[11.4,-2.6,12.2,.2]],'rgba(255,240,228,.8)',.8);
- /* the near ear, torn */
- g.save();g.translate(-3.2,-4.6);g.rotate(-eb*1.05+tw*.05);g.beginPath();g.moveTo(-3,1.4);g.lineTo(-1.8,-10.4);g.lineTo(-.1,-6.9);g.lineTo(-1.2,-5.4);g.lineTo(1,-4.3);g.lineTo(3.2,-.4);g.closePath();gxFill(lg(-3,0,3,0,mid,dk),1.1);
+ else{g.beginPath();g.arc(4.5,-2.3,2.5,0,TAU);gxFill('#ffffff',.8);g.fillStyle=ey;g.beginPath();g.arc(5.1,-2.2+q.lk*.5,1.6,0,TAU);g.fill();
+  g.fillStyle='#1a0c08';g.beginPath();g.arc(5.3,-2.2+q.lk*.5,.9,0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(4.4,-3,.6,0,TAU);g.fill()}
+ gxLines([[1.2,-5+sn*.9,4.4,-5.7+sn*1.1,7.6,-4.6+sn*1.5]],mn,1.5);
+ /* whisker freckles on the muzzle; the grey one has some over the eye too */
+ g.fillStyle=hexA(mn,.7);g.beginPath();for(const [x,y] of d===0?[[9.6,-.4],[11.2,-1.2],[11.6,.4],[2.4,-6],[4,-6.6]]:[[9.6,-.4],[11.2,-1.2],[11.6,.4]]){g.moveTo(x+.5,y);g.arc(x,y,.5,0,TAU)}g.fill();
+ /* the near ear, its tip bent */
+ g.save();g.translate(-3.2,-4.6);g.rotate(-eb*1.05+tw*.05);g.beginPath();g.moveTo(-3,1.4);g.lineTo(-1.8,-9.2);g.quadraticCurveTo(-1,-10.8,.6,-9.4);g.lineTo(3.2,-.4);g.closePath();gxFill(lg(-3,0,3,0,mid,dk),1.1);
  gxPoly([-1.7,.2,-1.5,-6.6,.9,-1.2]);g.fillStyle='rgba(70,24,36,.55)';g.fill();g.restore()}
 /* the tail from its root: a the way it points, cu how it curls */
 function gxWolTail(x,y,a,cu,k,t){
@@ -14785,24 +14784,30 @@ GXF.wolf=(o,q)=>{
  g.save();g.translate(hX,hY);g.rotate(hR);gxWolHead(q,k,d,M,sN,eB,ex);g.restore();
  g.restore()};
 GXD.wolf={k:'roll',lie:[13,13],c:['#d8d2c4','#8a8478','#ffd92e']};
-/* ===== the wraith: a hooded thing of smoke that flies (its chest is at 0,0). A tall cowl with nothing in it but two eyes, a shroud torn into long
-   streamers that never stop flowing and sweep back as it moves, long finger bones on thin arms, a broken chain on one wrist, an ember in a tear over
-   its heart. Faded (o.phz) it is a pale blue outline with blue eyes; solid it is dark cloth with red eyes and the ember lit. It hovers with hanging
-   hands, reaches for the hero as it drifts, gathers its shroud and raises one great claw behind it (the eyes turn red), rakes it down and forward,
-   and when dazed its hood is blown back off a frightened little skull.
+/* ===== the wraith: a cheeky little ghost that flies (its chest is at 0,0; the owner, 2026-12-22: "tone down the regular enimies scarilism"). A tall
+   cowl round a pale face with big round eyes and a smile, a shroud whose rounded hem never stops flowing and sweeps back as it moves, mittens on thin
+   arms, a gold cuff with a bell on one wrist, a gold star over its heart. Faded (o.phz) it is a pale blue outline; solid it is bright cloth and the
+   star is lit. It hovers with hanging hands, reaches for the hero as it drifts, gathers its shroud and raises one great mitten behind it (cheeky brows,
+   an open grin), sweeps it down and forward, and when dazed its hood is blown back off a round, worried head.
    Three kinds by its own number (q.n): violet with a tall peak, deep blue with a long drooping tip, plum with a torn two-pointed cowl ===== */
-const GXWRA=[{c:['#6a4a9e','#3a2864','#1a1230'],h:0},{c:['#3f5aa0','#22305e','#10162e'],h:1},{c:['#8a3f7a','#4c2050','#220e28'],h:2}];
+/* round friendly eyes: L holds x,y,r of each eye; ic the iris; lx,ly where they look (-1..1); bk: shut (a small curve) */
+function gxSbEyes(L,ic,lx,ly,bk){const n=L.length;g.lineCap='round';
+ if(bk){g.beginPath();for(let i=0;i<n;i+=3){const r=L[i+2];g.moveTo(L[i]-r*.9,L[i+1]);g.quadraticCurveTo(L[i],L[i+1]+r*.9,L[i]+r*.9,L[i+1])}g.strokeStyle=OL;g.lineWidth=.9;g.stroke();return}
+ g.beginPath();for(let i=0;i<n;i+=3){g.moveTo(L[i]+L[i+2],L[i+1]);g.arc(L[i],L[i+1],L[i+2],0,TAU)}g.strokeStyle=OL;g.lineWidth=1.5;g.stroke();g.fillStyle='#ffffff';g.fill();
+ const dot=(k,ox,oy)=>{g.beginPath();for(let i=0;i<n;i+=3){const r=L[i+2],x=L[i]+(lx*.34+ox)*r,y=L[i+1]+(ly*.34+oy)*r;g.moveTo(x+r*k,y);g.arc(x,y,r*k,0,TAU)}g.fill()};
+ g.fillStyle=ic;dot(.68,0,0);g.fillStyle='#1c1528';dot(.4,0,0);g.fillStyle='#ffffff';dot(.2,-.24,-.28)}
+const GXWRA=[{c:['#9a8cf2','#6f5fd0','#4a3f9c'],h:0},{c:['#6cb6f6','#3f86d6','#2a5aa4'],h:1},{c:['#d09cf0','#a06cd4','#6e4aa0'],h:2}];
 /* the shroud's path: wd half as wide at the shoulders, len long, swept back by sw, five streamers; ph and k make each layer flow by itself */
 function gxWraShroud(wd,len,sw,ph,k,t){
  const X=(x,y)=>{const u=clamp((y+9)/(len+9),0,1.4);return x-sw*u*u+Math.sin(t*3.2+ph+y*.16)*2.4*u};
  g.beginPath();g.moveTo(-wd,-10);g.lineTo(wd-1,-10);g.quadraticCurveTo(X(wd+2,2),2,X(wd*.8,len*.42),len*.42);
  for(let i=0;i<5;i++){const x=lerp(wd*.8,-wd*.85,(i+.5)/5),y=len*(.62+.2*hsh(k,i))+(i===2?len*.06:0),x2=lerp(wd*.8,-wd*.85,(i+1)/5),y2=len*(.4+.12*hsh(k,i+9)),s=Math.sin(t*4.2+i*1.7+ph)*1.8;
-  g.quadraticCurveTo(X(x+1.6,(y+y2)/2)+s*.5,(y+y2)/2,X(x,y)+s,y);g.quadraticCurveTo(X(x-1.2,(y+y2)/2)+s*.5,(y+y2)/2,X(x2,y2),y2)}
+     {const x0=lerp(wd*.8,-wd*.85,i/5),yc=y2+(y-y2)*1.33;g.bezierCurveTo(X(x0+.5,yc)+s,yc,X(x2-.5,yc)+s,yc,X(x2,y2),y2)}}
  g.quadraticCurveTo(X(-wd-2.4,2),2,-wd,-10);g.closePath()}
-/* a hand of long finger bones at x,y along angle a: sz its size, sp how far the fingers spread, cu how far they curl; ol: the dark rim, or none */
-function gxWraHand(x,y,a,sz,sp,cu,c,ol){const L=[];for(let i=0;i<4;i++){const b=a+(i-1.4)*(.2+sp*.3),l=(5.6-Math.abs(i-1.5)*.8)*sz,mx=x+Math.cos(b)*l,my=y+Math.sin(b)*l,d=b+cu*(i<3?1:-.4);L.push([x,y,mx,my,mx+Math.cos(d)*l*.8,my+Math.sin(d)*l*.8])}
- {const b=a+1.25+sp*.3;L.push([x,y,x+Math.cos(b)*3.4*sz,y+Math.sin(b)*3.4*sz])}
- if(ol)gxLines(L,ol,1.2*sz+2);gxLines(L,c,1.2*sz);g.beginPath();g.arc(x,y,1.7*sz,0,TAU);gxFill(c,1,ol)}
+/* a soft mitten at x,y along angle a: sz its size, sp how wide it opens, cu how far it bends; ol: the dark rim, or none */
+function gxWraHand(x,y,a,sz,sp,cu,c,ol){const b=a+1.15+sp*.3,d=a+cu*.3;
+ g.beginPath();g.ellipse(x+Math.cos(b)*3.3*sz,y+Math.sin(b)*3.3*sz,2.6*sz,1.6*sz,b,0,TAU);gxFill(c,1,ol);
+ g.beginPath();g.ellipse(x+Math.cos(d)*4.3*sz,y+Math.sin(d)*4.3*sz,5.3*sz,(3.1+sp*.9)*sz,d,0,TAU);gxFill(c,1,ol)}
 GXF.wraith=(o,q)=>{
  const v=GXWRA[q.n%3],t=q.t,G9=(n,x,r)=>gxS(o,n,x,r),e=ease(q.wu),fd=o.phz?1:0,al=g.globalAlpha,
   ol=fd?'#4f95f5':OL,C=fd?['rgba(84,136,236,.42)','rgba(70,110,220,.36)','rgba(50,80,190,.3)']:v.c,bn=fd?'#cfe8ff':'#ddd4ee',fl=(f,w)=>gxFill(f,w===undefined?1.2:w,ol),
@@ -14816,7 +14821,7 @@ GXF.wraith=(o,q)=>{
  else if(o.s==='solid'){by=hov+2;L=.14;ln=29;nh=[9,13+hov*.4];fh=[13,12];ex=.9}
  const X=G9('x',bx,r),Y=G9('y',by,r),l=G9('l',L,r),SW=G9('sw',sw+Math.sin(t*1.3+q.n)*1.5,7),LN=G9('ln',ln,r),nX=G9('nx',nh[0],r),nY=G9('ny',nh[1],r),NA=G9('na',na,r),NS=G9('ns',ns,r),SP=G9('sp',nsp,r),CU=G9('cu',ncu,r),
   fX=G9('fx',fh[0],r),fY=G9('fy',fh[1],r),FA=G9('fa',fa,r),HD=G9('hd',hood,14),EX=G9('ex',ex,14),cs=Math.cos(l),sn=Math.sin(l),at=(x,y)=>[X+x*cs-y*sn,Y+x*sn+y*cs],hot=fd?(q.wd?e:0):1,
-  ec=fd?mix('#8ad8ff','#ff4a6a',hot):'#ff4a6a',arm=(sx,sy,hx,hy,ha,sz,sp,cu,f)=>{const s=at(sx,sy),a=gxLimb(s[0],s[1],hx,hy,12.5,13,1,3.4,2.4,3.1,f,1.1);if(fd){g.strokeStyle=ol;g.lineWidth=1.1;g.stroke()}gxWraHand(hx,hy,ha,sz,sp,cu,bn,fd?0:OL);return a};
+  ec=fd?mix('#3f8ae0','#d85aa8',hot):'#7a4ad8',arm=(sx,sy,hx,hy,ha,sz,sp,cu,f)=>{const s=at(sx,sy),a=gxLimb(s[0],s[1],hx,hy,12.5,13,1,3.4,2.4,3.1,f,1.1);if(fd){g.strokeStyle=ol;g.lineWidth=1.1;g.stroke()}gxWraHand(hx,hy,ha,sz,sp,cu,bn,fd?0:OL);return a};
  g.globalAlpha=al*(fd?.62:1);
  /* the back of the shroud, the far arm */
  g.save();g.translate(X,Y);g.rotate(l);if(!fd){gxWraShroud(12.5,LN+3,SW*1.25+2,2.1,q.n+4,t);fl(C[2])}g.restore();
@@ -14825,45 +14830,46 @@ GXF.wraith=(o,q)=>{
  g.save();g.translate(X,Y);g.rotate(l);
  gxWraShroud(11,LN,SW,0,q.n,t);fl(fd?C[0]:lg(6,-10,-6-SW*.5,LN*.8,C[0],C[1],C[2]));
  if(!fd)gxLines([[-5,-6,-6.6-SW*.1,6,-5-SW*.3,14],[2,-4,2.6-SW*.12,8,1-SW*.34,16],[7.4,-5,8-SW*.06,5]],'rgba(214,190,255,.24)',1);
- {const p=.7+.3*Math.sin(t*5+q.n),h=fd?'#7fc8ff':'#ff7a4a';g.beginPath();g.moveTo(1,-2.6);g.lineTo(4.4,-5);g.lineTo(5.6,-1.4);g.lineTo(8.6,.6);g.lineTo(5.6,3);g.lineTo(4.6,7.4);g.lineTo(2.4,3);g.lineTo(-.6,2);g.closePath();g.fillStyle=fd?'rgba(8,16,44,.7)':'#0b0714';g.fill();
-  halo(4,1,fd?5:9,h,(fd?.5:.9)*p);g.fillStyle=fd?'#bfe6ff':'#ffd9a0';g.beginPath();g.moveTo(4,-1.6);g.lineTo(5.8,.9);g.lineTo(4.2,3.2);g.lineTo(2.4,1);g.closePath();g.fill()}
- /* the cowl: blown back off a small frightened skull when it is dazed */
+   {const p=.7+.3*Math.sin(t*5+q.n);halo(4,1,fd?5:8,fd?'#7fc8ff':'#fff2a8',(fd?.5:.7)*p);gxPoly([4,-3.6,5.2,-.2,8.4,1,5.2,2.2,4,5.6,2.8,2.2,-.4,1,2.8,-.2]);g.closePath();gxFill(fd?'#bfe6ff':'#ffe27a',.8,ol)}
+ /* the cowl: blown back off a round, worried head when it is dazed */
  if(HD>.5){const s=Math.sin(t*9+q.a);g.beginPath();g.moveTo(-10,-6);g.quadraticCurveTo(-21,-9,-25,-19+s*1.6);g.quadraticCurveTo(-15,-21,-7,-15);g.quadraticCurveTo(2,-9,11,-6.4);g.quadraticCurveTo(1,-2.4,-10,-6);g.closePath();fl(lg(-6,-18,-10,-4,C[0],C[1]));
-  gxLines([[3,-12,2,-7]],OL,4.4);gxLines([[3,-12,2,-7]],bn,2.2);
-  g.save();g.translate(4.6+s*.6,-18.6);g.rotate(-.1+s*.05);gxPoly([-6.6,-.6,-5.6,-6.4,0,-7.6,5.6,-6,6.8,-.6,6,3,4.6,6+Math.abs(s),-.6,6.2+Math.abs(s),-3,3.4],1);gxFill(radg(-1,-3,1,10,'#ffffff','#e2daf0','#9c90b8'),1.2);
-  g.fillStyle='#120a1c';g.beginPath();g.ellipse(-.2,-.8,2.3,2.6,0,0,TAU);g.ellipse(4.6,-1,1.7,2.3,0,0,TAU);g.moveTo(2.6,1.8);g.lineTo(3.6,2);g.lineTo(3,3.2);g.fill();
-  gxEyes([.1+s*.5,-.6,.7,4.8+s*.4,-.8,.6],'#ffb0c0',.5);gxLines([[-2.6,-4.6,.6,-5.4],[3.6,-5.4,6,-4.6],[1,4.4,2.2,5,3.4,4.3,4.6,5]],'rgba(40,30,60,.75)',.8);g.restore()}
+     gxLines([[3,-12,2,-7]],OL,6.4);gxLines([[3,-12,2,-7]],'#eef0ff',4.2);
+   g.save();g.translate(4.6+s*.6,-18.6);g.rotate(-.1+s*.05);g.beginPath();g.ellipse(0,-.8,7,7.2,0,0,TAU);gxFill(radg(-1,-3,1,10,'#ffffff','#eef0ff','#b6baf0'),1.2);
+   gxSbEyes([-.8+s*.4,-1.4,2.5,4.4+s*.3,-1.6,2.1],ec,s*.6,.5);gxLines([[-3.6,-4.6,-.4,-5.8],[3,-5.8,5.8,-4.8]],OL,.9);
+   g.beginPath();g.ellipse(2.2,3.4,1.3,1+Math.abs(s)*.5,0,0,TAU);g.fillStyle='#5a4a8a';g.fill();g.restore()}
  else{const ts=-SW*.34+Math.sin(t*2.6+q.n)*.8;g.beginPath();g.moveTo(-10,-6);
   if(v.h===0){g.quadraticCurveTo(-13.6,-22,-7+ts,-43);g.quadraticCurveTo(3,-35,13.4,-25.6)}
   else if(v.h===1){g.quadraticCurveTo(-11,-17,-13,-23);g.quadraticCurveTo(-18+ts,-22,-24+ts*1.6,-15+Math.sin(t*3+q.n)*1.5);g.quadraticCurveTo(-21+ts,-33,-5,-37);g.quadraticCurveTo(7,-35.4,13.4,-25.6)}
   else{g.quadraticCurveTo(-13.6,-22,-12+ts,-38);g.lineTo(-5.4,-31.6);g.lineTo(-.6+ts*.6,-43);g.quadraticCurveTo(7.4,-34,13.4,-25.6)}
   g.quadraticCurveTo(15.4,-22.6,13.4,-20);g.quadraticCurveTo(15,-12,11,-6.4);g.quadraticCurveTo(1,-2.4,-10,-6);g.closePath();fl(fd?C[0]:lg(8,-34,-10,-8,C[0],C[1],C[2]));
   /* the dark inside it and the eyes */
-  g.beginPath();g.moveTo(4,-28);g.quadraticCurveTo(11.4,-28,12.6,-21.6);g.quadraticCurveTo(13.4,-14,9.4,-9.4);g.quadraticCurveTo(4,-8.6,2.2,-14);g.quadraticCurveTo(.6,-23,4,-28);g.closePath();g.fillStyle=fd?'rgba(8,16,44,.75)':'#07040e';g.fill();
+  g.beginPath();g.moveTo(4,-28);g.quadraticCurveTo(11.4,-28,12.6,-21.6);g.quadraticCurveTo(13.4,-14,9.4,-9.4);g.quadraticCurveTo(4,-8.6,2.2,-14);g.quadraticCurveTo(.6,-23,4,-28);g.closePath();g.fillStyle=fd?'rgba(224,238,255,.85)':radg(8,-20,1,11,'#ffffff','#eceeff','#b4b8ee');g.fill();g.strokeStyle=ol;g.lineWidth=.9;g.stroke();
   if(!fd){gxLines([[-4,-30,-7,-20,-6,-11]],'rgba(214,190,255,.3)',1);
-   g.fillStyle='rgba(230,214,255,.5)';g.beginPath();for(let i=0;i<4;i++){const x=-6.6+i*4.4,y=-6.6+Math.sin(i*1.1)*1.4;g.moveTo(x-1.3,y-1.6);g.lineTo(x,y);g.lineTo(x+1.3,y-1.6);g.lineTo(x,y-.8);g.closePath()}g.fill()}
-  g.globalAlpha=al*(fd?.95:1);{const w=q.bk&&!q.wd?.35:1;gxEyes([6.6,-19.4+q.lk*1.4,1.5*EX*w,10.9,-19.7+q.lk*1.3,1.2*EX*w],ec,.9)}g.globalAlpha=al*(fd?.62:1)}
+   g.fillStyle='rgba(230,214,255,.5)';g.beginPath();for(let i=0;i<4;i++){const x=-6.6+i*4.4,y=-6.6+Math.sin(i*1.1)*1.4;g.moveTo(x+1.1,y-1);g.arc(x,y-1,1.1,0,TAU)}g.fill()}
+  g.globalAlpha=al*(fd?.95:1);{const k=.85+.15*EX;gxSbEyes([5.7,-19.7,2.5*k,10.5,-19.9,2.1*k],ec,.7,q.lk*.6,q.bk&&!q.wd);
+     if(q.wd||q.at){gxLines([[3.4,-24.2,6.8,-22.9],[9.6,-23,12.2,-24.1]],OL,.9);g.beginPath();g.moveTo(5.6,-15);g.quadraticCurveTo(8.4,-9.6,11.2,-15.2);g.closePath();g.fillStyle='#5a3a8a';g.fill()}
+     else gxLines([[5.6,-14.8,8.2,-13.2,10.8,-15]],'#4a3a7a',.9)}g.globalAlpha=al*(fd?.62:1)}
  g.restore();
  /* the near arm: a ragged sleeve, the long hand, the broken chain on its wrist */
  {const a=arm(-3,-7,nX,nY,NA,NS,SP,CU,fd?C[0]:lg(0,-8,nX,nY,C[0],C[1])),wx=lerp(a[0],a[2],.8),wy=lerp(a[1],a[3],.8),cw=Math.sin(t*3.4+q.n)*1.6-SW*.22;
-  g.beginPath();for(let i=0;i<3;i++){const x=wx+cw*(i+.6)*.5,y=wy+2.4+i*3.3;g.moveTo(x+(i%2?.9:1.7),y);g.ellipse(x,y,i%2?.9:1.7,2,cw*.08,0,TAU)}
-  if(!fd){g.strokeStyle=OL;g.lineWidth=2.6;g.stroke()}g.strokeStyle=fd?'#bfe0ff':'#9aa2b4';g.lineWidth=1;g.stroke();
-  g.beginPath();g.moveTo(wx-3.2,wy-1);g.lineTo(wx+3,wy-1.4);g.lineTo(wx+3.2,wy+1.4);g.lineTo(wx-3,wy+1.8);g.closePath();fl(fd?C[0]:gxIron(wx-3,wy-2,wx+3,wy+2),.9)}
+  g.beginPath();g.moveTo(wx,wy+1);g.lineTo(wx+cw*.6,wy+4.4);g.moveTo(wx+cw*.6+1.7,wy+6);g.arc(wx+cw*.6,wy+6,1.7,0,TAU);
+   if(!fd){g.strokeStyle=OL;g.lineWidth=2.6;g.stroke()}g.strokeStyle=fd?'#bfe0ff':'#ffd76a';g.lineWidth=1.6;g.stroke();
+  g.beginPath();g.moveTo(wx-3.2,wy-1);g.lineTo(wx+3,wy-1.4);g.lineTo(wx+3.2,wy+1.4);g.lineTo(wx-3,wy+1.8);g.closePath();fl(fd?C[0]:'#ffd76a',.9)}
  g.globalAlpha=al};
 /* the blow: three claw lines raked down from behind it */
 GXS.wraith=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=lerp(-2.2,.62,ease(Math.min(1,p*1.3)));
  for(let i=0;i<3;i++){g.globalAlpha=a0*(1-p*p)*(i===1?1:.8);crescent(4,-8+i*1.5,46-i*7.5,-2.1+i*.12,a-i*.05,i===1?'#ffffff':'#c79cff',1,.17)}
  g.globalAlpha=a0*(1-p*p)*.8;crescent(4,-7,49,-1.9,a,'#ff5a7a',1,.05);g.globalAlpha=a0};
-GXD.wraith={k:'wisp',c:['#6a4a9e','#c79cff','#ff4a6a']};
+GXD.wraith={k:'wisp',c:['#8f8ef0','#d6c4ff','#9fd4ff']};
 /* ===== the zombie: someone long dead who will not lie still. A slumped sack of a body in grey-green skin that is too wide, one shoulder higher than the
-   other, the head hanging far forward and lolling, the jaw hanging, one big glowing eye and one small dull one, a torn shirt, a hole in its side where
-   the ribs show as pale bars, grass and a small mushroom growing on its back, one boot, two flies. It shambles: one leg steps, the other is dragged, and
-   the whole body lurches after it. It rears back with both arms high and the mouth wide, then falls forward on the hero with both claws. Killed once it
+   other, the head hanging far forward and lolling, a yawning mouth with one buck tooth and a tongue hanging out, one big and one small sleepy eye, a
+   torn shirt with a checked patch, grass and a small mushroom growing on its back, one boot, two butterflies that will not leave it alone. It shambles: one leg steps, the other is dragged, and
+   the whole body lurches after it. It rears back with both arms high and the mouth wide, then flops forward on the hero with both hands. Killed once it
    drops flat on its face, its fingers scratch the ground, and it rises again stiff as a board.
    Three kinds by its own number (q.n): a farmer with a straw hat and one brace, a guard in a rusted cuirass and kettle hat, a bride in rags with a veil ===== */
-const GXZOM=[{s:['#bccb9c','#8a9e74','#53664a'],sh:['#93a2b4','#56647a'],p:['#75522f','#3e2a17'],h:0},{s:['#aec2ba','#78908a','#465a58'],sh:['#a4714a','#5a3420'],p:['#56526a','#2c2a3a'],h:1},{s:['#cdd3b0','#9ca684','#5e6852'],sh:['#ece5d2','#a79e8a'],p:['#9ca684','#5e6852'],h:2}];
-/* a claw hand: a palm and three crooked fingers along angle a; sp: how far they spread */
-function gxZomHand(x,y,a,c,sp){g.beginPath();for(let i=-1;i<2;i++){const b=a+i*(.5+sp*.25),l=6-Math.abs(i)*.8,px=Math.cos(b+1.57)*1.25,py=Math.sin(b+1.57)*1.25;g.moveTo(x+px,y+py);g.lineTo(x+Math.cos(b)*l,y+Math.sin(b)*l);g.lineTo(x-px,y-py);g.closePath()}g.moveTo(x+2.8,y);g.arc(x,y,2.8,0,TAU);gxFill(c,1.1)}
+const GXZOM=[{s:['#cfe0a2','#a3bf7c','#6a8650'],sh:['#9fb2cc','#66789a'],p:['#8a6236','#523a1e'],h:0},{s:['#bcdcc6','#8cb49c','#587a68'],sh:['#a4714a','#5a3420'],p:['#56526a','#2c2a3a'],h:1},{s:['#e2e2a8','#b4bc82','#747e52'],sh:['#f4ecd8','#b4a890'],p:['#b4bc82','#747e52'],h:2}];
+/* a clumsy hand: a palm and three short round fingers along angle a; sp: how far they spread */
+function gxZomHand(x,y,a,c,sp){g.beginPath();for(let i=-1;i<2;i++){const b=a+i*(.5+sp*.25),l=4.7-Math.abs(i)*.6,cx=x+Math.cos(b)*l*.55,cy=y+Math.sin(b)*l*.55;g.moveTo(cx+Math.cos(b)*l*.5,cy+Math.sin(b)*l*.5);g.ellipse(cx,cy,l*.5,1.35,b,0,TAU)}g.moveTo(x+2.8,y);g.arc(x,y,2.8,0,TAU);gxFill(c,1.1)}
 /* a leg in torn trousers; bt: it wears the boot, else the foot is bare */
 function gxZomLeg(hx,hy,fx,fy,r,v,far,bt){const k=v.s,a=gxLimb(hx,hy,fx-.8,fy-3,9.6,9.6,-1,4,3.3,2.5,far?v.p[1]:lg(hx-4,0,hx+4,0,v.p[0],v.p[1]),1.2);
  if(v.h!==2){g.beginPath();gxTap(lerp(a[0],a[2],.62),lerp(a[1],a[3],.62),2.6,a[2],a[3],2.3);gxFill(far?k[2]:k[1],1)}
@@ -14874,29 +14880,29 @@ function gxZomLeg(hx,hy,fx,fy,r,v,far,bt){const k=v.s,a=gxLimb(hx,hy,fx-.8,fy-3,
 /* the head, its middle at 0,0. m: how far the jaw hangs; e: 0 dull, 1 wild, 2 dazed */
 function gxZomHead(q,v,m,e){
  const k=v.s,t=q.t,jy=m*4.6;
- /* the jaw, hanging askew, and the dark mouth with a few teeth */
+ /* the jaw, hanging in a yawn, and the tongue that lolls out of it */
  gxPoly([-4.6,2,-4,7+jy*.6,1,10.4+jy*.9,7.6,9.6+jy,9.6,6+jy*.8,9,2],1);gxFill(lg(0,4,2,12+jy,k[1],k[2]),1.2);
- g.beginPath();g.moveTo(-.6,3.6);g.lineTo(9,3);g.quadraticCurveTo(9,6.6+jy,6.6,7.4+jy);g.quadraticCurveTo(2,8.4+jy,-.6,3.6);g.closePath();g.fillStyle='#2a1420';g.fill();
- if(m>.5){g.fillStyle='#7a9a5a';g.beginPath();g.ellipse(4.6,6.2+jy,2.6,1.2,-.1,0,TAU);g.fill()}
- g.fillStyle='#e9e2be';g.beginPath();for(const x of [2.6,6.8]){g.moveTo(x-1,7.6+jy);g.lineTo(x-.2,5+jy);g.lineTo(x+1,7.2+jy)}g.fill();
+ g.beginPath();g.moveTo(-.6,3.6);g.lineTo(9,3);g.quadraticCurveTo(9,6.6+jy,6.6,7.4+jy);g.quadraticCurveTo(2,8.4+jy,-.6,3.6);g.closePath();g.fillStyle='#7a3440';g.fill();
+ g.beginPath();g.moveTo(4,5.4+jy*.8);g.quadraticCurveTo(8.4,4.8+jy*.8,10.6,6.2+jy);g.quadraticCurveTo(12.2,9.6+jy+Math.sin(t*3+q.n)*.5,9.6,10.4+jy);g.quadraticCurveTo(6.4,10.2+jy,4,5.4+jy*.8);g.closePath();gxFill('#f58ea2',.9);gxLines([[6.4,6.6+jy,9.2,8.4+jy]],'rgba(170,60,80,.6)',.7);
  /* the skull: lumpy, with a sunken cheek */
  gxPoly([-8.4,-2,-7.4,-9,-1,-11,6.4,-9.4,9.4,-4,9.6,1.6,7.4,4.8,1,4.6,-3,5.4,-7.8,3],1);gxFill(radg(0,-6,1,15,k[0],k[1],k[2]),1.3);
- g.fillStyle='#e9e2be';g.beginPath();for(const [x,l] of [[3,2.2],[5.4,1.4],[8,2]]){g.moveTo(x-.9,4.4);g.lineTo(x,4.4+l);g.lineTo(x+.9,4.4)}g.fill();
+ g.beginPath();g.rect(4.2,4.2,2.3,2.5);gxFill('#fff8e2',.7);   /* one buck tooth */
  gxLines([[-1,2.8,1.4,1.2,1,3.2]],'rgba(30,40,28,.45)',.8);
- /* the ear, torn */
- g.beginPath();g.moveTo(-5,-3);g.quadraticCurveTo(-9.6,-5,-9.4,-1);g.lineTo(-8,-.4);g.lineTo(-8.6,1.6);g.quadraticCurveTo(-6,2.4,-4.6,.4);g.closePath();gxFill(k[1],1);
- /* a stitched scar, thin hair */
- gxLines([[-4.6,-9,-1.6,-6.6],[-3.9,-6.9,-2.7,-8.5],[-2.6,-6,-1.5,-7.5]],'rgba(30,40,28,.6)',.75);
+ /* the ear, round */
+ g.beginPath();g.moveTo(-5,-3);g.quadraticCurveTo(-9.8,-5,-9.6,-1);g.quadraticCurveTo(-9,2.6,-4.6,.4);g.closePath();gxFill(k[1],1);
+ /* a few freckles, thin hair */
+ g.fillStyle='rgba(60,80,40,.4)';g.beginPath();for(const [x,y] of [[-4.4,-7.6],[-2.4,-8.4],[-2.8,-6.2]]){g.moveTo(x+.6,y);g.arc(x,y,.6,0,TAU)}g.fill();
  if(v.h===0)gxLines([[-6,-9,-9,-7-Math.sin(t*3)*.5],[-6.8,-7,-9.6,-3.6]],'#3a3426',1);
- /* the eyes: one big and glowing in a dark socket, one small and dull under a drooping lid */
- g.fillStyle='#1c2418';g.beginPath();g.ellipse(2.6,-2.6,3.5,3.7,0,0,TAU);g.ellipse(8.2,-2.8,1.9,2.4,0,0,TAU);g.fill();
- if(e===2)gxLines([[1,-4.2,4.2,-1],[4.2,-4.2,1,-1]],'#d8ff6a',1.2);
- else if(q.bk&&!e)gxLines([[.4,-2.4,4.8,-2.4]],k[2],1.4);
- else{gxEyes([2.7,-2.5+q.lk,e?2.9:2.3],'#d8ff6a',e?1:.75);g.fillStyle='#1c2418';g.beginPath();g.arc(3.3,-2.4+q.lk*1.4,e?.6:.8,0,TAU);g.fill()}
- g.fillStyle='#c9cdb8';g.beginPath();g.arc(8.3,-2.4,1.25,0,TAU);g.fill();g.fillStyle='#6a7462';g.beginPath();g.arc(8.6,-2.2,.5,0,TAU);g.fill();
+ /* the eyes: one big, one small, round and white with a green iris; heavy lids hang over them until something wakes it up */
+ g.beginPath();g.ellipse(2.6,-2.6,3.4,3.6,0,0,TAU);g.moveTo(10.1,-2.8);g.ellipse(8.2,-2.8,1.9,2.3,0,0,TAU);gxFill('#fffdf0',.8);
+ if(e===2)gxLines([[1,-4.2,4.2,-1],[4.2,-4.2,1,-1],[7.3,-3.8,9.1,-1.8],[9.1,-3.8,7.3,-1.8]],'#3a4a30',1.1);
+ else if(q.bk&&!e){g.beginPath();g.ellipse(2.6,-2.6,3.4,3.6,0,0,TAU);g.moveTo(10.1,-2.8);g.ellipse(8.2,-2.8,1.9,2.3,0,0,TAU);gxFill(k[1],.8);gxLines([[.2,-1.6,2.6,-.8,5,-1.6]],k[2],1.1)}
+ else{const py=e?-2.6:-1.5;g.fillStyle='#5aa63c';g.beginPath();g.arc(3,py+q.lk,e?1.5:1.9,0,TAU);g.fill();g.fillStyle='#1c2418';g.beginPath();g.arc(3.2,py+q.lk,e?.7:1,0,TAU);g.arc(8.5,e?-2.8:-2.1,e?.6:.8,0,TAU);g.fill();
+  g.fillStyle='#ffffff';g.beginPath();g.arc(2.3,py-.8+q.lk,.6,0,TAU);g.fill();
+  if(!e){g.beginPath();g.ellipse(2.6,-2.6,3.4,3.6,0,PI*.98,TAU*1.01);g.closePath();g.moveTo(10.1,-2.8);g.ellipse(8.2,-2.8,1.9,2.3,0,PI,TAU);g.closePath();gxFill(k[1],.8)}}
  /* the brow, drooping, and the hole of a nose */
  g.beginPath();g.moveTo(-1.6,-5.4);g.quadraticCurveTo(2.6,-8.6-(e===1?1.2:0),6.2,-5.6);g.quadraticCurveTo(8.4,-6.4,10.4,-3.4);g.lineTo(9.8,-2.6);g.quadraticCurveTo(8.2,-4.6,6.2,-3.9);g.quadraticCurveTo(2.6,-6.6-(e===1?1.2:0),-1.6,-5.4);g.closePath();g.fillStyle=k[2];g.fill();
- g.fillStyle='#2a1420';g.beginPath();g.ellipse(8.6,1.4,.7,1,.3,0,TAU);g.fill();gxLines([[-.6,1,4.6,1.6]],'rgba(30,40,28,.4)',.8);
+ g.fillStyle='#5a3a40';g.beginPath();g.ellipse(8.6,1.4,.7,1,.3,0,TAU);g.fill();gxLines([[-.6,1,4.6,1.6]],'rgba(30,40,28,.4)',.8);
  /* headgear: a torn straw hat, a rusted kettle hat, a wreath of dead flowers */
  if(v.h===0){g.save();g.rotate(-.2);g.beginPath();g.moveTo(-15,-7.4);g.quadraticCurveTo(0,-11.6,14.6,-7);g.lineTo(12,-5.4);g.lineTo(10.6,-6.6);g.quadraticCurveTo(0,-4.4,-9,-5);g.lineTo(-10.4,-3.4);g.lineTo(-12,-5.6);g.closePath();
   g.moveTo(-6.6,-8.4);g.quadraticCurveTo(-6.4,-15.4,0,-15.8);g.quadraticCurveTo(6,-15.4,6.6,-8.4);g.closePath();gxFill(lg(-4,-16,4,-5,'#f0d27a','#c89a3c','#7e5c1e'),1.2);
@@ -14934,16 +14940,16 @@ GXF.zombie=(o,q)=>{
  /* the body: a slumped sack, the far shoulder higher */
  g.save();g.translate(hx,hy);g.rotate(l);
  gxPoly([-8,2.4,-10.4,-7,-9.6,-16,-5,-21.6,3,-24.4,9,-20.4,10.4,-11,11.6+q.br*.5,-4,7.4,3.4,0,4.4],1);gxFill(lg(9,-18,-9,2,v.sh[0],v.sh[1],v.sh[1]),1.3);
- if(v.h===1){/* the cuirass: rust, a dent, a broken arrow in its back */
-  g.fillStyle='rgba(206,104,40,.6)';g.beginPath();g.ellipse(-4,-13,3.4,2.4,.5,0,TAU);g.ellipse(5,-7,2.6,1.8,-.3,0,TAU);g.ellipse(4,-19,2,1.2,0,0,TAU);g.fill();
+ if(v.h===1){/* the cuirass: rust, a dent, a wooden spoon stuck in its back strap */
+  g.fillStyle='rgba(226,134,60,.5)';g.beginPath();g.ellipse(-4,-13,3.4,2.4,.5,0,TAU);g.ellipse(5,-7,2.6,1.8,-.3,0,TAU);g.ellipse(4,-19,2,1.2,0,0,TAU);g.fill();
   gxLines([[2,-22.4,7.6,-14,8.6,-6]],'rgba(255,226,196,.4)',1.2);gxLines([[-6,-8.6,-2.6,-9.6,-1,-7.4]],'rgba(20,14,14,.6)',.9);
-  gxLines([[-8.6,-15,-15,-20.6]],OL,3);gxLines([[-8.6,-15,-15,-20.6]],'#8a6238',1.4);
+  gxLines([[-8.6,-15,-13,-18.8]],OL,3);gxLines([[-8.6,-15,-13,-18.8]],'#b98a4e',1.4);g.beginPath();g.ellipse(-14.4,-20,2.6,2,.7,0,TAU);gxFill('#c99a5a',.9);
   g.fillStyle='#d2b9a2';g.beginPath();for(const [x,y] of [[-7.6,-3],[-2,-1.6],[4,-1.4],[8.6,-3]])g.rect(x,y,1.1,1.1);g.fill()}
- else{/* the torn hem with the belly under it, the hole in its side with the ribs */
+ else{/* the torn hem with the belly under it, a checked patch on its side */
   g.beginPath();g.moveTo(-3,1);g.lineTo(-1,-3.4);g.lineTo(1.4,-1.6);g.lineTo(3.6,-5.6);g.lineTo(6,-3.4);g.lineTo(8.4,-7);g.lineTo(11.4+q.br*.5,-5.4);g.quadraticCurveTo(11,1,7.4,3.2);g.lineTo(0,4.2);g.closePath();g.fillStyle=lg(10,-6,0,4,k[0],k[1]);g.fill();
   gxLines([[7,-1.4,7.8,-.4]],k[2],1);
-  g.beginPath();g.ellipse(-2.6,-11.6,3.9,4.7,.2,0,TAU);g.fillStyle='#231a22';g.fill();g.strokeStyle=v.sh[1];g.lineWidth=.9;g.stroke();
-  gxLines([[-5.6,-13.6,.4,-14.4],[-6.2,-11.2,1,-11.8],[-5.4,-8.8,.2,-9.2]],'#e9e2be',1.3);
+  g.save();g.translate(-2.6,-11.6);g.rotate(.2);g.beginPath();g.rect(-3.6,-4.2,7.2,8.4);g.fillStyle=v.h?'#e6a8b4':'#e8c25a';g.fill();g.strokeStyle=v.sh[1];g.lineWidth=.9;g.stroke();
+  gxLines([[-3.6,-1.4,3.6,-1.4],[-3.6,1.4,3.6,1.4],[-1.2,-4.2,-1.2,4.2],[1.2,-4.2,1.2,4.2]],'rgba(255,255,255,.5)',.8);g.restore();
   gxLines([[4.6,-23.4,6.4,-18.6,5,-16.4]],'rgba(20,26,20,.45)',.9);
   if(v.h===0){gxLines([[8.6,-1,4.6,-12,1,-23.6]],OL,3.6);gxLines([[8.6,-1,4.6,-12,1,-23.6]],'#7a4a26',2);g.fillStyle='#d9a83a';g.beginPath();g.arc(8,-2.4,1.1,0,TAU);g.fill();
    g.fillStyle='rgba(60,70,90,.4)';g.beginPath();g.rect(-8.6,-6.6,4,4.2);g.fill();gxLines([[-9,-6.6,-8,-7.6],[-6.6,-7,-6.4,-5.8],[-4.6,-4.4,-3.6,-4.6]],'rgba(235,240,250,.7)',.7)}
@@ -14963,12 +14969,12 @@ GXF.zombie=(o,q)=>{
   g.beginPath();if(v.h===1){g.arc(sN[0],sN[1]-.6,5,PI*.95,PI*2.2);g.closePath();gxFill(lg(sN[0]-4,sN[1]-5,sN[0]+4,sN[1]+2,'#b9a08a','#7c5a44','#3e2a22'),1.1)}
   else{gxTap(sN[0],sN[1],4.3,lerp(sN[0],a[0],.6),lerp(sN[1],a[1],.6),3.8);gxFill(v.sh[0],1.1)}}
  g.restore();
- /* two flies */
- for(let i=0;i<2;i++){const a=t*(4.4+i*1.3)+i*2.6+q.n,x=lerp(hd[0],8,dn)+Math.cos(a)*(11+i*3),y=lerp(hd[1]-8,-20,dn)+Math.sin(a*1.3)*5-i*3;g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.ellipse(x,y-1.1,1.7,.7+.5*Math.sin(t*50+i),0,0,TAU);g.fill();g.fillStyle='#16101c';g.beginPath();g.arc(x,y,1,0,TAU);g.fill()}};
+ /* two butterflies keep it company */
+ for(let i=0;i<2;i++){const a=t*(2.4+i*.8)+i*2.6+q.n,x=lerp(hd[0],8,dn)+Math.cos(a)*(11+i*3),y=lerp(hd[1]-8,-20,dn)+Math.sin(a*1.3)*5-i*3,w=.35+.65*Math.abs(Math.sin(t*14+i));g.fillStyle=i?'#ffe27a':'#ffffff';g.strokeStyle=OL;g.lineWidth=.6;g.beginPath();g.ellipse(x-1.5*w,y-.6,1.7*w,1.9,-.4,0,TAU);g.ellipse(x+1.5*w,y-.6,1.7*w,1.9,.4,0,TAU);g.fill();g.stroke()}};
 /* the blow: two rakes of three sickly green claw lines, coming down from above */
 GXS.zombie=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=lerp(-1.75,.75,ease(Math.min(1,p*1.3)));
  for(let j=0;j<2;j++)for(let i=0;i<3;i++){g.globalAlpha=a0*(1-p*p)*(j?1:.7);crescent(11+j*3,-31+j*5,43-j*4-i*6,-1.6+j*.22,a+j*.14,i===1?'#f2ffc8':'#9be04a',1,.2)}g.globalAlpha=a0};
-GXD.zombie={k:'fall',lie:[22,13],c:['#bccb9c','#8a9e74','#d8ff6a']};
+GXD.zombie={k:'fall',lie:[22,13],c:['#cfe0a2','#a3bf7c','#fffdf0']};
 /*GXLOOKS*/
 function eBody(o){const f=GXF[o.t];if(f)f(o,gxPose(o));else if(o.t==='golem')dGolem(o);else human(o,ES[o.t])}   /* the ordinary foes: gx; the golem; the other mini bosses */
 /* each foe is painted into its own small picture 30 times a second, and at once when its state changes (its limbs move at that rate); every frame in between only copies it.
