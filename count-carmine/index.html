@@ -2077,7 +2077,14 @@ const FIN={},EXE={};
 const scBoss=()=>B&&B.hp>0&&B.s!=='dying'?B:enemies.find(e=>e.mini&&!e.dead&&e.hp>0)||null;
 function scPlay(s){
  if(SCN||noScene()||mode!=='play'||cut||FG)return false;
- SCN=s;s.t=0;s.bar=0;s.z=s.z||1;s.zs=1;if(s.fx===undefined){s.fx=P.x;s.fy=P.y-40}s.fxs=s.fx;s.fys=s.fy;s.dn=[];s.ml=msg.l;
+ SCN=s;s.t=0;s.bar=0;s.z=s.z||1;s.zs=1;
+ /* the click guard (sgHot) begins anew with a finisher. It counted 1.2 s from the last click of a bound mouse button only, and a key never
+    renewed it: an Air Smash can be made with the keys (Space, then R), so by its kill the guard of a player who attacks with the mouse had run
+    out or nearly, and the next attack click skipped the scene as it began. Found on 2026-12-22 while looking for the owner's report "if the boss
+    dies to ariel smash the finisher doesn't play": one cause that was reproduced, not known to be the only one. Now a bound button's click in a
+    finisher's first 1.2 s never skips it, and a click within 1.2 s of such a click goes on as before (sgBurst). A click after a pause, a button
+    that is not bound, a finger, or Enter still skips */
+ if(s.k==='fin')SG.mt=sgNow();if(s.fx===undefined){s.fx=P.x;s.fy=P.y-40}s.fxs=s.fx;s.fys=s.fy;s.dn=[];s.ml=msg.l;
  D.enter=0;
  try{if(s.go)s.go()}catch(e){scErr=String(e&&e.stack||e);scEnd(true)}
  return true}
