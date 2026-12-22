@@ -1,6 +1,6 @@
 /* The looks of the ordinary foes and of the weapons (gx; the owner, 2026-12-22: "improve graphics from all weapons every enemies"). Drawing only, so this
    measures pictures. Foes: each of the 19 kinds has a body of its own (before, thirteen of them were one body in other colours: their silhouettes covered
-   each other), three variants or more, stands on the floor, is not cut off by its picture's edge in any pose, turns white when struck, and its wind-up can
+   each other), three variants or more, stands on the floor, is not cut off by its picture's edge in any pose, is washed pale when struck (its lines stay), and its wind-up can
    be seen coming: the picture moves away from the one at rest, further and further. Nothing in the block draws from the game's dice. A dead foe falls in a way of
    its own and is gone in time. Weapons: the owner's words: the axe's cracks more obvious, runes on the bow's wood instead of pure green, the last stage of the
    sword and the bow a little softer, daggers with a guard and a straight blade. BASE: the same measures on the build before (main of 2026-12-22, PR 125) */
@@ -26,6 +26,8 @@ try{
   return o};
  const px=o=>{const sp=eSprite(o);return{d:sp.x.getImageData(0,0,sp.c.width,sp.c.height).data,w:sp.c.width,h:sp.c.height,q:sp.q}};
  const box=p=>{let top=1e9,bot=-1e9,x0=1e9,x1=-1e9,n=0,edge=0,white=0;for(let y=0;y<p.h;y++)for(let x=0;x<p.w;x++){const k=(y*p.w+x)*4;if(p.d[k+3]<=140)continue;n++;const uy=(y+.5)/p.q-EY,ux=(x+.5)/p.q-EX;if(uy<top)top=uy;if(uy>bot)bot=uy;if(ux<x0)x0=ux;if(ux>x1)x1=ux;if(x<1||y<1||x>p.w-2||y>p.h-2)edge++;if(p.d[k]>225&&p.d[k+1]>225&&p.d[k+2]>225)white++}return{top:r1(top),bot:r1(bot),x0:r1(x0),x1:r1(x1),n,edge,white:r3(white/Math.max(1,n))}};
+ /* how bright a picture is on the whole (0..255), and how many tones it has (16 steps a colour): a struck foe is washed pale, its lines stay (akWash) */
+ const pale=p=>{let n=0,s=0;const c=new Set();for(let k=0;k<p.d.length;k+=4)if(p.d[k+3]>140){n++;s+=.3*p.d[k]+.59*p.d[k+1]+.11*p.d[k+2];c.add((p.d[k]>>4)*256+(p.d[k+1]>>4)*16+(p.d[k+2]>>4))}return[Math.round(s/Math.max(1,n)),c.size]};
  /* a silhouette as 0/1 on a grid of 2 units; how much two of them share (1: the same shape) */
  const sil=p=>{const G2=[];for(let gy=0;gy<62;gy++)for(let gx=0;gx<72;gx++){const x=Math.min(p.w-1,Math.round((gx*2+1)*p.q)),y=Math.min(p.h-1,Math.round((gy*2+1)*p.q));G2.push(p.d[(y*p.w+x)*4+3]>140?1:0)}return G2},
   share=(a,b)=>{let i=0,u=0;for(let k=0;k<a.length;k++){if(a[k]&&b[k])i++;if(a[k]||b[k])u++}return u?i/u:1};
@@ -42,11 +44,11 @@ try{
  {const bad=[],vr=[],ht=[],tel=[];for(const t of ALL){const st=[['idle'],['walk',.3],['walk',.5],['walk',.62]];if(t!=='slime'&&t!=='bat'&&t!=='tgob'&&t!=='totem')st.push(['wind',.4],['wind',1],['stun']);if(MEN.includes(t)&&!['archer','sniper','spitter','bomber','shaman','tgob'].includes(t))st.push(['hit',.2],['hit',.6],['hit',1]);if(t==='zombie')st.push(['down']);if(t==='knight'||t==='soldier')st.push(['guard']);if(!FLY[t]&&t!=='totem'&&t!=='sniper')st.push(['air']);
    for(const n of GX?[0,1,2,3,4,5]:[undefined])for(const s of st){const p=go(t,n,s[0],s[1]);if(p){const b=box(p);if(b.edge>3)bad.push([t,n,s.join(' '),b.edge])}}
    if(GX){const a=[0,1,2].map(n=>go(t,n,'idle')).filter(Boolean);if(a.length===3){const d=[diff(a[0],a[1]),diff(a[1],a[2]),diff(a[0],a[2])];if(Math.min(...d)<.012)vr.push([t,d.map(r3)])}}
-   const w=go(t,GX?0:undefined,'struck');if(w){const b=box(w);if(b.white<.8)ht.push([t,b.white])}
+   const w=go(t,GX?0:undefined,'struck'),w0=go(t,GX?0:undefined,'idle');if(w&&w0){const a=pale(w0),b=pale(w);if(!(b[0]>=170&&b[0]>=a[0]+35&&b[1]>=6))ht.push([t,a,b])}
    if(st.some(s=>s[0]==='wind')){const i=go(t,GX?0:undefined,'idle'),a=go(t,GX?0:undefined,'wind',.35),c=go(t,GX?0:undefined,'wind',1);if(i&&a&&c){const d1=diff(i,a),d2=diff(i,c);if(!(d2>=.1&&d2>=d1*.8))tel.push([t,r3(d1),r3(d2)])}}}
   rec('5. nothing of them is cut off by the edge of their picture, in any pose of any of six variants',!bad.length,bad.slice(0,8));
   rec('6. three variants or more of each kind: their pictures differ',GX&&!vr.length,vr);
-  rec('7. a struck foe is white (0.8 of its picture or more)',!ht.length,ht);
+  rec('7. a struck foe is washed pale: its picture 35 brighter or more and 170 of 255 or more, and 6 tones or more are left of its drawing',!ht.length,ht);
   rec('8. a wind-up can be seen coming: the picture at its end differs from the one at rest by a tenth or more, and not clearly less than early in it',!tel.length,tel);
   rec('9. all of that draws without an error',!thrown.length,thrown.slice(0,5))}
  /* nothing in the block of the looks draws from the game's dice: a fight goes the same way whether it is drawn or not */

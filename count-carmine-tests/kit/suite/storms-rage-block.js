@@ -60,12 +60,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('10. an area burst all round the hero (the archmage\'s hand, its middle behind) keeps every weapon\'s rule: the guard takes it',r==='b',{r})});
 
  /* 11-12: its look */
- own('11',()=>{reset(7);let gd=0,arc=0,inP=0;const g0=srGuardDraw,d0=drawP,a0=g.arc;let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
+ own('11',()=>{reset(7);let gd=0,arc=0,inP=0;const g0=srGuardDraw,d0=drawP,a0=akGuard;let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;frame(ts)}};
   srGuardDraw=function(){if(inP)gd++;return g0.apply(this,arguments)};drawP=function(){inP=1;try{return d0.apply(this,arguments)}finally{inP=0}};
-  g.arc=function(x,y,r,s,e){if(inP&&r===31&&s===-1.3)arc++;return a0.apply(this,arguments)};
+  akGuard=function(){if(inP)arc++;return a0.apply(this,arguments)};   /* the two blades of air of a plain guard */
   const r={};try{fr(2);K.f=1;fr(8);r.hand=[gd,arc];K.f=0;fr(3);gd=arc=0;fr(4);r.fade=[gd,arc];fr(12);gd=arc=0;fr(4);r.down=[gd,arc];P.srX=lying(150);K.f=1;fr(8);r.away=[gd,arc];K.f=0;fr(20);P.srX=null;
-   P.w=0;stats();gd=arc=0;K.f=1;fr(8);r.sword=[gd,arc];K.f=0;fr(2)}finally{srGuardDraw=g0;drawP=d0;delete g.arc;keys()}out.data.look=r;
-  rec('11. blocking with it draws the half bubble of lightning, the axe in hand or away, and not the plain arc; it fades for a moment after the guard drops, then nothing; the sword keeps its plain arc',
+   P.w=0;stats();gd=arc=0;K.f=1;fr(8);r.sword=[gd,arc];K.f=0;fr(2)}finally{srGuardDraw=g0;drawP=d0;akGuard=a0;keys()}out.data.look=r;
+  rec('11. blocking with it draws the half bubble of lightning, the axe in hand or away, and not the blades of air of a plain guard; it fades for a moment after the guard drops, then nothing; the sword has the plain guard',
    r.hand[0]>0&&r.hand[1]===0&&r.fade[0]>0&&r.down[0]===0&&r.away[0]>0&&r.away[1]===0&&r.sword[0]===0&&r.sword[1]>0,r)});
  own('12',()=>{SAVE.shs.std=1;SAVE.she='std';let n=0,nb=0,inP=0;   /* n: a shield drawn in front (raised or on the arm), nb: slung on the back (x<0), as for every weapon that cannot use it */
   const s0=drawShield,d0=drawP;let ts=performance.now();last=ts;const fr=k=>{for(let i=0;i<k;i++){ts+=1000/60;frame(ts)}};const r={};

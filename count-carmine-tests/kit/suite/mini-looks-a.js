@@ -14,6 +14,8 @@ try{
  const mkB=(t,ph)=>{const o=mk(t,420,G);o.px=o.x;o.a=0;o.f=1;o.s='idle';o.tm=99;o.ph=ph||1;o.on=true;o.hf=0;o.af=0;o.guard=0;o.roll=0;o.mv=null;o.tel='';return o};
  /* the boss's picture, measured: opaque = alpha over 128 */
  const pic=(o,tt)=>{T=tt===undefined?1.3:tt;o.sv=null;const sp=eSprite(o),w=sp.c.width,h=sp.c.height;return{d:sp.x.getImageData(0,0,w,h).data,w,h,q:sp.q}};
+ /* how bright a picture is on the whole (0..255), and how many tones it has (16 steps a colour): a struck foe is washed pale, its lines stay (akWash) */
+ const pale=p=>{let n=0,s=0;const c=new Set();for(let k=0;k<p.d.length;k+=4)if(p.d[k+3]>128){n++;s+=.3*p.d[k]+.59*p.d[k+1]+.11*p.d[k+2];c.add((p.d[k]>>4)*256+(p.d[k+1]>>4)*16+(p.d[k+2]>>4))}return[Math.round(s/Math.max(1,n)),c.size]};
  const GLOW=(t,ph)=>t==='golem'&&ph>1?'#ff8a3a':MB[t].col;   /* the Golem's core turns orange in its second phase, as before */
  const meas=(p,t,ph)=>{const {d,w,h,q}=p,gol=t==='golem',col=rgb(GLOW(t,ph)),cl=Math.hypot(col[0],col[1],col[2]),by0=gol?-52:-51,by1=gol?-34:-34;
   let n=0,dark=0,white=0,top=1e9,bot=-1e9,band=0,bx0=1e9,bx1=-1e9,x1=-1e9,glow=0,edge=0;
@@ -35,7 +37,7 @@ try{
   const o2=mkB(t,2),p2=pic(o2);R.ph2=diff(p1,p2);R.ph2m=meas(p2,t,2);R.eye2=eye(p2,t,2);
   {const w=mkB(t,1);w.px=w.x-1.4;R.walk=meas(pic(w,1.42),t)}
   {const s=mkB(t,1);s.s='stagger';R.stag=meas(pic(s),t)}
-  {const f=mkB(t,1);f.hf=.1;R.flash=meas(pic(f),t).white}
+  {const f=mkB(t,1);f.hf=.1;R.flash=[pale(p1)[0],...pale(pic(f))]}
   /* every move: its wind-up, and its blow cutting down and cutting up (human() takes the cut from floor(x/40+a)) */
   R.mv={};let edge=R.idle.edge+R.ph2m.edge+R.walk.edge;
   for(const mm of MB[t].mv){const id=mm[0],mv=MV[id],a=mkB(t,mm[1]||1);a.s='wind';a.mv=mv;a.tel=mv.tel;a.tm=mv.wt*.4;const mw=meas(pic(a),t);
@@ -57,7 +59,7 @@ try{
   rec(nm+': in every move\'s blow (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within 4: the weapon\'s head is broader; a wind-up\'s front is the new shoulder spike, not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length,{bad:bad.slice(0,6),front:r1(wx),upDown:r1(worst)});
   if(t==='golem')rec(nm+': rolled up he is the same ball (front, top and floor within 1)',[0,1,2].every(i=>Math.abs(N.roll[i]-B.roll[i])<=1),{now:N.roll,base:B.roll});
   rec(nm+': the second phase looks different from the first (at least 3% of his pixels)',N.ph2>=.03,{ph2:N.ph2,base:B.ph2});
-  rec(nm+': struck, he still flashes white (the white share not under the old one by more than 0.03)',N.flash>=B.flash-.03,{now:N.flash,base:B.flash});
+  rec(nm+': struck, he is washed pale (the whole picture 60 brighter or more, and 165 of 255 or more), and 6 tones or more are left of his drawing',N.flash[1]>=N.flash[0]+60&&N.flash[1]>=165&&N.flash[2]>=6,{now:N.flash});
   rec(nm+': no pose reaches the edge of his picture (nothing is cut off)',N.edge===0,{edge:N.edge})}
  /* nothing in the drawing asks the game for a random number: the game's rnd is Math.random itself, which a page cannot rewind or count, so
     this reads the drawing functions' own text, and checks that 100 draws leave the game's state alone */

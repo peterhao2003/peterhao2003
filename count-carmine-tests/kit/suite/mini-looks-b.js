@@ -17,6 +17,8 @@ try{
  const mkB=(t,ph)=>{const o=mk(t,420,G);o.px=o.x;o.a=0;o.f=1;o.s='idle';o.tm=99;o.ph=ph||1;o.on=true;o.hf=0;o.af=0;o.guard=0;o.roll=0;o.mv=null;o.tel='';return o};
  /* the boss's picture, measured: opaque = alpha over 128 */
  const pic=(o,tt)=>{T=tt===undefined?1.3:tt;o.sv=null;const sp=eSprite(o),w=sp.c.width,h=sp.c.height;return{d:sp.x.getImageData(0,0,w,h).data,w,h,q:sp.q}};
+ /* how bright a picture is on the whole (0..255), and how many tones it has (16 steps a colour): a struck foe is washed pale, its lines stay (akWash) */
+ const pale=p=>{let n=0,s=0;const c=new Set();for(let k=0;k<p.d.length;k+=4)if(p.d[k+3]>128){n++;s+=.3*p.d[k]+.59*p.d[k+1]+.11*p.d[k+2];c.add((p.d[k]>>4)*256+(p.d[k+1]>>4)*16+(p.d[k+2]>>4))}return[Math.round(s/Math.max(1,n)),c.size]};
  const lum=(R,Gc,Bc)=>.3*R+.59*Gc+.11*Bc;
  const meas=(p,t)=>{const {d,w,h,q}=p,col=rgb(MB[t].col),cl=Math.hypot(col[0],col[1],col[2]);
   let n=0,dark=0,white=0,top=1e9,bot=-1e9,band=0,bx0=1e9,bx1=-1e9,x1=-1e9,x0=1e9,glow=0,edge=0,hn=0,hd=0;
@@ -42,7 +44,7 @@ try{
   const o2=mkB(t,2),p2=pic(o2);R.ph2=diff(p1,p2);R.ph2m=meas(p2,t);R.eye2=eye(p2,t);
   {const w=mkB(t,1);w.px=w.x-1.4;R.walk=meas(pic(w,1.42),t)}
   {const s=mkB(t,1);s.s='stagger';R.stag=meas(pic(s),t)}
-  {const f=mkB(t,1);f.hf=.1;R.flash=meas(pic(f),t).white}
+  {const f=mkB(t,1);f.hf=.1;R.flash=[pale(p1)[0],...pale(pic(f))]}
   /* a little life at rest: the standing picture a third of a second later is not the same picture */
   R.life=diff(p1,pic(mkB(t,1),1.63));
   /* every move: its wind-up, and its blow cutting down and cutting up (human() takes the cut from floor(x/40+a)) */
@@ -73,7 +75,7 @@ try{
   const bad=[];let worst=0,wx=0,ww=0;for(const id in B.mv){const a=N.mv[id],b=B.mv[id];if(!a){bad.push(id+' missing');continue}for(const k of ['w','dn','up']){const dx=Math.abs(a[k][0]-b[k][0]),dy=Math.max(Math.abs(a[k][1]-b[k][1]),Math.abs(a[k][2]-b[k][2]));if(k!=='w'&&dx>wx)wx=dx;if(k==='w'&&dx>ww)ww=dx;if(dy>worst)worst=dy;if(k!=='w'&&dx>2||dy>Math.max(4,tl))bad.push(id+' '+k+' '+a[k]+' was '+b[k])}}
   out.data['reach_'+t]={front:r1(wx),upDown:r1(worst),windFront:r1(ww)};
   rec(nm+': in every move\'s blow or cast (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within '+Math.max(4,tl)+'; a wind-up\'s front is the body, not the weapon, and is not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length,{bad:bad.slice(0,6),front:r1(wx),upDown:r1(worst)});
-  rec(nm+': struck, the picture still flashes white (the white share not under the old one by more than 0.03)',N.flash>=B.flash-.03,{now:N.flash,base:B.flash});
+  rec(nm+': struck, the picture is washed pale (60 brighter or more, and 165 of 255 or more), and 6 tones or more are left of its drawing',N.flash[1]>=N.flash[0]+60&&N.flash[1]>=165&&N.flash[2]>=6,{now:N.flash});
   rec(nm+': standing still, something moves (a third of a second later at least 2% of the pixels differ)',N.life>=.02,{now:N.life,base:B.life});
   rec(nm+': no pose reaches the edge of the picture (nothing is cut off)',N.edge===0,{edge:N.edge})}
  /* everybody else is pixel for pixel what they were on the build before */
