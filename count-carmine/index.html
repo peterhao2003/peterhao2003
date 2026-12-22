@@ -12428,6 +12428,7 @@ var OQ_ON=1;function oqLive(){return !!(OQ_ON||window.__oqOn)}   /* ON since the
 const OQ_AT=16,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
  OQ_SPD=.6,OQ_SWING=.85,OQ_WEAK=.6,OQ_DASH=.45,OQ_DASHF=.65,OQ_DASHT=1.4,   /* swim speed, swing speed, bow and thrown shield, dash speed (sea race: OQ_DASHF), dash time */
  OQ_GOD=1.25,   /* health of every target on God, times the Hard number */
+ OQ_PW={hp:[5,6],d:[3.5,4.5]},   /* how strong the sea bosses are on top of all that, [every difficulty, God]: their health and the damage of their attacks. The owner, 2026-12-22: "Also they are so weak, make them have 5x health and 3.5x damage and for god 6xhelath and 4.5x damage" (oqPw; used in oqTgt and oqResolve, nowhere else) */
  OQ_ASHORE=.25,   /* the share of max health left when washed ashore */
  OQ_LV=-600,OQ_TOP=100,OQ_WW=1000,   /* the surface (far above the screen), the highest the hero's feet can swim, the width of a level */
  OQ_HIDR=40,OQ_HQ=1.1,OQ_HMIN=2.8,OQ_WMIN=.45,   /* reach to a pillar's middle; how long a press of the hide key waits for a swing to end; the shortest warning of a "hide" attack (the longest heavy swing, 1.3 s under water, then 1.4 s of swimming for the slowest hero) and of any attack, in seconds */
@@ -12522,10 +12523,11 @@ function oqSetup(s){
  gs.oqPil=(def.pil||[200,500,800]).map(x=>({x,w:44}));
  gs.oqT0=def.lim||OQ_LIM[L-1];gs.oqT=OQ_FISHFREE&&P.fish?Infinity:gs.oqT0;
  try{def.setup(b)}catch(e){oqErr=String(e&&e.stack||e)}}
-/* a hit target of boss b: every weapon, skill, arrow and shield hits it like any foe. q = {x,y,r,hp,touch}: hp is the HARD number (God: times OQ_GOD);
+/* a hit target of boss b: every weapon, skill, arrow and shield hits it like any foe. q = {x,y,r,hp,touch}: hp is the HARD number (God: times OQ_GOD; then times oqPw('hp'));
    r the radius (the game's hit tests only know "big or not": r up to 22 is a normal foe, more is a big one). The boss moves it by writing o.oqx, o.oqy;
    stuns, pulls and pushes leave it alone. o.inv=1 makes it untouchable (a sleeping head). touch:1 = touching it hurts like any foe (hiding does not help) */
-function oqTgt(b,q){const r=q.r||22,hp=Math.max(1,Math.round(q.hp*(DIFF>=3?OQ_GOD:1))),
+const oqPw=k=>OQ_PW[k][DIFF>=3?1:0];
+function oqTgt(b,q){const r=q.r||22,hp=Math.max(1,Math.round(q.hp*(DIFF>=3?OQ_GOD:1)*oqPw('hp'))),
  o={t:'oqt',oq:b,x:q.x,y:q.y,oqx:q.x,oqy:q.y,oqr:r,oqi:b.tg.length,oqTch:q.touch?1:0,vy:0,hp,mh:hp,f:-1,s:'idle',tm:0,guard:0,a:0,cd:0,on:false,d:0,sc:Math.max(1,r/22),mini:0,ph:1,phz:0,stuck:0,reach:50+r,ng:.6,boss:1};
  b.tg.push(o);enemies.push(o);return o}
 /* upE for a target: burn and bleed still tick, its place is the boss's */
@@ -12543,7 +12545,7 @@ function oqEnd(b){b.dead=1;gs.oqW=[];eshots=[];zones=[];shake=Math.max(shake,18)
  b.won=1}
 /* ----- warned attacks -----
    oqWarn(kind,shape,t): kind 'w' blue (can be blocked and parried), 'r' red (cannot), 's' purple (special, cannot). shape = {x,y,r} a circle or {x,y,w,h} a
-   box (x,y its top left), in world units, plus: d damage (before DMUL: times 10 on Hard and God), pc the least share of max health it takes, unb (default:
+   box (x,y its top left), in world units, plus: d damage (before DMUL: times 10 on Hard and God), pc the least share of max health it takes (both times oqPw('d') when it lands: a share over 1 is death from full health), unb (default:
    true unless blue), hide (default: same as unb): hiding behind a pillar makes it miss, cost stamina a block costs (12), on(w,res) called when it goes off
    (res 0 missed, 1 hurt, 2 parried, 3 blocked, 4 hidden). t = seconds of warning (at least OQ_WMIN; OQ_HMIN for a hide attack, so that the slowest
    hero reaches a pillar). The shape may be moved while it warns (w.x, w.y). Returns the warning w; w.t counts down, w.m is the whole time */
@@ -12562,7 +12564,7 @@ function oqResolve(w){
  if(!w.unb&&P.blk&&!trWard()){P.st-=(w.cost||12)*sm();spark(P.x+P.f*14,P.y-30,'#8fdcff',8);shake=Math.max(shake,4);
   if(P.st<=0){P.st=0;P.blk=0;P.stun=.9;pops.push({x:P.x,y:P.y-66,t:'Guard broken!',l:1,c:'#ff8a3d'})}
   sfx(P.blk?'hero_block':'guard_break',{x:P.x});return 3}
- hurtP(w.d||0,w.pc);return 1}
+ {const m=oqPw('d');hurtP((w.d||0)*m,(w.pc||0)*m)}return 1}
 function oqWarnStep(dt){const l=gs.oqW;if(!l||!l.length)return;
  for(const w of l){if(w.done){w.fl-=dt;continue}w.t-=dt;if(w.t<=0){w.done=1;w.fl=.22;w.res=oqResolve(w);oqvWs('oq_attack_lands',{x:w.r?w.x:w.x+w.w/2});if(w.on)try{w.on(w,w.res)}catch(e){oqErr=String(e&&e.stack||e)}}}
  if(l.some(w=>w.done&&w.fl<=0))gs.oqW=l.filter(w=>!w.done||w.fl>0)}

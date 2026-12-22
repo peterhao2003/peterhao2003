@@ -3,6 +3,7 @@ const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{
  const NB=MINI[OQ_AT]?1:2;   /* route cards without the quest: one in front of a mini boss, two elsewhere; the quest's card is routeOpts(wv)[NB] */
+ if(typeof OQ_PW!=='undefined'){OQ_PW.hp=[1,1];OQ_PW.d=[1,1]}   /* at the strength these checks were written for: the bosses' health and damage are 5 and 3.5 times that since 2026-12-22 (God 6 and 4.5; ocean-strength.js) */
  window.__noCamp=1;window.__oqOn=1;const DT=1/120;
  const fresh=(d,pre)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=d||0;DIFF=d||0;if(pre)pre();cleanSave();save();startPlay();cut=null};
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
