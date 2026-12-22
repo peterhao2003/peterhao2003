@@ -28,7 +28,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  /* 2. the sky ferry */
  const f2=def(1,'meadow','Sunlit Meadow');setupStage(1,f2);cut=null;setupStage(2,def(2,'meadow','Sunlit Meadow'));cut=null;
  window.__noCamp=0;scErr='';jnBegin(f2,'jcFerry');window.__noCamp=1;const f=cut;rec('the ferry walk starts',jnOn()&&f.jn==='jcFerry',{on:jnOn()});
- let far=1e9,land=null;play(7.3,()=>{if(!jnOn())return true;if(f.t>=6.2){const edge=f.cx+W/2/f.z+2,right=jxeIl(f,f.t)-10+f.lay.isl.lw;far=Math.min(far,right-edge);if(!land)land={x:f.hop[2],l:jxeIl(f,f.t),r:right}}return false});
+ let far=1e9,land=null;play(7.3,()=>{if(!jnOn())return true;if(f.t>=6.2){const edge=f.cx+W/2/f.z+2,right=jxeIl(f,f.t)-10+f.lay.B.lw-60;/* its picture has 30 of air on both sides */far=Math.min(far,right-edge);if(!land)land={x:f.hop[2],l:jxeIl(f,f.t),r:right}}return false});
  out.data.ferry={far,land};
  rec('from the moment the hero steps off, the island runs on past the right edge of the view',far>40,{far});
  rec('the hero steps off onto the island\'s grass, well inside it',!!land&&land.x>land.l+20&&land.x<land.r-200,land);
