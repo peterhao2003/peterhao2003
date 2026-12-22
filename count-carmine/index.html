@@ -9953,7 +9953,7 @@ function fcSnap(c,st){
 /* the scene's setup shared by both weapons: which way the hero faces the boss (f), the picture and its origin, the body points in picture units */
 function fcSet(c,f,st){
  const tl=ES[c.t]&&ES[c.t].wide?4:0;c.pf=-f;c.fcFt=c.cnt?34:0;c.fcF=f;
- if(c.cnt){c.ps=1;c.px=B.x;c.py=B.y;c.fcPic=fcSnap(c,st);c.pic=c.fcPic}else{c.fcPic=c.pic=fcSnap(c)}
+ if(c.cnt){c.ps=1;c.px=B.x;c.py=B.y;c.fcPic=fcSnap(c,st);c.pic=c.fcPic}else{c.fcPic=c.pic=c.sea?c.pic:fcSnap(c)}
  /* tg: the heart, the golem's core or the Count's ruby; cr: the crown of the head; ff, bh: the front foot and the back heel */
  c.fcB=c.cnt?{tg:[0,-31.6],cr:[0,-58],ff:[8,34],bh:[-6,34],bt:[[0,-16],[0,-9.5],[0,-3]]}
   :c.t==='golem'?{tg:[1,-26],cr:[1,-52],ff:[13,0],bh:[-13,0]}
@@ -13912,6 +13912,9 @@ function oqKill(o){if(o.dead)return;const b=o.oq;o.dead=1;o.hp=0;ST.kills++;SS.k
  if(b.tg.every(q=>q.dead))oqEnd(b)}
 /* the boss is beaten: its attacks stop, its defeat scene plays (if one is registered and scenes are on), then oqWin */
 function oqEnd(b){b.dead=1;gs.oqW=[];eshots=[];zones=[];shake=Math.max(shake,18);flash=Math.max(flash,.4);hst=Math.max(hst,.12);sfx('oq_boss_down');
+ if(!oqfPlay(b))oqEnd2(b)}   /* the hero's finishing move first (oqf) */
+/* the beast dies its own death */
+function oqEnd2(b){
  let s=null;if(OQSC[b.key]&&!noScene())try{s=OQSC[b.key](b)}catch(e){oqErr=String(e&&e.stack||e);s=null}
  if(s){Object.assign(s,{k:'oq',o:null,here:()=>gs.oqB===b,over:()=>false,end(){b.won=1}});oqvScn(s,b);if(scPlay(s))return}
  b.won=1}
@@ -15248,7 +15251,8 @@ function oqvWs(name,o){const b=gs.oqB,k=ST.time+':'+(b?b.t:0);if(oqvWsK[name]===
    bosses' state runs exactly as their blocks and their tests expect (the crab lies on its back beside its bell, the serpent lies grey on the
    sea floor, the Hydra's heads lie fallen) */
 const OQVHOLD={crab:['st','dth',.86,1],serp:['st','sink',0,0],hydra:[null,'oqhA',1,2]};
-function oqvBDraw(b,k){const h=b.dead?OQVHOLD[b.key]:null,o=h?(h[0]?b[h[0]]:b):null;if(!o||typeof o[h[1]]!=='number')return b.def.draw(b,k);
+function oqvBDraw(b,k){if(b.oqfOn&&b.key!=='hydra')return;   /* a finishing move shows a picture of it (oqf); the Hydra's body stays, without that head */
+ const h=b.dead?OQVHOLD[b.key]:null,o=h?(h[0]?b[h[0]]:b):null;if(!o||typeof o[h[1]]!=='number')return b.def.draw(b,k);
  const v=o[h[1]];o[h[1]]=h[3]===1?Math.min(v,h[2]):h[2];try{b.def.draw(b,k);}finally{o[h[1]]=v}}
 /* no banner lies over a scene of the quest (the owner's picture: "Island cleared..." half faded across the joined Trident). oqvHush(s, keep): the
    banner that is up and those that wait are taken down before the scene starts; keep 1: they are said again, in their order and with their whole
@@ -18600,6 +18604,49 @@ sfxReal({
  exe_ch_plant:{v:1.07,as:'exe_cha_halt',w:'the Champion finishes the hero: he turns his sword and sets its point on the burning brand',rv:.3,L:[{smp:'swm',r:.8,d:.14,c:1.5,v:.5},{smp:'clunk',r:.8,t:.12,d:.3,c:1.5,v:.7},{smp:'ring',r:.7,t:.12,d:.8,c:1,v:.35},{smp:'armor',r:.9,d:.2,c:1.5,v:.25}]},
  exe_ch_seal:{v:3.13,as:'exe_cha_pillar',w:'the Champion finishes the hero: the brand erupts, his sign stands in the fire like a seal',rv:.6,L:[{smp:'jxfire',r:.7,d:1.4,c:1,v:.6},{smp:'gong',r:.7,t:.03,d:1.8,c:.8,v:.4},{smp:'thunder',r:.9,d:.9,c:1.5,lp:1800,v:.4}]}
 });
+/* ================= oqf: the hero's finishing moves on the three sea bosses =================
+   The owner, 2026-12-22: "claude also make a kill animation for all weapons for the sea bosses". When the last blow falls on the Bell Crab, the Sea Serpent or
+   the Hydra, the finishing move of the weapon in hand plays first: the same nine scenes as on land (FIN, ep), under water, on a picture of the beast. When the
+   giant picture has shone out, a curtain of bubbles rushes up over the screen, and behind it the beast dies its own death as it always did (oqEnd2: its defeat
+   scene, what is left of it, the way on). Enter skips the finishing move; the beast's own scene follows.
+     oqfPic   paints the beast once, standing on the sea floor and facing right: the crab as it is, the serpent reared up out of its coils, the Hydra's last
+              head on its neck. 58 units high whatever its size (ps), so that a scene finds heart, crown and feet where it finds them on a man
+     oqfCtx   what a scene knows about its boss (as scCtx), sea: the beast's key
+     oqfPlay  true: the scene took over. While it plays (b.oqfOn) the beast itself is not drawn, and of the Hydra the great body, dim, without that head
+     OQF_ON   0 takes it all out again: the beasts then only die their own deaths (the tests of those deaths use it) */
+let OQF_ON=1;const OQFC={t:-1,m:.62},OQFW={crab:{h:150,hw:78,w:300,up:182},serp:{h:172,hw:56,w:340,up:232},hydra:{h:176,hw:66,w:320,up:290}};
+/* the reared serpent: where its body runs, from the head back to the tail (x forward, y up from the floor) */
+const OQFS=[[30,150],[6,156],[-18,140],[-20,108],[-2,80],[18,54],[16,26],[-8,14],[-50,12],[-100,15],[-150,11],[-200,14],[-250,11]];
+function oqfPic(b){const q=OQFW[b.key],ps=q.h/58,Q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.ceil(q.w*Q);cv.height=Math.ceil((q.up+8)*Q);const x=cv.getContext('2d'),o0=g,st=b.st,sh=shake,dd=b.dead,T0=b.tg.map(o=>[o,o.hf,o.oqx,o.oqy]);
+ /* X: the world x of the middle; sd -1: the beast is painted facing left and turned round */
+ const go=(X,sd,fn)=>{x.setTransform(sd*Q,0,0,Q,(sd>0?-(X-q.w/2):X+q.w/2)*Q,(q.up-G)*Q);g=x;b.dead=0;for(const q of T0)q[0].hf=0;try{fn()}finally{g=o0;shake=sh;b.dead=dd;for(const q of T0){q[0].hf=q[1];q[0].oqx=q[2];q[0].oqy=q[3]}}};   /* alive for the picture, and not white from the last blow */
+ if(b.key==='crab'){const k0=Object.assign({},st),f=st.f<0?-1:1;Object.assign(st,{y:G-OQC.hy,s:'idle',k:'',u:0,stg:0,dth:0});try{go(st.x,f,()=>oqcBody(b))}finally{for(const k in st)if(!(k in k0))delete st[k];Object.assign(st,k0)}}
+ else if(b.key==='serp'){const k0=Object.assign({},st),sx=Float32Array.from(OQS_SX),sy=Float32Array.from(OQS_SY),sl=Uint8Array.from(OQS_SL),P0=OQFS,seg=[];
+  for(let i=0;i<P0.length-1;i++)for(let j=0;j<10;j++){const t=j/10,p=k=>P0[clamp(k,0,P0.length-1)],c=m=>.5*(2*p(i)[m]+(p(i+1)[m]-p(i-1)[m])*t+(2*p(i-1)[m]-5*p(i)[m]+4*p(i+1)[m]-p(i+2)[m])*t*t+(3*p(i)[m]-p(i-1)[m]-3*p(i+1)[m]+p(i+2)[m])*t*t*t);seg.push([c(0),c(1)])}
+  const X=1000;let k=0,d=0,L=OQS_GAP;for(let i=0;i<OQS_N;i++){while(k<seg.length-2&&d+Math.hypot(seg[k+1][0]-seg[k][0],seg[k+1][1]-seg[k][1])<L){d+=Math.hypot(seg[k+1][0]-seg[k][0],seg[k+1][1]-seg[k][1]);k++}OQS_SX[i]=X+seg[k][0];OQS_SY[i]=G-seg[k][1];OQS_SL[i]=0;L+=OQS_GAP}
+  Object.assign(st,{hx:X+P0[0][0],hy:G-P0[0][1],a:.16,s:'cr',lay:0,sink:0,grey:0,dy:0,wg:0,zap:0,mo:.7,thr:0,rage:0,wu:0});try{go(X,1,()=>{b.oqsHd.oqx=st.hx;b.oqsHd.oqy=st.hy;oqsDraw(b,0);oqsDraw(b,1)})}finally{for(const n in st)if(!(n in k0))delete st[n];Object.assign(st,k0);OQS_SX.set(sx);OQS_SY.set(sy);OQS_SL.set(sl)}}
+ else{const hd=st.hd,h=hd.find(z=>z.att)||hd[2],k0=Object.assign({},h),n0=OQH.NK[h.i],X=1000;OQH.NK[h.i]=[X-34,-6];Object.assign(h,{x:X+26,y:G-148,ang:.1,jaw:.55,m:1,a:null,daze:0});try{go(X,1,()=>{oqhNeck(h,0);oqhHead(h,0);oqhNeck(h,0,1)})}finally{Object.assign(h,k0);OQH.NK[h.i]=n0}}
+ return{cv,ox:-q.w/2/ps,oy:-q.up/ps,w:q.w/ps,h:(q.up+8)/ps}}
+function oqfCtx(b){const q=OQFW[b.key],ps=q.h/58,st=b.st,x0=b.key==='crab'?st.x:b.key==='serp'?st.hx:OQH.HOME[2][0],X=clamp(x0,Math.min(190,WW/2),WW-190),f=P.x<=X?1:-1;
+ return{o:{t:'oqt',x:X,y:G,f:-f,sc:ps,s:'idle',ph:1,hf:0,af:0,stuck:0,loot:0,guard:0,hp:0,mh:1},cnt:false,sea:b.key,t:'oqt',col:'#8fe4ff',f:-f,x:X,y:G,top:G-q.h,h:q.h,hw:q.hw,px:X,py:G,pf:-f,ps,hx:P.x,hy:P.y,hf:P.f,w:fists()?'fists':P.w,pt:[],gh:[],pic:oqfPic(b)}}
+function oqfPlay(b){if(!OQF_ON||noScene()||!OQFW[b.key]||SCN)return false;let s,c;srHome();P.oqHid=0;   /* a beast can die of a burn while the hero hides behind a pillar: they step out for the finish */
+ try{c=oqfCtx(b);s=(FIN[c.w]||FIN.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
+ const hd=b.key==='hydra'?b.st.hd.find(z=>z.att):null,t0=s.tick;let lit=0,w0=-1;delete s.body;
+ Object.assign(s,{k:'oq',o:null,c,sea:1,here:()=>gs.oqB===b,over:()=>false,
+  tick(dt){if(t0)t0.call(s,dt);const e=s.ep;if(!e)return;if(e.dk>.5)lit=1;if(w0<0){if(lit&&e.da<=0){w0=e.wall;OQFC.t=0;e.kT=0;e.hold=0;sfx('oqf_bubbles')}}else if(e.wall-w0>=OQFC.m*.46)scEnd(false)},
+  end(){b.oqfOn=0;if(hd){hd.att=1;hd.gone=hd.oqfG;delete hd.oqfG}if(gs.oqB===b)oqEnd2(b)}});
+ b.oqfOn=1;if(hd){hd.oqfG=hd.gone;hd.att=0;hd.gone=1}
+ oqvHush(s,0);if(scPlay(s))return true;
+ b.oqfOn=0;if(hd){hd.att=1;hd.gone=hd.oqfG;delete hd.oqfG}return false}
+/* the curtain of bubbles, over the whole screen (bars too): it comes up from below, stands for a moment, and leaves at the top */
+function oqfCurt(){const c=OQFC;if(c.t<0)return;c.t+=DT;if(c.t>=c.m){c.t=-1;return}const u=c.t/c.m,a=lerp(H+70,-90,ease(clamp(u/.42,0,1))),z=lerp(H+90,-90,ease(clamp((u-.54)/.46,0,1)));if(z<=a)return;const al=g.globalAlpha;g.save();
+ g.fillStyle=lg(0,a,0,Math.max(a+1,z),'#f4fdff','#a8e4f6','#5fb8dc','#c8f0fa');g.fillRect(-20,a,W+40,z-a);
+ for(let i=0;i<34;i++){const x=(i+.5)/34*W+(hsh(i,3)-.5)*18,r=13+hsh(i,5)*24;g.fillStyle=i%3?'#f4fdff':'#d2f2fb';circ(x,a+Math.sin(u*20+i)*5,r);g.fill();g.fillStyle=i%3?'#c8f0fa':'#eafaff';circ(x+9,z+Math.sin(u*18+i*2)*5,r*.9);g.fill()}
+ g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=1.6;g.beginPath();for(let i=0;i<70;i++){const y=a+hsh(i,9)*(z-a),x=hsh(i,11)*W+Math.sin(u*14+i)*6,r=3+hsh(i,13)*12;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.stroke();g.globalAlpha=al;g.restore()}
+sfxDef({oqf_bubbles:{w:'a finishing move on a sea boss: a curtain of bubbles rushes up over everything',g:'The ocean quest',v:.6,rv:.3,L:[{noise:'pink',bp:[300,1600],q:.8,a:.12,d:.6,c:1.2,v:.7},{tone:'sine',f:[220,900],n:7,s:.05,d:.06,c:2,v:.2}]}});
+sfxReal({
+ oqf_bubbles:{v:.804,w:'a finishing move on a sea boss: a curtain of bubbles rushes up over everything',rv:.3,L:[{smp:'sxbub',r:.9,v:.9},{smp:'bubble',r:1.2,n:6,s:.06,ps:[0,3,5,2,7,4],v:.5},{smp:'splash',r:.6,a:.05,d:.6,c:1,v:.5},{smp:'air',r:.8,gl:[.7,1.5],a:.12,d:.55,c:.8,hp:300,v:.4}]}
+});
 /* ---------- sound controls: the "Sound: on/off" button under the game, the O key, and the camp's Sound tab with every recipe and a play button ---------- */
 const snGroup=n=>{const r=SFX[n],z=rsGroup(n);if(z)return z;if(r&&r.g)return r.g;for(const [t,ks] of SNG)for(const k of ks.split(' '))if(k.endsWith('_')?n.startsWith(k):n===k)return t;return'More sounds'};
 /* how long a recipe sounds, in seconds (its longest layer, with repeats and delays) */
@@ -18878,7 +18925,7 @@ function drawWorld(){
  enemies.forEach(o=>{if(!FLY[o.t]&&!o.dead)drawE(o)});
  if(B&&!B.scGone)drawB();else if(B&&B.rm)rmDraw(B.rm);
  drMid();drawCamp(0);if(SCN)scDraw('bk');
- g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ&&PZ.x||0),P.y+2,15,4,0,0,TAU);g.fill();
+ g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ&&PZ.x||0),(SCN&&PZ?scFloor(P.x+(PZ.x||0),Math.min(G,P.y+(PZ.y||0))-6):P.y)+2,15,4,0,0,TAU);g.fill();
  PSMD=1;try{drawP()}finally{PSMD=0}qfShim();   /* psm: only this hero blends */
  drawCamp(1);if(SCN)scDraw('fr');
  if(P.hk&&P.sk0){const bw=46,bx=P.x-bw/2,by=P.y-98;g.fillStyle='rgba(8,4,16,.75)';rr(bx-1,by-1,bw+2,7,3.5);g.fill();g.fillStyle=WP[P.w].lc;rr(bx,by,Math.max(5,bw*clamp(P.hf,0,1)),5,2.5);g.fill()}
@@ -18942,7 +18989,7 @@ function draw(){sgCur();
  g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();if(mode==='title')titleCount();g.restore();
  g.restore();
  drawFront();drFront();
- if(SCN)g.globalAlpha=1-(SCN.ep?1:.8)*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();sgDraw();
+ if(SCN)g.globalAlpha=1-(SCN.ep?1:.8)*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();oqfCurt();sgDraw();
  if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
  if(mode==='title')drawTitle();
  if(mode==='lose')panel('Defeated',[B?'The Count bows with a flourish.':'The Sunlit Spires claim another knight.','',(wv>NS+1?'Reached endless isle '+depth():'Isle reached: '+wv+' of '+(NS+1))+'     Kills: '+ST.kills+'     Time: '+fmt(ST.time),'Perks, relics, shields and their upgrades are kept. Skills and boons start over.',...(newSR?["Storm's Rage is yours for good: carry it from the Inventory in the camp."]:[]),'',sgKey('enter')+' or tap the screen: try again.     '+sgKey('m')+' or '+sgKey('tab')+': main menu']);
