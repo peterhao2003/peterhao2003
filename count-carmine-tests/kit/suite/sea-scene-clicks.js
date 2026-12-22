@@ -31,7 +31,8 @@ function watch(after,act,wait){let s=null,ts=0,ran=0,cl=!act;const sk0=skips,t0=
  return{began:!!s,kind:s?s.k:'',d:s?+(+s.d).toFixed(2):0,ran:+ran.toFixed(2),skipped:skips>sk0}}
 const whole=r=>r.began&&r.kind==='oq'&&!r.skipped&&r.ran>=r.d-.05,cut1=(r,a,b)=>r.began&&r.kind==='oq'&&r.skipped&&r.ran>=a&&r.ran<b;
 const settle=()=>{for(let i=0;i<20&&!cleared;i++)tick()};
-try{hurtP=()=>{};sfx=function(n){if(n==='scene_skip')skips++;return sfx0.apply(this,arguments)};
+try{if(typeof OQF_ON!=='undefined')OQF_ON=0;   /* the beast's own death, without the hero's finishing move that comes before it since 2026-12-22 (ocean-finishers.js) */
+ hurtP=()=>{};sfx=function(n){if(n==='scene_skip')skips++;return sfx0.apply(this,arguments)};
  const NM={1:'the Bell Crab',2:'the Sea Serpent',3:'the Hydra'};out.data={defeat:[],join:[],shore:[],skip:[]};
  /* 1. a boss falls, then one attack click */
  for(const L of [1,2,3]){const rows=[];
