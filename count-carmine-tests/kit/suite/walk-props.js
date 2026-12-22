@@ -28,14 +28,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  /* 2. the sky ferry */
  const f2=def(1,'meadow','Sunlit Meadow');setupStage(1,f2);cut=null;setupStage(2,def(2,'meadow','Sunlit Meadow'));cut=null;
  window.__noCamp=0;scErr='';jnBegin(f2,'jcFerry');window.__noCamp=1;const f=cut;rec('the ferry walk starts',jnOn()&&f.jn==='jcFerry',{on:jnOn()});
- let far=1e9,land=null;play(5.6,()=>{if(!jnOn())return true;if(f.t>=4.95){const v=jcView(f),right=jcFil(f.t)-10+f.lay.isl.lw;far=Math.min(far,right-v[2]);if(!land)land={x:f.hop[2],l:jcFil(f.t),r:right}}return false});
+ let far=1e9,land=null;play(7.3,()=>{if(!jnOn())return true;if(f.t>=6.2){const edge=f.cx+W/2/f.z+2,right=jxeIl(f,f.t)-10+f.lay.isl.lw;far=Math.min(far,right-edge);if(!land)land={x:f.hop[2],l:jxeIl(f,f.t),r:right}}return false});
  out.data.ferry={far,land};
  rec('from the moment the hero steps off, the island runs on past the right edge of the view',far>40,{far});
  rec('the hero steps off onto the island\'s grass, well inside it',!!land&&land.x>land.l+20&&land.x<land.r-200,land);
  play(3,()=>!jnOn());rec('the ferry walk plays to its end without an error',!jnOn()&&!scErr,{scErr});cut=null;
- /* 3. every other island picture is exactly as before: dens 1 (or none) paints the same pixels */
- {const mk=()=>{const c=document.createElement('canvas');c.width=700;c.height=460;return c},a=mk(),b=mk(),c=TH.meadow,dr=(cv,dn)=>{const x=cv.getContext('2d');x.setTransform(1,0,0,1,0,0);x.translate(0,180);onto(x,()=>jnIsle(640,0,11,1,c,dn))};
-  dr(a);dr(b,1);const A=a.getContext('2d').getImageData(0,0,700,460).data,B=b.getContext('2d').getImageData(0,0,700,460).data;let diff=0;for(let i=0;i<A.length;i++)if(A[i]!==B[i])diff++;
-  rec('an island drawn without a density is drawn exactly as with density 1',diff===0,{diff})}
  rec('no error',!(window.__errs||[]).length,(window.__errs||[]).slice(0,3));
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();

@@ -16,7 +16,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   readRun(1);save();startPlay();cut=null;P.w=o.w;P.en=o.en||{};if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0};
  const draw1=()=>{g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';drawWin()};
  /* the same frame without the hero: what differs is the hero's own pixels */
- const FR=typeof vtHero==='function',noHero=f=>{const J=FR?vtHero:jaHero,z=function(){};if(FR)vtHero=z;else jaHero=z;try{f()}finally{if(FR)vtHero=J;else jaHero=J}};
+ const FR=typeof vtHero==='function',noHero=f=>{const J=vtHero;vtHero=function(){};try{f()}finally{vtHero=J}};
  const px=()=>g.getImageData(0,0,cv.width,cv.height).data,k=cv.width/W;
  const diff=(a,b,x0,x1,y0,y1)=>{let n=0;for(let y=Math.round(y0*k);y<Math.round(y1*k);y++)for(let x=Math.round(x0*k);x<Math.round(x1*k);x++){const i=(y*cv.width+x)*4;if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>40)n++}return n};
  /* a probe: how often the front view (vtHero) and the side view (drawP) run during the screen, and every weapon drawn: inside either of them
@@ -45,7 +45,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  out.data.combos=RK.length*7;
  rec('every race ('+RK.length+') with every weapon draws on the throne without an error',!err.length,err.slice(0,4));
  rec('nothing in the hand or on the back: the weapon from the hand lies on the steps on the right, the other on the left, both lying down, and the shield is set down',!bad.length,bad.slice(0,6));
- /* 3. each pair of weapons alone, drawn onto a clear canvas: every solid pixel on or above the steps and the floor (the steps of buildCastle:
+ /* 3. each pair of weapons alone, drawn onto a clear canvas: every solid pixel on or above the steps and the floor (the steps of jxoCastle:
     the upper one 340..460 wide, its top at G-26, the lower one 322..478, its top at G-14), each weapon touching what it lies on, none on the
     statistics panel (x<=276, y<=328), none off the screen */
  {const F=x=>{const d=Math.abs(x-400);return d<60?G-26:d<78?G-14:G},cw=cv.width,ch=cv.height,c=document.createElement('canvas');c.width=cw;c.height=ch;const x2=c.getContext('2d');
@@ -67,7 +67,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    const d=x2.getImageData(0,0,cw,ch).data;let sk=0,lo=-1e9,x1=-1e9,m=0;for(let py=0;py<ch;py++)for(let pq=0;pq<Math.floor(400*S);pq++){const a=d[(py*cw+pq)*4+3];if(a<200)continue;const wx=(pq+.5)/S,wy=(py+.5)/S,e=wy-F(wx);m++;if(e>1.5)sk++;lo=Math.max(lo,wy-(G-26));x1=Math.max(x1,wx)}
    shb[sh]={m,sk,lo:+lo.toFixed(1),x1:+x1.toFixed(1)}}
   out.data.shields=shb;rec('each shield (3) stands on the upper step against the throne\'s left arm: not sunk, not floating, not over the arm',Object.values(shb).every(q=>q.m>50&&!q.sk&&q.lo>=-2.5&&q.x1<=358.5),shb)}
- /* 3b. a hand rests on each arm of the throne (buildCastle: 358..372 and 428..442 wide, tops at G-70): the hero's own pixels there, every race */
+ /* 3b. a hand rests on each arm of the throne (jxoCastle: 358..372 and 428..442 wide, tops at G-70): the hero's own pixels there, every race */
  {const hs={};let ok=true;
   for(const race of RK){setup({race,w:race==='goblin'?3:6,o:2});T=50;draw1();const a=px();noHero(draw1);const b=px();
    const h=[diff(a,b,358,372,G-76,G-60),diff(a,b,428,442,G-76,G-60)];hs[race]=h;if(h[0]<15||h[1]<15)ok=false}
