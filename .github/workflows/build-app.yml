@@ -1,29 +1,39 @@
 name: Build desktop app
-# Runs when a tag like v1.7.0-beta.1 is pushed (the tag must match `const VERSION` in index.html).
-# Builds Windows, macOS (Apple Silicon and Intel) and Linux, puts them on a GitHub Release
-# (a pre-release while the version has a stage), and refreshes the update feed the app reads.
+# Runs when a release tag is pushed: the app's date tag (2026.12.22-app) or a version tag (v1.9.0).
+# The tag is only a name. The version inside the app is `const VERSION` in index.html (version.json).
+# Or run it by hand for a release that already exists:
+#   gh workflow run build-app.yml -f tag=2026.12.22-app
+# Builds Windows, macOS (Apple Silicon and Intel) and Linux, puts them on that GitHub Release
+# (marked pre-release only while the version has a stage), and refreshes the update feed the app reads.
+# Installed apps update when the version inside is higher than theirs, so a rebuild of the same version
+# is not offered to anyone: raise the version first (scripts/version.py set).
 on:
   push:
-    tags: ['v*']
+    tags: ['*-app', 'v*']
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Release tag to build for and upload to (for example 2026.12.22-app)'
+        required: true
 
 jobs:
   check:
     runs-on: ubuntu-latest
     outputs:
       pre: ${{ steps.v.outputs.pre }}
+      version: ${{ steps.v.outputs.version }}
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 0
       - run: python3 scripts/version.py check
       - id: v
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
         run: |
           VERSION=$(grep -o "const VERSION='[^']*'" count-carmine/index.html | head -1 | cut -d"'" -f2)
-          echo "game version: $VERSION, tag: $GITHUB_REF_NAME"
-          if [ "v$VERSION" != "$GITHUB_REF_NAME" ]; then
-            echo "::error::tag $GITHUB_REF_NAME does not match VERSION $VERSION in count-carmine/index.html"
-            exit 1
-          fi
+          echo "game version: $VERSION, tag: $TAG"
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
           case "$VERSION" in *-*) echo "pre=true" >> "$GITHUB_OUTPUT" ;; *) echo "pre=false" >> "$GITHUB_OUTPUT" ;; esac
 
   build:
@@ -72,9 +82,8 @@ jobs:
           TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
         with:
           projectPath: count-carmine-app
-          tagName: ${{ github.ref_name }}
-          releaseName: Count Carmine ${{ github.ref_name }}
-          releaseBody: Desktop app builds of the game. Installed apps update themselves.
+          tagName: ${{ inputs.tag || github.ref_name }}
+          releaseName: Count Carmine ${{ needs.check.outputs.version }} (app ${{ inputs.tag || github.ref_name }})
           releaseDraft: false
           prerelease: ${{ needs.check.outputs.pre == 'true' }}
           # one file per platform, no version in its name: Count-Carmine.dmg, .exe, .AppImage
@@ -93,7 +102,9 @@ jobs:
       GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
       GH_REPO: ${{ github.repository }}
     steps:
-      - run: gh release download "$GITHUB_REF_NAME" --pattern latest.json --dir feed
+      - run: gh release download "$TAG" --pattern latest.json --dir feed
+        env:
+          TAG: ${{ inputs.tag || github.ref_name }}
       - run: |
           gh release delete updater --cleanup-tag --yes || true
           gh release create updater feed/latest.json --prerelease --title "Update feed" \
