@@ -1,5 +1,5 @@
 /* the Simple screen's icons: each shows a picture of what its key does with the weapon in hand, the seconds left while it recharges, the
-   player's key under it where there is a mouse (none on a touch screen), a ring when it is ready again, and the plate has room for five; the shield's icon counts from the throw, also while the shield flies, and is
+   player's key under it where there is a mouse (none on a touch screen), a flash of its outline when it is ready again, and there is room for five; the shield's icon counts from the throw, also while the shield flies, and is
    ready only when X can throw it again */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -9,14 +9,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   if(!SAVE.races.includes(race))SAVE.races.push(race);SAVE.race=race;if(shield){SAVE.shs.thr=1;SAVE.she='thr'}save();startPlay();cut=null;SG.fine=true;sgSet('hud','simple');isle()};
  const isle=()=>{setupStage(3,{s:3,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;fade=0;enemies=[];eshots=[];P.x=400;P.y=G;P.on=true};
  const arm=w=>{P.w=w;stats();P.dg=2};
- /* what one drawing of the plate shows: the icons, the picture each used, the texts, the plate's height and the rings */
- const look=()=>{const r={ic:[],pic:[],tx:[],plate:null,rings:0},i0=hdIcon,f=g.fillText,r0=rr,c0=circ,H0={};
-  for(const k in HDG){H0[k]=HDG[k];HDG[k]=function(){r.pic.push(k);return H0[k].apply(this,arguments)}}
+ /* what one drawing of the corner shows: the icons, the picture each used (a ready one is painted twice, its shadow first), the texts and the flashes (an outline larger than the plate) */
+ const look=()=>{const r={ic:[],pic:[],tx:[],rings:0},i0=hdIcon,f=g.fillText,c0=uiCut,H0={};
+  for(const k in HDG){H0[k]=HDG[k];HDG[k]=function(){r.pic[r.ic.length-1]=k;return H0[k].apply(this,arguments)}}
   g.fillText=function(t,x,y){r.tx.push({t:String(t),x,y});return f.apply(this,arguments)};
-  rr=function(x,y,w,h){if(!r.plate)r.plate=[x,y,w,h];return r0.apply(this,arguments)};
-  circ=function(x,y,rad){if(rad>HDIR+1.9)r.rings++;return c0.apply(this,arguments)};
+  uiCut=function(x,y,w,h){if(r.ic.length&&w>2*HDIR+6.8)r.rings++;return c0.apply(this,arguments)};
   hdIcon=function(x,y,v,c,gl){r.ic.push({x,y,v,c,gl});return i0.apply(this,arguments)};
-  try{hdBars()}finally{hdIcon=i0;g.fillText=f;rr=r0;circ=c0;for(const k in H0)HDG[k]=H0[k]}return r};
+  try{hdBars()}finally{hdIcon=i0;g.fillText=f;uiCut=c0;for(const k in H0)HDG[k]=H0[k]}return r};
  const nums=r=>r.tx.filter(o=>/^\d+$/.test(o.t)),keys=r=>r.tx.filter(o=>!/^\d+$/.test(o.t)).map(o=>o.t);
  fresh('human');
  /* 1. a picture per weapon */
@@ -40,8 +39,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  P.cds[0]=0;P.dcd=0;P.acd=0;P.ktk=0;r=look();rec('a ready icon shows no number',!nums(r).length&&r.ic.every(i=>i.v===1),{n:nums(r)});
  arm(6);P.trQ=TRQ*.5;r=look();rec('the trident: seconds until it can be thrown again',nums(r).length===1&&+nums(r)[0].t===Math.ceil(TRQ*.5)&&r.pic[3]==='thT',{n:nums(r),pic:r.pic});P.trQ=0;
  /* 4. keys under the icons, none on a touch screen */
- arm(0);r=look();rec('with a mouse: the player\'s key under each icon, and room for it on the plate',keys(r).join()===['g','c','r','q'].map(a=>SG.tiny[a]).join()&&r.plate&&r.plate[3]===85&&r.tx.every(o=>o.y<r.plate[1]+r.plate[3]-2),{keys:keys(r),plate:r.plate});
- SG.fine=false;r=look();rec('on a touch screen: no keys and a shorter plate',!r.tx.length&&r.plate&&r.plate[3]===73,{tx:r.tx,plate:r.plate});SG.fine=true;
+ arm(0);r=look();rec('with a mouse: the player\'s key under each icon, clear of its plate and inside the corner\'s picture',keys(r).join()===['g','c','r','q'].map(a=>SG.tiny[a]).join()&&r.tx.every((o,i)=>o.x===r.ic[i].x&&o.y-7>=r.ic[i].y+HDIR+3.2&&o.y<HUDP[0][3]-3),{keys:keys(r),tx:r.tx});
+ SG.fine=false;r=look();rec('on a touch screen: no keys',!r.tx.length&&r.ic.length===4,{tx:r.tx});SG.fine=true;
  {const c=document.createElement('canvas').getContext('2d');c.font='bold 9px '+FB;const L=new Set(Object.values(SGTINY));
   for(const k of Object.keys(SGLAB).concat(['w','m','F12','Control','Alt','Meta','CapsLock','ContextMenu','Backquote']))L.add(sgLabel(k,1));
   const wide=[...L].map(t=>[t,c.measureText(t).width]).filter(a=>a[1]>30);out.data.keyNames=L.size;
@@ -52,7 +51,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  rec('when the air attack is back, a ring flashes once and fades',rg===1&&r.rings===0,{first:rg,later:r.rings});
  P.cds[0]=WP[0].cd;look();P.cds[1]=0;arm(1);r=look();rec('swapping to a weapon whose skill is ready flashes nothing',r.rings===0,{rings:r.rings});
  /* 6. the shield, and the vampire's own pictures */
- fresh('human',1);arm(0);r=look();rec('with the throwing shield: a fifth icon, its own picture and colour, key X',r.pic[4]==='sh'&&r.ic[4].c===HDC.sh&&keys(r)[4]===SG.tiny.x&&r.ic[4].x+HDIR+2<=r.plate[0]+r.plate[2],{pic:r.pic,ic:r.ic[4],keys:keys(r),plate:r.plate});
+ fresh('human',1);arm(0);r=look();rec('with the throwing shield: a fifth icon, its own picture and colour, key X',r.pic[4]==='sh'&&r.ic[4].c===HDC.sh&&keys(r)[4]===SG.tiny.x&&r.ic[4].x+HDIR+12<=HUDP[0][2],{pic:r.pic,ic:r.ic[4],keys:keys(r)});
  P.shcd=SHCD*.5;r=look();rec('a thrown shield coming back: seconds on its icon',nums(r).length===1&&nums(r)[0].x===r.ic[4].x,{n:nums(r)});P.shcd=0;
  /* while it flies too (a white arc runs round its icon then); ready only back in hand and cooled, what X accepts: a level-5 shield bouncing
     through five foes stays out longer than the 3 s. T is moved on so a ring from before has faded */
@@ -66,6 +65,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   finally{if(f0)window.hdFly=f0;P.shOut=null;P.shcd=0}}
  fresh('vampire');arm(5);r=look();rec('a vampire with the rapier: the jump smash and the blood orbs',r.pic.join()==='sk5,da,airJ,thO',{pic:r.pic});
  P.kt=(P.ktM||P.kd)*.5;r=look();rec('the blood orbs recharging: seconds on the throw icon',nums(r).length===1&&nums(r)[0].x===r.ic[3].x,{n:nums(r)});
- /* 7. the game runs with the plate on screen */
+ /* 7. the game runs with all this on screen */
  P.kt=0;play(1);rec('no error',!(window.__errs||[]).length,(window.__errs||[]).slice(0,3));
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();

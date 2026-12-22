@@ -86,8 +86,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* 12. the Victory screen */
  fresh(ALL,[0]);newSR=1;if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0;g.setTransform(S,0,0,S,0,0);
- const w12=said(()=>drawWin()).filter(l=>/Storm/.test(l));mode='play';newSR=0;const n12=(()=>{mode='win';const l=said(()=>drawWin()).filter(l=>/Storm/.test(l));mode='play';return l})();
- rec('12 the Victory screen says it was found on this run, and says nothing of it on a run without it',w12.some(l=>/^The storm chose you: Storm's Rage is yours/.test(l))&&n12.length===0,{w12,n12});
+ const w12=said(()=>drawWin()).filter(l=>/[Ss]torm/.test(l));mode='play';newSR=0;const n12=(()=>{mode='win';const l=said(()=>drawWin()).filter(l=>/[Ss]torm/.test(l));mode='play';return l})();
+ rec('12 the Victory screen says it was found on this run, and says nothing of it on a run without it',w12.includes('The storm chose you')&&w12.includes("Storm's Rage")&&n12.length===0,{w12,n12});
 
  /* 13-15. the camp */
  fresh(ALL,[0]);setupStage(5);cut=null;enemies=[];clearStage();openMenu('inv');

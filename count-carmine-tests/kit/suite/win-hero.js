@@ -144,9 +144,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  /* 6. the panel names race, weapon with shield, and armor; all its lines fit in its box */
  {setup({w:6,race:'vampire',ar:['helm','chest'],she:'lng'});const F0=CanvasRenderingContext2D.prototype.fillText,tx=[];CanvasRenderingContext2D.prototype.fillText=function(t,x,y){tx.push([String(t),Math.round(y)]);return F0.apply(this,arguments)};
   try{draw1()}finally{CanvasRenderingContext2D.prototype.fillText=F0}
-  const row=p=>tx.find(q=>q[0].indexOf(p)===0),rows=tx.filter(q=>q[1]>=100&&q[1]<=340&&/^(Time|Enemies|Damage|Chests|Skill|Race|Weapon|Armor|Perks|Relics)/.test(q[0]));out.data.rows=rows;
-  rec('the panel names the race, the weapon with its shield and the armor worn',!!row('Race: '+RC.vampire.n)&&!!row('Weapon: '+WP[6].n+' + '+SH.lng.n)&&!!row('Armor: '+AR.helm.slot+', '+AR.chest.slot),rows.map(q=>q[0]));
-  rec('all eleven lines of the panel fit inside its box',rows.length===11&&Math.max(...rows.map(q=>q[1]))<=324,{n:rows.length,last:Math.max(...rows.map(q=>q[1]))})}
+  /* each row: what it is on the left, how it was on the right, at one height */
+  const row=(p,v)=>{const a=tx.find(q=>q[0]===p);return!!a&&tx.some(q=>q[1]===a[1]&&q[0]===v)},rows=tx.filter(q=>q[1]>=100&&q[1]<=340&&/^(Time|Enemies|Damage|Chests|Skill|Race|Weapon|Armor|Perks|Relics)/.test(q[0]));out.data.rows=rows;
+  rec('the panel names the race, the weapon with its shield and the armor worn',row('Race',RC.vampire.n)&&row('Weapon',WP[6].n+' + '+SH.lng.n)&&row('Armor',AR.helm.slot+', '+AR.chest.slot),tx.map(q=>q[0]));
+  rec('all eleven lines of the panel fit inside its box',rows.length===11&&Math.max(...rows.map(q=>q[1]))<=318,{n:rows.length,last:Math.max(...rows.map(q=>q[1]))})}
  /* 7. the hero is put back as it was */
  {setup({w:6});P.x=321;P.y=210;P.f=-1;const sv=[P.x,P.y,P.f];draw1();rec('the hero\'s own position and facing are left as they were',P.x===sv[0]&&P.y===sv[1]&&P.f===sv[2],{now:[P.x,P.y,P.f]})}
  rec('no error',!(window.__errs||[]).length,(window.__errs||[]).slice(0,3));
