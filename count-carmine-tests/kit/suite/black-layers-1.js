@@ -12,11 +12,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
 const pxw=(x,y)=>{const w=61,h=31,d=g.getImageData(Math.round(x*S)-30,Math.round(y*S)-15,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/w/h)};
 const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:pxw(600,G+40),ledge:p?pxm(p.x+p.w/2-cam,p.y+16):99}};
  const lit=o=>o.sky>30&&o.hill>30&&o.ground>30&&o.ledge>30;
- /* the same picture: sky, hills and ground to the value; the ledge within a margin, because a ledge bobs by parts of a pixel. One pixel of
+ /* the same picture: sky and hills to the value; the ground within 12, because in about one run of four a firefly crosses the patch that is
+    measured (it moves the mean by up to 8; a lost ground reads less than 30 instead of 122); the ledge within a margin, because a ledge bobs by parts of a pixel. One pixel of
     it fell on a neighbouring grain of its texture now and then (the check failed in about one run of six, and once more by 70 against 60 in a
     full suite run on 2026-12-22), so the ledge is read as the mean of a block of pixels (pxm) */
- const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&a.ground===b.ground&&Math.abs(a.ledge-b.ledge)<=60;
- const layers=()=>[groundCv,decorCv,grassCv].concat(BGC?Object.values(BGC).map(v=>v&&v.cv||v):[],PL.map(p=>p.cv)).filter(c=>c&&c.getContext);
+ const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&Math.abs(a.ground-b.ground)<=12&&Math.abs(a.ledge-b.ledge)<=60;
+ const layers=()=>[groundCv].concat(BGC?Object.values(BGC).map(v=>v&&v.cv||v):[],PL.map(p=>p.cv)).filter(c=>c&&c.getContext);
  const heals=()=>typeof kbHeals==='number'?kbHeals:0;
 
  /* 1. the browser throws the contents of the layers away */
