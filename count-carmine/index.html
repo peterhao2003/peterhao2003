@@ -2439,6 +2439,121 @@ function epSil(x,y,w,h,fn,col,a){if(!(a>0))return;const q=Math.max(1,S),W0=Math.
  const al=g.globalAlpha;g.globalAlpha=al*Math.min(1,a);g.drawImage(EPS,0,0,W0,H0,x,y,W0/q,H0/q);g.globalAlpha=al}
 /* the hero as one flat shape, over the hero drawP has drawn (for fr()) */
 function epSilP(col,a){if(PZ)epSil(P.x+(PZ.x||0)-110,P.y+(PZ.y||0)-150,220,190,drawP,col,a)}
+/* ================= dr: the bosses' moves, told bigger =================
+   The owner, 2026-12-22, twice: "also make boss moves more dramtic as well", "ALSO make their moves dramatic". This layer watches the moments every move of
+   Count Carmine and of the six mini bosses shares, and draws round them; it changes nothing of a move: no time, no damage, no reach.
+     the wind-up    the stage goes dark behind boss and hero, the longer the wind-up the darker, and a light in the warning's colour stands on the boss; streaks
+                    of it run into the weapon, pebbles rise under a heavy one; just before the blow a star glints there: now
+     the blow       a swing leaves a crescent as wide as it reaches (drCut), a thrust a lance of light, a spell a burst of rays at the hand (drGo)
+     an explosion   what blast() is called for while bosses and their zones move (DRF) throws up tongues of the boss's own matter: fire, crystal, light, ghost
+                    flame, blades or blood (drBlast), slabs of ground and glowing cracks, and gives the picture a knock (drKick)
+     a rush, a leap speed lines and dust (drStep)
+     a shot         a tail of its colour, and its light on the floor (drShots)
+     a new phase    the dark, a fan of rays behind the boss, its name across the picture (drRoar)
+   The great moves have names, shown once a fight each (DRN). All warnings are drawn over the dark, as bright as ever. If the system asks for less motion
+   (calm()), nothing knocks and nothing flashes */
+const DR={dk:0,to:0,c:'#ffffff',x:0,y:0,sc:1,W:null,L:[],kx:0,ky:0,tt:null,sn:{},gs:null,fs:0,hs:0},DRMAX=30;let DRF=0,DRS=7;
+const drR=()=>(DRS=DRS*16807%2147483647)/2147483647;   /* dice of its own: the fight's (rnd) must fall as they would without it */
+/* a boss's matter, and where his weapon gathers its light: [forward, up], in his own units */
+const DRB={warlord:{m:'fire',f:[-6,-64]},golem:{m:'crystal',f:[0,-28]},archmage:{m:'light',f:[27,-44]},necro:{m:'ghost',f:[27,-46]},duelist:{m:'blade',f:[30,-32]},champion:{m:'fire',f:[-4,-62]},count:{m:'blood',f:[34,8]}};
+const DRN={warlord:{floor:'Ember Quake',leap:'Falling Axe',maHook:'Come Here'},archmage:{rain:'Rain of Stars',well:'The Hungry Well',floor:'Violet Ruin'},golem:{floor:'Deep Tremor',flare:'Heart of the Quarry',rocks:'Rockslide'},
+ necro:{cage:'Bone Cage',wraiths:'The Restless',spikes:'Grave Row'},duelist:{vanish:'Blind Side',riposte:'The Answer',maFlurry:'A Thousand Regrets'},champion:{brand:'The Brand',floor:'Oath of Fire',whirl:'Red Mill',beam:'Crimson Verdict'},
+ count:{smash:'Velvet Descent',nova1:'Crimson Nova',tide1:'The Red Tide',vortex:'Embrace',floor:'The Floor Is Mine',swarm1:'Midnight Swarm',duel:'Circle of Blood',cheq:'Chessboard',fl1:'Fl\u00e8che',dive1:'Last Dance'}};
+const DRC={wind:'w',cast:'w',wave:'r',floor:'r',dive1:'r',dive2:'r',blades:'w',vortex:'s',swarm1:'w',grab1:'s',tide:'r',nova1:'r',rise:'w',cheq:'r',orbs:'w',rain:'r',geyser:'r',lance:'r',mirror:'w',stars:'r',brand:'r',duel:'s',sm1:'r',sm3:'r',fl1:'w',cah1:'w'};   /* the Count's wind-ups */
+const drT=o=>o===B?'count':o.t,drMini=()=>enemies.find(e=>e.mini&&!e.dead&&!e.oq)||null,drLive=()=>B&&B.s!=='dying'?B:drMini();
+const drPt=o=>{const f=(DRB[drT(o)]||DRB.warlord).f,s=o.sc||1;return{x:o.x+o.f*f[0]*s,y:(o===B?o.y-14:o.y)+f[1]*s}};
+/* the whole picture flashes at most once in 0.9 s, and a blow holds the picture for a moment at most twice a second, however many explosions there are */
+const drHold=s=>{if(calm()||DR.hs>0)return;DR.hs=.5;hst=Math.max(hst,s)};
+function drAdd(q){if(q.k==='flash'){if(DR.fs>0)return;DR.fs=.9}if(DR.L.length<DRMAX)DR.L.push(Object.assign({t:0,m:.5,sd:drR()*99},q))}
+function drKick(x,y){if(calm())return;DR.kx=clamp(DR.kx+x,-14,14);DR.ky=clamp(DR.ky+y,-14,14)}
+function drName(o,id){const n=(DRN[drT(o)]||{})[id];if(!n||DR.sn[id])return;DR.sn[id]=1;DR.tt={s:n,c:o===B?BRED:MB[o.t].col,t:0,m:1.5,z:1}}
+/* the blow falls: what a move lets go when its wind-up ends */
+const DRCAST={bolts:1,fan:1,summon:1,wraiths:1,rain:1,ray:1,well:1,stars:1,skulls:1,cage:1,circles:1,blink:1,boulder:1,axe:1,hook:1,beam:1,pillars:1,rocks:1,spikes:1,vanish:1,flare:1,brand:1,cast:1,orbs:1,geyser:1,lance:1,mirror:1,tide:1,nova1:1,blades:1,vortex:1,cheq:1,duel:1,maScythe:1,maGrasp:1,maGeyser:1};
+function drGo(o,id,k){const p=drPt(o),c=o===B?BRED:MB[o.t].col;if(DRCAST[id])drAdd({k:'cast',x:p.x,y:p.y,c,r:46+60*k,m:.34});
+ if(id==='slam'||id==='floor'||id==='rocks'||id==='wave'||id==='pillars'){const y=o===B?G:o.y;drAdd({k:'slab',x:o.x,y,r:70+80*k,c,m:.95});drAdd({k:'crack',x:o.x,y,r:110+110*k,c,m:1.5});drAdd({k:'dust',x:o.x,y,r:80+70*k,m:.8});drKick(0,5+5*k)}
+ if(id==='leap'||id==='sm1'||id==='sm3'||id==='dive1'||id==='cah1'){drAdd({k:'dust',x:o.x,y:o===B?G:o.y,r:70,m:.6});drKick(0,-4)}}
+/* a mini boss's swing: the crescent reaches as far as the blow does */
+function drCut(o){const dn=(Math.floor(o.x/40+o.a)&1)===0;drAdd({k:'cut',o,f:o.f,R:(o.reach||60)+8,dn,c:MB[o.t].col,m:.3});drKick(o.f*4,dn?3:-2)}
+/* an explosion of a boss's */
+function drBlast(x,r,c,y){const o=drLive();if(!o)return;const m=(DRB[drT(o)]||DRB.warlord).m,wide=r>300;
+ if(wide){const n=calm()?7:13;drAdd({k:'erupt',x:cam+W/2,y,r:W*.55,n,h:150,c,mt:m,m:.85,wd:1});drAdd({k:'flash',c,m:.3,a:.34});drKick(0,-9);drHold(.04);return}
+ const big=r>=80;drAdd({k:'erupt',x,y,r:r*.92,n:clamp(Math.round(r/17),2,9),h:40+r*(big?.95:.8),c,mt:m,m:big?.72:.55});
+ if(r>=55){drAdd({k:'crack',x,y,r:r*1.35,c,m:1.4});drAdd({k:'slab',x,y,r:r*.95,c,m:.85})}if(big){drAdd({k:'dust',x,y,r:r*1.2,m:.85});drAdd({k:'flash',c,m:.22,a:.16,x,y});drHold(.03)}drKick(0,-Math.min(8,r/18))}
+/* a new phase: the dark, the rays, the name */
+function drRoar(o,tx,sec){const c=o===B?BRED:MB[o.t].col;drAdd({k:'roar',o,c,m:sec});if(tx)DR.tt={s:tx,c,t:0,m:Math.max(1.6,sec+.5),z:1.35};drKick(0,-10);DR.hs=0;drHold(.07)}
+function drReset(){DR.dk=DR.to=0;DR.W=null;DR.L.length=0;DR.kx=DR.ky=0;DR.tt=null;DR.fs=DR.hs=0}
+/* every tick of a fight, after bosses and zones have moved */
+function drStep(dt){const e=DR;if(e.gs!==gs){e.gs=gs;e.sn={};drReset()}
+ e.fs-=dt;e.hs-=dt;for(const q of e.L)q.t+=dt;e.L=e.L.filter(q=>q.t<q.m);const kd=Math.pow(.0004,dt);e.kx*=kd;e.ky*=kd;if(Math.abs(e.kx)+Math.abs(e.ky)<.08)e.kx=e.ky=0;if(e.tt&&(e.tt.t+=dt)>=e.tt.m)e.tt=null;
+ let W0=null;const see=(o,id,left,all,tel)=>{const k=clamp((all-.2)/.85,.12,1),u=1-clamp(left/all,0,1);if(!W0||k>W0.k)W0={o,id,u,k,left,tel,c:TELC[tel]||TELC.w}};
+ for(const o of enemies){if(!o.mini||o.dead||o.oq)continue;
+  if(o.s==='wind'&&o.mv){if(o.drM!==o.mv||o.tm>(o.drT||0)+.02){o.drM=o.mv;o.drW=Math.max(.05,o.tm);o.drI='';for(const k in MV)if(MV[k]===o.mv){o.drI=k;break}drName(o,o.drI)}o.drT=o.tm;see(o,o.drI,o.tm,o.drW,o.tel)}
+  else if(o.drM){o.drM=null;if(o.s!=='stagger'&&!o.inv)drGo(o,o.drI,clamp((o.drW-.2)/.85,.12,1))}
+  if(o.af>(o.drA||0)+.05&&!o.inv)drCut(o);o.drA=o.af;
+  if(o.s==='roar'&&o.drS!=='roar')drRoar(o,(MB[o.t].pn||[])[o.ph-1]||'',o.tm||1.1);o.drS=o.s;
+  const v=Math.abs(o.x-(o.drX===undefined?o.x:o.drX))/Math.max(dt,1e-4);o.drX=o.x;if(v>240&&v<3000&&!o.inv)drRun(o,v,dt)}
+ if(B&&B.s!=='dying'){const s=B.s;if(DRC[s]){if(B.drM!==s||B.t>(B.drT||0)+.02){B.drM=s;B.drW=Math.max(.05,B.t);drName(B,s==='sm1'?'smash':s==='tide'?'tide1':s)}B.drT=B.t;see(B,s,B.t,B.drW,DRC[s])}
+  else if(B.drM){const id=B.drM;B.drM=null;if(s!=='stagger'&&s!=='trans')drGo(B,id,clamp((B.drW-.2)/.85,.12,1))}
+  if(s==='strike'&&B.drS!=='strike'){const fin=B.kind==='final';drAdd({k:'lance',x:B.x,y:B.y+3,f:B.f,R:br(fin?150:130),c:BRED,m:fin?.42:.28,w:fin?2:1});drKick(B.f*(fin?7:4),0)}
+  if(s==='trans'&&B.drS!=='trans')drRoar(B,B.ph===2?'The Blood Shield':'The Eclipse',1.7);
+  if((s==='sm2')!==(B.drS==='sm2')&&s!=='sm2'){drAdd({k:'dust',x:B.x,y:G,r:130,m:.8})}B.drS=s;
+  const v=Math.abs(B.x-(B.drX===undefined?B.x:B.drX))/Math.max(dt,1e-4);B.drX=B.x;if(v>300&&v<3000&&s!=='tp')drRun(B,v,dt)}
+ e.W=W0;let to=W0?(.3+.46*W0.k)*ease(clamp(W0.u*2.2,0,1)):0;for(const q of e.L)if(q.k==='roar'){to=Math.max(to,.8*Math.min(1,(q.m-q.t)/.4));W0=W0||{o:q.o,c:q.c}}
+ if(W0){e.c=W0.c;e.x=W0.o.x;e.y=W0.o===B?B.y+4:W0.o.y-26*(W0.o.sc||1);e.sc=W0.o.sc||1.2}e.to=to;e.dk+=clamp(to-e.dk,-dt*3.2,dt*2.6)}
+function drRun(o,v,dt){o.drD=(o.drD||0)+dt;if(o.drD<.028)return;o.drD=0;const s=o.sc||1.1,d=o.x>=(o.drX0===undefined?o.x:o.drX0)?1:-1,y=o===B?B.y+34:o.y;o.drX0=o.x;
+ drAdd({k:'line',x:o.x-d*8*s,y:y-(8+drR()*46)*s,f:d,r:60+v*.09,c:o===B?BRED:MB[o.t].col,m:.2,w:1.2+drR()*2});if(y>=G-6||o.on)drAdd({k:'puff',x:o.x-d*12*s,y,f:d,r:9+drR()*9,m:.45});
+ if(o.roll&&(o.drQ=(o.drQ||0)+1)%4===0)drAdd({k:'slab',x:o.x-d*20,y,r:38,c:MB[o.t].col,m:.5})}   /* the golem as a ball tears the ground up */
+/* ---------- drawing ---------- */
+/* behind the warnings, the bosses and the hero: the dark with its light on the boss */
+function drBack(){const e=DR;if(SCN||cut){if(e.dk||e.L.length)drReset();return}
+ if(e.dk>.01){const a=e.dk,x=e.x,y=e.y,r=95*e.sc;g.fillStyle=radg(x,y,r*.35,r*3,'rgba(6,3,14,'+(.06*a).toFixed(3)+')','rgba(6,3,14,'+(.8*a).toFixed(3)+')','rgba(6,3,14,'+a.toFixed(3)+')');g.fillRect(cam-40,camY-40,W+80,H+80);
+  pillar(x,(e.W&&e.W.o!==B&&e.W.o.y||G)+3,150*e.sc,330,e.c,.3*a)}
+ for(const q of e.L)if(q.k==='roar')drRays(q);else if(q.k==='crack')drCrack(q);else if(q.k==='slab')drSlab(q)}
+function drRays(q){const u=q.t/q.m,a=Math.min(1,u*8)*Math.min(1,(q.m-q.t)/.35),x=q.o.x,y=(q.o===B?q.o.y:q.o.y-28*(q.o.sc||1)),op=g.globalCompositeOperation;g.save();g.globalCompositeOperation='lighter';g.translate(x,y);g.rotate(q.sd+q.t*.35);
+ g.fillStyle=radg(0,0,14,330,hexA(q.c,(.62*a).toFixed(3)),hexA(q.c,(.2*a).toFixed(3)),hexA(q.c,0));g.beginPath();for(let i=0;i<12;i++){const b=i*TAU/12+hsh(i,q.sd|0)*.25,w=.08+hsh(i,3)*.12;g.moveTo(0,0);g.lineTo(Math.cos(b-w)*330,Math.sin(b-w)*330);g.lineTo(Math.cos(b+w)*330,Math.sin(b+w)*330);g.closePath()}g.fill();g.restore();g.globalCompositeOperation=op}
+/* the ground splits: jagged lines out of the middle, glowing at first */
+function drCrack(q){const u=q.t/q.m,gr=eOut(clamp(q.t/.12,0,1)),a=1-ease(clamp((u-.45)/.55,0,1)),hot=1-clamp(q.t/.7,0,1),al=g.globalAlpha,op=g.globalCompositeOperation;g.lineCap='round';g.lineJoin='round';g.beginPath();
+ for(const s of [-1,1])for(let j=0;j<3;j++){const L=q.r*(j?.62:1)*(.8+.35*hsh(j+s*3,q.sd))*gr,n=6;let y=q.y+3+j*2.6;g.moveTo(q.x+s*3,q.y+2);for(let i=1;i<=n;i++){y=q.y+3+j*3.4+(hsh(i+j*7,q.sd+s)-.4)*6;g.lineTo(q.x+s*L*i/n,y)}}
+ g.globalAlpha=al*a;g.strokeStyle='#140a08';g.lineWidth=3.6;g.stroke();if(hot>0){g.globalCompositeOperation='lighter';g.globalAlpha=al*a*hot;g.strokeStyle=q.c;g.lineWidth=5;g.stroke();g.strokeStyle='#ffffff';g.lineWidth=1.5;g.stroke()}g.globalAlpha=al;g.globalCompositeOperation=op}
+/* slabs of the island's own ground stand up and sink back */
+function drSlab(q){const u=q.t/q.m,e=eOut(clamp(u/.16,0,1))*(1-ease(clamp((u-.45)/.55,0,1))),al=g.globalAlpha;if(e<=0)return;const n=7,c=(th&&th.dirt&&th.dirt[0])||'#5a4a40';g.save();g.beginPath();g.rect(q.x-q.r*2,q.y-300,q.r*4,302);g.clip();g.lineWidth=1.4;g.strokeStyle='rgba(12,6,10,.8)';
+ for(let i=0;i<n;i++){const v=(i+.5)/n*2-1,w=(9+hsh(i,q.sd)*11)*(q.r/90),h=(16+hsh(i,q.sd+2)*30)*(q.r/90)*(1.15-.5*Math.abs(v))*e,x=q.x+v*q.r,rt=v*.42+(hsh(i,q.sd+4)-.5)*.3;g.save();g.translate(x,q.y+3);g.rotate(rt);
+  g.fillStyle=mix(c,'#1a1014',.35);g.beginPath();g.moveTo(-w*.5,0);g.lineTo(-w*.42,-h*.8);g.lineTo(w*.05,-h);g.lineTo(w*.5,-h*.66);g.lineTo(w*.46,0);g.closePath();g.fill();g.stroke();g.globalAlpha=al*.4;g.fillStyle=q.c;g.beginPath();g.moveTo(-w*.42,-h*.8);g.lineTo(w*.05,-h);g.lineTo(w*.02,-h*.9);g.lineTo(-w*.38,-h*.7);g.closePath();g.fill();g.globalAlpha=al;g.restore()}g.restore()}
+/* one tongue of a boss's matter: x,y its foot, w wide, h high */
+function drTongue(x,y,w,h,mt,c,sd,t){if(h<2)return;
+ if(mt==='crystal'||mt==='blood'){const b=(hsh(sd|0,3)-.5)*.5,tx=x+b*h*.5;g.fillStyle=lg(x,y,tx,y-h,mt==='blood'?'#4a0416':mix(c,'#06242a',.55),c,'#ffffff');g.beginPath();g.moveTo(x-w*.5,y);if(mt==='blood')g.quadraticCurveTo(x-w*.1+b*h*.1,y-h*.55,tx,y-h);else{g.lineTo(x-w*.42+b*h*.24,y-h*.62);g.lineTo(tx,y-h)}
+   if(mt==='blood')g.quadraticCurveTo(x+w*.3+b*h*.2,y-h*.5,x+w*.5,y);else{g.lineTo(x+w*.46+b*h*.2,y-h*.5);g.lineTo(x+w*.5,y)}g.closePath();g.fill();g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=1.1;g.beginPath();g.moveTo(x-w*.05,y);g.lineTo(tx,y-h);g.stroke();return}
+ if(mt==='blade'){g.save();g.globalCompositeOperation='lighter';g.fillStyle=lg(x,y,x,y-h,hexA(c,0),hexA(c,.8),'#ffffff');g.beginPath();g.moveTo(x-w*.16,y);g.lineTo(x+(hsh(sd|0,3)-.5)*w,y-h);g.lineTo(x+w*.16,y);g.closePath();g.fill();g.restore();return}
+ g.save();g.globalCompositeOperation='lighter';if(mt==='light'){pillar(x,y,w*1.5,h*1.15,c,.95);pillar(x,y,w*.6,h*1.25,'#ffffff',.8);g.restore();return}
+ for(const [k,col,al] of [[1,c,.62],[.62,mt==='ghost'?'#d8ffe6':'#ffd27a',.75],[.3,'#ffffff',.9]]){const H=h*(.5+.5*k),b=w*.5*k,s1=Math.sin(t*22+sd)*w*.22,s2=Math.sin(t*17+sd*2)*w*.3;g.globalAlpha=al;g.fillStyle=lg(x,y,x,y-H,col,hexA(col,.75),hexA(col,0));g.beginPath();g.moveTo(x-b,y);g.bezierCurveTo(x-b*1.5+s1,y-H*.35,x-b*.3+s2,y-H*.6,x+s2,y-H);g.bezierCurveTo(x+b*.7+s2,y-H*.55,x+b*1.4+s1,y-H*.3,x+b,y);g.closePath();g.fill()}g.restore()}
+/* between the bosses and the hero */
+function drMid(){const e=DR;if(SCN||cut||!e.L.length&&!e.W)return;const al=g.globalAlpha,op=g.globalCompositeOperation;
+ for(const q of e.L){const u=q.t/q.m,k=1-u;
+  if(q.k==='erupt'){const up=eOut(clamp(u/.18,0,1)),dn=1-ease(clamp((u-.3)/.7,0,1)),n=q.n;g.globalAlpha=al*Math.min(1,k*3);for(let i=0;i<n;i++){const v=n>1?(i/(n-1))*2-1:0,dl=q.wd?hsh(i,q.sd)*.12:Math.abs(v)*.09,uu=clamp((u-dl)/(1-dl),0,1);if(uu<=0)continue;const hh=q.h*(q.wd?.55+.6*hsh(i,q.sd+1):(1.05-.62*Math.abs(v))*(.8+.35*hsh(i,q.sd+1)))*up*dn;drTongue(q.x+v*q.r+(hsh(i,q.sd+5)-.5)*8,q.y+2,(q.wd?46:clamp(q.r*1.9/n,13,34))*(.8+.4*hsh(i,q.sd+6)),hh,q.mt,q.c,q.sd+i*3,q.t)}g.globalAlpha=al}
+  else if(q.k==='dust'){const R=q.r*eOut(u),c='200,186,168';for(let i=0;i<9;i++){const v=(i+.5)/9*2-1,r=(12+hsh(i,q.sd)*14)*(.5+u)*(q.r/90);g.fillStyle='rgba('+c+','+(.34*k*k).toFixed(3)+')';g.beginPath();g.ellipse(q.x+v*R*1.25,q.y-r*.55-Math.abs(1-Math.abs(v))*R*.18*u,r*1.3,r*.8,0,0,TAU);g.fill()}}
+  else if(q.k==='puff'){g.fillStyle='rgba(200,186,168,'+(.4*k).toFixed(3)+')';g.beginPath();g.ellipse(q.x-q.f*20*u,q.y-4-10*u,q.r*(.7+u),q.r*(.5+.5*u),0,0,TAU);g.fill()}
+  else if(q.k==='line'){g.globalCompositeOperation='lighter';g.globalAlpha=al*k;g.fillStyle=lg(q.x,0,q.x-q.f*q.r,0,'#ffffff',hexA(q.c,.7),hexA(q.c,0));g.beginPath();g.moveTo(q.x,q.y-q.w);g.lineTo(q.x-q.f*q.r,q.y);g.lineTo(q.x,q.y+q.w);g.closePath();g.fill();g.globalAlpha=al;g.globalCompositeOperation=op}
+  else if(q.k==='cut'){const o=q.o,sw=eOut(clamp(u/.42,0,1)),fa=1-ease(clamp((u-.35)/.65,0,1)),s=q.f,y=o.y-30*(o.sc||1)*.9,a0=q.dn?-2.05:1.15,a1=q.dn?1.0:-1.7,a=lerp(a0,a1,sw),st=lerp(a0,a1,clamp((u-.2)/.8,0,1)*.7);g.save();g.translate(o.x,y);g.scale(s,1);g.globalCompositeOperation='lighter';
+    for(const [r,c,w,b] of [[1.04,q.c,.5,.34],[1,q.c,.34,.85],[.99,'#ffffff',.13,.95]]){g.globalAlpha=al*fa*b;crescent(4,0,q.R*r,st,a,c,.92,w)}g.globalAlpha=al*fa;if(u<.5)halo(4+Math.cos(a)*q.R,Math.sin(a)*q.R*.92,20,q.c,.9);g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+  else if(q.k==='lance'){const sh=eOut(clamp(u/.3,0,1)),L=q.R*sh,x0=q.x+q.f*18,x1=q.x+q.f*(18+L);g.save();g.globalAlpha=al*Math.min(1,k*2);epThread(x0,q.y,x1,q.y,1.5*q.w*k+.4,1,q.c,'#ffb0c0');g.globalCompositeOperation='lighter';g.fillStyle='#ffffff';halo(x1,q.y,24*q.w*k,q.c,1);star4(x1,q.y,12*q.w*k,.3);for(let i=0;i<3;i++){const x=lerp(x0,x1,.35+i*.28);g.globalAlpha=al*k*.8;g.strokeStyle=q.c;g.lineWidth=1.6;g.beginPath();g.ellipse(x,q.y,3+6*u,(9+9*u)*q.w,0,0,TAU);g.stroke()}g.restore()}
+  else if(q.k==='cast'){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*k;halo(q.x,q.y,q.r*(.5+.5*u),q.c,.9);g.fillStyle='#ffffff';star4(q.x,q.y,q.r*.42*k+3,q.sd);g.strokeStyle=q.c;g.lineWidth=3*k+.6;circ(q.x,q.y,q.r*eOut(u));g.stroke();g.beginPath();for(let i=0;i<10;i++){const b=q.sd+i*TAU/10,r0=q.r*(.3+.6*eOut(u)),r1=r0+q.r*.45*k*(.5+hsh(i,q.sd));g.moveTo(q.x+Math.cos(b)*r0,q.y+Math.sin(b)*r0);g.lineTo(q.x+Math.cos(b)*r1,q.y+Math.sin(b)*r1)}g.lineWidth=2;g.stroke();g.restore()}
+  else if(q.k==='roar'){const x=q.o.x,y=q.o===B?q.o.y:q.o.y-28*(q.o.sc||1);g.save();g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const v=clamp((q.t-i*.16)/.6,0,1);if(v<=0||v>=1)continue;g.globalAlpha=al*(1-v);g.strokeStyle=i%2?'#ffffff':q.c;g.lineWidth=7*(1-v)+1;circ(x,y,40+290*eOut(v));g.stroke()}g.restore()}}
+ /* the wind-up: light runs into the weapon; at the last moment a star */
+ const w=e.W;if(w&&w.o.s!=='stagger'){const p=drPt(w.o),s=w.o.sc||1.2,n=6+Math.round(12*w.k),R=(46+74*w.k)*Math.min(1.3,s);g.save();g.globalCompositeOperation='lighter';g.lineCap='round';g.strokeStyle=w.c;
+  for(let i=0;i<n;i++){const ph=(w.u*(1.6+1.4*w.k)+hsh(i,7))%1,b=hsh(i,11)*TAU,r=R*(1-ph)+4,l=(8+16*w.k)*ph;g.globalAlpha=al*Math.sin(PI*ph)*(.35+.65*w.u);g.lineWidth=1+1.6*w.k*ph;g.beginPath();g.moveTo(p.x+Math.cos(b)*(r+l),p.y+Math.sin(b)*(r+l)*.9);g.lineTo(p.x+Math.cos(b)*r,p.y+Math.sin(b)*r*.9);g.stroke()}
+  g.globalAlpha=al;halo(p.x,p.y,(10+26*w.k)*(.3+.7*w.u),w.c,.75);
+  if(w.k>.55&&w.o!==B&&w.tel==='r'){g.globalCompositeOperation=op;g.fillStyle=mix((th&&th.dirt&&th.dirt[0])||'#5a4a40','#ffffff',.15);for(let i=0;i<12;i++){const v=(w.u*1.5+hsh(i,21))%1,x=w.o.x+(hsh(i,23)-.5)*150*s,z=2+hsh(i,25)*4;g.globalAlpha=al*Math.sin(PI*v);g.fillRect(x,w.o.y-v*(26+30*hsh(i,27)),z,z)}}
+  if(w.left<.15){const v=1-w.left/.15,sn=Math.sin(PI*clamp(v,0,1));g.globalCompositeOperation='lighter';g.globalAlpha=al;halo(p.x,p.y,34*sn+8,'#ffffff',.9*sn);g.fillStyle='#ffffff';star4(p.x,p.y,(12+12*w.k)*sn,.4);g.strokeStyle=w.c;g.lineWidth=2;g.globalAlpha=al*sn;circ(p.x,p.y,44*(1-v)+6);g.stroke()}
+  g.restore()}}
+/* the bosses' shots: a tail of their colour, and their light on the floor */
+function drShots(){if(SCN||cut||!drLive())return;const al=g.globalAlpha,op=g.globalCompositeOperation;for(const a of eshots){if(a.dl>0||a.kind==='bwall'||a.kind==='ray'||a.x<cam-60||a.x>cam+W+60)continue;const v=Math.hypot(a.vx||0,a.vy||0);if(v<90)continue;const c=a.c||BRED,k=a.sz||1;
+  g.globalCompositeOperation='lighter';if(a.kind==='wave'){const d=sgn(a.vx);g.globalAlpha=al*.5;g.fillStyle=lg(a.x,0,a.x-d*86,0,hexA(c,.8),hexA(c,0));g.beginPath();g.moveTo(a.x,G-26);g.quadraticCurveTo(a.x-d*30,G-14,a.x-d*86,G);g.lineTo(a.x,G);g.closePath();g.fill();g.globalAlpha=al;halo(a.x,G-10,34,c,.5);continue}
+  const L=Math.min(74,v*.13)*k,ux=a.vx/v,uy=a.vy/v,w=(a.kind==='boulder'||a.kind==='rock'?13:a.kind==='axe'?12:7)*k;g.globalAlpha=al*.7;g.fillStyle=lg(a.x,a.y,a.x-ux*L,a.y-uy*L,hexA(c,.85),hexA(c,0));g.beginPath();g.moveTo(a.x-uy*w,a.y+ux*w);g.lineTo(a.x-ux*L,a.y-uy*L);g.lineTo(a.x+uy*w,a.y-ux*w);g.closePath();g.fill();g.globalAlpha=al;halo(a.x,a.y,w*2.5,c,.5);
+  const fl=G-a.y;if(fl>4&&fl<150){g.globalAlpha=al*.34*(1-fl/150);g.fillStyle=c;g.beginPath();g.ellipse(a.x,G+2,20*k,3.5,0,0,TAU);g.fill();g.globalAlpha=al}}g.globalAlpha=al;g.globalCompositeOperation=op}
+/* over the world, under the bars and icons: the flash, and the name */
+function drFront(){const e=DR;if(SCN||cut||mode!=='play')return;const al=g.globalAlpha,op=g.globalCompositeOperation;for(const q of e.L)if(q.k==='flash'&&!calm()){const a=q.a*(1-q.t/q.m);g.globalCompositeOperation='lighter';g.fillStyle=hexA(q.c[0]==='#'&&q.c.length===7?q.c:'#ff5a5a',a.toFixed(3));g.fillRect(0,0,W,H);g.globalCompositeOperation=op}
+ const t=e.tt;if(t&&t.t>.02){const i=eOut(clamp(t.t/.2,0,1)),o=1-clamp((t.t-t.m+.35)/.35,0,1),z=t.z,x=26+(1-i)*-24,y=H-34-4*z;g.save();g.textAlign='left';g.font='700 '+Math.round(23*z)+'px '+FD;if('letterSpacing' in g)g.letterSpacing='1.5px';const w=g.measureText(t.s).width;g.globalAlpha=al*o;g.save();g.beginPath();g.rect(0,y-44,x+w*i+(i<1?0:40),70);g.clip();
+  g.lineWidth=4;g.lineJoin='round';g.strokeStyle='rgba(8,3,14,.75)';g.strokeText(t.s,x,y);g.fillStyle='#ffffff';g.fillText(t.s,x,y);g.restore();g.globalCompositeOperation='lighter';g.fillStyle=lg(x-16,0,x+w*i+30,0,hexA(t.c,0),hexA(t.c,.95),'#ffffff',hexA(t.c,0));g.beginPath();g.moveTo(x-16,y+8*z);g.lineTo(x+w*i+30,y+6.5*z);g.lineTo(x-16,y+9.8*z);g.closePath();g.fill();if(i<1)halo(x+w*i+16,y+7*z,13,t.c,.9);g.restore()}}
 function scDrop(){SCN=null;PZ=null}
 /* the only way out: the shots come back, the message shown when it began gets its time back, then the old code runs */
 function scEnd(skip){
@@ -8722,18 +8837,57 @@ function xaFree(o,h,x,y,f){o.inv=0;o.a=h.a;o.tel=h.tel;o.mv=h.mv;o.x=x;o.px=x;o.
 function xaMove(o,st,x0,x1,y0,yb,u){o.px=o.x;st.mv=1;o.x=lerp(x0,x1,ease(u));o.y=lerp(y0,yb,Math.min(1,u*1.7));if(Math.abs(x1-x0)<2)return;
  if(Math.abs(x1-x0)>70){o.s='run';st.tr=[o.x-(x1-x0)*.12,o.x-(x1-x0)*.24]}else o.s='idle';if(u>=1){o.s='idle';st.tr=null}}
 
-/* ===== EXE.warlord, "The Chain and the Axe": Gorrak hooks the kneeling hero with his chain and drags them face down to his boots; their weapon skids
-   out of reach. He heaves the axe over his horns while the hero's hand reaches for it, chops down on their back, tears the hook free and roars.
-   4.1 s of scene clock + 0.2 s of hit-stop ===== */
+/* ===== EXE.warlord, "Gorrak's Toll". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the
+   scene of before (the chain and the axe), told like the hero's own finishing moves (ep). The world goes dark and the hero sinks to one knee. Gorrak's chain
+   whips out of the dark, hooks them and drags them face down over the floor to his boots, sparks behind them; their weapon skids out of reach. He heaves the
+   axe over his horns, and behind him his shadow grows up the sky, horned and with the axe raised, as tall as the picture; two ember eyes open in it while
+   the hero's hand reaches for the weapon. Silence. Then the axe falls, and the shadow's axe with it: the ground bursts in fiery cracks from one edge of the
+   picture to the other and a wall of fire light stands behind the two, black before it. The light sinks; he tears the hook free, sets himself and roars, as
+   ever. 5.5 s, and a little more by the slow moments ===== */
+/* Gorrak's shadow on the sky: x,yb its feet, Hs the height of its horns, d the side the hero lies on. u 0..1 how far it has grown, sw 0..1 how far its axe
+   has fallen (L: how far from its feet the axe comes down), eye 0..1 its ember eyes; col its colour, a its strength */
+function epGoShade(x,yb,Hs,d,u,sw,eye,L,col,a,axe){if(!(a>0)||!(u>0))return;const al=g.globalAlpha,k=eOut(clamp(u,0,1)),e=sw*sw;
+ g.save();g.beginPath();g.rect(x-Hs*4,yb-Hs*4,Hs*8,Hs*4);g.clip();g.translate(x,yb);g.scale(d*Hs*lerp(.55,1,k),-Hs*lerp(.12,1,k));g.globalAlpha=al*Math.min(1,a);g.fillStyle=col;g.strokeStyle=col;g.lineCap='round';g.lineJoin='round';
+ /* the body under its cape, the spiked shoulders (axe: only the arms and the axe, once more, before the light on the floor) */
+ if(!axe){g.beginPath();g.moveTo(-.46,0);g.lineTo(-.4,.07);g.lineTo(-.39,0);g.quadraticCurveTo(-.27,.26,-.3,.43);g.lineTo(-.47,.5);g.quadraticCurveTo(-.56,.6,-.5,.7);g.lineTo(-.55,.82);g.lineTo(-.4,.71);g.quadraticCurveTo(-.24,.7,-.1,.6);g.lineTo(.12,.6);g.quadraticCurveTo(.26,.7,.42,.71);g.lineTo(.57,.82);g.lineTo(.52,.7);g.quadraticCurveTo(.58,.6,.49,.5);g.lineTo(.32,.43);g.quadraticCurveTo(.29,.26,.38,0);g.lineTo(.3,.06);g.lineTo(.2,0);g.closePath();g.fill();
+ /* the helm and its two horns */
+ g.beginPath();g.ellipse(.01,.74,.1,.125,0,0,TAU);g.fill();
+ for(const s of [-1,1]){g.beginPath();g.moveTo(.01+s*.05,.84);g.quadraticCurveTo(.01+s*.34,.76,.01+s*.27,1);g.quadraticCurveTo(.01+s*.22,.86,.01+s*.08,.73);g.closePath();g.fill()}}
+ /* both arms and the axe: over the horns (sw 0), down on the ground in front of him (sw 1) */
+ const th=lerp(-.75,1.45,e),hx=.3*Math.sin(th),hy=.6+.3*Math.cos(th),hx1=.3*Math.sin(1.45),hy1=.6+.3*Math.cos(1.45),p1=Math.atan2(L-hx1,-(hy1-.2)),Lh=lerp(.46,Math.hypot(L-hx1,hy1-.2),e),ph=lerp(-.95,p1,e),dx=Math.sin(ph),dy=Math.cos(ph),nx=dy,ny=-dx,tx=hx+dx*Lh,ty=hy+dy*Lh;
+ g.lineWidth=.105;g.beginPath();g.moveTo(-.3,.6);g.lineTo(hx-dx*.05,hy-dy*.05);g.moveTo(.3,.6);g.lineTo(hx+dx*.07,hy+dy*.07);g.stroke();
+ g.lineWidth=.05;g.beginPath();g.moveTo(hx-dx*.2,hy-dy*.2);g.lineTo(tx+dx*.05,ty+dy*.05);g.stroke();
+ const A=(q,r)=>[tx+dx*q+nx*r,ty+dy*q+ny*r];g.beginPath();g.moveTo(...A(.04,0));g.quadraticCurveTo(...A(.07,.1),...A(.13,.25));g.quadraticCurveTo(...A(-.1,.42),...A(-.36,.25));g.quadraticCurveTo(...A(-.27,.1),...A(-.2,0));g.lineTo(...A(-.15,-.13));g.lineTo(...A(-.05,0));g.closePath();g.fill();
+ /* two ember eyes */
+ if(eye>0&&!axe){g.globalCompositeOperation='lighter';for(const s of [-1,1]){const ex=.012+s*.048,ey=.745;g.globalAlpha=al*Math.min(1,a)*eye;halo(ex,ey,.11,'#ff8a3a',.9);g.fillStyle='#ffe6b0';g.beginPath();g.ellipse(ex,ey,.03,.012*eye,-s*.32,0,TAU);g.fill()}}
+ g.restore();g.globalAlpha=al}
+/* the wall of fire light behind the two: v the part of the world on the screen (epView), yb the floor, cx where the axe struck; a 0..1, t the scene's clock */
+function epGoFire(v,yb,cx,a,t,fr){if(fr===2&&!(a>0))return;if(!(a>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation,h=(yb-v.y)*1.05;g.globalCompositeOperation='lighter';g.globalAlpha=al*a;
+ if(!fr){g.fillStyle=lg(0,yb,0,yb-h,'rgba(255,236,190,.95)','rgba(255,150,60,.85)','rgba(220,70,30,.6)','rgba(200,50,26,.3)','rgba(200,50,26,0)');g.fillRect(v.x-20,yb-h,v.w+40,h);
+ g.fillStyle=radg(cx,yb,10,v.w*.55,'rgba(255,240,200,.75)','rgba(255,138,58,.3)','rgba(255,138,58,0)');g.fillRect(v.x-20,yb-h,v.w+40,h);g.globalAlpha=al;g.globalCompositeOperation=op;return}
+ /* before the shadow: a bright band along the floor and tongues of fire all along the floor, the tallest where the axe struck */
+ if(fr===1){g.globalCompositeOperation='source-over';g.fillStyle=lg(0,yb,0,yb-120,'rgba(255,240,204,1)','rgba(255,190,96,.9)','rgba(255,138,58,.45)','rgba(255,138,58,0)');g.fillRect(v.x-20,yb-120,v.w+40,120);g.globalAlpha=al;g.globalCompositeOperation=op;return}
+ const N=30,x0=Math.floor(v.x/30)*30;for(let i=0;i<=N;i++){const x=x0+i*(v.w+60)/N+(hsh(i,31)-.5)*18,hh=(46+hsh(i,32)*70)*(1+1.1*Math.exp(-(((x-cx)/170)**2)))*a,w=13+hsh(i,33)*12,sx=Math.sin(t*2.2+i*1.7)*7;
+  g.fillStyle=lg(0,yb,0,yb-hh,'rgba(255,244,214,.85)','rgba(255,160,70,.5)','rgba(255,110,40,0)');g.beginPath();g.moveTo(x-w,yb);g.quadraticCurveTo(x-w*.35,yb-hh*.5,x+sx,yb-hh);g.quadraticCurveTo(x+w*.5,yb-hh*.45,x+w,yb);g.closePath();g.fill()}
+ g.globalAlpha=al;g.globalCompositeOperation=op}
+/* the fiery cracks in the floor, from cx out to both edges of the picture: u 0..1 how far they have run, a their glow (they cool to dark lines) */
+function epGoCracks(v,yb,cx,u,a){if(!(a>0)||!(u>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation,R=u*1000;g.lineCap='round';g.lineJoin='round';
+ const path=()=>{g.beginPath();for(const s of [-1,1]){let x=cx,y=yb+4,i=0;g.moveTo(x,y);while(Math.abs(x-cx)<R&&x>v.x-30&&x<v.x+v.w+30){i++;const nx=x+s*(16+hsh(i,s+40)*22),ny=yb+3+hsh(i,s+43)*9;g.lineTo(nx,ny);
+    if(i%2===0){const l=10+hsh(i,s+47)*24;g.lineTo(nx+s*l*.5,ny+l);g.moveTo(nx,ny)}if(i%3===1){const l=6+hsh(i,s+51)*12;g.lineTo(nx-s*l*.4,ny-l*.4-3);g.moveTo(nx,ny)}x=nx;y=ny}}};
+ path();g.globalAlpha=al*Math.min(1,a*1.5);g.strokeStyle='#1c0a06';g.lineWidth=3.4;g.stroke();
+ g.globalCompositeOperation='lighter';for(const [w,c,b] of [[9,'#c8321a',.35],[4,'#ff8a3a',.75],[1.5,'#fff0c8',1]]){g.globalAlpha=al*Math.min(1,a*b);g.strokeStyle=c;g.lineWidth=w;g.stroke()}
+ g.globalAlpha=al;g.globalCompositeOperation=op}
 EXE.warlord=c=>{
- const o=c.o,hx=P.x,hy=P.y,yb=xaFloor(o),yh=yb,col='#ff8a3a',sc=o.sc||1,x0=o.x,y0=Math.min(o.y,yb),h=xaHold(o),D=Math.abs(hx-o.x);
+ const o=c.o,hx=P.x,hy=P.y,yb=xaFloor(o),yh=yb,col='#ff8a3a',deep='#c8321a',ink='#0c0302',sc=o.sc||1,x0=o.x,y0=Math.min(o.y,yb),h=xaHold(o),D=Math.abs(hx-o.x);
  let d=hx>=o.x?1:-1,ox=o.x;
- if(D<160){ox=hx-d*160;if(ox<40||ox>WW-40){d=-d;ox=hx-d*160}}else if(D>460)ox=hx-d*460;   /* he steps back, walks in, or (no room behind) goes round the hero */
+ if(D<240){ox=hx-d*240;if(ox<40||ox>WW-40){d=-d;ox=hx-d*240}}else if(D>460)ox=hx-d*460;   /* he steps back (240 now, it was 160: the drag is the longer for it), walks in, or (no room behind) goes round the hero */
  ox=clamp(ox,40,WW-40);
  const f=-d,mt=Math.abs(ox-x0)>70?.35:.25,tf=hy<yh-2?clamp(Math.sqrt(2*(yh-hy)/1800),.08,.3):0;
  const wx0=hx-d*22,wx1=ox+d*100,kx=ox+d*97,cX=ox+d*98,prX=ox+d*58,yl=yb+20;   /* the waist after the yank, after the drag, at the end; the chest; the dropped weapon's grip.
    10 further than the storyboard: his idle axe hangs low in front of him and would cover the head; the blast still hides the contact */
- const st={tel:0,dn:undefined,mv:0,tr:null,hk:0,hkx:0,hky:0,pr:-1,pra:0,pool:0,sm:null,hal:0,em:0,gt:0,reach:0,gl:0},nw=c.w!=='fists',PR={rot:PI/2,limp:1,shut:1,ang:1.4,f},PR2=Object.assign({},PR,{nw:nw?1:0});   /* PRONE; PR2 once the weapon has skidded away */
+ /* the beats: he cocks the hook, throws it, it bites, the drag begins, he heaves the axe, the shadow's eyes open, silence, the chop, the blow, the light sinks, he rips the hook out, roars; the end */
+ const KN=.6,TH=.85,BI=1.03,DGT=1.18,HV=1.8,EY=2.46,SI=2.76,CH=3.14,IM=3.26,OUT=3.82,RP=4.2,RO=4.55,ED=5.5;
+ const st={tel:0,dn:undefined,mv:0,tr:null,hk:0,hkx:0,hky:0,pr:-1,pra:0,pool:0,sm:null,hal:0,em:0,gt:0,reach:0,gl:0,sh:0,sw:0,eye:0,wall:0,ck:0,cka:0,sil:0,glow:0},nw=c.w!=='fists',PR={rot:PI/2,limp:1,shut:1,ang:1.4,f},PR2=Object.assign({},PR,{nw:nw?1:0});   /* PRONE; PR2 once the weapon has skidded away */
  const fy=u=>lerp(yh,yb,u);   /* a hero on another floor than his is dragged onto his */
  let wx=wx0;const hero=(x,y,o2)=>{wx=x;return scHero(x,y,o2)};
  const ko=Object.assign({},PR,{f,y:yl-P.y,nb:1,nw:nw?1:0,reFl:yb});
@@ -8741,135 +8895,226 @@ EXE.warlord=c=>{
   if(st.sm){g.strokeStyle='rgba(122,16,16,.45)';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(st.sm[0],yb-1);g.lineTo(st.sm[1],yb-1);g.stroke()}
   if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(cX,yb+1,3+15*st.pool,1.2+2.8*st.pool,0,0,TAU);g.fill()}
   if(st.pr>=0&&nw){const q=reLie(P.w,d>0?PI:0);weapon2(st.pr,yb-3-q[1],q[0]+st.pra,P.w,0,P.dg)}};
+ const reach=(e,tr)=>nw?[lerp(-2,4,e),lerp(-27,-52,e)+tr]:[lerp(-2,7,e)+tr,lerp(-27,-50,e)];
  const beats=[
-  [0,()=>{o.inv=1;o.af=0;o.s='idle';o.f=d;o.tel='w';SCN.z=1.12;SCN.fx=(hx+ox)/2;SCN.fy=yb-60}],
+  [0,()=>{o.inv=1;o.af=0;o.s='idle';o.f=d;o.tel='w';sfx('exe_war_toll',{x:hx});epOpen("Gorrak's Toll",col,'26,7,2');SCN.z=1.7;SCN.fx=hx;SCN.fy=yh-40}],
+  /* the hero sinks to one knee: close, and slow */
   [0,.3,()=>{const t=SCN.t,e=ease(Math.min(1,t/.25)),air=t<tf;hero(hx,air?lerp(hy,yh,Math.pow(t/tf,2)):yh,xaKneel(e,f,air?{air:1,limp:.6}:{}))}],
+  [.12,()=>epSlow(.45,.3)],
   [0,mt,u=>xaMove(o,st,x0,ox,o.y,yb,u)],
-  [Math.max(.2,mt),()=>{o.s='wind';o.tel='w';sfx('exe_war_hook_wind',{x:o.x})}],
-  [.2,.4,u=>hero(hx,yh,xaKneel(1,f,{lean:lerp(.28,.15,ease(u))}))],
-  [.4,()=>{o.s='idle';o.af=.15;st.dn=0;st.hk=1;sfx('exe_war_hook_throw',{x:o.x})}],
-  [.4,.6,u=>{st.hkx=lerp(ox+d*24,hx,u);st.hky=yh-30}],
-  [.6,()=>{sfx('exe_war_hook_bite',{x:hx});hst=Math.max(hst,.06);shake=Math.max(shake,8);hurtV=.4;impact(hx,yh-30,col);spark(hx,yh-30,'#ffffff',6);xaBlood(c,hx,yh-30,4,-d*60)}],
+  [KN-.06,()=>{SCN.z=1.14;SCN.fx=(hx+ox)/2;SCN.fy=yb-60}],
+  [KN,()=>{o.s='wind';o.tel='w';sfx('exe_war_hook_wind',{x:o.x})}],
+  [.3,TH,u=>hero(hx,yh,xaKneel(1,f,{lean:lerp(.28,.15,ease(u))}))],
+  /* the chain whips out of the dark and bites */
+  [TH,()=>{o.s='idle';o.af=.15;st.dn=0;st.hk=1;sfx('exe_war_hook_throw',{x:o.x})}],
+  [TH,BI,u=>{st.hkx=lerp(ox+d*24,hx,u);st.hky=yh-30}],
+  [BI,()=>{sfx('exe_war_hook_bite',{x:hx});epHold(.07);shake=Math.max(shake,9);impact(hx,yh-30,col);spark(hx,yh-30,'#ffffff',8);spark(hx,yh-30,col,6);xaBlood(c,hx,yh-30,3,-d*60)}],
   /* yanked off the knees, falling forward about the shins (pivot 8 above the feet) */
-  [.6,.75,u=>{const e=eOut(u);scHero(hx,yh-2*e,{f,rot:PI/2*e,piv:8,limp:lerp(.25,1,e),shut:e>.5?1:0,ang:1.4,lean:.15*(1-e),legs:[-1.15*(1-e),1.55*(1-e),.45*(1-e),2.1*(1-e)]});st.hkx=hx-d*18*e;st.hky=yh-30+18*e}],
-  [.75,()=>{o.af=.15;st.dn=0;st.sm=[wx0,wx0];sfx('exe_war_drag',{x:hx})}],
-  [.75,1.2,u=>{const e=u*u,x=lerp(wx0,wx1,e),y=fy(e)+20;hero(x,y,PR);st.hkx=x-d*3;st.hky=y-32;st.sm[1]=x-d*3;
-   SCN.fx=lerp((hx+ox)/2,x,.6);
-   if(SCN.t-st.gt>.05){st.gt=SCN.t;xaDust(c,x+d*6,fy(e),1,6);if(nw)spark(x-d*16,fy(e)-3,col,2)}}],
-  [1.2,()=>{sfx('exe_war_heave',{x:o.x});o.s='wind';o.tel='r';st.tel=1;SCN.z=1.25;SCN.fx=ox+d*45;SCN.fy=yb-80;shake=Math.max(shake,5);xaDust(c,wx1-d*22,yb,3,10);
+  [BI,DGT,u=>{const e=eOut(u);scHero(hx,yh-2*e,{f,rot:PI/2*e,piv:8,limp:lerp(.25,1,e),shut:e>.5?1:0,ang:1.4,lean:.15*(1-e),legs:[-1.15*(1-e),1.55*(1-e),.45*(1-e),2.1*(1-e)]});st.hkx=hx-d*18*e;st.hky=yh-30+18*e}],
+  /* dragged face down over the whole floor to his boots, sparks behind them */
+  [DGT,()=>{o.af=.15;st.dn=0;st.sm=[wx0,wx0];sfx('exe_war_drag',{x:hx});SCN.z=1.3;SCN.fy=yb-52}],
+  [DGT+.3,()=>sfx('exe_war_drag',{x:ox,v:.7})],
+  [DGT,HV,u=>{const e=u*u,x=lerp(wx0,wx1,e),y=fy(e)+20;hero(x,y,PR);st.hkx=x-d*3;st.hky=y-32;st.sm[1]=x-d*3;
+   SCN.fx=lerp((hx+ox)/2,x,.7);
+   if(SCN.t-st.gt>.035){st.gt=SCN.t;xaDust(c,x+d*6,fy(e),1,6);spark(x-d*16,fy(e)-3,col,2);if(u>.15)spark(x+d*14,fy(e)-2,'#ffe0a0',1)}}],
+  /* he heaves the axe over his horns; his shadow grows up the sky */
+  [HV,()=>{sfx('exe_war_heave',{x:o.x});o.s='wind';o.tel='r';SCN.z=1.16;SCN.fx=ox+d*42;SCN.fy=yb-112;shake=Math.max(shake,5);xaDust(c,wx1-d*22,yb,3,10);
    if(nw){st.pr=wx1-d*14}}],
-  [1.2,1.28,u=>hero(wx1-d*3*Math.sin(PI*u),yl,PR2)],
-  [1.2,1.35,u=>{if(nw){st.pr=lerp(wx1-d*14,prX,eOut(u));st.pra=.6*(1-u)}}],
+  [HV,HV+.08,u=>hero(wx1-d*3*Math.sin(PI*u),yl,PR2)],
+  [HV,HV+.15,u=>{if(nw){st.pr=lerp(wx1-d*14,prX,eOut(u));st.pra=.6*(1-u)}}],
+  [HV+.1,()=>sfx('exe_war_shadow',{x:o.x})],
+  [HV+.1,HV+.85,u=>{st.sh=u;st.glow=ease(u)}],
   /* the reach: the weapon arm stretches past the head towards the weapon, trembling, while light gathers at the axe head */
-  [1.3,()=>sfx('exe_war_breath',{x:o.x})],
-  [1.3,1.95,u=>{const e=ease(Math.min(1,u*1.4)),tr=Math.sin(SCN.t*TAU*18),hd=nw?[lerp(-2,4,e),lerp(-27,-52,e)+tr]:[lerp(-2,7,e)+tr,lerp(-27,-50,e)];
-   st.reach=e;hero(wx1,yl,Object.assign({},PR2,{hand:hd,shut:0}));st.hal=6+16*ease(u);
-   if(SCN.t-st.em>.04){st.em=SCN.t;const ax=o.x-d*4*sc,ay=yb-70*sc;scPart(c,{k:'mote',x:ax+(rnd()-.5)*20,y:ay+(rnd()-.5)*14,vx:(rnd()-.5)*30,vy:-40-rnd()*40,s:3,c:col,l:.6})}}],
-  [1.95,()=>{o.s='idle';o.af=.15;st.dn=1;st.tel=0;st.hal=0;sfx('exe_war_chop',{x:cX});streak(ox-d*10,yb-140,cX,yb-12,col,9,.3)}],
-  [1.95,2.1,u=>{o.af=.15*(1-u)}],
-  [2.07,()=>{hst=Math.max(hst,.14);flash=Math.max(flash,.4);shake=Math.max(shake,18);hurtV=.7;SCN.z=1.32;
-   blast(cX,64,col,yb,1);cracks.push({x:cX,y:yb,l:3,big:1});impact(cX,yb-14,'#ffffff',1);spark(cX,yb-12,col,16);
-   for(let i=0;i<14;i++)scPart(c,{k:'drop',x:cX,y:yb-12,vx:(rnd()-.5)*220,vy:-120-rnd()*200,s:3+rnd()*2.4,c:rnd()<.3?'#ff2846':'#c4142e',l:1.4});
-   if(CUR.th==='volcano'||CUR.th==='crimson')spark(cX,yb-12,'#ffffff',4)}],
-  [2.07,2.22,u=>hero(wx1,yl-6*Math.sin(PI*u),PR2)],
-  [2.07,3.2,u=>{st.pool=ease(u)}],
-  [2.2,()=>{SCN.z=1.15}],
-  [2.45,()=>{o.s='idle';o.af=0}],
-  [2.6,()=>{o.af=.12;st.dn=0;sfx('exe_war_rip',{x:cX});xaBlood(c,cX,yb-14,4,-d*90);st.hk=2}],
-  [2.6,2.6+.06,u=>hero(lerp(wx1,kx,u),yl,PR2)],
-  [2.6,2.85,u=>{const hx2=o.x+d*18,hy2=o.y-30*sc;st.hkx=lerp(cX,hx2,eOut(u));st.hky=lerp(yb-14,hy2,eOut(u));if(u>=1)st.hk=0}],
-  [2.95,()=>{o.s='roar';sfx('exe_war_roar',{x:o.x});shake=Math.max(shake,10);SCN.z=1.12;SCN.fx=ox+d*50;SCN.fy=yb-70;ring(o.x,yb-60,160,col);
+  [HV+.12,SI,u=>{const e=ease(Math.min(1,u*1.5)),tr=Math.sin(SCN.t*TAU*18)*(1-clamp((u-.8)/.2,0,1));
+   st.reach=e;hero(wx1,yl,Object.assign({},PR2,{hand:reach(e,tr),shut:0}));st.hal=5+9*ease(u);
+   if(SCN.t-st.em>.05&&u<.85){st.em=SCN.t;const ax=o.x-d*4*sc,ay=yb-70*sc;scPart(c,{k:'mote',x:ax+(rnd()-.5)*20,y:ay+(rnd()-.5)*14,vx:(rnd()-.5)*30,vy:-40-rnd()*40,s:3,c:col,l:.6})}}],
+  [EY,()=>sfx('exe_war_eyes',{x:o.x})],
+  [EY,EY+.16,u=>{st.eye=u}],
+  /* silence: nothing moves */
+  [SI,()=>{sfx('exe_war_breath',{x:o.x});hero(wx1,yl,Object.assign({},PR2,{hand:reach(1,0),shut:0}))}],
+  /* the axe falls, and the shadow's axe with it */
+  [CH,()=>{o.s='idle';o.af=.15;st.dn=1;st.hal=0;sfx('exe_war_chop',{x:cX});streak(ox-d*10,yb-140,cX,yb-12,col,9,.3)}],
+  [CH,IM,u=>{st.sw=u}],
+  [CH,CH+.15,u=>{o.af=.15*(1-u)}],
+  [IM,()=>{epImpact(cX,yb-10,col,1);epSlow(.3,.7);epRays(cX,yb-4,620,col,.6);sfx('exe_war_cracks',{x:cX});st.sil=1;st.sw=1;SCN.z=1.2;SCN.fx=ox+d*50;SCN.fy=yb-104;
+   epStorm('ember',44,[col,'#ffd27a',deep],{vy:-70,l:2.3,s:4.2});epStorm('spark',22,[col,'#ffe6b0'],{x:cX,y:yb-8,l:.8,s:5});
+   blast(cX,64,col,yb,1);debris(cX,yb,'#5a3a30',10);xaBlood(c,cX,yb-12,5,0)}],
+  [IM,IM+.07,u=>{st.wall=eOut(u)}],
+  [IM,IM+.2,u=>{st.ck=eOut(u);st.cka=1}],
+  [IM,IM+.15,u=>hero(wx1,yl-6*Math.sin(PI*u),PR2)],
+  [IM,IM+1.1,u=>{st.pool=ease(u)}],
+  [IM+.38,()=>{o.s='idle';o.af=0}],
+  /* the light sinks, the shadow with it; the cracks cool */
+  [OUT,()=>{epDark(0,.5);epRays(0,0,0,col,0);SCN.z=1.15;SCN.fx=ox+d*50;SCN.fy=yb-70}],
+  [OUT-.06,OUT+.26,u=>{st.sil=1-ease(u)}],
+  [OUT,OUT+.42,u=>{const e=1-ease(u);st.wall=e;st.sh=Math.min(st.sh,e);st.eye=e;st.glow=e}],
+  [OUT+.15,OUT+1.15,u=>{st.cka=1-ease(u)}],
+  [RP,()=>{o.af=.12;st.dn=0;sfx('exe_war_rip',{x:cX});xaBlood(c,cX,yb-14,3,-d*90);spark(cX,yb-14,col,6);st.hk=2}],
+  [RP,RP+.06,u=>hero(lerp(wx1,kx,u),yl,PR2)],
+  [RP,RP+.25,u=>{const hx2=o.x+d*18,hy2=o.y-30*sc;st.hkx=lerp(cX,hx2,eOut(u));st.hky=lerp(yb-14,hy2,eOut(u));if(u>=1)st.hk=0}],
+  [RO,()=>{o.s='roar';sfx('exe_war_roar',{x:o.x});shake=Math.max(shake,12);SCN.z=1.12;SCN.fx=ox+d*50;SCN.fy=yb-70;ring(o.x,yb-60,160,col);ring(o.x,yb-60,240,'#ffffff');
    for(let i=0;i<24;i++)spark(o.x+(rnd()-.5)*160,yb,col,1)}],
-  [3.55,()=>{o.s='idle'}],
-  [4.1,()=>xaFree(o,h,ox,yb,d)]];
+  [RO+.2,()=>{ring(o.x,yb-60,200,col);shake=Math.max(shake,8)}],
+  [RO+.6,()=>{o.s='idle'}],
+  [ED,()=>xaFree(o,h,ox,yb,d)]];
  /* the end picture: the smear, the pool and the weapon out of reach stay under the panel */
  ko.xaKD=()=>{st.pool=1;decals()};
- return{d:4.1,beats,ko,kx,
+ /* xaBoss shivers a wind-up pose by 0.8 at 40 a second: taken out again here, so that nothing flickers and the silence stands still */
+ const him=()=>{const q=o.s==='wind'&&!(o.af>0)?o.f*sc*Math.sin(T*40)*.8:0;if(q){g.save();g.translate(q,0)}xaBoss(o,{tel:st.tel,dn:st.dn,tr:st.tr});if(q)g.restore()},chain=()=>MSK.hook.dr({own:o,dir:d,x:st.hkx,y:st.hky},col);
+ return{d:ED,beats,ko,kx,
   last(){xaFree(o,h,ox,yb,d);st.sm=[wx0,cX];st.pr=prX;st.pra=0},
-  tick(dt){if(!st.mv)o.px=o.x;st.mv=0;o.af=Math.max(0,o.af-dt);if(SCN.t<4.1&&SCN.t>mt)o.y=yb;scTick(c,dt)},
-  bk(){decals();
+  tick(dt){if(!st.mv)o.px=o.x;st.mv=0;o.af=Math.max(0,o.af-dt);if(SCN.t<ED&&SCN.t>mt)o.y=yb;scTick(c,dt)},
+  bk(){const v=epView(),t=SCN.t,top=v.y+46/v.z,Hs=clamp((yb-top)*.8,150,300),sx=clamp(ox-d*14,cam+Hs*.7,cam+W-Hs*.7),   /* the shadow stays inside the picture when he stands near its edge */
+    sL=Math.max(.84,(cX+d*34-sx)*d/Hs);
+   /* the glow of his forge behind the shadow, the wall of fire, the shadow itself */
+   if(st.glow>0&&st.sh>0){const op=g.globalCompositeOperation;g.globalCompositeOperation='lighter';g.globalAlpha=.6*st.glow;g.fillStyle=radg(sx,yb-Hs*.35,Hs*.1,Hs*1.6,hexA(col,.7),hexA(deep,.5),hexA(deep,0));g.fillRect(v.x-20,v.y-20,v.w+40,yb-v.y+20);g.globalAlpha=1;g.globalCompositeOperation=op}
+   epGoFire(v,yb,cX,st.wall,t,0);
+   epGoShade(sx,yb,Hs,d,st.sh,st.sw,st.eye,sL,'#0d0302',Math.min(1,st.sh*2.5)*.95);
+   if(st.wall>0){epGoFire(v,yb,cX,st.wall,t,1);epGoShade(sx,yb,Hs,d,st.sh,st.sw,0,sL,'#0d0302',Math.min(1,st.sh*2.5)*.95*Math.min(1,st.wall*3),1);epGoFire(v,yb,cX,st.wall,t,2)}
+   else if(st.sh>0)halo(o.x,yb-36*sc,74*sc,deep,.55*Math.min(1,st.sh*2));
+   epGoCracks(v,yb,cX,st.ck,st.cka);
+   decals();
    if(st.hal>0){halo(o.x-d*4*sc,yb-70*sc,st.hal*1.6,col,.9);halo(o.x-d*4*sc,yb-70*sc,st.hal*.6,'#ffffff',.7)}
-   xaBoss(o,{tel:st.tel,dn:st.dn,tr:st.tr})},
-  fr(){if(st.hk)MSK.hook.dr({own:o,dir:d,x:st.hkx,y:st.hky},col);scParts(c)}}};
+   him();if(st.sil>0)epSil(o.x-170*sc,yb-200*sc,340*sc,200*sc+40,him,ink,st.sil)},
+  fr(){if(st.sil>0)epSilP(ink,st.sil);
+   if(st.hk){chain();if(st.sil>0)epSil(Math.min(o.x,st.hkx)-40,yb-120,Math.abs(o.x-st.hkx)+80,140,chain,ink,st.sil)}
+   scParts(c)}}};
 
-/* ===== EXE.golem, "The Cairn": the golem never touches the hero. He stamps, a stone pillar bursts under them and knocks them onto their back; he
-   raises his arms and two boulders shake loose at the edges of the view and roll together over the hero; he caps the heap with a thrown boulder,
-   the boots twitch once, and he stands still as a statue while his core pulses. 4.2 s of scene clock + 0.17 s of hit-stop ===== */
+/* ===== EXE.golem, "The Cairn". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the scene
+   of before, told like the hero's own finishing moves (ep). The golem never touches the hero. The world goes dark; he stamps, a stone pillar bursts under
+   them and throws them onto their back. He drives both fists into the ground: the floor trembles, pebbles rise, and behind him a whole mountain tears
+   itself out of the earth and climbs over the upper edge of the picture, roots and dust trickling from it, the light of his core in its cracks. He lifts it
+   over his head; its shadow covers the hero, who raises one hand. Silence; a few pebbles fall. Then he brings it down: the mountain fills the picture,
+   black before a dome of dust and light, and he black beside it. The dust sinks, the mountain with it: where the hero lay stands the small cairn of
+   before, the boots twitch once, and he stands still as a statue while his core pulses. 5.55 s, and a little more by the slow moments ===== */
+/* the mountain he tears up: x,y the lowest point of its roots, s its height, d the side the hero lies on (its long slope), rot its tilt, yb the floor (what is
+   under the floor is not drawn). core: the light in its cracks, gl 0..1 its strength; sil 0..1: all of it one black shape; sw: how far its roots sway */
+function epQuMount(x,y,s,d,rot,yb,core,gl,sil,sw){const al=g.globalAlpha,t=SCN?SCN.t:0;
+ const P0=[[-.12,0],[-.2,.06],[-.3,.05],[-.36,.13],[-.4,.24],[-.33,.33],[-.3,.45],[-.2,.56],[-.17,.7],[-.08,.8],[-.04,.95],[.02,1],[.08,.9],[.16,.82],[.2,.68],[.3,.58],[.36,.44],[.46,.36],[.55,.24],[.5,.14],[.4,.1],[.3,.02],[.18,.05],[.08,-.02],[0,.03]];
+ const path=()=>{g.beginPath();P0.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()};
+ const roots=()=>{g.beginPath();for(let i=0;i<9;i++){const rx=-.3+i*.075+hsh(i,61)*.03,ry=.05+hsh(i,62)*.04,l=.06+hsh(i,63)*.11,b=Math.sin(t*1.6+i*1.9)*.02*sw+(hsh(i,64)-.5)*.05;g.moveTo(rx,ry);g.quadraticCurveTo(rx+b,ry-l*.5,rx+b*2.2+(hsh(i,65)-.5)*.03,ry-l-.03)}};
+ const cracks=()=>{g.beginPath();for(const c of [[[-.2,.1],[-.16,.22],[-.22,.33],[-.14,.45],[-.12,.58]],[[.06,.06],[.1,.2],[.04,.3],[.1,.44],[.06,.6],[.04,.74]],[[.34,.12],[.3,.24],[.36,.3],[.28,.42]],[[.1,.2],[.2,.26],[.24,.36]],[[-.16,.22],[-.28,.25]],[[.04,.3],[-.04,.36],[-.02,.46]]]){c.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]))}};
+ g.save();g.beginPath();g.rect(x-3000,yb-4000,6000,4000);g.clip();g.translate(x,y);g.rotate(rot);g.scale(d*s,-s);g.lineJoin='round';g.lineCap='round';
+ roots();g.strokeStyle='#0a0d0f';g.lineWidth=3.6/s;g.stroke();g.strokeStyle='#6a5a48';g.lineWidth=1.6/s;g.stroke();
+ path();g.fillStyle=lg(0,0,0,1,'#161b1e','#2c3539','#465156','#5a666b');g.fill();
+ /* its planes: the far slope darker, a few edges lit */
+ g.fillStyle='rgba(4,8,10,.3)';g.beginPath();for(const q of [[-.12,0],[-.2,.06],[-.3,.05],[-.36,.13],[-.4,.24],[-.33,.33],[-.3,.45],[-.2,.56],[-.17,.7],[-.08,.8],[-.04,.95],[.02,1],[-.02,.7],[-.08,.5],[-.04,.3],[-.1,.12]])g.lineTo(q[0],q[1]);g.closePath();g.fill();
+ g.strokeStyle='rgba(190,220,220,.16)';g.lineWidth=1.6/s;g.beginPath();for(const c of [[[.02,1],[-.02,.7],[-.08,.5],[-.04,.3],[-.1,.12]],[[.2,.68],[.14,.5],[.2,.36]],[[.36,.44],[.3,.3],[.36,.16]],[[-.3,.45],[-.22,.36],[-.26,.2]]])c.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.stroke();
+ path();g.strokeStyle='#080b0d';g.lineWidth=2.6/s;g.stroke();
+ if(sil>0){g.globalAlpha=al*Math.min(1,sil);g.fillStyle='#04090a';g.strokeStyle='#04090a';path();g.fill();g.stroke();g.lineWidth=2.2/s;roots();g.stroke();g.globalAlpha=al}
+ if(gl>0){const k=gl*(1-.45*sil);g.globalCompositeOperation='lighter';cracks();for(const [w,c,b] of [[8,core,.18],[3,core,.65],[1,'#ffffff',.7]]){g.globalAlpha=al*Math.min(1,k*b);g.strokeStyle=c;g.lineWidth=w/s;g.stroke()}}
+ g.restore();g.globalAlpha=al}
+/* the dome of dust and light behind it: x,yb its middle on the floor, R its size, a 0..1; col the light, deep its rim */
+function epQuDome(x,yb,R,a,col,deep){if(!(a>0)||!(R>4))return;const al=g.globalAlpha,op=g.globalCompositeOperation,t=SCN?SCN.t:0;g.save();g.beginPath();g.rect(x-R*2,yb-R*2,R*4,R*2);g.clip();
+ /* two banks of cloud, each one shape (its lumps drawn as one path, so that none shows through another) */
+ for(let k=0;k<2;k++){const n=k?9:12;g.globalAlpha=al*a*(k?.42:.7);g.fillStyle=k?'#a9c2bf':'#6f8a88';g.beginPath();g.arc(x,yb,R*(k?.72:.92),0,TAU);for(let i=0;i<n;i++){const b=PI*(i+.5)/n+Math.sin(t*.9+i*2.1+k)*.03,r=R*(k?.7:.9)*(1+.07*hsh(i,71+k)),cx=x+Math.cos(b)*r,cy=yb-Math.sin(b)*r,cr=R*(.2+.09*hsh(i,73+k));g.moveTo(cx+cr,cy);g.arc(cx,cy,cr,0,TAU)}g.fill()}
+ g.globalCompositeOperation='lighter';g.globalAlpha=al*a;g.fillStyle=radg(x,yb,R*.05,R*1.05,'rgba(255,255,255,.95)',hexA(col,.85),hexA(col,.5),hexA(deep,.35),hexA(deep,0));circ(x,yb,R*1.05);g.fill();
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* a bank of dust lying on the floor round x, w wide */
+function epQuBank(x,yb,w,a){if(!(a>0))return;const al=g.globalAlpha,t=SCN?SCN.t:0;
+ for(let k=0;k<2;k++){g.fillStyle=k?'#b4c6c3':'#8ea4a1';g.globalAlpha=al*a*(k?.6:.9);g.beginPath();for(let i=0;i<13;i++){const u=(i+.5)/13*2-1,r=(38+30*hsh(i,81+k))*(1-.4*u*u)*(k?.62:1),cx=x+u*w*(k?.8:1)+Math.sin(t*.8+i*1.7)*5,cy=yb-r*(k?.5:.4);g.moveTo(cx+r,cy);g.arc(cx,cy,r,0,TAU)}g.save();g.clip();g.fillRect(x-w-120,yb-140,2*w+240,140);g.restore()}
+ g.globalAlpha=al}
 EXE.golem=c=>{
- const o=c.o,hx=P.x,hy=P.y,yb=xaFloor(o),yh=yb,sc=o.sc||1,core=o.ph>1?'#ff8a3a':'#5ae8e0',x0=o.x,h=xaHold(o),D=Math.abs(hx-o.x);
+ const o=c.o,hx=P.x,hy=P.y,yb=xaFloor(o),yh=yb,sc=o.sc||1,core=o.ph>1?'#ff8a3a':'#5ae8e0',deep=o.ph>1?'#c8321a':'#1f8a86',ink='#04090a',x0=o.x,h=xaHold(o),D=Math.abs(hx-o.x);
  let d=hx>=o.x?1:-1,ox=o.x,rl=!!o.roll;
  /* he needs 130 behind him and 48 + 60 beyond the hero; without room he rolls round to the other side, and against a wall the knock is shorter */
  const bok=q=>hx-q*130>=40&&hx-q*130<=WW-40,room=q=>bok(q)&&hx+q*108<=WW-40&&hx+q*108>=40;
  if(!room(d)&&(room(-d)||!bok(d))){d=-d;rl=true}
  if(D<90||D>200||rl){ox=clamp(hx-d*130,40,WW-40);rl=true}
  const f=-d,tf=hy<yh-2?clamp(Math.sqrt(2*(yh-hy)/1800),.08,.3):0,wx=clamp(hx+d*48,40,WW-40),cX=wx+d*14,yl=yh+20,kx=wx;   /* wx the waist where they land; cX the middle of the heap (over chest and head: the boots show) */
- const st={tel:0,mv:0,tr:null,sq:1,gl:0,pil:0,pg:0,zt:-1,rk:null,rs:1.2,bo:null,arm:0,tw:0,gt:0};
+ /* the beats: the stamp, the pillar, the hero lands, his fists in the ground, the mountain is out, it hangs over them (silence), it comes down, the blow, the dust sinks, the boots twitch, his core hums; the end */
+ const ST=.55,PB=.9,LA=1.25,FI=1.62,UP=2.46,SI=2.88,DN=3.28,IM=3.41,OUT=3.98,TW=4.7,HU=4.88,ED=5.55;
+ /* the mountain: where it lands (inside the picture, also when the hero lies at a wall), its height (smaller when there is little room between him and that place), where it rises and hangs, how deep it stands in the floor */
+ const mC=clamp(cX+d*64,cam+30,cam+W-30),MS=clamp((mC-ox)*d-30,112,176)/.4,mA=ox-d*104,mB=cX-d*46,yHang=yb-128,ySunk=yb+MS*.12;
+ const st={tel:0,mv:0,tr:null,sq:1,gl:0,pil:0,pg:0,zt:-1,heap:0,ha:0,gt:0,m:0,mx:mA,my:yb+MS,mr:0,mf:0,mg:0,sil:0,sw:1,dome:0,bank:0,pb:0,shd:0};
  const SU={rot:-PI/2,limp:1,shut:1,ang:1.4,f},SB=Object.assign({},SU,{nw:1});   /* SUPINE, feet towards him; SB buried: the weapon is under the stones too */
  const ko=Object.assign({},SB,{f,y:yl-P.y,nb:1,reFl:yh});
  const coreGl=()=>4*3.2*sc;
- /* a rock of the slide, at x with turn r, scale s, in its warning look while w>0 */
+ /* a rock of the heap, at x with turn r, scale s */
  const rock=(x,r,s,w,vx)=>{g.save();g.translate(x,yh-13*s);g.scale(s,s);MSK.rock.dr({x:0,y:0,w,rot:r,vx},core);g.restore()};
  const heap=()=>{for(const q of [-1,1])rock(cX+q*12,q*.7+1.3,1.5,0,-q);drawShot({kind:'boulder',x:cX,y:yh-47,vx:0,vy:0,rot:2.2,c:core,sz:1.5})};
+ const hand=(e,tr)=>({back:[lerp(-4,9,e)+tr*.6,lerp(-26,-36,e)+tr],shut:0});
+ const mount=()=>{if(st.m)epQuMount(st.mx,st.my,MS,d,st.mr,yb,core,st.mg,st.sil,st.sw)};
  const beats=[
-  [0,()=>{o.inv=1;o.af=0;o.s='idle';o.f=d;o.tel='r';if(rl){o.roll=1;sfx('exe_gol_roll',{x:o.x})}SCN.z=1.1;SCN.fx=(hx+ox)/2;SCN.fy=yh-65}],
+  [0,()=>{o.inv=1;o.af=0;o.s='idle';o.f=d;o.tel='r';sfx('exe_gol_dark',{x:hx});epOpen('The Cairn',core,'3,16,18');if(rl){o.roll=1;sfx('exe_gol_roll',{x:o.x})}SCN.z=1.3;SCN.fx=(hx+ox)/2;SCN.fy=yh-60}],
   [0,.3,()=>{const t=SCN.t,e=ease(Math.min(1,t/.25)),air=t<tf;scHero(hx,air?lerp(hy,yh,Math.pow(t/tf,2)):yh,xaKneel(e,f,air?{air:1,limp:.6}:{}))}],
   [0,.5,u=>{if(rl){o.px=o.x;st.mv=1;o.x=lerp(x0,ox,ease(u));o.f=ox>=x0?1:-1}o.y=lerp(o.y,yb,Math.min(1,u*3.3))}],
   [.5,()=>{if(rl){o.roll=0;o.f=d;debris(o.x,yb,'#777777',10);shake=Math.max(shake,10);xaDust(c,o.x,yb,4,40)}}],
   /* the stamp: his body dips, the ground answers under the hero */
-  [.55,()=>{o.s='rec';o.af=.2;sfx('exe_gol_stamp',{x:o.x});shake=Math.max(shake,10);debris(o.x,yb,'#777777',10);st.zt=SCN.t;halo(o.x,yb-55,60,core,.9)}],
-  [.55,.75,u=>{st.sq=1-.08*Math.sin(PI*u);st.gl=coreGl()*(1+.8*Math.sin(PI*u))}],
-  [.75,()=>{o.s='idle';st.sq=1;st.gl=0}],
-  [.55,.95,u=>scHero(hx,yh,xaKneel(1,f,{lean:.28+.1*Math.sin(PI*Math.min(1,u*4))}))],
+  [ST,()=>{o.s='rec';o.af=.2;sfx('exe_gol_stamp',{x:o.x});shake=Math.max(shake,10);debris(o.x,yb,'#777777',10);st.zt=SCN.t;halo(o.x,yb-55,60,core,.9)}],
+  [ST,ST+.2,u=>{st.sq=1-.08*Math.sin(PI*u);st.gl=coreGl()*(1+.8*Math.sin(PI*u))}],
+  [ST+.2,()=>{o.s='idle';st.sq=1;st.gl=0}],
+  [ST,PB,u=>scHero(hx,yh,xaKneel(1,f,{lean:.28+.1*Math.sin(PI*Math.min(1,u*4))}))],
   /* the pillar bursts and knocks the hero down in a low arc onto their back */
-  [.95,()=>{sfx('exe_gol_pillar',{x:hx});hst=Math.max(hst,.05);shake=Math.max(shake,12);hurtV=.5;st.zt=-1;st.pil=1;st.pg=1;debris(hx,yh,'#777777',14);xaBlood(c,hx,yh-30,5,d*60);spark(hx,yh-20,core,8)}],
-  [.95,1.02,u=>{st.pil=1;st.ph=60*eOut(u)}],
-  [.95,1.3,u=>{const e=eOut(u);scHero(lerp(hx,wx,e),lerp(yh,yl,ease(u))-34*4*u*(1-u),{f,rot:-PI/2*ease(Math.min(1,u*1.15)),air:1,limp:1,ang:lerp(1.35,1.4,u),shut:u>.5?1:0})}],
-  [1.0,1.3,u=>{st.pg=1-u}],
-  [1.2,1.6,u=>{st.ph=60*(1-ease(u));if(rnd()<.3)debris(hx,yh,'#777777',1);if(u>=1)st.pil=0}],
-  [1.3,()=>{sfx('exe_gol_land',{x:wx});shake=Math.max(shake,8);xaDust(c,wx,yh,5,40)}],
-  [1.3,1.42,u=>scHero(wx,yl-4*Math.sin(PI*u),SU)],
-  [1.42,1.45,()=>scHero(wx,yl,SU)],
-  /* a hand rises weakly at the sky while the golem raises both arms */
-  [1.45,2.45,u=>{const e=ease(Math.min(1,u/.4)),tr=Math.sin(SCN.t*TAU*9)*e;scHero(wx,yl,Object.assign({},SU,{back:[lerp(-4,9,e)+tr*.6,lerp(-26,-36,e)+tr],shut:0}))}],
-  [1.5,()=>{o.s='wind';o.mv=MV.smash;o.tel='r';st.tel=1;SCN.z=1.15;SCN.fx=hx+d*20;SCN.fy=yh-70;sfx('exe_gol_loose',{x:hx});
-   const z=1.15,hw=W/2/z,cx=cam+clamp(SCN.fx-cam,hw,W-hw),L=clamp(cx-hw+26,20,WW-20),R=clamp(cx+hw-26,20,WW-20);
-   st.rk=[{x0:d>0?L:R,tx:cX-d*12},{x0:d>0?R:L,tx:cX+d*12}].map(q=>Object.assign(q,{x:q.x0,r:0,w:.3}))}],
-  [1.5,1.85,u=>{st.gl=coreGl()*(1+.8*ease(u))}],
-  [1.85,()=>{o.s='rec';o.af=.2;st.tel=0;shake=Math.max(shake,12);sfx('exe_gol_rumble',{x:hx});for(const q of st.rk)q.w=0}],
-  [1.85,2.05,u=>{st.sq=1-.06*Math.sin(PI*u);st.gl=coreGl()*(1.8-.8*u)}],
-  [2.05,()=>{o.s='idle';st.sq=1;st.gl=0}],
-  [1.85,2.45,u=>{for(const q of st.rk){q.x=lerp(q.x0,q.tx,u);q.r=Math.abs(q.x-q.x0)/30}st.rs=1.2+.3*u;
-   if(SCN.t-st.gt>.05){st.gt=SCN.t;for(const q of st.rk)debris(q.x,yh,'#777777',1)}}],
-  /* the peak: the two boulders crash together over the hero */
-  [2.45,()=>{sfx('exe_gol_crash',{x:cX});hst=Math.max(hst,.12);flash=Math.max(flash,.3);shake=Math.max(shake,18);hurtV=.7;
-   impact(cX,yh-20,core,1);impact(cX,yh-24,'#ffffff',1);debris(cX,yh,'#777777',20);xaDust(c,cX,yh,8,70);
-   for(let i=0;i<6;i++)scPart(c,{k:'drop',x:cX+(rnd()-.5)*6,y:yh-30,vx:(rnd()-.5)*90,vy:-200-rnd()*140,s:3+rnd()*2,c:rnd()<.3?'#ff2846':'#c4142e',l:1.4});
-   if(CUR.th==='volcano'||CUR.th==='crimson')spark(cX,yh-30,'#ffffff',4);
-   for(const q of st.rk)q.x=q.tx;st.rs=1.5}],
-  [2.45,3.3,()=>scHero(wx,yl,SB)],
-  [2.7,()=>{o.s='wind';o.mv=MV.boulder;o.tel='w';sfx('exe_gol_lift',{x:o.x});st.bo={x:o.x+o.f*39*sc,y:yb-46*sc,r:0}}],
-  [3.0,()=>{o.s='rec';o.af=.2}],
-  [3.0,3.3,u=>{const bx=o.x+o.f*39*sc,by=yb-46*sc;st.bo.x=lerp(bx,cX,u);st.bo.y=lerp(by,yh-47,u)-70*4*u*(1-u);st.bo.r=u*7}],
-  [3.3,()=>{o.s='idle';sfx('exe_gol_cap',{x:cX});shake=Math.max(shake,12);SCN.z=1.1;SCN.fx=(cX+ox)/2;debris(cX,yh-30,'#777777',10);xaDust(c,cX,yh,5,60);st.bo=null;st.heap=1}],
+  [PB,()=>{sfx('exe_gol_pillar',{x:hx});epHold(.06);shake=Math.max(shake,12);st.zt=-1;st.pil=1;st.pg=1;debris(hx,yh,'#777777',14);xaBlood(c,hx,yh-30,3,d*60);spark(hx,yh-20,core,10);spark(hx,yh-20,'#ffffff',6)}],
+  [PB,PB+.07,u=>{st.pil=1;st.ph=60*eOut(u)}],
+  [PB,LA,u=>{const e=eOut(u);scHero(lerp(hx,wx,e),lerp(yh,yl,ease(u))-34*4*u*(1-u),{f,rot:-PI/2*ease(Math.min(1,u*1.15)),air:1,limp:1,ang:lerp(1.35,1.4,u),shut:u>.5?1:0})}],
+  [PB+.05,LA,u=>{st.pg=1-u}],
+  [LA-.1,LA+.3,u=>{st.ph=60*(1-ease(u));if(rnd()<.3)debris(hx,yh,'#777777',1);if(u>=1)st.pil=0}],
+  /* on their back: close, and slow */
+  [LA,()=>{sfx('exe_gol_land',{x:wx});shake=Math.max(shake,8);xaDust(c,wx,yh,5,40);SCN.z=1.7;SCN.fx=wx;SCN.fy=yh-30;epSlow(.4,.35)}],
+  [LA,LA+.12,u=>scHero(wx,yl-4*Math.sin(PI*u),SU)],
+  [LA+.12,LA+.15,()=>scHero(wx,yl,SU)],
+  /* a hand rises weakly at the sky */
+  [LA+.2,SI,u=>{const e=ease(clamp((u-.45)/.4,0,1)),tr=Math.sin(SCN.t*TAU*9)*e*(1-clamp((u-.9)/.1,0,1));scHero(wx,yl,Object.assign({},SU,hand(e,tr)))}],
+  /* he drives both fists into the ground; behind him the mountain tears itself out of the earth */
+  [FI-.1,()=>{o.s='wind';o.mv=MV.smash;o.tel='r';SCN.z=1.08;SCN.fx=(cX+ox)/2-d*10;SCN.fy=yh-130}],
+  [FI,()=>{o.s='rec';o.af=.2;shake=Math.max(shake,14);sfx('exe_gol_loose',{x:o.x});sfx('exe_gol_mount',{x:o.x});debris(o.x+d*14,yb,'#777777',12);ring(o.x,yb,150,core);xaDust(c,o.x,yb,4,50);st.m=1;st.pb=SCN.t}],
+  [FI,FI+.2,u=>{st.sq=1-.1*Math.sin(PI*u);st.gl=coreGl()*(1+.8*Math.sin(PI*u))}],
+  [FI+.3,()=>{o.s='wind';o.mv=MV.smash;st.sq=1;sfx('exe_gol_rumble',{x:mA})}],
+  [FI+.06,UP,u=>{const e=ease(u);st.my=lerp(yb+MS*.98,yb-6,e);st.mx=mA;st.mg=.35+.65*e;st.gl=coreGl()*(1+.8*e);shake=Math.max(shake,3.5);
+   if(SCN.t-st.gt>.045){st.gt=SCN.t;debris(mA+(rnd()-.5)*MS*.6,yb,'#777777',1);scPart(c,{k:'dust',x:mA+(rnd()-.5)*MS*.7,y:yb-6,vx:(rnd()-.5)*60,vy:-20-rnd()*30,s:12+rnd()*10,c:'#9fb0ae',l:.9})}}],
+  /* he lifts it over his head: its shadow covers the hero */
+  [UP,()=>{st.mf=1;sfx('exe_gol_lift',{x:o.x});shake=Math.max(shake,8)}],
+  [UP,SI-.04,u=>{const e=ease(u);st.my=lerp(yb-6,yHang,eOut(Math.min(1,u*1.6)));st.mx=lerp(mA,mB,ease(clamp((u-.12)/.88,0,1)));st.mr=-d*.05*e;st.shd=e;st.sw=1-clamp((u-.8)/.2,0,1);
+   if(SCN.t-st.gt>.06&&u<.8){st.gt=SCN.t;scPart(c,{k:'dust',x:st.mx+(rnd()-.4)*d*MS*.3,y:st.my-20,vx:0,vy:60+rnd()*40,s:6+rnd()*5,c:'#9fb0ae',l:.7});if(rnd()<.5)scPart(c,{k:'chunk',x:st.mx+(rnd()-.4)*d*MS*.3,y:st.my-24,vx:(rnd()-.5)*20,vy:20,s:2+rnd()*2,c:'#6e6a72',l:1.2})}}],
+  /* silence: it hangs, a few pebbles fall */
+  [SI,()=>{sfx('exe_gol_hang',{x:cX});st.sw=0;st.gl=coreGl()*1.8}],
+  /* he brings it down */
+  [DN,()=>{o.s='rec';o.af=.2;sfx('exe_gol_stamp',{x:o.x,v:.6})}],
+  [DN,IM,u=>{const e=u*u;st.mx=lerp(mB,mC,e);st.my=lerp(yHang,ySunk,e);st.mr=-d*.05*(1-e);st.sq=1-.06*Math.sin(PI*u)}],
+  [IM,()=>{sfx('exe_gol_crash',{x:cX});epImpact(mC,yb-12,core,1);epSlow(.3,.7);epRays(mC,yb-8,640,core,.5);st.sil=1;st.dome=.3;st.pb=0;st.shd=0;st.heap=1;st.sq=1;SCN.z=1.1;SCN.fx=mC-d*40;SCN.fy=yh-125;
+   epStorm('ash',36,['#c3d2cf','#8fa5a3',core],{vy:-26,l:2.4,s:5});epStorm('spark',16,[core,'#ffffff'],{x:mC,y:yb-10,l:.8,s:5});
+   debris(mC-d*MS*.36,yh,'#777777',12);debris(mC+d*MS*.5,yh,'#777777',12);xaDust(c,cX,yh,8,160);for(let i=0;i<14;i++)scPart(c,{k:'chunk',x:mC+(rnd()-.5)*MS*.8,y:yh-8,vx:(rnd()-.5)*420,vy:-160-rnd()*260,s:3+rnd()*5,c:rnd()<.5?'#6e6a72':'#8a8690',l:1.5});if(CUR.th==='volcano'||CUR.th==='crimson')spark(cX,yh-30,'#ffffff',4)}],
+  [IM,IM+.3,u=>{st.dome=lerp(.3,1,eOut(u))}],
+  [IM,TW,()=>scHero(wx,yl,SB)],
+  [IM+.3,()=>{o.s='idle'}],
+  /* the dust sinks, and the mountain with it: the cairn stands where the hero lay */
+  [OUT,()=>{epDark(0,.5);epRays(0,0,0,core,0);sfx('exe_gol_sink',{x:mC});SCN.z=1.15;SCN.fx=(cX+ox)/2;SCN.fy=yh-70}],
+  [OUT-.1,OUT+.2,u=>{st.sil=1-ease(u);st.bank=ease(u)}],
+  [OUT,OUT+.5,u=>{st.my=lerp(ySunk,yb+MS*1.02,u*u);st.mg=1-u;st.dome=1-ease(Math.min(1,u*1.3));shake=Math.max(shake,3*(1-u));st.ha=clamp((u-.3)/.2,0,1);if(u>=1)st.m=0}],
+  [OUT+.42,OUT+.8,u=>{st.bank=1-ease(u)}],
+  [OUT+.5,()=>{sfx('exe_gol_cap',{x:cX});shake=Math.max(shake,8);SCN.z=1.1;SCN.fx=(cX+ox)/2;xaDust(c,cX,yh,4,60);st.gl=0}],
   /* the boots twitch once, then never again */
-  [3.3,3.5,u=>{const s=Math.sin(PI*u)*.35;scHero(wx,yl,Object.assign({},SB,{legs:[.1,.3+s,-.08,.4+s*.8]}))}],
-  [3.5,()=>{scHero(wx,yl,SB);sfx('exe_gol_hum',{x:o.x})}],
-  [3.5,4.2,u=>{const t=u*.7;st.gl=coreGl()*(1+.7*Math.max(0,Math.sin(PI*clamp(t/.3,0,1)))+.5*Math.max(0,Math.sin(PI*clamp((t-.35)/.3,0,1))))}],
-  [4.2,()=>{st.gl=0;xaFree(o,h,ox,yb,d)}]];
+  [TW,TW+.2,u=>{const s=Math.sin(PI*u)*.35;scHero(wx,yl,Object.assign({},SB,{legs:[.1,.3+s,-.08,.4+s*.8]}))}],
+  [HU,()=>{scHero(wx,yl,SB);sfx('exe_gol_hum',{x:o.x})}],
+  [HU,ED,u=>{const t=u*.65;st.gl=coreGl()*(1+.7*Math.max(0,Math.sin(PI*clamp(t/.3,0,1)))+.5*Math.max(0,Math.sin(PI*clamp((t-.35)/.3,0,1))))}],
+  [ED,()=>{st.gl=0;xaFree(o,h,ox,yb,d)}]];
  ko.xaKF=heap;   /* the cairn stays over the hero under the panel: only the boots show */
- return{d:4.2,beats,ko,kx,
+ /* xaBoss shivers a wind-up pose by 0.8 at 40 a second: taken out again here, so that nothing flickers and the silence stands still */
+ const him=()=>{const q=o.s==='wind'&&!(o.af>0)?o.f*sc*Math.sin(T*40)*.8:0;if(q){g.save();g.translate(q,0)}xaBoss(o,{tel:st.tel,sq:st.sq,gl:st.gl});if(q)g.restore()};
+ /* the pebbles the trembling floor lets rise; in the silence every third one falls */
+ const pebbles=()=>{if(!st.pb)return;const t=SCN.t;g.strokeStyle='#14181c';g.lineWidth=1;for(let i=0;i<24;i++){const x=cX-d*60+(hsh(i,91)-.5)*640,k=ease(clamp((t-st.pb-hsh(i,92)*.5)/.9,0,1));let hh=(12+hsh(i,93)*110)*k+Math.sin(t*2+i)*2*st.sw;
+   if(i%3===0&&t>SI+hsh(i,94)*.2){const q=t-SI-hsh(i,94)*.2;hh=Math.max(0,hh-900*q*q)}if(hh<1)continue;const r=2.4+hsh(i,95)*3;g.fillStyle=i%4?'#8a949a':'#c2ccd0';circ(x,yb-hh,r);g.fill();g.stroke()}};
+ return{d:ED,beats,ko,kx,
   last(){xaFree(o,h,ox,yb,d)},
-  tick(dt){if(!st.mv)o.px=o.x;st.mv=0;o.af=Math.max(0,o.af-dt);if(SCN.t>.5&&SCN.t<4.2)o.y=yb;scTick(c,dt)},
+  tick(dt){if(!st.mv)o.px=o.x;st.mv=0;o.af=Math.max(0,o.af-dt);if(SCN.t>.5&&SCN.t<ED)o.y=yb;scTick(c,dt)},
   bk(){
+   epQuDome(mC,yb,350,st.dome,core,deep);
    if(st.zt>=0){const t=clamp(.4-(SCN.t-st.zt),0,.4);g.save();g.translate(0,yh-G);drawZone({x:hx,r:42,c:core,t,m:.4});g.restore()}
    if(st.pil&&st.ph>0){const hp=st.ph;if(st.pg>0)pillar(hx,yh+2,40,120,core,.8*st.pg);
     g.fillStyle=lg(0,yh-hp,0,yh,'#a8aeb6','#5c626a');g.strokeStyle='#14181c';g.lineWidth=1.4;rr(hx-15,yh-hp,30,hp+2,3);g.fill();g.stroke();
     g.strokeStyle='#3a4046';g.lineWidth=1.2;g.beginPath();g.moveTo(hx-6,yh-hp+6);g.lineTo(hx-1,yh-hp*.6);g.lineTo(hx-7,yh-hp*.3);g.moveTo(hx+7,yh-hp*.8);g.lineTo(hx+3,yh-hp*.45);g.stroke();
     g.fillStyle='rgba(20,24,28,.35)';g.fillRect(hx-15,yh-2,30,3)}
-   xaBoss(o,{tel:st.tel,sq:st.sq,gl:st.gl})},
+   if(!st.mf)mount();
+   if(st.shd>0){g.fillStyle='rgba(0,0,0,'+(.5*st.shd).toFixed(3)+')';g.beginPath();g.ellipse(st.mx+d*30,yb+2,170,7,0,0,TAU);g.fill()}
+   him();if(st.sil>0)epSil(o.x-90*sc,yb-150*sc,180*sc,150*sc+30,him,ink,st.sil)},
   fr(){
-   if(st.rk){if(st.heap)heap();else for(const q of st.rk)rock(q.x,q.r,st.rs,q.w,q.tx-q.x0)}
-   if(st.bo)drawShot({kind:'boulder',x:st.bo.x,y:st.bo.y,vx:0,vy:0,rot:st.bo.r,c:core,sz:1.5});
+   if(st.sil>0)epSilP(ink,st.sil);else if(st.shd>0)epSilP('#04090a',.3*st.shd);
+   if(st.heap&&st.ha>0){g.save();g.globalAlpha*=st.ha;heap();g.restore()}
+   if(st.mf)mount();
+   pebbles();
+   epQuBank(mC-d*20,yb,230,st.bank);
    scParts(c)}}};
 
 /* the sounds of these two scenes (recipe format: see the table SFX) */
@@ -8903,8 +9148,6 @@ function scPcsGo(c,pcs,pow){const ps=c.ps,fl=(c.y-c.py)/ps;pcs.hold=0;
    The hero's eyes can glow: PZ field xbEg (a colour), drawn by xbEye from drawP, also in the pose left under the "Defeated" panel ===== */
 /* the hero kneeling, u 0..1 from standing (the storyboards' KNEEL) */
 const xbKneel=(u,f,o2)=>Object.assign({f,ang:lerp(-.3,1.35,u),lean:.28*u,limp:.25*u,legs:[-1.15*u,1.55*u,.45*u,2.1*u]},o2);
-/* red drops from a blow; on the red themes 4 white sparks as well, so the blow still reads */
-function xbBlood(c,x,y,n,vx){scBlood(c,x,y,n,vx);if(CUR.th==='volcano'||CUR.th==='crimson')spark(x,y,'#ffffff',4)}
 /* beat 0 of both scenes: a hero who died in the air (or on a platform) drops to the floor y1 in tf s, sinking into KNEEL meanwhile */
 const xbTf=(hy,y1)=>hy<y1-2?clamp(Math.sqrt(2*(y1-hy)/1800),.08,.3):0;
 function xbSink(hx,hy,y1,tf,f){const t=SCN.t,e=ease(Math.min(1,t/.25)),air=t<tf;scHero(hx,air?lerp(hy,y1,Math.pow(t/tf,2)):y1,xbKneel(e,f,air?{air:1,limp:.6}:{}))}
@@ -8946,169 +9189,363 @@ function xbSoul(x,y,pz,a,col){
  x2.setTransform(1,0,0,1,0,0);x2.globalCompositeOperation='source-atop';x2.globalAlpha=.7;x2.fillStyle=col;x2.fillRect(0,0,n,n);x2.globalAlpha=1;x2.globalCompositeOperation='source-over';
  halo(x,y,30,col,.6*a);const al=g.globalAlpha,op=g.globalCompositeOperation;g.globalAlpha=al*a;g.globalCompositeOperation='lighter';g.drawImage(xbSC,x-R,y-R,R*2,R*2);g.globalAlpha=al;g.globalCompositeOperation=op}
 
-/* ===== EXE.archmage, "Star of Rays": Velisca (blinking first to 240 away when she is not 180 to 320 from the hero) opens her well under the kneeling hero
-   and lifts them limp into the air; four runes light in the night sky and aim at the hanging body, lock, and fire through it. The well caves in and slams
-   the body down on its back into a scorched ring; the runes die and fall like stones while she watches. 4.25 s of scene clock + 0.12 s of hit-stop ===== */
+/* ===== EXE.archmage, "Star of Rays". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the
+   same scene as before, told like the hero's own finishing moves (ep). Velisca (blinking first to 240 away when she is not 180 to 320 from the hero) opens a
+   hand: the world goes dark, her well opens under the kneeling hero and lifts them limp into the air, and stars come out. Behind them a circle of magic opens
+   in the night sky, wider than the picture: three rings of runes turning against each other, one rune after another lighting up. The rings stop with a click.
+   Silence; the hero hangs in the middle, tiny. Then every rune fires at the centre at once: a giant white and violet star, the hero and she two black shapes
+   before it. It closes like an eye into one point, the well caves in and slams the body down on its back into a scorched ring; the runes go out and fall like
+   stones while she watches. 5.2 s, and a little more by the slow moments ===== */
+/* the three rings of her circle: radius, number of runes, turning speed (rad/s; they turn against each other), size of a rune */
+const epVeR=[[112,8,.5,9],[195,12,-.32,11],[296,16,.2,13],[392,0,-.1,0]];   /* the fourth, widest ring bears no runes */
+/* one rune, drawn about 0,0 in the size s: plain strokes, dots and arcs (seven invented signs). Only the path; the caller strokes it */
+function epVeGlyph(k,s){const dot=(x,y)=>{g.moveTo(x+s*.11,y);g.arc(x,y,s*.11,0,TAU)};g.beginPath();
+ switch(k%7){
+  case 0:g.moveTo(0,-s*.35);g.lineTo(0,s*.9);dot(0,-s*.8);break;
+  case 1:g.moveTo(s*.7,s*.6);g.arc(0,s*.6,s*.7,0,PI,true);dot(0,s*.45);break;
+  case 2:g.moveTo(-s*.4,-s*.8);g.lineTo(-s*.4,s*.8);g.moveTo(s*.4,-s*.8);g.lineTo(s*.4,s*.8);dot(0,0);break;
+  case 3:g.moveTo(-s*.6,-s*.2);g.lineTo(0,-s*.85);g.lineTo(s*.6,-s*.2);g.moveTo(0,-s*.2);g.lineTo(0,s*.85);break;
+  case 4:g.moveTo(s*.45,-s*.4);g.arc(0,-s*.4,s*.45,0,TAU);g.moveTo(0,s*.05);g.lineTo(0,s*.9);break;
+  case 5:g.moveTo(-s*.1,s*.9);g.lineTo(-s*.1,-s*.3);g.arc(s*.3,-s*.3,s*.4,PI,0);dot(s*.3,s*.55);break;
+  default:dot(-s*.5,-s*.5);dot(s*.5,-s*.5);dot(0,s*.1);g.moveTo(-s*.65,s*.8);g.lineTo(s*.65,s*.8)}}
+/* her circle about cx,cy. q: {rot:[..] how far each ring has turned, open:[..] how far each is drawn (0..1), lit: how many of the 36 runes shine (inner ring first),
+   fl: the scene time the lighting began and dt: seconds from one rune to the next (each flashes as it lights), t: the scene time, a: strength, ink: 1 as dark lines
+   before the star of rays} */
+function epVeCircle(cx,cy,q){if(!(q.a>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation;g.save();g.lineCap='round';g.lineJoin='round';g.translate(cx,cy);
+ const dkc='rgba(44,20,120,.8)';let k0=0;
+ epVeR.forEach(([R,N,sp,s],i)=>{const u=clamp(q.open[i],0,1),r0=q.rot[i],ink=q.ink>0&&i===0;   /* before the star's white heart the inner ring is drawn dark */if(!(u>0)){k0+=N;return}
+  /* the two lines of the ring, and small marks along the outer one */
+  g.globalCompositeOperation=ink?'source-over':'lighter';
+  const lines=()=>{g.beginPath();for(const d of [-15,15]){g.moveTo(Math.cos(r0)*(R+d),Math.sin(r0)*(R+d));g.arc(0,0,R+d,r0,r0+TAU*u)}
+   const M=N?N*4:90;for(let j=0;j<M*u;j++){const a=r0+j*TAU/M,c=Math.cos(a),sn=Math.sin(a),l=j%4?4:8;g.moveTo(c*(R+15),sn*(R+15));g.lineTo(c*(R+15+l),sn*(R+15+l))}};
+  lines();if(ink){g.globalAlpha=al*q.a;g.strokeStyle=dkc;g.lineWidth=1.8;g.stroke()}
+  else{g.globalAlpha=al*q.a*.28;g.strokeStyle='#b08aff';g.lineWidth=5.5;g.stroke();g.globalAlpha=al*q.a*.85;g.strokeStyle='#e8dcff';g.lineWidth=1.2;g.stroke()}
+  /* the figure inside the inner ring: seven points, each joined to the third next */
+  if(i===0){g.beginPath();for(let j=0;j<=7*u;j++){const a=-r0*1.6+j*3*TAU/7;g.lineTo(Math.cos(a)*(R-15),Math.sin(a)*(R-15))}g.globalAlpha=al*q.a*(ink?.5:.3);g.strokeStyle=ink?dkc:'#b08aff';g.lineWidth=1.3;g.stroke()}
+  /* its runes */
+  for(let j=0;j<N;j++){if(j/N>u)break;const k=k0+j,a=r0+j*TAU/N,lit=k<q.lit,fl=lit?1-clamp((q.t-(q.fl+k*q.dt))/.16,0,1):0;g.save();g.translate(Math.cos(a)*R,Math.sin(a)*R);g.rotate(a+PI/2);
+   if(ink){g.globalAlpha=al*q.a;epVeGlyph(k,s);g.strokeStyle=dkc;g.lineWidth=2.6;g.stroke()}
+   else if(lit){g.globalAlpha=al*q.a;halo(0,0,s*(2.3+2.2*fl),'#b08aff',.85);const z=1+.5*fl;g.scale(z,z);epVeGlyph(k,s);g.globalAlpha=al*q.a*.6;g.strokeStyle='#b08aff';g.lineWidth=4;g.stroke();g.globalAlpha=al*q.a;g.strokeStyle='#ffffff';g.lineWidth=1.7;g.stroke()}
+   else{g.globalAlpha=al*q.a*.5;epVeGlyph(k,s);g.strokeStyle='#8a6ae0';g.lineWidth=1.5;g.stroke()}
+   g.restore()}
+  k0+=N});
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* the star of rays about cx,cy: a light that fills the picture, a spike through every rune (ang: their angles, inner ring first) and a white heart.
+   gr 0..1: how far it has burst open; sx,sy: closing like an eye; a: strength */
+function epVeStar(cx,cy,ang,gr,sx,sy,a){if(!(a>0)||!(gr>0)||!(sx>0)||!(sy>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation;g.save();g.translate(cx,cy);g.scale(sx,sy);
+ g.globalAlpha=al*Math.min(1,a);g.fillStyle=radg(0,0,0,660*gr,'#ffffff','#f4ecff','#cdb8ff','rgba(150,110,250,.9)','rgba(90,55,210,.55)','rgba(70,40,190,0)');circ(0,0,660*gr);g.fill();
+ g.globalCompositeOperation='lighter';
+ for(const [w0,c,b] of [[2.4,'#b08aff',.4],[1,'#ffffff',.95]]){g.fillStyle=c;g.globalAlpha=al*Math.min(1,a*b);g.beginPath();let k=0;
+  epVeR.forEach(([R,N],i)=>{for(let j=0;j<N;j++,k++){const an=ang[k],L=(i===0?1150:i===1?820:560)*(.85+.3*hsh(k,4))*gr,w=(i===0?17:i===1?10:5.5)*w0*gr,cs=Math.cos(an),sn=Math.sin(an);
+   g.moveTo(cs*L,sn*L);g.lineTo(-sn*w,cs*w);g.lineTo(-cs*w*2,-sn*w*2);g.lineTo(sn*w,-cs*w);g.closePath()}});g.fill()}
+ g.globalAlpha=al*Math.min(1,a);g.fillStyle=radg(0,0,0,150*gr,'#ffffff','#ffffff','rgba(255,255,255,.6)','rgba(232,220,255,0)');circ(0,0,150*gr);g.fill();
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
 EXE.archmage=c=>{
- const o=c.o,col='#b08aff',hx=P.x,hy=P.y,y1=scFloor(o.x,o.y-2),Dx=Math.abs(hx-o.x),bl=Dx<180||Dx>320;
- let d=hx>=o.x?1:-1,ox=o.x;
- if(bl){ox=hx-d*240;if(ox<40||ox>WW-40){d=-d;ox=hx-d*240}ox=clamp(ox,40,WW-40)}
- /* the runes stand over the hero, shifted inwards together when the hero is near an end of the arena, so all four stay on screen */
- const f=-d,tf=xbTf(hy,y1),c0=clamp(hx-W/2,0,Math.max(0,WW-W)),dy=y1-G;
- const rc=clamp(hx,c0+190,c0+W-190),RX=[-170,-65,65,170].map(v=>rc+v),RY0=[235,255,255,235].map(v=>y1-v);
- const st={tel:0,well:0,wz:{x:hx,r:85,c:col,t:2.6,m:2.6},cave:-1,land:-1,rn:[-1,-1,-1,-1],ry:RY0.slice(),rv:[350,350,350,350],ra:[0,0,0,0],rl:[-1,-1,-1,-1],rd:0,
-  aim:0,lock:0,fire:-1,yh:y1,cx:hx,cy:y1-24,sm:0,mt:0,rt:0,tick:0};
+ const o=c.o,col='#b08aff',pale='#e8dcff',ink='#07030f',hx=P.x,hy=P.y,y1=scFloor(o.x,o.y-2),c0=clamp(hx-W/2,0,Math.max(0,WW-W));
+ /* hc: where the hero hangs. Near an end of the island the well carries them inwards as it lifts them, so that the circle stands whole in the picture */
+ const hc0=clamp(hx,c0+235,c0+W-235),hc=scFloor(hc0,y1)===y1?hc0:hx,Dx=Math.abs(hc-o.x),bl=Dx<180||Dx>320;
+ let d=hc>=o.x?1:-1,ox=o.x,X=hx;
+ if(bl){ox=hc-d*240;if(ox<40||ox>WW-40){d=-d;ox=hc-d*240}ox=clamp(ox,40,WW-40)}
+ /* LH: how high the feet hang; cx,cy: the hanging hero's chest, the middle of the circle and of the star */
+ const f=-d,tf=xbTf(hy,y1),dy=y1-G,LH=135,cx=hc+f*1.5,cy=y1-LH-33;
+ /* the well opens and she lifts them; the circle opens; the first rune lights; the rings stop; every rune fires; the star closes like an eye, to one point; the well caves in; the body lands */
+ const LF=.6,LE=1.5,CI=1.2,RN=1.85,CK=2.7,FI=3.15,EY=3.5,EP=3.74,CV=3.84,LD=4,NR=36,RD=(CK-.12-RN)/NR;
+ const st={tel:0,well:0,wz:{x:hx,r:85,c:col,t:2.6,m:2.6},cave:-1,land:-1,yh:y1,cx:hx,cy:y1-24,sm:0,mt:0,tick:0,mote:1,
+  rot:[.3,1.1,2,0],open:[0,0,0,0],fl:0,spin:0,lit:0,ch:0,stars:0,ca:0,fT:null,star:0,sx:1,sy:1,sil:0,pt:-1,dead:-1,rd:0,rn:null,orb:0};
  const HL=[.15,.35,-.1,.5],KL=[-1.15,1.55,.45,2.1],AL=[-.4,.2,.4,.2],lerps=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
  const ko={rot:-PI/2,y:y1+20-P.y,limp:1,shut:1,pal:.35,ang:1.4,nb:1,f,reFl:y1};
- const hero=(y,pz,cx,cy)=>{st.cx=cx;st.cy=cy;return scHero(hx,y,pz)};
- const hang=(y,o2)=>hero(y,Object.assign({f,air:1,limp:1,legs:HL,lean:.1,ang:1.45,rot:-.15},o2),hx+f*1.5,y-33);
- const aimAt=i=>Math.atan2(st.yh-33-st.ry[i],hx+f*1.5-RX[i]);
- const beam=i=>{const an=aimAt(i),sn=Math.sin(an);return{an,ex:RX[i]+Math.cos(an)*(sn>.01?(y1-st.ry[i])/sn:1400)}};
+ const hero=(y,pz,x2,y2)=>{st.cx=x2+X-hc;st.cy=y2;st.wz.x=X;return scHero(X,y,pz)};
+ const hang=(y,o2)=>hero(y,Object.assign({f,air:1,limp:1,legs:HL,lean:.1,ang:1.45,rot:-.15},o2),hc+f*1.5,y-33);
+ /* where every rune stands now (inner ring first): [x,y,angle] */
+ const runes=()=>{const r=[];epVeR.forEach(([R,N],i)=>{for(let j=0;j<N;j++){const a=st.rot[i]+j*TAU/N;r.push([cx+Math.cos(a)*R,cy+Math.sin(a)*R,a])}});return r};
  const beats=[
-  [0,()=>{SCN.z=1.08;SCN.fx=(hx+ox)/2;SCN.fy=y1-70;o.f=d;o.y=y1}],
+  [0,()=>{epOpen('Star of Rays',col,'10,4,30');SCN.z=1.2;SCN.fx=(hx+ox)/2;SCN.fy=y1-70;o.f=d;o.y=y1}],
   [0,.3,()=>xbSink(hx,hy,y1,tf,f)],
   [.1,()=>{if(bl){xbBlink(o,ox,col);o.f=d;sfx('exe_arc_blink',{x:ox})}}],
-  [.3,()=>{o.s='wind';o.tel='s';st.tel=1;st.well=1;sfx('exe_arc_well',{x:hx})}],
-  [.3,.5,()=>hero(y1,xbKneel(1,f),hx+f*4,y1-24)],
-  [.5,()=>{SCN.z=1.15;SCN.fx=hx-d*35;SCN.fy=y1-130;sfx('exe_arc_lift',{x:hx})}],
-  /* lifted: KNEEL blends into HANG while the feet rise 90 */
-  [.5,1.3,u=>{const e=ease(u);st.yh=lerp(y1,y1-90,e);hero(st.yh,{f,air:e>.05?1:0,limp:lerp(.25,1,e),legs:lerps(KL,HL,e),lean:lerp(.28,.1,e),ang:lerp(1.35,1.45,e),rot:-.15*e},hx+f*1.5,st.yh-33)}],
-  /* hangs, bobbing, turning a little; still in the dread, the head lifting */
-  [1.3,2.5,u=>{const t=SCN.t,bo=clamp((2.2-t)/.1,0,1);st.yh=y1-90+2*Math.sin(TAU*3*(t-1.3))*bo;hang(st.yh,{rot:-.15+.04*Math.sin((t-1.3)*2.4)*bo,lean:t<2.1?.1:lerp(.1,-.1,ease((t-2.1)/.4))})}],
-  ...[0,1,2,3].map(i=>[1.3+i*.08,()=>{st.rn[i]=SCN.t;ring(RX[i],RY0[i],16,col);spark(RX[i],RY0[i],'#e0d0ff',4);sfx('exe_arc_rune',{x:RX[i],p:1+i*.12})}]),
-  [1.5,()=>{st.aim=1;sfx('exe_arc_aim',{x:hx})}],
-  [2.1,()=>{st.lock=1;sfx('exe_arc_lock',{x:hx})}],
-  /* the peak: the four beams fire through the hanging body down to the floor */
-  [2.5,()=>{st.fire=SCN.t;st.tel=0;const x=hx+f*1.5,y=st.yh-33;hst=Math.max(hst,.12);flash=Math.max(flash,.35);shake=Math.max(shake,14);hurtV=.6;sfx('exe_arc_rays',{x});
-   impact(x,y,'#ffffff',1);ring(x,y,60,col);ring(x,y,35,'#ffffff');spark(x,y,col,24);xbBlood(c,x,y,8,0);
-   for(let i=0;i<4;i++){const b=beam(i);if(Math.abs(b.ex-hx)<900)blasts.push({x:b.ex,y:y1,r:28,c:col,l:.4,m:.4,dl:0})}}],
-  [2.5,2.6,u=>{const e=ease(u);hang(st.yh,{rot:lerp(-.15,-.35,e),piv:33,limp:lerp(1,0,e),ang:lerp(1.45,-1.2,e),back:[lerp(-5,-12,e),lerp(-27,-49,e)],legs:lerps(HL,AL,e),lean:lerp(-.1,-.22,e),pal:.2*e})}],
-  [2.65,2.85,u=>{const e=ease(u);hang(st.yh,{rot:lerp(-.35,-.15,e),piv:33,limp:lerp(0,1,e),ang:lerp(-1.2,1.45,e),back:e<.9?[lerp(-12,-5,e),lerp(-49,-27,e)]:undefined,legs:lerps(AL,HL,e),lean:lerp(-.22,.1,e),shut:1,pal:.2+.15*e})}],
-  [2.85,2.9,()=>hang(st.yh,{shut:1,pal:.35})],
+  /* close on the beaten hero, slowly, while the well opens under them */
+  [.3,()=>{o.s='wind';o.tel='s';st.tel=1;st.well=1;sfx('exe_arc_well',{x:hx});SCN.z=1.7;SCN.fx=hx;SCN.fy=y1-34;epSlow(.45,.34)}],
+  [.3,LF,()=>hero(y1,xbKneel(1,f),hc+f*4,y1-24)],
+  [LF,()=>{SCN.z=1.3;SCN.fx=hc-d*24;SCN.fy=y1-100;sfx('exe_arc_lift',{x:hc})}],
+  /* lifted: KNEEL blends into HANG while the feet rise */
+  [LF,LE,u=>{const e=ease(u);X=lerp(hx,hc,e);st.yh=lerp(y1,y1-LH,e);hero(st.yh,{f,air:e>.05?1:0,limp:lerp(.25,1,e),legs:lerps(KL,HL,e),lean:lerp(.28,.1,e),ang:lerp(1.35,1.45,e),rot:-.15*e},hc+f*1.5,st.yh-33)}],
+  [LF+.1,LE+.4,u=>{st.stars=u}],
+  /* the circle opens behind them, ring after ring, and turns */
+  [CI,()=>{st.spin=1;SCN.z=1;SCN.fx=hc;SCN.fy=cy;sfx('exe_arc_circle',{x:hc})}],
+  [CI,CI+.85,u=>{st.ca=Math.min(1,u*4);for(let i=0;i<4;i++)st.open[i]=ease(clamp(u*2.1-i*.35,0,1));st.orb=u}],
+  /* she rises on her own ring of runes, and comes down again when it is done */
+  [CI+.1,CI+1,u=>{st.fl=64*ease(u)}],
+  [EP+.12,LD+.4,u=>{st.fl=64*(1-ease(u))}],
+  /* hangs, bobbing, turning a little; all of it comes to rest before the rings stop */
+  [LE,FI,()=>{const t=SCN.t,bo=clamp((CK-.15-t)/.3,0,1);st.yh=y1-LH+2.5*Math.sin(TAU*1.5*(t-LE))*bo;hang(st.yh,{rot:-.15+.04*Math.sin((t-LE)*2.4)*bo,lean:.1})}],
+  [RN,()=>sfx('exe_arc_aim',{x:hc})],
+  [RN,CK-.12,u=>{st.lit=Math.floor(NR*u+.001);while(st.ch*3<st.lit&&st.ch<12){sfx('exe_arc_rune',{x:hc,p:.8+st.ch*.07});st.ch++}}],
+  [CK-.45,()=>{st.mote=0}],
+  /* the rings stop with a click: silence, nothing moves */
+  [CK,()=>{st.spin=0;st.lit=NR;st.fT=T;sfx('exe_arc_click',{x:hc});sfx('exe_arc_lock',{x:hc})}],
+  /* every rune fires at the centre at once: the star of rays, the two of them black before it */
+  [FI,()=>{st.fT=null;st.tel=0;st.sil=1;st.rn=runes();{const n=fx.length,b=bursts.length,r=rings.length;epImpact(cx,cy,col,1);fx.length=n;bursts.length=b;rings.length=r+2}   /* without its sparks and the ring round the hero (the two over the floor stay): they would lie over the hero's black shape all through the slow moment */
+   epSlow(.3,.8);epStorm('spark',20,[col,pale,'#ffffff'],{x:cx,y:cy,l:1.7,s:4});epStorm('flake',16,[pale,'#ffffff'],{vy:-10,l:2,s:5});
+   sfx('exe_arc_rays',{x:cx});SCN.z=1.07;SCN.fx=hc-d*50;SCN.fy=cy+20}],
+  [FI,FI+.14,u=>{st.star=eOut(u)}],
+  [FI,FI+.1,u=>{const e=ease(u);hang(st.yh,{rot:lerp(-.15,-.35,e),piv:33,limp:lerp(1,0,e),ang:lerp(1.45,-1.2,e),back:[lerp(-5,-12,e),lerp(-27,-49,e)],legs:lerps(HL,AL,e),lean:lerp(.1,-.22,e),pal:.2*e})}],
+  [FI+.1,EY,()=>hang(st.yh,{rot:-.35,piv:33,limp:0,ang:-1.2,back:[-12,-49],legs:AL,lean:-.22,pal:.2})],
+  /* it closes like an eye, into one point; the body goes limp */
+  [EY,()=>sfx('exe_arc_eye',{x:cx})],
+  [EY,EP,u=>{st.sy=Math.max(.012,1-eOut(clamp(u/.72,0,1)));st.sx=u<.6?1:Math.max(.02,1-ease((u-.6)/.4));st.sil=1-ease(clamp((u-.3)/.5,0,1));st.ca=1-ease(u)*.75;
+   const e=ease(u);hang(st.yh,{rot:lerp(-.35,-.15,e),piv:33,limp:lerp(0,1,e),ang:lerp(-1.2,1.45,e),back:e<.9?[lerp(-12,-5,e),lerp(-49,-27,e)]:undefined,legs:lerps(AL,HL,e),lean:lerp(-.22,.1,e),shut:1,pal:.2+.15*e})}],
+  [EP,()=>{st.star=0;st.sil=0;st.pt=SCN.t;st.dead=SCN.t;epDark(0,.45);spark(cx,cy,pale,10);SCN.z=1.22;SCN.fx=hc-d*60;SCN.fy=y1-80}],
+  [EP,CV,()=>hang(st.yh,{shut:1,pal:.35})],
   /* the well caves in: the body is dragged down onto its back */
-  [2.9,()=>{st.cave=SCN.t;st.well=0;o.s='idle';o.af=.15;halo(hx,y1,120,col,1);ring(hx,y1-6,90,col);spark(hx,y1-4,col,14);sfx('exe_arc_cave',{x:hx})}],
-  [2.9,3.06,u=>{const e=u*u;hero(lerp(y1-90,y1+20,e),{f,rot:lerp(-.15,-PI/2,e),limp:1,shut:1,pal:.35,ang:lerp(1.45,1.4,e),air:1},hx-f*3*e,lerp(y1-123,y1-10,e))}],
-  [3.06,()=>{st.land=SCN.t;shake=Math.max(shake,16);SCN.z=1.18;SCN.fx=hx-d*90;SCN.fy=y1-70;blast(hx,85,col,y1,1);cracks.push({x:hx,y:y1,l:9,big:1});
-   debris(hx,y1,'#6a5a50',10);xbBlood(c,hx,y1-10,4,0);sfx('exe_body',{x:hx})}],
-  [3.06,3.24,u=>hero(y1+20-6*Math.sin(PI*u),{f,rot:-PI/2,limp:1,shut:1,pal:.35,ang:1.4},hx-f*3,y1-10)],
-  [3.1,()=>{st.rd=1}],
-  [3.24,4.25,()=>hero(y1+20,{f,rot:-PI/2,limp:1,shut:1,pal:.35,ang:1.4},hx-f*3,y1-10)],
-  [3.25,()=>{o.s='idle';o.af=0;o.f=d}]];
- return{d:4.25,beats,ko,kx:hx,
+  [CV,()=>{st.cave=SCN.t;st.well=0;o.s='idle';o.af=.15;halo(hc,y1,120,col,1);ring(hc,y1-6,90,col);spark(hc,y1-4,col,14);sfx('exe_arc_cave',{x:hc})}],
+  [CV,LD,u=>{const e=u*u;hero(lerp(y1-LH,y1+20,e),{f,rot:lerp(-.15,-PI/2,e),limp:1,shut:1,pal:.35,ang:lerp(1.45,1.4,e),air:1},hc-f*3*e,lerp(y1-LH-33,y1-10,e))}],
+  [LD,()=>{st.land=SCN.t;shake=Math.max(shake,16);SCN.z=1.2;SCN.fx=hc-d*90;SCN.fy=y1-70;blast(hc,85,col,y1,1);cracks.push({x:hc,y:y1,l:9,big:1});
+   debris(hc,y1,'#6a5a50',12);for(let i=0;i<7;i++)scPart(c,{k:'dust',x:hc+(rnd()-.5)*50,y:y1-5,vx:(rnd()-.5)*170,vy:-18-rnd()*26,s:9+rnd()*7,c:'#b8ae9c',l:.9});sfx('exe_body',{x:hc})}],
+  [LD,LD+.18,u=>hero(y1+20-6*Math.sin(PI*u),{f,rot:-PI/2,limp:1,shut:1,pal:.35,ang:1.4},hc-f*3,y1-10)],
+  /* the runes are dead: they hang a moment, then fall like stones */
+  [EP+.14,()=>{st.rd=1}],
+  [LD+.18,5.2,()=>hero(y1+20,{f,rot:-PI/2,limp:1,shut:1,pal:.35,ang:1.4},hc-f*3,y1-10)],
+  [LD+.2,()=>{o.s='idle';o.af=0;o.f=d}]];
+ /* she herself, without the glow of her cast (for the black shape) */
+ const her=()=>xbBoss(o,{});
+ return{d:5.2,beats,ko,kx:hc,
   go(){xbTake(o,ox,y1,d);o.f=d},
   last(){o.inv=0;o.x=ox;o.px=ox;o.y=y1;o.f=d;o.s='idle';o.af=0},
-  tick(dt){const t=SCN.t;scTick(c,dt);o.af=Math.max(0,o.af-dt);o.y=y1;o.px=o.x;
-   if(st.well){st.wz.t=Math.max(0,2.6-(t-.3));st.mt+=dt*30;
-    while(st.mt>=1){st.mt--;const an=rnd()*TAU;scPart(c,{k:'mote',x:hx+Math.cos(an)*85,y:y1-2-rnd()*16,vx:-Math.cos(an)*136,vy:-20,s:3.4,c:col,l:.5})}
-    if(t>.5&&rnd()<dt*18)scPart(c,{k:'mote',x:hx+(rnd()-.5)*36,y:y1-4,vx:(rnd()-.5)*10,vy:-150-rnd()*60,s:3,c:col,l:Math.max(.2,(y1-st.yh)/180)})}
+  tick(dt){const t=SCN.t;scTick(c,dt);o.af=Math.max(0,o.af-dt);o.y=y1-st.fl;o.px=o.x;
+   if(st.spin)for(let i=0;i<4;i++)st.rot[i]+=epVeR[i][2]*dt*st.spin;
+   if(st.well&&st.fT===null){st.wz.t=Math.max(.5,2.6-(t-.3));
+    if(st.mote){st.mt+=dt*30;
+     while(st.mt>=1){st.mt--;const an=rnd()*TAU;scPart(c,{k:'mote',x:X+Math.cos(an)*85,y:y1-2-rnd()*16,vx:-Math.cos(an)*136,vy:-20,s:3.4,c:col,l:.5})}
+     if(t>LF&&rnd()<dt*18)scPart(c,{k:'mote',x:X+(rnd()-.5)*36,y:y1-4,vx:(rnd()-.5)*10,vy:-150-rnd()*60,s:3,c:col,l:clamp((y1-st.yh)/200,.2,.4)})}}
    /* smoke from the chest, thinning */
-   if(t>2.75&&t<4.1&&t-st.sm>(t<3.4?.08:.22)){st.sm=t;scPart(c,{k:'dust',x:st.cx+(rnd()-.5)*6,y:st.cy,vx:(rnd()-.5)*16,vy:-40,s:5+rnd()*3,c:'#2a1f3c',l:t<3.4?.9:.6})}
-   /* the dead runes fall like stones, tick on the floor and wink out */
-   if(st.rd)for(let i=0;i<4;i++){if(st.rl[i]>=0)continue;st.rv[i]+=760*dt;st.ry[i]+=st.rv[i]*dt;st.ra[i]+=(i%2?-9:9)*dt;
-    if(st.ry[i]>=y1-5){st.ry[i]=y1-5;st.rl[i]=t;spark(RX[i],y1-5,col,3);if(!st.tick){st.tick=1;sfx('exe_arc_runes_fall',{x:hx})}}}},
-  bk(){
-   if(st.well){g.save();g.translate(0,dy);drawZone(st.wz);g.restore()}
-   if(st.cave>=0){const u=clamp((SCN.t-st.cave)/.2,0,1);if(u<1){halo(hx,y1-10,110*(1-u)+20,col,1-u)}}
-   if(st.land>=0){const u=clamp((SCN.t-st.land)/.25,0,1);g.fillStyle='rgba(42,24,56,'+(.55*u).toFixed(2)+')';g.beginPath();g.ellipse(hx,y1+1,50*eOut(u),6*eOut(u),0,0,TAU);g.fill()}
-   xbBoss(o,{tel:st.tel})},
+   if(t>EP&&t<5.05&&t-st.sm>(t<LD+.4?.08:.22)){st.sm=t;scPart(c,{k:'dust',x:st.cx+(rnd()-.5)*6,y:st.cy,vx:(rnd()-.5)*16,vy:-40,s:5+rnd()*3,c:'#2a1f3c',l:t<LD+.4?.9:.6})}
+   /* the dead runes fall like stones, tick on the floor and wink out (those under the floor line were never seen) */
+   if(st.rd&&st.rn)st.rn.forEach((r,k)=>{if(r.l>=0)return;if(r.y===undefined){r.y=r[1];r.v=0;r.ra=0;r.dl=hsh(k,2)*.22;r.l=r[1]>y1-14?0:-1;return}
+    if((r.dl-=dt)>0)return;r.v+=1300*dt;r.y+=r.v*dt;r.ra+=(k%2?-7:7)*dt;
+    if(r.y>=y1-5){r.y=y1-5;r.l=t;spark(r[0],y1-5,col,2);if(st.tick<3&&t-(st.tt||0)>.12){st.tick++;st.tt=t;sfx('exe_arc_runes_fall',{x:r[0]})}}})},
+  bk(){const t=SCN.t,T0=T;if(st.fT!==null)T=st.fT;   /* in the silence her glow and the well stand still too */
+   try{
+    /* the stars that come out (fixed places in the sky over this part of the island) */
+    if(st.stars>0&&SCN.ep){const a=SCN.ep.dk/.86;g.fillStyle='#ffffff';for(let i=0;i<46;i++){const u=clamp(st.stars*3-hsh(i,1)*2,0,1);if(!(u>0))continue;const x=c0-60+hsh(i,2)*(W+120),y=y1-52-hsh(i,3)*340,s=1.6+3.6*hsh(i,4)*hsh(i,5);
+      g.globalAlpha=a*u*(.45+.55*hsh(i,6));if(s>3){halo(x,y,s*3.2,col,.5);g.fillStyle=pale;star4(x,y,s*1.5,0);g.fillStyle='#ffffff'}else{circ(x,y,s*.5);g.fill()}}g.globalAlpha=1}
+    /* the circle (and at the peak the star of rays behind it), cut off at the floor */
+    const fade=st.dead<0?1:1-clamp((t-st.dead)/.4,0,1),A=st.ca*fade;
+    if(A>0||st.star>0){g.save();g.beginPath();g.rect(cx-1400,y1-1200,2800,1200);g.clip();
+     if(st.star>0)epVeStar(cx,cy,st.rn.map(r=>r[2]),st.star,st.sx,st.sy,1);
+     epVeCircle(cx,cy,{rot:st.rot,open:st.open,lit:st.lit,fl:RN,dt:RD,t,a:A,ink:st.star>0&&st.sy>.5});g.restore();
+     /* its light on the floor */
+     const op=g.globalCompositeOperation;g.globalCompositeOperation='lighter';g.globalAlpha=(st.star>0?.6*st.sy:.1+.2*st.lit/NR)*A;g.fillStyle=radg(hc,y1+2,0,330,st.star>0?pale:col,hexA(col,.5),hexA(col,0));g.save();g.translate(hc,y1+2);g.scale(1,.05);g.translate(-hc,-y1-2);circ(hc,y1+2,330);g.fill();g.restore();
+     if(st.star>0){g.globalAlpha=st.sy*st.sx;g.fillStyle=lg(0,y1,0,y1+70,hexA(pale,.5),hexA(col,.16),hexA(col,0));g.fillRect(cx-1400,y1,2800,70)}
+     g.globalAlpha=1;g.globalCompositeOperation=op}
+    /* the point the star closed into */
+    if(st.pt>=0){const u=(t-st.pt)/.22;if(u<1){halo(cx,cy,70*(1-u)+10,pale,1-u);g.fillStyle='#ffffff';g.globalAlpha=1-u;star4(cx,cy,26*(1-u)+3,0);g.globalAlpha=1}}
+    /* the dead runes: grey, hanging, then falling */
+    if(st.dead>=0&&st.rn){g.lineCap='round';g.lineJoin='round';const u0=clamp((t-st.dead)/.3,0,1);let k=0;
+     epVeR.forEach(([R,N,sp,s])=>{for(let j=0;j<N;j++,k++){const r=st.rn[k],y=r.y===undefined?r[1]:r.y;if(r[1]>y1-14||(r.l>=0&&t-r.l>.18))continue;g.save();g.translate(r[0],y);g.rotate(r[2]+PI/2+(r.ra||0));
+      epVeGlyph(k,s*.85);g.strokeStyle=OL;g.lineWidth=4.2;g.stroke();g.strokeStyle=u0<1?'rgb('+Math.round(lerp(232,106,u0))+','+Math.round(lerp(220,90,u0))+','+Math.round(lerp(255,138,u0))+')':'#6a5a8a';g.lineWidth=2.2;g.stroke();g.restore()}})}
+    if(st.well){g.save();g.translate(0,dy);drawZone(st.wz);g.restore()}
+    if(st.cave>=0){const u=clamp((t-st.cave)/.2,0,1);if(u<1){halo(hc,y1-10,110*(1-u)+20,col,1-u)}}
+    if(st.land>=0){const u=clamp((t-st.land)/.25,0,1),e=eOut(u),gl=1-clamp((t-st.land)/1,0,1);g.fillStyle='rgba(30,16,44,'+(.6*u).toFixed(2)+')';g.beginPath();g.ellipse(hc,y1+1,58*e,6.5*e,0,0,TAU);g.fill();
+     if(gl>0){g.strokeStyle=hexA(col,(.8*gl).toFixed(2));g.lineWidth=1.6;g.beginPath();g.ellipse(hc,y1+1,58*e,6.5*e,0,0,TAU);g.stroke()}}
+    /* she, her orb brighter with every rune, black before the star */
+    xbBoss(o,{tel:st.tel});
+    if(st.orb>0&&st.dead<0&&st.sil<=0){const q=xbOrb(o);halo(q.x,q.y,16+26*st.lit/NR,pale,.5*st.orb+.4*st.lit/NR)}
+    if(st.sil>0)epSil(o.x-100,o.y-140,200,160,her,ink,st.sil)}
+   finally{T=T0}},
   fr(){
-   const t=SCN.t;g.save();g.translate(0,dy);
-   /* aim, lock and fire use the ray's own drawing (MSK.ray.dr), with the floor lifted to y1 */
-   if(st.aim)for(let i=0;i<4;i++){if(st.rn[i]<0)continue;const an=aimAt(i)+(st.lock?0:.08*Math.sin(T*5+i)),a={x:RX[i],y:st.ry[i]-dy,an,w:st.lock?.4:1,fi:0,l:0};
-    if(st.fire>=0){a.fi=1;a.l=.25-(t-st.fire);if(a.l<=0)continue}MSK.ray.dr(a,col)}
-   g.restore();
-   /* the four runes: her rune stones at twice the size, grey once they die */
-   for(let i=0;i<4;i++){if(st.rn[i]<0||(st.rl[i]>=0&&t-st.rl[i]>.15))continue;const x=RX[i],y=st.ry[i],dead=st.rd,u=clamp((t-st.rn[i])/.12,0,1);
-    g.save();g.translate(x,y);if(dead)g.rotate(st.ra[i]);
-    if(!dead){halo(0,0,18+10*(1-u),col,.9);if(st.lock&&st.fire<0)halo(0,0,14,'#ff3830',.5+.3*Math.sin(T*40))}
-    g.scale(.3+.7*eOut(u),.3+.7*eOut(u));g.fillStyle=dead?'#6a5a8a':col;g.strokeStyle=OL;g.lineWidth=1.6;g.beginPath();g.moveTo(0,-9.2);g.lineTo(6,0);g.lineTo(0,9.2);g.lineTo(-6,0);g.closePath();g.fill();g.stroke();
-    if(!dead){g.fillStyle='rgba(255,255,255,.8)';g.fillRect(-1.2,-4.8,2.4,4.8)}g.restore()}
+   if(st.sil>0)epSilP(ink,st.sil);
    scParts(c)}}};
-/* ===== EXE.necro, "The Dead Answer": Mortis (blinking first to 200 away when he is not 140 to 300 from the hero) calls up two bone walls round the kneeling
-   hero and sends three skulls to circle their head and dive into their chest. He tears the soul loose, a green copy of the hero stretched along a tendril,
-   and swallows it into his orb; the empty body pitches forward. After a stillness it is raised in three stiff jerks about the feet, stands hunched with a
-   green eye, and shambles after him as he turns his back and walks away. 4.3 s of scene clock + 0.12 s of hit-stop ===== */
+/* ===== EXE.necro, "The Dead Answer". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the
+   same scene as before, told like the hero's own finishing moves (ep). Mortis (blinking first to 200 away when he is not 140 to 300 from the hero) calls the
+   dead: the world goes dark, and bony hands come out of the ground all round the kneeling hero and hold them. Behind Mortis a skeleton king rises out of the
+   earth, skull and shoulders as tall as the picture, of bone and green mist; light grows in its eyes, its jaw opens, its two huge hands come up left and right
+   of the hero, and it bends over them. Silence. Then the hands close: the soul is torn loose in a pillar of green flame as high as the picture, small ghosts
+   streaming up in it, the hero, the hands and Mortis black before it. His orb swallows the soul and the king sinks back into mist; the empty body pitches
+   forward. After a stillness it is raised in three stiff jerks about the feet, stands hunched with a green eye, and shambles after him as he turns his back
+   and walks away. 5.5 s, and a little more by the slow moments ===== */
+/* a colour between two '#rrggbb' */
+function epMoMix(a,b,u){const p=parseInt(a.slice(1),16),q=parseInt(b.slice(1),16),m=s=>Math.round(lerp(p>>s&255,q>>s&255,u));return'rgb('+m(16)+','+m(8)+','+m(0)+')'}
+/* a hand of bones, its wrist at x,y, the fingers upwards, s times 150 high, turned by rot. m: 1 or -1, the side its thumb is on and its fingers curl to;
+   curl 0 open .. 1 a hook; fl: the length of the forearm below the wrist; sh 0 pale bone .. 1 a black shape */
+function epMoHand(x,y,s,rot,m,curl,fl,sh,a){if(!(a>0))return;const al=g.globalAlpha;g.save();g.translate(x,y);g.rotate(rot);g.scale(s,s);g.lineCap='round';g.lineJoin='round';g.globalAlpha=al*Math.min(1,a);
+ const path=()=>{g.beginPath();
+  if(fl>0){g.moveTo(-11,8);g.lineTo(-15,8+fl);g.moveTo(11,8);g.lineTo(15,8+fl)}
+  for(let i=0;i<4;i++){const bx=(i-1.5)*18*m,lf=[.82,1,.96,.78][i];let px=bx,py=-62,an=-PI/2+(i-1.5)*.1*m+curl*m*.5;g.moveTo(bx*.55,-6);g.lineTo(px,py);
+   for(const L of [36,28,22]){px+=Math.cos(an)*L*lf;py+=Math.sin(an)*L*lf;g.lineTo(px,py);an+=curl*m*.8}}
+  /* the thumb */
+  {let px=m*30,py=-34,an=-PI/2+m*(.75+curl*.5);g.moveTo(m*10,-6);g.lineTo(px,py);for(const L of [26,20]){px+=Math.cos(an)*L;py+=Math.sin(an)*L;g.lineTo(px,py);an+=curl*m*.7}}};
+ const bone=epMoMix('#d2f5dc','#03110a',sh);
+ path();if(sh<.95){g.strokeStyle='#04140b';g.lineWidth=15;g.stroke()}g.strokeStyle=bone;g.lineWidth=10;g.stroke();
+ g.fillStyle=bone;g.strokeStyle='#04140b';g.lineWidth=2.5;g.beginPath();g.ellipse(0,0,25,11,0,0,TAU);g.fill();if(sh<.95)g.stroke();
+ g.restore();g.globalAlpha=al}
+/* the skeleton king: skull, crown, neck and shoulders, the middle of the skull (its eyes' height) at x,y, k times 215 high. q: {jaw 0..1 open, eye 0..1 the light
+   in its eyes, sh 0 pale bone .. 1 a black shape, a strength} */
+function epMoKing(x,y,k,q){if(!(q.a>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation,sh=q.sh||0,jw=34*(q.jaw||0),ol='#04140b',dk='#020a05';
+ g.save();g.translate(x,y);g.scale(k,k);g.globalAlpha=al*Math.min(1,q.a);g.lineJoin='round';g.lineCap='round';
+ const b1=epMoMix('#dcffe6','#03110a',sh),b2=epMoMix('#58b880','#03110a',sh),b3=epMoMix('#1c6a44','#03110a',sh),bone=lg(0,-120,0,200,b1,b2,b3);
+ const fs=()=>{g.fill();if(sh<.9){g.strokeStyle=ol;g.lineWidth=3;g.stroke()}};
+ /* shoulders, collarbones, upper arms and ribs, the spine */
+ g.strokeStyle=ol;const bn=w=>{if(sh<.9){g.strokeStyle=ol;g.lineWidth=w+6;g.stroke()}g.strokeStyle=b2;g.lineWidth=w;g.stroke()};
+ for(const s of [-1,1]){g.beginPath();g.moveTo(s*150,250);g.quadraticCurveTo(s*215,240,s*190,330);g.moveTo(s*120,215);g.quadraticCurveTo(s*200,205,s*180,300);bn(11);
+  g.beginPath();g.moveTo(s*262,168);g.lineTo(s*284,360);bn(22);g.beginPath();g.moveTo(s*16,176);g.quadraticCurveTo(s*130,138,s*252,152);bn(17);
+  g.fillStyle=b2;circ(s*258,152,25);fs()}
+ g.fillStyle=b2;for(let i=0;i<8;i++){g.beginPath();g.rect(-19,128+i*23,38,17);fs()}
+ /* the lower jaw, and the dark of the mouth behind it */
+ g.fillStyle=dk;g.beginPath();g.moveTo(-48,70);g.lineTo(48,70);g.lineTo(52,104+jw);g.lineTo(-52,104+jw);g.closePath();g.fill();
+ if(q.jaw>0&&q.eye>0){g.globalCompositeOperation='lighter';g.fillStyle=radg(0,96+jw*.5,0,60,hexA('#6dff9a',(.75*q.jaw*q.eye).toFixed(3)),hexA('#6dff9a',0));g.beginPath();g.ellipse(0,96+jw*.5,48,10+jw*.5,0,0,TAU);g.fill();g.globalCompositeOperation=op}
+ g.save();g.translate(0,jw);g.fillStyle=bone;g.beginPath();g.moveTo(-80,52);g.lineTo(-64,118);g.lineTo(-32,140);g.lineTo(32,140);g.lineTo(64,118);g.lineTo(80,52);g.lineTo(62,58);g.lineTo(48,102);g.lineTo(-48,102);g.lineTo(-62,58);g.closePath();fs();
+ g.fillStyle=b1;for(let i=0;i<7;i++){g.beginPath();g.rect(-45+i*13,90,11,14);fs()}g.restore();
+ /* the skull */
+ g.fillStyle=bone;g.beginPath();g.moveTo(0,-112);g.bezierCurveTo(70,-112,108,-70,102,-10);g.bezierCurveTo(100,20,86,34,82,46);g.lineTo(70,64);g.lineTo(52,70);g.lineTo(48,88);g.lineTo(-48,88);g.lineTo(-52,70);g.lineTo(-70,64);g.lineTo(-82,46);
+ g.bezierCurveTo(-86,34,-100,20,-102,-10);g.bezierCurveTo(-108,-70,-70,-112,0,-112);g.closePath();fs();
+ g.fillStyle=b1;for(let i=0;i<7;i++){g.beginPath();g.rect(-45+i*13,74,11,15);fs()}
+ /* the eyes' hollows under a hard brow, the nose */
+ g.fillStyle=dk;for(const s of [-1,1]){g.beginPath();g.moveTo(s*14,-22);g.lineTo(s*70,-36);g.quadraticCurveTo(s*80,6,s*52,20);g.quadraticCurveTo(s*22,22,s*14,-22);g.fill()}
+ g.beginPath();g.moveTo(0,22);g.lineTo(-13,54);g.lineTo(0,47);g.lineTo(13,54);g.closePath();g.fill();
+ if(sh<.9){g.strokeStyle=hexA('#04140b',.45);g.lineWidth=2;g.beginPath();g.moveTo(-30,-108);g.lineTo(-22,-84);g.lineTo(-34,-66);g.moveTo(60,-30);g.lineTo(74,-22);g.stroke()}
+ /* the crown */
+ g.fillStyle=epMoMix('#2c7a55','#03110a',sh);g.beginPath();g.moveTo(-97,-62);g.lineTo(-110,-150);g.lineTo(-66,-108);g.lineTo(-36,-166);g.lineTo(0,-114);g.lineTo(36,-166);g.lineTo(66,-108);g.lineTo(110,-150);g.lineTo(97,-62);g.quadraticCurveTo(0,-98,-97,-62);g.closePath();fs();
+ if(sh<.9){g.strokeStyle=hexA('#b8ffd0',.5);g.lineWidth=2;g.beginPath();g.moveTo(-92,-70);g.quadraticCurveTo(0,-104,92,-70);g.stroke()}
+ /* the light in its eyes, and in the gems of the crown */
+ if(q.eye>0){const e=q.eye;for(const s of [-1,1]){halo(s*42,-6,58*e,'#6dff9a',.95*e);halo(s*42,-6,24*e,'#ffffff',.9*e);g.fillStyle='#ffffff';g.globalAlpha=al*q.a*e;circ(s*42,-6,6*e);g.fill();g.globalAlpha=al*q.a}
+  for(const [gx,gy] of [[0,-92],[-56,-88],[56,-88]]){halo(gx,gy,16*e,'#6dff9a',.8*e);g.fillStyle=hexA('#d8ffe4',e.toFixed(2));g.beginPath();g.moveTo(gx,gy-7);g.lineTo(gx+5,gy);g.lineTo(gx,gy+7);g.lineTo(gx-5,gy);g.closePath();g.fill()}}
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* the pillar of green flame standing on x,y: w wide, h high, t its time (the flames lick upwards), a strength; and n small ghosts streaming up in it */
+function epMoPillar(x,y,w,h,t,a,n){if(!(a>0)||!(w>1))return;const al=g.globalAlpha,op=g.globalCompositeOperation,N=22;g.save();g.globalCompositeOperation='lighter';
+ for(const [k,c,b,ph] of [[1.7,'#1c8a4a',.55,0],[1.05,'#6dff9a',.8,1.7],[.5,'#eafff0',.95,3.1]]){g.globalAlpha=al*Math.min(1,a*b);g.fillStyle=c;g.beginPath();
+  const hw=(j,s)=>w*k*.5*(1-.22*j/N)*(1+.13*Math.sin(j*.85-t*8+ph+s*1.3)+.07*Math.sin(j*2.1-t*13+ph))*(1+.9*Math.exp(-j*.9));
+  g.moveTo(x-hw(0,-1),y);for(let j=1;j<=N;j++)g.lineTo(x-hw(j,-1),y-h*j/N);for(let j=N;j>=0;j--)g.lineTo(x+hw(j,1),y-h*j/N);g.closePath();g.fill()}
+ g.globalCompositeOperation='source-over';
+ for(let i=0;i<(n||0);i++){const p=(hsh(i,1)+t*(.45+.4*hsh(i,2)))%1,gx=x+Math.sin(p*8+i*2.4)*w*.4,gy=y-16-p*(h-40),s=8+6*hsh(i,3),sw=Math.sin(p*30+i)*s*.5;g.globalAlpha=al*Math.min(1,a)*Math.sin(PI*p)*.9;
+  g.fillStyle='rgba(10,84,46,.62)';g.beginPath();g.arc(gx,gy,s,PI,0);g.quadraticCurveTo(gx+s+sw,gy+s*1.6,gx+sw*1.6,gy+s*3.6);g.quadraticCurveTo(gx-s+sw,gy+s*1.6,gx-s,gy);g.fill();
+  g.fillStyle='#f2fff5';circ(gx-s*.36,gy-s*.1,s*.17);g.fill();circ(gx+s*.36,gy-s*.1,s*.17);g.fill()}
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
 EXE.necro=c=>{
- const o=c.o,col='#7dff9b',hx=P.x,hy=P.y,y1=scFloor(o.x,o.y-2),Dx=Math.abs(hx-o.x),dy=y1-G;
+ const o=c.o,col='#6dff9a',deep='#1c8a4a',ink='#020a05',hx=P.x,hy=P.y,y1=scFloor(o.x,o.y-2),Dx=Math.abs(hx-o.x),dy=y1-G;
  let d=hx>=o.x?1:-1,ox=o.x;const room=(x,k)=>x>=40&&x<=WW-40&&x-k*45>=40&&x-k*45<=WW-40,bl=Dx<140||Dx>300||!room(o.x,d);
  if(bl){ox=hx-d*200;if(!room(ox,d)){d=-d;ox=hx-d*200}ox=clamp(ox,d>0?85:40,d<0?WW-85:WW-40)}
- const f=-d,tf=xbTf(hy,y1),cx=clamp(hx,60,WW-60),wl=[cx-36,cx+36].map(x=>({x,y:G-30,w:.8,l:1e3,m:1e3})),bx=ox-d*45;
- const HD={x:hx+f*3,y:y1-40},CH={x:hx+f*4,y:y1-27},DV=[1.1,1.22,1.34],RR=[PI/2,.9,.35,0],RT=[3.05,3.25,3.45];
+ const f=-d,tf=xbTf(hy,y1),bx=ox-d*45,Kx=lerp(hx,ox,.66);
+ /* the hands come out of the ground; the king begins to rise; it bends over the hero; nothing moves; its hands close (the blow); the orb swallows the soul. OF: how much later than of old everything after that comes */
+ const HN=.42,KR=1,BD=2.25,SI=2.55,BL=3,SW=3.5,OF=SW-2.3,END=4.3+OF;
+ const CH={x:hx+f*4,y:y1-27},RR=[PI/2,.9,.35,0],RT=[3.05,3.25,3.45].map(v=>v+OF);
  const KL=[-1.15,1.55,.45,2.1],FL=[0,.1,0,.1],L0=[0,.15,.05,.2],SA=[-.3,.2,.3,.4],SM=[.3,.4,-.3,.2],lerps=(a,b,u)=>a.map((v,i)=>lerp(v,b[i],u));
  const [xL,yL]=xbRepiv(hx,y1,f,PI/2,8,0),kx=xL+f*11.25;
- const st={pil:0,roar:0,wall:0,cr:-1,o0:null,sw:-1,jk:0,jt:-1,soul:0,su:0,tp:0,mt:0,eg:0};
+ /* the small hands that hold the hero: [where it leaves the ground, where it grips (both from the hero's feet, x towards their front), 1 = before the hero]; and four more that only reach */
+ const SH=[[-21,-9,-11,0],[20,10,-12,1],[-31,-10,-24,0],[33,13,-26,1],[-13,-6,-35,0],[43,17,-18,1],[-58,-53,-22,0],[64,59,-25,1],[-86,-82,-18,1],[92,88,-16,0]];
+ const st={pil:0,roar:0,cr:-1,sw:-1,soul:0,su:0,tp:0,mt:0,eg:0,sh:SH.map(()=>0),shg:1,kr:0,ka:0,jaw:0,eye:0,bend:0,ksh:0,gh:0,gc:0,go:0,ga:1,pw:0,pa:0,pt:0,sil:0,ms:0,mst:0,fT:null,dust:0};
  const ko={legs:L0,lean:.45,limp:1,pal:1,ang:1.4,xbEg:col,nb:1,f,y:y1-P.y,reFl:y1};
- const pal=()=>clamp((SCN.t-2.3)/.3,0,1);
- /* a skull's place: out of the orb over the wall, round the head (26 wide), then into the chest */
- const orbit=(i,t)=>{const a=6*t+i*TAU/3;return{x:HD.x+Math.cos(a)*26,y:HD.y+Math.sin(a)*9,z:Math.sin(a)}};
- const skull=i=>{const t=SCN.t,s0=.7+i*.04,a1=s0+.22,dv=DV[i];if(t<s0||t>=dv||!st.o0)return null;
-  if(t<a1){const u=ease((t-s0)/.22),e=orbit(i,a1),p=st.o0,q={x:(p.x+e.x)/2,y:Math.min(p.y,e.y)-80},v=1-u;return{x:v*v*p.x+2*v*u*q.x+u*u*e.x,y:v*v*p.y+2*v*u*q.y+u*u*e.y,z:1}}
-  if(t<dv-.08)return orbit(i,t);
-  const u=(t-(dv-.08))/.08,p=orbit(i,dv-.08);return{x:lerp(p.x,CH.x,u*u),y:lerp(p.y,CH.y,u*u),z:1}};
- /* the soul's waist on its way into the orb (u 0..1, eased in), and its size */
- const soulP=u=>{const e=u*u,p={x:hx,y:y1-26},q=xbOrb(o),m={x:(p.x+q.x)/2,y:Math.min(p.y,q.y)-70},v=1-e;return{x:v*v*p.x+2*v*e*m.x+e*e*q.x,y:v*v*p.y+2*v*e*m.y+e*e*q.y,k:lerp(1,.3,e),sx:lerp(1,1.5,e),sy:lerp(1,.6,e),e}};
+ const pal=()=>clamp((SCN.t-SW)/.3,0,1);
+ /* the soul's waist on its way into the orb (u 0..1, eased in: it stands in the flame a while first), and its size */
+ const soulP=u=>{const r=eOut(clamp(u/.5,0,1)),w=clamp((u-.5)/.5,0,1),e=w*w,p={x:hx,y:y1-26-112*r},q=xbOrb(o),m={x:(p.x+q.x)/2,y:Math.min(p.y,q.y)-60},v=1-e;   /* first straight up in the flame (r), then over to the orb (e) */
+  return{x:v*v*p.x+2*v*e*m.x+e*e*q.x,y:v*v*p.y+2*v*e*m.y+e*e*q.y,k:lerp(lerp(1,1.3,r),.3,e),sx:lerp(1,1.5,e),sy:lerp(1,.6,e),e}};
  /* the raised body, turned rot about its feet (xL, on the floor once upright) */
  const along=(rot,r)=>({x:xL+f*Math.sin(rot)*r,y:y1+(yL-y1)*Math.sin(rot)-Math.cos(rot)*r});
  const risen=(rot,o2)=>{const u=1-rot/(PI/2);return scHero(xL,y1+(yL-y1)*Math.sin(rot),Object.assign({f,rot,piv:0,legs:lerps(FL,L0,u),lean:.45*u,limp:1,pal:1,ang:1.4},o2))};
- const walk=t=>t<4.1?25*Math.max(0,t-3.75):8.75+5*((t-4.1)/.2-Math.pow((t-4.1)/.2,2)/2);
+ const walk=t0=>{const t=t0-OF;return t<4.1?25*Math.max(0,t-3.75):8.75+5*((t-4.1)/.2-Math.pow((t-4.1)/.2,2)/2)};
  const beats=[
-  [0,()=>{SCN.z=1.1;SCN.fx=(hx+ox)/2;SCN.fy=y1-60;o.f=d;o.y=y1}],
+  [0,()=>{epOpen('The Dead Answer',col,'2,14,8');SCN.z=1.15;SCN.fx=(hx+ox)/2;SCN.fy=y1-60;o.f=d;o.y=y1}],
   [0,.3,()=>xbSink(hx,hy,y1,tf,f)],
   [.1,()=>{if(bl){xbBlink(o,ox,col);o.f=d;sfx('exe_nec_blink',{x:ox})}}],
   [.25,()=>{o.s='wind';o.tel='s';st.pil=1;sfx('exe_nec_call',{x:o.x})}],
-  [.3,.6,()=>scHero(hx,y1,xbKneel(1,f))],
-  /* the cage: a warning line, then the walls burst up */
-  [.35,.6,u=>{for(const w of wl)w.w=Math.max(0,.8*(1-u))}],
-  [.6,()=>{st.wall=SCN.t;for(const w of wl){w.w=0;debris(w.x,y1,'#e8f0e0',10)}shake=Math.max(shake,6);sfx('exe_nec_bones',{x:hx})}],
-  [.6,.8,u=>scHero(hx,y1,xbKneel(1,f,{lean:.28-.18*Math.sin(PI*u)}))],
-  [.7,()=>{st.o0=xbOrb(o);SCN.z=1.2;SCN.fx=hx-d*40;SCN.fy=y1-60;sfx('exe_nec_skulls',{x:o.x})}],
-  [.8,1.1,()=>scHero(hx,y1,xbKneel(1,f))],
-  ...DV.map((t,i)=>[t,()=>{st.jk=i+1;st.jt=SCN.t;impact(CH.x,CH.y,col);spark(CH.x,CH.y,'#ffffff',5);spark(CH.x,CH.y,col,6);xbBlood(c,CH.x,CH.y,3,(i%2?-60:60));
-   shake=Math.max(shake,5);if(i===2)hst=Math.max(hst,.04);sfx('exe_nec_skull_hit',{x:hx})}]),
-  /* each skull jolts the body back about the shins */
-  [1.1,1.5,()=>{const k=st.jk,j=-.12*(k-1)-.12*eOut((SCN.t-st.jt)/.06);scHero(hx,y1,xbKneel(1,f,{rot:j,piv:8,limp:.25+.2*k,ang:1.35-.08*k,lean:.28+.05*k,shut:k>=3?1:0}))}],
-  /* the soul torn out: the body arches back while the copy is pulled into the orb */
-  [1.5,()=>{st.soul=1;const q=xbOrb(o);SCN.z=1.25;SCN.fx=(CH.x+q.x)/2;SCN.fy=y1-70;sfx('exe_nec_soul_rip',{x:hx})}],
-  [1.5,2.3,u=>{const e=ease(u);st.su=u;shake=Math.max(shake,2+4*u);scHero(hx,y1,xbKneel(1,f,{rot:lerp(-.36,-.55,e),piv:8,lean:lerp(.43,-.2,e),limp:.85,ang:1.1,shut:1}))}],
-  [2.3,()=>{st.soul=0;st.sw=SCN.t;st.roar=1;const q=xbOrb(o);hst=Math.max(hst,.08);flash=Math.max(flash,.2);ring(q.x,q.y,50,col);ring(q.x,q.y,30,'#ffffff');spark(q.x,q.y,col,18);sfx('exe_nec_swallow',{x:q.x})}],
-  [2.3,2.45,()=>scHero(hx,y1,xbKneel(1,f,{rot:-.55,piv:8,lean:-.2,limp:.85,ang:1.1,shut:1,pal:pal()}))],
+  /* close on the kneeling hero, slowly: bony hands come out of the ground all round and hold them */
+  [.34,()=>{SCN.z=1.75;SCN.fx=hx;SCN.fy=y1-30;epSlow(.6,.3)}],
+  [.3,BL,()=>{const t=SCN.t,n=st.sh.filter((v,i)=>i<6&&v>=1).length,sg=clamp((SI-.1-t)/.3,0,1);scHero(hx,y1,xbKneel(1,f,{lean:.28+.025*n+.02*Math.sin(t*9)*sg*(n?1:0),limp:.25+.06*n,ang:1.35-.02*n}))}],
+  [HN,()=>{sfx('exe_nec_bones',{x:hx});shake=Math.max(shake,5)}],
+  ...SH.map((h,i)=>[HN+i*.055,HN+i*.055+.3,u=>{if(u>0&&!st.sh[i]){debris(hx+f*h[0],y1,'#8a7a66',3)}st.sh[i]=Math.max(.001,u);if(u>=1&&i<6&&i%2===0)sfx('exe_nec_skull_hit',{x:hx})}]),
+  /* behind Mortis the king rises out of the earth */
+  [KR,()=>{SCN.z=1;SCN.fx=(hx+Kx)/2;SCN.fy=y1-150;st.ka=1;st.ms=1;sfx('exe_nec_king',{x:Kx});for(let i=0;i<7;i++)debris(Kx+(i-3)*56,y1,'#6a5a50',4)}],
+  [KR,KR+.5,u=>{st.mst=u}],
+  [KR,KR+1.05,u=>{st.kr=ease(u);if(u<.9)shake=Math.max(shake,2.5)}],
+  [KR+.6,KR+1.25,u=>{st.eye=u*u}],
+  [KR+.65,()=>sfx('exe_nec_skulls',{x:Kx})],
+  [KR+.55,KR+1.2,u=>{st.gh=eOut(u)}],
+  [KR+.55,()=>{for(const s of [-1,1])debris(hx+s*150,y1,'#6a5a50',7)}],
+  [KR+.95,()=>sfx('exe_nec_jaw',{x:Kx})],
+  [KR+.95,BD+.25,u=>{st.jaw=ease(u)}],
+  /* it bends over the hero, slowly; then nothing moves */
+  [BD,()=>{epSlow(.6,.34)}],
+  [BD,SI,u=>{st.bend=ease(u)}],
+  [SI-.4,()=>{st.ms=0}],
+  [SI,()=>{st.fT=T}],
+  /* its hands close: the soul is torn loose in a pillar of green flame */
+  [BL-.07,BL,u=>{st.gc=u*u}],
+  [BL,()=>{st.fT=null;st.gc=1;st.soul=1;st.sil=1;st.pa=1;st.shg=0;{const n=fx.length,b=bursts.length,r=rings.length;epImpact(hx,y1-30,col,1);fx.length=n;bursts.length=b;rings.length=r+2}   /* without its sparks and the ring round the hero (the two over the floor stay): they would lie over the hero's black shape all through the slow moment */
+   epSlow(.3,.7);epStorm('ember',30,[col,'#c8ffd8',deep],{vy:-46,l:2.2,s:3.6});SCN.z=1.06;SCN.fx=hx-d*40;SCN.fy=y1-140;
+   sfx('exe_nec_pillar',{x:hx});sfx('exe_nec_soul_rip',{x:hx});
+   /* the small hands are blown to pieces */
+   SH.forEach((h,i)=>{if(i%2===0)scPart(c,{k:'bone',x:hx+f*h[1],y:y1+h[2],vx:f*h[0]*5+(rnd()-.5)*90,vy:-170-rnd()*130,s:4,l:1.1})})}],
+  [BL,BL+.1,u=>{st.pw=eOut(u);st.ksh=eOut(u)}],
+  [BL+.015,BL+.13,u=>{st.go=eOut(u)}],
+  [BL,BL+.08,u=>{const e=eOut(u);scHero(hx,y1,xbKneel(1,f,{rot:-.36*e,piv:8,lean:lerp(.43,.43,e),limp:lerp(.6,.85,e),ang:lerp(1.25,1.1,e),shut:1}))}],
+  [BL+.08,SW,u=>{const e=ease(u);st.su=u;scHero(hx,y1,xbKneel(1,f,{rot:lerp(-.36,-.55,e),piv:8,lean:lerp(.43,-.2,e),limp:.85,ang:1.1,shut:1}))}],
+  [SW-.14,SW,u=>{st.pw=1-ease(u)*.8;st.sil=1-ease(u)}],
+  [SW,()=>{st.soul=0;st.sw=SCN.t;st.roar=1;st.pa=0;st.sil=0;const q=xbOrb(o);flash=Math.max(flash,.2);epDark(0,.5);ring(q.x,q.y,50,col);ring(q.x,q.y,30,'#ffffff');spark(q.x,q.y,col,18);sfx('exe_nec_swallow',{x:q.x});
+   SCN.z=1.25;SCN.fx=(CH.x+q.x)/2;SCN.fy=y1-70}],
+  /* the king and its hands sink back into mist */
+  [SW,SW+.5,u=>{const e=ease(u);st.ka=1-e;st.kr=1-.25*e;st.ga=1-ease(Math.min(1,u*1.6));st.gh=1-.5*e;st.eye=1-e;st.ksh=1-e;st.mst=1-e}],
+  [SW,SW+.15,()=>scHero(hx,y1,xbKneel(1,f,{rot:-.55,piv:8,lean:-.2,limp:.85,ang:1.1,shut:1,pal:pal()}))],
   /* the empty body pitches forward onto its face */
-  [2.45,2.7,u=>{const e=u*u;scHero(hx,y1,{f,rot:lerp(-.55,PI/2,e),piv:8,legs:lerps(KL,FL,clamp((e-.6)/.4,0,1)),lean:lerp(-.2,0,e),limp:1,ang:lerp(1.1,1.4,e),shut:1,pal:pal()})}],
-  [2.6,()=>{st.cr=SCN.t;for(const w of wl)debris(w.x,y1,'#e8f0e0',12);sfx('exe_nec_crumble',{x:hx})}],
-  [2.7,()=>{shake=Math.max(shake,6);o.s='idle';for(let i=0;i<5;i++)scPart(c,{k:'dust',x:hx+f*(10+rnd()*30),y:y1-6,vx:(rnd()-.5)*90,vy:-20,s:9,c:'#b8ae9c',l:.9});sfx('exe_body',{x:hx})}],
-  [2.7,2.95,()=>scHero(hx,y1,{f,rot:PI/2,piv:8,legs:FL,limp:1,ang:1.4,shut:1,pal:1})],
-  [2.9,()=>{st.roar=0}],
+  [SW+.15,SW+.4,u=>{const e=u*u;scHero(hx,y1,{f,rot:lerp(-.55,PI/2,e),piv:8,legs:lerps(KL,FL,clamp((e-.6)/.4,0,1)),lean:lerp(-.2,0,e),limp:1,ang:lerp(1.1,1.4,e),shut:1,pal:pal()})}],
+  [SW+.3,()=>{st.cr=SCN.t;sfx('exe_nec_crumble',{x:hx})}],
+  [SW+.4,()=>{shake=Math.max(shake,6);o.s='idle';for(let i=0;i<5;i++)scPart(c,{k:'dust',x:hx+f*(10+rnd()*30),y:y1-6,vx:(rnd()-.5)*90,vy:-20,s:9,c:'#b8ae9c',l:.9});sfx('exe_body',{x:hx})}],
+  [SW+.4,SW+.65,()=>scHero(hx,y1,{f,rot:PI/2,piv:8,legs:FL,limp:1,ang:1.4,shut:1,pal:1})],
+  [SW+.6,()=>{st.roar=0}],
   /* stillness; then the same body about its feet (no visible change), and the orb flares */
-  [2.95,()=>{o.s='wind'}],
-  [2.95,3.05,()=>risen(PI/2,{shut:1})],
+  [SW+.65,()=>{o.s='wind'}],
+  [SW+.65,SW+.75,()=>risen(PI/2,{shut:1})],
   ...RT.map((t,i)=>[t,()=>{const r=RR[i],h=along(r,20),n=along(r,42);shake=Math.max(shake,3);spark(h.x,h.y,col,6);spark(n.x,n.y,col,6);sfx('exe_nec_raise',{x:hx})}]),
-  [3.05,3.55,()=>{const t=SCN.t,j=t<RT[1]?0:t<RT[2]?1:2;risen(lerp(RR[j],RR[j+1],eOut((t-RT[j])/.08)),st.eg?{xbEg:col}:{shut:1})}],
-  [3.45,()=>{st.eg=1;SCN.z=1.3;SCN.fx=xL;SCN.fy=y1-50;sfx('exe_nec_eyes',{x:hx})}],
-  [3.55,()=>{o.s='idle';o.f=-d;SCN.z=1.15;SCN.fx=hx-d*60;SCN.fy=y1-60}],
-  [3.55,4.3,u=>{o.px=o.x;o.x=lerp(ox,bx,u)}],
-  [3.75,()=>sfx('exe_nec_shamble',{x:hx})],
+  [3.05+OF,3.55+OF,()=>{const t=SCN.t,j=t<RT[1]?0:t<RT[2]?1:2;risen(lerp(RR[j],RR[j+1],eOut((t-RT[j])/.08)),st.eg?{xbEg:col}:{shut:1})}],
+  [3.45+OF,()=>{st.eg=1;SCN.z=1.3;SCN.fx=xL;SCN.fy=y1-50;sfx('exe_nec_eyes',{x:hx})}],
+  [3.55+OF,()=>{o.s='idle';o.f=-d;SCN.z=1.15;SCN.fx=hx-d*60;SCN.fy=y1-60}],
+  [3.55+OF,END,u=>{o.px=o.x;o.x=lerp(ox,bx,u)}],
+  [3.75+OF,()=>sfx('exe_nec_shamble',{x:hx})],
   /* sways, then shambles after him: small dragging strides that settle into the pose it is left in */
-  [3.55,4.3,()=>{const t=SCN.t,am=clamp((4.3-t)/.2,0,1),sh=t>=3.75?1:0,ph=TAU*1.5*Math.max(0,t-3.75),k=Math.sin(ph)*am*sh;
-   scHero(xL+f*walk(t),y1-2*Math.abs(Math.sin(ph))*am*sh,{f,rot:.03*Math.sin(TAU*2*(t-3.55))*am,legs:k>=0?lerps(L0,SA,k):lerps(L0,SM,-k),lean:.45,limp:1,pal:1,ang:1.4,xbEg:col})}]];
- return{d:4.3,beats,ko,kx,
+  [3.55+OF,END,()=>{const t=SCN.t,am=clamp((END-t)/.2,0,1),sh=t>=3.75+OF?1:0,ph=TAU*1.5*Math.max(0,t-3.75-OF),k=Math.sin(ph)*am*sh;
+   scHero(xL+f*walk(t),y1-2*Math.abs(Math.sin(ph))*am*sh,{f,rot:.03*Math.sin(TAU*2*(t-3.55-OF))*am,legs:k>=0?lerps(L0,SA,k):lerps(L0,SM,-k),lean:.45,limp:1,pal:1,ang:1.4,xbEg:col})}]];
+ /* he himself, without the light of his call (for the black shape) */
+ const him=()=>xbBoss(o,{});
+ /* a small hand of bones out of the ground: i its number, fr: those before the hero or those behind */
+ const hands=fr=>{if(!st.shg)return;g.lineCap='round';g.lineJoin='round';SH.forEach((h,i)=>{const u=st.sh[i];if(!(u>0)||!!h[3]!==fr)return;const e=eOut(clamp(u,0,1)),gx=hx+f*h[0],hold=i<6,sw=hold?0:Math.sin(st.pt*3+i*1.7)*3*e,tx=lerp(gx,hx+f*h[1],e)+sw,ty=lerp(y1,y1+h[2],e),
+   ex=(gx+tx)/2+f*Math.sign(h[0])*3.5*e,ey=(y1+ty)/2-1,cl=hold?clamp((u-.75)/.25,0,1):.25+.2*Math.sin(st.pt*4+i),a=Math.atan2(ty-ey,tx-ex),m=h[0]>0?-f:f;
+   const path=()=>{g.beginPath();g.moveTo(gx,y1+1);g.lineTo(ex,ey);g.lineTo(tx,ty);for(let j=-1;j<=1;j++){const b=a+j*.55;let px=tx+Math.cos(b)*4,py=ty+Math.sin(b)*4;g.moveTo(tx,ty);g.lineTo(px,py);g.lineTo(px+Math.cos(b+m*1.5*cl)*3.4,py+Math.sin(b+m*1.5*cl)*3.4)}};
+   path();g.strokeStyle=OL;g.lineWidth=4.6;g.stroke();g.strokeStyle='#e8f0e0';g.lineWidth=2.5;g.stroke()})};
+ return{d:END,beats,ko,kx,
   go(){xbTake(o,bx,y1,-d);o.f=d},
   last(){o.inv=0;o.x=bx;o.px=bx;o.y=y1;o.f=-d;o.s='idle';o.af=0},
-  tick(dt){const t=SCN.t;scTick(c,dt);o.af=Math.max(0,o.af-dt);o.y=y1;if(t<3.55)o.px=o.x;
-   if(st.wall&&st.cr<0)for(const w of wl)w.l=w.m-(t-st.wall);
-   if(st.cr>=0)for(const w of wl){w.l=Math.max(0,.15-(t-st.cr));w.m=w.l+1}
-   /* green motes trail the skulls */
-   if(t-st.mt>.03){st.mt=t;for(let i=0;i<3;i++){const p=skull(i);if(p)scPart(c,{k:'mote',x:p.x,y:p.y,vx:(rnd()-.5)*20,vy:-10,s:2.6,c:col,l:.35})}}
+  tick(dt){const t=SCN.t;scTick(c,dt);o.af=Math.max(0,o.af-dt);o.y=y1;if(t<3.55+OF)o.px=o.x;
+   if(st.fT===null)st.pt+=dt;
+   /* green motes rise out of the ground while the king comes */
+   if(st.ms&&t-st.mt>.035){st.mt=t;scPart(c,{k:'mote',x:Kx+(rnd()-.5)*520,y:y1-2,vx:(rnd()-.5)*14,vy:-50-rnd()*60,s:2.6+rnd()*1.4,c:col,l:.38})}
    /* the tendril from the chest to the soul, re-drawn every 0.06 s, with motes flowing along it */
    if(st.soul&&t-st.tp>.06){st.tp=t;const p=soulP(st.su);let x0=CH.x,y0=CH.y;
     for(let i=1;i<=3;i++){const x1=i<3?lerp(CH.x,p.x,i/3)+(rnd()-.5)*14:p.x,y1b=i<3?lerp(CH.y,p.y,i/3)+(rnd()-.5)*14:p.y;streak(x0,y0,x1,y1b,col,3,.12);x0=x1;y0=y1b}
     scPart(c,{k:'mote',x:CH.x,y:CH.y,vx:(p.x-CH.x)*2.5,vy:(p.y-CH.y)*2.5,s:3,c:col,l:.35})}},
-  bk(){
-   if(SCN.t>=.35){g.save();g.translate(0,dy);for(const w of wl)if(st.cr<0||w.l>0)MSK.bwall.dr(w,col);g.restore()}
-   xbBoss(o,{pil:st.pil?col:0,roar:st.roar})},
+  bk(){const t=SCN.t,T0=T,op=g.globalCompositeOperation;if(st.fT!==null)T=st.fT;   /* in the silence the light of his call stands still too */
+   try{
+    g.save();g.beginPath();g.rect(hx-1500,y1-1200,3000,1200);g.clip();
+    /* the light of the flame over the whole picture */
+    if(st.pa>0&&st.pw>0){g.globalAlpha=st.pw;g.fillStyle=radg(hx,y1-150,0,640,'rgba(200,255,216,.8)','rgba(109,255,154,.5)','rgba(28,138,74,.3)','rgba(28,138,74,0)');g.fillRect(hx-1500,y1-1200,3000,1200);g.globalAlpha=1}
+    /* the mist it is made of, along the ground */
+    if(st.mst>0)for(let i=0;i<9;i++){const x=Kx+(i-4)*92+Math.sin(st.pt*.7+i*1.9)*26,r=120+50*hsh(i,3);halo(x,y1-18-30*hsh(i,5),r,i%2?deep:col,(.2+.12*hsh(i,7))*st.mst)}
+    /* the king */
+    if(st.ka>0){g.save();g.translate(Kx,y1);g.rotate(d*.12*st.bend);g.translate(d*24*st.bend,8*st.bend);epMoKing(0,lerp(196,-186,st.kr),1,{jaw:st.jaw,eye:st.eye,sh:.84*st.ksh,a:st.ka*.94});g.restore()}
+    if(st.pa>0)epMoPillar(hx,y1+4,150*st.pw,470,st.pt,1,13);
+    /* its two hands, left and right of the hero */
+    if(st.gh>0&&st.ga>0)for(const s of [-1,1]){const b=st.bend,gc=st.gc,w=st.go;   /* open, closing on the hero, thrown open again by the flame */
+     epMoHand(hx+s*lerp(lerp(lerp(152,128,b),66,gc),168,w),lerp(y1+215,lerp(lerp(lerp(y1-4,y1-20,b),y1-2,gc),y1-34,w),st.gh),.86,-s*lerp(lerp(lerp(-.1,.1,b),.32,gc),-.3,w),-s,lerp(lerp(.1+.2*b,1,gc),.12,w),260,.92*st.ksh,st.ga)}
+    g.restore();
+    if(st.pa>0&&st.pw>0){g.globalCompositeOperation='lighter';g.globalAlpha=st.pw;g.fillStyle=lg(0,y1,0,y1+70,hexA('#c8ffd8',.5),hexA(col,.16),hexA(col,0));g.fillRect(hx-1500,y1,3000,70);g.globalAlpha=1;g.globalCompositeOperation=op}
+    hands(false);
+    xbBoss(o,{pil:st.pil?col:0,roar:st.roar});
+    if(st.sil>0)epSil(o.x-100,o.y-140,200,160,him,ink,st.sil)}
+   finally{T=T0}},
   fr(){
-   const t=SCN.t;for(let i=0;i<3;i++){const p=skull(i);if(p)MSK.skull.dr(p,col)}
+   const t=SCN.t;if(st.sil>0)epSilP(ink,st.sil);
+   hands(true);
    if(st.soul){const p=soulP(st.su),k=p.k,sx=p.sx*k,sy=p.sy*k;
-    xbSoul(p.x,p.y,{f,air:1,limp:1,legs:[.15,.35,-.1,.5],lean:-.1,back:[-13,-30],nw:1,nb:1,shut:1,rot:.5*p.e,sx,sy,x:p.x-P.x,y:p.y+30*sy-P.y},.6*clamp((1-st.su)/.12,0,1),col)}
+    const pz={f,air:1,limp:1,legs:[.15,.35,-.1,.5],lean:-.1,back:[-13,-30],nw:1,nb:1,shut:1,rot:.5*p.e,sx,sy,x:p.x-P.x,y:p.y+30*sy-P.y},a=clamp((1-st.su)/.12,0,1),ins=st.pa*st.pw*clamp(1-Math.abs(p.x-hx)/70,0,1);
+    /* inside the white of the flame it is a dark green shape; outside, the green light of old */
+    if(ins>0)epSil(p.x-90,p.y-90,180,180,()=>{const k=PZ;PZ=pz;try{drawP()}finally{PZ=k}},'#0b6a3a',.85*a*ins);
+    xbSoul(p.x,p.y,pz,.75*a*(1-.6*ins),col)}
    if(st.sw>=0&&t-st.sw<.4){const q=xbOrb(o);halo(q.x,q.y,40,col,1-(t-st.sw)/.4)}
    scParts(c)}}};
 /* the sounds of both executions (recipe format: see the SFX table) */
@@ -9184,169 +9621,285 @@ drawP=function(){
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';x.globalAlpha=clamp(tn[1],0,1);x.fillStyle=tn[0];x.fillRect(x0,y0,x1-x0,y1-y0);x.globalCompositeOperation='source-over';x.globalAlpha=1;
  g.save();g.setTransform(1,0,0,1,0,0);g.drawImage(xcTc,x0,y0,x1-x0,y1-y0,x0,y0,x1-x0,y1-y0);g.restore()};
 
-/* ===== EXE.duelist, "Already Cut": Sable salutes, feints and laughs, vanishes; four unseen cuts and a fifth line across the screen pass through the
-   frozen hero; he reappears beyond them with his back turned. In the silence five red lines glow on the body; he flicks his blade without turning,
-   the cuts open, the hero folds forward onto the knees and the forehead, a knife thrown over his shoulder sticks beside the head and he is gone.
-   3.9 s plus hit-stops of 0.06 and 0.10 ===== */
+/* ===== EXE.duelist, "Already Cut". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the
+   scene of before (the salute, the unseen cuts, the knife), told like the hero's own finishing moves (ep). The world goes dark. Sable salutes, feints, laughs
+   quietly and is gone. A giant white moon rises behind the hero, who stands alone: a step and a glint of steel on one side, then behind them, then above,
+   and the hero turns to each while a shadow in a wide hat crosses the moon. Then even the glints stop. Silence. One flash: the moon is the whole picture,
+   the two are black shapes passing each other before it, and five crimson lines cross the entire picture one after another; he stands beyond them, his
+   back turned. He slides his blade home, and on the click the lines flare, the picture itself slips along one of them, and the hero folds forward onto the
+   knees and the forehead; a knife thrown over his shoulder sticks beside the head and he is gone, as ever. 5.15 s, and a little more by the slow moments ===== */
+/* Sable's moon: a white disc at x,y, never drawn below the floor fl */
+function epSaMoon(x,y,R,a,fl){if(!(a>0))return;const al=g.globalAlpha;g.save();g.beginPath();g.rect(x-R*4,fl-R*6,R*8,R*6);g.clip();epDisc(x,y,R,a,'#ffffff','#e4ecff','#9db2ff');
+ g.globalAlpha=al*Math.min(1,a)*.12;g.fillStyle='#7f93cc';for(const [dx,dy,r] of [[-.44,-.26,.2],[.26,-.52,.13],[.5,.1,.22],[-.1,.36,.16],[-.66,.24,.09],[.1,-.12,.07],[-.2,-.68,.1]]){circ(x+dx*R,y+dy*R,r*R);g.fill()}g.restore();g.globalAlpha=al}
+/* one of his five lines, through the point l (x,y, angle a) from one edge of the picture to the other: drawn as far as u (0..1) in the direction s, w wide
+   at its middle; crimson that also shows on white (the kit's lines are light added to the picture, and vanish on a white one) */
+function epSaLine(l,u,a,w,s,hot){if(!(a>0)||!(u>0))return;const F=500,ca=Math.cos(l.a)*s,sa=Math.sin(l.a)*s,x0=l.x-ca*F,y0=l.y-sa*F,x1=x0+ca*2*F*u,y1=y0+sa*2*F*u,mx=(x0+x1)/2,my=(y0+y1)/2,al=g.globalAlpha;
+ for(const [k,c,b] of [[5,'#ff2d55',.16],[2.1,'#9c0828',.6],[1.15,'#ff2d55',1],[.36,hot?'#ffffff':'#ffc6d0',.95]]){g.globalAlpha=al*Math.min(1,a*b);g.fillStyle=c;const nx=-sa*w*k,ny=ca*w*k;
+  g.beginPath();g.moveTo(x0,y0);g.quadraticCurveTo(mx+nx,my+ny,x1,y1);g.quadraticCurveTo(mx-nx,my-ny,x0,y0);g.fill()}
+ g.globalAlpha=al}
 EXE.duelist=c=>{
  const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=reFloor(o),ox0=o.x,oy0=o.y,air=hy<y1-2;
  let d=ox0<=hx?1:-1;if(hx-d*90<40||hx-d*90>WW-40)d=-d;   /* d: from Sable towards the hero; no room on his side and he works from the other side */
  const hf=-d,sx=clamp(hx-d*90,40,WW-40),dist=Math.abs(ox0-hx),mv=sgn(hx-ox0)!==d||dist>140?'dash':dist<60?'hop':'step';
- let rx=hx+d*80;if(rx<40||rx>WW-40)rx=hx-d*80;rx=clamp(rx,40,WW-40);   /* where he reappears, beyond the hero (or back on his own side by a wall) */
+ let rx=hx+d*80;if(rx<40||rx>WW-40)rx=hx-d*80;rx=clamp(rx,40,WW-40);   /* where he stands in the end, beyond the hero (or back on his own side by a wall) */
  const rf=rx>=hx?1:-1,fy=x=>scFloor(x,y1-1),sy=fy(sx),ry=fy(rx);
  const kk=reOn(clamp(hx+hf*68,24,WW-24),y1,hx),pl=reOn(hx+hf*50,y1,hx),ka=Math.atan2(-Math.sin(.87),sgn(rx-kk)*Math.cos(.87));   /* the knife beside the head; the pool under it */
- /* the five cuts: a point on the hero (height above the feet) and the line's angle; the fifth is the line across the screen */
+ /* the five cuts: a point on the hero (height above the feet) and the line's angle; each crosses the whole picture */
  const CUTS=[[-35,40,2],[40,28,-2],[-70,35,1],[15,20,-1],[0,33,0]].map(([a,h,dx])=>({x:hx+dx*hf,y:y1-h,a:a*PI/180*hf}));
- const st={vis:1,dn:undefined,dash:-1,sl:0,pool:0,kn:-1,gl:-1,sal:-1,ech:[]};let prv=ox0;
+ const red='#ff2d55',ink='#05051a';
+ /* he is gone; the three glints; the silence; the flash; the blade goes home; the click */
+ const VA=.98,GT=[1.3,1.62,1.98],SI=2.3,FL=2.75,LN=.05,SH=3.3,CL=3.64;
+ const mx=clamp(hx,150,WW-150),GP=[[hf*150,-58],[-hf*165,-88],[hf*76,-178]].map(([dx,dy])=>({x:clamp(hx+dx,24,WW-24),y:y1+dy}));
+ /* where he stands after cut i: on one side of the hero and the other, so that the fifth carries him to rx */
+ /* on a ledge his place beyond the hero (rx) can lie past its edge, on the floor below (ry): there he would be lost in the black ground of the flash, so he
+    stands on the hero's floor until he is gone (fx5,fy5) */
+ const low=ry>y1+1,q5=low?reOn(rx,y1,hx):rx,ok5=low&&Math.abs(q5-hx)>=40,fx5=ok5?q5:rx,fy5=ok5?y1:ry;
+ const par=(rx-hx)*d>0,at=i=>i>=4?fx5:reOn(clamp(hx+((i%2===0)===par?d:-d)*58,30,WW-30),y1,hx);
+ const st={vis:1,dn:undefined,dash:-1,sl:0,pool:0,kn:-1,gl:-1,sal:-1,ech:[],rise:0,moon:0,big:0,sil:0,ln:[],la:0,flr:0,shd:-1,gls:[],sh:0,ck:-1};let prv=ox0;
  const hero=(y,p)=>scHero(hx,y,Object.assign({f:hf},p));
  const put=(x,y)=>{o.x=x;o.y=y;o.px=x;prv=x};
  const FOLD={legs:xcKN.legs,lean:1.25,ang:1.35,limp:1,rot:.55,piv:8,shut:1};   /* knees down, hips up, forehead on the floor */
+ const GD={legs:xcSAG.legs,lean:.06,ang:.5,limp:.1},ST={legs:xcSAG.legs,lean:-.03,ang:.35,limp:.1};   /* on guard, looking for him; and standing still */
  const kd=()=>{g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(pl,y1+1,14,3,0,0,TAU);g.fill();xcKnife(kk,y1+2,ka,1.5)};
  const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcKd:kd,reFl:y1},FOLD);
  const beats=[
-  [0,()=>{SCN.z=1.15;SCN.fx=(hx+sx)/2;SCN.fy=y1-45;o.s=mv==='dash'?'run':'idle';o.f=mv==='dash'?sgn(sx-ox0):d;if(mv==='dash')sfx('exe_due_dash',{x:sx})}],
+  [0,()=>{c.y=y1;epOpen('Already Cut',red,'4,4,16');SCN.z=1.4;SCN.fx=(hx+sx)/2;SCN.fy=y1-45;o.s=mv==='dash'?'run':'idle';o.f=mv==='dash'?sgn(sx-ox0):d;if(mv==='dash')sfx('exe_due_dash',{x:sx})}],
   [0,.25,u=>{const e=ease(u);hero(air?lerp(hy,y1,u*u):y1,{legs:xcLg([0,0,0,0],xcSAG.legs,e),lean:xcSAG.lean*e,ang:lerp(-.3,xcSAG.ang,e),limp:air?.6:.2*e,air:air&&u<1?1:0});
    o.x=lerp(ox0,sx,mv==='step'?ease(u):eOut(u));o.y=lerp(oy0,sy,u)-(mv==='hop'?16*Math.sin(PI*u):0);if(mv==='dash'){st.dash=u;if(u>.8)o.f=d}}],
   [.25,()=>{st.dash=-1;put(sx,sy);o.f=d;o.s='wind';o.tel='w';st.dn=1;st.sal=SCN.t;sfx('exe_due_salute',{x:o.x})}],
-  [.25,.55,u=>hero(y1,Object.assign({},xcSAG,{lean:xcSAG.lean+.04*Math.sin(SCN.t*TAU*1.5)}))],
-  /* the feint: a jerk forward with a downward cut that stops short of the face, a hop back, a laugh; the hero flinches behind a raised hand */
-  [.55,()=>{o.s='idle';o.af=.12;st.dn=1;st.sal=-1;sfx('exe_due_feint',{x:o.x})}],
-  [.55,.62,u=>{o.x=sx+d*18*eOut(u)}],
-  [.62,.82,u=>{o.x=lerp(sx+d*18,sx-d*22,eOut(u));o.y=sy-10*Math.sin(PI*u)}],
-  [.55,.85,u=>hero(y1,{legs:xcSAG.legs,lean:lerp(xcSAG.lean,-.25,eOut(Math.min(1,u*4))),ang:lerp(xcSAG.ang,-.8,eOut(Math.min(1,u*4))),back:[6,-46],limp:.1})],
-  [.85,()=>sfx('exe_due_laugh',{x:o.x})],
-  [.85,1.05,u=>{const e=ease(u);hero(y1,{legs:xcSAG.legs,lean:lerp(-.25,xcSAG.lean,e),ang:lerp(-.8,xcSAG.ang,e)+Math.sin(T*42)*.07*(1-e),back:u<.7?[lerp(6,-1,u/.7),lerp(-46,-30,u/.7)]:undefined,limp:lerp(.1,.2,e)})}],
-  /* he vanishes; the hero stands frozen through the cuts */
-  [1.05,()=>{st.vis=0;const y=o.y-36*ps;spark(o.x,y,'#ffffff',14);blasts.push({x:o.x,y,r:30,c:'#ffffff',l:.55,m:.55,dl:0});SCN.z=1.3;SCN.fx=hx;SCN.fy=y1-32;sfx('exe_due_vanish',{x:o.x})}],
-  [1.05,2.45,u=>hero(y1,xcSAG)],
-  [1.52,()=>{const l=CUTS[4];streak(hx-340,l.y,hx+340,l.y,'#ffffff',2.5,.35);hst=Math.max(hst,.06);sfx('exe_due_line',{x:hx})}],
-  [1.65,()=>{st.vis=1;put(rx,ry);o.f=rf;o.s='rec';o.af=0;st.dn=undefined;ring(rx,ry-2,34,'#ffffff');spark(rx,ry-4,'#ffffff',8);SCN.fx=(hx+rx)/2;SCN.fy=y1-38;sfx('exe_due_appear',{x:rx})}],
-  /* the silence: the five lines glow on the body */
-  [1.7,2.3,u=>{st.sl=ease(u)}],
-  [2.0,()=>sfx('exe_due_heartbeat',{x:hx})],
-  [2.3,()=>{o.af=.12;st.dn=0;const tx=rx+rf*58*ps,ty=ry-30*ps;xcBlood(c,tx,ty,8,rf*80);sfx('exe_due_flick',{x:rx})}],
-  /* the peak: the cuts open */
-  [2.35,()=>{shake=Math.max(shake,10);hst=Math.max(hst,.1);flash=Math.max(flash,.15);hurtV=.5;sfx('exe_due_bloom',{x:hx});
-   for(const l of CUTS){const nx=-Math.sin(l.a),ny=Math.cos(l.a);for(let k=0;k<3;k++){const s=k===1?-1:1,v=70+rnd()*90;scPart(c,{k:'drop',x:l.x,y:l.y,vx:nx*s*v+(rnd()-.5)*30,vy:ny*s*v-70-rnd()*60,s:3+rnd()*2.2,c:rnd()<.3?'#ff2846':'#c4142e',l:1.4})}}
+  [.25,.5,u=>hero(y1,Object.assign({},xcSAG,{lean:xcSAG.lean+.04*Math.sin(SCN.t*TAU*1.5)}))],
+  /* the feint: a jerk forward with a downward cut that stops short of the face, a hop back, a quiet laugh; the hero flinches behind a raised hand */
+  [.5,()=>{o.s='idle';o.af=.12;st.dn=1;st.sal=-1;sfx('exe_due_feint',{x:o.x})}],
+  [.5,.57,u=>{o.x=sx+d*18*eOut(u)}],
+  [.57,.77,u=>{o.x=lerp(sx+d*18,sx-d*22,eOut(u));o.y=sy-10*Math.sin(PI*u)}],
+  [.5,.8,u=>hero(y1,{legs:xcSAG.legs,lean:lerp(xcSAG.lean,-.25,eOut(Math.min(1,u*4))),ang:lerp(xcSAG.ang,-.8,eOut(Math.min(1,u*4))),back:[6,-46],limp:.1})],
+  [.8,()=>sfx('exe_due_laugh',{x:o.x})],
+  [.8,VA,u=>{const e=ease(u);hero(y1,{legs:xcSAG.legs,lean:lerp(-.25,xcSAG.lean,e),ang:lerp(-.8,xcSAG.ang,e)+Math.sin(T*42)*.07*(1-e),back:u<.7?[lerp(6,-1,u/.7),lerp(-46,-30,u/.7)]:undefined,limp:lerp(.1,.2,e)})}],
+  /* he is gone, and a giant moon rises behind the hero, who stands alone */
+  [VA,()=>{st.vis=0;const y=o.y-36*ps;spark(o.x,y,'#ffffff',14);blasts.push({x:o.x,y,r:30,c:'#ffffff',l:.55,m:.55,dl:0});SCN.z=1.22;SCN.fx=mx;SCN.fy=y1-104;sfx('exe_due_vanish',{x:o.x});sfx('exe_sa_moon',{x:hx})}],
+  [VA,VA+.6,u=>{st.rise=ease(u);st.moon=Math.min(1,u*3)}],
+  [VA,GT[0],u=>{const e=ease(u);hero(y1,{legs:xcSAG.legs,lean:lerp(xcSAG.lean,GD.lean,e),ang:lerp(xcSAG.ang,GD.ang,e),limp:lerp(.2,GD.limp,e)})}],
+  /* a glint before them, one behind them, one above: the hero turns to each, and his shadow crosses the moon behind their back */
+  [GT[0],GT[1],u=>hero(y1,Object.assign({},GD,{lean:GD.lean+.12*eOut(Math.min(1,u*5))}))],
+  [GT[1],GT[2],u=>{const e=eOut(Math.min(1,u*4));hero(y1,Object.assign({},GD,{f:-hf,lean:lerp(.32,.02,e),ang:lerp(-.5,.3,e)}))}],
+  [GT[1]+.06,GT[2]+.12,u=>{st.shd=u;o.s='run';o.f=hf;o.x=clamp(lerp(hx-hf*70,hx+hf*70,u),30,WW-30)}],
+  [GT[2]+.12,()=>{st.shd=-1;o.s='idle'}],
+  [GT[2],SI,u=>{const e=eOut(Math.min(1,u*4));hero(y1,Object.assign({},GD,{lean:lerp(.3,-.16,e),ang:lerp(-.4,.15,e)}))}],
+  /* the silence: nothing moves */
+  [SI,()=>{SCN.z=1.75;SCN.fx=hx;SCN.fy=y1-36;sfx('exe_due_heartbeat',{x:hx})}],
+  [SI,SI+.14,u=>{const e=ease(u);hero(y1,{legs:xcSAG.legs,lean:lerp(-.16,ST.lean,e),ang:lerp(.15,ST.ang,e),limp:.1})}],
+  [SI+.14,CL+.1,u=>hero(y1,ST)],
+  /* the flash: the moon is the whole picture, the two black before it */
+  [FL,()=>{{const n=[rings.length,cracks.length,bursts.length];epImpact(hx,y1-124,'#eef4ff',1);rings.length=n[0];cracks.length=n[1];bursts.length=n[2]}   /* a blade's blow, not a hammer's: out of the moon, without the rings on the floor and the crack in it */
+   epSlow(.25,1.15);SCN.z=1.12;SCN.fx=hx;SCN.fy=y1-120;st.sil=1;st.vis=1;st.la=1;put(at(-1),y1);o.f=sgn(hx-o.x)||d;o.s='idle';st.dn=1;sfx('exe_sa_flash',{x:hx})}],
+  [FL,FL+.035,u=>{st.big=eOut(u)}],
+  [FL+.31,()=>{o.s='rec';o.af=0;st.dn=undefined;sfx('exe_due_appear',{x:fx5})}],
+  /* the lines across the picture sink into the five on the body, which glow */
+  [FL+.31,SH,u=>{st.la=1-ease(u);st.sl=ease(u)}],
+  [SH,()=>{sfx('exe_sa_sheath',{x:fx5});SCN.z=1.3;SCN.fx=(hx+fx5)/2;SCN.fy=y1-64}],
+  [SH,CL-.03,u=>{st.sh=ease(u)}],
+  /* the click: the lines flare, the picture slips along one of them, the cuts open */
+  [CL,()=>{st.sh=1;st.ck=SCN.t;st.flr=1;epCut(hx,y1-33,CUTS[1].a,24,.5,red);epSlow(.4,.45);SCN.z=1.7;SCN.fx=hx;SCN.fy=y1-36;shake=Math.max(shake,10);flash=Math.max(flash,.15);hurtV=.5;sfx('exe_due_flick',{x:rx});sfx('exe_due_bloom',{x:hx});
+   epStorm('spark',22,[red,'#ffffff','#ff8aa0'],{x:hx,y:y1-33,l:.8,s:3});
+   for(const l of CUTS){const nx=-Math.sin(l.a),ny=Math.cos(l.a),v=70+rnd()*90;scPart(c,{k:'drop',x:l.x,y:l.y,vx:nx*v+(rnd()-.5)*30,vy:ny*v-70-rnd()*60,s:3+rnd()*2.2,c:rnd()<.3?'#ff2846':'#c4142e',l:1.4})}
    if(xcRed())spark(hx,y1-32,'#ffffff',4)}],
-  [2.4,()=>{st.sl=0;for(const l of CUTS){const ca=Math.cos(l.a)*17,sa=Math.sin(l.a)*17;streak(l.x-ca,l.y-sa,l.x+ca,l.y+sa,'#ff3050',5,.3)}}],
+  [CL,CL+.3,u=>{st.flr=1-u}],
+  [CL+.05,()=>{st.sl=0;st.la=0;epDark(0,.5);epRays(0,0,0,red,0);for(const l of CUTS){const ca=Math.cos(l.a)*17,sa=Math.sin(l.a)*17;streak(l.x-ca,l.y-sa,l.x+ca,l.y+sa,'#ff3050',5,.3)}}],
+  [CL+.05,CL+.5,u=>{st.moon=1-ease(u);st.sil=1-clamp(u*2.2,0,1)}],
   /* the knees go, then the body folds forward until the forehead meets the floor */
-  [2.45,2.7,u=>{const e=u*u;hero(y1,{legs:xcLg(xcSAG.legs,xcKN.legs,e),lean:lerp(xcSAG.lean,.45,e),ang:lerp(xcSAG.ang,1.35,e),limp:lerp(.2,1,u)})}],
-  [2.7,3.05,u=>{const e=u*u;hero(y1,Object.assign({},FOLD,{rot:FOLD.rot*e,lean:lerp(.45,FOLD.lean,e),shut:u>.4?1:0}))}],
-  [3.05,()=>{shake=Math.max(shake,6);for(let i=0;i<4;i++)scPart(c,{k:'dust',x:pl+(rnd()-.5)*30,y:y1-5,vx:(rnd()-.5)*90,vy:-18,s:9,c:'#b8ae9c',l:.9});st.kn=0;sfx('exe_body',{x:hx});sfx('exe_due_card',{x:rx})}],
-  [3.05,3.9,u=>{hero(y1,FOLD);st.pool=eOut(Math.min(1,u*1.4))}],
-  [3.05,3.3,u=>{st.kn=u}],
-  [3.3,()=>{st.kn=1;st.gl=SCN.t;spark(kk,y1-6,'#ffffff',3)}],
-  [3.4,()=>{st.vis=0;spark(o.x,o.y-36*ps,'#ffffff',14);SCN.z=1.15;sfx('exe_due_vanish',{x:o.x})}]];
- /* the four unseen cuts, 0.07 s apart: a white streak through the hero and an afterimage of Sable just past them, facing along it */
- CUTS.slice(0,4).forEach((l,i)=>beats.push([1.2+i*.07,()=>{const s=i%2?-1:1,ca=Math.cos(l.a)*40*s,sa=Math.sin(l.a)*40*s;
-  streak(l.x-ca,l.y-sa,l.x+ca,l.y+sa,'#ffffff',5,.22);impact(l.x,l.y,'#ffffff',0,l.a);spark(l.x,l.y,'#ffffff',4);st.ech.push({x:hx+sgn(ca)*46,f:sgn(ca),l:.12,m:.12});if(!i)sfx('exe_due_cuts',{x:hx})}]));
+  [CL+.1,CL+.35,u=>{const e=u*u;hero(y1,{legs:xcLg(ST.legs,xcKN.legs,e),lean:lerp(ST.lean,.45,e),ang:lerp(ST.ang,1.35,e),limp:lerp(.1,1,u)})}],
+  [CL+.35,CL+.7,u=>{const e=u*u;hero(y1,Object.assign({},FOLD,{rot:FOLD.rot*e,lean:lerp(.45,FOLD.lean,e),shut:u>.4?1:0}))}],
+  [CL+.7,()=>{shake=Math.max(shake,6);SCN.z=1.3;SCN.fx=(hx+fx5)/2;SCN.fy=y1-45;for(let i=0;i<4;i++)scPart(c,{k:'dust',x:pl+(rnd()-.5)*30,y:y1-5,vx:(rnd()-.5)*90,vy:-18,s:9,c:'#b8ae9c',l:.9});st.kn=0;sfx('exe_body',{x:hx});sfx('exe_due_card',{x:rx})}],
+  [CL+.7,CL+1.5,u=>{hero(y1,FOLD);st.pool=eOut(Math.min(1,u*1.4))}],
+  [CL+.7,CL+.95,u=>{st.kn=u}],
+  [CL+.95,()=>{st.kn=1;st.gl=SCN.t;spark(kk,y1-6,'#ffffff',3)}],
+  [CL+1.05,()=>{st.vis=0;spark(o.x,o.y-36*ps,'#ffffff',14);SCN.z=1.15;sfx('exe_due_vanish',{x:o.x})}]];
+ GT.forEach((t,i)=>beats.push([t,()=>{const q=GP[i];st.gls.push({x:q.x,y:q.y,t:SCN.t,i});sfx('exe_sa_glint',{x:q.x,p:1+.1*i})}]));
+ /* the five cuts, one after another in the slow light: he passes the hero each time, and a line crosses the picture where he went */
+ CUTS.forEach((l,i)=>beats.push([FL+.035+i*LN,()=>{const x0=o.x,x1=at(i),s=sgn(x1-x0)||d;st.ech.push({x:x0,y:o.y,f:o.f,l:.09,m:.09});put(x1,i>=4?fy5:y1);o.f=i>=4?rf:s;o.af=.12;st.dn=i%2?0:1;st.ln[i]={t:SCN.t,s};
+  shake=Math.max(shake,4);sfx(i<4?'exe_sa_cut':'exe_due_line',{x:hx,p:1+i*.07})}]));
  beats.sort((a,b)=>a[0]-b[0]);
- return{d:3.9,beats,ko,kx:hx,
+ /* his picture alone, without the arc of his swing (black before the moon it is a blot) */
+ const spr=()=>{const sp=eSprite(o),sc=o.sc||1;g.save();g.translate(o.x,o.y);g.scale(o.f*sc,sc);if(o.af>0)g.translate(7*clamp(o.af/.15,0,1),0);g.drawImage(sp.c,-EX,-EY,sp.c.width/sp.q,sp.c.height/sp.q);g.restore()};
+ /* Sable as he stands: his blade slides home (st.sh: hidden from its tip to the hilt) */
+ const sable=()=>{if(!st.vis)return;g.save();if(st.sh>0){const x0=lerp(64,14,st.sh)*ps;g.beginPath();g.rect(o.x-400,o.y-400,800,800);g.rect(o.f>0?o.x+x0:o.x-90*ps,o.y-44*ps,90*ps-x0,34*ps);g.clip('evenodd')}if(st.sil>=1&&!(st.sh>0))spr();else xcBoss(o,st.dn);g.restore()};
+ const ech=()=>{const sp=o.sv,sc=o.sc||1,ga=g.globalAlpha;if(sp)for(const e of st.ech){g.save();g.globalAlpha=ga*.5*e.l/e.m;g.translate(e.x,e.y);g.scale(e.f*sc,sc);g.drawImage(sp.c,-EX,-EY,sp.c.width/sp.q,sp.c.height/sp.q);g.restore()}};
+ const him=()=>{ech();sable()};
+ return{d:CL+1.5,beats,ko,kx:hx,
   go(){o.inv=1;o.hf=0;o.roll=0;o.af=0;o.run=null;o.duck=0;o.s='idle';o.f=d;o.px=o.x},
   last(){o.inv=1;put(rx,ry);o.f=rf;o.s='rec';o.af=0},
   tick(dt){scTick(c,dt);o.af=Math.max(0,o.af-dt);o.px=prv;prv=o.x;for(const e of st.ech)e.l-=dt;st.ech=st.ech.filter(e=>e.l>0)},
-  bk(){
+  bk(){const v=epView(),b=st.big;
+   if(st.moon>0){const x=lerp(mx,v.x+v.w/2,b),y=lerp(y1-lerp(26,112,st.rise),y1-124,b),R=lerp(128,322,b);epSaMoon(x,y,R,st.moon,y1);
+    /* his shadow, as tall as the moon, crossing it */
+    if(st.shd>=0){const sp=eSprite(o),sc=(o.sc||1)*3.5,u=st.shd,sx2=lerp(x-hf*210,x+hf*210,u),a=Math.min(1,Math.sin(PI*u)*3)*.82;g.save();g.beginPath();g.arc(x,y,R-1,0,TAU);g.clip();g.beginPath();g.rect(x-R,y-R,R*2,y1-(y-R));g.clip();
+     epSil(sx2-190,y1-300,380,340,()=>{g.save();g.translate(sx2,y1+34);g.scale(hf*sc,sc);g.drawImage(sp.c,-EX,-EY,sp.c.width/sp.q,sp.c.height/sp.q);g.restore()},ink,a);g.restore()}
+    /* in the flash the ground is black as they are */
+    if(b>0){g.globalAlpha=b*st.moon;g.fillStyle=ink;g.fillRect(v.x-80,y1,v.w+160,v.h+160);g.globalAlpha=1}
+    else{g.globalCompositeOperation='lighter';g.globalAlpha=.22*st.moon*st.rise;g.fillStyle='#b9c8ff';g.beginPath();g.ellipse(mx,y1+2,200,10,0,0,TAU);g.fill();g.globalAlpha=1;g.globalCompositeOperation='source-over'}}
    if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(pl,y1+1,3+11*st.pool,1+2*st.pool,0,0,TAU);g.fill()}
    if(st.kn>=1)xcKnife(kk,y1+2,ka,1.5);
    if(st.dash>=0&&st.dash<1)for(const [k,a] of [[.18,.3],[.36,.14]])xcEcho(o,lerp(ox0,sx,eOut(Math.max(0,st.dash-k))),o.f,a);
-   for(const e of st.ech)xcEcho(o,e.x,e.f,.3*e.l/e.m);
-   if(st.vis)xcBoss(o,st.dn)},
-  fr(){
-   const wh=SCN.t>=2.35&&SCN.t<2.4;
-   if(st.sl>0||wh)for(const l of CUTS){const pu=.72+.28*Math.sin(T*9+l.y);scSlit(l,13,wh?1:st.sl*pu,wh?'#ffffff':'#ff3050',2);halo(l.x,l.y,wh?5:8,wh?'#ffffff':'#ff3050',(wh?.6:st.sl)*pu)}
+   if(st.sil<1)him();
+   if(st.sil>0){epSil(hx-215,y1-140,430,fy5-y1+165,him,ink,st.sil)}},
+  fr(){const t=SCN.t,hot=st.flr>.55;
+   if(st.sil>0)epSilP(ink,st.sil);
+   {const a=Math.max(st.la,st.flr);if(a>0)st.ln.forEach((q,i)=>{if(q)epSaLine(CUTS[i],clamp((t-q.t)/.04,0,1),a,2.3+1.3*st.flr,q.s,hot)})}
+   if(st.sl>0||hot)for(const l of CUTS){const pu=.72+.28*Math.sin(T*9+l.y);scSlit(l,13,hot?1:st.sl*pu,hot?'#ffffff':'#ff3050',2);halo(l.x,l.y,hot?5:8,hot?'#ffffff':'#ff3050',(hot?.6:st.sl)*pu)}
    scParts(c);
+   /* the glints in the dark: a star, and the line of a blade under it */
+   for(const q of st.gls){const u=(t-q.t)/.3;if(u<0||u>=1)continue;const a=Math.sin(PI*u),an=-.9+q.i*1.1;halo(q.x,q.y,44,'#ffffff',a);g.globalAlpha=a;g.strokeStyle='#ffffff';g.lineWidth=1.2;g.beginPath();g.moveTo(q.x-Math.cos(an)*40,q.y-Math.sin(an)*40);g.lineTo(q.x+Math.cos(an)*40,q.y+Math.sin(an)*40);g.stroke();g.fillStyle='#ffffff';star4(q.x,q.y,20*a,u*1.5);g.globalAlpha=1}
    if(st.sal>=0&&st.vis){const u=SCN.t-st.sal,a=clamp(u/.08,0,1)*clamp((.3-u)/.08,0,1),tx=o.x+o.f*23*ps,ty=o.y-66*ps;if(a>0){halo(tx,ty,14,'#ffffff',a);g.fillStyle='#ffffff';g.globalAlpha=a;star4(tx,ty,9,T*3);g.globalAlpha=1}}
-   if(st.kn>=0&&st.kn<1){const u=st.kn,x0=rx-rf*4,y0=ry-44*ps,x=lerp(x0,kk,u),y=lerp(y0,y1-4,u)-60*4*u*(1-u);xcKnife(x-6,y,-sgn(kk-x0)*u*TAU*2.5,1.5)}
+   if(st.ck>=0&&st.vis){const u=(t-st.ck)/.3;if(u<1){const tx=o.x+o.f*14*ps,ty=o.y-27*ps;halo(tx,ty,13,'#ffffff',1-u);g.fillStyle='#ffffff';g.globalAlpha=1-u;star4(tx,ty,8,u*2);g.globalAlpha=1}}
+   if(st.kn>=0&&st.kn<1){const u=st.kn,x0=fx5-rf*4,y0=fy5-44*ps,x=lerp(x0,kk,u),y=lerp(y0,y1-4,u)-60*4*u*(1-u);xcKnife(x-6,y,-sgn(kk-x0)*u*TAU*2.5,1.5)}
    if(st.gl>=0){const u=(SCN.t-st.gl)/.35;if(u<1){const gx=kk+Math.cos(ka)*20,gy=y1+2+Math.sin(ka)*20;halo(gx,gy,12,'#ffffff',1-u);g.fillStyle='#ffffff';g.globalAlpha=1-u;star4(gx,gy,7,u*2);g.globalAlpha=1}}}}};
-/* ===== EXE.champion, "The Brand": a shield bash (a shoulder charge once the shield is gone) drives the hero onto the knees and back; he whirls in and
-   three cuts strike the weapon away and push the kneeling hero further; he swears his oath while a blood brand crawls under the hero and fills, then
-   bursts into a pillar of crimson light with the hero a black silhouette inside; the light dies, the hero kneels on, charred, and he turns his back.
-   4.3 s plus hit-stops of 0.04 and 0.12 ===== */
+/* ===== EXE.champion, "The Brand". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the
+   scene of before (the bash, the three cuts, the oath and the pillar), told like the hero's own finishing moves (ep). The world goes dark. His shield bash
+   (a shoulder charge once the shield is gone) drives the hero onto the knees and back; he whirls in, and three quick cuts strike the weapon away and push
+   the kneeling hero further. He raises his sword and swears his oath, and a burning brand draws itself on the floor round the hero, line by line: two rings
+   wider than the picture, a sword pointing down, a crown of three points, small flames along every line. He turns the sword and sets its point on the brand.
+   Silence. Then it erupts: a pillar of crimson fire half as wide as the picture and as high, the sign standing in it like a seal, the hero lifted inside it
+   as a black shape, he black before it with his crown of flame blazing. The light dies; the hero kneels on, charred, and he turns his back, as ever.
+   4.55 s, and a little more by the slow moments ===== */
+/* the Champion's sign, in a circle of radius 1: the inner ring, the sword pointing down (a long blade, a guard bent upwards, grip and pommel), the crown of three points between
+   the rings, two bars, the outer ring. P its strokes, L their lengths, T the sum, F where small flames stand along them (x, y, how far along the drawing) */
+const epChSG=(()=>{const A=(r,n)=>{const p=[];for(let i=0;i<=n;i++){const a=-PI/2+TAU*i/n;p.push([Math.cos(a)*r,Math.sin(a)*r])}return p},cr=[],bar=a=>[[Math.cos(a)*.62,Math.sin(a)*.62],[Math.cos(a),Math.sin(a)]];
+ for(let i=0;i<=6;i++){const a=-PI/2+(i-3)*.3,r=i%2?1:.62;cr.push([Math.cos(a)*r,Math.sin(a)*r])}
+ const pm=[];for(let i=0;i<=10;i++){const a=PI/2+TAU*i/10;pm.push([Math.cos(a)*.06,-.47+Math.sin(a)*.06])}
+ const P=[A(.62,44),[[0,.88],[-.085,-.1],[.085,-.1],[0,.88]],[[-.32,-.26],[-.2,-.12],[.2,-.12],[.32,-.26]],[[0,-.1],[0,-.41]],pm,cr,bar(.6),bar(PI-.6),A(1,64)],L=[],F=[];let T=0,nx=.1;
+ for(const p of P){let l=0;for(let i=1;i<p.length;i++){const s=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);while(nx<=T+l+s){const q=(nx-T-l)/s;F.push([lerp(p[i-1][0],p[i][0],q),lerp(p[i-1][1],p[i][1],q),nx]);nx+=.2}l+=s}L.push(l);T+=l}
+ return{P,L,T,F}})();
+/* the sign round x,y: R its radius, ky how flat it lies (1: upright, .13: on the floor), u 0..1 how far it is drawn, a its strength, w the line's width,
+   c its colour; hd: a bright point where the line is being drawn; dk: a dark edge under the lines (on a bright ground) */
+function epChSign(x,y,R,ky,u,a,w,c,hd,dk){if(!(a>0)||!(u>0))return;const s=epChSG,al=g.globalAlpha,op=g.globalCompositeOperation;let rem=u*s.T,px=null,py=0;g.save();g.lineCap='round';g.lineJoin='round';g.beginPath();
+ for(let k=0;k<s.P.length&&rem>0;k++){const p=s.P[k];g.moveTo(x+p[0][0]*R,y+p[0][1]*R*ky);for(let i=1;i<p.length&&rem>0;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]),q=Math.min(1,rem/l),qx=lerp(p[i-1][0],p[i][0],q),qy=lerp(p[i-1][1],p[i][1],q);g.lineTo(x+qx*R,y+qy*R*ky);rem-=l;if(rem<=0){px=x+qx*R;py=y+qy*R*ky}}}
+ if(dk){g.globalAlpha=al*Math.min(1,a)*.6;g.strokeStyle='#5a0612';g.lineWidth=w*3.4;g.stroke()}
+ g.globalCompositeOperation='lighter';for(const [k,q,b] of [[5,c,.22],[2,c,.7],[.7,'#fff0c0',1]]){g.globalAlpha=al*Math.min(1,a*b);g.strokeStyle=q;g.lineWidth=w*k;g.stroke()}
+ g.globalAlpha=al;if(hd&&px!==null&&u<1){halo(px,py,w*10,'#ffb347',a);halo(px,py,w*4.5,'#ffffff',a)}
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* the small flames along the sign's lines on the floor, each lit as the line reaches it */
+function epChFlames(x,y,R,ky,u,a,t){if(!(a>0)||!(u>0))return;const s=epChSG,al=g.globalAlpha,op=g.globalCompositeOperation,at=u*s.T;g.save();g.globalCompositeOperation='lighter';
+ for(const [c,k,b] of [['#ff4a30',1,.75],['#ffc860',.55,.9]]){g.globalAlpha=al*Math.min(1,a*b);g.fillStyle=c;g.beginPath();
+  s.F.forEach((f,i)=>{const gr=clamp((at-f[2])/.5,0,1);if(gr<=0)return;const X=x+f[0]*R,Y=y+f[1]*R*ky,dp=.75+.25*f[1],h=(7+9*hsh(i,3))*gr*k*dp*(.85+.15*Math.sin(t*6+i*1.7)),sw=Math.sin(t*4+i*2.1)*2.2*k,b0=3.4*k*dp;
+   g.moveTo(X-b0,Y);g.quadraticCurveTo(X-b0*1.15,Y-h*.5,X+sw,Y-h);g.quadraticCurveTo(X+b0*1.15,Y-h*.5,X+b0,Y);g.closePath()});g.fill()}
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* the pillar of fire: x its middle, yb the floor, w its width, top how high it goes (above the picture), t the scene's time (its flames rise with it) */
+function epChPillar(x,yb,w,a,top,t){if(!(a>0)||!(w>3))return;const al=g.globalAlpha,op=g.globalCompositeOperation,h=yb-top,n=20,red='#ff3a3a';g.save();
+ g.globalCompositeOperation='lighter';g.globalAlpha=al*Math.min(1,a);g.fillStyle=lg(x-w*1.1,0,x+w*1.1,0,hexA(red,0),hexA(red,.4),hexA(red,0));g.fillRect(x-w*1.1,top,w*2.2,h+30);
+ const ed=(i,sd)=>{const fl=1+.4*Math.exp(-i*.55);return x+sd*(w/2*fl+Math.sin(i*.9-t*9+sd)*w*.028+Math.sin(i*2.3-t*15+sd*2)*w*.014)};
+ g.globalCompositeOperation='source-over';g.beginPath();for(let i=0;i<=n;i++)g.lineTo(ed(i,-1),yb-h*i/n);for(let i=n;i>=0;i--)g.lineTo(ed(i,1),yb-h*i/n);g.closePath();
+ g.fillStyle=lg(x-w*.58,0,x+w*.58,0,hexA(red,0),'#d81a2c','#ff5230','#ff8a3a','#ff5230','#d81a2c',hexA(red,0));g.fill();
+ /* tongues of flame rising inside it, and the white-hot foot */
+ g.globalCompositeOperation='lighter';g.fillStyle='#ffb347';for(let i=0;i<11;i++){const ph=(hsh(i,2)+t*(.7+hsh(i,3)*.8))%1,tx=x+(hsh(i,1)-.5)*w*.84,ty=yb-h*ph*1.15,th=h*(.2+.16*hsh(i,4)),tw=w*(.03+.03*hsh(i,5));g.globalAlpha=al*Math.min(1,a)*.3*Math.sin(PI*ph);
+  g.beginPath();g.moveTo(tx,ty);g.quadraticCurveTo(tx-tw,ty-th*.3,tx+Math.sin(i+t*5)*tw,ty-th);g.quadraticCurveTo(tx+tw,ty-th*.3,tx,ty);g.fill()}
+ g.globalAlpha=al*Math.min(1,a);g.fillStyle=radg(x,yb,0,w*.75,'rgba(255,244,214,.95)','rgba(255,179,71,.5)','rgba(255,58,58,0)');g.save();g.translate(x,yb);g.scale(1,.2);g.translate(-x,-yb);circ(x,yb,w*.75);g.fill();g.restore();
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
+/* his crown of flame, blazing over his black shape: x,y the top of his helm, s its size */
+function epChCrown(x,y,s,a,t){if(!(a>0))return;const al=g.globalAlpha,op=g.globalCompositeOperation;g.save();g.globalCompositeOperation='lighter';halo(x,y-s*.5,s*2.2,'#ff8a3a',.7*a);
+ for(const [c,k,b] of [['#ff5a30',1,.95],['#ffd070',.62,1],['#ffffff',.3,.9]]){g.globalAlpha=al*Math.min(1,a*b);g.fillStyle=c;g.beginPath();
+  for(let i=-2;i<=2;i++){const X=x+i*s*.36,h=s*(i===0?1.5:Math.abs(i)===1?1.05:.8)*k*(.9+.1*Math.sin(t*7+i*2)),sw=Math.sin(t*5+i*1.9)*s*.1,b0=s*.24*k;g.moveTo(X-b0,y);g.quadraticCurveTo(X-b0*1.2,y-h*.5,X+sw,y-h);g.quadraticCurveTo(X+b0*1.2,y-h*.5,X+b0,y);g.closePath()}g.fill()}
+ g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
 EXE.champion=c=>{
  const o=c.o,ps=c.ps,hx=P.x,hy=P.y,y1=reFloor(o),ox0=o.x,oy0=o.y,air=hy<y1-2,sh=o.guard>0,fist=c.w==='fists';
  const d=ox0<=hx?1:-1,hf=-d,room=Math.max(0,d>0?WW-40-hx:hx-40),k=clamp((room-10)/100,0,1);   /* d: from him towards the hero; a wall shortens the slides */
  const h1=reOn(hx+d*70*k,y1,hx),h2=reOn(h1+d*30*k,y1,h1),near=Math.abs(ox0-hx)<70,bx0=near?clamp(hx-d*70,40,WW-40):ox0,rx=clamp(hx-d*(12+20*ps),40,WW-40),ex=clamp(h2-d*(60+30*ps),40,WW-40);   /* rx: the bash; ex: the whirl's end (his size keeps his shield off the hero) */
  const by=scFloor(rx,y1-1),wx=reOn(clamp(h1+d*50,30,WW-30),y1,h1),cx0=h2;   /* by: his floor; wx: where the struck weapon lands; cx0: the brand */
  c.y=y1;   /* drops and splats land on the hero's floor */
- const st={vis:1,dn:undefined,rush:-1,wh:0,skid:0,wp:-1,br:-1,pk:-1,sc:0,tn:null},w=P.w,dg=P.dg,en=(P.en&&P.en[w])|0,lq=reLie(w,0);let prv=ox0,rt=0,et=0,mt=0;
- const SL={legs:xcKN.legs,lean:.42,ang:1,limp:.6};
+ const red='#ff3a3a',gold='#ffb347',ink='#0e0206';
+ /* the bash; the whirl and its three cuts; he halts; the oath; the sword turned and set down; the silence; the eruption; charred; he turns */
+ const BA=.42,WH=.64,C0=.9,C1=1.02,C2=1.14,HL=1.3,OA=1.45,PL=2.55,SI=2.75,ER=3.2,CR=ER+.7,TU=ER+.8,D=ER+1.35;
+ const st={vis:1,dn:undefined,rush:-1,wh:0,skid:0,wp:-1,br:0,ba:0,pk:-1,pw:0,sc:0,tn:null,sil:0,plant:0},w=P.w,dg=P.dg,en=(P.en&&P.en[w])|0,lq=reLie(w,0);let prv=ox0,rt=0,mt=0;
+ const SL={legs:xcKN.legs,lean:.42,ang:1,limp:.6},UP=[.25,.35,-.2,.5];
  const ko=Object.assign({nb:1,f:hf,y:y1-P.y,xcTn:['#2a1418',.7],reFl:y1},SL,fist?{}:{nw:1});
  const put=(x,y)=>{o.x=x;o.y=y;o.px=x;prv=x};
  /* the hero's pose at scene time t (one function, so the overlapping reactions never fight) */
- const heroAt=t=>{let x=hx,p;
-  if(t<.25){const u=t/.25,e=ease(u);p={legs:xcLg([0,0,0,0],xcSAG.legs,e),lean:xcSAG.lean*e,ang:lerp(-.3,xcSAG.ang,e),limp:air?.6:.2*e,air:air&&u<1?1:0};return scHero(x,air?lerp(hy,y1,u*u):y1,Object.assign({f:hf},p))}
-  if(t<.55)p=Object.assign({},xcSAG,{lean:xcSAG.lean+.04*Math.sin(t*TAU*1.5)});
-  else if(t<1.33){const u=clamp((t-.55)/.35,0,1),kb=clamp((t-.55)/.08,0,1);x=lerp(hx,h1,eOut(u));
-   p={legs:xcLg(xcSAG.legs,xcKN.legs,kb),lean:t<.63?lerp(xcSAG.lean,-.2,kb):lerp(-.2,.25,ease(clamp((t-.63)/.27,0,1))),ang:lerp(xcSAG.ang,1.35,kb),limp:.3}}
-  else if(t<1.48){x=h1;p=Object.assign({},xcKN,{lean:.25,limp:.3,rot:-.25*Math.sin(PI*(t-1.33)/.15),piv:8})}
-  else if(t<1.63){const u=(t-1.48)/.15;x=h1;p=Object.assign({},xcKN,{lean:.25,limp:.4,rot:.2*Math.sin(PI*Math.min(1,u*1.6)),piv:8,ang:lerp(-1,1.2,u),back:u<.7?[-12,-46]:undefined})}
-  else if(t<1.9){const u=clamp((t-1.63)/.2,0,1),v=clamp((t-1.83)/.07,0,1);x=lerp(h1,h2,eOut(u));
+ const heroAt=t=>{let x=hx,y=y1,p;
+  if(t<.2){const u=t/.2,e=ease(u);p={legs:xcLg([0,0,0,0],xcSAG.legs,e),lean:xcSAG.lean*e,ang:lerp(-.3,xcSAG.ang,e),limp:air?.6:.2*e,air:air&&u<1?1:0};return scHero(x,air?lerp(hy,y1,u*u):y1,Object.assign({f:hf},p))}
+  if(t<BA)p=Object.assign({},xcSAG,{lean:xcSAG.lean+.04*Math.sin(t*TAU*1.5)});
+  else if(t<C0){const u=clamp((t-BA)/.3,0,1),kb=clamp((t-BA)/.08,0,1);x=lerp(hx,h1,eOut(u));
+   p={legs:xcLg(xcSAG.legs,xcKN.legs,kb),lean:t<BA+.08?lerp(xcSAG.lean,-.2,kb):lerp(-.2,.25,ease(clamp((t-BA-.08)/.24,0,1))),ang:lerp(xcSAG.ang,1.35,kb),limp:.3}}
+  else if(t<C1){x=h1;p=Object.assign({},xcKN,{lean:.25,limp:.3,rot:-.25*Math.sin(PI*(t-C0)/(C1-C0)),piv:8})}
+  else if(t<C2){const u=(t-C1)/(C2-C1);x=h1;p=Object.assign({},xcKN,{lean:.25,limp:.4,rot:.2*Math.sin(PI*Math.min(1,u*1.6)),piv:8,ang:lerp(-1,1.2,u),back:u<.7?[-12,-46]:undefined})}
+  else if(t<HL){const u=clamp((t-C2)/.14,0,1),v=clamp((t-C2-.1)/.06,0,1);x=lerp(h1,h2,eOut(u));
    p={legs:xcKN.legs,lean:lerp(.25,SL.lean,v),ang:1.2,limp:lerp(.5,SL.limp,v),rot:-.15*Math.sin(PI*u),piv:8}}
-  else if(t<3.15){x=h2;p=Object.assign({},SL)}
-  else if(t<3.7){const u=(t-3.15)/.55;x=h2;p={legs:xcKN.legs,ang:.6,back:u<.6?[-10,-40]:undefined,lean:lerp(-.3,SL.lean,ease(clamp((u-.3)/.7,0,1))),limp:u<.3?.2:lerp(.2,SL.limp,(u-.3)/.7),shut:1}}
+  else if(t<ER){x=h2;p=Object.assign({},SL)}
+  /* lifted inside the pillar, arched back, then set down on the knees again */
+  else if(t<ER+.62){const u=(t-ER)/.62,lf=u<.16?eOut(u/.16):u<.66?1:1-ease((u-.66)/.34);x=h2;y=y1-(36+3*Math.sin(t*5))*lf;
+   p={legs:xcLg(xcKN.legs,UP,lf),ang:.6,back:lf>.4?[-10,-40]:undefined,lean:lerp(SL.lean,-.34,lf),limp:lerp(SL.limp,.2,lf),shut:1}}
   else{x=h2;p=Object.assign({shut:1},SL)}
-  if(t>=1.48&&!fist)p.nw=1;if(t>=1.9)p.shut=1;if(st.tn)p.xcTn=st.tn;
-  if(t>=.55&&t<1.33)x=lerp(hx,h1,eOut(clamp((t-.55)/.35,0,1)));
-  return scHero(x,y1,Object.assign({f:hf},p))};
+  if(t>=C1&&!fist)p.nw=1;if(t>=HL)p.shut=1;if(st.tn)p.xcTn=st.tn;
+  return scHero(x,y,Object.assign({f:hf},p))};
  const cut=(i,up)=>{const hx2=h1,y=y1-30,a=(up?-.7:.7)*hf,ca=Math.cos(a)*26,sa=Math.sin(a)*26;
-  streak(hx2-ca,y+sa,hx2+ca,y-sa,'#ff3a4a',6,.2);impact(hx2,y,'#ff3a4a',0);xcBlood(c,hx2,y,i===2?6:5,d*90);shake=Math.max(shake,i===2?8:6);sfx('exe_cha_cut',{x:hx2})};
+  streak(hx2-ca,y+sa,hx2+ca,y-sa,'#ff3a4a',6,.2);impact(hx2,y,'#ff3a4a',0);spark(hx2,y,'#ffffff',5);xcBlood(c,hx2,y,3,d*90);shake=Math.max(shake,i===2?8:6);sfx('exe_cha_cut',{x:hx2})};
  const kd=()=>{g.fillStyle='rgba(58,10,16,.55)';g.beginPath();g.ellipse(cx0,y1+1,60,7,0,0,TAU);g.fill();
   g.strokeStyle='rgba(40,20,20,.4)';g.lineWidth=2;g.lineCap='round';g.beginPath();for(const dx of [-4,5]){g.moveTo(hx+dx*hf,y1+1);g.lineTo(h2+dx*hf,y1+1)}g.stroke();
   if(!fist){g.save();g.translate(wx,y1-3-lq[1]);g.scale(-hf,1);weapon2(-28,0,lq[0],w,0,dg,en);g.restore()}};
  ko.xcKd=kd;
  const beats=[
-  [0,()=>{SCN.z=1.12;SCN.fx=(hx+bx0)/2;SCN.fy=y1-60;o.s=near?'run':'idle';o.f=d}],
-  [0,4.3,u=>{heroAt(SCN.t)}],
-  [0,.2,u=>{o.x=lerp(ox0,bx0,ease(u));o.y=lerp(oy0,by,Math.min(1,u*1.4));if(u>=1)o.s='idle'}],
-  [.2,()=>{o.s='wind';o.tel='w';sfx('exe_cha_bash_wind',{x:o.x})}],
+  [0,()=>{epOpen('The Brand',red,'24,2,6');SCN.z=1.2;SCN.fx=(hx+bx0)/2;SCN.fy=y1-60;o.s=near?'run':'idle';o.f=d}],
+  [0,D,u=>{heroAt(SCN.t)}],
+  [0,.15,u=>{o.x=lerp(ox0,bx0,ease(u));o.y=lerp(oy0,by,Math.min(1,u*1.4));if(u>=1)o.s='idle'}],
+  [.15,()=>{o.s='wind';o.tel='w';sfx('exe_cha_bash_wind',{x:o.x})}],
   /* the rush and the bash */
-  [.4,()=>{o.s='run';sfx('exe_cha_charge',{x:o.x});for(let i=0;i<4;i++)scPart(c,{k:'dust',x:bx0-d*6+(rnd()-.5)*16,y:y1-5,vx:-d*(40+rnd()*60),vy:-14,s:9,c:'#c9a46b',l:.6})}],
-  [.4,.55,u=>{st.rush=u;o.x=lerp(bx0,rx,eOut(u))}],
-  [.55,()=>{st.rush=-1;put(rx,by);o.s='rec';const y=y1-36,col=sh?'#ffffff':'#ff3a4a';shake=Math.max(shake,14);impact(hx,y,col,1);ring(hx,y,50,col);spark(hx,y,'#ffffff',10);xcBlood(c,hx,y,4,d*80);
+  [.3,()=>{o.s='run';sfx('exe_cha_charge',{x:o.x});for(let i=0;i<4;i++)scPart(c,{k:'dust',x:bx0-d*6+(rnd()-.5)*16,y:y1-5,vx:-d*(40+rnd()*60),vy:-14,s:9,c:'#c9a46b',l:.6})}],
+  [.3,BA,u=>{st.rush=u;o.x=lerp(bx0,rx,eOut(u))}],
+  [BA,()=>{st.rush=-1;put(rx,by);o.s='rec';const y=y1-36,col=sh?'#ffffff':'#ff3a4a';shake=Math.max(shake,14);impact(hx,y,col,1);ring(hx,y,50,col);spark(hx,y,'#ffffff',12);xcBlood(c,hx,y,2,d*80);epLines(hx,y,'#ffffff',.28);epHold(.05);
    for(let i=0;i<4;i++)scPart(c,{k:'dust',x:rx+(rnd()-.5)*20,y:y1-5,vx:(rnd()-.5)*80,vy:-14,s:9,c:'#c9a46b',l:.6});st.skid=1;sfx('exe_cha_bash',sh?{x:hx}:{x:hx,k:'plate'})}],
-  /* the whirl: the blade re-armed every 0.15 s, its cut alternating down and up, his facing flipping every 0.1 s */
-  [.95,()=>{o.s='run';st.wh=1;SCN.z=1.2;SCN.fx=h1;SCN.fy=y1-50;sfx('exe_cha_whirl',{x:o.x})}],
-  [.95,1.9,u=>{const t=SCN.t-.95;o.f=Math.floor(t/.1)%2?-d:d;o.x=lerp(rx,ex,ease(Math.min(1,t/.3)));o.y=by;if(SCN.t-rt>=.2-1e-6){rt=SCN.t;ring(o.x,y1-20,100,'#ff3a4a')}}],
-  [1.33,()=>cut(0,1)],
-  [1.48,()=>{cut(1,0);sfx('exe_cha_clang',{x:h1});if(!fist){st.wp=SCN.t;spark(h1+hf*10,y1-30,'#ffffff',8)}}],
-  [1.63,()=>{cut(2,1);hst=Math.max(hst,.04)}],
-  [1.9,()=>{st.wh=0;o.s='rec';o.f=d;o.af=0;sfx('exe_cha_halt',{x:o.x})}],
-  /* the oath and the blood brand: it slides under the hero and fills, light gathers */
-  [2.05,()=>{o.s='roar';o.f=d;st.br=SCN.t;SCN.z=1.25;SCN.fx=h2;SCN.fy=y1-80;sfx('exe_cha_oath',{x:o.x});sfx('exe_cha_brand',{x:h2})}],
-  [2.05,3.15,u=>{if(SCN.t-et>.05){et=SCN.t;const s=rnd()<.5?-1:1,x0=cx0+s*(40+rnd()*24),y0=y1-2-rnd()*8;
-   scPart(c,{k:'stream',x0,y0,x1:cx0+(rnd()-.5)*8,y1:y1-28-rnd()*40,qx:(x0+cx0)/2,qy:y0-24-rnd()*20,x:x0,y:y0,s:2+rnd()*1.4,c:rnd()<.5?'#ff3a4a':'#ff8a3a',l:.5+rnd()*.2,va:0})}}],
-  /* the peak: the pillar, the hero a black silhouette inside it */
-  [3.15,()=>{o.s='idle';st.br=-1;st.pk=SCN.t;st.tn=['#120408',1];shake=Math.max(shake,16);hst=Math.max(hst,.12);flash=Math.max(flash,.45);hurtV=.6;
-   blast(cx0,64,'#ff3a4a',y1);ring(cx0,y1-4,120,'#ff3a4a');ring(cx0,y1-4,70,'#ffffff');sfx('exe_cha_pillar',{x:cx0});
-   for(let i=0;i<16;i++)scPart(c,{k:'drop',x:cx0+(rnd()-.5)*50,y:y1-10-rnd()*30,vx:(rnd()-.5)*50,vy:-300-rnd()*200,s:3+rnd()*2.2,c:rnd()<.3?'#ff2846':'#c4142e',l:1.3});
-   for(let i=0;i<10;i++)scPart(c,{k:'mote',x:cx0+(rnd()-.5)*60,y:y1-10-rnd()*40,vx:(rnd()-.5)*40,vy:-120-rnd()*160,s:3,c:'#ffd24a',l:.9+rnd()*.4});if(xcRed())spark(cx0,y1-40,'#ffffff',4)}],
+  /* the whirl: the blade re-armed every 0.12 s, its cut alternating down and up, his facing flipping every 0.1 s */
+  [WH,()=>{o.s='run';st.wh=1;SCN.z=1.3;SCN.fx=h1;SCN.fy=y1-50;sfx('exe_cha_whirl',{x:o.x})}],
+  [WH,HL,u=>{const t=SCN.t-WH;o.f=Math.floor(t/.1)%2?-d:d;o.x=lerp(rx,ex,ease(Math.min(1,t/.24)));o.y=by;if(SCN.t-rt>=.2-1e-6){rt=SCN.t;ring(o.x,y1-20,100,'#ff3a4a')}}],
+  [C0,()=>cut(0,1)],
+  [C1,()=>{cut(1,0);sfx('exe_cha_clang',{x:h1});if(!fist){st.wp=SCN.t;spark(h1+hf*10,y1-30,'#ffffff',8)}}],
+  /* the third cut: close on the beaten hero, slowly */
+  [C2,()=>{cut(2,1);epLines(h1,y1-30,red,.3);epSlow(.45,.34);SCN.z=1.7;SCN.fx=(h1+h2)/2;SCN.fy=y1-36}],
+  [HL,()=>{st.wh=0;o.s='rec';o.f=d;o.af=0;sfx('exe_cha_halt',{x:o.x})}],
+  /* the oath: the sword goes up, and the brand draws itself on the floor round the hero, line by line */
+  [OA,()=>{o.s='wind';o.tel='r';o.f=d;st.ba=1;SCN.z=1.12;SCN.fx=cx0;SCN.fy=y1-84;sfx('exe_cha_oath',{x:o.x});sfx('exe_cha_brand',{x:h2});epStorm('ember',34,[red,gold,'#ff7a4a'],{vy:-34,l:3,s:3.4})}],
+  [OA+.05,PL,u=>{st.br=u}],
+  /* he turns the sword and sets its point on the brand; then nothing moves */
+  [PL-.13,()=>{o.s='idle';o.tel='w';o.af=.15;st.dn=1;st.plant=1;sfx('exe_ch_plant',{x:o.x})}],
+  [PL,()=>{st.br=1;SCN.z=1.36;SCN.fx=(ex+cx0)/2;SCN.fy=y1-62;spark(o.x+d*30*ps,y1-4,gold,6)}],
+  /* the eruption: the pillar, the sign in it like a seal, the hero a black shape lifted inside, he black before it */
+  [ER,()=>{st.pk=SCN.t;st.tn=[ink,1];st.sil=1;{const n=bursts.length;epImpact(cx0,y1-8,red,1);bursts.length=n}   /* without the burst that hid the hero, black in the fire */
+   epSlow(.3,1.1);SCN.z=1.1;SCN.fx=cx0;SCN.fy=y1-126;hurtV=.6;sfx('exe_cha_pillar',{x:cx0});sfx('exe_ch_seal',{x:cx0});
+   epStorm('ember',44,[red,gold,'#ffffff'],{vy:-120,l:2,s:4});
+   for(let i=0;i<14;i++)scPart(c,{k:'mote',x:cx0+(rnd()-.5)*200,y:y1-10-rnd()*40,vx:(rnd()-.5)*60,vy:-160-rnd()*200,s:3,c:gold,l:.9+rnd()*.4});if(xcRed())spark(cx0,y1-40,'#ffffff',4)}],
+  [ER,ER+.06,u=>{st.pw=eOut(u)}],
+  [ER+.42,ER+.7,u=>{st.pw=1-ease(u);st.ba=1-ease(Math.min(1,u*1.6));st.sil=1-ease(u)}],
+  [ER+.42,()=>{epDark(0,.5);epRays(0,0,0,red,0)}],
   /* charred: smoke and embers rise off the kneeling body; he turns his back */
-  [3.7,()=>{st.tn=['#2a1418',.7];st.sc=1;SCN.z=1.12;SCN.fx=(ex+h2)/2;SCN.fy=y1-60;sfx('exe_cha_hiss',{x:h2})}],
-  [3.7,4.3,u=>{if(SCN.t-mt>.1){mt=SCN.t;for(const s of [-1,1])scPart(c,{k:'dust',x:h2+s*5+(rnd()-.5)*4,y:y1-36,vx:(rnd()-.5)*10,vy:-22-rnd()*14,s:6,c:'rgba(60,50,50,.5)',l:.8});
+  [CR,()=>{st.pk=-1;st.pw=0;st.ba=0;st.sil=0;st.plant=0;o.af=0;o.s='idle';st.tn=['#2a1418',.7];st.sc=1;SCN.z=1.12;SCN.fx=(ex+h2)/2;SCN.fy=y1-60;sfx('exe_cha_hiss',{x:h2})}],
+  [CR,D,u=>{if(SCN.t-mt>.1){mt=SCN.t;for(const s of [-1,1])scPart(c,{k:'dust',x:h2+s*5+(rnd()-.5)*4,y:y1-36,vx:(rnd()-.5)*10,vy:-22-rnd()*14,s:6,c:'rgba(60,50,50,.5)',l:.8});
    scPart(c,{k:'mote',x:h2+(rnd()-.5)*16,y:y1-20-rnd()*20,vx:(rnd()-.5)*16,vy:-40-rnd()*30,s:2.4,c:'#ff8a3a',l:.7})}}],
-  [3.8,()=>{o.s='idle';o.f=-d;o.af=0;o.inv=0;st.vis=0;sfx('exe_cha_turn',{x:o.x})}]];
- [.95,1.1,1.25,1.4,1.55,1.7].forEach((t,i)=>beats.push([t,()=>{o.af=.15;st.dn=i%2?0:1}]));
+  [TU,()=>{o.s='idle';o.f=-d;o.af=0;o.inv=0;st.vis=0;sfx('exe_cha_turn',{x:o.x})}]];
+ [0,1,2,3,4,5].forEach(i=>beats.push([WH+i*.12,()=>{o.af=.15;st.dn=i%2?0:1}]));
  beats.sort((a,b)=>a[0]-b[0]);
- return{d:4.3,beats,ko,kx:h2,
+ /* his picture alone, the cut forced downwards: the sword held where the down stroke ends, its point on the floor (no arc of a swing) */
+ const spr=()=>{const a0=o.a;for(let i=0;i<12&&((Math.floor(o.x/40+o.a)&1)===0)!==true;i++)o.a+=TAU;try{const sp=eSprite(o),sc=o.sc||1;g.save();g.fillStyle='rgba(0,0,0,.22)';g.beginPath();g.ellipse(o.x,o.y+2,15*sc,4,0,0,TAU);g.fill();g.translate(o.x,o.y);g.scale(o.f*sc,sc);g.drawImage(sp.c,-EX,-EY,sp.c.width/sp.q,sp.c.height/sp.q);g.restore()}finally{o.a=a0}};
+ const him=()=>{if(!st.vis)return;if(st.plant&&o.af<=.002)spr();else xcBoss(o,st.dn)};
+ return{d:D,beats,ko,kx:h2,
   go(){o.inv=1;o.hf=0;o.roll=0;o.af=0;o.run=null;o.duck=0;o.s='idle';o.f=d;o.px=o.x},
   last(){o.inv=0;put(ex,by);o.f=-d;o.s='idle';o.af=0},
-  tick(dt){scTick(c,dt);o.af=Math.max(0,o.af-dt);o.px=prv;prv=o.x},
+  tick(dt){scTick(c,dt);o.af=Math.max(st.plant?.001:0,o.af-dt);o.px=prv;prv=o.x},
   bk(){
-   const t=SCN.t;
+   const t=SCN.t,v=epView();
    /* the floor marks: the skid lines, the brand (then its scorch), the struck weapon once it lands */
    if(st.sc)kd();else{
-    if(st.skid){const u=clamp((t-.55)/.35,0,1),x=lerp(hx,h1,eOut(u)),x2=t<1.63?x:lerp(h1,h2,eOut(clamp((t-1.63)/.2,0,1)));g.strokeStyle='rgba(40,20,20,.4)';g.lineWidth=2;g.lineCap='round';g.beginPath();for(const dx of [-4,5]){g.moveTo(hx+dx*hf,y1+1);g.lineTo(x2+dx*hf,y1+1)}g.stroke()}
+    if(st.skid){const u=clamp((t-BA)/.3,0,1),x=lerp(hx,h1,eOut(u)),x2=t<C2?x:lerp(h1,h2,eOut(clamp((t-C2)/.14,0,1)));g.strokeStyle='rgba(40,20,20,.4)';g.lineWidth=2;g.lineCap='round';g.beginPath();for(const dx of [-4,5]){g.moveTo(hx+dx*hf,y1+1);g.lineTo(x2+dx*hf,y1+1)}g.stroke()}
     if(st.wp>=0&&t-st.wp>=.4&&!fist){g.save();g.translate(wx,y1-3-lq[1]);g.scale(-hf,1);weapon2(-28,0,lq[0],w,0,dg,en);g.restore()}}
-   if(st.br>=0){const u=t-st.br,x=lerp(cx0-d*30,cx0,ease(clamp(u/.4,0,1)));g.save();g.translate(0,y1-G);drawZone({x,r:64,c:'#ff3a4a',t:Math.max(0,1.1-u),m:1.1});g.restore();
-    pillar(x,y1+2,110,lerp(40,160,clamp(u/1.1,0,1)),'#ff3a4a',.3)}
+   if(st.ba>0&&st.br>0){const pu=st.br>=1?.88+.12*Math.sin(t*5):1;g.fillStyle=radg(cx0,y1+2,0,300,'rgba(255,58,58,.2)','rgba(255,58,58,0)');g.save();g.globalAlpha=st.ba*st.br;g.translate(cx0,y1+2);g.scale(1,.16);g.translate(-cx0,-(y1+2));circ(cx0,y1+2,300);g.fill();g.restore();
+    epChSign(cx0,y1+2,400,.13,st.br,st.ba*pu,1.5,red,1);epChFlames(cx0,y1+2,400,.13,st.br,st.ba,t)}
+   /* the pillar, and the sign in it (near a wall the sign stays whole in the picture) */
+   if(st.pw>0){const top=v.y-30,wd=(v.w/2)*st.pw;epChPillar(cx0,y1+2,wd,1,top,t);epChSign(clamp(cx0,v.x+114,v.x+v.w-114),y1-132,104,1,1,Math.min(1,st.pw*1.3)*clamp((t-st.pk)/.05,0,1),2.6,gold,0,1)}
    if(st.wh){g.save();g.translate(0,y1-G);MSK.whirl.dr({x:o.x},'#ff3a4a');g.restore()}
-   if(st.pk>=0){const u=t-st.pk,wd=u<.25?120:lerp(120,0,clamp((u-.25)/.3,0,1));if(wd>0){pillar(cx0,y1+2,wd,y1+80,'#ff3a4a',1);pillar(cx0,y1+2,wd/3,y1+80,'#ffffff',.8);halo(cx0,y1-40,wd*.9,'#ff3a4a',.6)}}
-   if(st.rush>=0&&st.rush<1)for(const [q,a] of [[.18,.3],[.36,.14]])xcEcho(o,lerp(bx0,rx,eOut(Math.max(0,st.rush-q))),o.f,a);
-   if(st.vis)xcBoss(o,st.dn)},
+   /* the rush: his after-images and the lines of his speed */
+   if(st.rush>=0&&st.rush<1){for(const [q,a] of [[.18,.3],[.36,.14]])xcEcho(o,lerp(bx0,rx,eOut(Math.max(0,st.rush-q))),o.f,a);
+    g.strokeStyle='#ffffff';g.lineCap='round';for(let i=0;i<9;i++){const y=o.y-8-hsh(i,4)*84*ps*.9,x=o.x-d*(26+hsh(i,5)*50),l=40+hsh(i,6)*110;g.globalAlpha=.55*(1-st.rush)*(.4+.6*hsh(i,7));g.lineWidth=1+hsh(i,8)*1.6;g.beginPath();g.moveTo(x,y);g.lineTo(x-d*l,y);g.stroke()}g.globalAlpha=1}
+   if(st.sil<1)him();
+   if(st.sil>0&&st.vis)epSil(o.x-145,o.y-165,290,185,him,ink,st.sil)},
   fr(){
    const t=SCN.t;
-   if(st.pk>=0){const u=t-st.pk,wd=u<.25?120:lerp(120,0,clamp((u-.25)/.3,0,1));if(wd>0)pillar(cx0,y1+2,wd*.8,y1+80,'#ff3a4a',.22)}
+   if(st.sil>0&&st.vis)epChCrown(o.x+o.f*1.6*ps,o.y-54*ps,9*ps,st.sil,t);
    /* the struck weapon in flight: up out of the hand, spinning, down flat behind the hero */
    if(st.wp>=0&&!fist){const u=(t-st.wp)/.4;if(u<1){const x=lerp(h1+hf*8,wx,u),y=lerp(y1-34,y1-3-lq[1],u)-50*4*u*(1-u);g.save();g.translate(x,y);g.rotate(-hf*u*TAU*2);g.scale(-hf,1);weapon2(-28,0,lq[0]*u,w,0,dg,en);g.restore()}}
    scParts(c)}}};
@@ -9367,7 +9920,6 @@ sfxDef({
  exe_cha_bash_wind:{w:'Champion execution: armour settles, a breath behind the visor',L:[{ring:'metal',f:340,d:.25,c:3,n:2,s:.08,fa:.6,v:.22},{noise:'pink',bp:[600,1200],q:1.5,a:.08,d:.4,c:1.5,v:.28}]},
  exe_cha_charge:{w:'Champion execution: the rush, quick armoured footfalls',L:[{noise:'pink',lp:[800,300],a:.003,d:.06,n:3,s:.05,v:.5},{ring:'metal',f:500,d:.08,n:3,s:.05,fa:.8,v:.12}]},
  exe_cha_bash:{w:'Champion execution: the shield bash, a shield ringing on plate',v:.52,rv:.3,L:[{ring:'metal',f:380,a:.001,d:.6,v:.45},{tone:'sine',f:[130,45],d:.2,c:3,x:.3,v:.6},{noise:'white',bp:2000,q:.8,d:.06,v:.45}]},
- exe_cha_bash_plate:{w:'Champion execution: the shoulder charge (no shield), a plate crunch',v:.5,L:[{noise:'white',bp:[1800,500],q:.9,d:.2,x:.5,v:.55},{tone:'sine',f:[120,40],d:.2,c:3,x:.3,v:.6},{ring:'metal',f:260,d:.25,c:3,v:.25}]},
  exe_cha_whirl:{w:'Champion execution: the whirl, a spinning steel whoosh of about 1 s',L:[{noise:'white',bp:[600,2200,900],q:1.6,trem:[12,.7],a:.05,d:1,c:1,v:.55},{ring:'metal',f:900,n:5,s:.15,d:.08,fa:.9,v:.08}]},
  exe_cha_cut:{w:'Champion execution: one of the three whirling cuts, a heavy slash',L:[{noise:'white',bp:[600,2600,700],q:1.4,a:.01,d:.16,c:1.6,v:.55},{tone:'sine',f:[150,50],t:.03,d:.14,c:3,v:.55},{noise:'pink',lp:1500,t:.03,d:.06,v:.4}]},
  exe_cha_clang:{w:'Champion execution: the hero\'s weapon is struck away',v:.68,rv:.3,L:[{ring:'metal',f:900,a:.001,d:.8,v:.4},{ring:'metal',f:1350,t:.01,d:.5,v:.2},{noise:'white',hp:3000,d:.05,v:.3}]},
@@ -11580,78 +12132,119 @@ FIN.gen=c=>{
    scGhosts(c,lc)},
   fr(){if(tip){halo(tip.x,tip.y,10+26*tip.u,lc,.6+.4*tip.u);g.fillStyle='#ffffff';star4(tip.x,tip.y,3+6*tip.u,T*8)}scParts(c)}}};
 
-/* ===== EXE.count: Count Carmine blinks behind the hero in a cloud of bats, lifts them by the collar and bites; blood streams from the hero into him
-   while they turn pale and his aura pulses; then he throws the body across the hall: it hits the floor, slides and lies still, and he flicks his cape and bows. 4.8 s ===== */
+/* ===== EXE.count, "To Your Health". The owner, 2026-12-22: "can you do what your doing for the boss finishers as well and mini boss(when you kill you)": the same
+   scene as before, told like the hero's own finishing moves (ep). The hall goes dark and Count Carmine falls apart into bats; a red moon rises behind the
+   kneeling hero while the bats circle them, closer and faster. They are gone. Silence. Two eyes open in the dark behind the hero, and his cape spreads over
+   the whole picture like the wings of a giant bat. He lifts them by the collar and bites: both stand black before the moon while the red light streams from
+   the hero into him. "To your health." Then, as ever, he throws the body across the hall: it hits the floor, slides and lies still, and he flicks his cape
+   and bows. 5.45 s, and a little more by the slow moment ===== */
 /* ps: how each weapon the hero lets fall comes to rest on the floor: [height of the grip above the floor, angle], measured from weapon2's drawing
    (t/m_weap.js): the sword and the rapier lie on guard and tip, the axe on its lower bit and butt, the trident on a prong and its butt spike, the bow on its string side (belly up), the daggers side by side */
 const psRest={0:[8,.14],1:[3,0],2:[9.1,-.4],3:[7,-PI/2],4:[0,0],5:[8,.12],6:[4.6,-.1]};psRest[7]=[12.3,-.38];
+/* his cape as the wings of a giant bat behind him: x,y his shoulders, R half their span, u 0 folded .. 1 spread */
+function epWings(x,y,R,u,col,a){if(!(a>0)||!(u>0))return;const al=g.globalAlpha,k=eOut(clamp(u,0,1)),fl=Math.sin(T*2.4)*R*.02;g.save();g.translate(x,y);g.globalAlpha=al*Math.min(1,a);g.lineJoin='round';
+ for(const s of [-1,1]){const X=v=>s*v*R*k,Y=v=>v*R*(.3+.7*k);g.fillStyle=col;g.beginPath();g.moveTo(0,-R*.03);g.quadraticCurveTo(X(.17),Y(-.46),X(.4),Y(-.6)+fl);g.lineTo(X(.42),Y(-.73)+fl);g.lineTo(X(.48),Y(-.59)+fl);
+  g.quadraticCurveTo(X(.84),Y(-.52)+fl,X(1),Y(-.04)+fl*2);g.quadraticCurveTo(X(.85),Y(-.12)+fl,X(.76),Y(.2)+fl);g.quadraticCurveTo(X(.63),Y(-.02),X(.51),Y(.31));g.quadraticCurveTo(X(.39),Y(.08),X(.27),Y(.38));g.quadraticCurveTo(X(.15),Y(.16),0,Y(.44));g.closePath();g.fill();
+  /* the fingers of the wing, and its edge, in dull red */
+  g.strokeStyle='rgba(190,26,56,.5)';g.lineWidth=R*.008;g.beginPath();for(const [a0,b0] of [[.76,.2],[.51,.31],[.27,.38]]){g.moveTo(X(.44),Y(-.6)+fl);g.quadraticCurveTo(X(a0*.95+.02),Y(-.2),X(a0),Y(b0))}g.stroke();
+  g.strokeStyle='rgba(255,60,90,.6)';g.beginPath();g.moveTo(0,-R*.03);g.quadraticCurveTo(X(.17),Y(-.46),X(.4),Y(-.6)+fl);g.moveTo(X(.48),Y(-.59)+fl);g.quadraticCurveTo(X(.84),Y(-.52)+fl,X(1),Y(-.04)+fl*2);g.stroke()}
+ g.restore();g.globalAlpha=al}
 EXE.count=c=>{
  /* h0: where the hero fell; hx: where he holds them (off the walls: 72, so that his cape, 48 behind him, stays on the screen), bx: he stands 24 behind them (his face at the nape of their neck, his head drawn over it); ly: the floor where the body lands */
  const h0=P.x,hy=P.y,y1=P.on?P.y:scFloor(P.x,P.y),td=h0<WW/2?1:-1,hx=clamp(h0,72,WW-72),bx=hx-td*24,by=y1-34,f0=P.f;
  const lx=clamp(hx+td*270,50,WW-50),ly=scFloor(lx,y1),kx0=clamp(lx+td*46,40,WW-40),kx=scFloor(kx0,ly)===ly?kx0:lx,ko={rot:-PI/2,y:20+ly-hy,limp:1,shut:1,pal:1,nb:1,f:td,nw:1};
- const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null,rv:1};let hp={x:h0,y:hy},tp=0,gt=0,rt=0;
+ const GO=1.36,EY=1.62,WG=1.74,GR=2.2,BT=2.5,SW=3.5,TH=3.8,LD=4.28,red='#ff2846',ink='#120208';   /* the bats are gone; his eyes; the wings; he grabs, bites, swings and throws them; the body lands */
+ const st={ba:1,lean:0,bow:0,aura:0,fl:-1,pool:0,arm:0,hd:0,wd:null,rv:1,wg:0,sil:0,moon:0,eye:0,bt:0,big:0};let hp={x:h0,y:hy},tp=0,gt=0,rt=0;
  const neck=()=>({x:hp.x-td*3,y:hp.y-44}),mouth=()=>{const a=td*st.lean,dx=td*5,dy=-19;return{x:B.x+dx*Math.cos(a)-dy*Math.sin(a),y:B.y-20+dx*Math.sin(a)+dy*Math.cos(a)}};
  const hero=(x,y,o)=>{hp={x,y};return scHero(x,y,o)};
- /* the weapon's angle, kept so that its tip stays above the floor when the hand is h above it and the body turns it x further (rot and lean); h measured from the films (wl: the weapon's length, as drawP draws it) */
+ /* the weapon's angle, kept so that its tip stays above the floor when the hand is h above it and the body turns it x further (rot and lean); h measured on pictures (wl: the weapon's length, as drawP draws it) */
  const wl=c.w===1||c.w===6?100:c.w===4?30:c.w===5?64:c.w===3||c.w==='fists'?0:55,cap=(a,h,x)=>wl?Math.min(a,Math.asin(clamp((h-4)/wl,0,1))-(x||0)):a;
  const kick=(k)=>{const s=Math.sin(T*15)*k,s2=Math.sin(T*15+2)*k;return[-.15+.5*s,.35+.4*Math.max(0,s),.2-.5*s2,.45+.4*Math.max(0,s2)]};
+ const kn=(u,f,b)=>({f,ang:cap(lerp(-.3,1.35,u),17,.3*u),lean:.3*u+(b||0),limp:.25*u,legs:[-1.15*u,1.55*u,.45*u,2.1*u]});
  const beats=[
-  [0,()=>{c.y=y1;SCN.reFl=y1;SCN.z=1.16;SCN.fx=(hx+B.x)/2;SCN.fy=y1-50;for(let i=0;i<10;i++)scPart(c,{k:'bat',x:B.x+(rnd()-.5)*30,y:B.y-20+(rnd()-.5)*40,vx:(bx-B.x)*1.6+(rnd()-.5)*160,vy:-60+(rnd()-.5)*160,l:.55+rnd()*.2,va:0})}],
-  [0,.4,u=>{st.ba=1-ease(u);hero(lerp(h0,hx,ease(u)),hy,{f:f0,ang:cap(lerp(-.3,1.1,ease(u)),y1-hy+18),lean:.3*u,limp:.35*u,legs:[-.5*u,1*u,.5*u,1.1*u],air:hy<y1-2&&u<1?1:0})}],
-  [.4,()=>{B.x=bx;B.y=by;B.f=td;st.rv=0;spark(bx,by-20,'#ff2846',12);for(let i=0;i<6;i++)scPart(c,{k:'bat',x:bx+(rnd()-.5)*50,y:by-20+(rnd()-.5)*50,vx:(rnd()-.5)*120,vy:-40-rnd()*80,l:.4,va:0})}],   /* he blinks behind the hero (once, whatever the frame rate) */
-  [.4,.6,u=>{st.ba=ease(u);SCN.fx=hx;SCN.fy=y1-60}],
-  [.6,()=>{sfx('exe_grab',{x:hx});st.arm=1;SCN.z=1.3}],
-  [.6,.95,u=>{const e=eOut(u);B.y=by-2*e;hero(lerp(hx,hx-td*3,e),lerp(hy,y1-30,e),{f:td,ang:cap(.9+Math.sin(T*16)*.5,y1-lerp(hy,y1-30,e)+12),lean:-.1,limp:.3,legs:kick(1),back:[-1,-44]})}],
-  [.95,1.12,u=>{const e=ease(u);st.lean=.4*e;st.hd=1;hero(hx-td*3,y1-30,{f:td,ang:cap(.9+Math.sin(T*16)*.5,40,.5*e),rot:.25*e,lean:lerp(-.12,.25,e),limp:.3,legs:kick(1),back:[-1,-44]})}],
-  [1.1,()=>{const n=neck();sfx('exe_bite',{x:n.x});impact(n.x,n.y,'#ff2846',1);spark(n.x,n.y,'#ff2846',12);scBlood(c,n.x,n.y,8,td*40);flash=Math.max(flash,.12);hurtV=.5;shake=Math.max(shake,6);SCN.z=1.45;SCN.fx=n.x;SCN.fy=n.y+8}],
-  [1.14,()=>sfx('exe_drain',{x:hx})],
-  [1.12,2.7,u=>{const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;
+  [0,()=>{c.y=y1;SCN.reFl=y1;sfx('exe_count_dark',{x:hx});epOpen('To Your Health',red,'14,0,8');SCN.z=1.55;SCN.fx=(hx*2+B.x)/3;SCN.fy=y1-54;for(let i=0;i<12;i++)scPart(c,{k:'bat',x:B.x+(rnd()-.5)*30,y:B.y-20+(rnd()-.5)*40,vx:(hx-B.x)*1.3+(rnd()-.5)*200,vy:-60+(rnd()-.5)*160,l:.55+rnd()*.2,va:0})}],
+  [0,.35,u=>{st.ba=1-ease(u)}],
+  [0,.4,u=>{const e=ease(u),y=lerp(hy,y1,Math.min(1,u*1.4)**2);hero(lerp(h0,hx,e),y,Object.assign(kn(e,f0),{air:y<y1-2?1:0}))}],
+  [.4,1.3,u=>hero(hx,y1,kn(1,u<.38||u>.72?f0:-f0,.03*Math.sin(T*3)))],   /* the hero looks for him, to one side and the other */
+  [.3,1.1,u=>{st.moon=ease(u)}],
+  [.35,GO,u=>{st.bt=u}],
+  [.45,()=>sfx('exe_count_bats',{x:hx})],
+  [.5,()=>{SCN.z=1.32;SCN.fx=hx;SCN.fy=y1-78}],
+  /* the bats are gone, nothing moves; then his eyes, right behind the hero */
+  [GO,()=>{st.bt=0;SCN.z=1.6;SCN.fx=hx;SCN.fy=y1-60;B.x=bx;B.y=by;B.f=td;st.rv=0;for(let i=0;i<12;i++){const a=rnd()*TAU;scPart(c,{k:'bat',x:hx+Math.cos(a)*40,y:y1-40+Math.sin(a)*24,vx:Math.cos(a)*(260+rnd()*160),vy:Math.sin(a)*160-60,l:.4+rnd()*.2,va:0})}}],
+  [GO,GR,()=>hero(hx,y1,kn(1,td,0))],
+  [EY,()=>sfx('exe_count_eyes',{x:hx})],
+  [EY,EY+.14,u=>{st.eye=u}],
+  [WG,()=>{sfx('exe_count_wings',{x:hx});SCN.z=1.24;SCN.fx=hx;SCN.fy=y1-88;epSlow(.55,.35);st.sil=1}],
+  [WG,WG+.42,u=>{st.wg=u;st.ba=ease(Math.min(1,u*2))}],
+  [GR,()=>{sfx('exe_grab',{x:hx});st.arm=1;SCN.z=1.42;SCN.fy=y1-74}],
+  [GR,GR+.18,u=>{const e=eOut(u);B.y=by-2*e;hero(lerp(hx,hx-td*3,e),lerp(y1,y1-30,e),{f:td,ang:cap(.9+Math.sin(T*16)*.5,30*e+12),lean:-.1,limp:.3,legs:kick(1),back:[-1,-44]})}],
+  [GR+.18,BT-.02,u=>{const e=ease(u);st.lean=.4*e;st.hd=1;hero(hx-td*3,y1-30,{f:td,ang:cap(.9+Math.sin(T*16)*.5,40,.5*e),rot:.25*e,lean:lerp(-.12,.25,e),limp:.3,legs:kick(1),back:[-1,-44]})}],
+  /* the bite: both of them black before the moon */
+  [BT,()=>{const n=neck();sfx('exe_bite',{x:n.x});epImpact(n.x,n.y,red,1);epSlow(.32,.6);epRays(hx,y1-96,400,red,.85);epStorm('ember',26,[red,'#ff7a5a','#c4142e'],{vy:-34,l:2.2,s:3.6});scBlood(c,n.x,n.y,6,td*40);SCN.z=1.42;SCN.fx=hx;SCN.fy=y1-76;st.big=.35}],
+  [BT,BT+.3,u=>{st.big=lerp(.35,1,eOut(u))}],   /* the moon comes forward, before the wings, and stands right behind the two */
+  [BT+.05,()=>sfx('exe_drain',{x:hx})],
+  [BT+.02,SW,u=>{const k=Math.max(0,1-u*1.7),pa=ease(u);B.y=by-2+Math.sin(T*3)*1.2;
    /* the limp hand lets the weapon go: it falls and clatters on the floor */
    if(u>.3&&!st.wd&&c.w!=='fists'&&PZ){const a=PZ.ang;st.wd={x:hp.x+td*9,y:hp.y-19,y0:hp.y-19,a0:a,a,vy:0,on:0}}
    hero(hx-td*3,y1-30,{f:td,ang:cap(lerp(.9+Math.sin(T*16)*.5*k,1.45,clamp(u*1.6,0,1)),40,.55),rot:.25,lean:.25+.1*pa,limp:lerp(.3,1,clamp(u*1.7,0,1)),legs:kick(k),back:u<.55?[-1,-44]:undefined,pal:pa,shut:u>.72?1:0,nw:st.wd?1:0});
-   st.aura=.5+.5*Math.sin(SCN.t*14);if(SCN.t-rt>.45){rt=SCN.t;ring(B.x-td*6,B.y-22,40+24*u,'#ff2846')}
-   if(SCN.t-tp>.03){tp=SCN.t;const m=mouth();for(let i=0;i<2;i++){const sx=hp.x+td*(rnd()*10-5),sy=hp.y-18-rnd()*28,side=rnd()<.5?-1:1;
-     scPart(c,{k:'stream',x0:sx,y0:sy,x1:m.x,y1:m.y,qx:(sx+m.x)/2+td*side*(18+rnd()*22),qy:(sy+m.y)/2-10-rnd()*20,x:sx,y:sy,s:2.6+rnd()*1.6,c:rnd()<.5?'#ff2846':'#c4142e',l:.32+rnd()*.12,va:0})}
-    if(rnd()<.35){const n=neck();scPart(c,{k:'drop',x:n.x-td*2,y:n.y+4,vx:(rnd()-.5)*30,vy:20,s:3+rnd()*1.5,c:'#c4142e',l:1.6})}st.pool=Math.min(1,st.pool+.012)}}],
-  [2.7,3.0,u=>{const e=ease(u);st.rv=eOut(Math.min(1,u*1.5));st.lean=lerp(.4,-.3,e);st.aura=Math.min(st.aura,1-e);st.hd=u<.35?1:0;SCN.z=1.12;SCN.fx=(hx+lx)/2;SCN.fy=y1-80;st.arm=1-e;
+   st.aura=.5+.5*Math.sin(SCN.t*14);if(SCN.t-rt>.3){rt=SCN.t;ring(B.x-td*6,B.y-22,60+34*u,red)}
+   if(SCN.t-tp>.02){tp=SCN.t;const m=mouth();for(let i=0;i<2;i++){const sx=hp.x+td*(rnd()*10-5),sy=hp.y-18-rnd()*28,side=rnd()<.5?-1:1;
+     scPart(c,{k:'stream',x0:sx,y0:sy,x1:m.x,y1:m.y,qx:(sx+m.x)/2+td*side*(22+rnd()*30),qy:(sy+m.y)/2-14-rnd()*28,x:sx,y:sy,s:2.8+rnd()*1.8,c:rnd()<.5?red:'#ff6a7a',l:.32+rnd()*.12,va:0})}
+    if(rnd()<.2){const n=neck();scPart(c,{k:'drop',x:n.x-td*2,y:n.y+4,vx:(rnd()-.5)*30,vy:20,s:3+rnd()*1.5,c:'#c4142e',l:1.4})}st.pool=Math.min(1,st.pool+.016)}}],
+  [BT+.34,BT+.62,u=>{st.sil=1-ease(u)}],
+  [BT+.66,()=>{epDark(0,.5);epRays(0,0,0,red,0);SCN.z=1.5;SCN.fx=hx;SCN.fy=y1-64}],
+  [BT+.6,BT+1,u=>{st.wg=1-ease(u);st.moon=1-ease(u);st.eye=1-u}],
+  [SW-.22,()=>{const m=mouth();pops.push({x:m.x-td*10,y:m.y-34,t:'To your health.',l:1.5,c:'#ff8a9a'});sfx('fin_count_touche',{x:B.x})}],
+  [SW,TH,u=>{const e=ease(u);st.rv=eOut(Math.min(1,u*1.5));st.lean=lerp(.4,-.3,e);st.aura=Math.min(st.aura,1-e);st.hd=u<.35?1:0;SCN.z=1.16;SCN.fx=(hx+lx)/2;SCN.fy=y1-80;st.arm=1-e;
    hero(hx-td*(3+14*e),y1-30-30*e,{f:td,rot:lerp(.25,-.7,e),limp:1,pal:1,shut:1,ang:1.45,nw:1})}],
-  [3.0,()=>{SCN.reFl=ly;sfx('exe_throw',{x:hx});st.lean=.3;B.y=by;shake=Math.max(shake,8);st.arm=0;for(let i=0;i<5;i++)scPart(c,{k:'bat',x:B.x,y:B.y-30,vx:td*(140+rnd()*160),vy:-60-rnd()*100,l:.6,va:0})}],
-  [3.0,3.5,u=>{const x=lerp(hx-td*17,lx,u),y=lerp(y1-60,ly,u)-110*4*u*(1-u),r=lerp(-.7,-PI/2-TAU,u);
+  [TH,()=>{SCN.reFl=ly;sfx('exe_throw',{x:hx});st.lean=.3;B.y=by;shake=Math.max(shake,8);st.arm=0;for(let i=0;i<5;i++)scPart(c,{k:'bat',x:B.x,y:B.y-30,vx:td*(140+rnd()*160),vy:-60-rnd()*100,l:.6,va:0})}],
+  [TH,LD,u=>{const x=lerp(hx-td*17,lx,u),y=lerp(y1-60,ly,u)-110*4*u*(1-u),r=lerp(-.7,-PI/2-TAU,u);
    hero(x,y+20*clamp((u-.75)/.25,0,1),{f:td,rot:r,limp:1,pal:1,shut:1,ang:1.45,air:1,nw:1});if(SCN.t-gt>.03){gt=SCN.t;scGhost(c,.15)}}],
-  [3.5,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,16);debris(lx,ly,'#6a5a50',14);for(let i=0;i<6;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:ly-6,vx:(rnd()-.5)*120,vy:-20-rnd()*30,s:10+rnd()*8,c:'#b8ae9c',l:1});scBlood(c,lx,ly-12,6,td*60)}],
-  [3.5,3.68,u=>hero(lx,ly+20-10*Math.sin(PI*u),{f:td,rot:-PI/2-.18*Math.sin(PI*u),limp:1,pal:1,shut:1,ang:1.45,nw:1})],
-  [3.68,4.15,u=>{const x=lerp(lx,kx,eOut(u));hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45,nw:1});if(u<.8&&SCN.t-gt>.03){gt=SCN.t;scPart(c,{k:'dust',x:x-td*14,y:ly-4,vx:-td*30,vy:-15,s:8,c:'#b8ae9c',l:.7})}}],
-  [3.5,3.8,u=>{st.lean=lerp(.3,0,ease(u));B.y=lerp(by-8,y1-34,ease(u))}],
-  [3.8,4.1,u=>{st.fl=u}],
-  [4.08,()=>{sfx('exe_bow',{x:B.x});st.fl=-1;SCN.z=1.2;SCN.fx=(B.x+kx)/2;SCN.fy=y1-50}],
-  [4.08,4.65,u=>{st.bow=.5*(u<.3?ease(u/.3):u<.7?1:1-ease((u-.7)/.3))}]];
+  [LD,()=>{sfx('exe_body',{x:lx});shake=Math.max(shake,18);ring(lx,ly,110,'#ffffff');debris(lx,ly,'#6a5a50',18);for(let i=0;i<8;i++)scPart(c,{k:'dust',x:lx+(rnd()-.5)*40,y:ly-6,vx:(rnd()-.5)*160,vy:-20-rnd()*30,s:10+rnd()*8,c:'#b8ae9c',l:1});scBlood(c,lx,ly-12,5,td*60)}],
+  [LD,LD+.18,u=>hero(lx,ly+20-10*Math.sin(PI*u),{f:td,rot:-PI/2-.18*Math.sin(PI*u),limp:1,pal:1,shut:1,ang:1.45,nw:1})],
+  [LD+.18,LD+.6,u=>{const x=lerp(lx,kx,eOut(u));hero(x,ly+20,{f:td,rot:-PI/2,limp:1,pal:1,shut:1,ang:1.45,nw:1});if(u<.8&&SCN.t-gt>.03){gt=SCN.t;scPart(c,{k:'dust',x:x-td*14,y:ly-4,vx:-td*30,vy:-15,s:8,c:'#b8ae9c',l:.7})}}],
+  [LD,LD+.3,u=>{st.lean=lerp(.3,0,ease(u));B.y=lerp(by-8,y1-34,ease(u))}],
+  [LD+.26,LD+.54,u=>{st.fl=u}],
+  [LD+.52,()=>{sfx('exe_bow',{x:B.x});st.fl=-1;SCN.z=1.24;SCN.fx=(B.x+kx)/2;SCN.fy=y1-50}],
+  [LD+.52,LD+1.06,u=>{st.bow=.5*(u<.3?ease(u/.3):u<.7?1:1-ease((u-.7)/.3))}]];
  /* his bow about his feet and his lean towards the neck about his chest */
  const lean=()=>{g.translate(B.x,B.y+34);g.rotate(B.f*st.bow);g.translate(-B.x,-(B.y+34));g.translate(B.x,B.y-20);g.rotate(B.f*st.lean);g.translate(-B.x,-(B.y-20))};
- return{d:4.8,beats,ko,kx,
+ /* while he holds the hero in front of him his blade (held level, 60 long) is hidden behind their body: drawn, it came out through their far side. Only the hilt shows; it slides back out as he swings them up */
+ const him=()=>{g.save();lean();if(st.rv<1){const x0=18+64*st.rv;g.beginPath();g.rect(B.x-300,B.y-300,600,600);g.rect(B.f>0?B.x+x0:B.x-82,B.y-24,82-x0,12);g.clip('evenodd')}drawB();g.restore()};
+ const bat=(x,y,s,i,col)=>{g.save();g.translate(x,y);g.scale(s,Math.abs(s));dBat({a:T*34+i*2,hf:0});g.restore()};
+ /* the bats that circle the hero: those behind them (b) or before them */
+ const bats=b=>{if(!(st.bt>0))return;const u=st.bt,R=lerp(190,54,ease(u)),a0=u*u*13;for(let i=0;i<16;i++){const a=a0+i*TAU/16+hsh(i,3)*.4,si=Math.sin(a);if(si<0!==b)continue;g.globalAlpha=Math.min(1,u*5);bat(hx+Math.cos(a)*R*(.9+.25*hsh(i,5)),y1-40-hsh(i,9)*58+si*R*.2,(Math.cos(a+PI/2)<0?-1:1)*(b?.8:1.25),i)}g.globalAlpha=1};
+ return{d:LD+1.17,beats,ko,kx,
   go(){B.scGone=1;B.s='scx';B.hf=0;B.cg=null;B.guard=0;B.combo=0},
   last(){B.x=bx;B.y=y1-34;B.f=td},
   tick(dt){scTick(c,dt);const w=st.wd;   /* the dropped weapon falls, tips over flat and bounces once or twice (a bow lies on its side) */
    if(w&&!w.on){w.vy+=900*dt;w.y+=w.vy*dt;const rs=psRest[c.w]||[3,0],fl=y1-rs[0],lie=rs[1];w.a=lerp(w.a0,lie,clamp((w.y-w.y0)/(fl-w.y0),0,1));
     if(w.y>=fl){w.y=fl;w.a=lie;if(!w.hit){w.hit=1;sfx('ps_exe_drop',{x:w.x})}if(w.vy>140)w.vy*=-.28;else w.on=1}}},
-  bk(){
+  bk(){const t=SCN.t;
+   const wings=()=>{if(st.wg>0)epWings(B.x,B.y-24-26*st.big,300+40*st.big,st.wg,'#0c0208',Math.min(1,st.wg*3))};
+   const moon=()=>{if(!(st.moon>0))return;const b=st.big,y=y1-lerp(lerp(20,104,st.moon),84,b),R=lerp(112,158,b);g.save();if(b>0){g.beginPath();g.rect(hx-600,y1-700,1200,700);g.clip()}
+    epDisc(hx,y,R,st.moon,'#ff8a72','#c41432',red);g.globalAlpha=.16*st.moon;g.fillStyle='#4a0414';for(const [dx,dy,r] of [[-40,-30,19],[28,-52,12],[44,10,23],[-16,34,14],[-64,20,10],[10,-8,8]]){circ(hx+dx*R/112,y+dy*R/112,r*R/112);g.fill()}g.restore();
+    g.globalCompositeOperation='lighter';g.globalAlpha=.3*st.moon;g.fillStyle=red;g.beginPath();g.ellipse(hx,y1+2,190,12,0,0,TAU);g.fill();g.globalAlpha=1;g.globalCompositeOperation='source-over'};
+   if(st.big>0){wings();moon()}else{moon();bats(true);wings()}
    if(st.pool>0){g.fillStyle='rgba(150,14,34,.75)';g.beginPath();g.ellipse(hx-td*2,y1+1,4+16*st.pool,1.5+2.5*st.pool,0,0,TAU);g.fill()}
    if(st.wd){const w=st.wd;g.save();g.translate(w.x,w.y);g.scale(td,1);if(c.w===4)for(let i=0;i<(P.dg===undefined?2:P.dg);i++)weapon2(i*38,0,w.a,4,0,1,(P.en&&P.en[4])|0);   /* daggers: each lies on the floor, one after the other (weapon2 stacks a pair one above the other) */
     else weapon2(0,0,w.a,c.w,0,P.dg,(P.en&&P.en[c.w])|0);g.restore()}
-   if(st.ba>0){g.save();g.globalAlpha*=st.ba;
-    if(st.aura>0)halo(B.x,B.y-20,46+22*st.aura,'#ff2846',.35+.35*st.aura);
-    lean();
-    /* while he holds the hero in front of him his blade (held level, 60 long) is hidden behind their body: drawn, it came out through their far side. Only the hilt shows; it slides back out as he swings them up */
-    if(st.rv<1){const x0=18+64*st.rv;g.beginPath();g.rect(B.x-300,B.y-300,600,600);g.rect(B.f>0?B.x+x0:B.x-82,B.y-24,82-x0,12);g.clip('evenodd')}
-    drawB();g.restore()}
+   if(st.ba>0){g.save();g.globalAlpha*=st.ba;if(st.aura>0)halo(B.x,B.y-20,46+22*st.aura,red,.35+.35*st.aura);him();g.restore();
+    if(st.sil>0)epSil(B.x-150,B.y-140,300,210,him,ink,st.sil*st.ba)}
    if(st.fl>=0){g.save();g.globalAlpha*=Math.sin(PI*st.fl);crescent(B.x,B.y-6,44,B.f>0?PI*.7+st.fl*2.4:PI*.3-st.fl*2.4,B.f>0?PI*.7+st.fl*2.4+1.6:PI*.3-st.fl*2.4-1.6,'#c4142e',.6,.4);g.restore()}
-   scGhosts(c,'#ff2846')},
-  fr(){
+   scGhosts(c,red)},
+  fr(){const t=SCN.t;
+   if(st.sil>0&&t>=BT)epSilP(ink,st.sil);
    /* while he bites, his head again over the hero's neck (the rest of him stays behind them) */
-   if(st.hd&&st.ba>0){g.save();g.globalAlpha*=st.ba;lean();g.beginPath();g.arc(B.x+B.f*2,B.y-44,12,0,TAU);g.clip();drawB();g.restore()}
-   if(st.arm>0&&st.ba>0){const L=st.lean,sx=B.x+td*(7*Math.cos(L)+10*Math.sin(L)),sy=B.y-20+7*Math.sin(L)-10*Math.cos(L),n=neck(),hx2=lerp(sx,n.x-td*1,st.arm),hy2=lerp(sy+14,n.y+2,st.arm);
-    g.lineCap='round';g.strokeStyle='#12060c';g.lineWidth=6.6;g.beginPath();g.moveTo(sx,sy);g.lineTo(hx2,hy2);g.stroke();g.strokeStyle='#7a1030';g.lineWidth=4.4;g.stroke();
-    g.fillStyle='#f4f0f4';g.strokeStyle='#12060c';g.lineWidth=1.1;circ(hx2,hy2,3);g.fill();g.stroke()}
-   scParts(c)}}};
+   const head=()=>{g.save();lean();g.beginPath();g.arc(B.x+B.f*2,B.y-44,12,0,TAU);g.clip();drawB();g.restore()};
+   if(st.hd&&st.ba>0){g.save();g.globalAlpha*=st.ba;head();g.restore();if(st.sil>0)epSil(B.x-90,B.y-120,180,130,head,ink,st.sil)}
+   if(st.arm>0&&st.ba>0){const L=st.lean,sx=B.x+td*(7*Math.cos(L)+10*Math.sin(L)),sy=B.y-20+7*Math.sin(L)-10*Math.cos(L),n=neck(),hx2=lerp(sx,n.x-td*1,st.arm),hy2=lerp(sy+14,n.y+2,st.arm),dk=st.sil>.5;
+    g.lineCap='round';g.strokeStyle='#12060c';g.lineWidth=6.6;g.beginPath();g.moveTo(sx,sy);g.lineTo(hx2,hy2);g.stroke();g.strokeStyle=dk?ink:'#7a1030';g.lineWidth=4.4;g.stroke();
+    g.fillStyle=dk?ink:'#f4f0f4';g.strokeStyle='#12060c';g.lineWidth=1.1;circ(hx2,hy2,3);g.fill();g.stroke()}
+   /* his eyes in the dark, and through the black */
+   if(st.eye>0){const e=st.eye*(t<GR?1:Math.max(st.sil,0));if(e>0){const L=td*st.lean,ex=B.x-Math.sin(-L)*24,ey=B.y-20-24*Math.cos(L);for(const d of [2.5,8.5]){const x=ex+td*d,y=ey-2;halo(x,y,11,red,.9*e);g.globalAlpha=e;g.fillStyle='#ffe0d8';g.beginPath();g.ellipse(x,y,2,1.1*e,td*.25,0,TAU);g.fill();g.globalAlpha=1}}}
+   bats(false);scParts(c)}}};
 
 /* ===== EXE.gen, every mini boss without its own execution yet: it closes in, winds up, and one heavy blow throws the hero down. 3 s ===== */
 EXE.gen=c=>{
@@ -15884,7 +16477,7 @@ const ECOL={shaman:'#ff7a3a',spitter:'#a8ff4a',bomber:'#ff7a3c',archer:'#ffe9a0'
 const foeCol=o=>o&&o===B?'#ff2d55':(o&&o.mini&&MB[o.t]?MB[o.t].col:(o&&ECOL[o.t])||ZRED);
 /* an explosion with a shockwave: a flash, a column of fire, a ring that races along the ground, a dome, rays, sparks, rubble and smoke */
 function blast(x,r,c,y,nc){
- c=c||ZRED;y=y===undefined?G:y;
+ c=c||ZRED;y=y===undefined?G:y;if(DRF)drBlast(x,r,c,y);
  if(r>300){for(let i=0;i<9;i++)blasts.push({x:cam+W*(i+.5)/9+(rnd()-.5)*40,y,r:74,c,l:.6,m:.6,dl:rnd()*.14});
   if(fx.length<600)for(let i=0;i<48;i++)fx.push({x:cam+rnd()*W,y:y-6,vx:(rnd()-.5)*200,vy:-200-rnd()*320,l:.5+rnd()*.4,c:rnd()<.25?'#ffffff':c,s:3+rnd()*3,rd:1,gl:1});
   return}
@@ -17642,7 +18235,6 @@ sfxReal({
  exe_cha_bash_wind:{v:.741,L:[{smp:'armor',r:.8,d:.35,c:1.2,v:.6},{smp:'explate',r:.8,d:.25,c:1.5,v:.25},{smp:'breath',r:.8,t:.08,lp:1500,d:.3,c:1,v:.3}]},
  exe_cha_charge:{v:.692,L:[{smp:'step',r:.8,n:3,s:.05,d:.08,c:1.5,v:.7},{smp:'explate',r:1.2,n:3,s:.05,fa:.8,d:.07,c:2,v:.25}]},
  exe_cha_bash:{v:1.02,rv:.3,L:[{smp:'exshield',d:.4,c:1.5,v:.8},{smp:'clunk',r:.85,d:.3,c:1.5,v:.5},{smp:'body',r:.8,v:.6}]},
- exe_cha_bash_plate:{v:1.27,L:[{smp:'explate',r:.75,d:.22,c:1.5,v:.6},{smp:'smack',r:.9,d:.2,c:1.5,v:.7},{smp:'armor',r:.8,d:.2,c:1.5,v:.3}]},
  exe_cha_whirl:{v:.589,L:[{smp:'spin',r:.8,n:2,s:.45,v:.6},{smp:'swh',r:.8,n:5,s:.18,fa:.95,v:.4},{smp:'armor',r:.9,d:.9,c:1,v:.15}]},
  exe_cha_cut:{v:1.16,vr:[1.5,12],L:[{smp:'swm',r:.85,d:.16,c:1.5,v:.5},{smp:'slice',r:.9,d:.16,c:1.5,v:.3},{smp:'slap',r:.8,t:.03,d:.15,c:1.5,v:.7},{smp:'flesh',r:.9,t:.03,d:.14,c:1.5,v:.35}]},
  exe_cha_clang:{v:.603,rv:.3,L:[{smp:'clang',r:1.1,v:.7},{smp:'clash',r:1.1,v:.5},{ring:'metal',f:900,t:.01,a:.001,d:.7,v:.25}]},
@@ -17962,6 +18554,52 @@ sfxReal({
  fin_fist_sky:{v:1.2,as:'fin_fist_upper',w:'fists finisher: the picture follows the boss up past the clouds and out to the stars',rv:.45,L:[{smp:'jxair',r:.8,gl:[.7,1.7],a:.04,d:.75,c:.9,v:.55},{smp:'sxwind',r:1.2,a:.1,d:.8,c:1,v:.3},{tone:'sine',f:[500,1900],a:.05,d:.55,c:1.2,v:.07}]},
  fin_fist_meteor:{v:2.26,as:'fin_fist_crash',w:'fists finisher: the boss comes down like a meteor behind him',rv:.3,L:[{smp:'jxfire',r:.8,gl:[1.5,.7],a:.03,d:.4,c:1,v:.6},{smp:'swh',r:.6,gl:[1.4,.8],a:.02,v:.5},{tone:'sine',f:[1500,300],a:.02,d:.3,c:1,v:.06}]}
 });
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_count_dark:{v:1.76,as:'c_eclipse',w:'the Count finishes the hero: the hall goes dark',rv:.5,L:[{smp:'gong',r:.6,d:1.8,c:.8,v:.5},{smp:'air',r:.5,a:.1,d:1.4,c:.8,lp:1400,v:.5},{smp:'low',r:.6,v:.4}]},
+ exe_count_bats:{v:2.16,as:'hero_dash_bat',w:'the Count finishes the hero: bats circle them, closer and closer',L:[{smp:'wail',r:2.2,n:5,s:.17,d:.12,c:1,hp:1500,v:.1},{smp:'leather',r:1.7,n:9,s:.1,d:.1,c:1,v:.45},{smp:'air',r:1.2,gl:[.6,1.6],a:.4,d:.95,c:.5,hp:400,v:.4}]},
+ exe_count_eyes:{v:1.3,as:'exe_due_heartbeat',w:'the Count finishes the hero: two eyes open behind them, a heart beats',L:[{smp:'thump',r:.6,lp:300,v:1},{smp:'thump',r:.52,t:.2,lp:260,v:.7}]},
+ exe_count_wings:{v:1.2,as:'hero_dash_bat',w:'the Count finishes the hero: his cape spreads like the wings of a giant bat',rv:.3,L:[{smp:'leather',r:.55,v:.8},{smp:'swh',r:.5,a:.05,v:.7},{smp:'cloth',r:.6,t:.1,v:.6},{smp:'deep',r:.7,t:.1,a:.1,d:.8,c:1,v:.25}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_war_toll:{v:1.45,as:'exe_war_heave',w:'Gorrak finishes the hero: the world goes dark, one deep toll',rv:.5,L:[{smp:'bell',r:.42,d:1.6,c:.8,lp:2400,v:.5},{smp:'low',r:.6,v:.45},{smp:'air',r:.5,a:.1,d:1.2,c:.8,lp:1200,v:.35}]},
+ exe_war_shadow:{v:2.37,as:'exe_war_breath',w:'Gorrak finishes the hero: his shadow grows up the sky',rv:.4,L:[{smp:'deep',r:.6,a:.2,d:1,c:.8,v:.5},{smp:'fire',r:.6,a:.25,d:1,c:.8,lp:1800,v:.4},{smp:'mxquake',r:.7,a:.2,d:.9,c:1,lp:500,v:.3}]},
+ exe_war_eyes:{v:1.51,as:'exe_war_breath',w:'Gorrak finishes the hero: two ember eyes open in the shadow',L:[{smp:'thump',r:.55,lp:320,v:.9},{smp:'jxfire',r:.8,d:.35,c:1.5,v:.35},{smp:'thump',r:.5,t:.22,lp:260,v:.6}]},
+ exe_war_cracks:{v:2.57,as:'exe_war_chop',w:'Gorrak finishes the hero: the ground bursts in fiery cracks from edge to edge',rv:.45,L:[{smp:'mxcrack',r:.7,d:.9,c:1,v:.7},{smp:'rubble',r:.7,t:.05,d:1,c:1,v:.5},{smp:'fire',r:.7,t:.05,a:.1,d:1.5,c:.8,v:.5},{smp:'thunder',r:.6,d:1.2,c:1,lp:700,v:.4}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_gol_dark:{v:1.95,as:'exe_gol_hum',w:'the golem finishes the hero: the world goes dark, stone hums',rv:.5,L:[{smp:'deep',r:.55,a:.1,d:1.5,c:.8,v:.5},{smp:'fxstone',r:.5,d:.9,c:1,v:.4},{smp:'low',r:.55,v:.4}]},
+ exe_gol_mount:{v:2.59,as:'exe_gol_rumble',w:'the golem finishes the hero: a whole mountain tears itself out of the earth',rv:.4,L:[{smp:'mxquake',r:.6,a:.15,d:1.3,c:.7,v:.7},{smp:'fxgrind',r:.55,a:.2,d:1.2,c:.8,v:.45},{smp:'rubble',r:.6,t:.25,d:1,c:1,v:.4},{smp:'mxcrack',r:.6,t:.05,d:.6,c:1.2,v:.4}]},
+ exe_gol_hang:{v:1.55,as:'exe_gol_loose',w:'the golem finishes the hero: the mountain hangs over them; a few pebbles fall',L:[{smp:'pebble',r:1.1,n:3,s:.11,ps:[0,3,-2],d:.1,c:1.5,v:.35},{smp:'fxgrit',r:.8,t:.1,d:.3,c:1.5,v:.15},{smp:'creak',r:.45,a:.1,d:.4,c:1,lp:600,v:.15}]},
+ exe_gol_sink:{v:1.55,as:'exe_gol_rumble',w:'the golem finishes the hero: the dust sinks and the mountain goes back into the earth',rv:.4,L:[{smp:'rubble',r:.55,a:.05,d:.8,c:1,v:.5},{smp:'fxsand',r:.7,a:.1,d:.9,c:.8,v:.45},{smp:'mxquake',r:.7,a:.1,d:.7,c:1,lp:400,v:.35}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_arc_circle:{v:1.78,as:'exe_arc_well',w:'Velisca finishes the hero: a circle of runes as wide as the sky opens behind them',rv:.5,L:[{smp:'mxarc',r:.55,a:.25,d:1.5,c:.8,v:.6},{smp:'gong',r:.8,a:.05,d:1.6,c:.8,lp:2600,v:.35},{smp:'air',gl:[.6,1.3],a:.4,d:1.4,c:.7,hp:500,v:.25}]},
+ exe_arc_click:{v:.955,as:'exe_arc_lock',w:'Velisca finishes the hero: the turning rings stop with a click',L:[{smp:'latch',r:.8,v:.9},{smp:'clunk',r:1.1,d:.12,c:2,v:.5},{smp:'tick',r:.7,t:.03,v:.5}]},
+ exe_arc_eye:{v:2.37,as:'exe_arc_cave',w:'Velisca finishes the hero: the star of rays closes like an eye into one point',rv:.4,L:[{smp:'exsuck',gl:[.8,2],d:.3,c:1,v:.7},{smp:'spell',gl:[1.6,.7],d:.28,c:1.2,lp:5000,v:.35},{smp:'exping',r:1.5,t:.22,d:.4,c:2,v:.5}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_nec_king:{v:2.16,as:'exe_nec_call',w:'Mortis finishes the hero: a skeleton king as tall as the sky rises out of the earth behind him',rv:.5,L:[{smp:'mxquake',r:.7,a:.1,d:1.3,c:.8,v:.7},{smp:'giant',r:.6,a:.15,d:1.2,c:.8,lp:1800,v:.4},{smp:'bones',r:.6,n:4,s:.22,d:.25,c:1.2,v:.35},{smp:'rubble',r:.7,t:.1,d:.9,c:1,lp:3000,v:.3}]},
+ exe_nec_jaw:{v:2.54,as:'exe_nec_call',w:'Mortis finishes the hero: the king\'s jaw opens',rv:.5,L:[{smp:'creak',r:.5,d:.7,c:.8,v:.6},{smp:'groan',r:.5,a:.1,d:.9,c:.8,lp:1500,v:.4},{smp:'breath',r:.5,t:.2,d:.7,c:1,v:.25}]},
+ exe_nec_pillar:{v:2.5,as:'exe_nec_swallow',w:'Mortis finishes the hero: the king\'s hands close, a pillar of green flame tears the soul loose',rv:.5,L:[{smp:'jxfire',r:.7,d:1.3,c:.8,v:.7},{smp:'boom',r:.7,d:.8,c:1.5,lp:600,v:.6},{smp:'wail',gl:[.7,1.5],a:.1,d:1.2,c:.8,lp:4000,v:.4},{smp:'bones',r:.8,d:.2,c:2,v:.4}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_sa_moon:{v:1.38,as:'exe_due_salute',w:'Sable finishes the hero: he is gone, and a giant white moon rises behind them',rv:.5,L:[{smp:'chime',r:.5,d:1.6,c:.8,v:.3},{smp:'air',r:.6,a:.2,d:1.2,c:.8,lp:1800,v:.4},{smp:'bell',r:.45,d:1.4,c:1,v:.18}]},
+ exe_sa_glint:{v:1.09,as:'exe_due_appear',w:'Sable finishes the hero: a step in the dark and a glint of steel',L:[{smp:'step',r:1.2,lp:1600,d:.09,c:1.5,v:.6},{smp:'exping',r:1.3,t:.04,d:.3,c:1,v:.4},{smp:'cloth',r:1.5,d:.08,c:1.5,v:.2}]},
+ exe_sa_flash:{v:1.35,as:'exe_due_line',w:'Sable finishes the hero: the flash, all is white moonlight',rv:.4,L:[{smp:'draw',r:1.3,v:.6},{smp:'ring',r:.8,d:1.2,c:.8,v:.5},{smp:'air',r:1.6,d:.3,c:1.5,hp:1200,v:.4}]},
+ exe_sa_cut:{v:1.66,as:'exe_due_cuts',w:'Sable finishes the hero: one of his five lines crosses the whole picture',L:[{smp:'swl',r:1.8,d:.1,c:1.5,v:.7},{smp:'exknife',r:1.4,d:.12,c:1.5,v:.35},{smp:'slice',r:1.3,d:.1,c:1.5,v:.3}]},
+ exe_sa_sheath:{v:1.04,as:'exe_due_salute',w:'Sable finishes the hero: he slides the blade home, and the click',L:[{smp:'sheath',r:.8,d:.34,c:.6,v:.6},{smp:'latch',r:1.3,t:.32,d:.1,c:1.5,v:.7},{smp:'tink',r:1.4,t:.33,d:.2,c:1,v:.3}]}
+});
+/* the sounds of the new beats (the others are as they were) */
+sfxReal({
+ exe_ch_plant:{v:1.07,as:'exe_cha_halt',w:'the Champion finishes the hero: he turns his sword and sets its point on the burning brand',rv:.3,L:[{smp:'swm',r:.8,d:.14,c:1.5,v:.5},{smp:'clunk',r:.8,t:.12,d:.3,c:1.5,v:.7},{smp:'ring',r:.7,t:.12,d:.8,c:1,v:.35},{smp:'armor',r:.9,d:.2,c:1.5,v:.25}]},
+ exe_ch_seal:{v:3.13,as:'exe_cha_pillar',w:'the Champion finishes the hero: the brand erupts, his sign stands in the fire like a seal',rv:.6,L:[{smp:'jxfire',r:.7,d:1.4,c:1,v:.6},{smp:'gong',r:.7,t:.03,d:1.8,c:.8,v:.4},{smp:'thunder',r:.9,d:.9,c:1.5,lp:1800,v:.4}]}
+});
 /* ---------- sound controls: the "Sound: on/off" button under the game, the O key, and the camp's Sound tab with every recipe and a play button ---------- */
 const snGroup=n=>{const r=SFX[n],z=rsGroup(n);if(z)return z;if(r&&r.g)return r.g;for(const [t,ks] of SNG)for(const k of ks.split(' '))if(k.endsWith('_')?n.startsWith(k):n===k)return t;return'More sounds'};
 /* how long a recipe sounds, in seconds (its longest layer, with repeats and delays) */
@@ -18232,13 +18870,14 @@ function drawWorld(){
  chests.forEach(drawChest);drawMats();
  drops.forEach(d=>{g.save();g.translate(d.x,d.y-5);g.rotate(1.2);g.fillStyle='#e8f0ff';g.fillRect(0,-1.4,12,2.8);g.fillStyle='#caa24a';g.fillRect(-2,-4,2.4,8);g.fillStyle='#3a2414';g.fillRect(-8,-1.6,6,3.2);g.restore();
   halo(d.x,d.y-6,16,'#c58bff',.6+.3*Math.sin(T*6));hnDrop(d)});
+ drBack();   /* the dark of a boss's wind-up: behind every warning, every foe and the hero (dr) */
  if(B&&!B.scGone&&!SCN){drawB.nw=0;mcWings();drawB.wd=1}   /* the Count's wings, behind every warning */
  zones.forEach(drawZone);for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,q=b.r*Math.min(1,.25+.95*(1-(1-u)*(1-u)));g.fillStyle='rgba('+rgbOf(b.c).join(',')+','+(.42*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(b.x,b.y,q,q*.2,0,0,TAU);g.fill()}
  ghosts.forEach(o=>{g.save();g.globalAlpha=clamp(o.dl/.45,0,1);g.translate(0,-(1-o.dl/.45)*30);drawE(o);g.restore()});
  for(const r of rms)rmDraw(r);
  enemies.forEach(o=>{if(!FLY[o.t]&&!o.dead)drawE(o)});
  if(B&&!B.scGone)drawB();else if(B&&B.rm)rmDraw(B.rm);
- drawCamp(0);if(SCN)scDraw('bk');
+ drMid();drawCamp(0);if(SCN)scDraw('bk');
  g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ&&PZ.x||0),P.y+2,15,4,0,0,TAU);g.fill();
  PSMD=1;try{drawP()}finally{PSMD=0}qfShim();   /* psm: only this hero blends */
  drawCamp(1);if(SCN)scDraw('fr');
@@ -18250,7 +18889,7 @@ function drawWorld(){
  if(P.shOut&&(cut||SCN||FG))P.shOut=null;   /* the thrown shield is back on the arm when a scene, the forge or the walk to the next island holds the game still, not frozen in the air */
  if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true,P.shSp||0)}
  pw.forEach(w=>{if(w.dz)return dzDrawW(w);const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
- eshots.forEach(drawShot);ckDraw();
+ drShots();eshots.forEach(drawShot);ckDraw();
  g.globalCompositeOperation='lighter';
  rings.forEach(r=>{const u=1-r.l/r.m;g.globalAlpha=Math.max(0,r.l/r.m);g.strokeStyle=r.c;g.lineWidth=5*(1-u)+1;g.beginPath();g.ellipse(r.x,r.y,r.R*u,r.R*u*.5,0,0,TAU);g.stroke();if(r.R>=85){g.globalAlpha*=.65;g.lineWidth=3*(1-u)+.8;g.beginPath();g.ellipse(r.x,r.y,r.R*u*.62,r.R*u*.31,0,0,TAU);g.stroke()}});
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
@@ -18298,10 +18937,11 @@ function draw(){sgCur();
  if(jnOn()){jnDraw();camP=cam;return}
  g.save();
  if(shake>.5){if(T-shT>=1/60||T<shT){shT=T;shx=Math.round((rnd()-.5)*shake*S)/S;shy=Math.round((rnd()-.5)*shake*S)/S}g.translate(shx,shy)}
+ if(DR.kx||DR.ky)g.translate(Math.round(DR.kx*S)/S,Math.round(DR.ky*S)/S);   /* the knock of a boss's blow (dr) */
  if(SCN)scCam();drawBg();if(mode==='title')titleSky();
  g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();if(mode==='title')titleCount();g.restore();
  g.restore();
- drawFront();
+ drawFront();drFront();
  if(SCN)g.globalAlpha=1-(SCN.ep?1:.8)*SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();sgDraw();
  if(cut){g.textAlign='center';g.font='11px '+FB;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
  if(mode==='title')drawTitle();
@@ -18317,8 +18957,10 @@ function step(dt){
  if(FG){forgeStep(dt);return}
  {const cw=hudCw();if(!(P.srW>0))for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}   /* not while Storm's Rage is wound up to be thrown: the key waits, as E and Q do, so the axe never leaves another weapon's hands */
  upP(dt);shSpStep(dt);srBkStep(dt);srLitStep(dt);platStep(dt);matStep(dt);
+ DRF=1;   /* from here to the end of the zones, what bursts is the bosses' (dr) */
  enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
+ DRF=0;
  if(rms.length)rmsStep(dt);
  if(mode!=='play')return;
  touchFoes(dt);
@@ -18370,7 +19012,7 @@ function step(dt){
    if(ducks())return true;
    sw6shot(a,'h');hurtP(a.d,a.pc);return false}
   return true});
- zones=zones.filter(z=>{
+ DRF=1;zones=zones.filter(z=>{
   if(!z.done){z.t-=dt;if(z.t<=0){z.done=1;z.fl=.3;shake=Math.max(shake,z.r>300?16:10);
     if(z.bolt){const rod=srRod();if(sw5TS!==sw5F){sw5TS=sw5F;sfx('thunder_strike',{x:rod?P.x:z.x})}if(rod)srRodHit(z);else{bolts.push({x:z.x,y:G,y0:Math.min(-10,P.y-460),l:.22,sd:rnd()*100});ring(z.x,G,60,'#ffe14a');spark(z.x,G-8,'#fff3a0',14);for(let i=0;i<12;i++)spark(z.x+(rnd()-.5)*z.r*1.6,G-6,'#fff3a0',1);blasts.push({x:z.x,y:G,r:z.r,c:'#ffe14a',l:.4,m:.4,dl:0});flash=Math.max(flash,.2);
      if(Math.abs(P.x-z.x)<z.r&&P.hurt<=0){hurtP(z.d);if(P.hurt>0)srStruck()}for(const o of foes())if(o!==B&&!o.mini&&Math.abs(o.x-z.x)<z.r)hurtFoe(o,22,'X')}}
@@ -18379,7 +19021,7 @@ function step(dt){
     else{blast(z.x,z.r,z.c);if(z.t>-dt&&!z.sw6q)sw6burst(z.x,z.r);
      if(P.y>G-36&&Math.abs(P.x-z.x)<z.r&&P.hurt<=0){if(P.blk&&P.bt<=pwin()&&smax())parryFx(P.x,P.y-30);else hurtP(z.d,z.pc)}}}}
   else z.fl-=dt;
-  return!z.done||z.fl>0});
+  return!z.done||z.fl>0});DRF=0;drStep(dt);
  chests.forEach(c=>{const sw6v=c.vy;land(c,dt);if(c.on&&sw6v>60)sw6one('chest_land',{x:c.x,v:clamp(sw6v/500,.5,1)});if(c.open)c.open+=dt});
  drops=drops.filter(d=>{const sw6v=d.vy;land(d,dt);if(d.on&&sw6v>60)sw6one('dagger_drop',{x:d.x,v:clamp(sw6v/450,.4,.9)});if(P.dg<2&&Math.abs(P.x-d.x)<26&&Math.abs(P.y-d.y)<44){P.dg++;hnPick(d);sw6one('dagger_pickup');spark(d.x,d.y-6,'#c58bff',8);pops.push({x:P.x,y:P.y-66,t:'Dagger back',l:.8,c:'#c58bff'});return false}return true});
  PL.forEach(p=>{if(p.dead>0){p.dead-=dt;if(p.dead<=0){p.dead=0;if(sw5LR!==sw5F){sw5LR=sw5F;sfx('sw5_ledge_return',{x:p.x+p.w/2,v:.6})}}}if(p.warn>0)p.warn-=dt});
