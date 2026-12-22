@@ -264,7 +264,7 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 /* the game's version, MAJOR.MINOR.PATCH: new features raise the middle number, fixes the last one. The git tags carry the same numbers.
    A build that is not final carries a stage: MAJOR.MINOR.PATCH-beta.N, -pre.N (Pre-Release) or -rc.N. A final release has no stage (1.7.0).
    Order, oldest to final: beta, pre, rc, release. The title screen shows the stage next to the number (VERSION_LABEL) */
-const VERSION='1.8.0-beta.1';
+const VERSION='1.9.0';
 const STAGE_NAMES={beta:'Beta',pre:'Pre-Release',rc:'RC'};
 const VERSION_PARTS=/^(\d+\.\d+\.\d+)(?:-([a-z]+)\.(\d+))?$/.exec(VERSION);
 const VERSION_STAGE=VERSION_PARTS&&VERSION_PARTS[2]||'';   /* '' for a final release */
