@@ -19,7 +19,7 @@ A build for one OS only works on that OS (a Mac builds the Mac app). The GitHub 
 
 ## Version: the app and the web game are the same number
 
-There is one version, `const VERSION` in `count-carmine/index.html`, recorded in `version.json` at the top of the repository. `python3 scripts/version.py set <version>` writes both and `tauri.conf.json`; `prep.js` refuses to build if they disagree and copies it into the app, so the app, its installers and the title screen all show the same text (for example `1.7.0-beta.1`, shown as "v1.7.0 Beta 1").
+There is one version, in `count-carmine/version.json`. `python3 scripts/version.py set <version>` writes it and copies it into `tauri.conf.json`. The game reads `version.json` when it starts (the build copies the file next to `index.html` in `dist/`), so the app, its installers and the title screen all show the same text (for example `1.9.0`, or `1.9.0-beta.1` shown as "v1.9.0 Beta 1").
 
 - The app carries its own copy of the game. It does not load the web one, so it also works offline.
 - The web game (GitHub Pages) and the app are separate builds of the same file. They match when they are built from the same commit.
@@ -40,7 +40,7 @@ If the private key is lost, installed apps can never update again. A new key mea
 
 ## Release steps (owner)
 
-1. Run `python3 scripts/version.py set 1.7.0-beta.1` in a pull request and merge it.
+1. Run `python3 scripts/version.py set <version>` in a pull request and merge it.
 2. Create the release with a tag that ends in `-app` (a date such as `2026.12.22-app`) or starts with `v`: `gh release create 2026.12.22-app --target main --title ... --notes-file ...`. The tag is only a name; the version inside the app is `VERSION`. If the release already exists and no build ran, start one: `gh workflow run build-app.yml -f tag=2026.12.22-app`.
 3. The workflow `.github/workflows/build-app.yml` builds:
    - Windows: `Count-Carmine.exe` (NSIS installer). No `.msi`: it cannot have a version like `beta.1`.
@@ -48,7 +48,7 @@ If the private key is lost, installed apps can never update again. A new key mea
    - Linux: `Count-Carmine.AppImage`.
    - The file names have no version in them (so a download link never changes). The version is the release's tag and title. The update files use the same names (`.app.tar.gz`, `.sig`) and `latest.json` points at them.
 4. They appear on a GitHub Release, marked "pre-release" while the version has a stage.
-5. Record it: `python3 scripts/version.py shipped tauri 1.7.0-beta.1` in a pull request (`platforms.tauri` in `version.json`).
+5. Record it: `python3 scripts/version.py shipped tauri <version>` in a pull request (`platforms.tauri` in `count-carmine/version.json`).
 
 One time setup: in the repository's Settings, Secrets, add `TAURI_SIGNING_PRIVATE_KEY` (the whole text of the private key file) and `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` (empty for the current key).
 

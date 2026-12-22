@@ -1,5 +1,6 @@
 name: Version check
-# Every pull request: index.html VERSION, version.json and the app's tauri.conf.json must agree.
+# Every pull request: version.json (the only place the version lives) and the app's tauri.conf.json must agree,
+# and index.html must not write a version into the page.
 # Fix a failure with: python3 scripts/version.py set <version>  (raising the version is the owner's job)
 on:
   pull_request:

@@ -17,9 +17,8 @@ How each part of the game works is in [`docs/game-notes.md`](docs/game-notes.md)
 
 | Path | What it is |
 | --- | --- |
-| `count-carmine/` | The game: `index.html` (all of it), `server.py` (the local save server), `start-game.command` (starts both). |
+| `count-carmine/` | The game: `index.html` (all of it), `version.json` (**the only place the version is written**, written by `scripts/version.py`), `server.py` (the local save server), `start-game.command` (starts both). |
 | `count-carmine-app/` | The desktop app (Tauri) that wraps the game for Windows, macOS and Linux. Its own `README.md`. |
-| `version.json` | The version, its release stage, and what each platform has. Written by `scripts/version.py`. |
 | `scripts/version.py` | Sets and checks the version everywhere it is written. |
 | `docs/game-notes.md` | How each part of the game works, one section per feature. |
 | `count-carmine-tests/` | The tests (`kit/suite/`) and the tools that run them (`kit/`). `kit/work/` holds each feature's notes and edit lists. |
@@ -60,7 +59,7 @@ A test build carries a stage after the number. Oldest to final: beta, pre, rc, r
 - A stage comes before its final release: `1.7.0-beta.1` is older than `1.7.0`. `v1.7.0` was released before stages existed, so the next build must be numbered above it (`1.7.1-...` or `1.8.0-...`). `scripts/version.py check` warns while the version is below the newest tag.
 
 ### Where the version is written
-`const VERSION` near the top of the script in `count-carmine/index.html` is what the game shows (`STAGE_NAMES`, `VERSION_STAGE` and `VERSION_LABEL` next to it are worked out from it). It is copied to `version.json` and to the app's `count-carmine-app/src-tauri/tauri.conf.json`. **Never edit any of the three by hand.** Every version change goes through the script, which writes all three at once:
+**Only in `count-carmine/version.json`.** Do not write a version number anywhere else: not in `index.html` (the game and the app read `version.json` when they start, and the title screen shows it), not in a README, not in a workflow. `count-carmine-app/src-tauri/tauri.conf.json` is a copy that the script keeps in step. **Never edit `version.json` or `tauri.conf.json` by hand, and never put a `const VERSION = '...'` back into `index.html`.** Every version change goes through the script:
 
 ```sh
 python3 scripts/version.py set 1.8.0-beta.1   # owner only: raise the version
@@ -86,7 +85,7 @@ python3 scripts/version.py check              # do they all agree? (every pull r
 
 - The top part (`version` to `label`) is the version in the code on this branch. `stage` is `release` for a final release.
 - `platforms` says what each platform **really has right now**, which can lag behind: `web` is the public play link, `tauri` is the desktop app's latest GitHub Release. `null` means never shipped. Change it only after shipping (see Shipping), with `python3 scripts/version.py shipped <web|tauri> <version>`.
-- The check (`.github/workflows/version-check.yml`, on every pull request and on `main`) fails when `index.html`, `version.json` and `tauri.conf.json` disagree, when the version is not MAJOR.MINOR.PATCH with an allowed stage, or when a platform claims a version newer than the code. A red check means: do not edit `version.json` by hand, run the script. The app's build (`build-app.yml`, `count-carmine-app/scripts/prep.js`) runs the same check.
+- The check (`.github/workflows/version-check.yml`, on every pull request and on `main`) fails when `version.json` and `tauri.conf.json` disagree, when `index.html` writes a version number into the page or stops reading `version.json`, when the version is not MAJOR.MINOR.PATCH with an allowed stage, or when a platform claims a version newer than the code. A red check means: do not edit `version.json` by hand, run the script. The app's build (`build-app.yml`, `count-carmine-app/scripts/prep.js`) runs the same check.
 
 ### Version rules
 - Raising the version, tagging and releasing are the owner's job. Change the version only when the owner has asked for it, with `set`, in the pull request.
@@ -95,8 +94,8 @@ python3 scripts/version.py check              # do they all agree? (every pull r
 - A final release gets a numbered copy in `count-carmine-backups/`. Test builds do not, unless the owner asks.
 
 ## Shipping
-- **Web** (the public play link, https://peterhao2003.github.io/count-carmine-game/): the `index.html` of a second repository, `peterhao2003/count-carmine-game`. It does not follow `main`. After a tested change is merged, the owner (or a helper the owner asks) copies `count-carmine/index.html` there, commits, and checks that the live page has the same sha256 as the file on `main`. Then `python3 scripts/version.py shipped web <version>` in a pull request. Untested builds never go there: real players and their saves are on that link.
-- **Desktop app** (tauri): pushing a tag `v<version>` runs `.github/workflows/build-app.yml`, which builds Windows, macOS and Linux, publishes a GitHub Release (a pre-release while there is a stage) and the update feed installed apps read. The tag must equal `VERSION`. Then `python3 scripts/version.py shipped tauri <version>` in a pull request. More in `count-carmine-app/README.md`.
+- **Web** (the public play link, https://peterhao2003.github.io/count-carmine-game/): the `index.html` of a second repository, `peterhao2003/count-carmine-game`. It does not follow `main`. After a tested change is merged, the owner (or a helper the owner asks) copies `count-carmine/index.html` **and `count-carmine/version.json`** there (the page reads the version from the file next to it, so both go together), commits, and checks that the live page has the same sha256 as the file on `main`. Then `python3 scripts/version.py shipped web <version>` in a pull request. Untested builds never go there: real players and their saves are on that link.
+- **Desktop app** (tauri): pushing a tag that starts with `v` or ends with `-app` (a date such as `2026.12.22-app` works: the tag is only a name, the version is in `version.json`) runs `.github/workflows/build-app.yml`, which builds Windows, macOS and Linux, publishes a GitHub Release (a pre-release while there is a stage) and the update feed installed apps read. Then `python3 scripts/version.py shipped tauri <version>` in a pull request. More in `count-carmine-app/README.md`.
 
 ## Run and test
 - **Play:** `count-carmine/start-game.command` starts the game on http://localhost:3400 and keeps saves in `count-carmine-saves/`.

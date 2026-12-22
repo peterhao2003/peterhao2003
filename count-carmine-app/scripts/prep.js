@@ -1,15 +1,15 @@
-// Copies the game into dist/ (what the app loads) and gives the app the game's own version.
-// The version lives in count-carmine/index.html (const VERSION); version.json records it (scripts/version.py).
+// Copies the game and its version.json into dist/ (what the app loads) and gives the app the same version.
+// The version lives only in count-carmine/version.json (python3 scripts/version.py set <version>); the game reads it from there.
 const fs = require('fs'), path = require('path');
 const root = path.join(__dirname, '..');
-const html = fs.readFileSync(path.join(root, '..', 'count-carmine', 'index.html'), 'utf8');
-const m = /const VERSION='([^']+)'/.exec(html);
-if (!m) throw new Error('const VERSION not found in count-carmine/index.html');
-// version.json (top of the repository) must say the same: python3 scripts/version.py set <version> writes both
-const rec = JSON.parse(fs.readFileSync(path.join(root, '..', 'version.json'), 'utf8'));
-if (rec.version !== m[1]) throw new Error(`version.json says ${rec.version} but index.html VERSION is ${m[1]}: run python3 scripts/version.py set ${m[1]}`);
+const game = path.join(root, '..', 'count-carmine');
+const html = fs.readFileSync(path.join(game, 'index.html'), 'utf8');
+const ver = fs.readFileSync(path.join(game, 'version.json'), 'utf8');
+const m = [null, JSON.parse(ver).version];
+if (!m[1]) throw new Error('no version in count-carmine/version.json');
 fs.mkdirSync(path.join(root, 'dist'), { recursive: true });
 fs.writeFileSync(path.join(root, 'dist', 'index.html'), html);
+fs.writeFileSync(path.join(root, 'dist', 'version.json'), ver);
 const cfgPath = path.join(root, 'src-tauri', 'tauri.conf.json');
 const cfg = JSON.parse(fs.readFileSync(cfgPath, 'utf8'));
 // window title: "[Pre-Release] " while the version has a stage (beta, pre, rc), none for a final release

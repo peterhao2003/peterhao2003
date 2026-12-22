@@ -248,6 +248,12 @@ class Handler(BaseHTTPRequestHandler):
                        'renamed, close the Terminal window and double-click start-game.command again), then reload this page.' % HERE)
                 return self.send(500, msg.encode('utf-8'), 'text/plain; charset=utf-8')
             return self.send(200, body, 'text/html; charset=utf-8')
+        if self.path.split('?')[0] == '/version.json':
+            try:
+                with open(os.path.join(HERE, 'version.json'), 'rb') as f:
+                    return self.send(200, f.read(), 'application/json; charset=utf-8')
+            except OSError:
+                return self.reply(404, {'error': 'not found'})
         if self.path == '/__save/info':
             return self.reply(200, {'app': 'count-carmine', 'folder': SAVES, 'version': VERSION})
         n = SLOTS.get(self.path)

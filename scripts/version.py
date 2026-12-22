@@ -1,12 +1,11 @@
 #!/usr/bin/env python3
-"""Keeps the version in step everywhere it is written.
+"""The one place the version lives: count-carmine/version.json.
 
-The game's version is `const VERSION` in count-carmine/index.html (the game reads it there, also offline).
-version.json at the top of the repository is a record of it that people, tools and the app's build can read,
-plus what each platform (web, tauri) has really been given. This script writes them all, and checks them.
+Nothing else holds the number. The game (index.html) and the desktop app read version.json when they start, and
+count-carmine-app/src-tauri/tauri.conf.json is copied from it by this script. Never edit version.json by hand.
 
-  python3 scripts/version.py check                   fails if any of them disagree (every pull request runs this)
-  python3 scripts/version.py set 1.8.0-beta.1        the owner raises the version: index.html, version.json, tauri.conf.json
+  python3 scripts/version.py check                   fails if anything disagrees or index.html hardcodes a version (every pull request runs this)
+  python3 scripts/version.py set 1.8.0-beta.1        the owner raises the version: version.json and tauri.conf.json
   python3 scripts/version.py shipped web 1.8.0-beta.1     record what a platform now has (after copying it to the public link,
   python3 scripts/version.py shipped tauri 1.8.0-beta.1   or after the app's release is published)
 """
@@ -14,7 +13,7 @@ import json, os, re, subprocess, sys
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, 'count-carmine', 'index.html')
-JSONF = os.path.join(ROOT, 'version.json')
+JSONF = os.path.join(ROOT, 'count-carmine', 'version.json')
 TAURI = os.path.join(ROOT, 'count-carmine-app', 'src-tauri', 'tauri.conf.json')
 
 STAGES = ['beta', 'pre', 'rc']                       # oldest to newest; no stage = final release
@@ -24,7 +23,7 @@ PLATFORMS = {
     'tauri': 'GitHub Releases of peterhao2003/peterhao2003 (tag v<version>); installed apps update from it',
 }
 VRX = re.compile(r'^(\d+)\.(\d+)\.(\d+)(?:-(beta|pre|rc)\.([1-9]\d*))?$')
-GRX = re.compile(r"const VERSION='([^']*)'")
+HARD = re.compile(r"""(?:const|let|var)\s+VERSION\s*=\s*['"`]\s*v?\d""")   # a version number written into index.html
 
 
 def parse(v):
@@ -67,15 +66,12 @@ def write(p, s):
 
 
 def game_version():
-    m = GRX.findall(read(GAME))
-    if len(m) != 1:
-        raise SystemExit(f"error: expected one const VERSION='...' in count-carmine/index.html, found {len(m)}")
-    return m[0]
+    return load_json().get('version')
 
 
 def load_json():
     if not os.path.exists(JSONF):
-        raise SystemExit('error: version.json is missing (python3 scripts/version.py set <version> makes it)')
+        raise SystemExit('error: count-carmine/version.json is missing (python3 scripts/version.py set <version> makes it)')
     return json.loads(read(JSONF))
 
 
@@ -85,19 +81,22 @@ def dump_json(d):
 
 def check():
     errs, warns = [], []
-    v = game_version()
+    d = load_json()
+    v = d.get('version')
     try:
         parse(v)
     except ValueError as e:
-        errs.append(f'index.html VERSION: {e}')
-    d = load_json()
-    if d.get('version') != v:
-        errs.append(f"version.json says {d.get('version')!r} but index.html VERSION is {v!r}. "
-                    "Change versions with: python3 scripts/version.py set <version>")
-    elif not errs:
+        errs.append(f'version.json version: {e}')
+    html = read(GAME)
+    if HARD.search(html):
+        errs.append("count-carmine/index.html writes a version into the page (const VERSION = '...'). "
+                    "The version lives only in count-carmine/version.json; the page reads it. Remove it.")
+    if "fetch('version.json'" not in html:
+        errs.append("count-carmine/index.html does not read version.json any more (fetch('version.json'...)).")
+    if not errs:
         for k, want in record(v).items():
             if d.get(k) != want:
-                errs.append(f'version.json {k} is {d.get(k)!r}, should be {want!r} for {v}')
+                errs.append(f'version.json {k} is {d.get(k)!r}, should be {want!r} for {v}. Change versions with: python3 scripts/version.py set <version>')
     if os.path.exists(TAURI):
         tv = json.loads(read(TAURI)).get('version')
         if tv != v:
@@ -140,10 +139,6 @@ def set_version(v):
         parse(v)
     except ValueError as e:
         raise SystemExit(f'error: {e}')
-    s = read(GAME)
-    if len(GRX.findall(s)) != 1:
-        raise SystemExit("error: expected one const VERSION='...' in count-carmine/index.html")
-    write(GAME, GRX.sub(lambda _: f"const VERSION='{v}'", s, count=1))
     d = load_json() if os.path.exists(JSONF) else {}
     pl = d.get('platforms') or {}
     out = record(v)
