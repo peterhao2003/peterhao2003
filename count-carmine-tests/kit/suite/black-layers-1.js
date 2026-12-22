@@ -8,13 +8,15 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  /* the mean of a 7 x 7 block of screen pixels: for the ledge, whose texture has grains a pixel wide */
  const pxm=(x,y)=>{const d=g.getImageData(Math.round(x*S)-3,Math.round(y*S)-3,7,7).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/49)};
  /* what the screen shows: sky, far hills, ground, the middle of the first ledge in view */
- const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:px(400,G+40),ledge:p?pxm(p.x+p.w/2-cam,p.y+16):99}};
+ /* the ground is stone or earth with dark joints: a patch of it, not one point (right of the weapon bar, which is no layer) */
+const pxw=(x,y)=>{const w=61,h=31,d=g.getImageData(Math.round(x*S)-30,Math.round(y*S)-15,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/w/h)};
+const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:pxw(600,G+40),ledge:p?pxm(p.x+p.w/2-cam,p.y+16):99}};
  const lit=o=>o.sky>30&&o.hill>30&&o.ground>30&&o.ledge>30;
  /* the same picture: sky, hills and ground to the value; the ledge within a margin, because a ledge bobs by parts of a pixel. One pixel of
     it fell on a neighbouring grain of its texture now and then (the check failed in about one run of six, and once more by 70 against 60 in a
     full suite run on 2026-12-22), so the ledge is read as the mean of a block of pixels (pxm) */
  const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&a.ground===b.ground&&Math.abs(a.ledge-b.ledge)<=60;
- const layers=()=>[groundCv,decorCv,grassCv,BGC&&BGC.far.cv,BGC&&BGC.h0&&BGC.h0.cv,BGC&&BGC.h1&&BGC.h1.cv,BGC&&BGC.cloud].concat(PL.map(p=>p.cv),PL.map(p=>p.gv)).filter(c=>c);
+ const layers=()=>[groundCv,decorCv,grassCv].concat(BGC?Object.values(BGC).map(v=>v&&v.cv||v):[],PL.map(p=>p.cv)).filter(c=>c&&c.getContext);
  const heals=()=>typeof kbHeals==='number'?kbHeals:0;
 
  /* 1. the browser throws the contents of the layers away */
@@ -27,7 +29,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  rec('the picture is the same as before the loss',same(a2,a0),{a0,a2});
  rec('the scale and the game state are untouched by the repaint',S===S0&&JSON.stringify(rs)===JSON.stringify([P.x,P.hp,P.st,enemies.length,PL.length,wv]),{S,S0});
  /* 1b. only the sky is lost (an opaque layer) */
- BGC.far.cv.width=BGC.far.cv.width;play(12);const a3=see();rec('a lost sky alone is found by the round of single looks and painted again within 12 s',lit(a3),a3);
+ BGC.far.cv.width=BGC.far.cv.width;play(kbLayers().length+2);const a3=see();rec('a lost sky alone is found by the round of single looks (one picture a second) and painted again within '+(kbLayers().length+2)+' s',lit(a3),a3);play(1.5);   /* the new pictures are looked at once before the next loss */
  /* 1c. the page comes back from another tab with lost layers */
  layers().forEach(c=>{c.width=c.width});T+=5;document.dispatchEvent(new Event('visibilitychange'));play(.2);const a4=see();rec('coming back to the page repaints lost layers at once',lit(a4),a4);
 
@@ -53,7 +55,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  const a5=see();out.data.limit={denied,firstBlack,live:live(),S};
  rec('with a 384 MB canvas limit island 20 is still painted (base: black from about island 12)',lit(a5)&&!firstBlack,{a5,firstBlack,denied});
  /* 4b. garbage from elsewhere fills the limit: the game must fall back to a smaller scale and paint */
- const junk=[];for(let i=0;i<19;i++){const c=document.createElement('canvas');c.width=4000;c.height=1250;junk.push(c)}   /* 380 MB held by "someone else" */
+ const mb=l=>l.reduce((m,c)=>m+c.width*c.height*4,0)/1048576,need=mb(kbLayers()),junk=[];kbHeal(0);kbDrop();const base=mb(all);   /* what stays alive when a heal has given back all it can */
+ /* "someone else" holds so much that the isle's own pictures have six tenths of the room they need at this sharpness, even after a heal */
+ for(let left=LIMIT-base-need*.6;left>.5;left-=mb([junk[junk.length-1]])){const c=document.createElement('canvas');c.width=4000;c.height=Math.min(1250,Math.floor(left*1048576/16000));junk.push(c)}out.data.need=[+need.toFixed(1),+base.toFixed(1)];
  const S1=S,d1=denied,h1=heals();isle(19,'dusk');play(9);const a6=see();out.data.fallback={S1,S,live:live(),denied:denied-d1,heals:heals()-h1};
  rec('when the limit is nearly full the layers are made less sharp and painted (scale '+S1+' to '+S+')',lit(a6)&&S<S1,{a6,S,S1});
  junk.forEach(c=>{c.width=c.height=0});HTMLCanvasElement.prototype.getContext=gc;
@@ -64,8 +68,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  play(6);const a7=see();HTMLCanvasElement.prototype.getContext=gc;
  rec('pictures without a context do not stop the game and are painted again',!thr&&lit(a7),{thr,a7});
  /* 6. the painter throws once: it is tried again */
- const bg=buildGround;let n=0;buildGround=function(){if(n++<1)throw new Error('kbt');return bg()};let thr2='';
- try{isle(19,'dusk');play(1)}catch(e){thr2=String(e)}buildGround=bg;const a8=see();
+ const bg=izGround;let n=0;izGround=function(){if(n++<1)throw new Error('kbt');return bg()};let thr2='';
+ try{isle(19,'dusk');play(1)}catch(e){thr2=String(e)}izGround=bg;const a8=see();
  rec('a layer painting that fails once is tried again',lit(a8),{thr2,a8});
  out.data.heals=heals();
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();
