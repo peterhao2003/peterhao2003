@@ -1,0 +1,79 @@
+# the recordings in the game's sound file (read by make-bank.py). name: collection letter / file name [@start-end seconds] [*fade seconds]
+# the hero, cloth and bodies
+step: k/footstep00 k/footstep01 k/footstep02 k/footstep05 k/footstep07 k/footstep08
+cloth: k/cloth2 p/inventory_cloth p/inventory_cloth-heavy k/cloth4
+leather: k/handleSmallLeather k/handleSmallLeather2 k/dropLeather
+body: v/hit_01 a/hit_04 k/bookPlace1 k/bookPlace3 b/hit_06
+slap: k/chop v/hit_02 b/hit_08 d/attack_01
+smack: b/hit_01@0-0.35*.1 b/hit_03 a/hit_01 a/hit_03
+thump: d/stomp_01
+low: b/hit_02@0-0.5*.2 m/wood_hit_09
+flesh: t/mud_24 t/mud_25 t/mud_06
+# blades and metal
+swl: s/10 s/11 s/12 s/13
+swm: s/6 s/7 s/9 s/4 p/battle_swing p/battle_swing3
+swh: q/swish_4 s/3 s/8 p/battle_swing2
+swr: q/swish_2
+spin: q/swish_3
+slice: r/blade_01 r/blade_02 r/blade_03
+draw: p/battle_sword-unsheathe3 p/battle_sword-unsheathe4 p/battle_sword-unsheathe5
+clash: m/metal_hit_04 m/metal_hit_05 m/hammer_03 b/metal_hit_06 m/metal_hit_01
+clang: m/metal_sheet_01 b/metal_hit_03 b/metal_hit_04 m/metal_sheet_04
+clunk: b/metal_hit_05 v/metal_hit_01@0-0.45*.15 m/metal_slam_01 a/metal_01
+ring: p/inventory_metal-ringing a/bell_02
+tink: p/inventory_metal-small2 b/metal_falling_04 v/metal_06 b/metal_hit_01
+armor: p/inventory_chainmail1 p/inventory_chainmail2 p/inventory_armor-light
+scrap: b/metal_falling_02 m/metal_falling_01@0-0.9*.2
+# wood, bones, the bow
+knock: m/wood_hit_05 m/wood_hit_07 b/wood_hit_01 m/wood_hit_06
+snap: m/wood_breaking_01 b/wood_breaking_03 b/wood_breaking_04 b/breaking_02
+bones: m/wood_falling_02 m/wood_falling_04 m/wood_falling_06 r/item_wood_01
+creak: m/wood_squeak_01 m/wood_squeak_02 k/creak3
+bow: q/Bow
+spring: a/spring_05 a/spring_07
+# foes
+beast: p/gutteral-beast_mnstr1 p/gutteral-beast_mnstr12 p/gutteral-beast_mnstr15 p/gutteral-beast_mnstr10 p/gutteral-beast_mnstr3
+growl: p/gutteral-beast_mnstr4 p/gutteral-beast_mnstr6 p/gutteral-beast_mnstr7 p/gutteral-beast_mnstr9 p/gutteral-beast_mnstr13
+wolf: p/misc_wolfman p/gutteral-beast_mnstr8 p/gutteral-beast_mnstr2
+ogre: p/ogre_ogre1 p/ogre_ogre2 p/ogre_ogre3 p/ogre_ogre4 p/ogre_ogre5
+shade: p/shade_shade1 p/shade_shade2 p/shade_shade3 p/shade_shade5 p/shade_shade14
+wail: p/shade_shade6 p/shade_shade10 p/shade_shade12 p/shade_shade13
+slime: p/slime_slime1 p/slime_slime3 p/slime_slime4 p/slime_slime5 p/slime_slime10
+splat: p/slime_slime6 p/slime_slime8 p/slime_slime9 w/slime_08
+spit: c/spit_01 c/spit_03 c/spit_02
+bug: c/bug_02 c/bug_03 d/bug_10 d/bug_13
+yelp: c/hurt_01 c/hurt_03 d/die_01 d/die_02
+troll: c/troll_02 c/troll_03 c/troll_01
+groan: c/monster_03 c/monster_06 c/grunt_03 c/grunt_05
+scream: c/scream_02@0-0.75*.2 d/monster_13 c/scream_01@0-0.75*.2
+breath: c/breath d/breath_02
+# water
+splash: w/splash_02 w/splash_12 w/splash_13 w/splash_08
+drip: w/splash_15 w/splash_06 w/splash_14
+plop: w/splash_09 w/splash_10 w/splash_03@0-0.2*.06
+bubble: w/bubble_01 w/bubble_02 p/inventory_bubble p/inventory_bubble3
+# rock, glass, fire, thunder
+rock: b/rock_breaking_01 b/rock_falling_09 b/rock_falling_02
+rubble: r/stones_01 r/stones_02 r/stones_03 b/rock_falling_01
+pebble: r/stones_04 b/rock_falling_04 b/rock_falling_05
+glass: b/glass_breaking_03 b/glass_breaking_04 b/glass_falling_03
+chime: v/glass_01 v/glass_04 b/glass_hit_01 a/glass_02
+bang: g/bang_02@0-0.7*.3 g/bang_07@0-0.7*.3 g/bang_05@0-0.6*.2
+boom: g/cannon_01@0-0.95*.3 g/cannon_04@0-0.85*.3 g/bang_03@0-0.9*.3
+shot: g/shot_01 a/explosion
+thunder: v/thunder_01@0-2.8*1.2
+fire: r/spell_fire_07 r/spell_fire_02@0-0.85*.3 r/spell_fire_06@0-0.95*.3
+spell: r/spell_01 r/spell_02 p/battle_magic1
+air: v/air_02@0-0.9*.3 v/air_03
+gong: a/gong_01@0-1.3*.5
+bell: a/bell_01@0-1.2*.4
+# things and buttons
+coin: r/item_coins_01 r/item_coins_02 k/handleCoins2 p/inventory_coin3
+gem: r/item_gem_02 r/item_gem_03 r/item_stone_02
+wood: r/item_wood_03 r/wood_02 r/item_wood_02
+latch: k/metalLatch r/lock_02 r/lock_01
+tick: u/switch10 u/switch11 u/rollover4
+tock: u/click3 u/rollover5 u/click1
+page: k/bookFlip2 k/bookFlip3
+door: k/doorOpen_1 k/doorClose_4
+lid: m/door_open_01 m/wood_misc_06 m/wood_misc_03
