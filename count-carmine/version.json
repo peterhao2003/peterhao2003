@@ -1,13 +1,13 @@
 {
-  "version": "1.9.0",
-  "number": "1.9.0",
+  "version": "1.9.1",
+  "number": "1.9.1",
   "stage": "release",
   "build": 0,
   "prerelease": false,
-  "label": "v1.9.0",
+  "label": "v1.9.1",
   "platforms": {
     "web": {
-      "version": "1.9.0",
+      "version": "1.9.1",
       "where": "https://peterhao2003.github.io/count-carmine-game/ (index.html of peterhao2003/count-carmine-game)"
     },
     "tauri": {
