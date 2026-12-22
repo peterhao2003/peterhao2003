@@ -1584,7 +1584,7 @@ function debris(x,y,c,n){if(fx.length>700)return;for(let i=0;i<n;i++)fx.push({x:
 function ring(x,y,R,c){rings.push({x,y,l:.4,m:.4,R,c})}
 /* a star-shaped flash where a blow lands */
 let bursts=[];
-function impact(x,y,c,big,a,s,w){if(bursts.length<60)bursts.push({x,y,c,big:big?1:0,a:a===undefined?rnd()*PI:a,l:big?.22:.16,m:big?.22:.16,s:s||1,w})}   /* w: the weapon whose blow it is (its mark: GXH) */
+function impact(x,y,c,big,a,s,w){if(bursts.length<60)bursts.push({x,y,c,big:big?1:0,a:a===undefined?rnd()*PI:a,l:big?.34:.25,m:big?.34:.25,s:s||1,w})}   /* w: the weapon whose blow it is (its mark: GXH) */
 /* an area attack on the ground; c is the attacker's colour */
 function mkZone(x,r,t,d,c,pc){zones.push({x,r,t,m:t||1,d,c:c||ZRED,pc})}
 /* an air burst: a warned circle up in the air. It hits a hero who is off the ground inside it (jumping, or on a platform) and never one standing on the ground,
@@ -1702,7 +1702,7 @@ function miniDown(o){
  eshots=[];zones=[];timers=[];PL.forEach(p=>{p.warn=0});sw4S('mini_down',o);
  chests.push({x:clamp(o.x,80,WW-150),y:o.y-30,vy:-320,open:0,item:gs.nol?'':pickItem()});
  say(EN[o.t].nm+' is defeated! A chest drops',3.2)}
-function dmg(o,a,c,crit){const d=a*P.mul;o.hp-=d;impact(o.x+(rnd()-.5)*12*(o.sc||1),cy(o)+(rnd()-.5)*14,c||'#ffffff',crit||a>=16,(P.x<o.x?0:PI)+(rnd()-.5)*1.2,1,P.w===4&&P.fst?'fists':P.w);ST.dealt+=d;SS.dealt+=d;if(P.ls)P.hp=Math.min(P.mh,P.hp+d*P.ls);bdHit(o,d);
+function dmg(o,a,c,crit){const d=a*P.mul;o.hp-=d;o.gxC=c||'#ffffff';impact(o.x+(rnd()-.5)*12*(o.sc||1),cy(o)+(rnd()-.5)*14,c||'#ffffff',crit||a>=16,(P.x<o.x?0:PI)+(rnd()-.5)*1.2,1,P.w===4&&P.fst?'fists':P.w);ST.dealt+=d;SS.dealt+=d;if(P.ls)P.hp=Math.min(P.mh,P.hp+d*P.ls);bdHit(o,d);
  pops.push({x:o.x+(rnd()-.5)*14,y:cy(o)-26*(o.sc||1),t:Math.max(1,Math.round(d))+(crit?'!':''),l:crit?1:.8,c:crit?'#ffe14a':(c||'#ffffff'),big:crit});return d}
 /* ---------- the vampire's blood bar (1.5.0) ----------
    A vampire no longer gets health straight back from a blow. Every blow fills the blood bar P.bd (0 empty to 1 full) and the bar pays it back as health.
@@ -1799,7 +1799,7 @@ function hurtFoe(o,a,k){a*=trMul(k)*srMul(k)*bqArmour(o)*trZMul(o,k);   /* the t
  if(o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0;sfx('dagger_pull',{x:o.x,p:1.2});pops.push({x:o.x,y:cy(o)-40,t:'Dagger knocked loose!',l:1,c:'#c58bff'})}   /* a thief that is hit lets go of the dagger */
  dmg(o,a,col,crit);sw2Hit(o,a,k,crit);o.hf=.12;
  spark(o.x,cy(o),col,k==='H'||k==='Q'?16:7);shake=Math.max(shake,k==='H'||k==='Q'?8:3);
- if(k==='H'||k==='A'||crit){const an=(rnd()-.5)*1.5,c0=Math.cos(an)*38*(o.sc||1),s0=Math.sin(an)*38*(o.sc||1);streak(o.x-c0,cy(o)-s0,o.x+c0,cy(o)+s0,col,k==='H'?7:5,.2)}hst=Math.max(hst,k==='H'||k==='Q'?.07:.03);
+ if(k==='H'||k==='A'||crit){const an=(rnd()-.5)*1.5,c0=Math.cos(an)*38*(o.sc||1),s0=Math.sin(an)*38*(o.sc||1);if(k!=='H')streak(o.x-c0,cy(o)-s0,o.x+c0,cy(o)+s0,col,5,.2)}hst=Math.max(hst,k==='H'||k==='Q'?.07:.03);
  if(k!=='X'){P.cbn=(P.cbn||0)+1;P.cbt=2;{const hb=k==='H'||k==='Q'?bm('burn'):0;if(P.ember||hb)o.bn=Math.max(o.bn||0,3*Math.max(1,hb))}/* Hot Iron: 3 s of fire, 4.5 s with 2 copies, 6 s with 3 */if(P.frost&&(k==='H'||k==='Q'))o.ch=3;
   if(P.stm&&++P.hc>=4){P.hc=0;zap(o)}}
  afterHit(o);return true}
@@ -2557,24 +2557,24 @@ function drTongue(x,y,w,h,mt,c,sd,t){if(h<2)return;
  if(mt==='blade'){g.save();g.globalCompositeOperation='lighter';g.fillStyle=lg(x,y,x,y-h,hexA(c,0),hexA(c,.8),'#ffffff');g.beginPath();g.moveTo(x-w*.16,y);g.lineTo(x+(hsh(sd|0,3)-.5)*w,y-h);g.lineTo(x+w*.16,y);g.closePath();g.fill();g.restore();return}
  g.save();g.globalCompositeOperation='lighter';if(mt==='light'){pillar(x,y,w*1.5,h*1.15,c,.95);pillar(x,y,w*.6,h*1.25,'#ffffff',.8);g.restore();return}
  for(const [k,col,al] of [[1,c,.62],[.62,mt==='ghost'?'#d8ffe6':'#ffd27a',.75],[.3,'#ffffff',.9]]){const H=h*(.5+.5*k),b=w*.5*k,s1=Math.sin(t*22+sd)*w*.22,s2=Math.sin(t*17+sd*2)*w*.3;g.globalAlpha=al;g.fillStyle=lg(x,y,x,y-H,col,hexA(col,.75),hexA(col,0));g.beginPath();g.moveTo(x-b,y);g.bezierCurveTo(x-b*1.5+s1,y-H*.35,x-b*.3+s2,y-H*.6,x+s2,y-H);g.bezierCurveTo(x+b*.7+s2,y-H*.55,x+b*1.4+s1,y-H*.3,x+b,y);g.closePath();g.fill()}g.restore()}
-/* between the bosses and the hero */
-function drMid(){const e=DR;if(SCN||cut||!e.L.length&&!e.W)return;const al=g.globalAlpha,op=g.globalCompositeOperation;
- for(const q of e.L){const u=q.t/q.m,k=1-u;
+/* between the bosses and the hero (its pictures are made of the blades of ak) */
+function drMid(){const e=DR;if(SCN||cut||!e.L.length&&!e.W)return;const al=g.globalAlpha,D0=th.dirt[0][0]==='#'?th.dirt[0]:'#8a7a60',dc=mix(D0,'#d8ccb8',.62);
+ for(const q of e.L){const u=clamp(q.t/q.m,0,1),k=1-u;
   if(q.k==='erupt'){const up=eOut(clamp(u/.18,0,1)),dn=1-ease(clamp((u-.3)/.7,0,1)),n=q.n;g.globalAlpha=al*Math.min(1,k*3);for(let i=0;i<n;i++){const v=n>1?(i/(n-1))*2-1:0,dl=q.wd?hsh(i,q.sd)*.12:Math.abs(v)*.09,uu=clamp((u-dl)/(1-dl),0,1);if(uu<=0)continue;const hh=q.h*(q.wd?.55+.6*hsh(i,q.sd+1):(1.05-.62*Math.abs(v))*(.8+.35*hsh(i,q.sd+1)))*up*dn;drTongue(q.x+v*q.r+(hsh(i,q.sd+5)-.5)*8,q.y+2,(q.wd?46:clamp(q.r*1.9/n,13,34))*(.8+.4*hsh(i,q.sd+6)),hh,q.mt,q.c,q.sd+i*3,q.t)}g.globalAlpha=al}
-  else if(q.k==='dust'){const R=q.r*eOut(u),c='200,186,168';for(let i=0;i<9;i++){const v=(i+.5)/9*2-1,r=(12+hsh(i,q.sd)*14)*(.5+u)*(q.r/90);g.fillStyle='rgba('+c+','+(.34*k*k).toFixed(3)+')';g.beginPath();g.ellipse(q.x+v*R*1.25,q.y-r*.55-Math.abs(1-Math.abs(v))*R*.18*u,r*1.3,r*.8,0,0,TAU);g.fill()}}
-  else if(q.k==='puff'){g.fillStyle='rgba(200,186,168,'+(.4*k).toFixed(3)+')';g.beginPath();g.ellipse(q.x-q.f*20*u,q.y-4-10*u,q.r*(.7+u),q.r*(.5+.5*u),0,0,TAU);g.fill()}
-  else if(q.k==='line'){g.globalCompositeOperation='lighter';g.globalAlpha=al*k;g.fillStyle=lg(q.x,0,q.x-q.f*q.r,0,'#ffffff',hexA(q.c,.7),hexA(q.c,0));g.beginPath();g.moveTo(q.x,q.y-q.w);g.lineTo(q.x-q.f*q.r,q.y);g.lineTo(q.x,q.y+q.w);g.closePath();g.fill();g.globalAlpha=al;g.globalCompositeOperation=op}
-  else if(q.k==='cut'){const o=q.o,sw=eOut(clamp(u/.42,0,1)),fa=1-ease(clamp((u-.35)/.65,0,1)),s=q.f,y=o.y-30*(o.sc||1)*.9,a0=q.dn?-2.05:1.15,a1=q.dn?1.0:-1.7,a=lerp(a0,a1,sw),st=lerp(a0,a1,clamp((u-.2)/.8,0,1)*.7);g.save();g.translate(o.x,y);g.scale(s,1);g.globalCompositeOperation='lighter';
-    for(const [r,c,w,b] of [[1.04,q.c,.5,.34],[1,q.c,.34,.85],[.99,'#ffffff',.13,.95]]){g.globalAlpha=al*fa*b;crescent(4,0,q.R*r,st,a,c,.92,w)}g.globalAlpha=al*fa;if(u<.5)halo(4+Math.cos(a)*q.R,Math.sin(a)*q.R*.92,20,q.c,.9);g.restore();g.globalAlpha=al;g.globalCompositeOperation=op}
-  else if(q.k==='lance'){const sh=eOut(clamp(u/.3,0,1)),L=q.R*sh,x0=q.x+q.f*18,x1=q.x+q.f*(18+L);g.save();g.globalAlpha=al*Math.min(1,k*2);epThread(x0,q.y,x1,q.y,1.5*q.w*k+.4,1,q.c,'#ffb0c0');g.globalCompositeOperation='lighter';g.fillStyle='#ffffff';halo(x1,q.y,24*q.w*k,q.c,1);star4(x1,q.y,12*q.w*k,.3);for(let i=0;i<3;i++){const x=lerp(x0,x1,.35+i*.28);g.globalAlpha=al*k*.8;g.strokeStyle=q.c;g.lineWidth=1.6;g.beginPath();g.ellipse(x,q.y,3+6*u,(9+9*u)*q.w,0,0,TAU);g.stroke()}g.restore()}
-  else if(q.k==='cast'){g.save();g.globalCompositeOperation='lighter';g.globalAlpha=al*k;halo(q.x,q.y,q.r*(.5+.5*u),q.c,.9);g.fillStyle='#ffffff';star4(q.x,q.y,q.r*.42*k+3,q.sd);g.strokeStyle=q.c;g.lineWidth=3*k+.6;circ(q.x,q.y,q.r*eOut(u));g.stroke();g.beginPath();for(let i=0;i<10;i++){const b=q.sd+i*TAU/10,r0=q.r*(.3+.6*eOut(u)),r1=r0+q.r*.45*k*(.5+hsh(i,q.sd));g.moveTo(q.x+Math.cos(b)*r0,q.y+Math.sin(b)*r0);g.lineTo(q.x+Math.cos(b)*r1,q.y+Math.sin(b)*r1)}g.lineWidth=2;g.stroke();g.restore()}
-  else if(q.k==='roar'){const x=q.o.x,y=q.o===B?q.o.y:q.o.y-28*(q.o.sc||1);g.save();g.globalCompositeOperation='lighter';for(let i=0;i<4;i++){const v=clamp((q.t-i*.16)/.6,0,1);if(v<=0||v>=1)continue;g.globalAlpha=al*(1-v);g.strokeStyle=i%2?'#ffffff':q.c;g.lineWidth=7*(1-v)+1;circ(x,y,40+290*eOut(v));g.stroke()}g.restore()}}
- /* the wind-up: light runs into the weapon; at the last moment a star */
- const w=e.W;if(w&&w.o.s!=='stagger'){const p=drPt(w.o),s=w.o.sc||1.2,n=6+Math.round(12*w.k),R=(46+74*w.k)*Math.min(1.3,s);g.save();g.globalCompositeOperation='lighter';g.lineCap='round';g.strokeStyle=w.c;
-  for(let i=0;i<n;i++){const ph=(w.u*(1.6+1.4*w.k)+hsh(i,7))%1,b=hsh(i,11)*TAU,r=R*(1-ph)+4,l=(8+16*w.k)*ph;g.globalAlpha=al*Math.sin(PI*ph)*(.35+.65*w.u);g.lineWidth=1+1.6*w.k*ph;g.beginPath();g.moveTo(p.x+Math.cos(b)*(r+l),p.y+Math.sin(b)*(r+l)*.9);g.lineTo(p.x+Math.cos(b)*r,p.y+Math.sin(b)*r*.9);g.stroke()}
-  g.globalAlpha=al;halo(p.x,p.y,(10+26*w.k)*(.3+.7*w.u),w.c,.75);
-  if(w.k>.55&&w.o!==B&&w.tel==='r'){g.globalCompositeOperation=op;g.fillStyle=mix((th&&th.dirt&&th.dirt[0])||'#5a4a40','#ffffff',.15);for(let i=0;i<12;i++){const v=(w.u*1.5+hsh(i,21))%1,x=w.o.x+(hsh(i,23)-.5)*150*s,z=2+hsh(i,25)*4;g.globalAlpha=al*Math.sin(PI*v);g.fillRect(x,w.o.y-v*(26+30*hsh(i,27)),z,z)}}
-  if(w.left<.15){const v=1-w.left/.15,sn=Math.sin(PI*clamp(v,0,1));g.globalCompositeOperation='lighter';g.globalAlpha=al;halo(p.x,p.y,34*sn+8,'#ffffff',.9*sn);g.fillStyle='#ffffff';star4(p.x,p.y,(12+12*w.k)*sn,.4);g.strokeStyle=w.c;g.lineWidth=2;g.globalAlpha=al*sn;circ(p.x,p.y,44*(1-v)+6);g.stroke()}
+  /* dust: flat drifts that slide apart along the floor, and one behind a runner */
+  else if(q.k==='dust'){const R=q.r*eOut(u);g.globalAlpha=al*.62*k;g.fillStyle=dc;g.beginPath();for(let i=0;i<10;i++){const v=(i+.5)/5-1,r=(16+hsh(i,q.sd)*16)*(.6+.7*u)*(q.r/90),x=q.x+v*R*1.25,y=q.y-r*.2-hsh(i,q.sd+3)*R*.16*u,s=v<0?-1:1;akLens(x-s*r*1.5,y+r*.1,x+s*r*1.3,y-r*.12,r*.3*(1-.5*u))}g.fill();g.globalAlpha=al}
+  else if(q.k==='puff'){g.globalAlpha=al*.6*k;g.fillStyle=dc;g.beginPath();const x=q.x-q.f*20*u;akLens(x+q.f*q.r*.8,q.y-1,x-q.f*q.r*(1.5+u),q.y-4-8*u,q.r*.32*(1-.4*u));g.fill();g.globalAlpha=al}
+  else if(q.k==='line'){g.globalAlpha=al*Math.min(1,k*1.6);akGash(q.x-q.f*q.r,q.y,q.x,q.y,q.w*.95*k,akPal(q.c));g.globalAlpha=al}
+  else if(q.k==='cut'){const o=q.o,sw=eOut(clamp(u/.42,0,1)),fa=1-ease(clamp((u-.35)/.65,0,1)),y=o.y-30*(o.sc||1)*.9,a0=q.dn?-2.05:1.15,a1=q.dn?1.0:-1.7,a=lerp(a0,a1,sw),st=lerp(a0,a1,clamp((u-.2)/.8,0,1)*.7);g.save();g.translate(o.x,y);g.scale(q.f,1);akCut(4,0,q.R*1.04,st,a,.92,.5,q.c,1-fa,{s:AKS.h,o:2,sd:q.sd|0});g.restore();g.globalAlpha=al}
+  else if(q.k==='lance'){const sh=eOut(clamp(u/.3,0,1));akLance(q.x+q.f*18,q.y,q.f>0?0:PI,Math.max(20,q.R*sh),4.6*q.w,q.c,clamp((u-.3)/.7,0,.99),{v:q.w>1?3:2,n:4,sd:q.sd|0})}
+  else if(q.k==='cast'){const C=akPal(q.c),v=eOut(u);g.save();g.translate(q.x,q.y);g.globalAlpha=al*Math.min(1,k*2.4);akRing(0,0,q.r*(.35+.65*v),q.r*(.35+.65*v),C,10*Math.pow(k,.8),q.sd+u*2.6,3);akRing(0,0,q.r*(.18+.44*v),q.r*(.18+.44*v),C,7*Math.pow(k,.8),q.sd-u*3.4,3);if(u<.6)akGlint(0,0,q.r*.42*(1-u*1.5),.5,C);g.restore()}
+  else if(q.k==='roar'){const x=q.o.x,y=q.o===B?q.o.y:q.o.y-28*(q.o.sc||1),C=akPal(q.c);for(let i=0;i<4;i++){const v=clamp((q.t-i*.16)/.6,0,1);if(v<=0||v>=1)continue;g.globalAlpha=al*Math.min(1,(1-v)*1.8);const R=40+290*eOut(v);akRing(x,y,R,R,i%2?[C[0],C[2],C[3],C[4],C[4]]:C,9*(1-v)+1,q.sd+i*1.3+v*.8,7+i%2*2)}g.globalAlpha=al}}
+ /* the wind-up: splinters run into the weapon; at the last moment a star */
+ const w=e.W;if(w&&w.o.s!=='stagger'){const p=drPt(w.o),s=w.o.sc||1.2,n=6+Math.round(8*w.k),R=(46+74*w.k)*Math.min(1.3,s),C=akPal(w.c),L=[];g.save();
+  for(let i=0;i<n;i++){const ph=(w.u*(1.6+1.4*w.k)+hsh(i,7))%1,b=hsh(i,11)*TAU,r=R*(1-ph)+4,l=(16+28*w.k)*Math.sin(PI*Math.pow(ph,.8))*(.45+.55*w.u);if(l>2)L.push([p.x+Math.cos(b)*(r+l),p.y+Math.sin(b)*(r+l)*.9,b+PI,l,l*.055+.4+.3*w.k])}
+  g.globalAlpha=al*(.55+.45*w.u);halo(p.x,p.y,(10+20*w.k)*(.3+.7*w.u),w.c,.4);akInk(C,1.5,C[2],()=>{for(const q of L)akSh(...q)});g.beginPath();for(const q of L)akSl(...q);g.fillStyle=C[3];g.fill();
+  if(w.k>.55&&w.o!==B&&w.tel==='r'){for(let i=0;i<10;i++){const v=(w.u*1.5+hsh(i,21))%1;g.globalAlpha=al*Math.sin(PI*v);akStone({x:w.o.x+(hsh(i,23)-.5)*150*s,y:w.o.y-v*(26+30*hsh(i,27)),s:3+hsh(i,25)*4,c:mix(D0,'#ffffff',.15)})}}
+  if(w.left<.15){const v=1-w.left/.15,sn=Math.sin(PI*clamp(v,0,1));g.globalAlpha=al;akGlint(p.x,p.y,(20+20*w.k)*sn,.4,C)}
   g.restore()}}
 /* the bosses' shots: a tail of their colour, and their light on the floor */
 function drShots(){if(SCN||cut||!drLive())return;const al=g.globalAlpha,op=g.globalCompositeOperation;for(const a of eshots){if(a.dl>0||a.kind==='bwall'||a.kind==='ray'||a.x<cam-60||a.x>cam+W+60)continue;const v=Math.hypot(a.vx||0,a.vy||0);if(v<90)continue;const c=a.c||BRED,k=a.sz||1;
@@ -6706,10 +6706,7 @@ function dzKnife(k,dt){
 function dzDrawK(k){
  if(k.dz==='sl'){const d=sgn(k.vx),al=clamp((1-k.tr/DZSWR)*4,0,1),an=d>0?0:PI,cx=k.x-d*22,cy=k.y-22,R=40,ys=1.15;
   dzCut(dzOnF(k,k.x-d*k.tr,1),dzOnF(k,k.x,1),k.y+20,1);
-  g.globalAlpha=al;halo(k.x-d*6,cy,62,'#59b8ff',.9);
-  for(let n=3;n>=1;n--){g.globalAlpha=al*[0,.4,.24,.12][n];crescent(cx-d*n*17,cy,R,an-1.2,an+1.2,'#59b8ff',ys,.5)}
-  g.globalAlpha=al*.75;g.strokeStyle='#0e3460';g.lineWidth=4.5;g.lineCap='round';g.beginPath();for(let i=0;i<=16;i++){const a=lerp(an-1.18,an+1.18,i/16);g.lineTo(cx+Math.cos(a)*(R+2.5),cy+Math.sin(a)*(R+2.5)*ys)}g.stroke();
-  g.globalAlpha=al;crescent(cx,cy,R,an-1.2,an+1.2,'#bfe4ff',ys,.5);g.globalAlpha=1;return}
+  g.globalAlpha=al;akWing(k.x+d*8,cy,an,R*1.3,AKW[0][0],ys);g.globalAlpha=1;return}
  g.save();if(k.dzst){g.translate(k.x,k.y-15);g.rotate(PI/2-sgn(k.vx)*.22)}else{g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy,k.vx));g.fillStyle='rgba(197,139,255,.7)';g.fillRect(-100,-2.5,90,5);g.fillStyle='rgba(255,255,255,.75)';g.fillRect(-64,-1,54,2)}
  halo(6,0,23,'#c58bff',.9);g.scale(1.15,1.15);g.translate(-11,0);g.lineJoin='round';g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2.4;g.stroke(GXDAG.blade);g.stroke(GXDAG.guard);gxDagr();g.restore()}
 /* the poses of the new downslams, given to drawP the way a scene gives a pose (one object, filled in again each frame) */
@@ -9207,30 +9204,80 @@ function drawShield(k,x,y,rot,s,glw,spk){
   g.fillStyle='#f4f8ff';for(const p of [[-8.6,-12.6],[8.6,-12.6],[0,16.4]]){circ(p[0],p[1],1);g.fill()}
   g.strokeStyle='rgba(255,255,255,.42)';g.lineWidth=1.4;g.beginPath();g.moveTo(-9.4,-11);g.quadraticCurveTo(-10,-2,-8.4,6);g.stroke()}
  if(L>=5)halo(0,0,k==='lng'?30:22,'#ffd24a',.22+.1*Math.sin(T*4));
- if(glw){g.globalCompositeOperation='lighter';g.strokeStyle='#ffffff';g.lineWidth=3;circ(0,0,k==='lng'?27:18);g.stroke()}
+ if(glw)akRing(0,0,k==='lng'?29:20,k==='lng'?29:20,AKSH,4.4,T*11,4);
  g.restore()}
-/* a blade of light. The tail fades out (nested layers, so no seams), a wide faint band blooms around the leading half, a white-hot core and edge sit on top,
-   and main arcs (thick ones) end in a flare with glints scattered along the cut */
+/* a four pointed star */
 function star4(x,y,r,rot){g.beginPath();for(let i=0;i<8;i++){const a=rot+i*PI/4,q=i%2?r*.22:r;g.lineTo(x+Math.cos(a)*q,y+Math.sin(a)*q)}g.closePath();g.fill()}
-function crescent(cx,cy0,R,a0,a1,col,ys,th){
- ys=ys||1;th=th||.36;const n=16,al=g.globalAlpha,P2=(i,r)=>{const a=lerp(a0,a1,i/n);g.lineTo(cx+Math.cos(a)*r,cy0+Math.sin(a)*r*ys)},inr=i=>R-R*th*(i/n)*(i/n),main=th>=.3&&R>=24;
- g.lineJoin='round';g.lineCap='round';
- if(main){g.globalAlpha=al*.16;g.strokeStyle=col;g.lineWidth=R*.34;g.beginPath();for(let i=7;i<=n;i++)P2(i,R*.93);g.stroke()}
- g.fillStyle=col;for(let b=0;b<4;b++){g.beginPath();for(let i=b*4;i<=n;i++)P2(i,R);for(let i=n;i>=b*4;i--)P2(i,inr(i));g.closePath();g.globalAlpha=al*.44;g.fill()}
- g.globalAlpha=al*.6;g.fillStyle='#ffffff';g.beginPath();for(let i=8;i<=n;i++)P2(i,R);for(let i=n;i>=8;i--)P2(i,R-R*th*.4*(i/n)*(i/n));g.closePath();g.fill();
- g.globalAlpha=al;g.strokeStyle='#ffffff';g.lineWidth=1.6;g.beginPath();for(let i=9;i<=n;i++)P2(i,R);g.stroke();
- if(main){const hx=cx+Math.cos(a1)*R,hy=cy0+Math.sin(a1)*R*ys;halo(hx,hy,R*.36,col,.9);g.fillStyle='#ffffff';star4(hx,hy,R*.2,a1+T*3);
-  for(let i=0;i<4;i++){if(Math.sin(T*34+i*2.4)<0)continue;const t=.35+.6*hsh(i,(R|0)+1),a=lerp(a0,a1,t),r=R*(1.05+.12*hsh(i,7));star4(cx+Math.cos(a)*r,cy0+Math.sin(a)*r*ys,2.6+2*hsh(i,5),.4)}}
+/* ================= ak: what a blow leaves in the air (the owner, 2026-12-23: "go ahead and upgrade all weapon light and heavy animations", and before,
+   of the tornado: "this tornado is great try aim towards these types of designs") =================
+   Every cut, thrust, hit, ring, spark and burst is made of flat pointed blades in a few flat tones with one thin line of ink: nothing glows into white,
+   nothing is a ball. It only reads the fight and never calls rnd(). A palette is [ink, deep, body, lit, top]; akPal makes one from any colour. */
+const akPC={};
+function akPal(c){if(Array.isArray(c))return c;let p=akPC[c];if(p)return p;
+ let h=c&&c[0]==='#'?(c.length===4?'#'+c[1]+c[1]+c[2]+c[2]+c[3]+c[3]:c.slice(0,7)):'#dfe8ff';const n=rgbOf(h),lu=(n[0]*.3+n[1]*.59+n[2]*.11)/255,sa=Math.max(n[0],n[1],n[2])-Math.min(n[0],n[1],n[2]);
+ if(sa<26&&lu>.8)p=['#2b3350','#8b9cc4','#c9d6ee','#eaf1fc','#ffffff'];   /* white: pale steel, or it would be a hole in the picture */
+ else p=[mix(mix(h,'#0c0820',.76),'#000000',.12),mix(h,'#180a2c',.42),h,mix(h,'#ffffff',.5),mix(h,'#ffffff',.88)];
+ return akPC[c]=p}
+/* adds one blade along an arc to the path: tail at a0, head at a1, both ends are points. r: its outer edge; w: how thick, thickest at k of its length;
+   sp: how much closer the tail runs to the middle (a share of r) */
+function akBl(cx,cy0,r,a0,a1,ys,w,k,sp){const n=Math.max(7,Math.ceil(Math.abs(a1-a0)*Math.sqrt(Math.max(4,r))*.95)),q=(i,s)=>{const u=i/n,a=lerp(a0,a1,u),f=u<k?Math.pow(Math.sin(u/k*PI/2),1.25):Math.pow(Math.max(0,1-Math.pow((u-k)/(1-k),2)),.85),R=r*(1-(sp||0)*(1-u))-s*w*f;g.lineTo(cx+Math.cos(a)*R,cy0+Math.sin(a)*R*ys)};
+ {const a=a0,R=r*(1-(sp||0));g.moveTo(cx+Math.cos(a)*R,cy0+Math.sin(a)*R*ys)}for(let i=1;i<=n;i++)q(i,0);for(let i=n-1;i>0;i--)q(i,1);g.closePath()}
+/* adds a flat splinter from x,y towards a: l long, w half as wide, thickest at a quarter of its length */
+function akSh(x,y,a,l,w){const c=Math.cos(a),s=Math.sin(a),m=l*.26;g.moveTo(x-c*l*.12,y-s*l*.12);g.lineTo(x+c*m-s*w,y+s*m+c*w);g.lineTo(x+c*l,y+s*l);g.lineTo(x+c*m+s*w,y+s*m-c*w);g.closePath()}
+/* its lit half */
+function akSl(x,y,a,l,w){const c=Math.cos(a),s=Math.sin(a),m=l*.26;g.moveTo(x-c*l*.12,y-s*l*.12);g.lineTo(x+c*m+s*w,y+s*m-c*w);g.lineTo(x+c*l,y+s*l);g.closePath()}
+/* a path in ink and colour: fn adds the shapes */
+function akInk(C,lw,f,fn){g.beginPath();fn();g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=lw;g.stroke();g.fillStyle=f;g.fill()}
+/* adds one streak of a cut to the path. The cut runs from A0 (tail) to A1 (head) with its outer edge at r; u0..u1: the part of it this streak covers; io: how far
+   inside the edge it runs; w: how thick, thickest at k of its length */
+function akStr(cx,cy0,r,A0,A1,ys,sp,io,u0,u1,w,k){const n=Math.max(6,Math.ceil(Math.abs(A1-A0)*(u1-u0)*Math.sqrt(Math.max(4,r)))),
+ q=(i,s)=>{const v=i/n,u=lerp(u0,u1,v),a=lerp(A0,A1,u),f=v<k?Math.pow(Math.sin(v/k*PI/2),1.15):Math.pow(Math.max(0,1-Math.pow((v-k)/(1-k),2)),.9),R=r*(1-sp*(1-u))-io*(1-.3*u*u)-s*w*f;return[cx+Math.cos(a)*R,cy0+Math.sin(a)*R*ys]};
+ let p=q(0,0);g.moveTo(p[0],p[1]);for(let i=1;i<=n;i++){p=q(i,0);g.lineTo(p[0],p[1])}for(let i=n-1;i>0;i--){p=q(i,1);g.lineTo(p[0],p[1])}g.closePath()}
+/* the streaks of a cut: [inside the edge, thickness (shares of the cut's), from, to (shares of its length), colour, thickest at] */
+const AKS={l:[[1.62,.1,.34,.62,3,.55],[1.2,.17,.1,.74,2,.6],[.86,.22,.3,.86,1,.6],[.54,.27,.06,.92,2,.66],[0,.58,0,1,2,.74]],
+ h:[[1.95,.08,.36,.58,3,.55],[1.6,.13,.14,.66,2,.6],[1.24,.18,.3,.78,1,.6],[.92,.24,.04,.85,2,.62],[.58,.28,.2,.93,1,.66],[0,.62,0,1,2,.74]],
+ t:[[1.3,.16,.2,.74,2,.6],[.66,.28,.08,.9,1,.66],[0,.6,0,1,2,.74]]};
+/* one cut. a1: where the weapon is, a0: where it came from; th: thickness as a share of R; d 0..1: let go, the tails run after the head and the streaks part.
+   o: {s: its streaks (AKS), o: needles outside, sd: a seed, sp: how much it winds in} */
+function akCut(cx,cy0,R,a0,a1,ys,th,C,d,o){o=o||{};C=akPal(C);d=clamp(d||0,0,1);const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.06||!(R>2)||d>=1)return;ys=ys||1;
+ const e=1-(1-d)*(1-d),A1=a1+D*.1*e,gr=Math.min(1,L/1.4),w=Math.min(R*th*Math.pow(gr,1.2),R*L*.22),r=R*(1+.03*e),sp=o.sp===undefined?.1:o.sp,sd=o.sd||0,al=g.globalAlpha,Q=o.s||AKS.l,m=o.o===undefined?3:o.o,lw=Math.max(1.3,Math.min(2.2,R*.024)),N=Q.length;
+ if(d>.75)g.globalAlpha=al*(1-d)/.25;g.lineJoin='round';
+ for(let i=L<.6?N-1:L<1?Math.max(0,N-3):0;i<N;i++){const q=Q[i],mn=i===N-1,h=hsh(i,sd+1),u1=q[3]+(mn?0:.1*e*(h-.2)),u0=lerp(q[2],u1,Math.min(.97,Math.pow(d,.8)*(mn?.9:.62+.36*h))),t=w*q[1]*Math.pow(1-d,mn?1.25:.75),io=w*q[0]*(1+.55*e);if(u1-u0<.04||t<.35)continue;
+  g.beginPath();akStr(cx,cy0,r,a0,A1,ys,sp,io,u0,u1,t,q[5]);g.strokeStyle=C[0];g.lineWidth=mn?lw*1.55:lw*1.25;g.stroke();g.fillStyle=C[q[4]];g.fill();
+  if(mn){g.beginPath();akStr(cx,cy0,r,a0,A1,ys,sp,io+t*.08,lerp(u0,u1,.14),lerp(u0,u1,.985),t*.6,q[5]);g.fillStyle=C[3];g.fill();g.beginPath();akStr(cx,cy0,r,a0,A1,ys,sp,io+t*.16,lerp(u0,u1,.4),lerp(u0,u1,.96),t*.27,.7);g.fillStyle=C[4];g.fill()}
+  else if(q[4]===2&&t>2.4){g.beginPath();akStr(cx,cy0,r,a0,A1,ys,sp,io+t*.1,lerp(u0,u1,.16),lerp(u0,u1,.94),t*.42,q[5]);g.fillStyle=C[3];g.fill()}}
+ /* needles torn off its outer edge */
+ if(m&&L>.5)akInk(C,lw*.8,C[3],()=>{for(let i=0;i<m;i++){const h=hsh(i,sd+7),b=A1-D*L*(.04+.42*h)+D*.16*e,rr=r*(1.05+.045*hsh(i,sd+9)+.14*e*(.4+h)),l=R*(.2+.2*hsh(i,sd+11))*(1-d*.55);akSh(cx+Math.cos(b)*rr,cy0+Math.sin(b)*rr*ys,Math.atan2(Math.cos(b)*D*ys,-Math.sin(b)*D)-D*.12,l,l*.062)}});
  g.globalAlpha=al}
-/* a thrust: a lance of light with a white core, shock rings strung along it and a flare at the point */
-function thrustFx(x0,y0,ca,sa,L,col,aid){
- const tx=x0+ca*L,ty=y0+sa*L,al=g.globalAlpha,an=Math.atan2(sa,ca);
- g.fillStyle=lg(x0,y0,tx,ty,hexA(col,0),col);g.beginPath();g.moveTo(x0-sa*8,y0+ca*8);g.lineTo(tx+ca*10,ty+sa*10);g.lineTo(x0+sa*8,y0-ca*8);g.closePath();g.fill();
- g.fillStyle=lg(x0,y0,tx,ty,'rgba(255,255,255,0)','rgba(255,255,255,.95)');g.beginPath();g.moveTo(x0-sa*2.6,y0+ca*2.6);g.lineTo(tx+ca*14,ty+sa*14);g.lineTo(x0+sa*2.6,y0-ca*2.6);g.closePath();g.fill();
- g.strokeStyle='#ffffff';g.lineWidth=1.3;g.lineCap='round';
- for(let i=0;i<3;i++){const t=.42+i*.22,px=x0+ca*L*t,py=y0+sa*L*t;g.globalAlpha=al*(.35+.2*i);g.save();g.translate(px,py);g.rotate(an);g.beginPath();g.ellipse(0,0,2.4+i*.8,7+i*4,0,0,TAU);g.stroke();g.restore()}
- g.globalAlpha=al;g.lineWidth=1.2;g.beginPath();for(let i=0;i<4;i++){const o2=(hsh(aid,5+i)-.5)*26,l0=hsh(aid,9+i)*L*.4;g.moveTo(x0-sa*o2+ca*l0,y0+ca*o2+sa*l0);g.lineTo(x0-sa*o2+ca*(l0+L*.45),y0+ca*o2+sa*(l0+L*.45))}g.stroke();
- halo(tx,ty,L*.2+6,col,.95);g.fillStyle='#ffffff';star4(tx+ca*6,ty+sa*6,L*.11+3,an)}
+/* one thrust: long streaks of air from x,y towards a that meet at the point, L long, w half as thick; d as above. o: {n: loose streaks beside it, v: pairs of
+   bows of air swept back from the point, gp: how far apart (a share of L), sd} */
+const AKT=[[-2.5,.17,.36,.72],[2.4,.17,.24,.66],[-1.55,.25,.1,.85],[1.55,.25,.0,.88],[0,.84,-.04,1]];
+function akLance(x,y,a,L,w,C,d,o){o=o||{};C=akPal(C);d=clamp(d||0,0,1);if(d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),sd=o.sd||0,nv=o.v===undefined?2:o.v,gp=o.gp||.2,X=L*(1+.05*e),lw=Math.max(1.3,Math.min(2.2,w*.28));
+ g.save();g.translate(x,y);g.rotate(a);if(d>.75)g.globalAlpha=al*(1-d)/.25;g.lineJoin='round';
+ const st=(y0,u0,u1,t,s0,s1)=>{const n=12,q=(i,s)=>{const v=i/n,u=lerp(u0,u1,v),f=v<.72?Math.pow(Math.sin(v/.72*PI/2),1.1):Math.pow(Math.max(0,1-Math.pow((v-.72)/.28,2)),.9);g.lineTo(u*X,y0*(1-.55*Math.pow(Math.max(0,u),2))+s*t*f)};const p0=y0*(1-.55*Math.pow(Math.max(0,u0),2));g.moveTo(u0*X,p0);for(let i=1;i<=n;i++)q(i,s0);for(let i=n-1;i>0;i--)q(i,s1);g.closePath()};
+ /* bows of air in front of the point, thrown open as the thrust breaks through: two halves with a gap where the point goes through */
+ for(let i=nv-1;i>=0;i--){const ax=X*(.95-gp*i)-L*.06*e,hy=w*(3-.5*i)*(.72+.8*e),bk=hy*(1.7+.4*i),t=w*(.6-.12*i)*Math.pow(1-d,.9);if(t<.35)continue;
+  for(const s of [-1,1]){const half=(m0,m1)=>{const n=9;for(let k=0;k<=n;k++){const v=lerp(.34,1,k/n);g[k?'lineTo':'moveTo'](ax-bk*v*v+m0*t*Math.sin(PI*k/n),s*hy*v)}for(let k=n-1;k>0;k--){const v=lerp(.34,1,k/n);g.lineTo(ax-bk*v*v-m1*t*Math.sin(PI*k/n),s*hy*v)}g.closePath()};
+   akInk(C,lw*1.15,C[2],()=>half(.5,.9));g.beginPath();half(.36,.1);g.fillStyle=C[3];g.fill()}}
+ AKT.forEach((q,i)=>{const mn=i===4;if(!mn&&i<4-(o.n===undefined?4:o.n))return;const h=hsh(i,sd+1),u0=lerp(q[2],q[3],Math.min(.97,Math.pow(d,.75)*(.72+.24*h))),t=w*q[1]*Math.pow(1-d,mn?1.2:.75);if(t<.35||q[3]-u0<.05)return;const y0=w*q[0]*(1+.5*e);
+  g.beginPath();st(y0,u0,q[3],t,-1,1);g.strokeStyle=C[0];g.lineWidth=mn?lw*1.55:lw*1.2;g.stroke();g.fillStyle=mn?C[1]:C[2];g.fill();
+  if(mn){g.beginPath();st(y0,lerp(u0,1,.04),.995,t,-.82,.82);g.fillStyle=C[2];g.fill();g.beginPath();st(y0,lerp(u0,1,.16),.985,t,-.52,.52);g.fillStyle=C[3];g.fill();g.beginPath();st(y0,lerp(u0,1,.38),.97,t,-.24,.24);g.fillStyle=C[4];g.fill()}
+  else{g.beginPath();st(y0,lerp(u0,q[3],.16),lerp(u0,q[3],.96),t,-.5,.5);g.fillStyle=C[3];g.fill()}});
+ g.restore();g.globalAlpha=al}
+/* a star of splinters where something is struck; x axis = the way of the blow. u 0..1 its age. o: {n, sp: how wide the fan opens (TAU = all round), f: how much longer the middle ones are, r0, w, sd, C2} */
+function akStar(R,u,C,o){o=o||{};C=akPal(C);const n=o.n||7,sp=o.sp===undefined?TAU:o.sp,f=o.f===undefined?.7:o.f,sd=o.sd||0,e=1-Math.pow(1-u,2.4),lw=Math.max(1.4,Math.min(2.4,R*.06)),C2=o.C2?akPal(o.C2):C,Q=[];
+ for(let i=0;i<n;i++){const v=n>1?(sp>6?i/n:i/(n-1)-.5):0,an=v*sp+(hsh(i,sd+1)-.5)*.34,c=Math.cos(an)*.5+.5,l=R*(.55+f*c*c*1.15+.35*hsh(i,sd+2))*(1-.62*u*u),r0=R*((o.r0||.1)+.62*e*(.55+.5*hsh(i,sd+3))),w=R*(o.w||.13)*(.75+.5*hsh(i,sd+4))*Math.pow(1-u,.8);if(w>.25)Q.push([Math.cos(an)*r0,Math.sin(an)*r0,an,l,w,i])}
+ akInk(C,lw,C[2],()=>{for(const q of Q)if(q[5]%3!==1)akSh(q[0],q[1],q[2],q[3],q[4])});akInk(C2,lw,C2[3],()=>{for(const q of Q)if(q[5]%3===1)akSh(q[0],q[1],q[2],q[3],q[4])});
+ g.beginPath();for(const q of Q)if(q[5]%3!==1)akSl(q[0],q[1],q[2],q[3],q[4]);g.fillStyle=C[3];g.fill();g.beginPath();for(const q of Q)if(q[5]%3===1)akSl(q[0],q[1],q[2],q[3],q[4]);g.fillStyle=C2[4];g.fill()}
+/* the flash of the very first moment: a four pointed star with bent sides */
+function akGlint(x,y,r,a,C){C=akPal(C);const p=(R,q)=>{for(let i=0;i<4;i++){const b=a+i*PI/2,l=R*(i%2?.62:1);if(!i)g.moveTo(x+Math.cos(b)*l,y+Math.sin(b)*l);const c=b+PI/4,b2=b+PI/2,l2=R*(i%2?1:.62);g.quadraticCurveTo(x+Math.cos(c)*R*q,y+Math.sin(c)*R*q,x+Math.cos(b2)*l2,y+Math.sin(b2)*l2)}g.closePath()};if(r<1)return;
+ akInk(C,Math.max(1.4,Math.min(2.4,r*.09)),C[3],()=>p(r,.13));g.beginPath();p(r*.62,.12);g.fillStyle=C[4];g.fill()}
+/* a ring of n blades that chase each other round an ellipse; w thick; it turns with t */
+function akRing(x,y,rx,ry,C,w,t,n){C=akPal(C);if(rx<3||w<.35)return;const q=TAU/n,ys=ry/rx,lw=Math.max(1.2,Math.min(2.2,w*.5+.9));akInk(C,lw,C[2],()=>{for(let i=0;i<n;i++)akBl(x,y,rx,t+(i-.92)*q,t+i*q,ys,w,.72,.05)});
+ g.beginPath();for(let i=0;i<n;i++)akBl(x,y,rx-w*.1,t+(i-.7)*q,t+(i-.02)*q,ys,w*.42,.7,.035);g.fillStyle=C[3];g.fill()}
+/* the older names, for everything that is not a blow of the hero's own: the swings of the foes, the spinning shield, skills, scenes. th: how thick (.2 a needle, .5 an axe) */
+function crescent(cx,cy0,R,a0,a1,col,ys,th){th=th||.36;const m=th>=.3&&R>=24;akCut(cx,cy0,R,a0,a1,ys,clamp(th,.14,.5),col,0,{s:m?AKS.l:AKS.t,o:m?3:0,sd:R|0})}
+function thrustFx(x0,y0,ca,sa,L,col,aid){akLance(x0,y0,Math.atan2(sa,ca),L+8,Math.min(7,2+L*.09),col,0,{v:2,sd:aid})}
 
 /* ---------- hero ---------- */
 const ease=t=>t<=0?0:t>=1?1:t*t*(3-2*t),eOut=t=>t<=0?0:t>=1?1:1-(1-t)*(1-t);
@@ -9308,10 +9355,11 @@ function waFr(wa,arm2,c1,c2,skin,wX,wY,ang,hX,hY){const B=wa.B;
  if(B&&wa.fr&&wa.fs){g.fillStyle=skin;circ(B[2],B[3],3.7);g.fill();g.stroke()}
  if(PSMD)waQ.r={f:[hX,hY],b:B?[B[2],B[3]]:null,sb:B?[B[0],B[1]]:null,fr:!!wa.fr,c:PSC}}
 /* the trail of a blow made with the back hand (bt: its kind, the sweep or the direction, 1 = the front hand's trail as well) */
-function waTr(sp){const wa=sp.wa,bt=wa.bt,B=wa.B;if(!bt||!B)return false;const fa=sp.q<1?1:Math.max(0,1-sp.r*1.7);if(!(fa>0))return !bt[3];
- g.globalAlpha=fa*.9;const a=wa.d2?wa.d2.a:bt[2];
- if(bt[0]==='arc'){const d=sgn(bt[2]-bt[1]),cur=sp.q<1?a:bt[2],as=cur-d*Math.min(Math.abs(cur-bt[1]),2.7);if(wa.d2)gxDagCut(B[2],B[3],sp.R*.85,as,cur,1,[sp.col,P.act==='H'?'#ffb6c4':'#d9b4ff','#ffffff'],P.act==='H');else crescent(B[2],B[3],sp.R*.85,as,cur,sp.col,1,.3)}
- else thrustFx(B[2],B[3],Math.cos(a),Math.sin(a),(wa.d2?34:2)+16+(P.act==='H'?14:0),sp.col,P.aid);
+function waTr(sp){const wa=sp.wa,bt=wa.bt,B=wa.B;if(!bt||!B)return false;const fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA);if(!(fa>0))return !bt[3];
+ const a=wa.d2?wa.d2.a:bt[2],C=akC(),hv=P.act==='H',d=1-fa;g.globalAlpha=1;
+ if(bt[0]==='arc'){const D=sgn(bt[2]-bt[1]),cur=sp.q<1?a:bt[2],as=cur-D*Math.min(Math.abs(cur-bt[1]),2.7);akPair(B[0],B[1],akRe()-B[0],as,cur,1,C,d,hv,P.aid+4)}
+ else if(wa.d2)akLance(B[2],B[3],a,akRe()-B[2],hv?4.6:3.7,C,d,{n:2,v:1,sd:P.aid+4});
+ else akPunch(B[2],B[3],a,hv?13:9.5,Math.max(15,akRe()-B[2]),C,d,{n:hv?3:2});
  g.globalAlpha=1;return !bt[3]}
 waSet(SWG[0].L[0],[{u:.45,an:-2.15,aa:-1.15,rd:11,ln:-.06,dx:-1,ba:-.7,br:12,tf:-.15,kf:.2,tb:.2,kb:.2},{u:1,an:.3,aa:.05,rd:15.5,ln:.13,dx:4,ba:.7,tf:-.5,kf:.35,tb:.45,kb:.1},{u:1.6,an:.95,aa:.75,rd:13,ln:.17,dx:5,ba:1},{u:3,an:.75,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:-2.15,a1:.95});
 waSet(SWG[0].L[1],[{u:.5,an:1.1,aa:1.9,rd:9,ln:.1,dx:1,ba:-.2,tf:-.45,kf:.6,tb:.35,kb:.45,tw:2},{u:1,an:-.1,aa:-.2,rd:15.5,ln:.02,dx:4,ba:.9,tf:-.4,kf:.25,tb:.4,kb:.05,tw:0},{u:1.3,an:-.45,aa:-.45},{u:2,an:-1.55,aa:-1,rd:14,ln:-.08,dx:4,dy:-2,ba:1.2},{u:3,an:-1.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:1.1,a1:-1.55});
@@ -9452,19 +9500,16 @@ function trPoseK(k0,sp){
  return null}
 /* where the back hand holds the shaft, as a distance along it from the front hand (0: one hand) */
 function trTwo(sp,k0){return sp?sp.two||0:(k0==='aegis'||k0==='plunge'?-14:0)}
-/* the trails of the trident's moves: water follows the tines */
-function trTrail(sp,px,py,hX,hY,ca,sa,ang){
- const t=sp.t,c=sp.col,th=.3+.1*Math.abs(sp.j),al=g.globalAlpha;
- if(t==='tthr'){thrustFx(hX,hY,ca,sa,118+(P.act==='H'?14:0),c,P.aid);
-  /* two strands of water wind round the thrust */
-  g.lineWidth=1.6;g.lineCap='round';for(const s of [0,PI]){g.strokeStyle=s?'#e8fffb':c;g.beginPath();for(let i=0;i<=12;i++){const u=i/12,L=30+u*96,w=Math.sin(u*9+sp.q*6+s)*7*(1-u*.4);g.lineTo(hX+ca*L-sa*w,hY+sa*L+ca*w)}g.globalAlpha=al*.8;g.stroke()}g.globalAlpha=al}
- else if(t==='twirl'){const cur=sp.q<1?ang:sp.a1,sw=Math.min(2.6,cur-sp.a0);
-  crescent(px,py,64,cur-sw,cur,c,1,th);g.globalAlpha=al*.75;crescent(px,py,58,cur-sw+PI,cur+PI,'#bff8ee',1,.26);g.globalAlpha=al*.5;crescent(px,py,50,cur-sw*.8,cur,'#ffffff',1,.12);g.globalAlpha=al}
- else{const cur=sp.q<1?ang:sp.a1,d=sgn(sp.a1-sp.a0),as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8),R=t==='fork'?92:104;
-  crescent(px,py,R,as,cur,c,1,th);g.globalAlpha=al*.55;crescent(px,py,R*.82,as+d*.3,cur,'#e8fffb',1,.16);
-  /* drops shed along the arc */
-  g.fillStyle='#bff8ee';for(let i=0;i<6;i++){const u=hsh(P.aid,30+i),a=lerp(as,cur,u),rr0=R*(1.02+.1*hsh(P.aid,40+i))+sp.r*14;g.globalAlpha=al*(1-sp.r)*.9;circ(px+Math.cos(a)*rr0,py+Math.sin(a)*rr0,1.6+hsh(P.aid,50+i)*1.4);g.fill()}
-  g.globalAlpha=al}}
+/* trident: three strands of water, one for each tine */
+function trTrail(sp,px,py,hX,hY,ca,sa,ang){const t=sp.t,hv=P.act==='H',C=AKW[6][hv?1:0],fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA),d=1-fa,k={px,py,ang,fa};g.globalAlpha=1;
+ if(t==='tthr'){const L=akRe()-hX;for(const s of [1,-1])akLance(hX-sa*8.5*s,hY+ca*8.5*s,ang+.035*s,L*.86,3.2,C,d,{n:0,v:0,sd:P.aid+s});akLance(hX,hY,ang,L,6,C,d,{v:2,sd:P.aid});
+  akDrops(C,6,1.7,(i,h,q)=>{const s=i%2?1:-1,o=s*(9+15*h*(.3+d)),b=L*(.35+.6*q);return[hX+ca*b-sa*o,hY+sa*b+ca*o+d*d*10,ang+s*.35,(6+7*h)*(1-d)]})}
+ else if(t==='twirl'){const cur=sp.q<1?ang:sp.a1,sw=Math.min(2.5,cur-sp.a0),R=akRe(.75)-px*.5;for(const h of [PI,0])akCut(px,py,h?R*.82:R,cur+h-sw,cur+h,.95,.26,C,d,{s:AKS.t,o:2,sd:P.aid+h})}
+ else{const R=(t==='fork'?akRe(.85)+8:t==='pin'?(sp.a1>1.2?akRe(.62):akRe()):akRe())-px,D=sgn(sp.a1-sp.a0),cur=sp.q<1?ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.7);
+  if(t==='fork'){for(const i of [2,1])akCut(px,py,R*(1-.12*i),as+D*.16*i,cur-D*.05*i,.95,.1,C,d,{s:AKS.t.slice(1),o:0,sd:P.aid+i});akCut(px,py,R,as,cur,.95,.15,C,d,{s:AKS.t.slice(1),o:0,sd:P.aid})}
+  else akCut(px,py,R,as,cur,.92,hv?.44:.3,C,d,{s:AKS.h,o:0,sd:P.aid});
+  akDrops(C,hv?9:6,2,(i,h,q)=>{const b=cur-D*(.05+1.5*h),r=R*(1.03+.12*q+.3*d*(.4+q));return[px+Math.cos(b)*r,py+Math.sin(b)*r*.92+d*d*12,b-D*.5+(D>0?PI:0)*0+D*.9,(6+8*q)*(1-d)]})}
+ g.globalAlpha=1}
 /* ---------- wb: attacks drawn with the whole body, for the Spear, the rapier, the bow and the shield moves (the owner: "also imrpove all weapon's
    animations"; 2026-12-22). Only the drawing: when a blow lands, what it reaches, costs and does stay with WP and strike(). A row of the swing book
    that names a track (zk) is drawn from that track by wbPose instead of its plain type; the row keeps its type and numbers for its trail, and for
@@ -9538,7 +9583,7 @@ const WBM={
 /* which row is drawn from which track; a row that is a sweep now also takes the sweep's trail (and is one in the ocean) */
 {const Z=(r,k,x)=>Object.assign(r,x,{zk:k});
  Z(SWG[1].L[0],'s1');Z(SWG[1].L[1],'s2',{t:'arc',a0:.48,a1:-.85,a2:-.5});Z(SWG[1].L[2],'s3');Z(SWG[1].H[0],'h1');Z(SWG[1].H[1],'h2',{t:'thr',an:.28,pull:-14,push:34});
- Z(SWG[5].L[0],'r1');Z(SWG[5].L[1],'r2');Z(SWG[5].L[2],'r3');Z(SWG[5].H[0],'r4',{zj:1});Z(SWG[5].H[1],'r5',{a0:-2.7,a1:.5,a2:-.1,zq:74});
+ Z(SWG[5].L[0],'r1');Z(SWG[5].L[1],'r2');Z(SWG[5].L[2],'r3');Z(SWG[5].H[0],'r4',{zj:1});Z(SWG[5].H[1],'r5',{a0:-2.7,a1:.5,a2:-.1});
  Z(SWGA[5].L[0],'ra');Z(SWGA[5].L[1],'rb',{a0:-1.5,a1:1.5,a2:.3});Z(SWGA[5].L[2],'rc');Z(SWGA[5].H[0],'rd',{zj:1});
  Z(SWS[0].L,'k1',{zx:1});Z(SWS[1].L,'k1',{zx:1});Z(SWS[0].H,'k2',{zx:1});Z(SWS[1].H,'k3');
  Z(SWGA[1].L[0],'sa');Z(SWGA[1].L[1],'sb',{t:'arc',a0:-.1,a1:2.3,a2:.4});Z(SWGA[1].L[2],'sc');Z(SWGA[1].H[0],'sd')}
@@ -9561,7 +9606,7 @@ function wbPose(o,v){const M=WBM[v.zk];if(!M||P.w===6)return;
  else{const p=bp(k0,a0),q=bp(k1,k1.a);B=tb(wbL(p[0],q[0],u),wbL(p[1],q[1],u));const dx=B[0]+3.9,dy=B[1]+38.9,d=Math.hypot(dx,dy);if(d>16)B=[-3.9+dx/d*16,-38.9+dy/d*16]}
  o.zw=O;o.zf=F;o.zb=B;o.zy=on||(typeof k1.b==='number'?u>.6:typeof k0.b==='number'&&u<.4);o.ang=ab2;o.off=0}
  else o.ang-=ln;
- o.lean=0;o.rl=ln;if(v.zq)o.R=v.zq*(1+o.j*.07);   /* zq: the trail's reach, where the blade is shorter than the blow's reach */
+ o.lean=0;o.rl=ln;
  if(o.sh){const x=wbL(k0.sh[0],k1.sh[0],u),y=wbL(k0.sh[1],k1.sh[1],u),p=tb(x,y);o.sh={x:p[0],y:p[1],rot:wbL(k0.sh[2],k1.sh[2],u)-ln,sc:wbL(k0.sh[3],k1.sh[3],u)};if(o.sa!==undefined)o.sa=Math.max(o.sa0,Math.atan2(p[1]+39,p[0]-5))}   /* the slam's trail follows the shield */
  let dx=wbL(k0.d[0],k1.d[0],ub);const dy=wbL(k0.d[1],k1.d[1],ub);
  if(v.zj){const J=WBJ;if(!P.did){J.x=P.x;J.j=0;J.did=0}else if(!J.did){J.did=1;J.j=(P.x-J.x)*P.f}dx-=J.j*(1-ease(clamp(t/.45,0,1)))}   /* the blow moved the hero (the rapier's long lunge): drawn as a glide, not a jump */
@@ -9603,7 +9648,7 @@ function swingPose(){
  const w=mvW(),a=WP[w][P.act],fst=w===4&&!!P.fst,vs=(P.air?(fst?SWFA:SWGA[w]):(fst?SWF:SWG[w]))[P.act],ss=fst?SWF.S:SWS[w],v=P.sb&&ss?ss[P.act]:vs[(P.shc&&P.act==='L'&&P.sv>2?2:P.sv)%vs.length],p=clamp(P.e/a.t,0,1),hp=a.h/a.t,s=Math.min(.2,(1-hp)*.55);
  const q=clamp((p-hp)/s,0,1),r=clamp((p-hp-s)/Math.max(.01,1-hp-s),0,1),wd=eOut(clamp(p/hp,0,1)),j=hsh(P.aid,1)*2-1,j2=hsh(P.aid,2)*2-1;
  const bump=p<hp?0:(q<1?ease(q):1-eOut(r));
- const o={t:v.t,ang:-.3,off:0,spin:0,tilt:0,kick:0,chg:0,q,r,j,p,hp,col:fst?(P.act==='L'?'#f4f0ff':'#ffd9a0'):P.act==='L'?WP[w].lc:WP[w].hc,R:Math.max(34,a.r*.8)*(1+j*.07),
+ const o={t:v.t,ang:-.3,off:0,spin:0,tilt:0,kick:0,chg:0,q,r,j,p,hp,col:fst?(P.act==='L'?'#f4f0ff':'#ffd9a0'):P.act==='L'?WP[w].lc:WP[w].hc,
   st:p<hp?wd*.5:.5+.5*bump,dx:(v.lg||0)*bump-(p<hp?2*wd:0),dy:v.hop?-v.hop*Math.sin(PI*clamp(p/(hp+s),0,1)):0,lean:p<hp?-.07*wd:.16*bump-.02};
  if(v.s2&&!oqpOn())s2Pose(o,v,p,hp,q);
  else if(v.t==='arc'||v.t==='cross'){o.a0=v.a0+j*.16;o.a1=v.a1+j2*.16;o.ang=p<hp?lerp(-.3,o.a0,wd):(q<1?lerp(o.a0,o.a1,ease(q)):lerp(o.a1,lerp(v.a2,-.3,.4),eOut(r)));o.off=v.hold||0}
@@ -10064,31 +10109,26 @@ function drawP(){
    if((k0==='srbolt'&&(P.srJ?P.srJ<3:!P.did))||(k0==='plunge'&&w===7&&P.dzk==='sr'&&!P.did&&P.e<SRA.hg)){const u=k0==='plunge'?clamp(P.e/SRA.hg,0,1):P.srJ?1:clamp(P.e/SRK.f,0,1),tx=wX+Math.cos(ang)*SRK.tip,ty=wY+Math.sin(ang)*SRK.tip,q=Math.floor(T*30),r0=4+10*u;halo(tx,ty,6+16*u,AUC[7][0],.4+.6*u);   /* the Thunderbolt gathers at the spike */
     g.strokeStyle=AUC[7][2];g.lineWidth=1;g.beginPath();for(let i=0;i<3;i++){const an=hsh(i,q)*TAU;g.moveTo(tx+Math.cos(an)*r0,ty+Math.sin(an)*r0);g.lineTo(tx+Math.cos(an+.4)*r0*.55,ty+Math.sin(an+.4)*r0*.55);g.lineTo(tx+Math.cos(an-.2)*r0*.2,ty+Math.sin(an-.2)*r0*.2)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
   /* a heavy blow gathers light at the weapon's end while it is wound up */
-  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L,c2=sp.p/sp.hp;halo(cx,cy1,6+16*c2,sp.col,.5+.5*c2);g.fillStyle='#ffffff';star4(cx,cy1,2+5*c2,T*9);
-   g.fillStyle=sp.col;for(let i=0;i<5;i++){const t=(T*2.2+i/5)%1,a=i*1.26+P.aid;circ(cx+Math.cos(a)*(1-t)*22,cy1+Math.sin(a)*(1-t)*22,1.6*t+.5);g.fill()}}}
+  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L;akGather(cx,cy1,sp.p/sp.hp,akC())}}
  if(sp&&sp.zy&&!shFront&&!sp.sh){g.fillStyle=skin;circ(sp.zb[0],sp.zb[1]+by,2.9);g.fill();g.stroke()}   /* wb: the other hand's fist round the shaft */
  g.fillStyle=skin;circ(hX,hY,sp&&w===4&&P.fst?3.7:2.85);g.fill();g.stroke();{g.save();g.translate(shx-1.9,shy+1);g.scale(.86,.86);pauldron(0,0);g.restore()}
- if(sp&&sp.chg>0){const tx=px+ca*(38-off),ty=py+sa*(38-off);halo(tx,ty,10+12*sp.chg,'#ff4a4a',.9);g.globalCompositeOperation='lighter';g.fillStyle='#ff4a4a';circ(tx,ty,2+5*sp.chg+Math.sin(T*40));g.fill();g.globalCompositeOperation='source-over'}
+ if(sp&&sp.chg>0)akGather(px+ca*(38-off),py+sa*(38-off),clamp(sp.chg,0,1),AKW[3][1]);
  if(sp&&sp.sh&&SAVE.she){const s=sp.sh;arm2(-3.9,bsy,s.x-2,s.y+by,sleeve,sleeve2);drawShield(SAVE.she,s.x,s.y+by,s.rot,s.sc,sp.q>0&&sp.q<1,P.shSp||0)}
  if(P.w===7&&!pz){if(P.srBk>0)srGuardDraw(by,P.blk&&P.bt<=pwin(),P.srBk)}   /* Storm's Rage: the front half of a bubble of lightning, grown and faded with P.srBk,
    the axe in hand or away (P.w: the local w is 4 then); it never takes a shield */
  else if(P.blk&&!pz){const par=P.bt<=pwin();
   if(sk)drawShield(sk,17,-32+by,-.1,1.15,par,P.shSp||0);
-  else{g.strokeStyle=par?'#ffffff':'#6fd0ff';g.fillStyle=par?'rgba(255,255,255,.4)':'rgba(111,208,255,.2)';g.lineWidth=4;g.beginPath();g.arc(14,-33,31,-1.3,1.3);g.fill();g.stroke()}}
+  else akGuard(14,-33,31,par)}
  g.restore();
  /* slash trails: shape follows the move, size and angle differ on every swing */
- if(sp&&!isBow&&P.did&&!(sp.wa&&waTr(sp))){const fa=sp.q<1?1:Math.max(0,1-sp.r*1.7);
-  if(fa>0){g.globalAlpha=fa*.9;const th=.3+.1*Math.abs(sp.j),gt=GXT[w===4&&P.fst?'fists':w];
+ AKX=0;if(sp&&PSMD)akLand(sp);AKX=sp?dx+34*Math.sin(P.ln||0):0;   /* what a heavy blow does to the floor; how far the body is drawn ahead */
+ if(sp&&!isBow&&P.did&&!(sp.wa&&waTr(sp))){const fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA);
+  if(fa>0){g.globalAlpha=1;const th=.3+.1*Math.abs(sp.j),gt=GXT[w===4&&P.fst?'fists':w];
    if(gt&&gt(sp,{fa,th,px,py,hX,hY,ca,sa,ang})){}
-   else if(sp.t==='arc'||sp.t==='cross'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.7);
-    crescent(px,py,sp.R,as,cur,sp.col,1,th);g.globalAlpha=fa*.55;crescent(px,py,sp.R*.8,as+d*.3,cur,'#ffffff',1,.14);
-    if(sp.t==='cross'){g.globalAlpha=fa*.9;crescent(px,py,sp.R*.94,-as+.25,-cur+.25,sp.col,1,th)}}
-   else if(sp.t==='spin')crescent(0,-35,sp.R,sp.spin-2.6,sp.spin,sp.col,.3,th);
-   else if(sp.t==='bash'){const bx=sp.sh.x+8,r0=14+(1-fa)*20+sp.q*8;g.lineCap='round';g.strokeStyle=sp.col;g.lineWidth=5*fa+1;g.beginPath();g.arc(bx,-34,r0,-1.15,1.15);g.stroke();g.strokeStyle='#ffffff';g.lineWidth=2;g.beginPath();g.arc(bx+7,-34,r0*.8,-.9,.9);g.stroke();
-    g.lineWidth=1.4;g.beginPath();for(let i=0;i<4;i++){const an=(hsh(P.aid,20+i)-.5)*1.8;g.moveTo(bx+Math.cos(an)*(r0+4),-34+Math.sin(an)*(r0+4));g.lineTo(bx+Math.cos(an)*(r0+16),-34+Math.sin(an)*(r0+16))}g.stroke()}
-   else if(sp.t==='slam')crescent(5,-39,37,sp.sa-Math.min(sp.sa-sp.sa0,2.4),sp.sa,sp.col,1,.5);
+   else if(sp.t==='bash')akPunch(sp.sh.x+10,-34,0,17,13+5*sp.q,AKSH,1-fa,{n:3});   /* the shield's rush */
+   else if(sp.t==='slam')akCut(5,-39,45,sp.sa-Math.min(sp.sa-sp.sa0,2.4),sp.sa,1,.42,AKSH,1-fa,{s:AKS.h,o:3,sd:P.aid});
    else if(sp.tr)trTrail(sp,px,py,hX,hY,ca,sa,ang);
-    else thrustFx(hX,hY,ca,sa,(w===1?100:w===4?(P.fst?2:34):w===5?70:58)+16+(P.act==='H'?14:0),sp.col,P.aid)}}
+    else akLance(hX,hY,ang,akRe()-hX,6,sp.col,1-fa,{sd:P.aid})}}
  if(k0==='whirl'){/* two blades of wind chase each other round you, with dust skimming the ground */
   g.globalAlpha=.9;crescent(0,-35,78,spin-3,spin,'#59b8ff',.3,.34);g.globalAlpha=.7;crescent(0,-35,70,spin-3+PI,spin+PI,'#bfe6ff',.3,.32);
   g.globalAlpha=.55;g.strokeStyle='#e8f6ff';g.lineWidth=1.4;g.lineCap='round';for(let i=0;i<9;i++){const a=spin*.7+i*1.26,r=48+i*5.5;g.beginPath();g.ellipse(0,-35+(i-4)*4.5,r,r*.3,0,a,a+.9);g.stroke()}
@@ -13947,18 +13987,6 @@ function human(o,st){
  if(st.men)menTop(o,st,C,ol,w2,SHY);if(st.mnb)mnbTop(o,st,C,ol,w2,SHY);
  if(o.guard>0&&st.men)menShield(o,tall);else if(o.guard>0){const gb=Math.sin(T*3+o.a)*.6;g.fillStyle=lg(8,0,22,0,'#8fa6ff','#3a4ea8');g.strokeStyle='#dfe6ff';g.lineWidth=2;g.beginPath();g.moveTo(9,-38-tall+gb);g.lineTo(21,-38-tall+gb);g.lineTo(21,-24+gb);g.quadraticCurveTo(20,-14+gb,15,-11+gb);g.quadraticCurveTo(10,-14+gb,9,-24+gb);g.closePath();g.fill();g.stroke();g.fillStyle='#dfe6ff';circ(15,-27+gb,2.2);g.fill()}
  g.restore()}
-/* where an enemy's swing arc is drawn, for the live trail in drawE */
-function eSwing(o){
- const st=ES[o.t];if(!(o.af>0))return;
- {const f=GXS[o.t];if(f)return f(o,gxPose(o,1))}
- if(o.t==='wraith'){g.globalAlpha*=clamp(o.af/.15,0,1);for(let i=0;i<3;i++)crescent(14,-6+i*7,26,-.9,.7,i===1?'#ffffff':'#b08aff',1,.2);return}
- if(!st)return;
- const tall=st.wide?4:0,ap=1-clamp(o.af/.15,0,1),dn=(Math.floor(o.x/40+o.a)&1)===0,s0=dn?-1.3:1.2,s1=dn?.9:-1.1,sa2=lerp(s0,s1,ease(ap));
- const hv=o.mini?o.tel==='r':(EN[o.t].dmg||0)>=16,R=clamp((o.reach||60)*.6,38,52),col=o.mini?MB[o.t].col:(hv?'#ff6a55':'#8fdcff'),a0=g.globalAlpha,k=clamp(o.af/.15,0,1);
- g.globalAlpha=a0*k*.35;crescent(10,-25-tall,R*1.15,s0,sa2,col,1,.2);g.globalAlpha=a0*k*.95;crescent(10,-25-tall,R,s0,sa2,col,1,.4);g.globalAlpha=a0*k*.6;crescent(10,-25-tall,R*.76,s0+(dn?.25:-.25),sa2,'#ffffff',1,.16);
- g.globalAlpha=a0;halo(10+Math.cos(sa2)*R,-25-tall+Math.sin(sa2)*R,13,col,k);
- /* sparks fly off the leading edge */
- g.globalAlpha=a0*k;g.strokeStyle='#ffffff';g.lineWidth=1.3;g.lineCap='round';g.beginPath();for(let i=0;i<4;i++){const an=sa2+(dn?1:-1)*(.12+i*.1),r0=R*(.72+hsh(i,o.a|0)*.3),l=5+hsh(i,7)*7;g.moveTo(10+Math.cos(an)*r0,-25-tall+Math.sin(an)*r0);g.lineTo(10+Math.cos(an)*(r0+l),-25-tall+Math.sin(an)*(r0+l))}g.stroke();g.globalAlpha=a0}
 
 /* ---------- special enemies ---------- */
 function dGolem(o){
@@ -14061,7 +14089,7 @@ const GXHI={goblin:57,tgob:74,zombie:58,rogue:50,archer:67,sniper:66,skeleton:62
    upper edges (inside its outline; half as strong on the mini bosses, who are meant to be dark). One spare picture serves all foes */
 let gxLt=null;
 function gxLight(sp,o){const x=sp.x,w=sp.c.width,h=sp.c.height,q=sp.q;x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;
- if(o.hf>0){if(GXF[o.t]){x.globalCompositeOperation='source-atop';x.fillStyle='rgba(255,255,255,.93)';x.fillRect(0,0,w,h);x.globalCompositeOperation='source-over'}return}
+ if(o.hf>0){const a=akWash(o);x.globalCompositeOperation='source-atop';x.globalAlpha=a[1];x.fillStyle=a[0];x.fillRect(0,0,w,h);x.globalAlpha=1;x.globalCompositeOperation='source-over';return}
  if(!gxLt){const c=document.createElement('canvas');gxLt={c,x:c.getContext('2d')}}
  const m=gxLt;if(m.c.width<w||m.c.height<h){m.c.width=Math.max(m.c.width,w);m.c.height=Math.max(m.c.height,h)}
  const d=(o.f||1)<0?1:-1,a=1.6*q,b=(o.mini?3.5:2.95)*q;   /* the light comes from the upper left of the picture, whichever way the foe looks */
@@ -14075,32 +14103,223 @@ const GXK={th:null,c:'#ffffff',a:.5};
 function gxSky(){if(GXK.th!==th){GXK.th=th;const k=th.orb||th.glow||(th.sky&&th.sky[2])||'#ffffff';GXK.c=mix(k[0]==='#'&&k.length===7?k:'#ffffff','#ffffff',th.castle?.15:.35);GXK.a=th.fl?.5:.6}return GXK.c}
 /* its shadow lies on the floor under it, also while it leaps: smaller and paler the higher it is */
 function gxShade(o,fl,sc){const y=fl?G:o.on===false&&!o.dl?scFloor(o.x,o.y-2):o.y,h=fl?0:clamp((y-o.y)/160,0,1);g.fillStyle='rgba(0,0,0,'+(.22*(1-.6*h)).toFixed(3)+')';g.beginPath();g.ellipse(o.x,y+2,(fl?10:15)*sc*(1-.45*h),4*(1-.3*h),0,0,TAU);g.fill()}
-/* ---------- the weapons' trails and marks ----------
-   gxSlash: a cut of light round (cx,cy) from angle a0 to a1 (where the blade is now), R its radius, ys how flat it lies (1 round), th how thick (.2 a needle, .5 an axe),
-   C [glow, body, core]. It fades along its own length towards its tail (a conic gradient), is thickest shortly before its head, has a bright outer line and
-   fine lines of wind inside. ln: how many of these */
-function gxSlash(cx,cy0,R,a0,a1,ys,th,C,ln){
- if(!g.createConicGradient)return crescent(cx,cy0,R,a0,a1,C[1],ys,th);
- const d=a1>=a0?1:-1,L=Math.min(Math.abs(a1-a0),2.9),al=g.globalAlpha,n=20;if(L<.05||!(R>1))return;th=Math.min(.6,th);
- const con=(c,a)=>{const q=g.createConicGradient(d>0?a1-L:a1,0,0),v=L/TAU,z=hexA(c,0);if(d>0){q.addColorStop(0,z);q.addColorStop(v*.45,hexA(c,a*.4));q.addColorStop(v*.98,hexA(c,a));q.addColorStop(Math.min(1,v+.012),hexA(c,a));q.addColorStop(Math.min(1,v+.02),z);q.addColorStop(1,z)}
-   else{q.addColorStop(0,hexA(c,a));q.addColorStop(v*.55,hexA(c,a*.4));q.addColorStop(v,z);q.addColorStop(.985,z);q.addColorStop(1,hexA(c,a))}return q},
-  lens=(r,t)=>{g.beginPath();for(let i=0;i<=n;i++){const b=a1-d*L*(1-i/n);g.lineTo(Math.cos(b)*r,Math.sin(b)*r)}for(let i=n;i>=0;i--){const u=i/n,b=a1-d*L*(1-u),w=r*(1-t*Math.pow(u,1.7)*(1-.82*Math.pow(u,7)));g.lineTo(Math.cos(b)*w,Math.sin(b)*w)}g.closePath()};
- g.save();g.translate(cx,cy0);g.scale(1,ys||1);g.lineCap='round';
- g.strokeStyle=con(C[0],.5);g.lineWidth=R*.3;g.beginPath();g.arc(0,0,R*.95,a1-d*L*.75,a1,d<0);g.stroke();
- lens(R*1.04,th*1.25);g.fillStyle=con(C[0],.9);g.fill();lens(R*1.005,th*.8);g.fillStyle=con(C[1],1);g.fill();lens(R,th*.3);g.fillStyle=con(C[2],1);g.fill();
- g.strokeStyle=con('#ffffff',.95);g.lineWidth=1.7;g.beginPath();g.arc(0,0,R,a1-d*L*.8,a1,d<0);g.stroke();
- g.lineWidth=1;for(let i=0;i<(ln===undefined?3:ln);i++){const r=R*Math.max(.15,1-th*(.8+.34*i)),b=a1-d*(.16+.2*hsh(i,R|0));g.strokeStyle=con(C[1],.5-.12*i);g.beginPath();g.arc(0,0,r,b-d*L*(.5-.1*i),b,d<0);g.stroke()}
- g.restore();const hx=cx+Math.cos(a1)*R*.97,hy=cy0+Math.sin(a1)*R*.97*(ys||1);halo(hx,hy,R*.3,C[0],.85);g.globalAlpha=al*.95;g.fillStyle='#ffffff';star4(hx,hy,R*.13,a1+T*2);g.globalAlpha=al}
-/* gxThrust: a stab from (x0,y0) along the direction (ca,sa), L long: a slim lance of light, thickest behind its point, w its half width; rings of air stand on it (rn) */
-function gxThrust(x0,y0,ca,sa,L,C,w,rn){
- const al=g.globalAlpha;g.save();g.translate(x0,y0);g.transform(ca,sa,-sa,ca,0,0);
- const ln=(h,x1,f)=>{g.beginPath();g.moveTo(-L*.1,0);g.quadraticCurveTo(L*.5,-h*.7,L*.8,-h);g.quadraticCurveTo(L*.93,-h*.7,x1,0);g.quadraticCurveTo(L*.93,h*.7,L*.8,h);g.quadraticCurveTo(L*.5,h*.7,-L*.1,0);g.closePath();g.fillStyle=f;g.fill()};
- ln(w*1.7,L*1.1,lg(0,0,L*1.1,0,hexA(C[0],0),hexA(C[0],.22),hexA(C[0],.6)));ln(w,L*1.08,lg(0,0,L,0,hexA(C[1],0),hexA(C[1],.55),C[1]));ln(w*.4,L*1.05,lg(L*.15,0,L,0,hexA(C[2],0),C[2],'#ffffff'));
- g.strokeStyle=C[2];for(let i=0;i<(rn===undefined?3:rn);i++){const t=.46+i*.2;g.globalAlpha=al*(.3+.2*i);g.lineWidth=1.5-.2*i;g.beginPath();g.ellipse(L*t,0,2.2+i*.7,w*(1.15+.55*i),0,-PI*.62,PI*.62);g.stroke()}
- g.globalAlpha=al*.8;g.lineWidth=1.1;g.strokeStyle=C[1];g.beginPath();for(let i=0;i<4;i++){const y=(i-1.5)*w*1.05,a=L*(.1+.12*hsh(i,L|0));g.moveTo(a,y);g.lineTo(a+L*(.4+.18*hsh(i,3)),y*.8)}g.stroke();
- g.globalAlpha=al;g.restore();halo(x0+ca*L,y0+sa*L,L*.16+w,C[0],.9);g.fillStyle='#ffffff';star4(x0+ca*L*1.03,y0+sa*L*1.03,L*.06+w*.45,Math.atan2(sa,ca))}
-/* a long lens of light through 0,0 along x: half as long as r, h thick at its middle (marks, sparks, splinters) */
-function gxLens(x,r,h,c){g.fillStyle=c;g.beginPath();g.moveTo(x-r,0);g.quadraticCurveTo(x,-h*1.5,x+r,0);g.quadraticCurveTo(x,h*1.5,x-r,0);g.closePath();g.fill()}
+/* ---------- ak: each weapon's own blows. AKW[w] = [light, heavy], the colours of its cuts (ink, deep, body, lit, top) */
+const AKW={0:[['#0c2244','#1d5aa8','#3f96e8','#9bd4ff','#f0faff'],['#3c0814','#96142a','#e0343f','#ff947c','#fff0e8']],
+ 1:[['#5c3206','#d08a12','#ffcb38','#ffeb9c','#ffffff'],['#5a1a04','#c84a12','#ff8428','#ffc878','#fffaf0']],
+ 2:[['#4a2006','#c0601a','#ff9c34','#ffd086','#fff6e2'],['#3a0c04','#9a260a','#ec4e18','#ff9a48','#ffecc8']],
+ 3:[['#0e3412','#2c8a2c','#62cf4a','#b4f590','#f4ffe8'],['#3c0814','#a01e20','#ee4a36','#ffa87c','#fff2e2']],
+ 4:[['#26103e','#6a34b4','#a868f0','#dcb8ff','#fbf4ff'],['#3c0620','#a0164c','#ee3a72','#ff9cbc','#fff0f5']],
+ 5:[['#3c0616','#a81838','#f04266','#ff9fb2','#fff2f5'],['#3c0410','#94082a','#e41c44','#ff7f94','#ffeef1']],
+ 6:[['#063238','#127a80','#2fbfb4','#8ff0de','#f0fffb'],['#04223a','#0e5a90','#2a9ad8','#86dcf4','#effcff']],
+ 7:[['#0a1c48','#2450c0','#4a94ff','#a4d6ff','#f4faff'],['#0a1c48','#2450c0','#4a94ff','#b4e0ff','#f4faff']],
+ fists:[['#33283c','#94838c','#dccbd0','#f6ecec','#ffffff'],['#4a2008','#b8641c','#f2a044','#ffd494','#fff6e4']]},
+ AKY=['#1e2450','#c8860c','#ffd22e','#fff08a','#fffce0'],AKSH=['#26324a','#6f86ac','#b4c8e6','#e4eefb','#ffffff'],AKSS=['#7a4c0c','#eeb63a','#ffe48a','#fff6cc','#ffffff'],
+ AKFA=1.15;   /* how fast a trail lets go: it is gone when 1/AKFA of the recovery is over */
+/* the colours of c; the damage colours of the weapon in hand stand for that weapon's own */
+const akCol=c=>{const W=WP[P.w];return W&&c===W.hc?AKW[P.w][1]:W&&c===W.lc?AKW[P.w][0]:akPal(c)};
+const akWk=()=>{const w=mvW();return w===4&&P.fst?'fists':w},akC=()=>AKW[akWk()][P.act==='H'?1:0];
+/* how far a blow is seen to reach: as far as it hits (strike(); a foe is about 12 to each side). AKX: how far the body is drawn ahead of where the hero
+   stands (its step and its lean), which the streaks must not add to their length */
+let AKX=0;
+const akRe=k=>{const w=mvW(),f=w===4&&(P.fst||P.dg<=0);return Math.max(34,(f?44:WP[w][P.act].r*(1+.15*bm('reach')))*(k||1))+8-AKX};
+/* a cut of the swing going on: k.px,k.py its middle, k.ang the weapon */
+function akArc(sp,k,R,th,C,o,max){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),max||2.7);akCut(k.px,k.py,R,as,cur,R>70?.92:1,th,C,1-k.fa,o);return[as,cur,D]}
+/* a turn of the whole body: the cut lies round the hero, its far half behind the body. n cuts, evenly round */
+function akTurn(R,sa,th,Cs,d,o,y){const n=Cs.length,ys=.3;for(const h of [0,1]){g.save();g.beginPath();if(h)g.rect(-R*1.6,(y||-35),R*3.2,R);else{g.rect(-R*1.6,(y||-35)-R,R*3.2,R);g.ellipse(0,-34,13,31,0,0,TAU)}g.clip(h?'nonzero':'evenodd');
+  for(let i=n-1;i>=0;i--)akCut(0,y||-35,R*(1-.1*i),sa-2.75+i*TAU/n,sa+i*TAU/n,ys,th*(i?.72:1),Cs[i],d,Object.assign({sd:P.aid+i},o));g.restore()}}
+/* needles of water, light or air flying off a line: n of them, f(i,h) gives [x,y,angle,length] */
+function akDrops(C,n,w,f){akInk(C,1.5,C[3],()=>{for(let i=0;i<n;i++){const q=f(i,hsh(i,P.aid+21),hsh(i,P.aid+27));if(q&&q[3]>1.2)akSh(q[0],q[1],q[2],q[3],Math.min(w,q[3]*.16))}})}
+/* a petal: round at one end, pointed at the other */
+function akPetal(x,y,s,a,C,j){g.save();g.translate(x,y);g.rotate(a);g.scale(1,.55+.4*Math.abs(Math.sin(a*1.7)));g.beginPath();g.moveTo(0,-s*1.25);g.bezierCurveTo(s*.95,-s*.55,s*.8,s*.75,s*.12,s*.8);g.quadraticCurveTo(0,s*.5,-s*.12,s*.8);g.bezierCurveTo(-s*.8,s*.75,-s*.95,-s*.55,0,-s*1.25);g.closePath();g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=1.3;g.stroke();g.fillStyle=C[j?3:2];g.fill();g.restore()}
+/* a jagged bolt with pointed ends, as one flat shape: from x,y, l long; adds it to the path */
+function akZig(x,y,a,l,w,sd){const n=4,A=[],B=[];let px=x,py=y;for(let i=0;i<=n;i++){const v=i/n,z=i&&i<n?(i%2?1:-1)*l*(.1+.07*hsh(i,sd)):0,X=x+Math.cos(a)*l*v-Math.sin(a)*z,Y=y+Math.sin(a)*l*v+Math.cos(a)*z,t=w*(1-v)*(i?1:.45);A.push([X-Math.sin(a)*t,Y+Math.cos(a)*t]);B.push([X+Math.sin(a)*t,Y-Math.cos(a)*t])}
+ g.moveTo(A[0][0],A[0][1]);for(let i=1;i<=n;i++)g.lineTo(A[i][0],A[i][1]);for(let i=n-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath()}
+/* a punch: bows of pressed air in front of the fist and streaks behind it. s: size, L: how far in front the first bow stands */
+function akPunch(x,y,a,s,L,C,d,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),n=o.n||2,lw=Math.max(1.4,s*.075);g.save();g.translate(x,y);g.rotate(a);if(d>.75)g.globalAlpha=al*(1-d)/.25;g.lineJoin='round';
+ akInk(C,lw*.9,C[2],()=>{for(let i=0;i<4;i++){const y0=(i-1.5)*s*.62,l=s*(1.7+1.1*hsh(i,P.aid+3))*(1-d*.6),x0=-s*(.5+.5*hsh(i,P.aid+5))+L*.5*d;g.moveTo(x0-l,y0*1.12);g.quadraticCurveTo(x0-l*.3,y0-s*.1*(1-d),x0,y0);g.quadraticCurveTo(x0-l*.3,y0+s*.1*(1-d),x0-l,y0*1.12);g.closePath()}});
+ for(let i=n-1;i>=0;i--){const r=s*(1.55-.42*i)*(1+.4*e),cx=L*(1-.3*i)*(1+.12*e)-r,t=s*(.62-.14*i)*Math.pow(1-d,.9),w=1.12-.1*i;if(t<.5)continue;
+  g.beginPath();akBl(cx,0,r,-w,0,1,t,.93,0);akBl(cx,0,r,w,0,1,t,.93,0);g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke();
+  for(const q of [[0,1,1],[.05,.72,2],[.1,.42,3],[.15,.18,4]]){const m=(sg)=>{const N=12,p=(j,v)=>{const u=j/N*2-1,f=Math.pow(Math.cos(u*PI/2),.8),R=r-t*q[0]-v*t*(q[1]-q[0]*0)*f;return[cx+Math.cos(u*w)*R,Math.sin(u*w)*R]};let z=p(0,0);g.moveTo(z[0],z[1]);for(let j=1;j<=N;j++){z=p(j,0);g.lineTo(z[0],z[1])}for(let j=N-1;j>0;j--){z=p(j,1);g.lineTo(z[0],z[1])}g.closePath()};g.beginPath();m();if(!q[0]){g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke()}g.fillStyle=C[q[2]];g.fill()}}
+ g.restore();g.globalAlpha=al}
+/* sword: one clean stroke; heavy: a broad red one; the turn: two strokes chase each other */
+GXT[0]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa;g.globalAlpha=1;
+ if(sp.t==='arc'){akArc(sp,k,akRe()-k.px,hv?.46:.33,C,{s:hv?AKS.h:AKS.l,o:2,sd:P.aid});return true}
+ if(sp.t==='spin'){akTurn(akRe(),sp.spin,hv?.4:.3,[C,C],d,{s:AKS.l,o:2});return true}
+ if(sp.t==='thr'){akLance(k.hX,k.hY,k.ang,akRe()-k.hX,hv?8.5:6.2,C,d,{sd:P.aid});return true}
+ return false};
+/* spear: one long lance; heavy: broader, with two pairs of bows of air standing along it */
+GXT[1]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa;g.globalAlpha=1;
+ if(sp.t==='arc'){akArc(sp,k,akRe()-k.px,hv?.26:.15,hv?C:AKSS,{s:AKS.t,o:0,sd:P.aid,sp:.06});return true}
+ if(sp.t==='thr'||sp.t==='phal'){akLance(k.hX,k.hY,k.ang,akRe()-k.hX,hv?9.6:7.2,C,d,{n:2,v:hv?2:1,gp:.36,sd:P.aid});return true}
+ return false};
+/* axe: the broadest cut; a heavy one tears splinters off its own edge */
+function akTear(cx,cy0,R,A0,A1,ys,C,d){const D=A1>=A0?1:-1,L=Math.abs(A1-A0),al=g.globalAlpha,n=3;if(d>=1||L<.6)return;if(d>.75)g.globalAlpha=al*(1-d)/.25;const e=1-(1-d)*(1-d),T0=[];
+ for(let i=0;i<n;i++){const h=hsh(i,P.aid+2),u=(i+.2+.6*h)/n,b=A1-D*L*(.04+.6*u),l=R*(.34+.26*hsh(i,P.aid+3))*(1-.4*u)*(1-.55*d),r=R*(.99+.14*e*h);T0.push([cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys,Math.atan2(Math.sin(b)*ys,Math.cos(b))-D*(1.3+.16*h),l,l*.085*(1-d*.5)])}
+ akInk(C,1.9,C[1],()=>{for(const q of T0)akSh(...q)});g.beginPath();for(const q of T0)akSl(...q);g.fillStyle=C[2];g.fill();g.globalAlpha=al}
+GXT[2]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,R=akRe()-(sp.t==='spin'?0:k.px);g.globalAlpha=1;
+ if(sp.t==='arc'){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.75);if(hv)akTear(k.px,k.py,R,as,cur,.92,C,d);akArc(sp,k,R,hv?.6:.48,C,{s:AKS.h,o:hv?0:2,sd:P.aid},2.75);return true}
+ if(sp.t==='spin'){akTurn(R*.93,sp.spin,hv?.55:.44,[C,C],d,{s:AKS.l,o:2});return true}
+ return false};
+/* daggers: two thin cuts side by side, one for each blade */
+const akPair=(cx,cy0,R,a0,a1,ys,C,d,hv,sd)=>{const D=sgn(a1-a0);akCut(cx,cy0,R*.8,a0+D*.24,a1-D*.12,ys,hv?.2:.17,C,d,{s:AKS.t,o:0,sd:sd+3});akCut(cx,cy0,R,a0,a1,ys,hv?.24:.19,C,d,{s:AKS.t,o:1,sd})};
+GXT[4]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,R=akRe()-k.px,D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.6);g.globalAlpha=1;
+ if(sp.t==='arc'){akPair(k.px,k.py,R,as,cur,1,C,d,hv,P.aid);return true}
+ if(sp.t==='cross'){akPair(k.px,k.py,R*.97,-as+.25,-cur+.25,1,C,d,hv,P.aid+5);akPair(k.px,k.py,R,as,cur,1,C,d,hv,P.aid);return true}
+ if(sp.t==='spin'){akTurn(akRe(),sp.spin,.26,[C,C,C],d,{s:AKS.t,o:1});return true}
+ if(sp.t==='thr'||sp.t==='stab2'){const L=akRe()-k.hX;for(const s of [1,-1])akLance(k.hX-k.sa*5*s,k.hY+k.ca*5*s,k.ang,L*(s<0?1:.88),3.7,C,d,{n:2,v:1,sd:P.aid+s});return true}
+ return false};
+/* rapier: a needle, and petals torn loose along it */
+const akPetals=(n,d,C,f)=>{for(let i=0;i<n;i++){const w=hsh(i,P.aid),q=f(i,w,hsh(i,P.aid+2));akPetal(q[0],q[1]+d*d*9,(2+1.5*w)*(1-d*.35),T*5*(i%2?1:-1)+i*1.9,C,i%3===0)}};
+GXT[5]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,dr=sp.q<1?sp.q*.4:.4+d*.8,n=hv?9:5;g.globalAlpha=1;
+ if(sp.t==='thr'){const L=akRe()-k.hX;akLance(k.hX,k.hY,k.ang,L,hv?5.6:3.9,C,d,{v:hv?3:1,n:hv?4:2,sd:P.aid});akPetals(n,d,C,(i,w,h)=>{const o=(i%2?1:-1)*(4+dr*(9+13*w)),t=L*(.3+.68*h);return[k.hX+k.ca*t-k.sa*o,k.hY+k.sa*t+k.ca*o]});return true}
+ if(sp.t==='arc'){const R=akRe()-k.px,[as,cur,D]=akArc(sp,k,Math.min(R,hv?118:R),hv?.2:.15,C,{s:AKS.t,o:0,sd:P.aid,sp:.05});akPetals(n,d,C,(i,w,h)=>{const b=cur-D*(.1+1.1*h),r=Math.min(R,hv?118:R)*(1.02+.06*w+dr*(.08+.16*w));return[k.px+Math.cos(b)*r,k.py+Math.sin(b)*r*.92]});return true}
+ return false};
+/* Storm's Rage: a broad blue stroke, a yellow one inside it, jagged bolts leaping off the edge */
+function akForks(cx,cy0,R,A1,D,ys,n,d,l){const q=Math.floor(T*22);if(d>=.95)return;for(const y of [0,1]){const C=y?AKY:AKW[7][0];akInk(C,1.9,C[3],()=>{for(let i=y;i<n;i+=2){const b=A1-D*(.1+1.25*hsh(i,q)),x=cx+Math.cos(b)*R*.98,yy=cy0+Math.sin(b)*R*.98*ys;akZig(x,yy,Math.atan2(Math.sin(b)*ys,Math.cos(b))-D*(.5+.5*hsh(i,q+2)),R*(l||.3)*(.7+.6*hsh(i,q+1))*(1-d*.6),2.7*(1-d*.6),q+i)}})}}
+GXT[7]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,s=sp.t==='spin',R=akRe()-(s?0:k.px);g.globalAlpha=1;
+ if(sp.t==='arc'){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.7);akCut(k.px,k.py,R*.68,as+D*.3,cur-D*.05,.92,.26,AKY,d,{s:AKS.t,o:0,sd:P.aid+3});akArc(sp,k,R,hv?.5:.38,C,{s:hv?AKS.h:AKS.l,o:0,sd:P.aid});akForks(k.px,k.py,R,cur,D,.92,hv?8:6,d);return true}
+ if(s){akTurn(R,sp.spin,.42,[C,AKY],d,{s:AKS.l,o:0});akForks(0,-35,R,sp.spin,1,.3,6,d,.22);return true}
+ if(sp.t==='thr'){const L=akRe()-k.hX;akPunch(k.hX+k.ca*L*.42,k.hY+k.sa*L*.42,k.ang,17,L*.66,C,d,{n:3});akForks(k.hX+k.ca*L*.7,k.hY+k.sa*L*.7,20,k.ang+.9,1,1,5,d,.9);return true}
+ return false};
+/* a heavy blow is wound up: splinters of its colour run into the end of the weapon, more and faster, until a star stands on it; u 0..1 */
+function akGather(x,y,u,C){const L=[],n=5+Math.round(4*u),al=g.globalAlpha;for(let i=0;i<n;i++){const p=(hsh(i,P.aid)+T*(1.7+2.3*u))%1,a=i*TAU/n+hsh(i,P.aid+1)*.7,l=(13+17*u)*Math.sin(PI*Math.pow(p,.8)),r=lerp(38,4,p)*(.75+.25*u)+l;if(l>1.6)L.push([x+Math.cos(a)*r,y+Math.sin(a)*r,a+PI,l,l*.055+.4])}
+ g.globalAlpha=al*clamp(u*5,0,1);akInk(C,1.5,C[2],()=>{for(const q of L)akSh(...q)});g.beginPath();for(const q of L)akSl(...q);g.fillStyle=C[3];g.fill();akGlint(x,y,(2+11*u*u)*(1+.14*Math.sin(T*34)),.4,C);g.globalAlpha=al}
+/* a guard without a shield: two blades of air that meet in front, a finer pair inside; on a perfect block they flare up pale */
+function akGuard(x,y,r,par){const C=par?AKSH:AKW[7][0],al=g.globalAlpha;g.globalAlpha=al*(par?1:.8);akInk(C,1.6,C[1],()=>{for(const s of [-1,1])akBl(x-5,y,r-5,s*1.12,-s*.1,1,2.4,.7,.03)});akInk(C,1.9,C[par?3:2],()=>{for(const s of [-1,1])akBl(x,y,r+(par?2:0),s*1.38,-s*.06,1,par?7:5,.72,.05)});
+ g.beginPath();for(const s of [-1,1])akBl(x,y,r+(par?1.4:-.6),s*1.1,s*.02,1,par?3:2.2,.7,.03);g.fillStyle=C[par?4:3];g.fill();g.globalAlpha=al}
+/* bare fists */
+GXT.fists=(sp,k)=>{if(sp.t!=='thr')return false;const hv=P.act==='H';g.globalAlpha=1;akPunch(k.hX,k.hY,k.ang,hv?13:9.5,Math.max(15,akRe()-k.hX),akC(),1-k.fa,{n:hv?3:2});return true};
+/* ---------- ak: where a blow strikes. The x axis is its way; b: the burst, u: its age 0..1, R: its size */
+const akTone=b=>{const p=AKW[b.w];if(!p)return akPal(b.c);const W=WP[b.w==='fists'?4:b.w];return b.c===W.hc?p[1]:b.c===W.lc?p[0]:akPal(b.c)};
+/* a long thin splinter lying across the middle, a point at both ends */
+function akLens(x0,y0,x1,y1,w){const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,nx=-dy/d*w,ny=dx/d*w,m=.56,mx=lerp(x0,x1,m),my=lerp(y0,y1,m);g.moveTo(x0,y0);g.quadraticCurveTo(lerp(x0,x1,.3)+nx*.9,lerp(y0,y1,.3)+ny*.9,mx+nx,my+ny);g.quadraticCurveTo(lerp(x0,x1,.8)+nx*.8,lerp(y0,y1,.8)+ny*.8,x1,y1);g.quadraticCurveTo(lerp(x0,x1,.8)-nx*.8,lerp(y0,y1,.8)-ny*.8,mx-nx,my-ny);g.quadraticCurveTo(lerp(x0,x1,.3)-nx*.9,lerp(y0,y1,.3)-ny*.9,x0,y0);g.closePath()}
+function akGash(x0,y0,x1,y1,w,C){if(w<.35)return;g.beginPath();akLens(x0,y0,x1,y1,w);g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=Math.max(1.4,Math.min(2.6,w*.5+1));g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();akLens(lerp(x0,x1,.08),lerp(y0,y1,.08),lerp(x0,x1,.95),lerp(y0,y1,.95),w*.62);g.fillStyle=C[3];g.fill();g.beginPath();akLens(lerp(x0,x1,.24),lerp(y0,y1,.24),lerp(x0,x1,.9),lerp(y0,y1,.9),w*.26);g.fillStyle=C[4];g.fill()}
+const akOut=u=>1-Math.pow(1-u,3);
+/* small angular chips thrown out along the blow; they turn as they fly */
+function akChips(R,u,n,C,sd,sp){akInk(C,1.4,C[2],()=>{for(let i=0;i<n;i++){const w=hsh(i,sd),an=(w-.5)*(sp||2.4)+(i%4===3?PI:0),r=R*(.3+(.9+.8*hsh(i,sd+2))*akOut(u)*1.35),s=R*.1*(.7+w)*(1-u*.6),x=Math.cos(an)*r,y=Math.sin(an)*r+R*.4*u*u,q=i*1.7+u*7;for(let j=0;j<5;j++){const b=q+j*TAU/5,m=s*(.7+.6*hsh(i*5+j,3));g[j?'lineTo':'moveTo'](x+Math.cos(b)*m,y+Math.sin(b)*m*.8)}g.closePath()}})}
+function akHit(b,u,R){const C=akPal(b.c);if(b.big)akGash(-R*(.9+.7*akOut(u)),0,R*(1.1+.9*akOut(u)),0,R*.13*Math.pow(1-u,.9),C);akStar(R*.85,u,C,{n:b.big?9:6,f:.35,sd:b.x|0});if(u<.4)akGlint(0,0,R*.5*(1-u*2),.5,C)}
+/* sword: one long gash along the blow, splinters round it */
+GXH[0]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akStar(R*.85,u,C,{n:b.big?7:5,f:.35,sd:b.x|0,w:.1});akGash(-R*(.6+.4*e),0,R*(1.4+1.3*e),0,R*(b.big?.19:.2)*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.6*(1-u*1.8),.5,C)};
+/* spear: a sheaf of long splinters driven out behind the foe */
+GXH[1]=(b,u,R)=>{const C=akTone(b);akStar(R*(b.big?.68:.85),u,C,{n:5,sp:1.7,f:.9,sd:b.x|0,w:.11});if(u<.5)akGlint(0,0,R*(b.big?.55:.75)*(1-u*1.7),.2,C)};
+/* axe: broad wedges, chips of stone between them */
+GXH[2]=(b,u,R)=>{const C=akTone(b);akStar(R*.95,u,C,{n:b.big?6:5,sp:2.5,f:.55,sd:b.x|0,w:.19});akChips(R,u,b.big?8:5,['#2a2018','#6a5a48','#a08c70','#c8b490','#eadfc6'],(b.x|0)+3);if(u<.35)akGlint(0,0,R*.6*(1-u*2),.3,C)};
+/* arrow: goes straight through, a few splinters round it */
+GXH[3]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akStar(R*.7,u,C,{n:b.big?6:5,sp:3.4,f:.6,sd:b.x|0,w:.09});akGash(-R*(.7+.4*e),0,R*(1.7+1.4*e),0,R*.12*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.5*(1-u*2),.5,C)};
+/* daggers: two fine cuts that cross */
+GXH[4]=(b,u,R)=>{const C=akTone(b);akStar(R*.6,u,C,{n:b.big?8:5,f:.2,sd:b.x|0,w:.12});for(const s of [-1,1]){const q=akOut(clamp(u*1.6-(s>0?.18:0),0,1)),l=R*(.55+1.05*q),c=Math.cos(s*.66),n=Math.sin(s*.66);akGash(-c*l,-n*l,c*l,n*l,R*.14*Math.pow(1-u,.7),C)}};
+/* rapier: one needle right through, a small cross on it, petals */
+GXH[5]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akGash(0,-R*(.55+.4*e),0,R*(.55+.4*e),R*.075*(1-u),C);akGash(-R*(1.1+.7*e),0,R*(2+1.3*e),0,R*.1*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.55*(1-u*1.8),.8,C);
+ for(let i=0;i<(b.big?9:5);i++){const w=hsh(i,(b.x|0)+5),an=(i%2?1:-1)*(.3+1.3*w)+(i%3?0:PI),r=R*(.3+(1+.8*w)*e*1.3);akPetal(Math.cos(an)*r,Math.sin(an)*r+u*u*R*.4,R*.115*(1-u*.4),an+u*5+i*1.7,C,i%2)}};
+/* trident: three cuts side by side, one for each tine, slanting across the blow; spray that falls */
+GXH[6]=(b,u,R)=>{const q=b.c===WP[6].hc?AKW[6][1]:akTone(b),e=akOut(u),c=Math.cos(1.02),n=Math.sin(1.02);
+ akInk(q,1.5,q[3],()=>{for(let i=0;i<(b.big?10:6);i++){const h=hsh(i,b.x|0),an=(h-.5)*2.6,v=R*(.9+1.1*hsh(i,3))*e,x=Math.cos(an)*v,y=Math.sin(an)*v+R*.9*u*u,l=R*.42*(1-u)*(.6+.7*hsh(i,5));if(l>1)akSh(x,y,Math.atan2(Math.sin(an)+1.7*u,Math.cos(an)),l,l*.11)}});
+ for(const s of [-1,1,0]){const l=R*(s?.72:1)*(.55+.6*akOut(clamp(u*1.7-.12*(s+1),0,1))),o=s*R*.42*(1+.35*e);akGash(o*n-c*l,-o*c-n*l,o*n+c*l,-o*c+n*l,R*(s?.12:.15)*Math.pow(1-u,.7),q)}};
+/* Storm's Rage: jagged bolts, blue and yellow */
+GXH[7]=(b,u,R)=>{const q=(b.x|0)%97+Math.floor(u*4)*7,e=akOut(u),n=b.big?7:6;for(const y of [0,1]){const C=y?AKY:AKW[7][0];akInk(C,1.9,C[3],()=>{for(let i=y;i<n;i+=2){const an=i*TAU/n+hsh(i,q)*.8,r=R*(.1+.45*e);akZig(Math.cos(an)*r,Math.sin(an)*r,an,R*(.9+.7*hsh(i,q+1))*(1-u*.55),R*.14*(1-u*.7),q+i)}})}
+ if(u<.45)akGlint(0,0,R*.7*(1-u*1.8),.4,AKW[7][0])};
+/* fists: a small solid star that bursts at once into broad wedges */
+GXH.fists=(b,u,R)=>{const C=akTone(b),k=b.x|0,n=b.big?9:7,s=R*(b.big?.72:.66)*(1+.9*u)*Math.min(1,(1-u*1.9)*1.6),star=(r,q)=>{for(let i=0;i<n*2;i++){const an=i*PI/n+.3,rr=i%2?r*q:r*(1+.34*hsh(i,k));g[i?'lineTo':'moveTo'](Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath()};
+ akStar(R*(b.big?.78:.9),u,C,{n,f:.2,sd:k+2,w:.17,r0:.3});if(s>2){g.beginPath();star(s,.5);g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=2;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();star(s*.74,.46);g.fillStyle=C[3];g.fill();g.beginPath();star(s*.46,.44);g.fillStyle=C[4];g.fill()}};
+/* a blow that strikes several foes standing together leaves one large mark, and a small star on each of the others: how many marks as young as this one lie near it */
+const akNear=i=>{const b=bursts[i];let n=0;for(let j=0;j<i;j++){const q=bursts[j];if(Math.abs(q.l/q.m-b.l/b.m)<.12&&Math.hypot(q.x-b.x,q.y-b.y)<66)n++}return n};
+/* rings: blades that chase each other, as wide as the ring was */
+function akRings(){for(const r of rings){const u=1-r.l/r.m,C=akCol(r.c),a=clamp((1-u)*2.6,0,1),w=(5*(1-u)+1)*(r.R<40?.75:1);if(u<=0)continue;g.globalAlpha=a;const n=r.R*u>44?8:r.R*u>20?6:4,t=(r.x*.37+r.R)%TAU+u*1.5;akRing(r.x,r.y,r.R*u,r.R*u*.5,C,w,t,n);if(r.R>=85)akRing(r.x,r.y,r.R*u*.64,r.R*u*.32,C,w*.7,-t,n-2)}g.globalAlpha=1}
+/* a spark is a needle that flies point first, smoke a flat drift, a clod a small broken stone */
+function akMote(p){const v=Math.hypot(p.vx||0,p.vy||0),s=p.s||4;g.fillStyle=p.c[0]==='#'?akCol(p.c)[2]:p.c;
+ if(s>=9){g.beginPath();const h=s*.3,w=s*1.15;g.moveTo(p.x-w,p.y+h*.5);g.quadraticCurveTo(p.x-w*.35,p.y-h*1.4,p.x+w*.12,p.y-h*.8);g.quadraticCurveTo(p.x+w*.6,p.y-h*.7,p.x+w*1.1,p.y+h*.35);g.quadraticCurveTo(p.x+w*.2,p.y+h*1.1,p.x-w,p.y+h*.5);g.closePath();g.fill();return}
+ const a=v>14?Math.atan2(p.vy||0,p.vx||0):-PI/2,l=Math.max(s*1.15,Math.min(s*3.6,v*.034+s*.5)),w=s*.3,c=Math.cos(a),n=Math.sin(a);g.beginPath();g.moveTo(p.x-c*l*.68,p.y-n*l*.68);g.lineTo(p.x+c*l*.1-n*w,p.y+n*l*.1+c*w);g.lineTo(p.x+c*l*.5,p.y+n*l*.5);g.lineTo(p.x+c*l*.1+n*w,p.y+n*l*.1-c*w);g.closePath();g.fill()}
+function akStone(p){const s=(p.s||4)*.75;if(p.c[0]!=='#'||s<1.5){g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s||4,p.s||4);return}const C=akPal(p.c),q=(p.x+p.y)*.06,k=Math.round(s*37),V=[];for(let j=0;j<4;j++){const b=q+j*TAU/4+(hsh(j,k)-.5)*.9,m=s*(j%2?.6+.3*hsh(j,k+1):1.05+.4*hsh(j,k+1));V.push([p.x+Math.cos(b)*m,p.y+Math.sin(b)*m])}
+ g.beginPath();for(const v of V)g.lineTo(v[0],v[1]);g.closePath();g.lineJoin='miter';g.strokeStyle=C[0];g.lineWidth=1.1;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();g.moveTo(V[0][0],V[0][1]);g.lineTo(V[1][0],V[1][1]);g.lineTo(p.x,p.y);g.closePath();g.fillStyle=C[3];g.fill()}
+/* one half of a turning ring of n blades that lies in the air round x,y, w thick (h: seen from the front); d -1 the far half (darker; behind whoever stands
+   inside), 1 the near one */
+function akLoop(x,y,R,ys,C,w,h,t,n,d){if(R<4||w<.4)return;const q=TAU/n,k=d<0?.75:1;g.save();g.beginPath();g.rect(x-R-20,d<0?y-R:y,R*2+40,R);g.clip();akInk(C,1.9,C[d<0?1:2],()=>{for(let i=0;i<n;i++)beArc(x,y,R,R*ys,t+i*q,t+(i-.9)*q,w*k,h*k,w)});
+ g.beginPath();for(let i=0;i<n;i++)beArc(x,y,R-w*.12,R*ys-h*.12*k,t+(i-.02)*q,t+(i-.62)*q,w*.42*k,h*.42*k,w*.7);g.fillStyle=C[d<0?2:3];g.fill();g.restore()}
+/* a burst out of the ground: a ring of blades runs out along the floor as far as it hurts, flat streaks fly outwards over it, a few splinters are thrown high;
+   its middle stays open, whoever is inside can be seen. d: -1 its far half, 1 the near one */
+function akBlast(b,d){const u=clamp(1-b.l/b.m,0,1);if(u>=1)return;const C=akCol(b.c),e=akOut(u),r=b.r,R=r*(.3+.7*e)+8*e,sd=(b.x|0)%89,k=Math.pow(1-u,.65),w=(4.5+r*.03)*k,t=sd+u*2,n=clamp(Math.round(10+r*.05),12,18),A=[];g.save();g.globalAlpha=clamp((1-u)*3,0,1);
+ akLoop(b.x,b.y,R,.19,C,w,w*.5,t,5,d);akLoop(b.x,b.y-3-7*e,R*.64,.19,C,w*.75,w*.4,t*1.3+1,4,d);
+ for(let i=0;i<n;i++){const h=q=>hsh(i,sd+q),a=(i+.7*h(1))*TAU/n,c=Math.cos(a),s=Math.sin(a);if((s<0?-1:1)!==d)continue;const l=(r*.3+12)*(.6+.8*h(2))*(1-u*.75)*Math.min(1,.4+u*5),q=R*(.4+.5*e*(.6+.4*h(3))),up=.2+.5*h(4),dx=c*l,dy=s*l*.19-l*up*(1-u*.6),L=Math.hypot(dx,dy);A.push([b.x+c*q,b.y+s*q*.19-4-14*e*h(5)*(1-u*.5),Math.atan2(dy,dx),L,Math.min(4.2,L*.085)*k])}
+ if(d>0)for(let i=0;i<5;i++){const v=(i-2)/2+(hsh(i,sd+5)-.5)*.4,q=(30+r*.5)*(.6+.6*hsh(i,sd+6)),l=(15+r*.1)*(1-u)*(.6+.7*hsh(i,sd+7));if(l>2)A.push([b.x+v*r*.5*(.35+e),b.y-q*e*(1-.4*v*v)+q*.6*u*u,-PI/2+v*.8,l,l*.085])}
+ akInk(C,1.7,C[d<0?1:2],()=>{for(const q of A)akSh(...q)});g.beginPath();for(const q of A)akSl(...q);g.fillStyle=C[d<0?2:3];g.fill();
+ if(d>0&&u<.25)akGlint(b.x,b.y-5,(12+r*.15)*(1-u*3),0,C);g.restore()}
+/* what a struck foe looks like: for a moment nearly white, then washed with the colour of the blow, its lines still to be seen */
+const akWash=o=>{const C=akCol(o.gxC||'#ffffff'),h=o.hf>.075;return[h?C[4]:C[3],h?.74:.46]};
+const akTint=(o,c)=>{if(!(o.hf>0)||typeof c!=='string'||c.length!==7)return c;const w=akWash(o);return mix(c,w[0],w[1])};
+/* ---------- ak: what a heavy blow does to the floor and the air round it. AKG: [kind, x, y, way, born, lasts, size, colours, seed]; pushed by the hero's own
+   drawing in the first frame in which the blow has landed (akLand), so it is only a picture; the clock is T, so it stands still when the game does */
+const AKG=[];let akN=-1;
+const akPush=(k,x,y,f,m,r,C)=>{if(AKG.length<40)AKG.push({k,x,y,f,t:T,m,r,C,sd:P.aid%97})};
+const akFloor=(x,y)=>y>=G-1?x>GX0&&x<WW:PL.some(p=>!p.dead&&Math.abs(p.y-y)<4&&x>=p.x&&x<=p.x+p.w);
+function akLand(sp){if(akN===P.aid||!P.did||!P.act)return;akN=P.aid;if(P.act!=='H'||oqpOn())return;const k=akWk(),f=P.f,C=AKW[k][1],on=P.on||P.y>=G-1,x=P.x,y=P.y,r=akRe();
+ if(P.sb){if(on)akPush('ring',x+f*30,y,f,.4,r*.8,AKSH);return}
+ if(!on)return;
+ if(k===2)akPush('slab',x+f*60,y,f,.75,66,C);
+ else if(k===7)akPush('zap',x+f*60,y,f,.42,78,C);
+ else if(k===0&&sp.t==='arc')akPush('slit',x+f*14,y,f,.5,r-12,C);
+ else if(k===1&&P.sv%2===1)akPush('slab',x+f*r*.8,y,f,.6,40,C);
+ else if(k===6)akPush('whirl',x+f*(P.sv%2===0?74:48),y,f,.55,P.sv%2===0?58:50,C);}
+/* one slab of the isle's own stone, broken loose: its foot at 0,0, leaning by q */
+function akSlab(w,h,q,S0,sd){g.save();g.rotate(q);const p=[[-w,3],[-w*.92,-h*.42],[-w*.45,-h*(.86+.14*hsh(sd,1))],[w*.12,-h],[w*.72,-h*(.62+.2*hsh(sd,2))],[w,-h*.18],[w*.94,3]];g.beginPath();for(const v of p)g.lineTo(v[0],v[1]);g.closePath();g.lineJoin='round';g.strokeStyle=S0.ik;g.lineWidth=2.2;g.stroke();g.fillStyle=S0.body;g.fill();
+ g.beginPath();g.moveTo(p[2][0],p[2][1]);g.lineTo(p[3][0],p[3][1]);g.lineTo(p[4][0],p[4][1]);g.lineTo(w*.2,-h*.5);g.lineTo(-w*.3,-h*.55);g.closePath();g.fillStyle=S0.lit;g.fill();
+ g.beginPath();g.moveTo(-w,3);g.lineTo(-w*.92,-h*.42);g.lineTo(-w*.3,-h*.55);g.lineTo(-w*.12,3);g.closePath();g.fillStyle=S0.sh;g.fill();
+ g.beginPath();g.moveTo(w*.2,-h*.5);g.lineTo(w*.05,-h*.2);g.lineTo(w*.3,2);g.strokeStyle=S0.ik;g.lineWidth=1.1;g.stroke();g.restore()}
+const AKGF={
+ /* slabs of the floor heaved up in a fan (a small one throws splinters too, a large one comes with the game's own burst); they sink back */
+ slab(q,u){const st=IZM&&IZM.ST||{sh:'#4a4450',body:'#8a8490',lit:'#cfcad6'},S0={sh:st.sh,body:st.body,lit:st.lit,ik:mix(st.sh,'#0a0814',.72)},up=u<.12?akOut(u/.12):1-ease(clamp((u-.5)/.5,0,1)),n=7;g.save();g.beginPath();g.rect(q.x-q.r*2,q.y-130,q.r*4,134);g.clip();
+  for(const o of q.r<50?[0,6,2,4]:[0,3,6,1,5,2,4]){const v=(o-3)/3,X=q.x+v*q.r*.86*(1+.1*u);if(!akFloor(X,q.y))continue;const h=(34-17*Math.abs(v))*(.8+.4*hsh(o,q.sd))*Math.min(1,q.r/56);g.save();g.translate(X,q.y+2+(1-up)*(h+8));akSlab(7+4*hsh(o,q.sd+4),h,v*.62+.12*(hsh(o,q.sd+2)-.5)+v*.2*u,S0,q.sd+o);g.restore()}
+  if(u<.5&&q.r<50){const w=u/.5;akInk(q.C,1.6,q.C[3],()=>{for(let i=0;i<6;i++){const s=hsh(i,q.sd+1),v=(i-2.5)/2.5+(hsh(i,q.sd)-.5)*.3,X=q.x+v*q.r*.8*(.5+w);if(!akFloor(X,q.y))continue;akSh(X,q.y-6-(26+34*s)*akOut(w)*(1-.3*v*v)+26*w*w,-PI/2+v*.9,(13+15*s)*(1-w),(1.5+1.2*s)*(1-w*.6))}})}
+  g.restore()},
+ /* jagged bolts that crawl along the floor */
+ zap(q,u){const s=q.sd+Math.floor(u*7),e=akOut(Math.min(1,u*1.8));g.save();g.translate(q.x,q.y-2);g.scale(1,.36);for(const y of [0,1])akInk(y?AKY:AKW[7][0],2.4,y?AKY[3]:AKW[7][0][3],()=>{for(let i=y;i<9;i+=2){const a=i*TAU/9+.5*hsh(i,s);akZig(Math.cos(a)*8,Math.sin(a)*8,a,q.r*(.6+.6*hsh(i,s+1))*e*(1-.3*u),7.5*(1-u*.8),s+i)}});g.restore()},
+ /* the cut runs on along the floor: a dark slit with a bright lip, splinters thrown up out of it one after another */
+ slit(q,u){const C=q.C,f=q.f,w=3.6*Math.pow(1-u,.7);let L=q.r*akOut(Math.min(1,u*2.2));while(L>10&&!akFloor(q.x+f*L,q.y))L-=8;if(L<=10)return;
+  g.beginPath();akLens(q.x,q.y+1,q.x+f*L,q.y+1,w);g.strokeStyle=C[3];g.lineWidth=1.8;g.stroke();g.fillStyle=C[0];g.fill();
+  akInk(C,1.7,C[2],()=>{for(let i=0;i<6;i++){const v=(i+.3+.5*hsh(i,q.sd+3))/6,k=clamp(u*1.9-v*.75,0,1);if(k<=0||k>=1||v*q.r>L)continue;const h=hsh(i,q.sd),l=(12+20*h)*(1-k*.7),z=(12+34*h)*akOut(k);akSh(q.x+f*(v*q.r+10*k),q.y-z,-PI/2+f*(.75-.35*k+.3*h),l,l*.09)}})},
+ /* water whirls up round the tines: rings of blades, one above the other, wider towards the top */
+ whirl(q,u){const e=akOut(u),h=q.r*.3*(.4+.6*e),k=Math.pow(1-u,.65),t=q.sd+u*4*q.f,all=d=>{for(let i=0;i<3;i++)akLoop(q.x,q.y-3-i*h,q.r*(.5+.25*i)*(.4+.6*e),.2,q.C,(10-i)*k,(8-i)*k,t*(1+.15*i)+i*1.9,3,d)};g.globalAlpha=clamp((1-u)*3,0,1);all(-1);
+  akInk(q.C,1.6,q.C[3],()=>{for(let i=0;i<7;i++){const v=(i-3)/3,s=hsh(i,q.sd),l=(16+10*s)*(1-u),z=(40+34*s)*e-34*u*u;if(l>2&&akFloor(q.x+v*q.r*.8,q.y))akSh(q.x+v*q.r*.8*(.4+.6*e),q.y-z,-PI/2+v*.9+v*u,l,l*.09)}});all(1)},
+ ring(q,u){akRing(q.x,q.y,q.r*(.25+.8*akOut(u)),q.r*(.25+.8*akOut(u))*.24,q.C,7*(1-u),u*1.5,7)}};
+function akGround(){for(let i=AKG.length-1;i>=0;i--){const q=AKG[i],u=(T-q.t)/q.m;if(!(u>=0&&u<1)){AKG.splice(i,1);continue}if(q.x<cam-200||q.x>cam+W+200)continue;g.save();AKGF[q.k](q,u);g.restore()}g.globalAlpha=1}
+/* ---------- ak: things that fly. akTail: the streaks behind one, its point at 0,0, lying along +x; L long, w half as thick, n of them */
+function akTail(L,w,C,n){C=akPal(C);const q=(x0,y,l,t)=>{g.moveTo(x0-l,y*1.3);g.quadraticCurveTo(x0-l*.3,y-t*1.5,x0,y);g.quadraticCurveTo(x0-l*.3,y+t*1.5,x0-l,y*1.3);g.closePath()},lw=Math.max(1,Math.min(1.8,w*.45));
+ akInk(C,lw,C[2],()=>{for(let i=1;i<(n||3);i++)q(-L*(.1+.1*i),(i%2?1:-1)*w*1.7*Math.ceil(i/2),L*(.7-.12*i),w*.55)});akInk(C,lw*1.25,C[2],()=>q(0,0,L,w));
+ g.beginPath();q(-L*.02,0,L*.78,w*.6);g.fillStyle=C[3];g.fill();g.beginPath();q(-L*.05,0,L*.48,w*.28);g.fillStyle=C[4];g.fill()}
+/* a cut that flies on by itself: a bowed blade, two smaller ones behind it, needles torn along. an: its way, R: half its height, ys: how much taller */
+function akWing(x,y,an,R,C,ys){C=akPal(C);g.save();g.translate(x,y);g.rotate(an);g.scale(1,ys||1);const b=(o,r,w,t)=>akBl(-r*.82-o,0,r,-w,w,1,t,.5,0),lw=Math.max(1.3,Math.min(2.2,R*.055));
+ /* what trails: three thin needles of unequal length, then the echoes, each shorter and thinner, then the blade */
+ akInk(C,lw*.8,C[2],()=>{for(const [v,x0,l,h] of [[-.5,.62,.95,.03],[.16,.9,1.25,.036],[.6,.5,.7,.026]])akLens(-R*(x0+l),R*v,-R*x0,R*v*.97,R*h)});
+ akInk(C,lw,C[1],()=>b(R*.6,R*.66,.98,R*.12));akInk(C,lw,C[2],()=>b(R*.3,R*.86,1.1,R*.2));akInk(C,lw*1.5,C[2],()=>b(0,R*1.04,1.24,R*.4));
+ g.beginPath();b(R*.33,R*.84,.95,R*.1);g.fillStyle=C[3];g.fill();g.beginPath();b(R*.03,R*1.03,1.12,R*.26);g.fillStyle=C[3];g.fill();g.beginPath();b(R*.055,R*1.02,.94,R*.11);g.fillStyle=C[4];g.fill();g.restore()}
+/* ---------- ak: the blows of the ordinary foes: a cut, a stab or claws of the same make in each one's own colours. q.bl 0..1: how far the blow is */
+const akFd=p=>clamp((p-.45)/.55,0,.99),AKS1=[[0,1,0,1,2,.74]],
+ akFoe=(q,cx,cy0,R,s0,s1,th,C,o)=>{const a=lerp(s0,s1,ease(Math.min(1,q.bl*(o.v||1.3))));akCut(cx,cy0,R,s0,a,o.ys||1,th,C,akFd(q.bl),Object.assign({sd:q.n|0},o));return a};
+/* the blow: the club's dirty arc, splinters off its front end */
+GXS.goblin=(o,q)=>{akFoe(q,10,-24,46,q.up?1.35:-1.5,q.up?-1:.95,.44,['#33200e','#8a5a30','#d9a860','#f2d79c','#fff6df'],{s:AKS.l,o:2,v:1.25})};
+/* the blow: the trunk's broad heavy arc, then where it lands: a crack in the ground and flying clods */
+GXS.brute=(o,q)=>{const p=q.bl,a0=g.globalAlpha,hit=clamp((p-.45)/.55,0,1);akFoe(q,4,-33,65,-2.4,.58,.52,['#4a1408','#b03a1c','#f0704a','#ffb48c','#fff0dc'],{s:AKS.h,o:1});
+ if(hit>0){const x=58,v=eOut(hit);
+  g.globalAlpha=a0*(1-hit)*.9;gxLines([[x-20*v,1,x-8,-.6,x,1.4,x+9,-.4,x+22*v,1.2],[x-4,.6,x-7*v,3.4],[x+5,.4,x+9*v,3.6]],'#2a1a12',2.2);g.globalAlpha=a0*(1-hit*hit);for(let i=0;i<8;i++){const b=-PI*(.14+.72*hsh(i,q.n)),d=v*(16+26*hsh(i,q.n+1)),cx=x+Math.cos(b)*d*1.2,cy=-3+Math.sin(b)*d+18*hit*hit,s=1.8+2.6*hsh(i,q.n+2);g.save();g.translate(cx,cy);g.rotate(b+hit*6*(i%2?1:-1));gxPoly([-s,-s*.5,s*.3,-s,s,.2,.2,s*.8]);gxFill(i%3?'#6a4630':'#4fa046',.8);g.restore()}}
+ g.globalAlpha=a0};
+/* the blow: one heavy arc of steel, gold needles off its front end */
+GXS.knight=(o,q)=>{akFoe(q,8,-26,61,q.up?1.5:-1.7,q.up?-1.05:.8,.5,['#232c4a','#5f74a4','#b9c8e4','#e6edf8','#ffffff'],{s:AKS.h,o:2,v:1.25})};
+/* the blow: a thin, fast double cut across, violet */
+GXS.rogue=(o,q)=>{const p=q.bl,a1=1.75,a=lerp(a1,-.25,ease(Math.min(1,p*1.3))),C=['#26103e','#6a34b4','#a868f0','#dcb8ff','#fbf4ff'],d=akFd(p);akCut(8,-12,43,a1-.3,Math.min(a1-.35,a+.45),.26,.2,C,d,{s:AKS.t,o:0,sd:q.n|0});akCut(6,-17,53,a1,a,.3,.24,C,d,{s:AKS.t,o:1,sd:q.n|0})};
+/* the blow: a long bone-white stab along the spear, out to where it really reaches */
+GXS.skeleton=(o,q)=>{const p=q.bl;akLance(8,q.up?-21:-31,q.up?-.3:.1,lerp(46,93,ease(Math.min(1,p*1.6))),4.8,['#3a3426','#8a7f64','#d8ceb4','#f2ecda','#ffffff'],akFd(p),{v:1,n:3,sd:q.n|0})};
+/* the blow: a quick, thin arc of steel with a red edge of his coat's colour */
+GXS.soldier=(o,q)=>{akFoe(q,8,-27,54,q.up?1.45:-1.6,q.up?-1:.85,.34,['#3a1420','#b04658','#ff97a5','#ffd6dc','#ffffff'],{s:AKS.l,o:1})};
+/* the blow: three claw lines raked down from behind it */
+GXS.wraith=(o,q)=>{for(let i=2;i>=0;i--)akFoe(q,4,-8+i*1.5,50-i*9,-2.1+i*.12,.62-i*.05,.15,['#2a1248','#7a48c0','#c79cff','#ecdcff','#ffffff'],{s:AKS1,o:0})};
+/* the blow: two rakes of three sickly green claw lines, coming down from above */
+GXS.zombie=(o,q)=>{for(let j=0;j<2;j++)for(let i=2;i>=0;i--)akFoe(q,11+j*3,-31+j*5,48-j*5-i*8,-1.6+j*.22,.75+j*.14,.13,['#1e3408','#5c8c1c','#9be04a','#d8f7a0','#f8ffe8'],{s:AKS1,o:0})};
+/* where an enemy's swing arc is drawn, for the live trail in drawE */
+function eSwing(o){
+ const st=ES[o.t];if(!(o.af>0))return;
+ {const f=GXS[o.t];if(f)return f(o,gxPose(o,1))}
+ if(!st)return;
+ const tall=st.wide?4:0,ap=1-clamp(o.af/.15,0,1),dn=(Math.floor(o.x/40+o.a)&1)===0,s0=dn?-1.3:1.2,s1=dn?.9:-1.1,hv=o.mini?o.tel==='r':(EN[o.t].dmg||0)>=16,R=clamp((o.reach||60)*.6,38,52)*1.14,col=o.mini?MB[o.t].col:(hv?'#ff6a55':'#8fdcff');
+ akCut(10,-25-tall,R,s0,lerp(s0,s1,ease(Math.min(1,ap*1.3))),1,.46,col,akFd(ap),{s:hv?AKS.h:AKS.l,o:2,sd:o.a|0})}
 /* ---------- how an ordinary foe falls ----------
    Until 2026-12-22 a dead foe's picture floated up and faded. Now its last picture is thrown back from the hero (gxDie, from kill), and gxDead draws it from
    the clock alone (no rnd(), nothing is kept but where it began): GXD[t]={k,c,d,cut,...}
@@ -14242,10 +14461,6 @@ GXF.goblin=(o,q)=>{
  /* the club, then the near arm with a wrapped wrist over it */
  g.save();g.translate(nX,nY);g.rotate(A);gxGobClub();g.restore();
  {const a=gxLimb(sN[0]-3,sN[1]+.6,nX,nY,9.4,9.8,1,3.1,2.5,2.1,lg(sN[0],sN[1]-3,sN[0]+2,sN[1]+8,k[0],k[1]),1.2);g.beginPath();gxTap(lerp(a[0],a[2],.5),lerp(a[1],a[3],.5),2.6,lerp(a[0],a[2],.82),lerp(a[1],a[3],.82),2.5);gxFill('#cbb389',.9);gxGobHand(nX,nY,k[0]);g.strokeStyle=k[2];g.lineWidth=.8;g.beginPath();for(const s of [-1.1,.5]){g.moveTo(nX+s*Math.cos(A)-1.6*Math.sin(A)*-1,nY+s*Math.sin(A)-1.6*Math.cos(A));g.lineTo(nX+s*Math.cos(A)-1.2*Math.sin(A),nY+s*Math.sin(A)+1.2*Math.cos(A))}g.stroke()}};
-/* the blow: the club's dirty arc, a second line behind it, splinters off its front end */
-GXS.goblin=(o,q)=>{const p=q.bl,a0=g.globalAlpha,k=1-p*p,s0=q.up?1.35:-1.5,s1=q.up?-1:.95,a=lerp(s0,s1,ease(Math.min(1,p*1.25)));
- g.globalAlpha=a0*k*.9;crescent(10,-24,42,s0,a,'#e8c47a',1,.42);g.globalAlpha=a0*k*.75;crescent(10,-24,33,s0+(q.up?-.3:.3),a,'#ffffff',1,.16);
- g.globalAlpha=a0*k;g.fillStyle='#8a5a30';for(let i=0;i<5;i++){const r=40+hsh(i,q.n)*12,b=a+(hsh(i,q.n+1)-.5)*.7,x=10+Math.cos(b)*(r+p*10),y=-24+Math.sin(b)*(r+p*10);g.save();g.translate(x,y);g.rotate(b+i);g.fillRect(-2.4,-.8,4.8,1.6);g.restore()}g.globalAlpha=a0};
 GXD.goblin={k:'fall',lie:[19,13],c:['#a6d46a','#6fa544','#ffe14a']};
 /* ===== the sword: a knight's arming sword. A straight blade with a fuller, two flats that catch the light differently, three small diamonds cut into the
    groove (they light up when it is enhanced), a gilt guard whose arms sweep forward to round ends, a frost-blue stone in its middle and in the pommel, a
@@ -14272,17 +14487,6 @@ GXB[0]=()=>{
  g.fillStyle=lg(0,-10,0,11,'#ffe9a0','#dcab3c','#8a5c14');g.fill(GXSW.guard);g.strokeStyle='#3a240a';g.lineWidth=.9;g.stroke(GXSW.guard);
  g.strokeStyle='rgba(255,250,220,.85)';g.lineWidth=.6;g.beginPath();g.moveTo(1.5,-3);g.quadraticCurveTo(3.1,-4.3,3.4,-6.4);g.quadraticCurveTo(3.8,-7.8,5.6,-8.3);g.stroke();
  g.fillStyle=lg(2,-2,5,2,'#aee6ff','#2f86cf');g.beginPath();g.moveTo(1.4,0);g.lineTo(3.6,-2.4);g.lineTo(5.8,0);g.lineTo(3.6,2.4);g.closePath();g.fill();g.strokeStyle='#123a5e';g.lineWidth=.7;g.stroke();g.fillStyle='#ffffff';g.beginPath();g.arc(3,-.7,.55,0,TAU);g.fill()};
-/* its trail: light blows blue, heavy ones with a red rim (sp.col), the body of the cut always ice; splinters fly off its head */
-GXT[0]=(sp,k)=>{const hv=P.act==='H',C=[sp.col,hv?'#ffb0a8':'#8ccaff','#ffffff'],a0=g.globalAlpha,th=k.th*(hv?1.5:1.1),ice=(cx,cy0,R,a1,ys,d,n)=>{g.fillStyle='#e8f6ff';for(let i=0;i<n;i++){const b=a1-d*(.1+.7*hsh(i,P.aid)),r=R*(1.02+.16*hsh(i,P.aid+3)*(1.2-k.fa*.6)),s=1.6+2.2*hsh(i,P.aid+5);g.save();g.translate(cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys);g.rotate(b+d*1.2+i);g.beginPath();g.moveTo(-s*1.8,0);g.lineTo(0,-s*.5);g.lineTo(s*1.8,0);g.lineTo(0,s*.5);g.closePath();g.fill();g.restore()}};
- if(sp.t==='arc'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8);gxSlash(k.px,k.py,sp.R,as,cur,1,th,C);g.globalAlpha=a0*.5;gxSlash(k.px,k.py,sp.R*.78,as+d*.35,cur-d*.05,1,.16,[C[0],C[2],C[2]],0);g.globalAlpha=a0;ice(k.px,k.py,sp.R,cur,1,d,hv?9:5);return true}
- if(sp.t==='spin'){gxSlash(0,-35,sp.R,sp.spin-2.8,sp.spin,.3,th,C);g.globalAlpha=a0*.7;gxSlash(0,-35,sp.R*.86,sp.spin-2.8+PI,sp.spin+PI,.3,th*.7,C,1);g.globalAlpha=a0;ice(0,-35,sp.R,sp.spin,.3,1,8);return true}
- if(sp.t==='thr'){gxThrust(k.hX,k.hY,k.ca,k.sa,58+16+(hv?14:0),C,hv?8:6);return true}
- return false};
-/* where it strikes: one clean cut, a thin second one, splinters of ice thrown out along it */
-GXH[0]=(b,u,R,a)=>{const c='#8fd0ff';halo(0,0,R*1.35,c,a*.75);g.globalAlpha=a;gxLens(0,R*(1.7+.5*u),R*.13*(1-u*.6),c);gxLens(0,R*(1.4+.5*u),R*.055,'#ffffff');
- g.save();g.rotate(b.big?1.05:.7);g.globalAlpha=a*.8;gxLens(0,R*(.8+.4*u),R*.07*(1-u*.6),c);gxLens(0,R*(.7+.3*u),R*.03,'#ffffff');g.restore();
- g.globalAlpha=a;g.fillStyle='#e8f6ff';for(let i=0;i<(b.big?9:5);i++){const w=hsh(i,b.x|0),an=(i%2?PI:0)+(w-.5)*1.7,r=R*(.35+(1+.6*w)*u*1.25),s=R*.075*(1+w)*(1-u*.7);g.save();g.rotate(an);g.translate(r,0);g.beginPath();g.moveTo(-s*2.4,0);g.lineTo(0,-s*.7);g.lineTo(s*2.4,0);g.lineTo(0,s*.7);g.closePath();g.fill();g.restore()}
- g.strokeStyle='#ffffff';g.lineWidth=1.4*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.4+.8*u),R*(.3+.55*u),0,0,TAU);g.stroke()};
 /* ===== the daggers, after a picture the owner sent ("use this design for daggers"), drawn our own way: a straight, two-edged blade with a groove down to
    the middle and a ridge from there to its point, a slim steel guard whose arms lean forward and end in small knobs, a wedge of steel over the root of the
    blade, a leather grip that swells in the hand, a round pommel with rings turned into it. From -13.5 to 28.8 (the owner, 2026-12-22: "the daggers
@@ -14330,26 +14534,15 @@ GXE[4]=x=>{const {st,k,gr,al,nd,cnt,c}=x,n=Math.min(2,cnt===undefined?2:cnt);
 /* auEdge, drawn w times as wide */
 function gxEdge(L,st,k,al,c,w){g.beginPath();for(const q of L){g.moveTo(q[0],q[1]);for(let i=2;i<q.length;i+=2)g.lineTo(q[i],q[i+1])}
  if(st>3){g.strokeStyle=c[1];g.globalAlpha=al*.5*k;g.lineWidth=(2.4+.5*st)*w;g.stroke()}g.strokeStyle=c[2];g.globalAlpha=al*(.4+.6*k);g.lineWidth=(.8+.22*st)*w;g.stroke();g.globalAlpha=al}
-/* the trail: always two fine cuts side by side, violet, with a few sparks; the heavy cross is an X of four */
-function gxDagCut(cx,cy0,R,a0,a1,ys,C,hv){const d=sgn(a1-a0),al=g.globalAlpha;gxSlash(cx,cy0,R,a0,a1,ys,hv?.3:.21,C,1);g.globalAlpha=al*.8;gxSlash(cx,cy0,R*.8,a0+d*.18,a1-d*.1,ys,hv?.24:.17,C,1);
- g.globalAlpha=al;g.fillStyle='#f3e6ff';for(let i=0;i<4;i++){const b=a1-d*(.15+.8*hsh(i,P.aid)),r=R*(.9+.24*hsh(i,P.aid+2));star4(cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys,1.4+1.8*hsh(i,P.aid+4),b)}}
-GXT[4]=(sp,k)=>{const hv=P.act==='H',C=[sp.col,hv?'#ffb6c4':'#d9b4ff','#ffffff'],a0=g.globalAlpha,d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.6);
- if(sp.t==='arc'){gxDagCut(k.px,k.py,sp.R,as,cur,1,C,hv);return true}
- if(sp.t==='cross'){gxDagCut(k.px,k.py,sp.R,as,cur,1,C,hv);g.globalAlpha=a0*.95;gxDagCut(k.px,k.py,sp.R*.96,-as+.25,-cur+.25,1,C,hv);return true}
- if(sp.t==='spin'){gxDagCut(0,-35,sp.R,sp.spin-2.5,sp.spin,.3,C,hv);g.globalAlpha=a0*.85;gxDagCut(0,-35,sp.R*.94,sp.spin-2.5+PI,sp.spin+PI,.3,C,hv);return true}
- if(sp.t==='thr'||sp.t==='stab2'){const L=34+16+(hv?14:0);for(const s of [-1,1])gxThrust(k.hX-k.sa*4.4*s,k.hY+k.ca*4.4*s,k.ca,k.sa,L*(s<0?1:.86),C,3.4,s<0?2:0);return true}
- return false};
-/* where they strike: two fine cuts crossing, sparks from the crossing */
-GXH[4]=(b,u,R,a)=>{const c='#c58bff';halo(0,0,R*1.25,c,a*.75);for(const s of [-1,1]){g.save();g.rotate(s*.62);g.globalAlpha=a;const q=clamp(u*3-(s>0?.35:0),0,1);gxLens(0,R*(.5+1.05*q),R*.1*(1-u*.6),c);gxLens(0,R*(.42+.9*q),R*.042,'#ffffff');g.restore()}
- g.fillStyle='#f3e6ff';for(let i=0;i<(b.big?8:5);i++){const an=hsh(i,b.x|0)*TAU,r=R*(.25+(.7+.6*hsh(i,3))*u*1.3);star4(Math.cos(an)*r,Math.sin(an)*r,R*.1*(1-u*.8)*(1+hsh(i,5)),an)}};
-/* thrown: it turns over and over, three violet pictures of itself behind it */
-GXB.dag=k=>{const va=Math.atan2(k.vy||0,k.vx),d=k.vx<0?-1:1,ga=g.globalAlpha;
- g.save();g.translate(k.x,k.y);g.save();g.rotate(va);g.fillStyle=lg(-62,0,-6,0,'rgba(197,139,255,0)','rgba(217,184,255,.75)');g.beginPath();g.moveTo(-62,0);g.lineTo(-6,-3.4);g.lineTo(-6,3.4);g.closePath();g.fill();g.restore();
- for(let i=3;i>0;i--){g.save();g.translate(-Math.cos(va)*i*8.5,-Math.sin(va)*i*8.5);g.rotate((k.a-i*.5)*d);g.translate(-7,0);g.globalAlpha=ga*(.36-.09*i);g.fillStyle='#d9b8ff';g.fill(GXDAG.blade);g.fill(GXDAG.guard);g.fill(GXDAG.grip);g.restore()}
- g.globalAlpha=ga;halo(0,0,17,'#c58bff',.75);g.rotate(k.a*d);g.translate(-7,0);g.lineJoin='round';g.strokeStyle='rgba(255,255,255,.95)';g.lineWidth=2.6;g.stroke(GXDAG.blade);g.stroke(GXDAG.guard);g.stroke(GXDAG.grip);gxDagr();g.restore()};
+/* how far a thrown thing has flown since it was first seen: its tail is never longer (ak) */
+const akFl=k=>{if(k.gxX===undefined){k.gxX=k.x;k.gxY=k.y}return Math.hypot(k.x-k.gxX,k.y-k.gxY)-4};
+/* thrown: it turns over and over at the head of a flat violet tail */
+GXB.dag=k=>{const d=k.vx<0?-1:1,l=Math.min(66,akFl(k));g.save();g.translate(k.x,k.y);
+ if(l>12){g.save();g.rotate(Math.atan2(k.vy||0,k.vx));akTail(l,4.2*Math.min(1,l/40),AKW[4][0],4);g.restore()}
+ g.rotate(k.a*d);g.translate(-7,0);g.lineJoin='round';g.strokeStyle=AKW[4][0][0];g.lineWidth=2.4;g.stroke(GXDAG.blade);g.stroke(GXDAG.guard);g.stroke(GXDAG.grip);gxDagr();g.restore()};
 /* a throwing knife: a slim leaf of steel with a ring at its end, turning */
-GXB.knife=k=>{const va=Math.atan2(k.vy||0,k.vx);g.save();g.translate(k.x,k.y);g.save();g.rotate(va);g.fillStyle=lg(-52,0,-4,0,'rgba(200,222,255,0)','rgba(232,242,255,.75)');g.beginPath();g.moveTo(-52,0);g.lineTo(-4,-2.6);g.lineTo(-4,2.6);g.closePath();g.fill();g.restore();
- halo(0,0,9,'#cfe2ff',.6);g.rotate(k.a);g.lineJoin='round';g.beginPath();g.moveTo(-3.4,-1.1);g.quadraticCurveTo(2,-3.6,10.6,0);g.quadraticCurveTo(2,3.6,-3.4,1.1);g.closePath();g.strokeStyle='#26303e';g.lineWidth=1.5;g.stroke();g.fillStyle=lg(0,-3,0,3,'#ffffff','#b7c4d8','#6f7d94');g.fill();
+GXB.knife=k=>{const va=Math.atan2(k.vy||0,k.vx);g.save();g.translate(k.x,k.y);const l=Math.min(54,akFl(k));if(l>12){g.save();g.rotate(va);akTail(l,2.7*Math.min(1,l/36),AKSH,3);g.restore()}
+ g.rotate(k.a);g.lineJoin='round';g.beginPath();g.moveTo(-3.4,-1.1);g.quadraticCurveTo(2,-3.6,10.6,0);g.quadraticCurveTo(2,3.6,-3.4,1.1);g.closePath();g.strokeStyle='#26303e';g.lineWidth=1.5;g.stroke();g.fillStyle=lg(0,-3,0,3,'#ffffff','#b7c4d8','#6f7d94');g.fill();
  g.strokeStyle='#26303e';g.lineWidth=2.5;g.beginPath();g.moveTo(-3,0);g.lineTo(-7.4,0);g.stroke();g.strokeStyle='#8f2436';g.lineWidth=1.3;g.stroke();g.strokeStyle='#26303e';g.lineWidth=2;g.beginPath();g.arc(-9,0,1.8,0,TAU);g.stroke();g.strokeStyle='#dfe7f2';g.lineWidth=.9;g.stroke();
  g.strokeStyle='#ffffff';g.lineWidth=.6;g.beginPath();g.moveTo(-2,0);g.lineTo(9.4,0);g.stroke();g.restore()};
 /* ===== the trident: the shape the owner knows, richer: a shaft of dark sea-wood with grain, mother-of-pearl set into it and two bronze rings, cord at the
@@ -14384,10 +14577,6 @@ GXB[6]=()=>{
  g.strokeStyle='rgba(20,84,98,.8)';g.lineWidth=.6;g.beginPath();for(let i=0;i<=16;i++){const v=i/8-1,y=v*10.4,x=2.9+4*v*v+.75*Math.sin(i*1.9);if(i)g.lineTo(x,y);else g.moveTo(x,y)}g.stroke();
  g.strokeStyle='rgba(255,255,255,.9)';g.lineWidth=.8;g.beginPath();g.moveTo(6,-.6);g.lineTo(29,-.15);g.moveTo(20.8,-4.6);g.lineTo(29.6,-.6);g.moveTo(9,-12.6);g.quadraticCurveTo(16,-12.7,23.2,-10.5);g.lineTo(27.4,-8.8);g.moveTo(9,12.6);g.quadraticCurveTo(16,12.7,23.2,10.5);g.stroke();
  g.restore()};
-/* where it strikes: three points of water, a ring, drops thrown up */
-GXH[6]=(b,u,R,a)=>{const c='#4fe0c8';halo(0,0,R*1.3,c,a*.75);g.globalAlpha=a;for(const s of [-1,0,1]){g.save();g.translate(0,s*R*.34);gxLens(R*(.2+.3*u),R*(s?.8:1.25)*(.6+.5*u),R*.085*(1-u*.6),c);gxLens(R*(.2+.3*u),R*(s?.6:1)*(.6+.5*u),R*.034,'#ffffff');g.restore()}
- g.strokeStyle='#dffdf6';g.lineWidth=2.4*(1-u)+.4;g.beginPath();g.ellipse(0,0,R*(.3+.75*u),R*(.42+.85*u),0,0,TAU);g.stroke();
- g.fillStyle='#e8fffb';for(let i=0;i<(b.big?10:6);i++){const an=(hsh(i,b.x|0)-.5)*2.6+(i%4===3?PI:0),r=R*(.35+(.8+.7*hsh(i,3))*u*1.2);g.beginPath();g.arc(Math.cos(an)*r,Math.sin(an)*r+R*.35*u*u,R*.065*(1+hsh(i,5))*(1-u*.7),0,TAU);g.fill()}};
 /* the trident in three pieces. The owner, 2026-12-22: "could you imrpove the graphics of the trident when you first beat the hydra. i mean their's a
    animation of obtaining the trident so can you make it a exact replica of your trident". So the pieces are the very drawing of the weapon in the hand
    (GXB[6]), broken at two places of its shaft; what drops from the Hydra's heads, the icon in its bar and the scene that joins them (oqvJoin) all use
@@ -14413,16 +14602,6 @@ function trjI(p,gh){const id=p+(gh?'g':'');if(TRJI[id])return TRJI[id];const z=4
  const c=mk1(()=>{for(let j=0;j<12;j++)g.drawImage(rim,Math.cos(j*TAU/12)*z*1.1,Math.sin(j*TAU/12)*z*1.1);g.drawImage(body,0,0)});c.lw=w;c.lh=h;return TRJI[id]=c}
 /* a piece lying on the sea floor or sinking to it: it turns a little in the water, its breaks glow, and now and then a star runs along it */
 function trjLie(d,y){const k=.55+.35*Math.sin(d.a*4),u=(d.a*.55+d.p*.3)%1,x=lerp(-22,22,u);g.save();g.translate(d.x,y);g.rotate(-.5+.07*Math.sin(d.a*1.7));g.scale(1.12,1.12);trjPc(d.p,k);if(u<.7){g.globalAlpha*=Math.sin(PI*u/.7);g.fillStyle='#ffffff';star4(x,-1,4.4,d.a*2)}g.restore()}
-/* ===== the hidden axe: its body stays exactly as the owner chose it. Only what its blows leave in the air: a heavy blue cut whose edge forks into lightning, yellow
-   mixed with the blue (the owner: "yellow lighting mixed with blue") ===== */
-function gxStFork(cx,cy0,R,a,d,ys,q,n){const C=AUC[7];g.lineJoin='round';g.lineCap='round';for(let pass=0;pass<2;pass++){g.beginPath();for(let i=0;i<n;i++){let b=a-d*(.12+.95*hsh(i,q)),r=R*(.95+.06*hsh(i,q+1));g.moveTo(cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys);for(let j=1;j<4;j++){b-=d*(hsh(i*5+j,q)-.28)*.14;r+=R*(.05+.07*hsh(i*7+j,q+2));g.lineTo(cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys)}}
-  g.strokeStyle=pass?'#ffffff':q%2?'#ffe14a':C[0];g.lineWidth=pass?.9:2.8;g.stroke()}}
-GXT[7]=(sp,k)=>{const hv=P.act==='H',C=['#3f8cff',hv?'#ffe680':'#9fd2ff','#ffffff'],a0=g.globalAlpha,th=k.th*(hv?1.6:1.3),q=Math.floor(T*26);
- if(sp.t==='arc'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.7);gxSlash(k.px,k.py,sp.R,as,cur,1,th,C);g.globalAlpha=a0*.55;gxSlash(k.px,k.py,sp.R*.76,as+d*.3,cur-d*.06,1,.2,['#ffe14a','#ffe14a','#ffffff'],0);g.globalAlpha=a0;gxStFork(k.px,k.py,sp.R,cur,d,1,q,hv?6:4);return true}
- if(sp.t==='spin'){gxSlash(0,-35,sp.R,sp.spin-2.8,sp.spin,.3,th,C);g.globalAlpha=a0*.7;gxSlash(0,-35,sp.R*.86,sp.spin-2.8+PI,sp.spin+PI,.3,th*.7,['#ffe14a','#ffe680','#ffffff'],1);g.globalAlpha=a0;gxStFork(0,-35,sp.R,sp.spin,1,.3,q,5);return true}
- return false};
-GXH[7]=(b,u,R,a)=>{const q=(b.x|0)%97;halo(0,0,R*1.4,'#3f8cff',a*.8);g.globalAlpha=a;gxLens(0,R*(1.3+.5*u),R*.15*(1-u*.6),'#6fb4ff');gxLens(0,R*(1.1+.4*u),R*.06,'#ffffff');
- g.lineCap='round';g.lineJoin='round';for(let p=0;p<2;p++){g.beginPath();for(let i=0;i<(b.big?7:5);i++){let an=i*TAU/(b.big?7:5)+hsh(i,q),r=R*.12;g.moveTo(Math.cos(an)*r,Math.sin(an)*r);for(let j=1;j<4;j++){an+=(hsh(i*3+j,q)-.5)*.9;r+=R*(.18+.26*u)*(.7+hsh(i+j,q));g.lineTo(Math.cos(an)*r,Math.sin(an)*r)}}g.strokeStyle=p?'#ffffff':b.big?'#ffe14a':'#4a9cff';g.lineWidth=p?1:3.2*(1-u*.6);g.stroke()}};
 /* ===== the archer: a forest ranger. Slender and upright, a hood with a long feather, a sharp freckled face, a laced leather jerkin, a leaf cowl, a quiver
    on the back and a recurved bow almost as tall as itself. At rest the bow hangs low with an arrow loosely on the string; it walks with light, long steps.
    Wind-up: it sinks into a wide stance, lifts the bow on to the line to the hero (q.aim) and draws the string to its cheek with the other arm, the bow bends;
@@ -14619,29 +14798,6 @@ GXE[2]=x=>{const A=GXAXE,st=x.st,k=x.k,c=x.c,al=x.al,a1=al/(ENF[st]||1),pu=.5+.5
    g.globalAlpha=al*k*.85;g.fillStyle=o?c[2]:c[0];g.fill()}g.globalAlpha=al}
  if(st>4){g.beginPath();for(let i=0;i<A.node.length;i+=2){const r=.75+.45*Math.sin(T*5+i);g.moveTo(A.node[i]+r,A.node[i+1]);g.arc(A.node[i],A.node[i+1],r,0,TAU)}g.globalAlpha=a1;g.fillStyle='#ffffff';g.fill();g.globalAlpha=al}
  auStar([[67,0],[63.6,-16.4],[63.6,16.4]],st,k,al,c)};
-/* its trail: the broadest cut, burning; smoke hangs on its inner edge, embers fly off its outer one; a heavy blow stands a wall of flames on the arc */
-function gxAxeTrail(cx,cy0,R,cur,d,ys,hv,fa,C){const a0=g.globalAlpha,L=2.6;
- /* the smoke: dark, inside the cut, thinning towards the tail */
- g.save();g.translate(cx,cy0);g.scale(1,ys);g.lineCap='butt';g.strokeStyle='#2a1a12';for(let i=0;i<6;i++){g.globalAlpha=a0*.5*(1-i/6);g.lineWidth=R*(.2-.018*i);g.beginPath();g.arc(0,0,R*.7,cur-d*(.12+L*i/6),cur-d*(.12+L*(i+1)/6+.02),d>0);g.stroke()}
- g.fillStyle='#3a2a20';g.globalAlpha=a0*.3;g.beginPath();for(let i=0;i<7;i++){const b=cur-d*(.5+2*hsh(i,P.aid+1)),r=R*(.52+.16*hsh(i,P.aid+2)-.1*(1-fa)),s=R*(.035+.05*hsh(i,P.aid+4));g.moveTo(Math.cos(b)*r+s,Math.sin(b)*r);g.arc(Math.cos(b)*r,Math.sin(b)*r,s,0,TAU)}g.fill();
- if(hv){/* the wall of flames */
-  for(const o of [0,1]){g.beginPath();for(let i=0;i<11;i++){const b=cur-d*(.1+.21*i),fl=.6+.4*Math.sin(T*23+i*2.3),r0=R*.99,r1=R*(1.1+(o?.1:.24)*fl*(1-i/14)),w=o?.045:.085,bt=b-d*.1;
-    g.moveTo(Math.cos(b-w)*r0,Math.sin(b-w)*r0);g.quadraticCurveTo(Math.cos(b-w*.6)*r1*.94,Math.sin(b-w*.6)*r1*.94,Math.cos(bt)*r1,Math.sin(bt)*r1);g.quadraticCurveTo(Math.cos(b+w*.9)*r1*.92,Math.sin(b+w*.9)*r1*.92,Math.cos(b+w)*r0,Math.sin(b+w)*r0);g.closePath()}
-   g.globalAlpha=a0*(o?.9:.75);g.fillStyle=o?'#ffd060':C[0];g.fill()}}
- g.restore();g.globalAlpha=a0}
-function gxAxeEmb(cx,cy0,R,cur,d,ys,n,fa){for(const o of [0,1]){g.beginPath();for(let i=o;i<n;i+=2){const b=cur-d*(.05+1.9*hsh(i,P.aid)),r=R*(1.03+.3*hsh(i,P.aid+3)*(1.25-fa)),s=.9+1.5*hsh(i,P.aid+5),x=cx+Math.cos(b)*r,y=cy0+Math.sin(b)*r*ys-(1-fa)*6;g.moveTo(x+s,y);g.arc(x,y,s,0,TAU)}g.fillStyle=o?'#ffb040':'#fff0c8';g.fill()}}
-GXT[2]=(sp,k)=>{const hv=P.act==='H',C=[sp.col,hv?'#ff8a3a':'#ffb040','#fff0c8'],a0=g.globalAlpha,th=Math.min(.6,k.th*(hv?1.75:1.5));
- if(sp.t==='arc'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8);gxAxeTrail(k.px,k.py,sp.R,cur,d,1,hv&&Math.abs(cur-sp.a0)>.5,k.fa,C);
-  gxSlash(k.px,k.py,sp.R,as,cur,1,th,C);g.globalAlpha=a0*.55;gxSlash(k.px,k.py,sp.R*.8,as+d*.4,cur-d*.06,1,.2,[C[0],C[1],C[2]],0);g.globalAlpha=a0;gxAxeEmb(k.px,k.py,sp.R,cur,d,1,hv?16:9,k.fa);return true}
- if(sp.t==='spin'){gxAxeTrail(0,-35,sp.R,sp.spin,1,.3,hv,k.fa,C);gxSlash(0,-35,sp.R,sp.spin-2.8,sp.spin,.3,th,C);g.globalAlpha=a0*.7;gxSlash(0,-35,sp.R*.86,sp.spin-2.8+PI,sp.spin+PI,.3,th*.7,C,1);g.globalAlpha=a0;gxAxeEmb(0,-35,sp.R,sp.spin,1,.3,hv?14:10,k.fa);return true}
- return false};
-/* where it strikes: a wedge of fire driven into the foe, its far end in tongues, chips of stone thrown out, a ring of heat */
-GXH[2]=(b,u,R,a)=>{const c='#ff8a2a',n=b.big?7:5,X=R*(1.25+.7*u),Wd=R*(.5+.25*u);halo(0,0,R*1.5,c,a*.8);
- g.globalAlpha=a;g.fillStyle=lg(-R*.6,0,X,0,'#fff3d0','#ffb040','rgba(255,96,20,.55)','rgba(255,70,10,0)');g.beginPath();g.moveTo(-R*.7,0);g.lineTo(X*.7,-Wd);
- for(let i=0;i<n;i++){const v=(i+.5)/n,w=(i+1)/n,l=1+.32*hsh(i,b.x|0);g.lineTo(X*l*(1-.25*Math.abs(v*2-1)),lerp(-Wd,Wd,v));g.lineTo(X*.72,lerp(-Wd,Wd,w))}g.closePath();g.fill();
- gxLens(R*.1,R*(1+.4*u),R*.11*(1-u*.6),'#fffbe8');
- g.fillStyle='#e0c8a8';for(let i=0;i<(b.big?8:5);i++){const w=hsh(i,(b.x|0)+3),an=(w-.5)*2.3+(i%4===3?PI:0),r=R*(.3+(.9+.7*w)*u*1.3),s=R*.085*(1+w)*(1-u*.6);g.save();g.rotate(an);g.translate(r,0);g.rotate(i+u*5);g.beginPath();g.moveTo(-s,-s*.7);g.lineTo(s*.9,-s*.4);g.lineTo(s*.6,s*.8);g.lineTo(-s*.8,s*.5);g.closePath();g.fill();g.restore()}
- g.strokeStyle='#ffd9a0';g.lineWidth=1.6*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.4+.8*u),R*(.3+.55*u),0,0,TAU);g.stroke()};
 /* ===== the bat: a fluffy little pest that flies at the hero (its middle is at 0,0, about 44 wide). A round fur body that is mostly head, ears as big
    as the head, a pig snout, two small blunt teeth, big round shining eyes, tiny feet, and wings with an arm and three finger bones each: the
    skin between them is scalloped, lighter where the light shines through, and it fans out on the way up and folds on the way down (o.a is the beat).
@@ -14887,22 +15043,14 @@ GXE[3]=x=>{const st=x.st,k=x.k,c=x.c,al=x.al,u=x.u,u2=x.u2,off=x.off,b=Math.roun
  if(st>3){g.strokeStyle=c[2];g.lineWidth=.9;for(let i=0;i<4;i++){const w=(T*1.6+i/4)%1,s=i%2?1:-1,x0=lerp(tx,ns,w),y0=s*lerp(ty,0,w),x1=lerp(tx,ns,Math.min(1,w+.18)),y1=s*lerp(ty,0,Math.min(1,w+.18));g.globalAlpha=al*k*Math.sin(PI*w);g.beginPath();g.moveTo(x0-1.6,y0);g.lineTo(x1-1.6,y1);g.stroke()}g.globalAlpha=al}
  auStar([[tx,-ty],[tx,ty]],st,k,al,c)};
 /* the hero's flying arrow: a streak in its colour k.c, a wooden shaft, feathers in three parts, a steel head with barbs; piercing ones push rings of air */
-GXB.arrow=k=>{const a0=g.globalAlpha,c=k.c||'#9dff7a';g.save();g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy||0,k.vx));
- g.fillStyle=lg(-78,0,-14,0,hexA(c,0),hexA(c,.7));g.beginPath();g.moveTo(-78,0);g.lineTo(-14,-2.8);g.lineTo(-14,2.8);g.closePath();g.fill();
- g.fillStyle=lg(-52,0,-14,0,'rgba(255,255,255,0)','rgba(255,255,255,.7)');g.beginPath();g.moveTo(-52,0);g.lineTo(-14,-.8);g.lineTo(-14,.8);g.closePath();g.fill();
- halo(9,0,k.pierce?18:11,c,.75);
- if(k.pierce){g.fillStyle=lg(-130,0,-14,0,hexA(c,0),hexA(c,.5));g.beginPath();g.moveTo(-130,0);g.quadraticCurveTo(-60,-5,-14,-4);g.lineTo(-14,4);g.quadraticCurveTo(-60,5,-130,0);g.closePath();g.fill();
-  g.strokeStyle='#ffffff';for(let i=0;i<3;i++){g.globalAlpha=a0*(.75-.2*i);g.lineWidth=1.3-.25*i;g.beginPath();g.ellipse(-20-i*22,0,2.4+i,6+i*3.4,0,-PI*.7,PI*.7);g.stroke()}g.globalAlpha=a0}
+GXB.arrow=k=>{const c=k.c||'#9dff7a';g.save();g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy||0,k.vx));
+ const W=c===WP[3].hc?AKW[3][1]:c===WP[3].lc?AKW[3][0]:akPal(c),pc=k.pierce;const fl=Math.min(pc?116:80,akFl(k));   /* its tail is never longer than it has flown */
+ if(fl>12){g.save();g.translate(-11,0);akTail(fl,(pc?4.8:3.3)*Math.min(1,fl/50),W,pc?5:3);g.restore()}
  g.fillStyle='#f0d9a4';g.fillRect(-15,-1.1,29,2.2);g.fillStyle=c;g.fillRect(-15,-1.1,29,.9);
  g.beginPath();g.moveTo(-14,-1);g.lineTo(-17.5,-4.2);g.lineTo(-11,-4.2);g.lineTo(-7.5,-1);g.closePath();g.moveTo(-14,1);g.lineTo(-17.5,4.2);g.lineTo(-11,4.2);g.lineTo(-7.5,1);g.closePath();g.fill();
  g.strokeStyle='#ffffff';g.lineWidth=.7;g.beginPath();g.moveTo(-15.5,0);g.lineTo(-8,0);g.moveTo(-14.6,-3.8);g.lineTo(-12.4,-1.2);g.moveTo(-14.6,3.8);g.lineTo(-12.4,1.2);g.stroke();
  g.beginPath();g.moveTo(13,-1.2);g.lineTo(14.4,-3.7);g.lineTo(23.5,0);g.lineTo(14.4,3.7);g.lineTo(13,1.2);g.closePath();g.fillStyle=lg(13,-4,22,4,'#ffffff','#eef4fb','#aebbd0');g.fill();g.strokeStyle='rgba(30,40,56,.7)';g.lineWidth=.6;g.stroke();g.beginPath();g.moveTo(13.6,0);g.lineTo(22.4,0);g.lineWidth=.45;g.stroke();
  g.restore()};
-/* where an arrow or the bow strikes: a pin of light along the blow, a ripple across it, a few leaves torn off */
-GXH[3]=(b,u,R,a)=>{const c='#9dff7a';halo(0,0,R*1.1,c,a*.6);g.globalAlpha=a;gxLens(0,R*(1.9+.5*u),R*.07*(1-u*.5),c);gxLens(R*.15,R*(1.3+.4*u),R*.028,'#ffffff');
- g.fillStyle='#ffffff';star4(0,0,R*.34*(1-u)+1,PI/4);
- g.strokeStyle='#eaffd8';g.lineWidth=1.5*(1-u)+.4;g.globalAlpha=a*.7;g.beginPath();g.ellipse(0,0,R*(.14+.3*u),R*(.4+.75*u),0,0,TAU);g.stroke();
- g.globalAlpha=a;for(let i=0;i<(b.big?8:5);i++){const w=hsh(i,(b.x|0)+3),an=(i%2?1:-1)*(.35+1.5*w)+(i%3?0:PI),r=R*(.3+(1+.7*w)*u*1.2);g.fillStyle=i%2?c:'#5fd04a';g.beginPath();g.ellipse(Math.cos(an)*r,Math.sin(an)*r,R*.14*(1-u*.4),R*.055,an+u*5+i*1.7,0,TAU);g.fill()}};
 /* ===== the brute: an ogre. A mountain of shoulders under a shaggy pelt, a tiny head sunk between them (heavy brow, round brown eyes, a big nose, two
    blunt teeth, one horn broken), arms to the knees with iron bracers and a torn chain, a belly hanging over a rope belt with an apple and a wooden spoon, short bandy
    legs with flat feet, and a tree trunk bound with iron for a club. At rest it props itself on the trunk and scratches its belly; it walks with the trunk
@@ -15015,37 +15163,7 @@ GXF.brute=(o,q)=>{
   gxLines([[lerp(a[0],a[2],.4)-2,lerp(a[1],a[3],.4)-3.4,lerp(a[0],a[2],.72)-2,lerp(a[1],a[3],.72)-3]],'rgba(255,255,255,.5)',1.1);
   /* the fingers round the grip */
   const c=Math.cos(A),s=Math.sin(A);g.strokeStyle=k[2];g.lineWidth=1;g.beginPath();for(const d of [-2.6,0,2.6]){g.moveTo(nX+d*c+3*s,nY+d*s-3*c);g.lineTo(nX+d*c-2.4*s,nY+d*s+2.4*c)}g.stroke()}};
-/* the blow: the trunk's broad heavy arc, then where it lands: a crack in the ground, dust and flying clods */
-GXS.brute=(o,q)=>{const p=q.bl,a0=g.globalAlpha,k=1-p*p,a=lerp(-2.3,.58,ease(Math.min(1,p*1.3))),hit=clamp((p-.45)/.55,0,1);
- g.globalAlpha=a0*k*.9;gxSlash(4,-33,61,-2.4,a,1,.5,['#ff6a55','#ffc08a','#fff2d8'],4);
- if(hit>0){const x=58,v=eOut(hit);
-  g.globalAlpha=a0*(1-hit)*.9;gxLines([[x-20*v,1,x-8,-.6,x,1.4,x+9,-.4,x+22*v,1.2],[x-4,.6,x-7*v,3.4],[x+5,.4,x+9*v,3.6]],'#2a1a12',2.2);
-  g.fillStyle='rgba(226,206,176,'+(.75*(1-hit)).toFixed(3)+')';g.globalAlpha=a0;g.beginPath();for(let i=0;i<7;i++){const d=(i-3)*(5+9*v),rr=(4+5.5*v)*(1-.3*hit)*(1-.1*Math.abs(i-3));g.moveTo(x+d+rr,-2-6*v*(1+i%2));g.arc(x+d,-2-6*v*(1+i%2),rr,0,TAU)}g.fill();
-  g.globalAlpha=a0*(1-hit*hit);for(let i=0;i<8;i++){const b=-PI*(.14+.72*hsh(i,q.n)),d=v*(16+26*hsh(i,q.n+1)),cx=x+Math.cos(b)*d*1.2,cy=-3+Math.sin(b)*d+18*hit*hit,s=1.8+2.6*hsh(i,q.n+2);g.save();g.translate(cx,cy);g.rotate(b+hit*6*(i%2?1:-1));gxPoly([-s,-s*.5,s*.3,-s,s,.2,.2,s*.8]);gxFill(i%3?'#6a4630':'#4fa046',.8);g.restore()}}
- g.globalAlpha=a0};
 GXD.brute={k:'fall',lie:[25,20],c:['#c3c08e','#8a5c38','#ffb23c']};
-/* ===== the bare fists (the daggers thrown, or Storm's Rage away): only what a punch leaves in the air and on a foe. A punch is a short, blunt cone of
-   pressed air with the marks of the knuckles on its face, a ring of shock standing before it and lines of speed behind; a heavy one is longer and warmer.
-   Where it lands: a big star-shaped burst with a deep orange edge, small stars thrown out, a ring of dust. Orange to white ===== */
-GXT.fists=(sp,k)=>{if(sp.t!=='thr')return false;
- const hv=P.act==='H',L=hv?36:27,w=hv?11:8.5,a0=g.globalAlpha,c0=hv?'#ff8a2a':'#ffb060',c1=hv?'#ffd9a0':'#fff0dc',u=1-k.fa;
- g.save();g.translate(k.hX,k.hY);g.transform(k.ca,k.sa,-k.sa,k.ca,0,0);g.lineCap='round';
- const cone=(h,x1,f)=>{g.beginPath();g.moveTo(-L*.7,0);g.quadraticCurveTo(L*.2,-h*.95,L*.78,-h);g.bezierCurveTo(x1,-h*.9,x1,h*.9,L*.78,h);g.quadraticCurveTo(L*.2,h*.95,-L*.7,0);g.closePath();g.fillStyle=f;g.fill()};
- cone(w*1.35,L*1.2,lg(-L*.6,0,L*1.1,0,hexA(c0,0),hexA(c0,.3),hexA(c0,.75)));cone(w*.95,L*1.12,lg(-L*.4,0,L*1.1,0,hexA(c1,0),hexA(c1,.6),c1));cone(w*.5,L*1.02,lg(0,0,L,0,'rgba(255,255,255,0)','#ffffff'));
- /* the knuckles: four dents in its face */
- g.strokeStyle=c0;g.lineWidth=1.5;g.beginPath();for(let i=0;i<4;i++){const y=(i-1.5)*w*.42,x=L*1.08-Math.abs(i-1.5)*1.3;g.moveTo(x-1.6,y-w*.15);g.quadraticCurveTo(x+1.6,y,x-1.6,y+w*.15)}g.stroke();
- /* the ring of shock in front of it, and a wider, fainter one behind; lines of speed */
- g.strokeStyle='#ffffff';g.globalAlpha=a0*.9;g.lineWidth=2-u;g.beginPath();g.ellipse(L*(1.2+.25*u),0,3+2*u,w*(1.35+.9*u),0,-PI*.6,PI*.6);g.stroke();
- g.strokeStyle=c1;g.globalAlpha=a0*.5;g.lineWidth=1.2;g.beginPath();g.ellipse(L*.55,0,2.4,w*(1.5+.6*u),0,-PI*.55,PI*.55);g.stroke();
- g.globalAlpha=a0*.8;g.lineWidth=1.1;g.beginPath();for(let i=0;i<5;i++){const y=(i-2)*w*.62,x=-L*(.5+.5*hsh(i,P.aid));g.moveTo(x,y);g.lineTo(x+L*(.5+.4*hsh(i,P.aid+3)),y*.85)}g.stroke();
- g.restore();g.globalAlpha=a0;halo(k.hX+k.ca*L,k.hY+k.sa*L,w*1.7,c0,.8);return true};
-GXH.fists=(b,u,R,a)=>{const n=b.big?10:8,k=b.x|0,star=(r,q,f)=>{g.fillStyle=f;g.beginPath();for(let i=0;i<n*2;i++){const an=i*PI/n+.3,rr=i%2?r*q:r*(1+.28*hsh(i,k));g.lineTo(Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath();g.fill()};
- halo(0,0,R*1.5,'#ff9a3a',a*.8);g.globalAlpha=a;const s=R*(.75+.45*u);
- star(s*1.16,.5,'#e85a10');star(s,.46,'#ffb050');star(s*.7,.42,'#ffe6b0');star(s*.42,.5,'#ffffff');
- /* small stars thrown out, and the dust: a broken ring of puffs */
- g.fillStyle='#fff0c8';for(let i=0;i<(b.big?6:4);i++){const w=hsh(i,k+2),an=i*TAU/(b.big?6:4)+w*1.2,r=R*(.9+(.5+.5*w)*u*1.2);star4(Math.cos(an)*r,Math.sin(an)*r,R*(.13+.1*w)*(1-u*.5),an+u*3)}
- g.fillStyle='#c8ae8a';g.globalAlpha=a*.55;g.beginPath();for(let i=0;i<9;i++){const an=i*TAU/9+hsh(i,k)*.5,r=R*(.55+.95*u),q=R*(.07+.07*hsh(i,k+5))*(1-u*.4);g.moveTo(Math.cos(an)*r+q,Math.sin(an)*r*.8);g.arc(Math.cos(an)*r,Math.sin(an)*r*.8,q,0,TAU)}g.fill();
- g.strokeStyle='#ffe6b0';g.lineWidth=1.6*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(0,0,R*(.45+.85*u),R*(.36+.65*u),0,0,TAU);g.stroke()};
 /* ===== the harpy: a storm bird with a face. A feathered body with a patched leather breast band and a brass bell on a thong, a pale face with a round
    beak nose, a stripe of paint across its big round eye and a crest of long feathers, two wings with a bone and three rows of feathers (long flight feathers,
    coverts, down) that spread and fold, feathered thighs over great yellow talons, a tail like a fan. Its middle is at 0,0.
@@ -15226,10 +15344,6 @@ GXF.knight=(o,q)=>{
   gxLines([[-6,-4.4,-2,-6.4,3,-6.2]],'rgba(255,255,255,.7)',1.1);g.strokeStyle=v.gl;g.lineWidth=1;g.beginPath();g.ellipse(-.2,-2.2,7.2,4.2,-.08,.5,2.5);g.stroke();
   g.fillStyle=v.gl;g.beginPath();g.arc(-4.6,-.6,.8,0,TAU);g.arc(4.6,-.8,.8,0,TAU);g.fill();g.restore()}
  if(gd){g.save();g.translate(sX,sY);g.rotate(sR);gxKniShield(v,1,t);g.restore()}};
-/* the blow: one heavy arc of steel, a pale line inside it, sparks off its front end */
-GXS.knight=(o,q)=>{const p=q.bl,a0=g.globalAlpha,k=1-p*p,s0=q.up?1.5:-1.7,s1=q.up?-1.05:.8,a=lerp(s0,s1,ease(Math.min(1,p*1.25)));
- g.globalAlpha=a0*k*.95;gxSlash(8,-26,57,s0,a,1,.5,['#7f93c0','#dbe4f4','#ffffff'],3);
- g.globalAlpha=a0*k;g.strokeStyle='#ffe9a0';g.lineWidth=1.2;g.lineCap='round';g.beginPath();for(let i=0;i<5;i++){const b=a+(q.up?-1:1)*(.06+i*.09),r0=52+hsh(i,q.n)*8,l=4+hsh(i,q.n+2)*7+p*6;g.moveTo(8+Math.cos(b)*r0,-26+Math.sin(b)*r0);g.lineTo(8+Math.cos(b)*(r0+l),-26+Math.sin(b)*(r0+l))}g.stroke();g.globalAlpha=a0};
 GXD.knight={k:'apart',c:['#dfe6f2','#8f9ab0','#ffd060'],cut:[[-20,-68,14,-42],[-60,-92,14,-68],[-60,-68,-20,-42],[14,-92,84,-42],[-13,-42,7,-18],[7,-42,26,3],[26,-42,84,3],[-60,-42,-13,3],[-13,-18,-1,3],[-1,-18,7,3]]};
 /* ===== the rapier: the Count's own blade. A needle of bright steel with a blood-red groove down its middle and a short dark ricasso; a swept hilt of
    black gold (black bars edged with gold): an S-shaped guard with curled ends, a knuckle bow with three thorns sweeping back to the pommel, two finger
@@ -15270,26 +15384,6 @@ GXE[5]=x=>{const st=x.st,k=x.k,c=x.c,al=x.al;
  if(st>2){auGlint([[5,-1.8,56,-.9,65,-.1],[5,1.8,56,.9,65,.1]],st,k,c);auDrift([[18,-2],[32,-1.7],[46,-1.3],[18,2],[32,1.7],[46,1.3]],x.nd,5,c,k,al)}
  if(st>3){for(let i=0;i<3;i++){const X=16+i*15,y=2.1*Math.sin(X*.2-T*7),s=1.1+.5*Math.max(0,Math.sin(T*3+i*2));g.globalAlpha=al*k;g.fillStyle=c[0];for(let j=0;j<5;j++){const a=j*TAU/5+T;circ(X+Math.cos(a)*s,y+Math.sin(a)*s,s*.8);g.fill()}g.fillStyle=c[2];circ(X,y,s*.55);g.fill()}g.globalAlpha=al}
  auStar([[66,0]],st,k,al,c)};
-/* a petal torn off: at (x,y), s long, turned by r */
-function gxRapPetal(x,y,s,r,c){g.fillStyle=c;g.beginPath();g.ellipse(x,y,s,s*.5,r,0,TAU);g.fill()}
-/* its trail: a needle of crimson light (heavy blows with the red rim of sp.col and a little longer), petals torn off along it */
-GXT[5]=(sp,k)=>{const hv=P.act==='H',C=[sp.col,hv?'#ff8aa0':'#ff4d6e','#fff0f3'],a0=g.globalAlpha,dr=sp.q<1?sp.q*.5:.5+(1-k.fa)*.9,n=hv?9:6;
- if(sp.t==='thr'){const L=70+16+(hv?14:0);gxThrust(k.hX,k.hY,k.ca,k.sa,L,C,hv?5:3.6,hv?3:2);
-  g.globalAlpha=a0*.8;g.strokeStyle='#ffffff';g.lineWidth=.9;g.lineCap='round';g.beginPath();g.moveTo(k.hX+k.ca*L*.2,k.hY+k.sa*L*.2);g.lineTo(k.hX+k.ca*L*1.04,k.hY+k.sa*L*1.04);g.stroke();
-  for(let i=0;i<n;i++){const w=hsh(i,P.aid),t=.3+.7*hsh(i,P.aid+2)-dr*.25,sd=i%2?1:-1,o=sd*(2+dr*(7+12*w));g.globalAlpha=a0*(1-dr*.5);gxRapPetal(k.hX+k.ca*L*t-k.sa*o,k.hY+k.sa*L*t+k.ca*o+dr*dr*6,2.2+1.6*w,T*5*sd+i*1.9,i%3?'#ff3b5c':'#ffb0c0')}
-  g.globalAlpha=a0;return true}
- if(sp.t==='arc'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8);gxSlash(k.px,k.py,sp.R,as,cur,1,k.th*(hv?.62:.45),C,2);
-  g.globalAlpha=a0*.6;gxSlash(k.px,k.py,sp.R*.86,as+d*.4,cur-d*.04,1,.1,[C[0],C[2],C[2]],0);
-  for(let i=0;i<n;i++){const w=hsh(i,P.aid),b=cur-d*(.1+.9*hsh(i,P.aid+3)),r=sp.R*(1+.05*w+dr*(.1+.2*w));g.globalAlpha=a0*(1-dr*.5);gxRapPetal(k.px+Math.cos(b)*r,k.py+Math.sin(b)*r+dr*dr*6,2.2+1.6*w,b+T*5+i*1.9,i%3?'#ff3b5c':'#ffb0c0')}
-  g.globalAlpha=a0;return true}
- return false};
-/* where it strikes: a clean pierce, a cross of light on it, petals thrown out */
-GXH[5]=(b,u,R,a)=>{const c='#ff3b5c';halo(0,0,R*1.2,c,a*.7);g.globalAlpha=a;gxLens(0,R*(2+.6*u),R*.075*(1-u*.6),c);gxLens(R*.2,R*(1.5+.5*u),R*.03,'#ffffff');
- g.save();g.rotate(PI/2);gxLens(0,R*(.85+.3*u),R*.06*(1-u*.6),c);gxLens(0,R*(.65+.25*u),R*.024,'#ffffff');g.restore();
- g.save();g.rotate(PI/4);g.globalAlpha=a*.6;gxLens(0,R*.5,R*.03,'#ffd0d8');g.rotate(PI/2);gxLens(0,R*.5,R*.03,'#ffd0d8');g.restore();
- g.globalAlpha=a;g.fillStyle='#ffffff';star4(0,0,R*.22*(1-u)+1,0);
- g.strokeStyle='#ffd0d8';g.lineWidth=1.3*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.arc(0,0,R*(.3+.7*u),0,TAU);g.stroke();
- g.globalAlpha=a;for(let i=0;i<(b.big?9:5);i++){const w=hsh(i,(b.x|0)+5),an=(i%2?1:-1)*(.3+1.3*w)+(i%3?0:PI),r=R*(.3+(1+.7*w)*u*1.2);gxRapPetal(Math.cos(an)*r,Math.sin(an)*r+u*u*R*.25,R*.13*(1-u*.3),an+u*5+i*1.7,i%2?c:'#ff8aa0')}};
 /* ===== the rogue: a cutpurse. Low and wide: it crouches on bent legs with its body far forward, a hood and a mask with a strip of face and two big round eyes showing,
    a short cape in two tails, a belt of small knives, a curved blade held backhand and a gold coin on a string that it twirls while it waits.
    It runs bent almost flat with both arms and the cape streaming behind. Wind-up (short): it coils back with one hand on the ground, the blade across its
@@ -15373,9 +15467,6 @@ GXF.rogue=(o,q)=>{
  const kN=gxIK(sN[0],sN[1],nX,nY,8.4,8.6,1),nx2=kN[2],ny2=kN[3];g.save();g.translate(nx2,ny2);g.rotate(A);gxRogBlade();g.restore();
  {const a=gxLimb(sN[0],sN[1],nX,nY,8.4,8.6,1,2.9,2.4,2,lg(sN[0],sN[1]-3,sN[0]+2,sN[1]+8,v.b[0],v.b[1]),1.2);g.beginPath();gxTap(lerp(a[0],a[2],.4),lerp(a[1],a[3],.4),2.5,lerp(a[0],a[2],.85),lerp(a[1],a[3],.85),2.3);gxFill(v.h[1],1);
   g.beginPath();g.arc(nx2,ny2,2.5,0,TAU);gxFill(mix(v.h[0],'#e0d0f0',.4),1.1)}};
-/* the blow: a thin, fast double cut across, violet */
-GXS.rogue=(o,q)=>{const p=q.bl,a0=g.globalAlpha,k=1-p*p,a1=1.75,a=lerp(a1,-.25,ease(Math.min(1,p*1.3))),C=['#9a5cff','#d6b6ff','#ffffff'];
- g.globalAlpha=a0*k;gxSlash(6,-17,49,a1,a,.3,.2,C,2);g.globalAlpha=a0*k*.8;gxSlash(8,-12,40,a1-.3,Math.min(a1-.35,a+.45),.26,.16,C,1);g.globalAlpha=a0};
 GXD.rogue={k:'fall',lie:[18,12],c:['#8e62cc','#c04a9c','#ffe65a']};
 /* ===== the shaman: a hunched old swamp goblin under a carved wooden mask with antlers, bigger than its chest. A cloak of leaves, moss and feathers makes
    a round hump of its back; a necklace of small bones, thin arms with claws, a crooked staff whose roots hold a burning coal; two small flames circle it.
@@ -15587,9 +15678,6 @@ GXF.skeleton=(o,q)=>{
  {const a=gxSkeLimb(sN[0],sN[1],nX,nY,10,10,1,bone),d=Math.atan2(nY-a[1],nX-a[0]);
   if(hw>.5&&rib){g.save();g.translate(nX,nY);g.rotate(d-1.2);g.scale(1.3,1.3);gxSkeRib(k[0]);g.restore()}
   gxSkeHand(nX,nY,hw>.5?d+.4:A+1.57,k[0],0)}};
-/* the blow: a long bone-white stab along the spear, out to where it really reaches */
-GXS.skeleton=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=q.up?-.3:.1,b=ease(Math.min(1,p*1.6));g.globalAlpha=a0*(1-p*p);
- gxThrust(8,q.up?-21:-31,Math.cos(a),Math.sin(a),lerp(40,85,b),['#bfb49a','#efe8d6','#ffffff'],4.2,3);g.globalAlpha=a0};
 /* the thrown rib: it turns, with a pale ring of its turning behind it */
 GXJ.bone=(a,c)=>{const r=a.rot||0;g.save();g.translate(a.x,a.y);g.strokeStyle='rgba(240,232,214,.32)';g.lineWidth=2.2;g.lineCap='round';g.beginPath();g.arc(0,0,8.5,r-1.7,r-.2);g.stroke();
  g.strokeStyle='rgba(240,232,214,.18)';g.beginPath();g.arc(0,0,8.5,r+1.5,r+2.9);g.stroke();g.rotate(r);g.scale(1.35,1.35);gxSkeRib('#f3ecd8');g.beginPath();g.arc(6,-.6,1.2,0,TAU);gxFill('#f3ecd8',.9);g.restore()};
@@ -15630,7 +15718,7 @@ GXF.slime=(o,q)=>{
  const s=clamp(gxS(o,'sq',sq,q.air?13:40),.58,1.42),kx=1/Math.sqrt(s),w=16*kx,h=23.4*s,K=gxS(o,'sk',sk,14),bb=gxS(o,'bb',q.air?2.6:0,20),wb=Math.sin(t*5+q.a)*1.3,wb2=Math.sin(t*5+q.a+1.7)*.9,
   X=(x,y)=>x*kx+K*(-y/24)+wb*.5*(-y/24),Y=y=>y*s,
   bx=w*(1.02-.11*bb),by=.7+bb*.9,path=()=>{g.beginPath();g.moveTo(0,by);g.bezierCurveTo(-bx,by,-w*1.06-wb2*.3,by-h*.03,-w*1.05-wb2*.3,-h*.29);g.bezierCurveTo(-w*1.07-wb2*.4,-h*.72,-w*.64+K+wb,-h,K+wb*.6,-h);g.bezierCurveTo(w*.64+K+wb,-h,w*1.07+wb2*.4,-h*.72,w*1.05+wb2*.3,-h*.29);g.bezierCurveTo(w*1.06+wb2*.3,by-h*.03,bx,by,0,by);g.closePath()};
- path();gxFill(o.hf>0?'#ffffff':lg(0,-h,0,0,v.f[0],v.f[1],v.f[2]),1.4,v.o);   /* struck: solid, so that the white flash shows */
+ path();gxFill(o.hf>0?akWash(o)[0]:lg(0,-h,0,0,v.f[0],v.f[1],v.f[2]),1.4,v.o);   /* struck: solid, so that the flash shows */
  g.save();path();g.clip();
  /* a glow low in its belly, that hangs back when the body moves */
  {const hx=gxS(o,'hx',q.air?-3:-sqz*1.5,5),hy=gxS(o,'hy',q.air?(q.vy<0?-3:-9):-3.4,6);g.fillStyle=radg(hx,hy,1,15*kx,hexA(v.l,.62),hexA(v.l,.24),hexA(v.l,0));g.fillRect(-w*1.3,-h-2,w*2.6,h+8)}
@@ -15867,9 +15955,6 @@ GXF.soldier=(o,q)=>{
  {const k=gxLimb(sN[0],sN[1]+.6,nX,nY,10,10.2,nX<sN[0]-3&&nY<sN[1]+2?-1:1,3.4,2.8,2.4,lg(sN[0]-2,sN[1],sN[0]+3,sN[1]+9,c[0],c[1]),1.2);gxLines([[lerp(sN[0],k[0],.45)-1.6,lerp(sN[1],k[1],.45)-1.4,lerp(sN[0],k[0],.45)+1.8,lerp(sN[1],k[1],.45)+1.2]],'rgba(60,8,20,.4)',.8);
   g.beginPath();gxTap(lerp(k[0],k[2],.62),lerp(k[1],k[3],.62),2.7,k[2],k[3],2.7);gxFill(gxHide(nX-3,nY-3,nX+3,nY+3),1.1)}
  if(gd){g.save();g.translate(sX,sY);g.rotate(sR);gxSolShield(v,1,t);g.restore()}};
-/* the blow: a quick, thin arc of steel with a red edge of his coat's colour */
-GXS.soldier=(o,q)=>{const p=q.bl,a0=g.globalAlpha,k=1-p*p,s0=q.up?1.45:-1.6,s1=q.up?-1:.85,a=lerp(s0,s1,ease(Math.min(1,p*1.3)));
- g.globalAlpha=a0*k*.9;gxSlash(8,-27,50,s0,a,1,.3,['#ff9aa8','#eef2fa','#ffffff'],2);g.globalAlpha=a0};
 GXD.soldier={k:'fall',c:['#e03c50','#c4ccd8','#f6d2a8']};
 /* ===== the spear: a sun lancer's spear. A shaft of pale ash with its grain, a bronze shoe at the butt, a leather grip under the hand, two bronze rings
    (they light up when it is enhanced), a bronze socket with two short gilt wings, a red tassel of many threads that swings with the clock, and a long leaf
@@ -15904,25 +15989,6 @@ GXB[1]=()=>{const A=GXSPE;
  g.fillStyle='#ffcf4a';g.beginPath();g.arc(79.4,0,1.7,0,TAU);g.fill();g.strokeStyle='#5a3a0c';g.lineWidth=.55;g.stroke();
  g.strokeStyle='#ffffff';g.lineWidth=.7;g.beginPath();g.moveTo(77.4,-2.6);g.quadraticCurveTo(79.6,-5.2,84,-6.2);g.quadraticCurveTo(95.6,-3.9,105,-.3);g.stroke();
  g.strokeStyle='#1d2430';g.lineWidth=.95;g.lineJoin='round';g.stroke(A.blade)};
-/* motes of sunlight: n small four-pointed stars round the points P(i) gives */
-function gxSpeMotes(n,f){g.fillStyle='#fff6c0';for(let i=0;i<n;i++){const q=f(i);star4(q[0],q[1],q[2],T*3+i)}}
-/* its trail: a thrust is a lance of sunlight with rings of air standing on it; a sweep leaves a gold band */
-GXT[1]=(sp,k)=>{const hv=P.act==='H',C=[sp.col,hv?'#ffc46a':'#ffe45e','#fffbe6'],a0=g.globalAlpha;
- if(sp.t==='arc'){const d=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-d*Math.min(Math.abs(cur-sp.a0),2.8),R=sp.R;gxSlash(k.px,k.py,R,as,cur,1,k.th*(hv?1.05:.8),C,2);
-  g.globalAlpha=a0*.7;gxSlash(k.px,k.py,R*.86,as+d*.3,cur-d*.04,1,.1,['#ffd24a','#ffe98a','#ffffff'],0);g.globalAlpha=a0;
-  gxSpeMotes(hv?8:5,i=>{const b=cur-d*(.1+1.3*hsh(i,P.aid)),r=R*(.9+.2*hsh(i,P.aid+3));return[k.px+Math.cos(b)*r,k.py+Math.sin(b)*r,1.6+2.2*hsh(i,P.aid+5)*k.fa]});return true}
- if(sp.t==='thr'||sp.t==='phal'){const L=100+16+(hv?14:0),w=hv?8:5.5;gxThrust(k.hX,k.hY,k.ca,k.sa,L,C,w,hv?5:4);
-  /* rays leave the point, and motes drift off the lance */
-  g.strokeStyle='#fff6c0';g.lineWidth=1.1;g.lineCap='round';g.globalAlpha=a0*.8;g.beginPath();for(let i=0;i<(hv?7:5);i++){const b=Math.atan2(k.sa,k.ca)+(i-(hv?3:2))*.36,r0=L*.07+w,r1=r0+(5+7*hsh(i,P.aid))*(hv?1.4:1),x=k.hX+k.ca*L,y=k.hY+k.sa*L;g.moveTo(x+Math.cos(b)*r0,y+Math.sin(b)*r0);g.lineTo(x+Math.cos(b)*r1,y+Math.sin(b)*r1)}g.stroke();g.globalAlpha=a0;
-  gxSpeMotes(hv?7:4,i=>{const t=L*(.3+.6*hsh(i,P.aid)),s=(hsh(i,P.aid+2)-.5)*w*3.4;return[k.hX+k.ca*t-k.sa*s,k.hY+k.sa*t+k.ca*s,1.4+1.8*hsh(i,P.aid+4)]});return true}
- return false};
-/* where it strikes: a small sun; its rays are thrown forward, along the blow, short ones behind; a ring of air */
-GXH[1]=(b,u,R,a)=>{const c='#ffe45e',n=b.big?11:9;halo(0,0,R*1.4,c,a*.8);g.globalAlpha=a;
- for(const o of [0,1]){g.fillStyle=o?'#ffffff':c;g.beginPath();for(let i=0;i<n;i++){const an=(i-(n-1)/2)*TAU/n,f=Math.cos(an)*.5+.5,r0=R*(.3+.25*u),r1=r0+R*(.3+1.25*f*f+.25*hsh(i,b.x|0))*(.5+.6*u)*(o?.7:1),w=(o?.045:.1)*(1-u*.5);
-   g.moveTo(Math.cos(an-w)*r0,Math.sin(an-w)*r0);g.lineTo(Math.cos(an)*r1,Math.sin(an)*r1);g.lineTo(Math.cos(an+w)*r0,Math.sin(an+w)*r0);g.closePath()}g.fill()}
- g.fillStyle='#fff6c0';g.beginPath();g.arc(0,0,R*.3*(1-u*.5),0,TAU);g.fill();g.fillStyle='#ffffff';g.beginPath();g.arc(0,0,R*.17*(1-u*.5),0,TAU);g.fill();
- gxLens(R*.3,R*(1.3+.5*u),R*.05,'#ffffff');
- g.strokeStyle='#fff6c0';g.lineWidth=1.4*(1-u)+.3;g.globalAlpha=a*.6;g.beginPath();g.ellipse(R*.15,0,R*(.25+.5*u),R*(.5+.75*u),0,0,TAU);g.stroke()};
 /* ===== the spitter: a swamp toad that walks upright. A squat pear of warty skin with no neck, a pale spotted belly, bandy legs on big webbed feet, thin
    arms with three round fingers, a wide mouth that never quite closes and drips, two eyes on top of its head that blink one after the other, and three
    glowing sacs of acid on its back. It waddles (the whole body rocks), its throat flutters when it waits. Wind-up: it leans far back, its arms stiff behind
@@ -16349,10 +16415,6 @@ GXF.wraith=(o,q)=>{
   if(!fd){g.strokeStyle=OL;g.lineWidth=2.6;g.stroke()}g.strokeStyle=fd?'#bfe0ff':'#9aa2b4';g.lineWidth=1;g.stroke();
   g.beginPath();g.moveTo(wx-3.2,wy-1);g.lineTo(wx+3,wy-1.4);g.lineTo(wx+3.2,wy+1.4);g.lineTo(wx-3,wy+1.8);g.closePath();fl(fd?C[0]:gxIron(wx-3,wy-2,wx+3,wy+2),.9)}
  g.globalAlpha=al};
-/* the blow: three claw lines raked down from behind it */
-GXS.wraith=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=lerp(-2.2,.62,ease(Math.min(1,p*1.3)));
- for(let i=0;i<3;i++){g.globalAlpha=a0*(1-p*p)*(i===1?1:.8);crescent(4,-8+i*1.5,46-i*7.5,-2.1+i*.12,a-i*.05,i===1?'#ffffff':'#c79cff',1,.17)}
- g.globalAlpha=a0*(1-p*p)*.8;crescent(4,-7,49,-1.9,a,'#ff5a7a',1,.05);g.globalAlpha=a0};
 GXD.wraith={k:'wisp',c:['#6a4a9e','#c79cff','#ff4a6a']};
 /* ===== the zombie: someone long dead who will not lie still. A slumped sack of a body in grey-green skin that is too wide, one shoulder higher than the
    other, the head hanging far forward and lolling, a yawning mouth with one buck tooth and a tongue hanging out, one big and one small sleepy eye, a
@@ -16464,19 +16526,16 @@ GXF.zombie=(o,q)=>{
  g.restore();
  /* two butterflies keep it company */
  for(let i=0;i<2;i++){const a=t*(2.4+i*.8)+i*2.6+q.n,x=lerp(hd[0],8,dn)+Math.cos(a)*(11+i*3),y=lerp(hd[1]-8,-20,dn)+Math.sin(a*1.3)*5-i*3,w=.35+.65*Math.abs(Math.sin(t*14+i));g.fillStyle=i?'#ffe27a':'#ffffff';g.strokeStyle=OL;g.lineWidth=.6;g.beginPath();g.ellipse(x-1.5*w,y-.6,1.7*w,1.9,-.4,0,TAU);g.ellipse(x+1.5*w,y-.6,1.7*w,1.9,.4,0,TAU);g.fill();g.stroke()}};
-/* the blow: two rakes of three sickly green claw lines, coming down from above */
-GXS.zombie=(o,q)=>{const p=q.bl,a0=g.globalAlpha,a=lerp(-1.75,.75,ease(Math.min(1,p*1.3)));
- for(let j=0;j<2;j++)for(let i=0;i<3;i++){g.globalAlpha=a0*(1-p*p)*(j?1:.7);crescent(11+j*3,-31+j*5,43-j*4-i*6,-1.6+j*.22,a+j*.14,i===1?'#f2ffc8':'#9be04a',1,.2)}g.globalAlpha=a0};
 GXD.zombie={k:'fall',lie:[22,13],c:['#cfe0a2','#a3bf7c','#fffdf0']};
 /*GXLOOKS*/
-function eBody(o){const f=GXF[o.t];if(f)f(o,gxPose(o));else if(o.t==='golem')dGolem(o);else human(o,ES[o.t])}   /* the ordinary foes: gx; the golem; the other mini bosses */
+function eBody(o){const f=GXF[o.t],h=o.hf;if(f)return f(o,gxPose(o));o.hf=0;try{if(o.t==='golem')dGolem(o);else human(o,ES[o.t])}finally{o.hf=h}}   /* the ordinary foes: gx; the golem; the other mini bosses */
 /* each foe is painted into its own small picture 30 times a second, and at once when its state changes (its limbs move at that rate); every frame in between only copies it.
    The picture also gives the coloured outline that marks a wind-up, built from the figure's own silhouette instead of a blur. */
 const EX=60,EY=92,EW=144,EH=124,TELC={r:'#ff3830',s:'#cd6eff',w:'#46cdff'};
 function eSprite(o){
  const q=S*(o.sc||1);let sp=o.sv;
  if(!sp||sp.q!==q){const c=document.createElement('canvas');c.width=Math.round(EW*q);c.height=Math.round(EH*q);sp=o.sv={c,x:c.getContext('2d'),q,t:-9,k:'',h:null,hk:''}}
- const key=o.s+(o.hf>0?'h':'')+(o.af>0?'a':'')+(o.duck>0?'d':'')+(o.guard>0?'g':'')+(o.ph||0)+(o.phz?'p':'')+(o.roll?'r':'');
+ const key=o.s+(o.hf>.075?'H':o.hf>0?'h':'')+(o.af>0?'a':'')+(o.duck>0?'d':'')+(o.guard>0?'g':'')+(o.ph||0)+(o.phz?'p':'')+(o.roll?'r':'');
  if(T-sp.t>=1/30-.0004||T<sp.t||key!==sp.k){sp.t=T;sp.k=key;const x=sp.x,o0=g;x.setTransform(q,0,0,q,EX*q,EY*q);x.clearRect(-EX,-EY,EW,EH);x.globalAlpha=1;x.globalCompositeOperation='source-over';g=x;
   try{eBody(o);gxLight(sp,o)}finally{g=o0}}
  return sp}
@@ -16548,7 +16607,7 @@ function mcWing(k,hot,C,ol,fl){
  const wx=-32*k,wy=-28*k,F=[-64*k,-12*k,-60*k,12*k,-46*k,30*k];
  g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-14*k,-22*k,wx,wy);g.quadraticCurveTo(-52*k,-30*k,F[0],F[1]);g.quadraticCurveTo(-50*k,-4*k,F[2],F[3]);g.quadraticCurveTo(-44*k,12*k,F[4],F[5]);g.quadraticCurveTo(-22*k,14*k,-4*k,22*k);g.closePath();
  g.strokeStyle=C('#a0122e');g.lineWidth=3.6;g.stroke();g.fillStyle=C('#10040a');g.fill();g.strokeStyle=ol;g.lineWidth=1.5;g.stroke();
- g.strokeStyle=fl?'#ffffff':(hot?'#b0142e':'#3a0c18');g.lineWidth=1.3;g.beginPath();for(let i=0;i<6;i+=2){g.moveTo(wx,wy);g.lineTo(F[i]*.96,F[i+1]*.96)}g.stroke();
+ g.strokeStyle=C(hot?'#b0142e':'#3a0c18');g.lineWidth=1.3;g.beginPath();for(let i=0;i<6;i+=2){g.moveTo(wx,wy);g.lineTo(F[i]*.96,F[i+1]*.96)}g.stroke();
  g.fillStyle=C('#e6dce4');g.strokeStyle=ol;g.lineWidth=.9;g.beginPath();g.moveTo(wx-1,wy+1);g.lineTo(wx-3,wy-8);g.lineTo(wx+3,wy);g.closePath();g.fill();g.stroke()}
 /* his shadow wings, in his own place, turn and squash: one half open in the Blood Shield, both spread in the Eclipse; they beat slowly and rise in a
    fall. They lie BEHIND every warning (the lead: "the wings must not cover any attack warning"): draw() calls this before the zones, the blasts and
@@ -16556,7 +16615,7 @@ function mcWing(k,hot,C,ol,fl){
    them again; where draw() did not (a scene, a picture cut of him), drawB draws them itself, first of all. His afterimages have none (drawB.nw) */
 function mcWings(){
  const s=B.s,mR=B.ph>=3?2:B.ph===2?1:0;if(!mR||s==='swarm2')return;
- const fl=B.hf>0,C=c=>fl?'#ffffff':c,ol=fl?'#ffffff':'#12060c',cr=s==='sm1'||s==='sm3'||s==='cah1',lift=s==='sm2'||s==='dive3'?-22:(cr?6:0),fp=Math.sin(T*(1.5+mR*.5))*.07-lift*.012;
+ const fl=B.hf>0,C=c=>fl?akTint(B,c):c,ol='#12060c',cr=s==='sm1'||s==='sm3'||s==='cah1',lift=s==='sm2'||s==='dive3'?-22:(cr?6:0),fp=Math.sin(T*(1.5+mR*.5))*.07-lift*.012;
  g.save();g.translate(B.x,B.y);g.scale(B.f,1);if(cr){g.translate(0,34);g.scale(1.08,.84);g.translate(0,-34)}if(s==='sm2')g.rotate(clamp((B.svx||0)*B.f*.0007,-.45,.45));
  if(s==='tp')g.globalAlpha=.2+Math.abs(Math.sin(T*30))*.3;else if(s==='dying')g.globalAlpha=clamp(B.t/2.4,0,1);
  g.globalAlpha*=.86;g.lineJoin='round';g.lineCap='round';
@@ -16586,7 +16645,7 @@ function drawB(){
  if(s==='tp'){for(let i=0;i<6;i++){g.save();g.translate(B.x+Math.cos(T*9+i*1.05)*34,B.y-16+Math.sin(T*11+i*1.3)*26);g.scale((i%2?1:-1)*1.1,1.1);gxBat({a:T*40+i*2,hf:0});g.restore()}}
  if(s==='swarm2'){g.fillStyle='rgba(255,59,92,.4)';g.beginPath();g.ellipse(B.x,G+1,46,7,0,0,TAU);g.fill();
   for(let i=0;i<12;i++){g.save();g.translate(B.x-B.sd*i*7.4+Math.sin(T*30+i)*6,G-22-(i%4)*13+Math.cos(T*26+i*2)*7);g.scale(B.sd*1.35,1.35);gxBat({a:T*40+i*2,hf:0});g.restore()}return}
- const fl=B.hf>0,C=c=>fl?'#ffffff':c,ol=fl?'#ffffff':'#12060c',w=s==='wind',st=s==='strike',fin=B.kind==='final'&&(w||st),vx=s==='vortex',gb=s==='grab1'||s==='grab2'||vx;
+ const fl=B.hf>0,C=c=>fl?akTint(B,c):c,ol='#12060c',w=s==='wind',st=s==='strike',fin=B.kind==='final'&&(w||st),vx=s==='vortex',gb=s==='grab1'||s==='grab2'||vx;
  const up=s==='cast'||s==='stars'||s==='cheq'||s==='rise'||s==='floor'||s==='geyser'||s==='tide'||vx||s==='swarm1'||s==='lance'||s==='mirror'||s==='nova1'||s==='nova2'||s==='brand'||s==='duel',cr=s==='sm1'||s==='sm3'||s==='cah1',air=s==='sm2'||s==='dive3',nova=s==='nova1'||s==='nova2';
  if(s==='dive2'){g.fillStyle='rgba(255,59,92,.42)';g.beginPath();g.ellipse(B.dx,G,br(110),10,0,0,TAU);g.fill()}   /* drawn as wide as the landing really hits */
  const mR=B.ph>=3?2:B.ph===2?1:0,mA=!(s==='idle'||s==='recover'||s==='scx'||s==='stagger'||s==='trans'||s==='intro'||s==='dying'||s==='tp'),mB=Math.sin(T*1.6)*.6;
@@ -16606,7 +16665,7 @@ function drawB(){
  {const a=mR?5/4:1,x0=-48-2*mR;   /* -48 as the cape was: EXE.count holds the hero where 48 px behind him stays on the screen */
   g.beginPath();g.moveTo(9,-31);g.lineTo(-6,-35);g.quadraticCurveTo(-28,-36+lift*.3,-40-2*mR,-8+lift*.6);g.lineTo(x0,9+cw*a+lift);g.quadraticCurveTo(-41,2+cw2*.5+lift*.9,-35,21+cw*.6*a+lift*.9);
   g.quadraticCurveTo(-28,8+lift*.8,-21,25+cw2*.5*a+lift*.7);g.quadraticCurveTo(-13,10+lift*.6,-7,26+cw*.5+lift*.5);g.quadraticCurveTo(-1,11+lift*.4,7,24+cw2*.5+lift*.3);g.lineTo(10,-30);g.closePath();
-  g.strokeStyle=C('#a0122e');g.lineWidth=3.6;g.stroke();g.fillStyle=fl?'#ffffff':lg(-50,0,10,0,'#0a0308','#260610');g.fill();g.strokeStyle=ol;g.lineWidth=1.5;g.stroke();
+  g.strokeStyle=C('#a0122e');g.lineWidth=3.6;g.stroke();g.fillStyle=lg(-50,0,10,0,C('#0a0308'),C('#260610'));g.fill();g.strokeStyle=ol;g.lineWidth=1.5;g.stroke();
   g.fillStyle=C('#8c1230');g.beginPath();g.moveTo(-6,-30);g.quadraticCurveTo(-24,-22+lift*.3,-38,cw2*.5+lift*.8);g.lineTo(-34,13+cw*.6*a+lift*.9);g.lineTo(-27,4+lift*.8);g.lineTo(-20.6,17+cw2*.5*a+lift*.7);g.lineTo(-13,3+lift*.5);g.lineTo(-9,-9);g.closePath();g.fill();
   /* in the Eclipse the mantle's tips are alive: they reach for the floor and writhe */
   if(mR>1){g.fillStyle=C('#0a0308');g.beginPath();for(let i=0;i<4;i++){const tx=[x0,-35,-21,-7][i],ty=[9,21,25,26][i]+lift*[1,.9,.7,.5][i],mx=tx+Math.sin(T*3+i*1.7)*6,ex=tx-3+Math.sin(T*2.2+i*2.3)*9,ey=Math.min(33,ty+11+Math.cos(T*2.6+i)*2);
@@ -16619,7 +16678,7 @@ function drawB(){
  bone2(-8,-28,oh[0],oh[1],11,4.6,C('#5a0e22'),C('#7a1030'),ol);mcClaw(oh[0],oh[1],Math.atan2(oh[1]+28,oh[0]+8),C,ol);g.lineWidth=1.5;
  if(up)halo(oh[0],oh[1]-3,16+4*Math.sin(T*18),gb?'#c58bff':'#ff3b5c',.9);
  /* a long surcoat, nearly black, with a crimson neckline and sash, silver clasps and a spike on each shoulder; the chest breathes (mB) */
- g.fillStyle=fl?'#ffffff':lg(0,-36,0,14,'#5a0e22','#16050a');
+ g.fillStyle=lg(0,-36,0,14,C('#5a0e22'),C('#16050a'));
  g.beginPath();g.moveTo(-11,-33);g.quadraticCurveTo(0,-37,11,-33);g.quadraticCurveTo(12.6+mB,-18,8.4,-7);g.lineTo(12+cw2*.3,12);g.lineTo(3,8.6);g.lineTo(0,2.4);g.lineTo(-3,8.6);g.lineTo(-12-cw*.3,12);g.lineTo(-8.4,-7);g.quadraticCurveTo(-12.6-mB,-18,-11,-33);g.closePath();g.fill();g.stroke();
  g.fillStyle=C('#b0142e');g.beginPath();g.moveTo(-6,-34.6);g.lineTo(0,-20);g.lineTo(-1.6,-34.8);g.closePath();g.fill();g.beginPath();g.moveTo(6,-34.6);g.lineTo(0,-20);g.lineTo(1.6,-34.8);g.closePath();g.fill();
  g.fillStyle=C('#a8989f');for(let i=0;i<4;i++){const y=[-22.4,-17.6,-12.8,-3][i];g.fillRect(-2.7,y-.55,5.4,1.1);circ(-2.7,y,.95);g.fill();circ(2.7,y,.95);g.fill()}g.fillStyle=C('#c4142e');g.fillRect(-8.6,-8.8,17.2,2.6);
@@ -16647,7 +16706,7 @@ function drawB(){
  if(mR>1){const fk=Math.sin(T*17)*1.3,fk2=Math.sin(T*23+1)*1;g.beginPath();g.moveTo(2.4,-44.4);g.lineTo(.2+fk,-52+fk2);g.lineTo(3.4,-48);g.lineTo(4.4+fk2,-51+fk);g.lineTo(6.4,-45);g.closePath();g.fill()}
  g.fillStyle=mR>1?'#ffe0c8':mR?'#ff5a4a':'#ff2a4a';g.beginPath();g.ellipse(4.6,-44,2.6,((T*.27)%1)<.04?.4:1.3+.25*mR,-.28,0,TAU);g.fill();
  /* the mouth: a thin smirk and two fang tips at rest in the Duel; in a move, and always from the Blood Shield on, an open maw with long fangs (lower ones too in the Eclipse) */
- if(mA||mR){const j=mR>1?-33.6:-34.8;g.fillStyle=fl?'#ffffff':'#2a040c';g.lineWidth=.8;g.beginPath();g.moveTo(1.4,-39.8);g.quadraticCurveTo(5,-38.8,8.6,-40.6);g.lineTo(7.4,j);g.lineTo(2.6,j-.4);g.closePath();g.fill();g.stroke();g.lineWidth=1.5;
+ if(mA||mR){const j=mR>1?-33.6:-34.8;g.fillStyle=C('#2a040c');g.lineWidth=.8;g.beginPath();g.moveTo(1.4,-39.8);g.quadraticCurveTo(5,-38.8,8.6,-40.6);g.lineTo(7.4,j);g.lineTo(2.6,j-.4);g.closePath();g.fill();g.stroke();g.lineWidth=1.5;
   g.fillStyle='#ffffff';g.beginPath();g.moveTo(2.2,-39.4);g.lineTo(3.3,-35.4);g.lineTo(4.4,-39.1);g.closePath();g.fill();g.beginPath();g.moveTo(5.7,-39.2);g.lineTo(6.8,-35.8);g.lineTo(7.9,-39.9);g.closePath();g.fill();
   if(mR>1){g.beginPath();g.moveTo(3.5,j-.3);g.lineTo(4.3,j-2.6);g.lineTo(5.1,j-.2);g.closePath();g.fill();g.beginPath();g.moveTo(5.5,j-.2);g.lineTo(6.2,j-2.2);g.lineTo(6.9,j);g.closePath();g.fill()}}
  else{g.fillStyle='#ffffff';g.beginPath();g.moveTo(2.6,-38.8);g.lineTo(3.3,-36.4);g.lineTo(4,-38.8);g.closePath();g.fill();g.beginPath();g.moveTo(6,-39);g.lineTo(6.7,-36.8);g.lineTo(7.4,-39.1);g.closePath();g.fill();
@@ -19097,14 +19156,14 @@ function oqpFx1(v,dt){
  if(v.tp){const x=oqpWX(v.tx,v.ty),y=oqpWY(v.tx,v.ty);if(Math.hypot(x-v.lx,y-v.ly)>13){v.lx=x;v.ly=y;const a=hsh(++v.bn,17),c=hsh(v.bn,19);oqpBub(x+(a-.5)*6,y+(c-.5)*6,(a-.5)*24,-14-26*c,1.3+2.2*a,.5+.45*c)}}
  /* the bow: a few bubbles off the string when the arrow leaves */
  if(P.w===3&&P.act&&P.did&&!v.did)oqpPuff(oqpWX(14,-36),oqpWY(14,-36),P.act==='H'?5:3,12,P.f*30);v.did=P.act&&P.did?1:0;
- if(v.bt>0){const u=1-v.bt/OQP.BT,e=eOut(u),al=g.globalAlpha;g.strokeStyle=P.phantom?'#d9b8ff':'#e8fbff';
-  for(let i=0;i<2;i++){const k=i?.6:1;g.globalAlpha=al*(1-u)*(i?.5:.85);g.lineWidth=(2.6-1.6*u)*k+.4;g.beginPath();g.ellipse(v.bx-v.bd*(6+i*14+10*e),v.by,(5+9*e)*k,(13+22*e)*k,0,0,TAU);g.stroke()}g.globalAlpha=al}
- if(P.dash>0){const al=g.globalAlpha,d=P.dd,y=P.y-OQP.PIV;g.strokeStyle='#e8fbff';g.lineCap='round';g.lineWidth=1.4;g.globalAlpha=al*.55;g.beginPath();
-  for(let i=0;i<4;i++){const o=(i-1.5)*9,L=26+hsh(i,Math.floor(T*20))*22,x=P.x-d*(30+i%2*8);g.moveTo(x,y+o);g.lineTo(x-d*L,y+o)}g.stroke();g.globalAlpha=al}
- let n=0;g.strokeStyle='rgba(232,250,255,.8)';g.fillStyle='rgba(190,235,255,.22)';g.lineWidth=1;g.beginPath();
+ if(v.bt>0){const u=1-v.bt/OQP.BT,e=eOut(u),al=g.globalAlpha,C=P.phantom?'#d9b8ff':AKW[6][1];   /* a stroke: two whirls of thin blades are left behind */
+  for(let i=0;i<2;i++){const k=i?.6:1;g.globalAlpha=al*Math.min(1,(1-u)*1.6)*(i?.6:.85);akRing(v.bx-v.bd*(6+i*14+10*e),v.by,(6+9*e)*k,(14+22*e)*k,C,(5-4*u)*k,u*(i?-3:3)+i,3)}g.globalAlpha=al}
+ if(P.dash>0){const al=g.globalAlpha,d=P.dd,y=P.y-OQP.PIV;g.fillStyle='#bfe8f3';g.globalAlpha=al*.7;g.beginPath();
+  for(let i=0;i<4;i++){const o=(i-1.5)*9,L=30+hsh(i,Math.floor(T*20))*26,x=P.x-d*(28+i%2*8);akLens(x-d*L,y+o,x,y+o,1.3)}g.fill();g.globalAlpha=al}
+ let n=0;g.fillStyle='rgba(200,236,246,.8)';g.beginPath();   /* rising air: thin glints, never round (the owner: "bubbles are gone gone gone") */
  for(const b of OQPB){if(b.l<=0)continue;b.l-=dt;b.x+=b.vx*dt;b.y+=b.vy*dt;b.vx-=b.vx*Math.min(1,dt*3);b.vy+=(-46-b.vy)*Math.min(1,dt*2.5);
-  const r=b.r*Math.min(1,b.l/(b.m*.3));if(r>.2){g.moveTo(b.x+r,b.y);g.arc(b.x,b.y,r,0,TAU);n++}}
- if(n){g.fill();g.stroke()}}
+  const r=b.r*Math.min(1,b.l/(b.m*.3));if(r>.2){wtGlint(b.x,b.y,r);n++}}
+ if(n)g.fill()}
 /* the wrapper: every other caller of drawP (scenes, the journey, pictures) gets the old one untouched */
 const oqpDP0=drawP;
 drawP=function(){const v=OQPV;
@@ -19410,7 +19469,7 @@ if(typeof oqhDraw==='function'&&OQB.hydra&&OQB.hydra.draw===oqhDraw)OQB.hydra.oq
 /* the HUD box of level 3: the trident in its three pieces, each dark until it is taken */
 function oqvHud(b){if(b.L!==3)return;const n=gs.oqParts|0,z=.6;for(let p=0;p<3;p++)g.drawImage(trjI(p,!(n&(1<<p))),W-178+(TRJM[p]-41.8+(p-1)*2.4-32)*z,21-18*z,64*z,36*z)}
 /* ----- the dives: the journey 'oqDive', registered again (endCut asks for it by name on the way in, oqDive() between the levels) ----- */
-function oqvBubbles(s,n,x0,x1,sd){g.strokeStyle='rgba(232,250,255,.6)';g.lineWidth=1.2;g.beginPath();for(let i=0;i<n;i++){const h=hsh(i,sd),x=x0+h*(x1-x0)+Math.sin(s.t*2+i)*8,y=(1-((s.t*(.3+h*.35)+hsh(i,sd+2))%1))*(H+40)-20,r=1.5+hsh(i,sd+4)*3;g.moveTo(x+r,y);g.arc(x,y,r,0,TAU)}g.stroke()}
+function oqvBubbles(s,n,x0,x1,sd){g.fillStyle='rgba(200,236,246,.7)';g.beginPath();for(let i=0;i<n;i++){const h=hsh(i,sd),x=x0+h*(x1-x0)+Math.sin(s.t*2+i)*8,y=(1-((s.t*(.3+h*.35)+hsh(i,sd+2))%1))*(H+40)-20,r=1.5+hsh(i,sd+4)*3;wtGlint(x,y,r)}g.fill()}
 /* the hero of a dive scene: head first, arms and weapon stretched ahead, legs trailing with a slow kick. x,y is the middle of the body on the screen,
    a the way the head points (0 up, PI/2 ahead, PI straight down), t the scene's clock (the kick). The swim drawing's boost pose (OQPV.dv, read by
    oqpLegs, oqpBk and oqpAng), drawn with the hero's own drawP under the swim wrapper; P and OQPV are put back as they were. DRAWING ONLY */
@@ -20528,16 +20587,7 @@ function blast(x,r,c,y,nc){
   debris(x,y,th.dirt[0],Math.round(n*.3));for(let i=Math.round(n*.3);i>0;i--)debris(x+(rnd()-.5)*r*1.3,y,th.dirt[0],1);
   for(let i=0;i<8;i++)fx.push({x:x+(rnd()-.5)*r*.9,y:y-8,vx:(rnd()-.5)*50,vy:-30-rnd()*50,l:.7+rnd()*.5,c:'rgba(30,24,40,.34)',s:10+rnd()*10,rd:1,nog:1})}
  if(y>=G-1&&!nc)cracks.push({x,y,l:2.5,big:r>=100?1:0})}
-function drawBlasts(){
- g.globalCompositeOperation='lighter';g.lineCap='round';
- for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,e=1-(1-u)*(1-u),a=1-u,r=b.r;
-  halo(b.x,b.y-4,r*(.9+.5*e),b.c,a*.9);
-  pillar(b.x,b.y+2,r*(.9-.5*u),(70+r*.9)*(.5+.5*e),b.c,a);pillar(b.x,b.y+2,r*.34*(1-u),(60+r*.8)*(.5+.5*e),'#ffffff',a*.8);
-  g.globalAlpha=a*.7;g.strokeStyle=b.c;g.lineWidth=4*(1-u)+1;g.beginPath();g.ellipse(b.x,b.y,r*(.12+.6*e),r*(.12+.6*e)*.2,0,0,TAU);g.stroke();g.globalAlpha=a;g.strokeStyle=b.c;g.lineWidth=7*(1-u)+1.5;g.beginPath();g.ellipse(b.x,b.y,r*(.25+.95*e),r*(.25+.95*e)*.2,0,0,TAU);g.stroke();
-  g.strokeStyle='#ffffff';g.lineWidth=2.5*(1-u)+.6;g.beginPath();g.ellipse(b.x,b.y,r*(.2+.85*e),r*(.2+.85*e)*.2,0,0,TAU);g.stroke();
-  g.globalAlpha=a*.8;g.strokeStyle=b.c;g.lineWidth=4*(1-u)+1;g.beginPath();g.ellipse(b.x,b.y,r*(.3+.8*e),r*(.3+.8*e)*.62,0,PI,TAU);g.stroke();g.lineWidth=2.5*(1-u)+.8;g.beginPath();g.ellipse(b.x,b.y,r*(.2+.5*e),r*(.2+.5*e)*.62,0,PI,TAU);g.stroke();
-  g.lineWidth=2;g.strokeStyle='#ffffff';g.globalAlpha=a*.9;g.beginPath();for(let i=0;i<15;i++){const an=PI+(i+.5)/15*PI+(hsh(i,r)-.5)*.2,r0=r*(.25+.5*e),r1=r0+r*.3*(1-u*.5)+hsh(i,3)*12;g.moveTo(b.x+Math.cos(an)*r0,b.y+Math.sin(an)*r0*.75);g.lineTo(b.x+Math.cos(an)*r1,b.y+Math.sin(an)*r1*.75)}g.stroke()}
- g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+function drawBlasts(){for(const b of blasts)if(!(b.dl>0))akBlast(b,1)}
 /* the warning for an area attack: a circle in the attacker's colour that fills up, a rune ring that turns, light that gathers */
 function drawZone(z){
  if(z.bolt)return drawBoltZone(z);
@@ -20574,8 +20624,7 @@ function drawShot(a){
  {const f=GXJ[a.kind||'arrow'];if(f&&f(a,c)!==false)return}
  if(a.kind==='drop'){g.strokeStyle=hexA(c,.3);g.lineWidth=2;g.beginPath();g.moveTo(a.x,a.y);g.lineTo(a.x,G);g.stroke();const k=clamp((a.y+100)/(G+100),0,1);g.fillStyle=hexA(c,.42);g.beginPath();g.ellipse(a.x,G+1,(a.zr||70)*k,8,0,0,TAU);g.fill();g.strokeStyle=hexA(c,.8);g.lineWidth=2;g.stroke();g.lineWidth=1.2;g.beginPath();g.ellipse(a.x,G+1,(a.zr||70)*.6*k,4.8,0,0,TAU);g.stroke();
   pillar(a.x,a.y-6,10,-70,c,.7);halo(a.x,a.y,16,c,.9);g.fillStyle=c;g.beginPath();g.moveTo(a.x,a.y-16);g.quadraticCurveTo(a.x+6,a.y+2,a.x,a.y+11);g.quadraticCurveTo(a.x-6,a.y+2,a.x,a.y-16);g.fill();g.fillStyle='#ffffff';g.beginPath();g.ellipse(a.x,a.y+4,1.8,4,0,0,TAU);g.fill()}
- else if(a.kind==='cres'){const an=Math.atan2(a.vy,a.vx)+(a.back?PI:0),d=a.back?-1:1,ga=g.globalAlpha;halo(a.x,a.y,26,'#ff3b5c',.8);
-  for(let n=4;n>=0;n--){g.globalAlpha=ga*(n>2?.12:n?.25:1);crescent(a.x-a.vx*.022*n-Math.cos(an)*14*d,a.y-a.vy*.022*n,n?20:24,an-1.25,an+1.25,n?'#ff3b5c':'#ff5d7a',1,n?.28:.5)}g.globalAlpha=ga}
+ else if(a.kind==='cres'){const an=Math.atan2(a.vy,a.vx)+(a.back?PI:0),d=a.back?-1:1;akWing(a.x,a.y,an+(d<0?PI:0),25,'#ff4d6a')}
  else if(a.kind==='orb'){const r=8+Math.sin(T*20+a.x*.1)*2;halo(a.x,a.y,r*3,'#ff3b5c',.9);g.fillStyle='#ff3b5c';circ(a.x,a.y,r);g.fill();g.fillStyle='#ffd0d8';circ(a.x-2,a.y-2,3);g.fill();
   g.strokeStyle='rgba(255,255,255,.7)';g.lineWidth=1.2;g.beginPath();g.arc(a.x,a.y,r+3,T*9,T*9+1.6);g.stroke();g.beginPath();g.arc(a.x,a.y,r+3,T*9+PI,T*9+PI+1.6);g.stroke()}
  else if(a.kind==='wave'){const d=sgn(a.vx),cc=a.c||'#ff3b3b',fl=Math.sin(T*24+a.x*.05)*3;halo(a.x,G-14,34,cc,.7);g.fillStyle=lg(0,G-44,0,G,mix(cc,'#ffffff',.45),cc);g.beginPath();g.moveTo(a.x-20*d,G);g.quadraticCurveTo(a.x-6*d,G-46-fl,a.x+14*d,G-30);g.quadraticCurveTo(a.x+6*d,G-14,a.x+22*d,G);g.closePath();g.fill();
@@ -20792,34 +20841,18 @@ function trDraw(){
  trTw=0}
 function drawKnife(k){
  if(k.dz)return dzDrawK(k);
- if(k.cres){const an=Math.atan2(k.vy||0,k.vx)+(k.back?PI:0),d=k.back?-1:1,ga=g.globalAlpha;halo(k.x,k.y,24,'#ff5d7a',.8);for(let n=4;n>=0;n--){g.globalAlpha=ga*(n>2?.12:n?.25:1);crescent(k.x-k.vx*.02*n-Math.cos(an)*13*d,k.y,19,an-1.25,an+1.25,n?'#ff3b5c':'#ff7a92',1,.5)}g.globalAlpha=ga;return}
+ if(k.cres){akWing(k.x,k.y,Math.atan2(k.vy||0,k.vx),22,'#ff5d7a');return}
  if(k.orb){halo(k.x,k.y,17,'#ff3b5c',.9);g.globalAlpha=.4;g.fillStyle='#ff3b5c';circ(k.x-k.vx*.03,k.y-(k.vy||0)*.03,4.4);g.fill();circ(k.x-k.vx*.06,k.y-(k.vy||0)*.06,3);g.fill();g.globalAlpha=1;g.fillStyle='#ff3b5c';circ(k.x,k.y,5.6);g.fill();g.fillStyle='#ffd0d8';circ(k.x-1.4,k.y-1.4,2.2);g.fill();return}
  GXB[k.ar?'arrow':k.dag?'dag':'knife'](k)}
 /* where a blow lands: a long cut of light across the hit, a star, a shock ring and shards thrown outwards */
 function drawBursts(){
- g.globalCompositeOperation='lighter';g.lineCap='round';
- for(const b of bursts){const u=1-b.l/b.m,R=(b.big?40:23)*(b.s||1)*(.45+u*.95),a=Math.max(0,1-u*u);
-  if(b.w!==undefined&&GXH[b.w]){g.save();g.translate(b.x,b.y);g.rotate(b.a);GXH[b.w](b,u,R,a);g.restore();continue}
-  halo(b.x,b.y,R*1.5,b.c,a*.8);
-  g.save();g.translate(b.x,b.y);g.rotate(b.a);g.globalAlpha=a;g.fillStyle=b.c;
-  g.beginPath();g.moveTo(-R*1.9,0);g.lineTo(0,-R*.13);g.lineTo(R*1.9,0);g.lineTo(0,R*.13);g.closePath();g.fill();
-  g.beginPath();g.moveTo(0,-R);g.lineTo(R*.1,0);g.lineTo(0,R);g.lineTo(-R*.1,0);g.closePath();g.fill();
-  g.rotate(PI/4);g.beginPath();g.moveTo(-R*.72,0);g.lineTo(0,-R*.07);g.lineTo(R*.72,0);g.lineTo(0,R*.07);g.closePath();g.fill();g.beginPath();g.moveTo(0,-R*.72);g.lineTo(R*.07,0);g.lineTo(0,R*.72);g.lineTo(-R*.07,0);g.closePath();g.fill();
-  g.rotate(-PI/4);g.fillStyle='#ffffff';g.beginPath();g.moveTo(-R*1.5,0);g.lineTo(0,-R*.05);g.lineTo(R*1.5,0);g.lineTo(0,R*.05);g.closePath();g.fill();g.beginPath();g.arc(0,0,R*.32*(1-u),0,TAU);g.fill();
-  g.strokeStyle=b.c;g.lineWidth=3*(1-u)+.6;g.beginPath();g.arc(0,0,R*(.5+.9*u),0,TAU);g.stroke();
-  g.strokeStyle='#ffffff';g.lineWidth=1.4;g.beginPath();for(let i=0;i<(b.big?7:5);i++){const an=hsh(i,b.x|0)*TAU,r0=R*(.6+u*1.1),ln=R*.35*(1-u)+2;g.moveTo(Math.cos(an)*r0,Math.sin(an)*r0);g.lineTo(Math.cos(an)*(r0+ln),Math.sin(an)*(r0+ln))}g.stroke();
-  g.restore()}
- g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+ for(let i=0;i<bursts.length;i++){const b=bursts[i],u=clamp(1-b.l/b.m,0,1),R=(b.big?30:20)*(b.s||1);if(u>=1)continue;g.save();g.translate(b.x,b.y);g.rotate(b.a);g.globalAlpha=clamp((1-u)*3.2,0,1);if(akNear(i)){const C=b.w===undefined?akPal(b.c):akTone(b);akStar(R*.62,u,C,{n:5,f:.3,sd:b.x|0,w:.12});if(u<.4)akGlint(0,0,R*.45*(1-u*1.8),.5,C)}
+  else((b.w!==undefined&&GXH[b.w])||akHit)(b,u,R);g.restore()}
+ g.globalAlpha=1}
 /* a streak of light between two points: the path of a blink, the cut of a heavy blow */
 let streaks=[];
 function streak(x0,y0,x1,y1,c,w,t){if(streaks.length<40)streaks.push({x0,y0,x1,y1,c,w:w||5,l:t||.22,m:t||.22})}
-function drawStreaks(){
- g.globalCompositeOperation='lighter';
- for(const s of streaks){const a=s.l/s.m,dx=s.x1-s.x0,dy=s.y1-s.y0,d=Math.hypot(dx,dy)||1,nx=-dy/d,ny=dx/d,w=s.w*a,mx=(s.x0+s.x1)/2,my=(s.y0+s.y1)/2;
-  g.globalAlpha=a*.8;g.fillStyle=s.c;g.beginPath();g.moveTo(s.x0,s.y0);g.lineTo(mx+nx*w,my+ny*w);g.lineTo(s.x1,s.y1);g.lineTo(mx-nx*w,my-ny*w);g.closePath();g.fill();
-  g.globalAlpha=a;g.fillStyle='#ffffff';g.beginPath();g.moveTo(s.x0,s.y0);g.lineTo(mx+nx*w*.3,my+ny*w*.3);g.lineTo(s.x1,s.y1);g.lineTo(mx-nx*w*.3,my-ny*w*.3);g.closePath();g.fill();
-  halo(s.x1,s.y1,w*3,s.c,a)}
- g.globalAlpha=1;g.globalCompositeOperation='source-over'}
+function drawStreaks(){for(const s of streaks){const a=clamp(s.l/s.m,0,1);if(a>0)akGash(s.x0,s.y0,s.x1,s.y1,s.w*a*.55,akCol(s.c))}}
 /* effects that live from frame to frame: blasts fade, charging circles shed motes, magic shots leave embers */
 /* ---------- sounds of shots, area attacks, chests and dropped daggers (sw6) ----------
    sw6one plays a name at most once per tick (ST.time only moves in step), or once per gap seconds: ten zones going off together make one sound.
@@ -23002,7 +23035,8 @@ function drawWorld(){
   if(f){g.fillStyle=th.dirt[1];g.beginPath();g.ellipse(d.x+1,d.y+1.6,6,2.4,0,PI,TAU);g.fill()}hnDrop(d)});
  drBack();   /* the dark of a boss's wind-up: behind every warning, every foe and the hero (dr) */
  if(B&&!B.scGone&&!SCN){drawB.nw=0;mcWings();drawB.wd=1}   /* the Count's wings, behind every warning */
- zones.forEach(drawZone);for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,q=b.r*Math.min(1,.25+.95*(1-(1-u)*(1-u)));g.fillStyle='rgba('+rgbOf(b.c).join(',')+','+(.42*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(b.x,b.y,q,q*.2,0,0,TAU);g.fill()}
+ zones.forEach(drawZone);for(const b of blasts){if(b.dl>0)continue;const u=1-b.l/b.m,q=b.r*Math.min(1,.25+.95*(1-(1-u)*(1-u)));g.fillStyle='rgba('+rgbOf(b.c).join(',')+','+(.24*(1-u)).toFixed(2)+')';g.beginPath();g.ellipse(b.x,b.y,q,q*.2,0,0,TAU);g.fill();akBlast(b,-1)}
+ akGround();   /* slabs, slits, crowns: what the hero's heavy blows do to the floor (ak) */
  if(P&&wtY()!==null)trTwBack();   /* the far side of the trident's water tornado: behind the foes in it and the hero */
  ghosts.forEach(o=>{if(o.gxd)return gxDead(o);g.save();g.globalAlpha=clamp(o.dl/.45,0,1);g.translate(0,-(1-o.dl/.45)*30);drawE(o);g.restore()});
  for(const r of rms)rmDraw(r);
@@ -23021,13 +23055,11 @@ function drawWorld(){
  if(P.shOut){const s=P.shOut;halo(s.x,s.y,26,'#8fdcff',.7);g.globalAlpha=.75;crescent(s.x,s.y,20,s.a-2.4,s.a,'#8fdcff',1,.28);crescent(s.x,s.y,20,s.a-2.4+PI,s.a+PI,'#dff0ff',1,.28);g.globalAlpha=1;drawShield('thr',s.x,s.y,s.a,1.1,true,P.shSp||0)}
  pw.forEach(w=>{if(w.dz)return dzDrawW(w);const a=clamp(w.l/.5,0,1),d=sgn(w.vx);g.globalAlpha=a;g.fillStyle=lg(0,G-40,0,G,'#ffe0a0','#ffa040');g.beginPath();g.moveTo(w.x-18*d,G);g.quadraticCurveTo(w.x-4*d,G-44,w.x+14*d,G-30);g.quadraticCurveTo(w.x+6*d,G-14,w.x+20*d,G);g.closePath();g.fill();g.globalAlpha=a*.5;g.fillStyle='#e8c890';g.beginPath();g.ellipse(w.x-12*d,G,30,5,0,0,TAU);g.fill();g.globalAlpha=a*.55;g.fillStyle='#ffe0a0';g.beginPath();g.moveTo(w.x-34*d,G);g.quadraticCurveTo(w.x-26*d,G-24,w.x-14*d,G-16);g.quadraticCurveTo(w.x-18*d,G-8,w.x-10*d,G);g.closePath();g.fill();g.globalAlpha=1});
  drShots();eshots.forEach(drawShot);ckDraw();
- g.globalCompositeOperation='lighter';
- rings.forEach(r=>{const u=1-r.l/r.m;g.globalAlpha=Math.max(0,r.l/r.m);g.strokeStyle=r.c;g.lineWidth=5*(1-u)+1;g.beginPath();g.ellipse(r.x,r.y,r.R*u,r.R*u*.5,0,0,TAU);g.stroke();if(r.R>=85){g.globalAlpha*=.65;g.lineWidth=3*(1-u)+.8;g.beginPath();g.ellipse(r.x,r.y,r.R*u*.62,r.R*u*.31,0,0,TAU);g.stroke()}});
- g.globalAlpha=1;g.globalCompositeOperation='source-over';
- fx.forEach(p=>{g.globalAlpha=Math.max(0,Math.min(1,p.l*2.5));g.fillStyle=p.c;if(p.gl)g.globalCompositeOperation='lighter';
+ akRings();   /* rings, sparks and stones: ak */
+ fx.forEach(p=>{g.globalAlpha=Math.max(0,Math.min(1,p.l*2.5));
   /* the trail of a dash or a lunge is a soft body-sized glow, not a block */
-  if(p.sf)g.drawImage(haloCv(p.c),p.x-p.s*.75,p.y-7,p.s*2.5,p.hh+14);else if(p.hh)g.fillRect(p.x,p.y,p.s,p.hh);else if(p.rd){g.beginPath();g.arc(p.x,p.y,(p.s||4)*.5,0,TAU);g.fill()}else g.fillRect(p.x,p.y,p.s||4,p.s||4);
-  if(p.gl)g.globalCompositeOperation='source-over'});
+  if(p.sf){if(p.gl)g.globalCompositeOperation='lighter';g.drawImage(haloCv(p.c),p.x-p.s*.75,p.y-7,p.s*2.5,p.hh+14);if(p.gl)g.globalCompositeOperation='source-over'}
+  else if(p.hh){g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s,p.hh)}else if(p.rd)akMote(p);else akStone(p)});
  g.globalAlpha=1;
  drawBursts();drawStreaks();
  drawBlasts();if(wtY()!==null){wtFront();pwTideFront();trZFront()}
