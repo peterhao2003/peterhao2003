@@ -77,3 +77,82 @@ tock: u/click3 u/rollover5 u/click1
 page: k/bookFlip2 k/bookFlip3
 door: k/doorOpen_1 k/doorClose_4
 lid: m/door_open_01 m/wood_misc_06 m/wood_misc_03
+# voices and big things
+bite: p/beetle_bite-small p/beetle_bite-small3
+crash: b/breaking_01 b/glass_breaking_01
+deep: d/monster_20@0-1.2*.4 r/creature_monster_03 r/creature_monster_04 d/monster_09
+grunt: c/hurt_04 c/hurt_05 d/monster_12
+howl: c/howl
+roar: d/roar_04 d/roar_05 d/roar_06 r/creature_roar_03 r/creature_roar_02
+sheath: p/battle_sword-unsheathe2 k/drawKnife1
+chain: r/chain_01 r/chain_02
+giant: p/giant_giant1 p/giant_giant2 p/giant_giant3 p/giant_giant4 p/giant_giant5
+snarl: c/roar_03 c/roar_01 c/monster_05 d/monster_10
+wet: v/footstep_wet_01 v/footstep_wet_03
+# count carmine, the warnings, rewards
+cxlaugh: c/monster_04
+cxgulp: c/eat_02
+cxgush: w/slime_09 w/slime_10
+cxspell: p/battle_spell@0-1.4*.4
+cxcrack: g/fw_02
+cxgong: a/gong_02
+cxgrind: m/tools_06
+cxburst: g/fw_06@0-0.9*.3
+# the mini bosses
+mxiron: a/metal_07@0-0.6*.2 a/metal_08@0-0.6*.2
+mxchain: r/chain_03
+mxshield: a/metal_05@0-0.6*.2 a/metal_10@0-0.6*.2
+mxquake: c/monster_04@0-1.0*.3 r/creature_die_01@0-1.0*.3
+mxgrind: b/rock_breaking_02 b/rock_falling_03
+mxcrack: b/rock_breaking_03 b/rock_falling_08
+mxdead: p/shade_shade8@0-1.3*.4 p/shade_shade7@0-1.1*.3
+mxrattle: m/wood_cracking_01 m/wood_cracking_02 m/wood_cracking_03 m/wood_cracking_04
+mxfoil: v/metal_01 a/metal_11 p/battle_sword-unsheathe
+mxarc: p/battle_spell@0-1.3*.3
+mxcrackle: g/fw_02@0-1.0*.3
+# the finishing moves
+fxsand: b/falling_04@0-1.1*.35
+fxgrit: b/falling_01@0-0.9*.3
+fxsteam: v/air_01@0-1.1*.4
+fxfizz: g/fw_02@0-0.8*.3
+fxleaf: r/book_03@0-0.9*.25
+fxcrack: m/wood_cracking_01 m/wood_cracking_03 m/wood_cracking_02
+fxtwang: m/metal_spring_01 m/metal_spring_02
+fxstone: r/item_stone_01 a/slam_02
+fxgrind: v/stones_01 v/stones_02 v/stones_03
+fxpop: a/plop_01
+fxclay: a/dishes_03
+fxting: p/inventory_metal-ringing
+fxglass: v/glass_01
+# the executions
+exgulp: c/eat_02 p/inventory_bottle
+exrattle: r/chain_03
+exstone: r/item_stone_01
+exroll: v/misc_22@0.8-1.7*.3
+exbreak: b/falling_04@0-1.1*.3
+exknife: k/knifeSlice2
+exping: a/glass_04@0-0.8*.3
+exshield: a/metal_07@0-0.6*.2 a/metal_05@0-0.6*.2
+explate: k/metalPot3@0-0.5*.15
+exsuck: v/misc_37@0.4-1.8*.4
+# the journeys
+jxair: v/air_01@0-2.4*.6
+jxfire: r/spell_fire_03@0-1.5*.4
+jxlava: w/loop_bubbles_1@0-1.6*.3
+jxcreak: a/door_01@0.3-1.5*.25
+jxgroan: a/door_02@0.1-1.3*.25
+jxgrit: v/footstep_01 v/footstep_02
+jxplank: v/footstep_wood_01 v/footstep_wood_03 v/footstep_wood_04
+jxcrack: m/wood_cracking_02 m/wood_cracking_04
+jxplink: a/plop_01 a/plop_02
+jxbottle: p/inventory_bottle
+# the climb and the sea
+sxbub: w/loop_bubbles_1@0.3-2.1*.2
+sxwind: v/air_01@0-1.8*.6
+sxgong: a/gong_02
+sxabyss: c/monster_04@0-1.1*.3 c/monster_07@0-0.9*.25 c/roar_02@0-0.8*.2
+sxgurg: c/burble_02@0-0.75*.15 c/burble_01@0-0.9*.15
+sxhiss: d/attack_04@0-0.85*.2
+sxshriek: c/scream_02@0-0.95*.2
+sxcrack: m/wood_cracking_01 m/wood_cracking_04 m/wood_cracking_02
+sxgrind: b/rock_falling_03@0-0.7*.15 b/rock_breaking_02@0-0.8*.15

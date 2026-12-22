@@ -10,6 +10,7 @@ const meas=d=>{let pk=0,best=1e-20,ce=0,tot=0;for(let i=0;i<d.length;i++){const 
 const render=async(r,rep)=>{const res=[];for(let i=0;i<rep;i++){const c=new OfflineAudioContext(1,Math.ceil(SR*4.5),SR),m=snChain(c,true);snVoice(c,m.bus,null,r,1,1,0,.02);const b=await c.startRendering();res.push(meas(b.getChannelData(0)))}
  const md=k=>{const v=res.map(q=>q[k]).sort((x,y)=>x-y);return v[(v.length/2)|0]};return{a:md('a'),pk:Math.max(...res.map(q=>q.pk)),len:md('len'),cent:md('cent'),lo:Math.min(...res.map(q=>q.a)),hi:Math.max(...res.map(q=>q.a))}};
 let busy=true;const keep=()=>{let x=0;for(let i=0;i<4e5;i++)x+=Math.sqrt(i);window.__x=x;if(busy)setTimeout(keep,1)};keep();   /* keeps the browser's virtual clock from running to its end while audio renders */
-(async()=>{try{let bank=null;if(typeof snBank==='function'){bank=await snBank(new OfflineAudioContext(1,1,SR));out.data.bank={ok:bank,off:SN.smo,sec:SN.smp&&+SN.smp.duration.toFixed(2)}}
+(async()=>{try{if(document.readyState==='loading')await new Promise(r=>document.addEventListener('DOMContentLoaded',r,{once:true}));   /* snBank reads the sound file only when all of the page is here */
+ let bank=null;if(typeof snBank==='function'){bank=await snBank(new OfflineAudioContext(1,1,SR));out.data.bank={ok:bank,off:SN.smo,sec:SN.smp&&+SN.smp.duration.toFixed(2)}}
  const names=(window.__names||Object.keys(SFX)).filter(n=>SFX[n]),R={};for(const n of names){const r=SFX[n],q={};if(r.A){SN.old=true;q.old=await render(r,3);SN.old=false}q.now=await render(r,r.A?5:3);R[n]=q}
  out.data.R=R;out.steps.push({name:'measured '+names.length+' sounds',ok:true})}catch(e){out.steps.push({name:'threw',ok:false,info:String(e&&e.stack||e)})}busy=false;finish()})()})();
