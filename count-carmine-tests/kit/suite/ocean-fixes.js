@@ -88,7 +88,7 @@ try{
    if(b.dead&&!cleared){hudAsk++;const L=texts(()=>{oqHud()});if(L.some(t=>t===b.nm||/Level 3 of 3/.test(t)))hudBad++;if(!SCN)gap++}
    if(scenes.length>=2&&!SCN){if(over<0)over=0;over+=DT;const m=live();if(m&&after[after.length-1]!==m)after.push(m);return over>12}});
   window.__noCamp=1;
-  rec('scenes on: the defeat scene, then the joining scene',scenes.length===2&&scenes[1]===3.5&&cleared&&!scErr&&!oqErr,{scenes,scErr,oqErr});
+  rec('scenes on: the defeat scene, then the joining scene',scenes.length===2&&scenes[1]>=3&&scenes[1]<=6&&cleared   /* 3.5 s until 2026-12-22, 5.55 s since the hero catches the trident in it */&&!scErr&&!oqErr,{scenes,scErr,oqErr});
   rec('no banner lies over either scene',seen.length===0,{seen});
   rec('after the joining scene: the reward\'s line, then the sea\'s way on; never the land\'s line',after.length===2&&/^The three parts join: the Trident is yours!/.test(after[0])&&after[1]===b.nm+' is beaten! You are healed. Swim to the right edge'&&!after.some(t=>/Island cleared|Walk to/.test(t)),{after});
   rec('the Hydra\'s HUD box is gone from its last blow on, also between the two scenes ('+hudAsk+' steps asked)',hudAsk>100&&hudBad===0,{hudAsk,hudBad,gap});

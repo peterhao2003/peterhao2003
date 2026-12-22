@@ -34,7 +34,7 @@ try{
  rec('A key pressed during the fight does not skip the victory screen: it is still up 64 ms after the Count falls (not straight into Endless mode)',win.after==='win',win);
  /* control: after a fall with no key touched, E pressed on the victory screen itself still starts Endless mode */
  castle();for(let i=0;i<4;i++)tick();B.s='idle';B.t=1;B.guard=0;B.hp=1;P.x=B.x-60;P.y=G;P.on=true;P.hp=P.mh;hurtFoe(B,60,'H');
- let n0=0;while(mode==='play'&&n0++<400)tick();for(let i=0;i<4;i++)tick();
+ let n0=0;while(mode==='play'&&n0++<400)tick();for(let i=0;i<60;i++)tick();   /* 60 pictures: since 2026-12-22 E does nothing in the screen's first 0.8 s (a player still hammering E never saw it) */
  const ctlE={shown:mode};press('e');tick();rel('e');ctlE.mode=mode;ctlE.wv=wv;ctlE.endless=wv===NS+2;
  rec('E pressed on the victory screen still starts Endless mode',ctlE.shown==='win'&&ctlE.mode==='play'&&ctlE.endless,{win,ctlE});
  /* --- defeat: Enter is pressed a moment before the fatal blow lands (a lightning strike, as hazStep makes them) --- */

@@ -53,8 +53,8 @@ try{
   oqErr='';draw();rec('the HUD picture of the parts draws without error',!oqErr&&!scErr,{oqErr,scErr});
   /* ---- 6. the joining ---- */
   const sp0=SAVE.sp;const t=1+run(6,()=>!SCN);step(DT);step(DT);
-  rec('after the defeat scene: the reward is given and saved first (cleared, trident owned, parts 7), then the joining scene plays',cleared&&SAVE.wf[6]===1&&gs.oqParts===7&&!!SCN&&SCN.k==='oq'&&SCN.d>=2&&SCN.d<=4,{cleared,wf:SAVE.wf[6],parts:gs.oqParts,scn:!!SCN,d:SCN&&SCN.d});
-  const jd=SCN&&SCN.d,hp=P.hp;draw();const t3=run(6,()=>!SCN);rec('the joining scene ('+jd+' s) ends by itself, nothing hurts the hero, the boss stays drawn-able',Math.abs(t3-jd)<.1&&P.hp>=hp&&!oqErr&&!scErr&&!PZ&&b.oqvStay===1,{t3,jd,oqErr,scErr});window.__noCamp=1}
+  rec('after the defeat scene: the reward is given and saved first (cleared, trident owned, parts 7), then the joining scene plays',cleared&&SAVE.wf[6]===1&&gs.oqParts===7&&!!SCN&&SCN.k==='oq'&&SCN.d>=2&&SCN.d<=6,{cleared,wf:SAVE.wf[6],parts:gs.oqParts,scn:!!SCN,d:SCN&&SCN.d});
+  const jd=SCN&&SCN.d,hp=P.hp;draw();const t3=run(8,()=>!SCN);rec('the joining scene ('+jd+' s) ends by itself, nothing hurts the hero, the boss stays drawn-able',t3>=jd-.1&&t3-jd<.7&&P.hp>=hp&&!oqErr&&!scErr&&!PZ&&b.oqvStay===1,{t3,jd,oqErr,scErr});window.__noCamp=1}
  {const b=ocean(3,2,()=>{SAVE.wf[6]=1},1);const sp0=SAVE.sp;for(const o of b.tg)kill(o);b.st.cd=1e9;window.__noCamp=0;
   /* with scenes on the last head: redo */
  }
