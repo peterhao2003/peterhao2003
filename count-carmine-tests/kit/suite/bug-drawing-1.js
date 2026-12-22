@@ -41,7 +41,7 @@ try{
  press('1');step(DT);rel('1');run(.1,hold);throwQ(2);press('2');step(DT);rel('2');run(.1,hold);
  P.hurt=0;P.wsw=0;halos=0;drawP();const haloGone=halos;window.halo=h0;
  out.data.halo={haloHome,haloGone,stuck:o.stuck,dg:P.dg,w:P.w};
- rec('control: enhanced daggers at home in their sheaths glow at the hilt',haloHome===1,{haloHome});
- rec('enhanced daggers both stuck in the foe: no hilt glow on the empty sheaths',o.stuck===2&&P.dg===0&&P.w===0&&haloGone===0,out.data.halo);
+ rec('control: enhanced daggers at home in their sheaths glow at the hilt',haloHome-haloGone===1,{haloHome,haloGone});
+ rec('enhanced daggers both stuck in the foe: no hilt glow on the empty sheaths',o.stuck===2&&P.dg===0&&P.w===0&&haloGone===2   /* 2: the hero's own glowing stone and eye (hx, 2026-12-22) */,out.data.halo);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();
