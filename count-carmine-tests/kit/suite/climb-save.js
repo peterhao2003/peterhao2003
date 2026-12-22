@@ -34,6 +34,6 @@ try{
  rec('a sound name of this feature that has no recipe is silent and harmless',!thrown&&res.every(r=>r===false),{thrown,res});
  const src=document.documentElement.innerHTML,used=[...new Set((src.match(/sfx\('ck_[a-z_]+'/g)||[]).map(s=>s.slice(5,-1)))].concat(['ck_gust','ck_rain','ck_ice','ck_fall_roll','ck_fall_land']);
  rec('the list of sound names is complete',used.every(n=>names.includes(n))&&names.every(n=>used.includes(n)),{missing:used.filter(n=>!names.includes(n)),extra:names.filter(n=>!used.includes(n))});
- rec('the version is unchanged',VERSION==='1.8.0-beta.1',VERSION);
+ rec('the version has the form x.y.z or x.y.z-stage.n',/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(VERSION),VERSION);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

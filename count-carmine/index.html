@@ -1205,7 +1205,7 @@ sgLoad();sgApply();
 /* ---------- mouse aim (sg, part 2): a second way to control the hero, chosen in the Settings tab ----------
    Stored as the preference 'ctl' ('keys' = as before, 'mouse'). With 'mouse', and only where a mouse exists:
    the hero faces the side of the pointer (SGDZ px of dead zone around him), walking stays on the keys; what he shoots or throws
-   flies to the pointer; there is no lock-on; the left button is the light attack and the right button the heavy attack.
+   flies to the pointer; there is no lock-on but the rapier's (rp); the left button is the light attack and the right button the heavy attack.
    Every hook in the game's own code calls one function below, and each of them changes nothing while the mode is off.
    SG.px, SG.py: the pointer on the screen in game units; SG.pin: it is over the game; SG.f: the side it was last on */
 const SGDZ=14;
@@ -1219,13 +1219,39 @@ const sgAimAt=()=>({x:SG.px+cam,y:SG.py+camY});
 function sgMode(){const on=sgGet('ctl','keys')==='mouse'&&sgFine();if(on===SG.aim)return;SG.aim=on;SG.ov=on?{e:'mouse0',r:'mouse2'}:{};SG.f=0;sgDrop();
  if(!on&&SG.cur){SG.cur=false;cv.style.cursor=''}sgApply()}
 SGCTL.push({label:'Control',kind:'choice',opts:[['keys','Keys (as today)'],['mouse','Mouse aim']],get:()=>SG.aim?'mouse':'keys',set:v=>{sgSet('ctl',v==='mouse'?'mouse':'keys');sgMode()},show:sgFine,
- note:'Mouse aim: the hero faces and aims at the pointer, left click is the light attack, right click the heavy attack, and there is no lock-on. Walking stays on the keys.'});
+ note:'Mouse aim: the hero faces and aims at the pointer, left click is the light attack, right click the heavy attack, and there is no lock-on (only the rapier\'s light attacks go to the nearest foe by themselves). Walking stays on the keys.'});
 /* the pointer: mouse only (a finger also sends mouse events, a moment after its touch) */
 function sgMove(e){if(sgNow()-SG.tt<1000)return;const r=cv.getBoundingClientRect();if(!(r.width>0&&r.height>0))return;SG.px=(e.clientX-r.left)*800/r.width;SG.py=(e.clientY-r.top)*450/r.height;SG.pin=true}
 cv.addEventListener('mousemove',sgMove);cv.addEventListener('mouseenter',sgMove);cv.addEventListener('mousedown',sgMove,true);
 cv.addEventListener('mouseleave',()=>{SG.pin=false});addEventListener('blur',()=>{SG.pin=false});
 /* upP, right after the walk keys set the facing: the pointer's side wins. free = the hero is not dashing, stunned or inside a skill.
    Inside the dead zone the last side holds, so a walk key does not turn him there */
+/* ---------- rp: the rapier's light attacks lock on ----------
+   The owner, 2026-12-22: "Lock on to an enemy: light attacks go to the nearest enemy, even if the pointer is a bit off. Lock the direction: once a light
+   attack starts, moving the mouse no longer turns it. do that for the rapier light atks".
+   rpAim, as one begins (swingStart): the nearest foe within RPL.d (and RPL.h up or down) becomes its target, P.rl, and the hero turns to it. The player
+   still picks between two sides: when the pointer (without mouse aim, a walk key held down) is clearly on one side, more than RPL.off from the hero, and
+   foes stand there too, it is the nearest of those. A warded foe is taken only when there is no other. With nobody near, the attack goes the way it did.
+   rpHold, asked by upP before the walk keys and the pointer turn the hero: nothing turns them while the attack runs; with mouse aim not for RPL.t s after it
+   either, so a chain does not turn back and forth while the pointer rests on the other side.
+   The thrust leans up or down to its target (rpAng, at most RPL.a) and strikes it where it leans (rpHit: the foe's middle within the blade's reach of the
+   shoulder); every other foe is hit as before. rpDraw marks the target with four small crimson corners while the chain goes on. P.rlA is the attack (P.aid)
+   the target belongs to, P.rlz the lean. The heavy attack, the shield bash and every other weapon are as they were */
+const RPL={d:170,h:100,off:70,t:.22,a:1.15};
+const rpZ=o=>clamp(1.12*Math.atan2(cy(o)-(P.y-27),Math.max(18,Math.abs(o.x-P.x)-16)),-RPL.a,RPL.a);   /* from the hand; the body leans into the thrust and takes a little of it back: 1.12 */
+function rpAim(){P.rl=null;P.rlA=P.aid;P.rlz=0;const far=o=>Math.hypot(o.x-P.x,cy(o)-(P.y-28));
+ let l=foes().filter(o=>!(o.t==='wraith'&&o.phz)&&Math.abs(o.x-P.x)<RPL.d+14*Math.max(0,(o.sc||1)-1)+(o===B?20:0)&&Math.abs(cy(o)-(P.y-28))<RPL.h);const w=l.filter(o=>!warded(o));if(w.length)l=w;
+ if(!l.length)return;l.sort((a,b)=>far(a)-far(b));
+ const px=sgAim()?(SG.pin?SG.px+cam-P.x:0):((K.d?1:0)-(K.a?1:0))*RPL.d,sd=Math.abs(px)>RPL.off?sgn(px):0,t=sd&&l.find(o=>(o.x-P.x)*sd>0)||l[0];
+ P.rl=t;if(Math.abs(t.x-P.x)>4)P.f=t.x>P.x?1:-1;P.rlz=rpZ(t)}
+function rpHold(){if(P.w!==5)return false;if(P.act==='L'&&P.rlA===P.aid){if(P.rl&&!P.did&&foes().includes(P.rl))P.rlz=rpZ(P.rl);return true}
+ return!P.act&&!P.sk0&&P.dash<=0&&!!P.rl&&P.lat<RPL.t&&sgAim()&&foes().includes(P.rl)}
+const rpHit=(o,k,r)=>{if(o!==P.rl||k!=='L'||P.w!==5||P.sb||P.rlA!==P.aid)return false;const dx=(o.x-P.x)*P.f,dy=cy(o)-(P.y-30);return dx>-15&&Math.abs(dy)<RPL.h&&Math.hypot(dx,dy)<r+20+((o.sc||1)>1?12*(o.sc-1):0)};
+const rpAng=sp=>{if(P.w!==5||P.act!=='L'||P.sb||P.rlA!==P.aid||!P.rl||sp.t!=='thr')return sp.ang;return lerp(sp.ang,P.rlz+sp.ang*.3,clamp(Math.abs(P.rlz)/.3,0,1))};
+function rpDraw(){const o=P.rl;if(P.w!==5||!o||cut||SCN||!(P.act==='L'&&P.rlA===P.aid||!P.act&&P.lat<.5)||!foes().includes(o))return;
+ const s=(o===B?44:22*(o.sc||1))+2*Math.sin(T*8),y=cy(o),al=g.globalAlpha;g.lineCap='round';
+ for(const [c,w] of [['rgba(28,4,12,.7)',3.8],['#ff5d7a',1.9]]){g.globalAlpha=al*(P.act?1:clamp((.5-P.lat)/.25,0,1));g.strokeStyle=c;g.lineWidth=w;g.beginPath();
+  for(const a of [-1,1])for(const b of [-1,1]){g.moveTo(o.x+a*s,y+b*(s-7));g.lineTo(o.x+a*s,y+b*s);g.lineTo(o.x+a*(s-7),y+b*s)}g.stroke()}g.globalAlpha=al}
 /* the Velvet Waltz's step swing (P.wzA = the swing's P.aid) keeps facing the foe it stepped behind: until that swing ends neither a walk key
    nor the pointer turns the hero, or the thrust would go into the air behind him. With mouse aim the hold also ends when the pointer, after
    being on the far side (P.wzB), comes over to the foe's side: the player has moved it there. Only a real move does that: the camera scrolls
@@ -1320,7 +1346,7 @@ const WP=[
  {n:'Axe',lc:'#ffa040',hc:'#ff4a4a',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Quake Slam',cd:8,info:'Devastating. Heavy hits floor foes and crack the ground. Skill: Quake Slam shatters platforms and sends shockwaves both ways. Hold G: Earthshaker, three slams in a row, the last one bigger.'},
  {n:'Bow',lc:'#9dff7a',hc:'#ff4a4a',L:{d:7,t:.3,h:.1,r:0,s:5,sp:820},H:{d:24,t:1.1,h:.8,r:0,s:18,sp:1100},ab:'Arrow Rain',cd:7,info:'Tap E to loose up to 3 arrows that fan out, or hold it for up to 0.8 s to draw: a full draw hits 78% harder and its arrows fly close together; R fires up to 2 slow piercing arrows that break a guard. The quiver holds 5 arrows and fills up again every 2 s (7 arrows and 1.6 s with the Deep Quiver).'},
  {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:'Very fast. Q throws a dagger that sticks in a foe and makes it bleed. Press E next to the foe to pull it out, or pick it up when the foe dies. With both daggers thrown you fight with your fists, and with your shield if you carry one. Skill: Shadow Step, which needs a dagger in hand. Hold G: Shadow Dance, blink between up to six foes.'},
- {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
+ {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:"The Count's own blade, dropped only when you beat him on Hard or God: very fast thrusts with a long reach that go to the nearest foe by themselves, and a lunging heavy attack. Skill: Crimson Crescents, two blades of blood that fly out and come back. Hold G: Crescent Storm, three more volleys. As a vampire you also fight with his powers: Q throws homing blood orbs, your dash is a blink that cuts through foes, R in the air is his jump smash, every third thrust is a Velvet Waltz step behind your target, your blows fill your blood bar 60% faster, and holding G turns you into a bat swarm that ends in a vortex burst."},
  {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:"Three barbed tines: a little more damage than the spear and a little less reach. Light attacks: a twisting thrust, a twirl that sweeps both sides, a rising fork. Heavy: a two-handed plunge that pins the foe, and an undertow sweep that hurls foes back. With a shield equipped, a shield bash joins the combo and a braced shield thrust joins the heavy attacks. Q throws the trident through every foe on its line, raised guards too (not a boss's): it turns at the end of its reach and flies back to your hand, striking again on the way. It is ready again 4 s after a throw, and until it is back E, R and G wait for it. R in the air: Air Smash, and a tide rolls along the ground the way you face, sweeping foes back. Skill: Tidal Aegis, a bubble for 2 seconds that blocks every attack, the red ones too, and hurts and pushes back foes that touch it. Hold G: Tidal Burst, the bubble swells for up to 1.2 seconds, then bursts in one great wave. In water or heavy weather (rain, wind or lightning) every trident hit deals 25% more. In water G and the Air Smash change. G wraps every enemy in the water in a bubble for 3.2 seconds: it holds them and slowly hurts them, and your hits on them deal 45% more until it pops. Hold G: the bubbles first, then a water tornado that blocks every attack, throws them up out of the water and brings them all to you. The Air Smash sends a small tsunami, a wave 70% larger that deals 30% more damage."},
  {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:"The secret thunder axe, held in both hands. Its blows crackle with blue lightning. Skill: Thunderbolt, a bolt of lightning from the axe that strikes the first foe in its path, stuns it (not a boss) and bursts around it. Hold G: Thunderfall, five more bolts, then you leap and smash down in a giant blast of lightning that cracks the ground, and bolts strike along the cracks. R in the air: Air Smash, and the axe, pointed down, first blasts a thunderbolt into the ground below. Q throws the axe in a crackle of lightning: it sticks in the first foe it hits and stuns it for 2 seconds (not a boss), and stays there until the foe dies (then it drops to the floor) or you press Q again. Called back, the axe yanks the foe it is stuck in toward you and hurts it (a boss or a mini boss is hurt but stays where it is); with no foe on it, it flies back and hurts every foe on its way. Until it is back you fight with your fists. Its heavy attack, the Air Smash and its skills light the whole axe up with yellow and blue lightning. In water everything but its light attack shocks the foes near the blow: Thunderbolt splits into three, the Air Smash and its skills burst wider and hurt every foe in that water a little, and the thrown axe shocks the foes it passes and keeps shocking the one it sticks in, which stays stunned for 4 seconds. In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds. It never takes a shield: blocking brings the axe across your body in both hands and raises half a bubble of lightning in front of you, and it stops blows and shots from the front only."}];
 /* held skills (keep G down): recharge time in seconds, and names */
@@ -1654,7 +1680,9 @@ function gainSP(n,raw){P.spf=(P.spf||0)+(raw?n:n*SPK*(1+(P.spb||0)));const w=Mat
 let sw7SpT=-9;   /* ST.time of the last sp_gain sound: at most 4 a second however many points come at once (and again at once after a new run resets the clock) */
 function kill(o){
  if(o.dead)return;
- if(o.oq)return oqKill(o);if(o.mini&&scFin(o))return;   /* a mini boss's last blow plays the hero's finishing move first; kill() runs again at its end (scenes) */
+ if(o.oq)return oqKill(o);
+ if(o.roll){o.roll=0;o.run=null;o.s='idle';debris(o.x,o.y-20,'#777777',10)}   /* the golem killed as a rolling ball unrolls first: his finisher, his remains and his ghost were pictures of the ball (the owner, 2026-12-22: "if the golem is killed in ball form it doens't show his body well fix it by making him revert when killed") */
+ if(o.mini&&scFin(o))return;   /* a mini boss's last blow plays the hero's finishing move first; kill() runs again at its end (scenes) */
  if(o.t==='zombie'&&!o.rev){o.rev=1;sw3s('zombie_die',o,.6,1.15);o.hp=o.mh*.5;o.s='down';o.tm=2.5;o.bl=0;o.bn=0;spark(o.x,o.y-10,'#7a9a5a',14);return}
  o.dead=1;sw3Die(o);lootFrom(o);ghosts.push(Object.assign({},o,{dl:.45,stuck:0}));spark(o.x,cy(o),'#ffd24a',14);ST.kills++;SS.kills++;
  if(o.t==='tgob'){gainSP(12,true);chests.push({x:clamp(o.x,80,WW-150),y:o.y-30,vy:-320,open:0,item:gs.nol?'':pickItem()});say('Treasure goblin caught! It drops a chest',3)}
@@ -1888,7 +1916,8 @@ function srDiveLand(){const C=AUC[7];sfx('sr_dive_land',{x:P.x});spark(P.x,P.y-6
    The owner: Q throws the axe in a lightning aura and it does not come back by itself: a hit stuns the foe 2 s and the axe stays stuck in
    it until the foe dies (then it drops to the floor and can be called back) or Q is pressed again (the recall). The recall (2026-12-21, the
    owner: "the enemy that the axe is stuck with gets pulled towards you", "if there is no enemy returning the axe will do damage on the way
-   back"): out of a foe it is yanked, hurting and dragging it (srYank); from anywhere else it flies home hurting every foe on its way, once each.
+   back"): out of a foe it is yanked, hurting and dragging it (srYank); on its way home it hurts every other foe it passes, once each (srPass), whether it
+   comes out of a foe or from anywhere else.
    Without the axe the hero fights with the daggers' fists (mvW, fists). Q winds up (P.srW), then srLoose throws it; Q again calls it back.
    P.srX is the axe out of the hand (null: in hand). s: 'fly' thrown, 'fall' dropping, 'floor' lying (the blade planted), 'stuck' in a foe
    (o; dx,dy from its middle on the side it faces), 'pull' called back out of a foe that is dragged along (srYank), 'back' on its way home
@@ -1915,7 +1944,7 @@ function srScene(){srHome();if(P.w===7&&P.fst){P.fst=false;P.act='';if(P.sk0==='
 function srSync(){if(P.srGs!==gs){P.srGs=gs;srHome()}}   /* a new island: back in hand. First of all, before a Q press too (as trSync), or the first tick's throw would be lost */
 function srHd(x,h){if((x.h|0)===h)return;const k=h?SRT.hl:-SRT.hl;x.x+=Math.cos(x.a)*k;x.y+=Math.sin(x.a)*k;x.h=h}
 function srQkey(){srSync();const x=P.srX;
- if(x){   /* the recall: out of a foe it yanks it (srYank); from anywhere else it flies home and hurts every foe on its way, once each (x.rh) */
+ if(x){   /* the recall: out of a foe it yanks it first (srYank); then, as from anywhere else, it flies home and hurts every foe on its way, once each (x.rh) */
   if(x.s==='stuck'&&foes().includes(x.o))return srYank(x,x.o);
   srHd(x,0);x.s='back';x.t=0;x.o=null;x.hit=[];x.zh=[];x.rh=1;sfx('sr_call',{x:x.x});spark(x.x,x.y,AUC[7][2],8);return}
  P.srW=SRT.w;P.srQ=SRT.q;sfx('sr_throw')}
@@ -1938,9 +1967,11 @@ function srStick(x,q){x.hit.push(q);let ok=false;SRQ=1;try{ok=hurtFoe(q,SRT.d,'Q
  ring(x.x,x.y,44,C[1]);sfx('sr_stick',{x:x.x});hst=Math.max(hst,.06)}
 /* Q with the axe stuck in a foe (the owner, 2026-12-21: "the enemy that the axe is stuck with gets pulled towards you", "enemy being pulled
    towards you also does damage"): the yank hurts it (SRT.d as 'Q', under SRQ: blue, and a storm's charge counts), then drags it by the axe
-   until it stands SRT.pd px in front of the hero, staggered meanwhile, a leash of lightning to the hand; then the axe tears loose and comes home,
-   hurting nobody on that short way. A foe a stun does not work on (the Count, a heavy mini boss, a totem, the sea's: srDrag below) is not dragged: it is hurt and the
-   axe comes straight home. */
+   until it stands SRT.pd px in front of the hero, staggered meanwhile, a leash of lightning to the hand; then the axe tears loose and comes home.
+   A foe a stun does not work on (the Count, a heavy mini boss, a totem, the sea's: srDrag below) is not dragged: it is hurt and the axe comes straight
+   home. On the whole way, dragging or alone, the axe hurts every other foe it passes, once each, as it does when it comes from the floor (srPass; the
+   owner, 2026-12-22: "there is also a bug where if you return the storm's rage when it is already stuck in a enemy it will not do damage on the way
+   back"). The foe it was stuck in has had its blow with the yank */
 const srPull=o=>!(o===B||o.mini||o.oq||o.t==='totem');
 /* who the return pull drags (the owner, 2026-12-22: "make it so that stomr's rage axe return pull works on mages and enmies with little muscle. it will
    not work on dracula  some aides are level 9 level 16 level 19 boses will be effected"): every foe srPull names, as before, and now the three slight
@@ -1950,8 +1981,11 @@ const srPull=o=>!(o===B||o.mini||o.oq||o.t==='totem');
    already had runs its own time: x.mt), so it cannot walk, blink or rush off the leash; its move in hand is dropped. Not when the yank did not land,
    began its phase change (roar) or found it within SRT.pd already (nothing to drag: no stagger either): then the axe comes straight home */
 const SRPM={archmage:1,necro:1,duelist:1},srDrag=o=>srPull(o)||(o!==B&&!!o.mini&&SRPM[o.t]===1);
-function srTear(x){x.zh=[x.o];x.o=null;srHd(x,0);x.s='back';x.t=0;x.rh=0;spark(x.x,x.y,AUC[7][2],8)}
-function srYank(x,o){let ok=false;SRQ=1;try{ok=hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
+function srTear(x){x.zh=[x.o];x.o=null;srHd(x,0);x.s='back';x.t=0;x.rh=1;spark(x.x,x.y,AUC[7][2],8)}
+function srPass(x){for(const o of foes())if(!x.hit.includes(o)&&srNear(o,x.x,x.y)){x.hit.push(o);SRQ=1;try{hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
+   if(P.srX!==x)return false;spark(x.x,x.y,AUC[7][2],8)}   /* the blow may have begun a scene (a finisher): the axe is home already */
+ return true}
+function srYank(x,o){let ok=false;x.hit=[o];SRQ=1;try{ok=hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
  if(P.srX!==x)return;   /* the blow began a scene (a finisher): the axe is home already */
  const C=AUC[7];spark(x.x,x.y,C[2],12);ring(x.x,x.y,40,C[1]);sfx('sr_yank',{x:x.x});
  if(!foes().includes(o)||!srDrag(o)||(o.mini&&(!ok||o.s==='roar'||o.guard>0||Math.abs(o.x-P.x)<=SRT.pd))){srTear(x);return}
@@ -1999,11 +2033,10 @@ function srXStep(dt){
   if(!o||!foes().includes(o)||(o.mini&&o.s!=='stagger')){if(x.t>=.12)sfx('sr_tear',{x:x.x});srTear(x);return}   /* it fell on the way (a pit, another blow), or a mini boss's phase changed */
   const q=o.x-P.x,m=Math.min(SRT.pv*dt,Math.abs(q)-SRT.pd);
   if(m<=0||x.t>=SRT.pt){if(o.mini)o.tm=Math.min(o.tm,Math.max(SRT.ms,(x.mt||0)-x.t));if(x.t>=.12)sfx('sr_tear',{x:x.x});srTear(x);return}
-  o.x=clamp(o.x-Math.sign(q)*m,20,WW-20);if(o.ax!==undefined)o.ax=o.x;x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x);
+  o.x=clamp(o.x-Math.sign(q)*m,20,WW-20);if(o.ax!==undefined)o.ax=o.x;x.x=o.x+(o.f||1)*x.dx;x.y=cy(o)+x.dy;x.a=srStA(x);if(!srPass(x))return;
   if((x.lz-=dt)<=0){x.lz=.06;srBolt(P.x+P.f*10,P.y-34,x.x,x.y,{l:.16,w:.8});spark(x.x,x.y,AUC[7][1],2)}}
  else{const tx=P.x+P.f*10,ty=P.y-34,dx=tx-x.x,dy=ty-x.y,d=Math.hypot(dx,dy),v=SRT.bv*dt;
-  if(x.rh)for(const o of foes())if(!x.hit.includes(o)&&srNear(o,x.x,x.y)){x.hit.push(o);SRQ=1;try{hurtFoe(o,SRT.d,'Q')}finally{SRQ=0}
-   if(P.srX!==x)return;spark(x.x,x.y,AUC[7][2],8)}   /* the blow may have begun a scene */
+  if(x.rh&&!srPass(x))return;
   if(d<=SRT.c+v||x.t>1.5){srCatch();return}
   x.x+=dx/d*v;x.y+=dy/d*v;x.a+=dt*SRT.sp*(dx<0?-1:1);
   if(fx.length<640)fx.push({x:x.x,y:x.y,vx:(rnd()-.5)*50,vy:(rnd()-.5)*50,l:.2+rnd()*.12,c:AUC[7][1],s:2+rnd()*1.5,rd:1,gl:1,nog:1})}}
@@ -5072,12 +5105,12 @@ function sw2Sk(){const s=P.sk0;if(s==='srbolt')sfx('sr_gather');else if(s==='lun
 /* G kept down: the Bat Swarm takes over, or the Lunge becomes the Piercing Charge; the other held skills sound at every spin, volley, slam or blink */
 function sw2Held(sw){if(sw)sfx('skill_bat_swarm');else if(P.sk0==='lunge')sfx('skill_lunge',{p:.8})}
 /* light attacks chain through three moves if you keep attacking; heavy attacks alternate */
-function swingStart(k){tutDid(k);P.act=k;P.e=0;P.did=0;P.aid++;P.fst=fists();P.air=!P.on;const sh=!!shK(),n=k==='L'?(sh?4:3):(sh?3:2);
+function swingStart(k){tutDid(k);P.act=k;P.e=0;P.did=0;P.aid++;P.fst=fists();P.air=!P.on;if(k==='L'&&P.w===5)rpAim();const sh=!!shK(),n=k==='L'?(sh?4:3):(sh?3:2);
  if(k==='L'){P.cmb=P.lat<.55?(P.cmb+1)%n:0;P.sv=P.cmb}else{P.hv=(P.hv+1)%n;P.sv=P.hv}
  P.shc=sh;P.sb=sh&&P.sv===2;sw2Swing(k);
  /* Velvet Waltz: a vampire with the rapier steps behind the nearest foe for the third thrust */
- if(k==='L'&&P.w===5&&P.vamp&&P.sv===2){const t=foes().filter(o=>(o.x-P.x)*P.f>-20&&Math.abs(o.x-P.x)<230&&Math.abs(cy(o)-(P.y-26))<60&&!(o.t==='wraith'&&o.phz)).sort((p,q)=>Math.abs(p.x-P.x)-Math.abs(q.x-P.x))[0];
-  if(t){const sd=P.x<t.x?1:-1;sfx('hero_dash_bat',{v:.8,p:1.15});spark(P.x,P.y-30,'#7a2a7a',10);streak(P.x,P.y-30,clamp(t.x+sd*52,30,WW-30),P.y-30,'#ff2d55',7,.24);P.x=clamp(t.x+sd*52,30,WW-30);P.f=-sd;P.wzA=P.aid;P.wzB=0;wzHold();P.hurt=Math.max(P.hurt,.15);spark(P.x,P.y-30,'#ff2d55',10)}}}
+ if(k==='L'&&P.w===5&&P.vamp&&P.sv===2){const t=foes().filter(o=>(o.x-P.x)*P.f>-20&&Math.abs(o.x-P.x)<230&&Math.abs(cy(o)-(P.y-26))<60&&!(o.t==='wraith'&&o.phz)).sort((p,q)=>(q===P.rl)-(p===P.rl)||Math.abs(p.x-P.x)-Math.abs(q.x-P.x))[0];
+  if(t){const sd=P.x<t.x?1:-1;P.rl=t;sfx('hero_dash_bat',{v:.8,p:1.15});spark(P.x,P.y-30,'#7a2a7a',10);streak(P.x,P.y-30,clamp(t.x+sd*52,30,WW-30),P.y-30,'#ff2d55',7,.24);P.x=clamp(t.x+sd*52,30,WW-30);P.f=-sd;P.wzA=P.aid;P.wzB=0;wzHold();P.hurt=Math.max(P.hurt,.15);spark(P.x,P.y-30,'#ff2d55',10)}}}
 /* with Carmine's rapier a vampire's dash is his blink: you vanish and reappear further on, cutting whatever stood between */
 function blink(){
  const x0=P.x,x1=clamp(P.x+P.dd*(190+12*P.sk.swi),30,WW-30);P.dash=0;P.hurt=Math.max(P.hurt,.3);P.tgh=.5;
@@ -5296,7 +5329,7 @@ function dzDraw(){
   for(const q of dzfx)dzFx(q)}
  if(P.dzk==='sp'&&P.dzs&&P.sk0==='plunge'&&P.e<DZSPT+.1&&!cut&&!SCN){const x=P.x+P.f*12,y=P.y;g.save();g.beginPath();g.rect(x-40,y-150,80,150);g.clip();
   weapon2(x,y-62,PI/2+Math.sin(P.e*50)*.06*Math.max(0,1-P.e/.2),1,0,2,(P.en&&P.en[1])|0);g.restore()}
- const s=P.shOut;if(s&&s.dz&&!s.ret&&s.tg&&foes().includes(s.tg))dzMark(s.tg)}
+ const s=P.shOut;if(s&&s.dz&&!s.ret&&s.tg&&foes().includes(s.tg))dzMark(s.tg);rpDraw()}
 
 /* heavy in the air (R), every ACD seconds. Melee weapons: Air Smash, a dive that bursts the ground where you land, wider and harder with the axe,
    smallest with daggers and bare fists. The bow: Sky Shot, a heavy arrow down at the ground ahead that bursts where it lands.
@@ -5341,7 +5374,7 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
   if(k==='L'){d=ad*.8+L;r=64;kk='A';stn=.5;kb=28}else if(P.w===0){d=a.d*.9+2*L;r=86;stn=1;kb=18}else{d=ad+2*L;stn=.7;kb=22;if(P.w===4)r=64}}
  if(k==='H'&&P.on&&!P.sb){for(let i=0;i<7;i++)fx.push({x:P.x+P.f*(30+rnd()*r*.6),y:P.y-2,vx:P.f*(40+rnd()*160),vy:-40-rnd()*120,l:.3+rnd()*.25,c:'#c9a46b',s:4,rd:1})}
  foes().forEach(o=>{const dd=(o.x-P.x)*P.f,big=(o.sc||1)>1;
-  if(dd>-15&&dd<r+20+(big?12*(o.sc-1):0)&&cy(o)-(P.y-26)<(P.air?90:55)+(big?20:0)&&(P.y-26)-cy(o)<55+(big?20:0)){   /* a swing begun in the air also reaches down below you */
+  if(rpHit(o,k,r)||dd>-15&&dd<r+20+(big?12*(o.sc-1):0)&&cy(o)-(P.y-26)<(P.air?90:55)+(big?20:0)&&(P.y-26)-cy(o)<55+(big?20:0)){   /* a swing begun in the air also reaches down below you */
    if(hurtFoe(o,d,kk)){if(mw===7)srArc(o);if(axeW(mw)&&k==='H'&&!FLY[o.t])stun(o,.8);
     if(stn){stun(o,stn);if(o!==B&&!o.mini&&!o.dead&&o.s!=='down'&&o.t!=='totem')o.x=clamp(o.x+P.f*kb,20,WW-20)}}}});
  if(mw===7&&k==='H'&&wtIn(P))srShock(P.x+P.f*SRW.x,P.y-24,SRW.r,SRW.d);   /* Storm's Rage in water: lightning bursts out of the blow, a little past its reach */
@@ -5578,7 +5611,7 @@ function upP(dt){
   if(!busy&&(!P.act||(P.act==='H'&&bo('dcan')))&&P.dash<=0&&P.dcd<=0&&P.st<dco&&D.c>0)sw1NoSt('c');
  const free=!busy&&P.dash<=0,dir=free?(K.d?1:0)-(K.a?1:0):0,spd=P.spd*(shK()==='lng'?.8:1);
  {const tv=free?dir*(P.blk?95:P.act?130:spd):0;if(CUR.haz==='ice'&&P.on)P.ivx+=(tv-P.ivx)*Math.min(1,dt*2.4);else P.ivx=tv;if(free)P.x+=P.ivx*wtSpd()*dt}
- if(!wzHold()){if(dir)P.f=dir;sgFace(free)}P.mv=dir!==0;
+ if(!wzHold()&&!rpHold()){if(dir)P.f=dir;sgFace(free)}P.mv=dir!==0;
  if(P.dash>0){P.dash-=dt;P.x+=P.dd*P.dsp*dt;
   for(let i=tk60(P,dt);i>0;i--)oqpNoFx()||fx.push({x:P.x-8,y:P.y-56,vx:0,vy:0,l:.15,c:P.vamp?'#5a1040':(P.phantom?'#c58bff':'#9fd6ff'),s:16,hh:46,nog:1,gl:!P.vamp,sf:1});
   if(P.w===1||bo('trail'))foes().forEach(o=>{if(!P.hs.includes(o)&&(o.x-P.x)*P.dd>-10&&(o.x-P.x)*P.dd<50&&Math.abs(cy(o)-(P.y-26))<55){P.hs.push(o);hurtFoe(o,P.w===1?9+5*bm('trail'):9*bm('trail'),'L')}})}
@@ -8178,7 +8211,7 @@ function drawP(){
  /* weapon pose: rest sways with the stride and rises in a jump; attacks and skills override it */
  let aim=w===3?sgPose():0;if(w===3&&P.lock&&foes().includes(P.lock)&&(P.lock.x-P.x)*P.f>0)aim=clamp(Math.atan2(cy(P.lock)-(P.y-35),Math.abs(P.lock.x-P.x)),-1.2,1.2);
  let ang=w===3?aim+(mv?Math.sin(ph)*.05:0):w===7?srRestAng(mv,ph,air,vy):-.3+(mv?Math.sin(ph)*.16:(air?-.5+vy*.45:Math.sin(T*2.2)*.05)),off=0,spin=0,dx=0,dy=0,lean=mv?.1:(air?vy*.06:0),st=0;const ang0=ang;   /* the weapon at rest (psm: anything that turns it is an action) */
- if(sp){off=sp.off;spin=sp.spin;dx=sp.dx;dy=sp.dy;lean+=sp.lean;st=sp.st;ang=w===3?aim+sp.tilt+sp.kick:sp.ang}
+ if(sp){off=sp.off;spin=sp.spin;dx=sp.dx;dy=sp.dy;lean+=sp.lean;st=sp.st;ang=w===3?aim+sp.tilt+sp.kick:rpAng(sp)}
  if(k0==='whirl'){spin=(P.hk?P.e/.42:clamp(P.e/.42,0,1))*TAU*2;ang=0;st=1}
  else if(k0==='lunge'){ang=-.05;off=30;lean+=.22;st=1}
  else if(k0==='slam'){const u=P.e/.35;ang=u<1?lerp(-.3,-3,eOut(u)):lerp(-3,1.3,ease((P.e-.35)/.1));dy=u<1?-16*Math.sin(u*PI*.9):0;lean+=u<1?-.1:.2;st=1}
