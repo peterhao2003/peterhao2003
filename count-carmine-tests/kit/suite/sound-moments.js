@@ -58,13 +58,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* ---- 5. Storm's Rage tears out of a foe it pulled ---- */
  const q=()=>{D.q=.15},S7=()=>P.srX?P.srX.s:null;
- const pull=(fx0,px)=>{reset(false,7,{x:px||300});const e=foe('zombie',fx0);C=[];q();run(.6);const s1=S7();keys();q();tk(1);const s2=S7(),y=cnt('dagger_pull');let n=0,tn=-1;run(1.6,t=>{if(S7()==='pull')n++;if(tn<0&&cnt('sr_tear'))tn=t});return{s1,s2,y,n,tn,a:cnt('sr_tear'),o:last('sr_tear'),home:!P.srX,x:e.x}};
+ const pull=(fx0,px)=>{reset(false,7,{x:px||300});const e=foe('zombie',fx0);C=[];q();run(.6);const s1=S7();keys();q();tk(1);const s2=S7(),y=cnt('sr_yank');let n=0,tn=-1;run(1.6,t=>{if(S7()==='pull')n++;if(tn<0&&cnt('sr_tear'))tn=t});return{s1,s2,y,n,tn,a:cnt('sr_tear'),o:last('sr_tear'),home:!P.srX,x:e.x}};
  own('5',()=>{const r=pull(620),r2=pull(345);out.data.pull=r;out.data.near=r2;
   rec('5. the axe stuck in a foe is called back: the yank sounds as before, the foe is dragged ('+r.n+' ticks), and as the axe tears out sr_tear is asked for once, there, at the axe; not again on its way home',r.s1==='stuck'&&r.s2==='pull'&&r.y===1&&r.n>5&&r.a===1&&r.tn>.2&&r.home&&r.o&&r.o.v===undefined&&typeof r.o.x==='number',r);
-  rec('5b. a foe that already stands at the hero is not dragged: the axe tears out in the tick of the yank, under the yank\'s own two sounds, and asks for none of its own',r2.s1==='stuck'&&r2.s2==='back'&&r2.y===1&&r2.n<=2&&r2.a===0&&r2.home,r2)});
+  rec('5b. a foe that already stands at the hero is not dragged: the axe tears out in the tick of the yank, under the yank\'s own sound, and asks for none of its own',r2.s1==='stuck'&&r2.s2==='back'&&r2.y===1&&r2.n<=2&&r2.a===0&&r2.home,r2)});
  own('5c',()=>{const STG={};for(const k in MINI)STG[MINI[k]]=+k;fresh();setupStage(STG.warlord);cut=null;gs.ev=null;const m=enemies.find(e=>e.mini);enemies=[m];m.x=560;m.y=G;m.vy=0;m.on=true;m.s='idle';m.tm=9;m.a=2;m.inv=0;m.guard=0;m.noG=1;m.gt=0;m.esh=0;m.hp=m.mh=99999;m.ph=1;eshots=[];zones=[];
   keys();P.w=7;stats();P.hp=P.mh=50000;P.x=300;P.y=G;P.on=true;P.vy=0;P.f=1;P.act='';P.sk0='';P.hk=0;P.cds=P.cds.map(()=>0);P.srX=null;P.srW=0;P.srQ=0;P.srF=0;P.srGs=gs;P.hurt=0;P.stun=0;
-  C=[];q();run(.5,()=>{m.s='idle';m.tm=9});const s1=S7();keys();q();tk(1);const s2=S7(),y=cnt('dagger_pull');run(1.5,()=>{m.s='idle';m.tm=9});
+  C=[];q();run(.5,()=>{m.s='idle';m.tm=9});const s1=S7();keys();q();tk(1);const s2=S7(),y=cnt('sr_yank');run(1.5,()=>{m.s='idle';m.tm=9});
   rec('5c. a heavy mini boss is not dragged (the yank itself sends the axe home, with its own sounds): no sr_tear',s1==='stuck'&&s2==='back'&&y===1&&cnt('sr_tear')===0,{s1,s2,y,a:cnt('sr_tear')})});
 
  /* ---- 6. a body begins to crumble ---- */

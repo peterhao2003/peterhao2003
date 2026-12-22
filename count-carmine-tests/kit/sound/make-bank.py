@@ -84,8 +84,13 @@ def main(folder, page):
         def level(paths):
             t = subprocess.run([lev] + paths, capture_output=True, text=True, check=True).stdout.strip().split('\n')
             return {q[0]: (float(q[2]), float(q[3])) for q in (l.split('\t') for l in t)}
+        # a recording that several names use is stored once, as long as the longest of them needs it; a shorter use stops early and fades there
+        longest = {}
+        for name, path, s0, s1, fade in takes:
+            if (path, s0) not in longest or s1 > longest[path, s0][0]:
+                longest[path, s0] = (s1, fade)
         cut = []
-        for i, (name, path, s0, s1, fade) in enumerate(takes):
+        for i, ((path, s0), (s1, fade)) in enumerate(longest.items()):
             a = read(path, tmp)
             o = max(0, onset(a) - 90)
             x = a[o + int(s0 * SR):o + int(min(s1, 9) * SR)]
@@ -103,24 +108,42 @@ def main(folder, page):
                     x[j] = int(x[j] * j / 44)
             p = os.path.join(tmp, 't%d.wav' % i)
             write(p, x)
-            cut.append((name, p, x))
+            cut.append(((path, s0), p, x))
         lv = level([c[1] for c in cut])
+        wav = {k: p for k, p, x in cut}
         plain, group = {}, {}                                    # one loudness for the takes of one name: what most of them reach untouched
-        for name, p, x in cut:
+        for k, p, x in cut:
             pk, a = lv[os.path.basename(p)]
             plain[p] = min(TARGET - a, PEAK - pk)
-            group.setdefault(name, []).append(a + plain[p])
+        for name, path, s0, s1, fade in takes:
+            p = wav[path, s0]
+            group.setdefault(name, []).append(lv[os.path.basename(p)][1] + plain[p])
         goal = {k: min(TARGET, sorted(v)[len(v) // 2]) for k, v in group.items()}
         tot = array.array('h', [0] * int(FIRST * SR))
         for i in range(44):                                      # the marker: a 1 ms wiggle centred on 0.050 s (snMarker finds it)
             tot[int(MARK * SR) - 22 + i] = int(26000 * math.sin(math.pi * i / 44) * (1 if i < 22 else -1))
-        tab = {}
-        for name, p, x in cut:                                   # a take with sharp peaks gets there with its peaks rounded, by 5 dB at most
-            f = 10 ** (min(goal[name] - lv[os.path.basename(p)][1], plain[p] + 5) / 20)
+        def gain(name, p):                                       # in dB; a take with sharp peaks gets there with its peaks rounded, by 5 dB at most
+            return min(goal[name] - lv[os.path.basename(p)][1], plain[p] + 5)
+        first, at = {}, {}
+        for name, path, s0, s1, fade in takes:
+            first.setdefault((path, s0), name)
+        for k, p, x in cut:
+            f = 10 ** (gain(first[k], p) / 20)
             y = [max(-32767, min(32767, int(round(soft(v * f))))) for v in x]
-            tab.setdefault(name, []).append([round(len(tot) / SR * 1000, 1), round(len(y) / SR * 1000)])
+            at[k] = (len(tot), len(y))
             tot.extend(y)
             tot.extend([0] * int(GAP * SR))
+        tab = {}                                                 # name -> [start ms, length ms] and, for a shared recording, [.., fade ms, times this loud]
+        for name, path, s0, s1, fade in takes:
+            st, n = at[path, s0]
+            m = min(n, int((min(s1, 9) - s0) * SR))
+            e = [round(st / SR * 1000, 1), round(m / SR * 1000)]
+            r = round(10 ** ((gain(name, wav[path, s0]) - gain(first[path, s0], wav[path, s0])) / 20), 2)
+            if m < n or r != 1:
+                e += [round(fade * 1000) if m < n else 0]
+                if r != 1:
+                    e += [r]
+            tab.setdefault(name, []).append(e)
         write(os.path.join(tmp, 'bank.wav'), tot)
         m4a = os.path.join(tmp, 'bank.m4a')
         subprocess.run(['afconvert', '-f', 'm4af', '-d', 'aac', '-b', '64000', '-q', '127', '-s', '2', os.path.join(tmp, 'bank.wav'), m4a], check=True)
@@ -130,7 +153,7 @@ def main(folder, page):
             raw[at:at + 8] = bytes(8)
     b = base64.b64encode(raw).decode()
     text = '\n'.join(b[i:i + 120] for i in range(0, len(b), 120)) + '\n'
-    table = '{' + ',\n '.join(k + ':' + str([[int(a) if a == int(a) else a, l] for a, l in v]).replace(' ', '') for k, v in tab.items()) + '}'
+    table = '{' + ',\n '.join(k + ':' + str([[int(q) if q == int(q) else q for q in e] for e in v]).replace(' ', '') for k, v in tab.items()) + '}'
     s = open(page, encoding='utf-8').read()
     i = s.index('const SMPI={') + 11
     j = s.index('};', i) + 1
@@ -139,7 +162,7 @@ def main(folder, page):
     j = s.index('</script>', i)
     s = s[:i] + text + s[j:]
     open(page, 'w', encoding='utf-8').write(s)
-    print(f'{len(tab)} names, {len(cut)} takes, {len(tot) / SR:.1f} s, {len(raw)} bytes of sound; written into {page}')
+    print(f'{len(tab)} names, {len(takes)} takes from {len(cut)} recordings, {len(tot) / SR:.1f} s, {len(raw)} bytes of sound; written into {page}')
 
 
 if __name__ == '__main__':
