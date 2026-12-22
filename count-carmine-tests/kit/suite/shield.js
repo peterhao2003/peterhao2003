@@ -40,6 +40,5 @@ try{
  /* 5) the texts carry the real numbers */
  rec('the shield text says 60% and 3 seconds',/60%/.test(SH.thr.d)&&/3 seconds/.test(SH.thr.d),SH.thr.d);
  rec('the level text gives the return damage and the wait',shInfo('thr',1).includes('9.6 on its way back')&&shInfo('thr',1).includes('3 s between throws')&&shInfo('thr',5).includes('19.2 on its way back'),shInfo('thr',1));
- rec('the version has the form x.y.z or x.y.z-stage.n',/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(VERSION),VERSION);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

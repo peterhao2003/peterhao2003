@@ -15,7 +15,7 @@ go(4);throwQ();{const k=knives[0];rec('daggers: Q throws one at once, 640 fast, 
  let on=0,mx=0;run(.5,t=>{if(hnQarm()){on=t;mx=Math.max(mx,Math.hypot(HNQH[0]-SB[0],HNQH[1]-SB[1]))}});rec('daggers: pose lasts 0.3 s, arm keeps its length',Math.abs(on-.3)<.02&&mx<=16.6,{on,mx});
  const a0=knives[0]?knives[0].a:0;rec('the dagger spins as it flies',knives.length===1&&a0>5,{a0})}
 /* it is drawn by the new picture, and the whole frame draws without error */
-{let called=0;const o=hnDag;draw();rec('a frame with a flying dagger draws',true);knives=[]}
+{let called=0;const o=GXB.dag;GXB.dag=k=>{called++;return o(k)};try{draw()}finally{GXB.dag=o}rec('a frame with a flying dagger draws, with its own picture',called>=1,{called});knives=[]}
 /* second throw, none left */
 go(4);throwQ();run(.31);throwQ();rec('second dagger after 0.3 s',P.dg===0&&knives.length===2);const nk=knives.length;throwQ();rec('no dagger left: nothing thrown',knives.length===nk);
 /* pick-up from the ground */

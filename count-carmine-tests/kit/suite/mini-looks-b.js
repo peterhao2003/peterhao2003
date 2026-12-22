@@ -2,7 +2,8 @@
    menacing designs". A drawing-only change, so this measures pictures: each boss's own picture (eSprite) at a fixed clock, compared with the
    numbers of the build before it (BASE, recorded on that build with this same file: units are the body's own, 1 = 1 px at size 1).
    It must fail on the build before: darker, a shadowed face with lit eyes, more shape at the head and shoulders, a second phase that looks
-   different. Every other human() figure must be pixel for pixel what it was (KEEP: a number made of every pixel of its picture). */
+   different. Every other human() figure must be pixel for pixel what it was (KEEP: a number made of every pixel of its picture, taken without the sky's light of
+   gxLight): the Warlord, the Champion and the merchant's kind; the ordinary foes left human() on 2026-12-22 (new-looks.js). */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -50,17 +51,15 @@ try{
    const b=mkB(t,mm[1]||1);b.s='rec';b.mv=mv;b.tel=mv.tel;b.af=.075;const md=meas(pic(b),t);b.x=b.px=460;const mu=meas(pic(b),t);
    R.mv[id]={w:[mw.x1,mw.top,mw.bot],dn:[md.x1,md.top,md.bot],up:[mu.x1,mu.top,mu.bot]};edge+=mw.edge+md.edge+mu.edge}
   R.edge=edge;NOW[t]=R}
- /* the figures that must stay as they were: the heavy bosses and every kind of human() figure that shares a line with the three
-    (the knight; the shaman's mask and staff; the rogue's hood; the robed, hooded merchant), each standing, winding up and striking */
- const KEEP={};
+ /* the figures that must stay as they were: the heavy bosses, each standing, winding up and striking, and the robed, hooded merchant */
+ const KEEP={},lt0=typeof gxLight==='function'?gxLight:null;if(lt0)gxLight=function(){};   /* the sky's light on a finished picture (gx) comes on top: here the bodies themselves are compared */
  {const one=(nm,o)=>{const a=[];for(const st of ['idle','wind','rec','stagger']){o.s=st;o.af=st==='rec'?.075:0;o.tel=st==='wind'?'r':'';a.push(hash(pic(o,1.3).d))}KEEP[nm]=a.join(' ')};
   for(const t of ['warlord','champion'])for(const ph of [1,2]){const o=mkB(t,ph);o.guard=t==='champion'&&ph<2?1:0;one(t+ph,o)}
-  for(const t of ['knight','shaman','rogue','archer','soldier']){const o=mk(t,420,G);o.px=o.x;o.a=0;o.f=1;o.tm=99;o.hf=0;o.guard=t==='knight'?1:0;one(t,o)}
   /* the merchant and the ferryman: human() called by hand with a robe and a hood */
   {const c=document.createElement('canvas');c.width=EW;c.height=EH;const x=c.getContext('2d'),o0=g;x.setTransform(1,0,0,1,EX,EY);g=x;T=1.3;
    try{human({hf:0,x:420,px:420,a:1,s:'idle',af:0,guard:0},{b:['#3a2a5a','#7a5ab0'],sk:'#e8c8a8',gear:'hood',wp:'none',eye:'#ffffff',robe:1})}finally{g=o0}
    KEEP.robed=hash(x.getImageData(0,0,EW,EH).data)}}
- NOW.keep=KEEP;out.data.now=NOW;
+ if(lt0)gxLight=lt0;NOW.keep=KEEP;out.data.now=NOW;
  const NM={archmage:'the Archmage',necro:'the Necromancer',duelist:'the Duelist'};
  for(const t of TPS){const N=NOW[t],B=BASE&&BASE[t],nm=NM[t];if(!B){rec(nm+': the numbers of the build before are in this file',false,'BASE missing');continue}
   rec(nm+' is darker: the share of dark pixels of the body grew by at least 0.04',N.idle.dark>=B.idle.dark+.04,{now:N.idle.dark,base:B.idle.dark});
@@ -79,8 +78,7 @@ try{
  /* everybody else is pixel for pixel what they were on the build before */
  if(BASE&&BASE.keep){const K=BASE.keep,df=a=>a.filter(k=>KEEP[k]!==K[k]);
   let d=df(['warlord1','warlord2','champion1','champion2']);rec('the Warlord and the Champion are pixel for pixel as before (standing, winding up, striking, staggered; both phases)',!d.length,{differ:d});
-  d=df(['knight']);rec('the knight is pixel for pixel as before (he shares the helm, the sword and the shield\'s line with the Champion)',!d.length,{now:KEEP.knight,base:K.knight});
-  d=df(['shaman','rogue','archer','soldier','robed']);rec('the shaman (mask, staff), the rogue and the archer (hood), the soldier and a robed, hooded figure like the merchant are pixel for pixel as before',!d.length,{differ:d})}
+  d=df(['robed']);rec('a robed, hooded figure like the merchant is pixel for pixel as before (the ordinary foes have bodies of their own since the gx looks: new-looks.js)',!d.length,{differ:d})}
  else rec('the pictures of the figures that must not change are in this file',false,'BASE.keep missing');
  /* nothing in the drawing asks the game for a random number: the game's rnd is Math.random itself, which a page cannot rewind or count, so
     this reads the drawing functions' own text, and checks that 100 draws leave the game's state alone */

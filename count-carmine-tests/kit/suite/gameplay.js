@@ -155,7 +155,8 @@ try{
  rec('a second dash is refused for 2.05 s, then works',blocked&&again,{blocked,again});
 
  /* ===== 6. the version, and drawing everything without errors ===== */
- rec('the version has the form x.y.z or x.y.z-stage.n',/^\d+\.\d+\.\d+(-[a-z]+\.\d+)?$/.test(VERSION),VERSION);
+ {const v0=VERSION,q=v=>{setVersion(v);return[VERSION,VERSION_LABEL]},a=q('1.9.0'),b=q('1.10.0-beta.2'),c=q('1.9'),d=q('v2');if(v0)setVersion(v0);   /* the number itself lives in version.json; a page opened as a file has none */
+  rec('the title shows a version of the form x.y.z or x.y.z-stage.n and takes no other',a[1]==='v1.9.0'&&b[0]==='1.10.0-beta.2'&&b[1]==='v1.10.0 Beta 2'&&c[0]===b[0]&&d[0]===b[0],{a,b,c,d})}
  fresh();preview();mode='title';drawTitle();draw();
  castle(0,3);for(let i=0;i<240;i++){P.hp=P.mh;step(DT);if(i%6===0)draw()}
  m=miniIsle(21,2);for(let i=0;i<240;i++){P.hp=P.mh;step(DT);if(i%6===0)draw()}
