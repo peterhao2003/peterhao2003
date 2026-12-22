@@ -36,16 +36,13 @@ jobs:
         include:
           - os: macos-latest
             rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
-            args: --target aarch64-apple-darwin --bundles app,dmg
-          - os: macos-latest
-            rust_targets: aarch64-apple-darwin,x86_64-apple-darwin
-            args: --target x86_64-apple-darwin --bundles app,dmg
+            args: --target universal-apple-darwin --bundles app,dmg
           - os: windows-latest
             rust_targets: ''
             args: --bundles nsis
           - os: ubuntu-22.04
             rust_targets: ''
-            args: --bundles appimage,deb
+            args: --bundles appimage
     runs-on: ${{ matrix.os }}
     steps:
       - uses: actions/checkout@v4
@@ -80,6 +77,9 @@ jobs:
           releaseBody: Desktop app builds of the game. Installed apps update themselves.
           releaseDraft: false
           prerelease: ${{ needs.check.outputs.pre == 'true' }}
+          # one file per platform, no version in its name: Count-Carmine.dmg, .exe, .AppImage
+          # (the update files get the same name: .app.tar.gz, .sig). The version is in the release's tag and title.
+          releaseAssetNamePattern: Count-Carmine[ext]
           args: --config src-tauri/tauri.release.conf.json ${{ matrix.args }}
 
   # The app looks for its update file at a fixed address (releases/download/updater/latest.json),

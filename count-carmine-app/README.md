@@ -43,9 +43,10 @@ If the private key is lost, installed apps can never update again. A new key mea
 1. Run `python3 scripts/version.py set 1.7.0-beta.1` in a pull request and merge it.
 2. Push the tag: `git tag v1.7.0-beta.1 && git push origin v1.7.0-beta.1`.
 3. The workflow `.github/workflows/build-app.yml` builds:
-   - Windows: `.exe` installer (NSIS). No `.msi`: it cannot have a version like `beta.1`.
-   - macOS: `.dmg`, for Apple Silicon and for Intel.
-   - Linux: `.AppImage` and `.deb`.
+   - Windows: `Count-Carmine.exe` (NSIS installer). No `.msi`: it cannot have a version like `beta.1`.
+   - macOS: `Count-Carmine.dmg`, one file that runs on Apple Silicon and Intel.
+   - Linux: `Count-Carmine.AppImage`.
+   - The file names have no version in them (so a download link never changes). The version is the release's tag and title. The update files use the same names (`.app.tar.gz`, `.sig`) and `latest.json` points at them.
 4. They appear on a GitHub Release, marked "pre-release" while the version has a stage.
 5. Record it: `python3 scripts/version.py shipped tauri 1.7.0-beta.1` in a pull request (`platforms.tauri` in `version.json`).
 
