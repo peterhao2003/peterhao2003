@@ -63,10 +63,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   D.g=.15;K.g=1;let j4=0;run(4,()=>{if(P.srJ===4)j4=1;return j4&&P.sk0===''});K.g=0;heroOk('held');const d=lost(far);out.data.held={d,j4,sk0:P.sk0};
   rec('10. G held in water, played through: a far foe takes the first bolt\'s share and the smash\'s, and the skill is over',j4===1&&P.sk0===''&&near(d,(W.sb+W.sm)*mu()),{d,want:(W.sb+W.sm)*mu(),j4,sk0:P.sk0})});
 
- /* 11-13: the Air Smash (its own reach 115 px) */
- own('11',()=>{const air=(wet,ledge)=>{reset(wet,{y:G-190,on:false});if(ledge)PL=[mkPlat({x:180,y:G-110,w:240})];const a=foe(440),far=foe(1450);D.r=.15;let hit=0;run(2,()=>{if(P.sk0==='plunge'&&P.did)hit=1;return hit&&P.sk0===''});heroOk('air');return{a:lost(a),far:lost(far),hit,y:P.y}},
+ /* 11-13: the Air Smash (its own reach 150 px since live131, 115 before) */
+ own('11',()=>{const air=(wet,ledge)=>{reset(wet,{y:G-190,on:false});if(ledge)PL=[mkPlat({x:180,y:G-110,w:240})];const a=foe(478),far=foe(1450);D.r=.15;let hit=0;run(2,()=>{if(P.sk0==='plunge'&&P.did)hit=1;return hit&&P.sk0===''});heroOk('air');return{a:lost(a),far:lost(far),hit,y:P.y}},
    w=air(true),l=air(false),d=air(true,1),h=WP[7].H.d*PLG[7].m*mu();out.data.air={w,l,d,h};
-  rec('11. the Air Smash landing in water: 35% wider (a foe 140 px off takes its whole blow), and the rest of the water takes some',w.hit&&near(w.a,h)&&near(w.far,W.sa*mu()),{w,h});
+  rec('11. the Air Smash landing in water: 35% wider (a foe 178 px off takes its whole blow), and the rest of the water takes some',w.hit&&near(w.a,h)&&near(w.far,W.sa*mu()),{w,h});
   rec('12. on dry land it is as before: that foe and the far one take nothing',l.hit&&l.a===0&&l.far===0,l);
   rec('13. landing on a dry ledge of a flooded island it is the plain Air Smash',d.hit&&Math.abs(d.y-(G-110))<1&&d.a===0&&d.far===0,d)});
 

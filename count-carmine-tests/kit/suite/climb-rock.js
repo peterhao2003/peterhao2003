@@ -7,7 +7,8 @@
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
-try{
+try{zlShade=()=>null;   /* the scenery's shade (block zl, since live131) is left off here: this test reads the painters' own colours; the shade has isle-sizes-light.js */
+
  window.__noCamp=1;const STEP=1/120;   /* not DT: the game's own DT is set below */
  const fresh=()=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=1;DIFF=1;cleanSave();save();startPlay();cut=null};
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};

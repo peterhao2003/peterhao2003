@@ -32,7 +32,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* 1-6: the strikes */
  own('1',()=>{isle();hero(7);const h0=P.hp;pops=[];bolts=[];const z=strike(P.x),[sx,sy]=spike(),bs=bolts.filter(b=>b.ft);
-  const r={hurt:h0-P.hp,chg:P.srChg,said:pops.filter(p=>p.t==='Charged!').length,bent:bs.length,end:bs.length?[Math.round(bs[bs.length-1].x),Math.round(bs[bs.length-1].y)]:null,spike:[Math.round(sx),Math.round(sy)],
+  const r={hurt:h0-P.hp,chg:P.srChg,said:pops.filter(p=>p.t==='Charged! +35%').length,bent:bs.length,end:bs.length?[Math.round(bs[bs.length-1].x),Math.round(bs[bs.length-1].y)]:null,spike:[Math.round(sx),Math.round(sy)],
    top:bs.length?Math.round(bs[0].x0):null,mark:z&&z.x,plain:bolts.filter(b=>!b.ft&&b.y===G).length};S.on=r;
   rec('1. a storm bolt marked on the hero bends to the axe\'s spike: the hero unhurt, the charge set to '+SRC.t+' s, "Charged!" said, no bolt on the mark',
    r.hurt===0&&Math.abs(r.chg-SRC.t)<DT*1.5&&r.said===1&&r.bent>=2&&r.end&&Math.hypot(r.end[0]-r.spike[0],r.end[1]-r.spike[1])<2&&r.top===Math.round(r.mark)&&r.plain===0,r)});
@@ -113,8 +113,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  own('12',()=>{isle('meadow');hero(7);const take=(c,tt)=>{P.srChg=c;P.srLit=0;got.length=0;T=tt;drawP();return got.slice()};
   const r={none:take(0,1.234),full:take(5,1.234),end:[.1,.2,.3,.4].map(tt=>take(1,tt)).flat(),hit:(()=>{P.srLit=1;P.srChg=5;got.length=0;T=1.234;drawP();return got.slice()})()};weapon2=W2;S.glow=r;
   const endV=r.end.filter(v=>v>0);
-  rec('12. charged, the axe in hand glows ('+SRC.gl+', flickering in its last 1.5 s), unlit without it, and a lit move still lights it fully',
-   r.none.every(v=>v===0)&&r.full.includes(SRC.gl)&&endV.length===4&&Math.max(...endV)-Math.min(...endV)>.03&&Math.max(...endV)<=SRC.gl+1e-9&&r.hit.includes(1),r)});
+  rec('12. charged by one bolt, the axe in hand glows ('+SRC.gl[0]+', flickering in its last 1.5 s), unlit without it, and a lit move still lights it fully',
+   r.none.every(v=>v===0)&&r.full.includes(SRC.gl[0])&&endV.length===4&&Math.max(...endV)-Math.min(...endV)>.03&&Math.max(...endV)<=SRC.gl[0]+1e-9&&r.hit.includes(1),r)});
  weapon2=W2;
  own('13',()=>{const c=document.createElement('canvas');c.width=200;c.height=80;const x=c.getContext('2d');
   const look=w=>{isle('meadow');hero(w);const z={bolt:1,x:100,r:44,t:.5,m:1.05,d:1};x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,200,80);const g0=g;g=x;T=1.234;

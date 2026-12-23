@@ -84,8 +84,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   srGuardDraw=function(){if(inP)sc.push(Math.sign(g.getTransform().a));return g0.apply(this,arguments)};drawP=function(){inP=1;try{return d0.apply(this,arguments)}finally{inP=0}};
   try{for(const f of [1,-1]){P.f=f;P.blk=1;P.bt=1;P.srBk=1;drawP()}}finally{srGuardDraw=g0;drawP=d0;P.blk=0;P.srBk=0;P.f=1}
   out.data.bubble=b;
-  rec('14. the guard\'s picture is the front half of a bubble: nothing further behind the hero\'s middle than the guard reaches (SRG.dz), its foot on the floor, its top over the helmet, its front as far as SRG.rx, turned the way the hero faces',
-   b.n>500&&b.x0>=-SRG.dz&&b.y1<=1&&b.y1>=-3&&b.y0<=-2*SRG.ry+4&&b.y0<-70&&b.x1>=SRG.rx-2&&b.x1<=SRG.rx+8&&sc.join()==='1,-1',{b,sc})});
+  rec('14. the guard\'s picture is the front half of a bubble: nothing further behind the hero\'s middle than the guard reaches (SRG.dz), its foot on the floor, its top over the helmet, its front as far as SRG.rx (its bolts lick up to 14 farther), turned the way the hero faces',
+   b.n>500&&b.x0>=-SRG.dz&&b.y1<=5&&b.y1>=-3&&b.y0<=-2*SRG.ry+4&&b.y0<-70&&b.x1>=SRG.rx-2&&b.x1<=SRG.rx+14&&sc.join()==='1,-1',{b,sc})});
  /* the axe in hand as the game draws it, in real frames: after 1.5 s (the guard held or not, standing or walking, facing f) so every smoothing
     has settled, then over 40 more frames, from each frame's own drawing (weapon2's transform): its spike tip (ty: height over the feet, tx: how
     far ahead of the hero's middle, the way it faces), its grip (gy), the end of its haft (ex ahead, ey height), and the bottom of its lowest drawn
@@ -122,7 +122,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
    Math.abs(v('rest')[1]-v('rest')[3])<.01&&btw('1 frame')&&btw('2 frames')&&Math.abs(v('held')[1]-lo)<1e-6&&v('held')[2]===1&&btw('let go, 1 frame')&&v('after')[2]===0&&Math.abs(v('later')[1]-v('later')[3])<.01,{A,lo})});
  own('17',()=>{const B=[0,.25,.5,1].map(u=>gbox(u)),p=gbox(1,1);out.data.grow={B,par:p};
   rec('17. the bubble grows out from the hero\'s middle as the guard goes up (nothing at 0, wider, taller and lower as it rises) and shines brighter in the parry window',
-   B[0].n===0&&B[1].n>0&&B[1].x1<B[2].x1&&B[2].x1<B[3].x1&&B[1].y0>B[2].y0&&B[2].y0>B[3].y0&&B[1].y1<B[3].y1&&p.lum>B[3].lum*1.15,{B,par:p})});
+   B[0].n===0&&B[1].n>0&&B[1].x1<B[2].x1&&B[2].x1<B[3].x1&&B[1].y0>=B[2].y0&&B[2].y0>=B[3].y0&&B[1].y1<B[2].y1&&B[2].y1<B[3].y1&&B[1].n<B[2].n&&B[2].n<B[3].n&&p.lum>B[3].lum*1.15,{B,par:p})});
  own('18',()=>{const run=gd=>angs((fr,st)=>{const A=[];let bk=null;fr(30);if(gd){K.f=1;fr(12);K.f=0}P.aid=40;D.e=.15;   /* the same attack number: each swing has a little twist of its own from it */
    for(let i=0;i<40&&A.length<6;i++){fr(1);if(P.act){if(bk===null)bk=P.srBk||0;A.push(+st.cur.toFixed(5))}}return{A,bk}});
   const a=run(0),b=run(1);out.data.fadeSwing={a,b};

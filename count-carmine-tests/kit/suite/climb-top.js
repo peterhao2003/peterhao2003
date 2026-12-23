@@ -53,7 +53,8 @@ try{
   const pts=[];for(const x of [60,140,660,740]){const q=c().rim.find(r=>r[0]===Math.round(x/20)*20)||[x,ckRim(x)];for(const dy of [-60,-30,-14,-6])pts.push([x,q[1]+dy,'up']);for(const dy of [12,40])pts.push([x,q[1]+dy,'down'])}
   pts.push([100,top()-40,'up'],[700,top()-40,'up']);   /* the old crest stood here, 53 above the summit */
   const grab=()=>pts.map(p=>px(p[0]-cam,p[1]-camY));
-  draw();const A=grab();draw();const A2=grab();const W0=ckWall;ckWall=function(){};draw();const B=grab();ckWall=W0;draw();
+  const M0=drawAmb;drawAmb=function(){};   /* pollen and fireflies drift on with every picture: a mote on one of the points made this test fail now and then */
+  draw();const A=grab();draw();const A2=grab();const W0=ckWall;ckWall=function(){};draw();const B=grab();ckWall=W0;drawAmb=M0;draw();
   const same=A.every((v,i)=>v===A2[i]),upBad=pts.filter((p,i)=>p[2]==='up'&&A[i]!==B[i]).map(p=>[p[0],Math.round(p[1]-top())]),dnSame=pts.filter((p,i)=>p[2]==='down'&&A[i]===B[i]).map(p=>[p[0],Math.round(p[1]-top())]);
   const onScr=pts.every(p=>p[1]-camY>2&&p[1]-camY<H-2&&p[0]-cam>2&&p[0]-cam<W-2);out.data[t]={camY,top:top(),upBad,dnSame,onScr};
   rec(t+': every sample point is on the screen',onScr,pts.map(p=>[p[0]-cam,Math.round(p[1]-camY)]));

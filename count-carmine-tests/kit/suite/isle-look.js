@@ -68,7 +68,7 @@ try{
   const r=[at(300,G),at(300,G-130),at(560,G-200),at(560,G-40),at(-60,G-20)];GX0=250;r.push(at(200,G-20));GX0=0;delete g.ellipse;
   rec('the shadow lies on the floor or the ledge under the jumper, is smaller the higher the jump, and there is none over a pit',r[0][1]===G+2&&r[0][2]===15&&r[1][1]===G+2&&r[1][2]<9&&r[2][1]===G-88&&r[3][1]===G+2&&r[4]===null&&r[5]===null,r)}
  /* the title */
- {fresh();toTitle();let e='';put=[];try{paint();draw()}catch(x){e=String(x)}rec('the title is painted without an error, without a hearth or a wagon',!e&&!izRest()&&!!groundCv&&groundCv.oy===74,{e,oy:groundCv&&groundCv.oy})}
+ {fresh();toTitle();let e='';put=[];try{paint();draw()}catch(x){e=String(x)}rec('the title is painted without an error, without a hearth or a wagon',!e&&!izRest()&&!!groundCv&&groundCv.oy===120   /* 74 until live131: the lamps are taller now */,{e,oy:groundCv&&groundCv.oy})}
  rec('no errors',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

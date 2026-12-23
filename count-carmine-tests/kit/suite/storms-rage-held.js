@@ -33,7 +33,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('three foes in a row: the tap strikes the nearest, the next two bolts the two not yet struck (passing over the one struck)',R1.hdx.slice(0,3).join()===FX.join(),{hdx:R1.hdx,FX});
  rec('then a leap (80 px or more up) and a landing on the closest foe',G-R1.miny>=80&&!!R1.land&&Math.abs(R1.land.x-FX[0])<3,{miny:R1.miny,land:R1.land});
  rec('where it lands, a giant blue blast',!!R1.big&&!!R1.land&&Math.abs(R1.big.x-R1.land.x)<2&&R1.big.r>=150,{big:R1.big,land:R1.land});
- rec('lightning on the cracked ground: the blow cracks it and four or more bolts strike along it after the landing',!!R1.land&&R1.sky.filter(b=>b.t>R1.land.t).length>=4&&cracks.some(k=>k.big),{sky:R1.sky,land:R1.land});
+ rec('lightning on the cracked ground: the blow cracks it and four or more bolts strike along it after the landing',!!R1.land&&R1.sky.filter(b=>b.t>R1.land.t).length>=4&&cracks.some(k=>k.r>190&&k.z),{sky:R1.sky,land:R1.land});
  rec('the skill is over, the hero unhurt, and none of it a storm zone',R1.end!==null&&R1.sk0===''&&!R1.srJ&&!R1.hk&&R1.hpE===R1.hp0&&R1.zb===0,{end:R1.end,sk0:R1.sk0,srJ:R1.srJ,hp:[R1.hp0,R1.hpE],zb:R1.zb});
  /* 2. the blast: the closest foe hurt and dazed, one far from it not (no foe ahead, so the bolts go into the ground ahead; the foes stand behind, and he lands on the closest) */
  reset(7);const N=foe(350),Fr=foe(70);const hN=N.hp,hF=Fr.hp;const R2=play(5,6,r=>{K.d=1;return false},()=>{N.x=350;Fr.x=70});   /* right held: the hero faces away from them */
@@ -58,7 +58,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  {reset(7);PL=[{x:380,y:G-120,w:200,dead:0,warn:0,x0:380}];P.x=520;P.y=G-120;P.on=true;const o=foe(620),h=o.hp;D.g=.15;for(let i=0;i<30;i++){o.x=620;step(DT)}keys();for(let i=0;i<30;i++)step(DT);
   rec('standing on a ledge, a foe on the ground below and ahead is struck (the limit on aiming down is only for a foe level with the hero)',h-o.hp>=SRK.d,{dmg:h-o.hp})}
  /* 7. the axe's Earthshaker is unchanged */
- reset(2);const R7=play(5,6);const big7=cracks.filter(k=>k.big).length;out.data.axe={pops:R7.pops,big7,cdt:R7.cdt,hd:R7.hd};
+ reset(2);const R7=play(5,6);const big7=cracks.filter(k=>k.r>110).length;out.data.axe={pops:R7.pops,big7,cdt:R7.cdt,hd:R7.hd};
  rec('the axe\'s Earthshaker is unchanged: its name, three slams, its own recharge, no lightning',hn('Earthshaker!')(R7.pops)===1&&big7===3&&Math.abs(R7.cdt-HCD[2]*P.cdm)<1e-9&&R7.hd===0&&!R7.sky.length,out.data.axe);
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}window.__srOn=0;finish()})();

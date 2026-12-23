@@ -17,7 +17,7 @@ try{
  const state=()=>JSON.stringify({P:Object.keys(P).filter(k=>typeof P[k]!=='object'&&typeof P[k]!=='function').map(k=>[k,P[k]]),sv:SAVE,S,T,cam,camY,mode,il:IZL.length,pz:PZ===null?0:1,ca:CAMPA===null?0:1,th:th===TH[CUR.th]?1:0,w:P.w,g:[g.globalAlpha,g.globalCompositeOperation,g===cv.getContext('2d')?1:0]});
 
  /* 1. the pictures of the style sheet */
- {const st=document.documentElement.style,css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n'),want=[...new Set(css.match(/var\(--u-[a-z]+/g)||[])].map(s=>s.slice(4)),bad=[],u={};
+ {const st=document.documentElement.style,css=[...document.querySelectorAll('style')].map(e=>e.textContent).join('\n'),want=[...new Set(css.match(/var\(--u-[a-z]+\d?/g)||[])].map(s=>s.slice(4)),bad=[],u={};
   for(const k of want){const v=st.getPropertyValue(k);if(!/^url\(["']?data:image\/png/.test(v)||v.length<400)bad.push(k);u[k]=v}out.data.css=want.length;
   rec('every picture the style sheet asks for is painted',want.length>=12&&!bad.length,{want,bad});rec('and no two of them are the same',!same(u).length,same(u));
   rec('nothing of the old look is left in the style sheet (see-through tiles and pastel buttons)',!/--m-card|--m-btn|--m-ok:|--m-go:/.test(css),{})}
