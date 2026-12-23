@@ -2,7 +2,8 @@
    lights in lighting when you use m2 ariel g skils": its heavy attack (right click, on the floor and in the air), the Air Smash and its skills
    (Thunderbolt and all of Thunderfall) light the whole axe in hand up. P.srLit eases up to 1 in SRL.up s while one of those moves runs and back to 0
    in SRL.dn s after it; drawP hands it to the one weapon2 call that draws the axe in hand (SRLV), and weapon2 draws srLitDraw over the axe.
-   Checked: lit through each of those moves, easing in and out with no jump; never lit at rest, walking, in a light attack, a guard or a throw, nor
+   Its light attacks light it too, a little less, each of the three brighter than the one before (the owner, 2026-12-24: "can you make stomr rage's light atks more intense").
+   Checked: lit through each of those moves, easing in and out with no jump; never lit at rest, walking, in a guard or a throw, nor
    in the fists' heavy while the axe is away, nor with another weapon in hand (the axe on the back); a walk off the island putting it out at once;
    only the axe in hand getting the light (not the axe thrown, on the back, in the HUD or an icon) and SRLV back to 0 after drawP; the light it adds
    with no aura and at stage 5, growing with the amount; one moment drawing the same picture twice and its lightning moving with time; the other
@@ -50,9 +51,11 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   rec('5. Thunderfall (G held) lights it through the leap and the smash',a.saw&&mx>=3&&good(S.fall)&&late.length>20&&late.every(v=>v===1),S.fall)});
 
  /* 6-8: what never lights it */
- own('6',()=>{const R={};reset(7);R.rest=run(60);reset(7);R.walk=run(60,['d']);reset(7);R.walkL=run(60,['a']);reset(7);D.e=.15;R.light=run(60,null,p=>p.act==='L');
+ own('6',()=>{const R={};reset(7);R.rest=run(60);reset(7);R.walk=run(60,['d']);reset(7);R.walkL=run(60,['a']);
   reset(7);R.guard=run(60,['f'],p=>p.blk>0);const pk={};for(const k in R)pk[k]=Math.max(...R[k].lit);
-  rec('6. never lit at rest, walking either way, in a light attack or a guard',Object.values(pk).every(v=>v===0)&&R.light.saw&&R.guard.saw,{pk,light:R.light.saw,guard:R.guard.saw})});
+  rec('6. never lit at rest, walking either way or in a guard',Object.values(pk).every(v=>v===0)&&R.guard.saw,{pk,guard:R.guard.saw});
+  const L=[];reset(7);for(let i=0;i<3;i++){D.e=.15;let m=0,z=-1;for(let j=0;j<40;j++){step(DT);if(P.act==='L'){z=P.sv;m=Math.max(m,P.srLit)}else if(z>=0)break}L.push([z,+m.toFixed(3)])}run(30);
+  rec('6b. its three light attacks light it, each brighter than the one before, and it goes out after them',L.map(q=>q[0]).join()==='0,1,2'&&L[0][1]>=.6&&L[0][1]<L[1][1]&&L[1][1]<L[2][1]&&L[2][1]<=1&&P.srLit===0,{L,after:P.srLit})});
  own('7',()=>{reset(7);D.q=.15;const a=run(70,null,p=>!!p.srX);D.r=.15;const b=run(70,null,p=>p.act==='H'&&p.fst);
   rec('7. a throw does not light it, nor the fists\' heavy while it is away',a.saw&&b.saw&&Math.max(...a.lit,...b.lit)===0,{thrown:a.saw,fists:b.saw,pa:Math.max(...a.lit),pb:Math.max(...b.lit)})});
  own('8',()=>{const R={};reset(0);D.r=.15;R.heavy=run(70,null,p=>p.act==='H');reset(0);D.w=.15;run(12);D.r=.15;R.smash=run(120,null,p=>p.sk0==='plunge');reset(1);D.g=.15;R.skill=run(90,null,p=>!!p.sk0);
