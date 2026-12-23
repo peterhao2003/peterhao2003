@@ -96,7 +96,7 @@ try{
  {stage([0,3]);rec('starts with the sword',P.w===0,{});press('2');rel('2');run(.02);const g0=P.bqGr;tapE();run(.2);rec('switch to the bow: the taking-up move runs 0.25 s and a shot can be made during it',P.w===3&&near(g0,.25,.02)&&knives.length===2,{g0,n:knives.length,w:P.w});run(.3);rec('the move ends by itself',!(P.bqGr>0),{g:P.bqGr})}
  /* ---- saves ---- */
  {stage();const s=JSON.stringify(SAVE)+JSON.stringify(runSnap('b'));rec('nothing of the bow is saved (no bq field in SAVE or in the run checkpoint)',!/"bq/.test(s),{})}
- rec('the info text of the bow is the new one',/quiver holds 5 arrows/.test(WP[3].info)&&WP[3].H.h===.8&&WP[3].H.t===1.1,{});
+ rec('the info text of the bow is the new one',/You have 5 arrows\. They are full again every 2 s/.test(WP[3].info)&&WP[3].H.h===.8&&WP[3].H.t===1.1,{});
  {let ok=true;try{sfx('bq_nothing_like_this',{x:1});SN.live&&snPlay('bq_nothing',{},false)}catch(e){ok=false}rec('an unknown sound name is silent and harmless',ok,{})}
  }
 }catch(e){rec('threw',false,String(e&&e.stack||e))}

@@ -34,7 +34,7 @@ try{
  for(const L of [1,2,3]){arrive(L);gs.oqT-=50;P.hp=P.mh*.5;const ok=reload();run(.1);
   rec('a run saved on arrival in level '+L+' continues there: same level, same isle number, full clock, boss alive',ok&&CUR.goal==='oq'&&CUR.kind==='oq'&&CUR.oq===L&&wv===OQ_AT&&CUR.s===OQ_AT-1&&gs.oqB.key===names[L-1]&&!cleared&&gs.oqT>OQ_LIM[L-1]-1&&gs.oqB.tg.every(o=>o.hp===o.mh)&&oqIn()&&CUR.name===TNAMES.oqSea[L-1],{ok,L:CUR.oq,wv,t:gs.oqT});
   rec('level '+L+' continued: the run still knows the quest was tried',P.oqR===1&&RUN.oq===1&&RUN.cur.oq===L,{})}
- rec('the text of the saved run names the place',runWhere(RUN)==='Isle '+OQ_AT+' of '+(NS+1)+", The Hydra's Abyss",{t:runWhere(RUN)});
+ rec('the text of the saved run names the place',runWhere(RUN)==='Island '+OQ_AT+' of '+(NS+1)+", The Hydra's Abyss",{t:runWhere(RUN)});
  /* cleared level 1, saved before the dive */
  arrive(1);for(const o of gs.oqB.tg){o.hp=1;hurtFoe(o,5,'X')}run(.1);rec('beating level 1 writes the checkpoint as cleared',RUN.st==='b'&&RUN.cur.oq===1&&cleared,{st:RUN.st});
  reload();run(.1);rec('continued after the crab fell: cleared, no boss',cleared&&CUR.oq===1&&!enemies.length,{});run(3,()=>CUR.oq===2);cut=null;rec('and the dive to level 2 follows by itself',CUR.oq===2&&gs.oqB.key==='serp'&&wv===OQ_AT,{oq:CUR.oq});

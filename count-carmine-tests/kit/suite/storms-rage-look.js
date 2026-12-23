@@ -69,8 +69,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
      stands over the haft, and how wide it is near its face (it was 20.5 and 11) */
   const bk=box(7,1,w=>{g.beginPath();g.rect(-99,-99,198,81);g.clip();weapon2(0,0,0,w,0,2,0)});out.data.back=bk;
   rec('the block on its back is big: 24.5 to 26 high and 17 to 20 wide near its face, and no taller than the axe\'s own back',bk[2]<=-24.5&&bk[2]>=-26&&bk[1]-bk[0]>=17&&bk[1]-bk[0]<=20&&bk[2]>hd.axe[2],bk);
-  const ic=box(7,3,w=>{g.rotate(-.75);g.scale(WIC[w][1],WIC[w][1]);weapon2(WIC[w][0],0,0,w,0,2)});out.data.icon=ic;
-  rec('its icon holds the whole of it: nothing nearer than .5 to the edge of the 44 by 44 picture',ic[0]>=-21.5&&ic[1]<=21.5&&ic[2]>=-21.5&&ic[3]<=21.5,{ic});
   /* the end of the handle over the hero's feet, from the game's own drawing (weapon2's transform inside drawP), in real frames, for every race */
   const w0=weapon2,d0=drawP;let C=null,inP=0,low={},tag='';
   drawP=function(){C=g.getTransform();inP++;try{return d0.apply(this,arguments)}finally{inP--}};

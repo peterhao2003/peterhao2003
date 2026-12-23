@@ -23,17 +23,17 @@ try{
  for(const t of MINIS){const o=mini(t);run(.2,()=>{P.hp=P.mh;P.hurt=1});
   o.s='idle';o.guard=0;o.inv=0;o.hp=1;P.x=o.x-50;P.y=G;P.on=true;P.hp=P.mh;
   const hit=hurtFoe(o,60,'H'),said=msg.t;          /* the killing blow, the way a player's heavy hit lands */
-  step(DT);const shown=msg.t,want=EN[t].nm+' is defeated! A chest drops';
+  step(DT);const shown=msg.t,want=EN[t].nm+' is beaten! A chest drops';
   g.save();g.font='700 17px '+FD;const wpx=Math.round(g.measureText(shown).width+36);g.restore();   /* the banner as draw() sizes it */
   res[t]={hit,dead:!!o.dead,cleared,chest:chests.length,said,shown,wpx};
   if(!(hit&&o.dead&&cleared&&chests.length===1&&said===want&&shown.indexOf(want)===0))all=false;
-  if(!/Walk to the right edge$/.test(shown))where=false;if(!(wpx<=W))fits=false}
+  if(!/Then go right$/.test(shown))where=false;if(!(wpx<=W))fits=false}
  out.data=res;
- rec('after a mini boss falls the player reads "... is defeated! A chest drops" (not replaced within the same frame)',all,res);
+ rec('after a mini boss falls the player reads "... is beaten! A chest drops" (not replaced within the same frame)',all,res);
  rec('and the same line still tells the player where to go next',where,res);
  rec('the line fits the banner on the 800 px wide screen',fits,res);
  /* unchanged: an ordinary island keeps its own cleared line */
  stage(5,'clear');const z=foe('wolf',P.x+60,{tm:99});z.hp=1;hurtFoe(z,60,'H');run(.05);const plain=msg.t;out.data.plain=plain;
- rec('an ordinary island still says "Island cleared and healed. Walk to the right edge"',!!z.dead&&cleared&&plain==='Island cleared and healed. Walk to the right edge',{plain,cleared});
+ rec('an ordinary island still says "Island cleared, and you are healed. Go right"',!!z.dead&&cleared&&plain==='Island cleared, and you are healed. Go right',{plain,cleared});
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();

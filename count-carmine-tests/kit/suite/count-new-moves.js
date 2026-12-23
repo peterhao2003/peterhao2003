@@ -27,7 +27,7 @@ try{
  out.data.floor=fl;
  rec('the floor: 300/350/400 of 1000 health; 35.2/42.24/49.28 for a hero with 40',fl.every(f=>near(f.loss,f.mh===1000?SH[f.ph]*1000:22*BP[f.ph]*1.6,.02)),fl);
  const ht=document.getElementById('helptx').textContent;
- rec('the help says the Count\'s heaviest attacks take 30 to 40% and touching him 20 to 30%',ht.includes('30 to 40% for Count Carmine')&&ht.includes('20 to 30% for Count Carmine'),ht.slice(ht.indexOf('Touching'),ht.indexOf('Touching')+300));
+ rec('the help says the Count\'s heaviest attacks take 30 to 40% and touching him 20 to 30%',ht.includes('30 to 40% from Count Carmine')&&ht.includes('Count Carmine 20 to 30%'),ht.slice(ht.indexOf('Touching'),ht.indexOf('Touching')+300));
 
  /* ===== Blood Brand ===== */
  const brands=()=>eshots.filter(a=>a.kind==='brand');
@@ -131,7 +131,7 @@ try{
  rec('Blood Brand: stepping out the same way each time, towards the open side, once a mark holds still is never hit (3 phases, 8 places, normal and slowest hero, also cornered by the wall with him beside you)',Object.values(bm).every(v=>v===0),bm);
  /* the hint and the help both say a jump does not help against it */
  const ht2=document.getElementById('helptx').textContent;
- rec('the help says a jump does not help against the purple mark',ht2.includes('A purple mark that follows you and then holds still erupts up to the ceiling: step out of it, a jump does not help.'),'');
+ rec('the help says a jump does not help against the purple mark',ht2.includes('A purple mark follows you, stops, and then bursts up to the ceiling. Step out of it: jumping does not help.'),'');
 
  /* ===== the old moves get their 60% too: the plain thrust ===== */
  castle(0,1,1000);B.x=P.x+110;B.combo=0;log=[];wind();run(.8,null,()=>log.length);const th=log[0];

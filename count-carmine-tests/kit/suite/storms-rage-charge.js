@@ -120,6 +120,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   const look=w=>{isle('meadow');hero(w);const z={bolt:1,x:100,r:44,t:.5,m:1.05,d:1};x.setTransform(1,0,0,1,0,0);x.fillStyle='#000';x.fillRect(0,0,200,80);const g0=g;g=x;T=1.234;
    try{x.setTransform(1,0,0,1,0,40-G);drawBoltZone(z)}finally{g=g0}const d=x.getImageData(70,38,60,6).data;let r=0,b=0;for(let i=0;i<d.length;i+=4){r+=d[i];b+=d[i+2]}return{r,b}};
   const a=look(7),s=look(0);rec('13. while the axe is held the marks are the axe\'s blue (it will come to the axe); with another weapon the storm\'s yellow',a.b>a.r*1.3&&s.r>s.b*1.3,{axe:a,sword:s})});
- rec('14. its info text tells of it',/In a thunderstorm the lightning comes to the axe in your hands instead of striking you, and each bolt charges it: 35% more damage for all its moves for 7 seconds/.test(WP[7].info),WP[7].info);
+ rec('14. its info text tells of it',/In a thunderstorm lightning hits the axe, not you: \+35% damage for 7 s/.test(WP[7].info),WP[7].info);
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}weapon2=W2;goalStep=GS0;window.__srOn=0;finish()})();

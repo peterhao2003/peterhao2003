@@ -65,7 +65,7 @@ note('frames dragged on the leash',moved);
 const drag=['archmage','necro','duelist'].filter(t=>moved[t]>3),txt=WP[7].info;
 rec('the three slight mini bosses are dragged by the recall, the Warlord is not',drag.length===3&&moved.warlord===0,moved);
 rec("the weapon's text does not say that every mini boss stays where it is",!/a boss or a mini boss is hurt but stays where it is/.test(txt),{text:(txt.match(/Called back[^;]*/)||[''])[0]});
-rec('it says who stays: the Count and the heavy mini bosses',/heavy mini boss/.test(txt)&&/Count/.test((txt.match(/Called back[^;]*/)||[''])[0]),{text:(txt.match(/Called back[^;]*/)||[''])[0]});
+rec('it says who stays: the Count and the heavy mini bosses',/The Count, the Warlord, the Golem and the Champion are too heavy to pull/.test(txt),{text:txt.slice(txt.indexOf('calls it back')-40,txt.indexOf('calls it back')+240)});
 rec('no error',!errs().length,errs());
 
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}

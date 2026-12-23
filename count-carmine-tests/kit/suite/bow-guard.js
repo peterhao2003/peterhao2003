@@ -31,7 +31,7 @@ try{
  {stage([1],0);hint={};msg=null;const o=mk('knight',P.x+50,G,{tm:1e9});enemies.push(o);o.guard=1;hurtFoe(o,5,'L');const m=msg&&msg.t;rec('the first blocked light hit shows the hint',/guard/.test(m||'')&&/\(R\)/.test(m)&&/\(G\)/.test(m)&&/shield bash/.test(m)&&/\(F\)/.test(m),{m});out.data.hint=m;
   msg=null;hurtFoe(o,5,'L');rec('only once',!msg,{m:msg&&msg.t})}
  {stage([1],0);hint={};msg=null;const d0=sgDef?null:null;SG.b.r=['q',''];SG.b.q=['r',''];sgApply();const o=mk('knight',P.x+50,G,{tm:1e9});enemies.push(o);o.guard=1;hurtFoe(o,5,'L');const m=msg&&msg.t;rec('with heavy attack moved to Q the hint says (Q)',/heavy attack \(Q\)/.test(m||'')&&/skill \(G\)/.test(m),{m});
-  rec('the bow\'s info text follows the keys too',/R to loose|Tap E to loose/.test(sgTx(WP[3].info))&&/; Q fires/.test(sgTx(WP[3].info)),{t:sgTx(WP[3].info)});localStorage.clear();sgLoad();sgApply()}
+  rec('the bow\'s info text follows the keys too',/Tap <kbd>E<\/kbd>: up to 3/.test(sgTx(WP[3].info))&&/<kbd>Q<\/kbd> shoots up to 2/.test(sgTx(WP[3].info)),{t:sgTx(WP[3].info)});localStorage.clear();sgLoad();sgApply()}
  /* R goes first when both wait and the foe in front is guarding */
  {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=1;press('e');press('r');const dbg={g:o.guard,ah:bqGuardAhead(),he:bqHoldE(),f:P.f,dx:o.x-P.x,cy:cy(o),py:P.y,st:P.st,fo:foes().length};run(.03,()=>{o.s='idle';o.tm=1e9});rec('E and R both waiting, a guard in front: the heavy attack starts',P.act==='H',{act:P.act,dbg});}
  {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=0;press('e');press('r');run(.03,()=>{o.s='idle';o.tm=1e9;o.guard=0});rec('no guard: E goes first as before',P.act==='L',{act:P.act});}

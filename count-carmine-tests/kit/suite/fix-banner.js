@@ -42,8 +42,8 @@ try{
  rec('four warnings at once: one on screen, three waiting',msg.t.indexOf('First')===0&&qfQ.length===3,{n:qfQ.length});
  tick(4.3);rec('one that waited 4 s is given up, and its hint may be shown another time',msg.t==='Third warning'&&!qfQ.length&&!hint.a4&&hint.a3===1,{t:msg.t,n:qfQ.length,a4:hint.a4});
  /* the mini boss line (suite test bug-minis-1), with a fresh warning on screen at the kill */
- clr();say('Second Wind!',1.8);tick(.2);say('Stone Golem is defeated! A chest drops',3.2);const s1=msg.t;say('Stone Golem is defeated! A chest drops. Walk to the right edge',3.6);
- rec('"is defeated" is shown at once over a warning, and the longer line of the same frame replaces it in place',s1==='Stone Golem is defeated! A chest drops'&&msg.t==='Stone Golem is defeated! A chest drops. Walk to the right edge'&&!qfQ.length,{s1,t:msg.t,n:qfQ.length});
+ clr();say('Second Wind!',1.8);tick(.2);say('Stone Golem is beaten! A chest drops',3.2);const s1=msg.t;say('Stone Golem is beaten! A chest drops. Then go right',3.6);
+ rec('"is beaten" is shown at once over a warning, and the longer line of the same frame replaces it in place',s1==='Stone Golem is beaten! A chest drops'&&msg.t==='Stone Golem is beaten! A chest drops. Then go right'&&!qfQ.length,{s1,t:msg.t,n:qfQ.length});
  clr();say(A,2.4);say(Bx,3.6);say('Island cleared and healed. Walk to the right edge',3.6);
  rec('the end of a fight is shown at once and nothing older comes back after it',msg.t.indexOf('Island cleared')===0&&!qfQ.length,{t:msg.t,n:qfQ.length});
  clr();say(A,2.4);tick(.3);say('Sound off',1.2);rec('the answer to a key press (Sound off) does not wait',msg.t==='Sound off'&&qfQ.length===1,{t:msg.t});

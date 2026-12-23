@@ -19,13 +19,13 @@ const bindUI=(a,i,k)=>{slot(a,i).click();return typeof k==='number'?md(document.
 try{
  localStorage.clear();sgLoad();sgApply();
  const H0=$('helptx').textContent;
- rec('help keeps its sentences with default keys',H0.includes('25% for a mini boss')&&H0.includes('Tap W for a swim stroke, hold W to rise')&&H0.includes('its Settings tab the volume')&&!H0.includes('Sound tab'),{});
+ rec('help keeps its sentences with default keys',H0.includes('25% from a mini boss')&&H0.includes('Tap W for one stroke, hold W to swim up, hold S to dive.')&&H0.includes('under Settings')&&!H0.includes('Sound tab'),{});
  const chips0=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V H I Tab 1 2 O Enter',{chips0});
+ rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V H 1 2 I Tab Enter O',{chips0});
  stage(5,'clear');
  const hudTx=()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';hud(0)}finally{g.fillText=f}return L};
  const h0=hudTx();rec('default HUD labels',h0.includes('Knife (Q)')&&h0.includes('Dash (C)')&&h0.includes('Air smash (R)')&&h0.some(t=>/ \(G\)$/.test(t)),{h0});
- rec('default goal line and skip label',/Tab opens the camp$/.test(goalLine())&&sgSkip()==='Enter skips'&&SNTX().includes('Press O at any time'),{g:goalLine()});
+ rec('default goal line and skip label',/Tab: camp$/.test(goalLine())&&sgSkip()==='Enter skips'&&SNTX().includes('Press O to switch them'),{g:goalLine()});
  /* every literal of the game file that names a key */
  const src=[...document.scripts].map(s=>s.textContent).join('\n');
  const pat=/(?:[Pp]ress|[Hh]old|[Tt]ap|with|keep)\s+([A-Z]|Tab|Enter|Space)\b(?![a-z'])|\(([A-Z]|Tab|Enter|Space)\)|(?:^|[ .])([QERGV]) (?:throws|fires|a piercing|changes)/;
@@ -40,21 +40,21 @@ try{
  rec('every literal that names a key shows the new key',left.length===0,{left:left.slice(0,12)});
  out.data.sample=lits.slice(0,400).map(s=>sgTx(s).slice(0,90)).filter((s,i)=>i%6===0).slice(0,12);
  const chips=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- const want=['a','d','w','s','c','e','r','f','q','x','g','v','h','i','tab','1','2','o','enter'].map(a=>sgKey(a)).join(' ');
+ const want=['a','d','w','s','c','e','r','f','q','x','g','v','h','1','2','i','tab','enter','o'].map(a=>sgKey(a)).join(' ');
  rec('help chips show the new keys',chips===want,{chips,want});
  const H1=$('helptx').textContent;
- rec('help sentences show the new keys and stay whole',H1.includes('25% for a mini boss')&&H1.includes('Tap '+sgKey('w')+' for a swim stroke, hold '+sgKey('w')+' to rise and float with your head out, hold '+sgKey('s')+' to dive.')&&H1.includes(sgKey('q')+' throws it through every foe')&&H1.includes('Its '+sgKey('g')+' raises a bubble')&&H1.includes('hold '+sgKey('g')+' to swell'),{h:H1.slice(H1.indexOf('The trident takes'),H1.indexOf('The trident takes')+420)});
+ rec('help sentences show the new keys and stay whole',H1.includes('25% from a mini boss')&&H1.includes('Tap '+sgKey('w')+' for one stroke, hold '+sgKey('w')+' to swim up, hold '+sgKey('s')+' to dive.')&&H1.includes('Break the guard with a heavy attack ('+sgKey('r')+'), a skill ('+sgKey('g')+'), a shield bash or a parry ('+sgKey('f')+')')&&H1.includes(sgKey('e')+' strikes from the rock'),{h:H1.slice(H1.indexOf('An enemy with its guard'),H1.indexOf('An enemy with its guard')+420)});
  const h1=hudTx();rec('HUD labels show the new keys',h1.includes('Knife ('+SG.tiny.q+')')&&h1.includes('Dash ('+SG.tiny.c+')')&&h1.includes('Air smash ('+SG.tiny.r+')')&&!h1.some(t=>/\((Q|C|R|G|X)\)/.test(t)),{h1});
- rec('goal line, skip label, sound text',goalLine().endsWith(sgKey('tab')+' opens the camp')&&sgSkip()===sgKey('enter')+' skips'&&SNTX().includes('Press '+sgKey('o')+' at any time'),{g:goalLine(),s:sgSkip()});
+ rec('goal line, skip label, sound text',goalLine().endsWith(sgKey('tab')+': camp')&&sgSkip()===sgKey('enter')+' skips'&&SNTX().includes('Press '+sgKey('o')+' to switch them'),{g:goalLine(),s:sgSkip()});
  rec('snb tooltip',$('snb').title==='Sound on or off ('+sgKey('o')+')',{t:$('snb').title});
- say('Rest stop: you are healed. Talk to the merchant with E',2);rec('banner: with E',msg.t.endsWith('with '+sgKey('e')),{t:msg.t});
+ say('You are healed. Talk to the merchant with E',2);rec('banner: with E',msg.t.endsWith('with '+sgKey('e')),{t:msg.t});
  say(forgeHint({kind:'forge',hot:1}),1);rec('forge hint: Space is the jump key',msg.t==='Hammer it! Tap '+sgKey('w'),{t:msg.t});
  /* the title screen's copy of How to play */
  mode='title';TS.view='how';renderTitle();const tk=[...$('title').querySelectorAll('.how kbd')].map(e=>e.textContent).join(' ');
  rec('title panel chips show the new keys',tk===want,{tk});
  /* camp cards (weapon texts) */
- const c1=card('','','',WP[3].info,'');rec('weapon text in a card',c1.includes('Tap '+sgKey('e')+' to loose up to 3 arrows')&&c1.includes('; '+sgKey('r')+' fires up to 2 slow piercing arrows'),{c1:c1.slice(0,300)});
- rec('weapon table itself is untouched',WP[3].info.includes('Tap E to loose up to 3 arrows')&&WP[3].info.includes('; R fires up to 2 slow piercing arrows'),{});
+ const c1=card('','','',WP[3].info,'');rec('weapon text in a card',c1.includes('Tap <kbd>'+sgKey('e')+'</kbd>: up to')&&c1.includes('<kbd>'+sgKey('r')+'</kbd> shoots up to'),{c1:c1.slice(0,300)});
+ rec('weapon table itself is untouched',WP[3].info.includes('Tap <kbd>E</kbd>: up to 3 arrows')&&WP[3].info.includes('<kbd>R</kbd> shoots up to 2 slow arrows'),{});
  /* long names */
  sgBind('enter',0,'mouse4');rec('long key name is shortened on the skip label',sgSkip()==='MB5 skips',{s:sgSkip()});
  sgBind('e',0,'<');rec('a key like < is named in words',sgKey('e')==='Less-than'&&SG.tiny.e==='<',{k:sgKey('e')});

@@ -49,8 +49,8 @@ try{window.__noCamp=1;window.__oqOn=1;
  isle({},()=>{SAVE.wf[3]=1;SAVE.wl=[3,0]});P.w=3;stats();set('simple');S=look(2);set('full');F=look(2);rec('the bow keeps its quiver pips in both modes',S.bq===1&&F.bq===1,{});
  /* 3. top right */
  isle({kind:'elite',haz:'lightning'});set('full');F=look(1);set('simple');S=look(1);
- rec('full: isle of, name, goal and the Elite/Hazard/mode line',F.tx.length===3&&/^Isle 6 of \d+  ·  Test$/.test(F.tx[0])&&F.tx[1]===goalLine()&&/Elite island/.test(F.tx[2])&&/Hazard/.test(F.tx[2])&&/Hard mode/.test(F.tx[2]),{tx:F.tx});
- rec('simple: the isle number and the goal line only',S.tx.length===2&&S.tx[0]==='Isle 6'&&S.tx[1]===goalLine(),{tx:S.tx});
+ rec('full: island of, name, goal and the line with the kind, the danger and the mode',F.tx.length===3&&/^Island 6 of \d+  ·  Test$/.test(F.tx[0])&&F.tx[1]===goalLine()&&/Elite island/.test(F.tx[2])&&/Watch out: lightning/.test(F.tx[2])&&/Hard mode/.test(F.tx[2]),{tx:F.tx});
+ rec('simple: the island number and the goal line only',S.tx.length===2&&S.tx[0]==='Island 6'&&S.tx[1]===goalLine(),{tx:S.tx});
  /* boss and mini boss */
  fresh();setupStage(NS,routeOpts(NS)[0]);cut=null;set('full');F=look(1);set('simple');S=look(1);
  rec('the Count: bar and name in both, the phase name only in full',F.tx.join()==='Count Carmine, the Velvet Vampire,The Duel'&&S.tx.join()==='Count Carmine, the Velvet Vampire',{F:F.tx,S:S.tx});

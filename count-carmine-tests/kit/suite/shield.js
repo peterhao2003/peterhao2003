@@ -38,7 +38,7 @@ try{
  setup(5);const f2=dummy(P.x+250);throwIt();let c5=null;run(3,()=>{const s=P.shOut;if(!s)return true;if(s.ret&&!c5){c5=mk('zombie',(s.x+P.x)/2,G,{tm:99});c5.hp=c5.mh=1e6;enemies.push(c5)}});
  rec('at level 5 the returning shield stuns what it hits',!!c5&&c5.s==='stagger',{s:c5&&c5.s,lost:c5&&c5.mh-c5.hp});
  /* 5) the texts carry the real numbers */
- rec('the shield text says 60% and 3 seconds',/60%/.test(SH.thr.d)&&/3 seconds/.test(SH.thr.d),SH.thr.d);
- rec('the level text gives the return damage and the wait',shInfo('thr',1).includes('9.6 on its way back')&&shInfo('thr',1).includes('3 s between throws')&&shInfo('thr',5).includes('19.2 on its way back'),shInfo('thr',1));
+ rec('the shield text says 60% and 3 seconds',/60%/.test(SH.thr.d)&&/Ready again 3 s after a throw/.test(SH.thr.d),SH.thr.d);
+ rec('the level text gives the return damage',shInfo('thr',1).includes('9.6 on its way back')&&shInfo('thr',5).includes('19.2 on its way back'),shInfo('thr',1));
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

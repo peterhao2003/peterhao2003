@@ -28,7 +28,7 @@ try{
   rec('Hard: the route choice after isle OQ_AT shows the land\'s cards and then the quest\'s',cleared&&wv===OQ_AT&&ro.length===NB+1&&ro[NB].oq===1&&land.every(q=>!q.oq&&q.s===OQ_AT),{n:ro.length,wv});
   rec('in front of a mini boss the land\'s only card is that mini boss',!MINI[OQ_AT]||(land.length===1&&land[0].kind==='mini'&&land[0].mini===MINI[OQ_AT]),{land});
   const tx=isleDesc(ro[NB]),tg=isleTag(ro[NB]);
-  rec('the card: no isle number in its words, and a death in the sea is named',!/isle \d|\b1[0-9]\b(?!%)/.test(tx.replace(/\d:\d\d/g,''))&&!/isle/i.test(tg)&&/A death in the sea ends the run like any other\./.test(tx)&&/washed ashore with \d+% health/.test(tx),{tx,tg});
+  rec('the card: no island number in its words, and a death in the sea is named',!/is(?:le|land) \d|\b1[0-9]\b(?!%)/.test(tx.replace(/\d:\d\d/g,''))&&!/isle|island/i.test(tg)&&/If you die in the sea, the run ends\./.test(tx)&&/washed ashore with \d+% health/.test(tx),{tx,tg});
   const ic=icon('isle','oq'),cross=icon('isle','no such goal'),mini=icon('isle','mini');
   rec('the card has a picture of its own (not the cross of an island without one)',/^data:image\/png/.test(ic)&&ic!==cross&&ic!==mini&&ic.length>800&&icon('isle','oq')===ic,{n:ic.length,same:ic===cross});
   rec('the land\'s pictures are the same as ever through the wrapper',icon('isle','mini')===mini&&icon('isle','clear')!==ic&&/^data:image\/png/.test(icon('weapon',0)),{})}
@@ -52,7 +52,7 @@ try{
  rec('the land\'s goal line is the land\'s',!/swim/.test(goalLine()),{g:goalLine()});
  /* washed ashore: the same way on */
  ocean(1,2,null,1);gs.oqT=.05;run(.2);
- rec('ashore: the same route choice without the card',CUR.oqOut===1&&wv===OQ_AT&&routeOpts(wv).length===NB&&!routeOpts(wv).some(q=>q.oq)&&/walk on to the right/.test(msg.t),{wv});
+ rec('ashore: the same route choice without the card',CUR.oqOut===1&&wv===OQ_AT&&routeOpts(wv).length===NB&&!routeOpts(wv).some(q=>q.oq)&&/The dive is over for this run: go right/.test(msg.t),{wv});
  P.x=WW-60;run(.1);pickRoute(0);run(8,()=>!cut&&CUR.goal!=='oq');
  rec('ashore: the journey goes on to isle OQ_AT+1',wv===OQ_AT+1&&CUR.s===OQ_AT&&(!MINI[OQ_AT]||CUR.mini===MINI[OQ_AT])&&P.hp<P.mh*.5,{wv,hp:P.hp});
  /* a run saved inside the quest before the number moved: it stays with the isle it was entered from */
@@ -67,9 +67,9 @@ try{
 
  /* ---------- E. the two help sentences ---------- */
  fresh(2);sgShow();{const t=document.getElementById('helptx').querySelector('[data-oqh="s"]').textContent;
-  rec('help: one more card after isle OQ_AT, no card counted by hand',t.includes('route choice after isle '+OQ_AT+' shows one more card')&&!/third card|second card/.test(t),{t:t.slice(0,160)});
-  rec('help: swimming up names holding and tapping',/Hold \S+ to rise steadily, or tap it to rise faster; there is no double jump/.test(t)&&!/to swim up;/.test(t),{});
-  rec('help: leaving the hiding place needs a new press',/\S+ again, or a new press of a move key or the dash, brings you out; a key you were already holding does not\./.test(t)&&!/or any move key,/.test(t),{})}
+  rec('help: one more card after isle OQ_AT, no card counted by hand',t.includes('after island '+OQ_AT+' you can also pick ')&&!/third card|second card/.test(t),{t:t.slice(0,160)});
+  rec('help: swimming up names holding and tapping',/Hold \S+ to swim up, tap it to go up faster\. There is no smash in the sea/.test(t),{});
+  rec('help: how to leave the hiding place',/Press \S+ again, a move key or the dash to come out\./.test(t),{})}
  /* and the game does what they say */
  {const b=ocean(1,2,null,1);const p=gs.oqPil[0];P.x=p.x;P.y=G;run(.3);K.d=1;run(.2);P.x=p.x;D.h=.15;run(.3);const hid=!!P.oqHid;run(.5);const still=!!P.oqHid;K.d=0;run(.1);const st2=!!P.oqHid;K.d=1;D.d=.15;run(.1);const outN=!P.oqHid;keys();
   rec('hiding: a key held before stays without effect, a new press of it brings the hero out',hid&&still&&st2&&outN,{hid,still,st2,outN})}
@@ -90,7 +90,7 @@ try{
   window.__noCamp=1;
   rec('scenes on: the defeat scene, then the joining scene',scenes.length===2&&scenes[1]>=3&&scenes[1]<=6&&cleared   /* 3.5 s until 2026-12-22, 5.55 s since the hero catches the trident in it */&&!scErr&&!oqErr,{scenes,scErr,oqErr});
   rec('no banner lies over either scene',seen.length===0,{seen});
-  rec('after the joining scene: the reward\'s line, then the sea\'s way on; never the land\'s line',after.length===2&&/^The three parts join: the Trident is yours!/.test(after[0])&&after[1]===b.nm+' is beaten! You are healed. Swim to the right edge'&&!after.some(t=>/Island cleared|Walk to/.test(t)),{after});
+  rec('after the joining scene: the reward\'s line, then the sea\'s way on; never the land\'s line',after.length===2&&/^The three parts join: the Trident is yours!/.test(after[0])&&after[1]===b.nm+' is beaten! You are healed. Swim right'&&!after.some(t=>/Island cleared|Go right/.test(t)),{after});
   rec('the Hydra\'s HUD box is gone from its last blow on, also between the two scenes ('+hudAsk+' steps asked)',hudAsk>100&&hudBad===0,{hudAsk,hudBad,gap});
   rec('once won, the island\'s box takes over with the sea\'s goal line',oqHud()===false&&/swim to the right edge/.test(goalLine()),{})}
  /* a fight's HUD box is still drawn while the Hydra lives, and in levels 1 and 2 */
@@ -99,15 +99,15 @@ try{
  /* the reward for a player who had won before, scenes on: the same order */
  {const b=ocean(3,2,()=>{SAVE.wf[6]=1;SAVE.oq=4});b.st.cd=1e9;P.x=OQH.XR-140;run(.2);kill(b.tg[0]);kill(b.tg[1]);run(.3);window.__noCamp=0;kill(b.tg[2]);const seen=[],after=[];let n=0,was=null,over=-1;
   run(30,()=>{if(SCN&&SCN!==was){was=SCN;n++}if(SCN&&live()&&!seen.includes(live()))seen.push(live());if(n>=2&&!SCN){if(over<0)over=0;over+=DT;const m=live();if(m&&after[after.length-1]!==m)after.push(m);return over>12}});window.__noCamp=1;
-  rec('won before, scenes on: no banner over the scenes, then the skill points\' line and the way on',n===2&&!seen.length&&after.length===2&&/The Hydra falls again/.test(after[0])&&/Swim to the right edge/.test(after[1]),{n,seen,after})}
+  rec('won before, scenes on: no banner over the scenes, then the skill points\' line and the way on',n===2&&!seen.length&&after.length===2&&/The Hydra falls again/.test(after[0])&&/Swim right/.test(after[1]),{n,seen,after})}
  /* the defeat scene skipped: no joining scene, both lines still come */
  {const b=ocean(3,2);b.st.cd=1e9;run(.2);kill(b.tg[0]);kill(b.tg[1]);run(.3);window.__noCamp=0;kill(b.tg[2]);run(.6);D.enter=.15;const after=[];run(12,()=>{const m=live();if(m&&after[after.length-1]!==m)after.push(m)});window.__noCamp=1;
-  rec('the defeat scene skipped: no second scene, the reward\'s line and the way on',cleared&&!SCN&&after.length===2&&/The three parts join/.test(after[0])&&/Swim to the right edge/.test(after[1]),{after})}
+  rec('the defeat scene skipped: no second scene, the reward\'s line and the way on',cleared&&!SCN&&after.length===2&&/The three parts join/.test(after[0])&&/Swim right/.test(after[1]),{after})}
  /* washed ashore, scenes on: its line comes when the wave has left */
  {ocean(1,2,null,1);run(.2);window.__noCamp=0;gs.oqT=.05;const seen=[];let sc=0;run(8,()=>{if(SCN){sc++;if(live()&&!seen.includes(live()))seen.push(live())}return sc>0&&!SCN});run(.2);window.__noCamp=1;
-  rec('washed ashore, scenes on: the scene plays without a banner, then the shore\'s line',sc>100&&!seen.length&&/The sea throws you back ashore/.test(live())&&CUR.oqOut===1&&!scErr,{sc,seen,m:live()})}
+  rec('washed ashore, scenes on: the scene plays without a banner, then the shore\'s line',sc>100&&!seen.length&&/The sea throws you back on land/.test(live())&&CUR.oqOut===1&&!scErr,{sc,seen,m:live()})}
  /* the land's banner and goal line are the land's */
- stage(3,'clear',2);run(.2);rec('a land island still says its own line',msg.t==='Island cleared and healed. Walk to the right edge'&&goalLine()==='Island cleared: walk to the right edge',{m:msg.t,g:goalLine()});
+ stage(3,'clear',2);run(.2);rec('a land island still says its own line',msg.t==='Island cleared, and you are healed. Go right'&&goalLine()==='Island cleared! Go right',{m:msg.t,g:goalLine()});
  window.__noCamp=0;stage(3,'clear',2);enemies.push(mk('slime',500,G));run(.3);say('A hint',3);{const s={d:1,beats:[],here:()=>true,over:()=>false,end(){}};scPlay(s);run(.3);rec('a land scene keeps the banner it had (the quest\'s rule is the quest\'s)',!!SCN&&live()==='A hint',{m:live()});run(1.2)}window.__noCamp=1;
 
  /* ---------- C. the dives: the hero is drawn by the diver, head first, with the swim drawing's stretched pose ---------- */

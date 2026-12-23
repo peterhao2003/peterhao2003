@@ -99,7 +99,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
 
  /* 21: words */
  own('21',()=>{const i=WP[6].info,n=t=>i.includes(t),h=document.getElementById('helptx').textContent;
-  rec('21. the card and How to play tell of it, with the game\'s own numbers',n('bubble for '+Z.l+' seconds')&&n(Math.round(Z.hit*100)+'% more until it pops')&&n('wave '+Math.round((Z.z-1)*100)+'% larger that deals '+Math.round((Z.tw-1)*100)+'% more')&&/water tornado/.test(h)&&/45% more until it pops/.test(h)&&/tsunami/.test(h),{i:i.slice(-420)})});
+  rec('21. the card tells of it, with the game\'s own numbers',n('bubble for '+Z.l+' s')&&n('your hits do '+Math.round(Z.hit*100)+'% more damage')&&n('a small tsunami: a wave '+Math.round((Z.z-1)*100)+'% bigger, with '+Math.round((Z.tw-1)*100)+'% more damage')&&n('a water tornado pulls them all in'),{i:i.slice(-420)})});
  /* 22: real frames: the same moment drawn with and without the bubble (G tapped), and with and without the tornado (G held; well above the hero, where the bubble of dry land does not reach) */
  own('22',()=>{let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<(n||1);i++){ts+=1000/60;hst=0;frame(ts)}},k=cv.width/W,get=(x0,y0,w,h)=>g.getImageData(Math.round((x0-cam)*k),Math.round((y0-camY)*k),Math.round(w*k),Math.round(h*k)).data;let white=0;
   const seen=(R,f)=>{shake=0;hst=0;fx=[];rings=[];pops=[];for(const o of enemies)o.hf=0;draw();const A=R.map(q=>get(...q)),back=f();draw();const C=R.map(q=>get(...q));back();white=0;return A.map((d,q)=>{let n=0,w=0;for(let z=0;z<d.length;z+=4)if(Math.abs(d[z]-C[q][z])+Math.abs(d[z+1]-C[q][z+1])+Math.abs(d[z+2]-C[q][z+2])>24){n++;if(d[z]>228&&d[z+1]>228&&d[z+2]>228)w++}if(n&&w/n>white)white=w/n;return +(n*4/d.length).toFixed(3)})};

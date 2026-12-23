@@ -32,7 +32,7 @@ try{
  P.f=1;pt(P.x-200,P.y-30);run(.1);rec('keys mode: the pointer does not turn the hero',P.f===1&&cv.style.cursor!=='none',{});
  const z0=dummy(P.x-60,G);press('e');run(.3);rel('e');rec('keys mode: he still turns to a foe behind him when he attacks',P.f===-1,{f:P.f});enemies=[];run(.6);
  /* the choice in the tab */
- openMenu('sound');const row=document.querySelector('#sg-ctl .r');rec('Control row sits above the key list, with two choices',!!row&&/Control/.test(row.textContent)&&row.querySelectorAll('button').length===2&&/Keys \(as today\)/.test(row.textContent)&&/Mouse aim/.test(row.textContent)&&!!(document.querySelector('#sg-ctl').compareDocumentPosition($('sg-keys'))&4),{});
+ openMenu('sound');const row=document.querySelector('#sg-ctl .r');rec('Control row sits above the key list, with two choices',!!row&&/Aim with/.test(row.textContent)&&[...row.querySelectorAll('button')].map(b=>b.textContent).join()==='Keys,Mouse'&&!!(document.querySelector('#sg-ctl').compareDocumentPosition($('sg-keys'))&4),{});
  document.querySelector('[data-sgw="c0:1"]').click();rec('choosing Mouse aim takes effect at once and is stored',SG.aim===true&&sgGet('ctl')==='mouse'&&JSON.parse(localStorage.getItem('cc_set1')).prefs.ctl==='mouse'&&document.querySelector('[data-sgw="c0:1"]').className==='on',{});
  rec('not in play while the camp is open',sgAim()===false,{});closeMenu();keys();rec('sgAim() in a fight',sgAim()===true,{});
  /* facing */
@@ -56,7 +56,7 @@ try{
  /* labels */
  rec('labels name the clicks',sgKey('e')==='Left click'&&sgKey('r')==='Right click'&&sgH('r')===' (RMB)'&&sgTx('No daggers left: press E by the foe')==='No daggers left: press Left click by the foe',{e:sgKey('e')});
  const chipE=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent);const vli=$('helptx').querySelector('kbd[data-sga="v"]').closest('li');
- rec('help: E chip says Left click, the lock-on row is hidden',chipE.includes('Left click')&&chipE.includes('Right click')&&getComputedStyle(vli).display==='none'&&document.querySelector('#pad button[data-k="v"]').style.display==='none'&&$('helptx').textContent.includes('25% for a mini boss'),{chipE});
+ rec('help: E chip says Left click, the lock-on row is hidden',chipE.includes('Left click')&&chipE.includes('Right click')&&getComputedStyle(vli).display==='none'&&document.querySelector('#pad button[data-k="v"]').style.display==='none'&&$('helptx').textContent.includes('25% from a mini boss'),{chipE});
  openMenu('sound');rec('the binding list shows the automatic clicks and marks lock-on as off',/Left click/.test(document.querySelector('[data-sgk="e:0"]').closest('.r').textContent)&&/off with mouse aim/.test(document.querySelector('[data-sgk="v:0"]').closest('.r').textContent),{});closeMenu();keys();
  /* aiming: a target up and to the right */
  const shot=(w,fire,wait,tx,ty,px,py)=>{st(w);if(w===0){SAVE.shs={thr:1};SAVE.she='thr';P.shcd=0}const z=dummy(P.x+tx,G+ty),h=hold(z,P.x+tx,G+ty);h();pt(P.x+px,G+py);run(.05,h);fire();if(w===3){run(.03,h);mu(window,0)}   /* the bow shoots when the button is let go (held, it draws) */
