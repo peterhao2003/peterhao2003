@@ -76,8 +76,8 @@ try{
    has&&near(sp[0],6,1e-6)&&near(sp[1],3,1e-6)&&near(sp[2],0,1e-6)&&near(sp[3],0,1e-6)&&near(wide,17,1e-6)&&near(tight,11,1e-6),out.data.reticle)}
  /* 9: the texts */
  {const html=(document.getElementById('helptx')||{}).innerHTML||'',sh=hdShort('w',3).join(' ');   /* the help page only: the page as a whole also holds this test */
-  rec('texts: the help page and the weapon info say a full draw hits 78% harder, the short line (no numbers there) says hold E for tight shots; "almost twice as hard" is gone',
-   /full draw hits 78% harder than a tap, and its arrows fly close together/.test(html)&&!/almost twice as hard/.test(html)&&/78% harder/.test(WP[3].info)&&/hold \S+ for tight shots/.test(sh)&&!/\d/.test(hdShort('w',3)[0]),{help:/78% harder than a tap/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
+  rec('texts: the weapon info says a full draw hits 78% harder and stays close together, the short line (no numbers there) says hold E for a strong shot; the help page names no other number',
+   !/almost twice as hard|\d+% harder/.test(html)&&/hits 78% harder and the arrows stay close together/.test(WP[3].info)&&/Hold \S+ for a strong shot/.test(sh)&&!/\d/.test(hdShort('w',3)[0]),{help:/\d+% harder/.test(html),twice:/almost twice as hard/.test(html),info:WP[3].info,sh})}
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();

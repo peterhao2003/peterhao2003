@@ -29,9 +29,9 @@ try{
  fresh();openMenu('save');
  const tx=$('sv-cl').textContent,hd=$('sv-h').textContent;out.data.saveText=tx;out.data.saveHead=hd;
  rec('this page is neither localhost nor inside Claude',qfWeb()===true&&!onThisMac()&&!window.claude,{});
- rec('the Save tab says the progress is kept in this browser on this device',/kept in this browser, on this device/.test(tx),{tx});
- rec('that clearing the browser\'s data removes it',/clear this browser's data[^.]*, your progress is removed/.test(tx),{tx});
- rec('and that the save code is the way to keep a copy or move it',/To keep a copy, or to move your progress to another browser or device, use the save code below/.test(tx),{tx});
+ rec('the Save tab says the progress is kept in this browser on this device',/kept only in this browser, on this device/.test(tx),{tx});
+ rec('that clearing the browser\'s data removes it',/clear the browser's data, your progress is gone too/.test(tx),{tx});
+ rec('and that the save code is the way to keep a copy or move it',/To keep a copy, or to play on another device, use the save code below/.test(tx),{tx});
  rec('it no longer talks about a Claude account or a sync',!/Claude|[Ss]ync/.test(tx)&&!/Sync/.test(hd),{tx,hd});
  rec('the Sync now button (which could do nothing here) is put away',$('sv-sync').hidden===true,{});
  rec('the save code box is still right below',!!$('sv-code')&&!!$('sv-make')&&($('sv-h').compareDocumentPosition($('sv-code'))&4)>0,{});

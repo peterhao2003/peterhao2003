@@ -32,7 +32,7 @@ try{
 
  /* 3. levels as small gold plates */
  {const n=h=>[(h.match(/class="o"/g)||[]).length,(h.match(/<i/g)||[]).length].join('/');
-  rec('a level is shown as that many gold plates',n(uiLvOf('Level 3 of 10'))==='3/10'&&n(uiLvOf('Boon, you hold x1 of 3'))==='1/3'&&n(uiLvOf('Level 0 of 10'))==='0/10'&&uiLvOf('Level 40 of 100')===''&&uiLvOf('Weapon')==='',{a:n(uiLvOf('Level 3 of 10'))});
+  rec('a level is shown as that many gold plates',n(uiLvOf('Level 3 of 10'))==='3/10'&&n(uiLvOf('Boon · 1 of 3'))==='1/3'&&n(uiLvOf('Level 0 of 10'))==='0/10'&&uiLvOf('Level 40 of 100')===''&&uiLvOf('Weapon')==='',{a:n(uiLvOf('Level 3 of 10'))});
   P.sk.vit=4;P.sk.mig=10;P.sp=9;openMenu('skills');const c=[...document.querySelectorAll('#sl .card')].map(e=>[e.querySelector('b').textContent,e.querySelectorAll('.lv i.o').length,e.querySelectorAll('.lv i').length]);closeMenu();
   const want=SK.map(q=>[q.n,P.sk[q.k]|0,10]);rec('the camp shows each skill with its own level',JSON.stringify(c)===JSON.stringify(want),{c,want})}
 
@@ -60,7 +60,7 @@ try{
   fresh({ar:['helm','chest','legs','boots'],she:'thr'});P.pk=Object.keys(PK).slice(0,2);P.eq=Object.keys(RL).slice(0,3);ST.kills=1234;ST.dealt=1234567;ST.time=7654;mode='win';newWeap=0;newSR=0;newPerk='';newRace='';newTier=0;
   let q=words(drawWin);const st=q.R[0],row=q.L.filter(e=>e.r<st[2]+40&&e.y>st[1]&&e.y<st[3]);rec('victory: the statistics stand inside their panel, eleven rows of two',q.R.length===1&&row.length>=23&&!over(row,st).length,{R:q.R,n:row.length,o:over(row,st)});
   newWeap=5;newSR=1;newPerk=Object.keys(PK)[0];newRace='goblin';newTier=5;q=words(drawWin);const wn=q.R[1],nw=wn?q.L.filter(e=>e.l>=wn[0]&&e.y>wn[1]&&e.y<wn[3]):[];
-  rec('victory: what was won stands in a panel of its own, five entries at most, every word inside',q.R.length===2&&nw.length===16&&!over(nw,wn).length&&[WP[5].n,WP[7].n,PK[newPerk].n,RC.goblin.n,'Peril 5'].every(t=>nw.some(e=>e.t===t)),{R:q.R,n:nw.length,o:wn&&over(nw,wn)});
+  rec('victory: what was won stands in a panel of its own, five entries at most, every word inside',q.R.length===2&&nw.length===16&&!over(nw,wn).length&&[WP[5].n,WP[7].n,PK[newPerk].n,RC.goblin.n,'Danger 5'].every(t=>nw.some(e=>e.t===t)),{R:q.R,n:nw.length,o:wn&&over(nw,wn)});
   rec('and it leaves the hero on the throne free, as the statistics do',!!wn&&wn[0]>=510&&wn[3]<=344&&st[2]<=290,{wn,st});newWeap=0;newSR=0;newPerk='';newRace='';newTier=0;
   mode='lose';const lo=()=>panel('Defeated','The Sunlit Spires claim another knight.',[['Endless isle reached','1234'],['Kills','12345'],['Time','123m 59s']],['Perks, relics, shields and their upgrades are kept. Skills and boons start over.',"Storm's Rage is yours for good: carry it from the Inventory in the camp."],[['Space','or tap the screen: try again'],['Right click','main menu']]);
   q=words(lo);rec('defeat: every word inside the panel, also with long names of keys',q.R.length===1&&!over(q.L,q.R[0]).length&&q.R[0][1]>60,{R:q.R,o:over(q.L,q.R[0])});mode='play';

@@ -26,7 +26,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const said=fn=>{const l=[],f=g.fillText;g.fillText=function(t){l.push(String(t));return f.apply(this,arguments)};try{fn()}finally{g.fillText=f}return l};
  const seen=()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(e=>e.remove());return c.innerHTML};
  const NAME=/Storm(?:'|&#39;|&#x27;|’)s Rage|Thunderbolt|Thunderfall/;
- const owned=h=>{const m=h.match(/(\d+) of (\d+) owned/);return m?[+m[1],+m[2]]:null};
+ const owned=h=>{const m=h.match(/(\d+) of (\d+) · \d of 2 equipped/);return m?[+m[1],+m[2]]:null};
  const lum=c=>{const v=(c.match(/[\d.]+/g)||[]).slice(0,3).map(x=>{x=+x/255;return x<=.03928?x/12.92:Math.pow((x+.055)/1.055,2.4)});return .2126*v[0]+.7152*v[1]+.0722*v[2]};
  const ratio=(a,b)=>{const x=lum(a),y=lum(b);return(Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
 
@@ -82,7 +82,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  fresh(ALL,[0]);isle(5,'meadow');for(let i=0;i<9;i++)strike();strike(1);
  const r11={mode,own:forged(7),newSR,hp:P.hp};r11.lines=said(()=>draw()).filter(l=>/Storm/.test(l));readSave(1);cleanSave();r11.kept=SAVE.wf[7];
  rec('11 a tenth strike that kills still gives it for good, and the Defeated screen says so',r11.mode==='lose'&&r11.own&&r11.newSR===1&&r11.kept===1&&
-  r11.lines.some(l=>/^Storm's Rage is yours for good/.test(l)),r11);
+  r11.lines.some(l=>/^Storm's Rage is yours forever/.test(l)),r11);
 
  /* 12. the Victory screen */
  fresh(ALL,[0]);newSR=1;if(!castleCv){setupStage(NS,routeOpts(NS)[0]);cut=null}mode='win';fade=0;g.setTransform(S,0,0,S,0,0);

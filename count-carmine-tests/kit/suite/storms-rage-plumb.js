@@ -15,7 +15,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
  const seen=()=>{const c=document.body.cloneNode(true);c.querySelectorAll('script').forEach(e=>e.remove());return c.innerHTML};
  const camp=()=>{setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];clearStage();openMenu('inv');return seen()};
  const NAME=/Storm(?:'|&#39;|&#x27;|\u2019)s Rage|Thunderbolt|Thunderfall/;   /* its name as the page may write it (not "Stormcaller" or "Arrow Storm"), or its skills' (steps 3a, 3b) */
- const owned=h=>{const m=h.match(/(\d+) of (\d+) owned/);return m?[+m[1],+m[2]]:null};
+ const owned=h=>{const m=h.match(/(\d+) of (\d+) · \d of 2 equipped/);return m?[+m[1],+m[2]]:null};
 
  /* A. switched off */
  srSet(0);fresh(ALL,[7,2]);

@@ -23,7 +23,7 @@ try{
  rec('mini boss damage x1.6: a base of 20 is 32 for the Warlord, 35.2 in his second phase',near(d1,32)&&near(d2,35.2)&&MDM===1.6,{d1,d2,MDM});
  rec('the heaviest mini boss moves take at least 25%, touching one still 15%',MPC===.25&&touchPc(m)===.15,{MPC,t:touchPc(m)});
  const help=document.getElementById('helptx').textContent;
- rec('the help says 25% for a mini boss and still 15% for touching one',help.includes('25% for a mini boss')&&help.includes('15% for a mini boss'),help.slice(help.indexOf('Touching'),help.indexOf('Touching')+400));
+ rec('the help says 25% for a mini boss and still 15% for touching one',help.includes('25% from a mini boss')&&help.includes('a mini boss 15%'),help.slice(help.indexOf('Touching'),help.indexOf('Touching')+400));
  const NEWM={warlord:['axe','hook'],archmage:['ray','well'],golem:['pillars','rocks'],necro:['skulls','cage'],duelist:['feint','riposte'],champion:['whirl','brand']};
  const bad=[];for(const t in MB)for(const mm of MB[t].mv)if(!MV[mm[0]]||typeof MV[mm[0]].go!=='function')bad.push(t+':'+mm[0]);
  const shared=[];for(const t in NEWM)for(const id of NEWM[t]){if(!MB[t].mv.some(x=>x[0]===id))bad.push('missing '+t+':'+id);for(const u in MB)if(u!==t&&MB[u].mv.some(x=>x[0]===id))shared.push(id)}

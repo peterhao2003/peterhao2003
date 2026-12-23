@@ -23,6 +23,6 @@ try{
  out.data={inUse,thrown,t1,slotTx};
  rec('bare fists: the HUD shows the Shield (X) row for the Throwing Shield they throw',inUse&&thrown&&t1.includes('Shield (X)')&&t2.includes('Shield (X)'),{inUse,thrown,t1,t2});
  rec('bare fists: the camp does not say the shield needs a sword or spear',!/needs sword(, spear or trident| or spear)/.test(slotTx),slotTx);
- rec('daggers in hand: no Shield (X) row, and the camp says it needs a sword or spear',!t3.includes('Shield (X)')&&/needs sword(, spear or trident| or spear)/.test(slotTx2),{t3,slotTx2});
+ rec('daggers in hand: no Shield (X) row, and the camp says it goes only with a sword, spear or trident',!t3.includes('Shield (X)')&&/only with sword, spear or trident/.test(slotTx2),{t3,slotTx2});
 }catch(err){rec('harness ran without throwing',false,String(err&&err.stack||err))}
 finish()})();

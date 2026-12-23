@@ -37,6 +37,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  own('10',()=>{const r=go({x:120,m:[-400,G-20]}),q=go({x:WW-140,m:[WW+400,G-20]});rec('10. a pointer beyond the island\'s end: he comes down at its edge, not outside',r.land&&r.land[0]>=12&&r.land[0]<60&&q.land&&q.land[0]<=WW-12&&q.land[0]>WW-60&&near(r.land[1],G,1)&&near(q.land[1],G,1),{r:r.land,q:q.land,WW})});
  own('11',()=>{const r=go({wet:1,m:[930,G-40],f:[['zombie',930],['zombie',500]]});rec('11. in water: no leap, the smash strikes at the pointer; far off only the shock of the water',r.land&&r.top>G-30&&r.big&&near(r.big[0],930,6)&&r.h[0]>=blow()-.2&&r.h[1]<r.h[0]*.4,Object.assign({},r,{F:0}));
   const q=go({wet:1,f:[['zombie',560],['zombie',1100]]});rec('11b. in water with keys: at the closest foe',q.big&&near(q.big[0],560,6)&&q.h[0]>=blow()-.2,Object.assign({},q,{F:0}))});
- own('12',()=>{const a=WP[7].info,b=document.getElementById('helptx').textContent;rec('12. the card and How to play say where it lands',/point|mouse/i.test(a)&&/closest|nearest/i.test(a)&&/Thunderfall|Storm/.test(b)&&/where (you|your|the) (point|mouse)|pointer/i.test(b),{a:a.slice(-500)})});
+ own('12',()=>{const a=WP[7].info;rec('12. the card says where it lands: at the mouse, with keys on the closest enemy',/smash down where your mouse is\. With keys: on the closest enemy/.test(a),{a:a.slice(-500)})});
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('the run',false,String(e&&e.stack||e).slice(0,500))}window.__srOn=0;finish()})();

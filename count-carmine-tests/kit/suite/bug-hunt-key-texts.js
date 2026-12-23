@@ -57,13 +57,13 @@ const plain={};fresh({d:0});for(const i of [5,6,7])plain[i]=sgTx(WP[i].info);
 rec('with the default keys the three weapon texts are untouched',[5,6,7].every(i=>plain[i]===WP[i].info));
 for(const [a,k] of [['e','k'],['r','l'],['g','t']]){SG.b[a]=[k,''];}sgApply();SG.pref.hud='full';
 isle(6,{goal:'rest',kind:'rest',forge:false,shop:[{k:'boon',id:'might',cost:5}]});frames(1.5);
-const gl=[...drawn].filter(s=>/by the merchant/.test(s));note('goal line drawn',gl);
-rec('M2: the rest stop\'s goal line names the player\'s key K, not E',gl.length>0&&gl.every(s=>/^K by the merchant/.test(s)),gl);
+const gl=[...drawn].filter(s=>/at the merchant/.test(s));note('goal line drawn',gl);
+rec('M2: the rest stop\'s goal line names the player\'s key K, not E',gl.length>0&&gl.every(s=>/^K at the merchant/.test(s)),gl);
 const tok=/(^|[^A-Za-z0-9'])([ERG])(?![A-Za-z0-9'])/g;
 for(const i of [5,6,7]){const t=sgTx(WP[i].info),h=[];let m;tok.lastIndex=0;while((m=tok.exec(t)))h.push(t.slice(Math.max(0,m.index-24),m.index+20));
  rec('M3: '+WP[i].n+': its card names no E, R or G any more',h.length===0,h)}
-SAVE.wf[6]=1;SAVE.oq=7;enemies=[];openMenu('inv');frames(.1);const card=[...document.querySelectorAll('#invl .card,#invl > div div')].map(e=>e.textContent).find(s=>/Trident/.test(s)&&/wait for it/.test(s))||'';
-rec('M3: the Trident\'s card in the Inventory says "K, L and T wait for it"',/K, L and T wait for it/.test(card)&&/L in the air/.test(card),{card:card.slice(0,300)});
+SAVE.wf[6]=1;SAVE.oq=7;enemies=[];openMenu('inv');frames(.1);const card=[...document.querySelectorAll('#invl .card,#invl > div div')].map(e=>e.textContent).find(s=>/Trident/.test(s)&&/Until it is back/.test(s))||'';
+rec('M3: the Trident\'s card in the Inventory says "K, L and T wait"',/Until it is back, K, L and T wait/.test(card)&&/L in the air/.test(card),{card:card.slice(0,300)});
 rec('no error',!errs().length,errs());
 
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}

@@ -11,23 +11,25 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  /* the ground is stone or earth with dark joints: a patch of it, not one point (right of the weapon bar, which is no layer) */
 const pxw=(x,y)=>{const w=61,h=31,d=g.getImageData(Math.round(x*S)-30,Math.round(y*S)-15,w,h).data;let s=0;for(let i=0;i<d.length;i+=4)s+=d[i]+d[i+1]+d[i+2];return Math.round(s/w/h)};
 const see=()=>{const p=PL.find(q=>q.x+q.w/2>cam+20&&q.x+q.w/2<cam+W-20&&!q.dead);return{sky:px(300,12),hill:px(400,350),ground:pxw(600,G+40),ledge:p?pxm(p.x+p.w/2-cam,p.y+16):99}};
+ /* nine readings a third of a second apart, the middle one of each: a firefly that crosses the hill's spot does not count. The first ledge may be one that moves, and then
+    its middle on the screen is never twice the same grain: its own picture is compared instead, dot by dot */
+ const ledPic=()=>{const c=PL[0].cv,d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let s=0;for(let i=0;i<d.length;i++)s=(s*31+d[i])%1000000007;return s};
+ const seeM=()=>{const L=[see()];for(let i=0;i<8;i++){play(.33);L.push(see())}const m=k=>L.map(o=>o[k]).sort((a,b)=>a-b)[4];return{sky:m('sky'),hill:m('hill'),ground:m('ground'),ledge:m('ledge'),pic:ledPic()}};
  const lit=o=>o.sky>30&&o.hill>30&&o.ground>30&&o.ledge>30;
  /* the same picture: sky and hills to the value; the ground within 12, because in about one run of four a firefly crosses the patch that is
-    measured (it moves the mean by up to 8; a lost ground reads less than 30 instead of 122); the ledge within a margin, because a ledge bobs by parts of a pixel. One pixel of
-    it fell on a neighbouring grain of its texture now and then (the check failed in about one run of six, and once more by 70 against 60 in a
-    full suite run on 2026-12-22), so the ledge is read as the mean of a block of pixels (pxm) */
- const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&Math.abs(a.ground-b.ground)<=12&&Math.abs(a.ledge-b.ledge)<=60;
+    measured (it moves the mean by up to 8; a lost ground reads less than 30 instead of 122); the ledge by its own picture */
+ const same=(a,b)=>a.sky===b.sky&&a.hill===b.hill&&Math.abs(a.ground-b.ground)<=12&&a.pic===b.pic&&a.ledge>30&&b.ledge>30;
  const layers=()=>[groundCv].concat(BGC?Object.values(BGC).map(v=>v&&v.cv||v):[],PL.map(p=>p.cv)).filter(c=>c&&c.getContext);
  const heals=()=>typeof kbHeals==='number'?kbHeals:0;
 
  /* 1. the browser throws the contents of the layers away */
- isle(19);play(1.5);const a0=see(),S0=S,h0=heals();rec('island 20 in dusk is painted to begin with',lit(a0),a0);
+ isle(19);play(1.5);const a0=seeM(),S0=S,h0=heals();rec('island 20 in dusk is painted to begin with',lit(a0),a0);
  const rs=[P.x,P.hp,P.st,enemies.length,PL.length,wv];
  layers().forEach(c=>{c.width=c.width});play(.05);const a1=see();
  rec('(the test really blanks the layers: the screen is black right after)',!lit(a1)&&a1.sky<30&&a1.ground<30,a1);
  play(3.5);const a2=see();
  rec('layers that lost their contents are painted again within 3.5 s',lit(a2),a2);
- rec('the picture is the same as before the loss',same(a2,a0),{a0,a2});
+ const a2m=seeM();rec('the picture is the same as before the loss',same(a2m,a0),{a0,a2m});
  rec('the scale and the game state are untouched by the repaint',S===S0&&JSON.stringify(rs)===JSON.stringify([P.x,P.hp,P.st,enemies.length,PL.length,wv]),{S,S0});
  /* 1b. only the sky is lost (an opaque layer) */
  BGC.far.cv.width=BGC.far.cv.width;play(kbLayers().length+2);const a3=see();rec('a lost sky alone is found by the round of single looks (one picture a second) and painted again within '+(kbLayers().length+2)+' s',lit(a3),a3);play(1.5);   /* the new pictures are looked at once before the next loss */

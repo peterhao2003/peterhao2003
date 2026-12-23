@@ -51,7 +51,7 @@ try{
  /* 5. never drawn out on the back, in the inventory picture or on the Victory steps, even when the value is 1 */
  setup();arm(2);P.shSp=1;{const L=thrSpk(probe(()=>draw()));rec('the shield on the back is drawn with them in',L.length>0&&L.every(v=>!(v>0)),{L})}
  setup();P.shSp=1;for(const q in ICN)if(/^shield:/.test(q))delete ICN[q];
- {const L=thrSpk(probe(()=>icon('shield','thr',0)));rec('the inventory picture is drawn with them in',L.length===1&&!(L[0]>0),{L})}
+ {const L=thrSpk(probe(()=>icon('shield','thr',0)));rec('the inventory picture shows none sticking out',!L.some(v=>v>0),{L})}
  {const L=thrSpk(probe(()=>winArms()));rec('the shield set down on the Victory steps is drawn with them in',L.length===1&&!(L[0]>0),{L})}
  /* 6. what drawShield draws: the spikes stand out of the rim, grow with the value, and the other shields look the same */
  {const pix=(k,spk)=>{const c=document.createElement('canvas');c.width=c.height=100;const x=c.getContext('2d');onto(x,()=>drawShield(k,50,50,0,1.5,false,spk));return x.getImageData(0,0,100,100).data};

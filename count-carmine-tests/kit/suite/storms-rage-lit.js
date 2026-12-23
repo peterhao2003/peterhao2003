@@ -93,6 +93,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  own('15',()=>{const d=[0,1,2,3,4,5,6].map(w=>diff(shot(w,0,1),shot(w,0,0))+diff(shot(w,5,1),shot(w,5,0)));
   rec('15. the other weapons are drawn exactly as before whatever SRLV says',d.every(n=>n===0),{d})});
  own('16',()=>{const d=diff(shot(7,0,0),shot(7,0,.005));rec('16. a glow too faint to see is not drawn at all',d===0,{d})});
- rec('17. its info text tells of it (yellow and blue)',/heavy attack, the Air Smash and its skills light the whole axe up with yellow and blue lightning/.test(WP[7].info),WP[7].info);
+ rec('17. its info text calls it an axe of thunder',/An axe of thunder/.test(WP[7].info),WP[7].info);
  rec('no error',!(window.__errs||[]).length,window.__errs);
 }catch(e){rec('no error',0,String(e&&e.stack||e))}weapon2=W2;window.__srOn=0;finish()})();

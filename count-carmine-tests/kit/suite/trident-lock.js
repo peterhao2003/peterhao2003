@@ -37,8 +37,8 @@ try{
  /* 3. it was the only weapon carried */
  fresh(2,()=>{SAVE.wf[6]=1;SAVE.wl=[6]});{const s=st();rec('quest live, the locked trident was the only weapon carried: the sword is in the hand, the list is kept',s.car==='0'&&s.w===0&&s.wl==='6',s)}
  /* 4. the inventory says why */
- fresh(2,own);{const h=camp();rec('the inventory shows the owner\'s trident as locked until the quest is won',/locked until you win the ocean quest/.test(h),{n:h.length})}
- fresh(2);{const h=camp();rec('and for a player without one: won in the ocean quest',/won in the ocean quest/.test(h)&&!/locked until you win the ocean quest/.test(h),{n:h.length})}
+ fresh(2,own);{const h=camp();rec('the inventory shows the owner\'s trident as locked until the quest is won',/Locked until you win the ocean quest/.test(h),{n:h.length})}
+ fresh(2);{const h=camp();rec('and for a player without one: won in the ocean quest',/Win it in the ocean quest/.test(h)&&!/Locked until you win the ocean quest/.test(h),{n:h.length})}
  /* 5. a run saved with it in the hand continues with another weapon */
  localStorage.clear();localStorage.setItem(sKey(1),saveJson);readSave(1);cleanSave();readRun(1);RUN=run0;{const ok=!!RUN;if(ok)resumeRun();cut=null;const s=st();
   rec('a run saved with the trident in the hand (before the quest went live) continues with the other weapon',runW===6&&ok&&mode==='play'&&s.lock&&s.w===2&&s.car==='2'&&s.wl==='6,2',{runW,ok,mode,s})}

@@ -45,13 +45,13 @@ try{
   trail:{v:n=>{stage(7);S('trail',n);P.w=0;stats();safe();P.dcd=0;P.dash=0;ground(300);P.f=1;const o=foe('skeleton',360);o.hp=o.mh=1e6;o.guard=0;hl=[];press('c');step(DT);rel('c');run(.4);return hl.filter(h=>h.k==='L').reduce((s,h)=>s+h.a,0)},want:[9,13.5,18],txt:['9','13.5','18']},
   trail2:{k:'trail',v:n=>{stage(7);S('trail',n);P.w=1;stats();safe();P.dcd=0;P.dash=0;ground(300);P.f=1;const o=foe('skeleton',360);o.hp=o.mh=1e6;o.guard=0;hl=[];press('c');step(DT);rel('c');run(.4);return hl.filter(h=>h.k==='L').reduce((s,h)=>s+h.a,0)},want:[5,7.5,10],txt:['+5','+7.5','+10']},
   /* Splitting Shots: count the extra projectiles in units of one full-damage projectile */
-  split:{v:n=>{stage(7);S('split',n);P.w=0;stats();P.sk.kni=0;knives=[];throwQ();return knives.reduce((s,k)=>s+k.d,0)/6},want:[1,1.5,2],txt:['one extra projectile','half damage','full damage']},
+  split:{v:n=>{stage(7);S('split',n);P.w=0;stats();P.sk.kni=0;knives=[];throwQ();return knives.reduce((s,k)=>s+k.d,0)/6},want:[1,1.5,2],txt:['One more arrow, knife or blood orb','half damage','full damage']},
   split2:{k:'split',v:n=>{stage(7);S('split',n);P.w=3;stats();P.lock=null;knives=[];P.bqN=9;strike('L');return knives.reduce((s,k)=>s+k.d,0)/WP[3].L.d},want:[1.25/1.65*1.25,1.25/1.65*1.25,1.25/1.65*1.25]}   /* the reworked bow: a tap deals 1.25/1.65 x 1.25 (about 0.947: the tap that made a full draw 65% more, then the owner's +25% for the light shot) and a light shot lets at most 3 arrows fly, so every copy past the first adds nothing to it */,
   split3:{k:'split',v:n=>{stage(7);SAVE.race='vampire';P.w=5;S('split',n);P.sk.kni=0;knives=[];throwQ();const r=knives.reduce((s,k)=>s+k.d,0)/7;SAVE.race='human';stats();return r},want:[1,1.5,2]},
   /* Cloud Boots: the boon's air jumps, each counted as (its launch speed / a full air jump's)^2, i.e. by height */
   hop:{v:n=>{stage(7);S('hop',n);const base=2;let h=0;keys();ground(400);press('w');step(DT);rel('w');step(DT);
    for(let j=0;j<6;j++){safe();P.y=G-300;P.on=false;P.vy=0;const jc=P.jc;press('w');step(DT);rel('w');step(DT);if(P.jc===jc)break;if(P.jc>base)h+=Math.pow(-(P.vy-1800*2*DT)/520,2)}
-   return h},want:[1,1.5,2],tol:.08,txt:['One extra jump','half as high','full height']},
+   return h},want:[1,1.5,2],tol:.08,txt:['One more jump in the air','half as high','full height']},
   dcan:{v:n=>{stage(7);S('dcan',n);safe();P.dcd=0;P.dash=0;ground(400);P.act='H';P.e=0;P.st=50;press('c');step(DT);rel('c');return P.dash>0?50-P.st:-1},abs:1,want:[22,11,0],tol:.6,txt:['half the stamina','no stamina']}};
  /* gravity used by the jump spy above: read it from one free-fall step */
  stage(7);ground(400);P.y=G-300;P.on=false;P.vy=0;keys();step(DT);const g1=P.vy/DT;out.data.grav=g1;
@@ -91,12 +91,12 @@ try{
 
  /* the cards: copies held and what the next copy adds */
  stage(7);P.bo={haste:1,might:3};stats();BOFF={ids:['haste','might','vigor'],done:''};pending=true;menuOpen=true;mtab='next';render();
- const bnl=$('bnl').innerHTML,bll=$('bll').innerHTML;
- rec('offer cards show x1/x3/x0 and the next copy',bnl.includes('you hold x1 of 3')&&bnl.includes('Next copy (x2): +6% more (+18% in all)')&&bnl.includes('you hold x3 of 3')&&bnl.includes('Fully stacked (x3)')&&bnl.includes('you hold x0 of 3'),bnl.slice(0,900));
- rec('the boon list shows copies held',bll.includes('You hold x1 of 3')&&bll.includes('You hold x3 of 3')&&bll.includes('Not taken · stacks to x3'),bll.slice(0,500));
- CUR.shop=[{k:'boon',id:'haste',cost:1,sold:0},{k:'boon',id:'might',cost:1,sold:0}];CUR.goal='rest';mode='play';mtab='shop';render();const shl=$('shl').innerHTML;
- rec('the shop card shows copies held, the next copy, and a full boon is "At top level"',shl.includes('you hold x1 of 3')&&shl.includes('Next copy (x2)')&&shl.includes('At top level'),shl.slice(0,900));
- mtab='run';render();const rl=$('tab-run').innerHTML;rec('the run tab shows x1 of 3 and x3 of 3',rl.includes('x1 of 3')&&rl.includes('x3 of 3'),rl.slice(0,400));
+ const bnT=$('bnl').textContent,blT=$('bll').textContent;
+ rec('offer cards show how many of 3 you have and the next copy',/Boon · 1 of 3/.test(bnT)&&/x2 \(next\): \+18% in all/.test(bnT)&&/Boon · 3 of 3/.test(bnT)&&/You have all 3/.test(bnT)&&/Boon · 0 of 3/.test(bnT),bnT.slice(0,900));
+ rec('the boon list shows copies held',blT.includes('Boon · 1 of 3')&&blT.includes('Boon · 3 of 3')&&blT.includes('Not taken yet'),blT.slice(0,500));
+ CUR.shop=[{k:'boon',id:'haste',cost:1,sold:0},{k:'boon',id:'might',cost:1,sold:0}];CUR.goal='rest';mode='play';mtab='shop';render();const shT=$('shl').textContent;
+ rec('the shop card shows copies held, the next copy, and a full boon is at its "Highest level"',shT.includes('Boon · 1 of 3')&&shT.includes('x2 (next)')&&shT.includes('Highest level'),shT.slice(0,900));
+ mtab='run';render();const rl=$('tab-run').textContent;rec('the run tab shows 1 of 3 and 3 of 3',rl.includes('Boon · 1 of 3')&&rl.includes('Boon · 3 of 3'),rl.slice(0,400));
  menuOpen=false;$('menu').hidden=true;
 
  /* an old run: Whetstone and Hearty Meal held 4 times, an offer that holds both */

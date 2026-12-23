@@ -25,7 +25,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  CUR.forge=1;cleared=true;openMenu('forge');render();tabs.push(['forge',snap('forge')]);
  CUR.shop=[{k:'boon',id:'might',cost:1,sold:0},{k:'armor',id:Object.keys(AR)[2],cost:1,sold:0}];CUR.goal='rest';mtab='shop';openMenu('shop');render();tabs.push(['shop',snap('shop')]);
  openMenu('admin');render();tabs.push(['admin',snap('admin')]);ADM=true;render();render();tabs.push(['admin unlocked',snap('admin')]);ADM=false;render();
- const unknown=[],arrows=[],starts=[],OPEN=['forge:The forge'];   /* shows although it is not its tab's first section */
+ const unknown=[],arrows=[],starts=[],OPEN=['forge:Make a weapon'];   /* shows although it is not its tab's first section */
  for(const [t,L] of tabs){let first=true;for(const h of L){const k=h.k,fixed=k==='bnh'||k==='rth';
    if(!fixed&&!CFT[k])unknown.push(k);if(h.n!==(fixed?0:1))arrows.push([k,h.n]);
    if(h.hid)continue;   /* a box the game keeps hidden (the online save; the lock once unlocked) */
@@ -36,7 +36,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  rec('each tab opens with its first section showing and the others folded (the forge shows both); the boon offer and the way ahead show',!starts.length,starts);
  /* 1b. the forge: Enhance a weapon on top and showing, with a button in view for each weapon carried; The forge under it, showing too */
  {const L=tabs.find(t=>t[0]==='forge')[1];
-  rec('the forge tab: Enhance a weapon is its first section and shows, The forge comes next and shows too',L.length===2&&L[0].k==='forge:Enhance a weapon'&&L[0].sh===true&&L[1].k==='forge:The forge'&&L[1].sh===true,L.map(h=>h.k+' '+h.sh));
+  rec('the forge tab: Enhance a weapon is its first section and shows, Make a weapon comes next and shows too',L.length===2&&L[0].k==='forge:Enhance a weapon'&&L[0].sh===true&&L[1].k==='forge:Make a weapon'&&L[1].sh===true,L.map(h=>h.k+' '+h.sh));
   CUR.forge=1;cleared=true;gs.fu=0;openMenu('forge');render();const eb=[...$('fgel').querySelectorAll('[data-enh]')];
   rec('every weapon carried has its Enhance button in view, and it can be pressed',eb.length===carried().length&&eb.length>0&&eb.every(visible)&&eb.every(b=>!b.disabled),{n:eb.length,c:carried(),vis:eb.map(visible),dis:eb.map(b=>b.disabled)});
   sgSet('cfold','d');CFO=null;render();
@@ -46,7 +46,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   arrow('forge:Enhance a weapon').click();rec('opened again, the preference is empty',shown(head('forge:Enhance a weapon'))===true&&sgGet('cfold','x')==='',{cf:sgGet('cfold','x')});
   if(hdOn()){SAVE.wf[2]=0;render();let c=$('fgl').querySelector('[data-forge="2"]');while(c&&!(c.querySelector&&c.querySelector('details.hdd')))c=c.parentElement;
    const hs=c&&c.querySelector('.hds'),hf=c&&c.querySelector('.hdf');
-   rec('a forge card shows the weapon\'s short line with Details, keeps the full text, and names the cost only above the name',!!hs&&!!hf&&!/Forging it takes/.test(hs.textContent)&&hf.textContent.includes(WP[2].info.slice(0,40))&&/needs /.test(c.textContent),{hs:hs&&hs.textContent,c:c&&c.textContent.slice(0,160)});
+   rec('a forge card shows the weapon\'s short line with Details, keeps the full text, and names the cost only above the name',!!hs&&!!hf&&!/To make it you need/.test(hs.textContent)&&hf.textContent.includes((e=>{e.innerHTML=WP[2].info;return e.textContent})(document.createElement('div')).slice(0,40))&&/Needs /.test(c.textContent),{hs:hs&&hs.textContent,c:c&&c.textContent.slice(0,160)});
    SAVE.wf[2]=1;render()}}
  /* 2. the arrow's words come from CSS: the heading's own text is as it was */
  openMenu('inv');const wh=head('inv:Weapons');
@@ -86,7 +86,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  sa.click();rec('and it still folds',shown(head('sn-lh'))===false,{});q.value='';q.dispatchEvent(new Event('input',{bubbles:true}));
  /* 9. a heading with nothing under it has no arrow */
  fresh(true);openMenu('inv');const av=head('avh');
- rec('with everything found, "Still to find" has nothing under it and no arrow',/found every piece/.test(av.textContent)&&!av.querySelector('.cfb'),{t:av.textContent});
+ rec('with everything found, "Still to find" has nothing under it and no arrow',/found everything/.test(av.textContent)&&!av.querySelector('.cfb'),{t:av.textContent});
  /* 10. a camp locked by foes (the island not cleared) still folds and opens */
  fresh();setupStage(6);cut=null;openMenu('inv');const lockOK=!campFull();a=arrow('inv:Shields');
  const dis=[...$('tab-inv').querySelectorAll('button:not(.cfb)')].every(b=>b.disabled);a.click();
