@@ -2531,7 +2531,7 @@ function drAdd(q){if(q.k==='flash'){if(DR.fs>0)return;DR.fs=.9}if(DR.L.length<DR
 function drKick(x,y){if(calm())return;DR.kx=clamp(DR.kx+x,-14,14);DR.ky=clamp(DR.ky+y,-14,14)}
 function drName(o,id){const n=(DRN[drT(o)]||{})[id];if(!n||DR.sn[id])return;DR.sn[id]=1;DR.tt={s:n,c:o===B?BRED:MB[o.t].col,t:0,m:1.5,z:1}}
 /* the blow falls: what a move lets go when its wind-up ends */
-const DRCAST={bolts:1,fan:1,summon:1,wraiths:1,rain:1,ray:1,well:1,stars:1,skulls:1,cage:1,circles:1,blink:1,boulder:1,axe:1,hook:1,beam:1,pillars:1,rocks:1,spikes:1,vanish:1,flare:1,brand:1,cast:1,orbs:1,geyser:1,lance:1,mirror:1,tide:1,nova1:1,blades:1,vortex:1,cheq:1,duel:1,maScythe:1,maGrasp:1,maGeyser:1};
+const DRCAST={snap:1,flick:1,bolts:1,fan:1,summon:1,wraiths:1,rain:1,ray:1,well:1,stars:1,skulls:1,cage:1,circles:1,blink:1,boulder:1,axe:1,hook:1,beam:1,pillars:1,rocks:1,spikes:1,vanish:1,flare:1,brand:1,cast:1,orbs:1,geyser:1,lance:1,mirror:1,tide:1,nova1:1,blades:1,vortex:1,cheq:1,duel:1,maScythe:1,maGrasp:1,maGeyser:1};
 function drGo(o,id,k){const p=drPt(o),c=o===B?BRED:MB[o.t].col;if(DRCAST[id])drAdd({k:'cast',x:p.x,y:p.y,c,r:46+60*k,m:.34});
  if(id==='slam'||id==='floor'||id==='rocks'||id==='wave'||id==='pillars'){const y=o===B?G:o.y;drAdd({k:'slab',x:o.x,y,r:70+80*k,c,m:.95});drAdd({k:'crack',x:o.x,y,r:110+110*k,c,m:1.5});drAdd({k:'dust',x:o.x,y,r:80+70*k,m:.8});drKick(0,5+5*k)}
  if(id==='leap'||id==='sm1'||id==='sm3'||id==='dive1'||id==='cah1'){drAdd({k:'dust',x:o.x,y:o===B?G:o.y,r:70,m:.6});drKick(0,-4)}}
@@ -2741,7 +2741,7 @@ const TOUCHB={sm1:1,sm2:1,sm3:1,dive1:1,dive2:1,dive3:1,grab1:1,grab2:1,swarm1:1
 let touchTip=0;
 function touchPc(o){if(o===B)return[0,.2,.25,.3][B.ph]||.2;if(o.mini)return .15;if(o.child)return .05;return clamp(.05+.1*(((EN[o.t]&&EN[o.t].hp)||8)-8)/102,.05,.15)}
 function touchBox(o){if(o===B)return{x:16,y0:B.y-40,y1:B.y+34};const s=o.sc||1;if(FLY[o.t])return{x:14,y0:o.y-16,y1:o.y+16};return{x:12*s,y0:o.y-40*s,y1:o.y}}
-const touchOff=o=>(o.oq&&!o.oqTch)||o.t==='totem'||o.t==='tgob'||o.t==='slime'||o.t==='bat'||o.loot>0||o.d>0||o.s==='stagger'||o.s==='down'||trZIn(o)||!!o.inv||(o.t==='wraith'&&(o.phz||o.s==='wind'))||(o.t==='wolf'&&o.s==='leap')||(o.t==='harpy'&&o.s==='swoop')||(o.mini&&o.s==='run');
+const touchOff=o=>(o.oq&&!o.oqTch)||o.t==='totem'||o.t==='tgob'||o.t==='slime'||o.t==='bat'||o.loot>0||o.d>0||o.s==='stagger'||o.s==='down'||trZIn(o)||!!o.inv||(o.t==='wraith'&&(o.phz||o.s==='wind'))||o.s==='leap'||o.s==='lunge'||(o.t==='harpy'&&o.s==='swoop')||(o.mini&&o.s==='run');
 function touchFoes(dt){
  if(P.dash>0&&(P.phantom||P.vamp)||P.sk0)P.tgh=.3;else if(P.tgh>0)P.tgh-=dt;
  /* a foe that cannot touch you now (dazed, down, see-through or winding up as a wraith, mid-leap, mid-swoop, mid-charge, running off with a dagger)
@@ -7807,9 +7807,9 @@ function dots(o,dt){
  d*=P.mul;o.hp-=d;bdHit(o,d,1);ST.dealt+=d;SS.dealt+=d;o.da=(o.da||0)+d;o.dq=(o.dq||0)+dt;
  if(o.dq>.5){pops.push({x:o.x+(rnd()-.5)*10,y:cy(o)-30,t:''+Math.max(1,Math.round(o.da)),l:.6,c:o.bl>0?'#e0304a':'#ff9a3a'});o.da=0;o.dq=0}
  afterHit(o)}
-function lob(o,kind,d,pc){const ad=Math.abs(P.x-o.x),t=clamp(ad/260,.55,1.3),x0=o.x+o.f*14,y0=o.y-34*(o.sc||1);
- eshots.push({kind,x:x0,y:y0,vx:(P.x-x0)/t,vy:((P.y-26)-y0)/t-.5*GR*t,gy:GR,d,rot:0,pc})}
-function shoot(o,kind,d,spd,off,col){const x=o.x+o.f*14,y=o===B?o.y-12:(FLY[o.t]?o.y:o.y-30*(o.sc||1)),an=Math.atan2((P.y-26)-y,P.x-x)+(off||0);
+function lob(o,kind,d,pc){const x0=o.x+o.f*14,y0=o.y-34*(o.sc||1);let L=P,t=1;for(let i=0;i<3;i++){t=clamp(Math.abs(L.x-o.x)/260,.55,1.3);L=klLead(t)}   /* thrown at where he will be when it comes down (kl) */
+ eshots.push({kind,x:x0,y:y0,vx:(L.x-x0)/t,vy:((L.y-26)-y0)/t-.5*GR*t,gy:GR,d,rot:0,pc})}
+function shoot(o,kind,d,spd,off,col){const x=o.x+o.f*14,y=o===B?o.y-12:(FLY[o.t]?o.y:o.y-30*(o.sc||1)),L=klAim(x,y,spd),an=Math.atan2((L.y-26)-y,L.x-x)+(off||0);   /* at where he will be when it arrives (kl) */
  eshots.push({kind,x,y,vx:Math.cos(an)*spd,vy:Math.sin(an)*spd,d,c:col,rot:an,sz:o===B?BPR[B.ph]:1})}
 function wave(x,vx,d,c){eshots.push({kind:'wave',x:clamp(x,5,WW-5),y:G-8,vx,vy:0,d,c})}
 
@@ -7820,14 +7820,16 @@ function upBat(o,dt,dx,sl){
  const dy=P.y-26-o.y,d=Math.hypot(dx,dy)||1,v=150*sl;if(d>260)o.sw3d=0;else if(d<170&&!o.sw3d){o.sw3d=1;sw3s('bat_screech',o,o.boss?.55:.7)}   /* sl: slowed by frost, faster when Swift */
  o.x+=dx/d*v*dt;o.y+=dy/d*v*dt+Math.sin(o.a*.5)*40*dt;
  if(d<26&&foeHit(o,o.dm||7,8,34)){sw3s('foe_die',o,.4,1.6);o.dead=1;spark(o.x,o.y,'#7a2a7a',8)}}   /* dm: the Count's own bats carry his damage */
+const KLH=[430,460,500,530];   /* the harpy's swoop, px a second, by difficulty */
 function upHarpy(o,dt,dx,ad,sl){
  o.a+=dt*10;
  if(o.s==='stagger'){o.tm-=dt;o.y=Math.min(G-20,o.y+120*dt);if(o.tm<=0){o.s='idle';o.tm=.6}return}
  if(o.s==='idle'){const sd=dx>0?-1:1,tx=clamp(P.x+sd*170,30,WW-30),ty=Math.max(CUR.tall?-1300:50,P.y-150);
   o.x+=clamp(tx-o.x,-1,1)*Math.min(Math.abs(tx-o.x),130*sl*dt);o.y+=clamp(ty-o.y,-1,1)*Math.min(Math.abs(ty-o.y),110*dt);
   o.tm-=dt;if(o.tm<=0&&ad<320){sw3s('foe_windup',o,.6,1.3);o.s='wind';o.tm=.5}}
- else if(o.s==='wind'){o.tm-=dt;if(o.tm<=0){const tx=P.x,ty=P.y-24,d=Math.hypot(tx-o.x,ty-o.y)||1;o.vx=(tx-o.x)/d*430*sl;o.vy2=(ty-o.y)/d*430*sl;sw3s('harpy_swoop',o);o.s='swoop';o.tm=.75;o.hitd=0}}
- else if(o.s==='swoop'){o.x+=o.vx*dt;o.y=Math.min(o.y+o.vy2*dt,G-18);o.tm-=dt;o.f=sgn(o.vx);
+ else if(o.s==='wind'){o.tm-=dt;if(o.tm<=0){const v=KLH[DIFF]||500,L=klAim(o.x,o.y,v),tx=L.x,ty=L.y-24,d=Math.hypot(tx-o.x,ty-o.y)||1;o.vx=(tx-o.x)/d*v*sl;o.vy2=(ty-o.y)/d*v*sl;sw3s('harpy_swoop',o);o.s='swoop';o.tm=DIFF?.95:.75;o.hitd=0}}
+ else if(o.s==='swoop'){if(DIFF>0&&(P.x-o.x)*o.vx+(P.y-24-o.y)*o.vy2>0){const a=Math.atan2(o.vy2,o.vx),v=Math.hypot(o.vx,o.vy2);let d=Math.atan2(P.y-24-o.y,P.x-o.x)-a;d=Math.atan2(Math.sin(d),Math.cos(d));const n=a+clamp(d,-1.3*dt,1.3*dt);o.vx=Math.cos(n)*v;o.vy2=Math.sin(n)*v}   /* it bends a little after him until it has passed him */
+  o.x+=o.vx*dt;o.y=Math.min(o.y+o.vy2*dt,G-18);o.tm-=dt;o.f=sgn(o.vx);
   if(!o.hitd&&Math.abs(P.x-o.x)<30&&Math.abs((P.y-24)-o.y)<34){o.hitd=1;if(foeHit(o,EN.harpy.dmg,14,44)===2){o.s='stagger';o.tm=1.5+frz();return}}
   if(o.tm<=0){o.s='idle';o.tm=1.8;o.ng=.4}}
  o.x=clamp(o.x,20,WW-20)}
@@ -7835,22 +7837,109 @@ function upWraith(o,dt,dx,ad,sl){
  o.a+=dt*4;
  if(o.s==='stagger'){o.phz=0;o.tm-=dt;if(o.tm<=0){sw3s('wraith_phase',o,.6,.9);o.s='idle';o.tm=.5}return}
  const ty=P.y-30+Math.sin(o.a)*8;
- if(o.s==='idle'){o.phz=1;if(ad>50)o.x+=o.f*70*sl*dt;o.y+=clamp(ty-o.y,-1,1)*Math.min(Math.abs(ty-o.y),90*dt);
-  o.tm-=dt;if(o.tm<=0&&ad<70&&Math.abs(ty-o.y)<30){sw3s('wraith_phase',o,.7,1.1);o.s='wind';o.tm=.55;o.phz=0}}
- else if(o.s==='wind'){o.tm-=dt;if(o.tm<=0){o.af=.15;sw3s('wraith_strike',o);if(foeHit(o,EN.wraith.dmg,16,74)===2){o.s='stagger';o.tm=1.8+frz()}else{o.s='solid';o.tm=1.3}}}
+ if(o.s==='idle'){o.phz=1;if(ad>50)o.x+=o.f*(ad>150?120:85)*sl*dt;o.y+=clamp(ty-o.y,-1,1)*Math.min(Math.abs(ty-o.y),110*dt);
+  o.tm-=dt;if(o.tm<=0&&klMay()&&Math.abs(klLead(.5).x-o.x)<112&&Math.abs(ty-o.y)<70){sw3s('wraith_phase',o,.7,1.1);o.s='wind';o.tm=.55;o.phz=0}}
+ else if(o.s==='wind'){o.tm-=dt;   /* it glides along with him while it winds up, and holds still for the last tenth of a second */
+  if(o.tm>.1){const L=klLead(.1),gx=L.x-o.x;if(Math.abs(gx)>34)o.x+=sgn(gx)*Math.min(Math.abs(gx)-34,(DIFF?205:150)*sl*dt);const ly=L.y-30;o.y+=clamp(ly-o.y,-1,1)*Math.min(Math.abs(ly-o.y),(DIFF?150:90)*dt)}
+  if(o.tm<=0){o.af=.15;sw3s('wraith_strike',o);if(foeHit(o,EN.wraith.dmg,16,74)===2){o.s='stagger';o.tm=1.8+frz()}else{o.s='solid';o.tm=1.3}}}
  else{o.tm-=dt;if(o.tm<=0){sw3s('wraith_phase',o,.6,.9);o.s='idle';o.tm=1.2}}}
 /* the sniper never leaves its ledge. While it is in view it aims a line at you for SNA s (for the last SNL s the line stops following you and flashes),
    then looses one fast, deadly arrow along it. A parry sends the arrow back at it; a block stops it but costs a lot of stamina */
 const SNA=1.1,SNL=.3,SNV=820;
 function upSniper(o,dt,ad){
  if(o.ax===undefined)o.ax=o.x;o.x=o.ax;o.vx=0;
- const y=o.y-30,aim=()=>Math.atan2((P.y-26)-y,P.x-(o.x+o.f*14)),seen=o.x>cam-10&&o.x<cam+W+10&&ad<900;
+ const y=o.y-30,aim=()=>{const L=P.on?{x:P.x+KLV*.12*(KLS[DIFF]||1),y:P.y}:klLead(SNL+Math.abs(P.x-o.x)/SNV);return Math.atan2((L.y-26)-y,L.x-(o.x+o.f*14))},seen=o.x>cam-10&&o.x<cam+W+10&&ad<900;
  if(o.s!=='wind'){o.tm-=dt;if(o.tm<=0&&seen&&!cut){sw3s('sniper_aim',o,.6);o.s='wind';o.tm=SNA;o.an=aim();hintOnce('sniper','A sniper on the high ledge! Its arrows hit hard: tap F just as one arrives to parry it back')}return}
  o.tm-=dt;if(o.tm<=SNL&&o.tm+dt>SNL)sw3s('sw3_sniper_lock',o,.6);if(o.tm>SNL)o.an=aim();o.f=Math.cos(o.an)>=0?1:-1;
  if(o.tm<=0){const bx=o.x+o.f*14;eshots.push({kind:'snipe',x:bx,y,vx:Math.cos(o.an)*SNV,vy:Math.sin(o.an)*SNV,d:EN.sniper.dmg,pc:.25,rot:o.an,src:o});sw3s('sniper_shot',o);spark(bx,y,'#ffd24a',8);o.s='idle';o.tm=2.6+rnd()*1.2}}
 /* a parried sniper arrow flies back, homing on the sniper that loosed it: it always kills it, and hurts any foe on the way */
 function deflect(a){sfx('arrow_deflect',{x:a.x});const t=a.src&&!a.src.dead&&enemies.includes(a.src)?a.src:null,an=t?Math.atan2(cy(t)-a.y,t.x-a.x):Math.atan2(-a.vy,-a.vx);
  knives.push({x:a.x,y:a.y,vx:Math.cos(an)*1000,vy:Math.sin(an)*1000,a:0,d:30,k:'K',ar:1,pierce:1,hit:[],c:'#ffd24a',tr:0,lk:t,dfl:t});pops.push({x:P.x,y:P.y-80,t:'Deflected!',l:.9,c:'#ffd24a',big:1})}
+/* ================= kl: moves that find you =================
+   The owner, 2026-12-23: "could you rework some mini boss, boss reuglarf enemy moves to be more ffective at killing". Measured first, with six heroes who play by
+   themselves (docs/game-notes.md, "Moves that find you"): nearly every weak move aimed at where the hero IS, and he runs 270 a second, so half a second of warning left him
+   135 away from the blow; and a hero who kept jumping was never hit by most foes. Since then everything that aims asks klLead where he will BE, a foe starts its blow
+   when he is about to come into reach (not when he already stands there), walks on while it winds up and throws itself into the blow, and nearly every kind has an answer to a
+   hero in the air. What the hero can do stays the same: every blow is warned as long as before, points one way for its last tenth of a second, and is parried, blocked,
+   dashed through or jumped over. Who changes his way at the last moment is missed.
+   KLS: how much of his run they read, by difficulty (Easy half of it); KLT: how many foes may go for him at the same time, the others keep a little away and wait their turn;
+   KLG: how far they throw themselves (a share of the table's go) */
+const KLS=[.5,.75,1,1],KLT=[2,2,3,4],KLG=[.7,.9,1,1.1],KLP=[1.3,1.2,1.05,.95];
+let KLV=0,KLN=0,KLJ=0;   /* the hero's run, smoothed over a sixth of a second (px a second), how many foes are going for him now, and what share of the last seconds he spent in the air */
+const KLA={wind:1,lunge:1,crouch:1,leap:1,swoop:1},KLF={archer:1,spitter:1,shaman:1,sniper:1,totem:1,tgob:1};
+function klStep(dt){const v=P.dash>0||P.stun>0?0:P.ivx||0;KLV+=(v-KLV)*Math.min(1,dt*7);KLJ+=((P.on?0:1)-KLJ)*Math.min(1,dt*.9);KLN=0;for(const o of enemies)if(!o.dead&&!o.mini&&!o.oq&&!KLF[o.t]&&KLA[o.s])KLN++}
+const klMay=()=>KLN<(KLT[DIFF]||3);
+/* where the hero will be in t s: in the air he keeps his drift, falls and lands (as in maLead), on the floor he runs on the way he runs. Nobody runs straight for long,
+   so what lies more than .45 s ahead counts half */
+function klLead(t){const q=KLS[DIFF]===undefined?1:KLS[DIFF];let x=P.x,y=P.y,vy=P.vy,on=P.on&&!(P.vy<0),e=0;const vx=P.ivx||0;
+ for(;e<t&&!on;e+=1/60){const py=y;vy+=1500/60;y+=vy/60;x=clamp(x+vx/60,30,WW-30);
+  if(vy>=0){if(y>=G){y=G;on=true}else for(const p of PL)if(!p.dead&&x>p.x-6&&x<p.x+p.w+6&&py<=p.y+1&&y>=p.y){y=p.y;on=true;break}}}
+ const r=Math.max(0,t-e);if(on)x=clamp(x+KLV*(r<.45?r:.45+(r-.45)*.5)*q,30,WW-30);return{x,y,on}}
+/* the point to shoot at from x,y with a shot of speed v */
+function klAim(x,y,v){let L=klLead(0);for(let i=0;i<3;i++)L=klLead(Math.hypot(L.x-x,L.y-26-y)/v);return L}
+/* on a climb a foe does not throw itself off its ledge */
+const klFloor=(o,x)=>!CUR.tall||o.y>=G-2||PL.some(p=>!p.dead&&Math.abs(p.y-o.y)<4&&x>p.x+6&&x<p.x+p.w-6);
+const klGo=(o,d)=>{const x=clamp(o.x+d,20,WW-20);if(klFloor(o,x))o.x=x};
+/* a blow that reaches up to `up` over the foe's feet (0: only a hero who stands about as high as the foe). 0 out of reach, 1 hit, 2 parried, 3 blocked, 4 in reach but safe */
+function klHit(o,d,cost,reach,up,opt){const h=fy(o)-P.y,hi=!!up&&h>=45&&h<up;if(!(Math.abs(P.x-o.x)<reach&&(P.x-o.x)*o.f>-10&&(hi||Math.abs(h)<45)))return 0;
+ if(hi&&P.dash>0)return 0;const y=o.y;if(hi)o.y=P.y+(o.y-fy(o));const r=foeHit(o,d,cost,reach,opt);o.y=y;return r||4}
+/* a leap that comes down on him: t s in the air, max: its greatest speed; low: straight at him; h: at most so high */
+function klLeap(o,t,max,h){const L=klLead(t),u=clamp(o.y-L.y,0,h===undefined?150:h);o.vx=clamp((L.x-o.x)/t,-max,max);o.vy=-(u+750*t*t)/t;o.on=false;o.f=sgn(o.vx)||o.f;o.hitd=0}
+/* the foes who strike with something in the hand. walk: px a second on towards him while they wind up; go: how far they throw themselves into the blow; run: how many times faster
+   they come when he keeps away from them for more than 1.3 s; up: a blow that reaches a hero in the air, so high over their feet; two: s to a second blow when the first
+   hit nothing; hop: leaps at a hero in the air; knife: throws one at him; wave: the blow sends a wave along the floor */
+const KLM={goblin:{walk:85,go:58,run:2,two:.3,hop:1},zombie:{walk:48,go:86,run:1.7},rogue:{walk:120,go:86,run:1.4,knife:1},skeleton:{walk:60,go:38,run:1.9,up:98},
+ knight:{walk:62,go:64,run:2,two:.42,up:100},soldier:{walk:72,go:56,run:1.9,up:124},brute:{walk:72,go:62,run:1.9,up:112,wave:1}};
+function klFoe(o,e,K,dt,dx,ad,sl){
+ if(o.s==='idle'){const L=klLead(e.wt),ld=Math.abs(L.x-o.x),lh=o.y-L.y,h=o.y-P.y,may=klMay();
+  o.gxc=ad>150&&Math.abs(h)<130?(o.gxc||0)+dt:0;
+  if(ad>(may?e.r-12:e.r+46))klGo(o,o.f*e.spd*(o.gxc>1.3?K.run:1)*sl*dt);
+  o.tm-=dt;if(o.tm>0)return;
+  if(o.t==='skeleton'&&ad>200&&ad<440&&o.cd<=0){sw3s('foe_windup',o,.6,1.1);o.s='throw';o.tm=.6;return}
+  if(K.knife&&DIFF>0&&o.cd<=0&&h>50&&!P.on&&ad<270){sw3s('foe_windup',o,.6,1.2);o.s='throw';o.tm=.32;return}
+  if(!may)return;
+  if(K.hop&&DIFF>0&&!P.on&&lh>45&&h<150&&ld<160&&o.on&&klFloor(o,L.x)){sw3Wind(o);o.s='crouch';o.tm=.24;KLN++;return}
+  if(ld<e.r+K.go*.6&&lh>-60&&(lh<45||K.up&&DIFF>0&&lh<K.up)){sw3Wind(o);o.s='wind';o.tm=e.wt;o.gxu=lh>=45?1:0;o.gx2=0;KLN++}}
+ else if(o.s==='wind'){o.tm-=dt;if(o.tm>.1&&ad>32&&o.on)klGo(o,o.f*K.walk*sl*dt);
+  if(o.tm<=0){o.af=.15;sw3Blow(o);if((e.dmg||0)>=16){debris(o.x+o.f*44,o.y,th.dirt[0],6);shake=Math.max(shake,5)}
+   const L=klLead(.1);o.gxu=K.up&&DIFF>0&&o.y-P.y>=45?1:0;o.s='lunge';o.tm=.1;o.vx=o.f*clamp((L.x-o.x)*o.f-28,0,K.go*(KLG[DIFF]||1))/.1;o.hitd=0;if(o.gxu)o.gxf=.24}}
+ else if(o.s==='lunge'){o.tm-=dt;klGo(o,o.vx*dt);
+  if(!o.hitd){const r=o.hitd=klHit(o,e.dmg,CST[o.t]||16,e.r+8,o.gxu?K.up:0);
+   if(r===2){o.s='stagger';o.tm=1.6+frz();if(e.guard){if(o.guard)sw3s('guard_break',o,.6);o.guard=0;o.gt=7}return}
+   if(r===1&&o.t==='rogue')steal(o)}
+  if(o.tm>0)return;const no=!o.hitd;
+  if(K.wave&&DIFF>0&&o.y>=G-4&&!(o.hitd===2||o.hitd===3))wave(o.x+o.f*50,o.f*250,e.dmg*.6,'#d8a860');
+  if(no&&K.two&&DIFF>0&&!o.gx2&&Math.abs(P.x-o.x)<e.r+K.go+60&&Math.abs(o.y-P.y)<120){sw3Wind(o);o.gx2=1;o.s='wind';o.tm=K.two;o.gxu=0;return}
+  o.gx2=0;if(o.s==='lunge'){o.s='idle';o.tm=KLP[DIFF]||1.1}}
+ /* the goblin's hop with the knife out, at a hero in the air */
+ else if(o.s==='crouch'){o.tm-=dt;if(o.tm<=0){klLeap(o,.3,430);o.s='leap';o.af=.15;sw3Blow(o);klDust(o.x,o.y,5)}}
+ else if(o.s==='leap'){klGo(o,o.vx*dt);if(!o.hitd&&Math.abs(P.x-o.x)<38&&Math.abs(P.y-o.y)<48){o.af=Math.max(o.af,.12);const r=o.hitd=klHit(o,e.dmg,CST[o.t]||16,46,60);if(r===2){o.s='stagger';o.tm=1.6+frz();return}}
+  if(o.on){o.s='idle';o.tm=KLP[DIFF]||1.1;o.ng=.4}}
+ else if(o.s==='throw'){o.tm-=dt;if(o.tm<=0){if(K.knife){sw3s('sw3_bone_throw',o,.7,1.3);shoot(o,'knife',e.dmg*.8,480,0);o.cd=2.2}else{sw3s('sw3_bone_throw',o,.7);lob(o,'bone',9);o.cd=3.5}o.s='idle';o.tm=1}}
+ else{o.s='idle';o.tm=.5}}
+const klDust=(x,y,n)=>{for(let i=0;i<n;i++)fx.push({x,y:y-2,vx:(rnd()-.5)*150,vy:-rnd()*60,l:.3,c:'#c9a46b',s:4,rd:1})};
+/* the wolf: a low leap at where he will be (it used to fly over a hero who stood still), and a second snap at once when the first caught nothing */
+function klWolf(o,e,dt,dx,ad,sl){
+ if(o.s==='idle'){if(ad>(klMay()?60:130))klGo(o,o.f*e.spd*(ad>260?1.35:1)*sl*dt);o.tm-=dt;if(o.tm<=0&&klMay()&&Math.abs(klLead(.7).x-o.x)<240&&o.on){sw3s('wolf_growl',o,.8);o.s='crouch';o.tm=.35;o.gx2=0;KLN++}}
+ else if(o.s==='crouch'){o.tm-=dt;if(o.tm<=0){sw3s('wolf_leap',o);klLeap(o,clamp(ad/460,.3,.5),540*sl);o.s='leap'}}
+ else{klGo(o,o.vx*dt);o.f=sgn(o.vx)||o.f;
+  if(!o.hitd&&Math.abs(P.x-o.x)<30&&Math.abs(P.y-o.y)<40){const r=o.hitd=foeHit(o,e.dmg,14,44)||4;if(r===2){o.s='stagger';o.tm=1.4+frz();return}}
+  if(o.on){if(!o.hitd&&!o.gx2&&DIFF>0&&ad<230){o.gx2=1;o.f=dx>0?1:-1;o.s='crouch';o.tm=.3;sw3s('wolf_growl',o,.6,1.15);return}o.s='idle';o.tm=1.1+rnd()*.5;o.ng=.4}}}
+/* the slime: its small hops as before, and now and then it gathers itself and leaps onto him */
+function klSlime(o,e,dt,ad,sl){
+ if(o.s==='crouch'){o.tm-=dt;if(o.tm<=0){klLeap(o,.52,330*sl,90);o.s='leap';sw3s('slime_hop',o,.9,.8)}return}
+ if(o.s==='leap'){klGo(o,o.vx*dt);if(!o.hitd&&Math.abs(P.x-o.x)<30&&Math.abs(P.y-o.y)<36){o.hitd=foeHit(o,e.dmg,8,34)||4;if(o.hitd<3){sw3s('slime_hop',o,.7,.7);o.cd=.9}}
+  if(o.on){o.s='idle';o.tm=.9+rnd()*.6;klDust(o.x,o.y,5)}return}
+ if(o.on){o.tm-=dt;if(o.tm<=0){if(ad<250&&klMay()&&Math.abs(P.y-o.y)<140&&(o.gx2=(o.gx2||0)+1)%2){o.s='crouch';o.tm=.4;KLN++;return}o.vy=-340;if(ad<600)sw3s('slime_hop',o,.5);o.tm=.8+rnd()*.7}}else klGo(o,o.f*120*sl*dt);
+ if(o.cd<=0&&ad<26&&Math.abs(P.y-o.y)<28&&foeHit(o,e.dmg,8,30))sw3s('slime_hop',o,.7,.7),o.cd=.9}
+/* what the eye gets of it: while a foe winds up, a flat pointed streak on the floor shows how far its blow will carry; a blow that rises leaves streaks as high as it reaches */
+const klRch=(o,e,K)=>e.r+K.go*(KLG[DIFF]||1)*.7;
+function klMark(o,c){const e=EN[o.t],K=KLM[o.t],u=o.s==='wind'?clamp(1-(o.tm||0)/(o.gx2?K.two:e.wt),0,1):clamp(1-(o.tm||0)/(o.t==='slime'?.4:.35),0,1),al=g.globalAlpha,C=akPal(c);
+ if(K&&o.s==='wind'){const R=klRch(o,e,K),y=o.y+2,x0=o.x+o.f*10,x1=o.x+o.f*lerp(24,R,eOut(u));g.globalAlpha=al*(.22+.5*u);g.fillStyle=C[2];g.beginPath();akLens(x0,y,x1,y,2.6);akLens(o.x+o.f*18,y+3.4,lerp(o.x,x1,.84),y+3.4,1.5);g.fill();g.fillStyle=C[4];g.globalAlpha=al*u*.8;g.beginPath();akLens(lerp(x0,x1,.45),y-.2,x1,y,1.1);g.fill()}
+ else if(o.s==='crouch'){const L=klLead(.4),x=lerp(o.x,L.x,.9);g.globalAlpha=al*(.2+.5*u);g.fillStyle=C[2];g.beginPath();const y=o.y+2;akLens(o.x+o.f*12,y,lerp(o.x+o.f*14,x,eOut(u)),y,2.4);g.fill()}
+ g.globalAlpha=al}
+function klUp(o){const K=KLM[o.t],e=EN[o.t],up=K.up,u=1-clamp(o.gxf/.24,0,1),R=e.r-2;g.save();g.translate(o.x,o.y);g.scale(o.f,1);
+ akCut(6,-26,R,.95,lerp(.95,-2.05,ease(Math.min(1,u*1.7))),(up-20)/R,.42,(EN[o.t].dmg||0)>=16?'#ff8a55':'#9fd8f4',clamp((u-.45)/.55,0,.99),{s:AKS.l,o:3,sd:(o.a|0)+3});g.restore()}
 function upE(o,dt){if(o.oq)return oqUpE(o,dt);
  const e=EN[o.t],dx=P.x-o.x,ad=Math.abs(dx),sl=(o.ch>0?.55:1)*(has(o,'swift')?1.45:1);
  sw3Seen(o);o.px=o.x;o.ha=(o.ha||0)+dt;if(o.ha>=1/60){o.ha%=1/60;(o.hx||(o.hx=[])).push(o.x,o.y);if(o.hx.length>8)o.hx.splice(0,2)}o.cd-=dt;if(o.ch>0)o.ch-=dt;if(o.hf>0)o.hf-=dt;if(o.af>0)o.af-=dt;
@@ -7860,7 +7949,8 @@ function upE(o,dt){if(o.oq)return oqUpE(o,dt);
  if(o.s==='down'){land(o,dt);o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=.5;sw3s('zombie_groan',o,.9,.8);spark(o.x,o.y-10,'#7a9a5a',12)}return}
  dots(o,dt);if(o.dead||o.s==='down')return;
  if(trZIn(o))return trZHold(o,dt);   /* held in a bubble of the trident's */
- if(!o.mini||o.s==='idle')o.f=dx>0?1:-1;
+ if(o.mini?o.s==='idle':!(o.s==='lunge'||o.s==='leap'||KLM[o.t]&&o.s==='wind'&&o.tm<.1))o.f=dx>0?1:-1;   /* a foe does not turn any more in the last tenth of a second before its blow */
+ if(o.gxf>0)o.gxf-=dt;
  if(o.t==='bat')return upBat(o,dt,dx,sl);
  if(o.t==='harpy')return upHarpy(o,dt,dx,ad,sl);
  if(o.t==='wraith')return upWraith(o,dt,dx,ad,sl);
@@ -7883,37 +7973,22 @@ function upE(o,dt){if(o.oq)return oqUpE(o,dt);
  if(o.t==='goblin'){if(o.duck>0)o.duck-=dt;if(o.dcd>0)o.dcd-=dt;
   if(P.act==='L'&&o.seen!==P.aid){o.seen=P.aid;if(!(o.dcd>0)&&ad<110&&Math.abs(P.y-o.y)<40&&rnd()<.55){o.duck=.45;sw3s('sw3_goblin_duck',o,.7);o.dcd=1.4}}
   if(o.duck>0)return}
- if(o.t==='slime'){
-  if(o.on){o.tm-=dt;if(o.tm<=0){o.vy=-340;if(ad<600)sw3s('slime_hop',o,.5);o.tm=1+rnd()}}else o.x+=o.f*120*sl*dt;
-  if(o.cd<=0&&ad<26&&Math.abs(P.y-o.y)<28&&foeHit(o,e.dmg,8,30))sw3s('slime_hop',o,.7,.7),o.cd=.9;return}
+ if(o.t==='slime')return klSlime(o,e,dt,ad,sl);
  if(o.t==='bomber'){
-  if(o.s==='idle'){o.x+=o.f*e.spd*sl*dt;if(ad<60&&Math.abs(P.y-o.y)<70){sw3s('bomber_fuse',o);o.s='wind';o.tm=e.wt}}
-  else{o.tm-=dt;if(o.tm<=0){sw3s('bomber_boom',o);shake=Math.max(shake,10);blast(o.x,85,'#ff7a3c',o.y);ring(o.x,o.y-10,85,'#ff7a3c');spark(o.x,o.y-20,'#ff7a3c',24);debris(o.x,o.y-10,'#554433',10);
-    o.f=P.x>o.x?1:-1;foeHit(o,e.dmg,24,88);o.boss=1;kill(o)}}
+  if(o.s==='idle'){o.x+=o.f*e.spd*sl*dt;if((ad<60||Math.abs(klLead(.5).x-o.x)<64)&&Math.abs(P.y-o.y)<(DIFF?130:70)){sw3s('bomber_fuse',o);o.s='wind';o.tm=e.wt}}
+  else{o.tm-=dt;if(o.tm>.16&&ad>24)klGo(o,o.f*e.spd*.85*sl*dt);if(o.tm<=0){sw3s('bomber_boom',o);shake=Math.max(shake,10);blast(o.x,85,'#ff7a3c',o.y);ring(o.x,o.y-10,85,'#ff7a3c');spark(o.x,o.y-20,'#ff7a3c',24);debris(o.x,o.y-10,'#554433',10);
+    o.f=P.x>o.x?1:-1;klHit(o,e.dmg,24,90,92);o.boss=1;kill(o)}}
   return}
  if(o.t==='archer'||o.t==='spitter'||o.t==='shaman'){
   if(o.s==='idle'){if(ad<170)o.x-=o.f*80*sl*dt;else if(ad>340)o.x+=o.f*70*sl*dt;o.x=clamp(o.x,20,WW-20);o.tm-=dt;
-   if(o.tm<=0&&ad<480){sw3Aim(o);o.s='wind';o.tm=o.t==='shaman'?1:.8;if(o.t==='shaman'){o.gz=P.y>G-40;if(o.gz)mkZone(clamp(P.x,40,WW-40),62,1.15,12,'#ff7a3a')}}}
+   if(o.tm<=0&&ad<480){sw3Aim(o);o.s='wind';o.tm=o.t==='shaman'?1:.8;if(o.t==='shaman'){o.gz=P.y>G-40&&KLJ<.45;if(o.gz){const L=klLead(1);mkZone(clamp(L.x,40,WW-40),62,1.15,12,'#ff7a3a');if(DIFF>1&&Math.abs(L.x-P.x)>96)mkZone(clamp(P.x,40,WW-40),50,1.3,12,'#ff7a3a')}}}}
   else{o.tm-=dt;if(o.tm<=0){
-    sw3Shot(o);if(o.t==='spitter')lob(o,'acid',10);else if(o.t==='archer')shoot(o,'arrow',8,430,0);else if(!o.gz)shoot(o,'bolt',10,300,0,'#ff7a3a');
+    sw3Shot(o);if(o.t==='spitter')lob(o,'acid',10);else if(o.t==='archer'){shoot(o,'arrow',8,430,0);if(DIFF>1)after(.3,()=>{if(!o.dead&&o.s==='idle'&&!cut&&mode==='play'&&enemies.includes(o)){o.af=.1;shoot(o,'arrow',8,430,0);sw3Shot(o)}})}else if(!o.gz)shoot(o,'bolt',10,360,0,'#ff7a3a');
     o.s='idle';o.tm=o.t==='archer'?3.2+rnd()*1.2:o.t==='shaman'?3.4+rnd():2.6+rnd()}}
   return}
- if(o.t==='wolf'){
-  if(o.s==='idle'){if(ad>60)o.x+=o.f*e.spd*sl*dt;o.tm-=dt;if(o.tm<=0&&ad<240&&o.on){sw3s('wolf_growl',o,.8);o.s='crouch';o.tm=.35}}
-  else if(o.s==='crouch'){o.tm-=dt;if(o.tm<=0){sw3s('wolf_leap',o);o.s='leap';o.vx=o.f*clamp(ad*1.6,220,420)*sl;o.vy=P.y<o.y-40?-680:-420;o.on=false;o.hitd=0}}
-  else{o.x+=o.vx*dt;o.f=sgn(o.vx);
-   if(!o.hitd&&Math.abs(P.x-o.x)<30&&Math.abs(P.y-o.y)<40){o.hitd=1;if(foeHit(o,e.dmg,14,44)===2){o.s='stagger';o.tm=1.4+frz();return}}
-   if(o.on){o.s='idle';o.tm=1.1+rnd()*.5;o.ng=.4}}
-  return}
- /* melee: goblin, zombie, rogue, skeleton, knight, soldier, brute */
- if(o.s==='idle'){
-  if(ad>e.r-12)o.x+=o.f*e.spd*sl*dt;
-  o.tm-=dt;
-  if(o.t==='skeleton'&&ad>200&&ad<440&&o.cd<=0&&o.tm<=0){sw3s('foe_windup',o,.6,1.1);o.s='throw';o.tm=.6;return}
-  if(ad<e.r&&o.tm<=0&&Math.abs(P.y-o.y)<70){sw3Wind(o);o.s='wind';o.tm=e.wt}}
- else if(o.s==='wind'){o.tm-=dt;if(o.tm<=0){o.af=.15;sw3Blow(o);if((e.dmg||0)>=16){debris(o.x+o.f*44,o.y,th.dirt[0],6);shake=Math.max(shake,5)}
-   const hr=foeHit(o,e.dmg,CST[o.t]||16,e.r+8);if(hr===2){o.s='stagger';o.tm=1.6+frz();if(e.guard){if(o.guard)sw3s('guard_break',o,.6);o.guard=0;o.gt=7}}else{o.s='idle';o.tm=1.3;if(hr===1&&o.t==='rogue')steal(o)}}}
- else if(o.s==='throw'){o.tm-=dt;if(o.tm<=0){sw3s('sw3_bone_throw',o,.7);lob(o,'bone',9);o.cd=3.5;o.s='idle';o.tm=1}}
+ if(o.t==='wolf')return klWolf(o,e,dt,dx,ad,sl);
+ /* melee: goblin, zombie, rogue, skeleton, knight, soldier, brute (klFoe) */
+ if(KLM[o.t])return klFoe(o,e,KLM[o.t],dt,dx,ad,sl);
  else{o.s='idle';o.tm=.5}}
 
 /* ---------- mini bosses: one per level, each with its own moves and phases ---------- */
@@ -7930,43 +8005,82 @@ const MDM=1.6,dm=(o,b)=>b*MB[o.t].pw*(o.ph>1?1.1:1)*MDM*(o.maK&&o.maK.cw?AI2PD:1
    take at least 25% of your health, more than touching one (15%) */
 const MPC=.25;
 /* the newer moves' sizes: a ray aims for RAYW s and holds still for the last 0.4 s of it, skulls fly at SKV, a bone wall stands BWH high (a jump clears it), the Champion's whirl reaches WHR */
-const RAYW=1.2,SKV=170,BWH=64,WHR=100;
-function rush(o,v,dur,d,cost,unb,rec,pc){o.s='run';o.vx=o.f*v;o.e=0;o.hitd=0;
+const RAYW=1.2,SKV=[175,190,205,215],BWH=64,WHR=100;
+/* ---------- kl: the mini bosses' share of it ----------
+   klStride and klCut: a blow with a step into it.
+   klNext: the second half of a move, with a warning of its own (o.last stays, so it is still the one attack and the wait after it, BWT, counts from its end); it comes only when the
+   first half hit nothing, from Normal up. klSoon does that when he is still near enough for it */
+const KLR=[0,120,165,185];   /* how fast the end of the Archmage's burning ray runs after you, px a second */
+const KLW=[110,140,165,175],KLWH=[90,130,165,180],KLB=[.6,.6,.52,.46];   /* by difficulty: the pull of the Archmage's well and how fast the Champion's whirl comes after you (px a second), and how long his brand holds still (s) */
+function klNext(o,id){const m=MV[id];o.f=P.x>o.x?1:-1;o.mv=m;o.s='wind';o.tm=m.wt*(o.ph>1?.85:1);o.tel=m.tel;o.run=null;o.roll=0;if(m.pre)m.pre(o)}
+const klSk=()=>SKV[DIFF]||205;
+const klSoon=(o,id,far)=>DIFF>0&&!P.stun&&Math.abs(P.x-o.x)<(far||9999)&&!cut&&mode==='play'?(klNext(o,id),true):false;
+/* the first half is seen to its end (KLGAP s) before the second begins; rt: how long he recovers when there is none */
+const KLGAP=.17;
+function klThen(o,id,far,rt){if(!(DIFF>0))return false;o.s='run';o.vx=0;o.e=0;o.run=(o,dt)=>{o.e+=dt;if(o.e<KLGAP)return false;if(klSoon(o,id,far))return false;o.rt=rt||1;return true};return true}
+/* the step: in the last KLSTR s of the wind-up (MV's hold) he closes up by as much as `go` units to where you are going, so the blow still falls in the very moment its warning ends */
+const KLSTR=.12;
+function klStride(o,dt,go){if(o.tm>KLSTR){o.gxst=0;return}
+ if(!o.gxst){o.gxst=1;const L=klLead(o.tm),s=Math.abs(L.x-o.x)<6?o.f:L.x>=o.x?1:-1;o.f=s;o.gxsv=s*clamp(Math.abs(L.x-o.x)-34*(o.sc||1),0,go*(KLG[DIFF]||1))/Math.max(.03,o.tm)}
+ o.x=clamp(o.x+o.gxsv*Math.min(dt,o.tm),30,WW-30)}
+/* the blow: d damage, cost, reach, up: so high over the floor when you are in the air, next: the second half that follows a miss, fx: what it throws up */
+function klCut(o,q){o.gxst=0;o.af=q.af||.2;const r=q.up&&P.y<o.y-45?maReach(o,q.up,q.d,q.cost,q.reach,{pc:q.pc}):foeHit(o,q.d,q.cost,q.reach,{pc:q.pc});if(q.fx)q.fx(o,r);
+ if(r===2){o.s='stagger';o.tm=(q.st||1.8)+frz();return}
+ if(!r&&q.next&&klThen(o,q.next,q.far,q.rt))return;return q.rt||1}
+/* a mark that follows you: an air burst he has called moves to where you will be until `hold` s before it goes off, he himself darts along under it (off: how far beside it) */
+function klTrack(o,dt,v,hold,off){const z=o.gxz;if(!z||z.done||o.tm<hold)return;const L=klLead(o.tm),sp=v*dt;z.x=clamp(z.x+clamp(L.x-z.x,-sp,sp),40,WW-40);if(z.air&&!L.on)z.y+=clamp(Math.min(G-AIRB-z.r,L.y-30)-z.y,-sp,sp);
+ if(off){const s=L.x>=o.x?1:-1,gx=clamp(z.x-s*off,30,WW-30);o.x=clamp(o.x+clamp(gx-o.x,-sp,sp),30,WW-30)}}
+const KLSTH='Stars! Stay on the ground, and stand between them as they fall';
+/* shards of stars that burst: each falls straight down and breaks on the floor, a small circle */
+const klShard=(x,y,d,c,r)=>eshots.push({kind:'drop',x:clamp(x,20,WW-20),y,vx:0,vy:330,d,c,zr:r||38});
+/* stones of a boulder that broke, rolling out to both sides */
+const klStones=(x,d,c,n)=>{for(const s of [-1,1])eshots.push({kind:'rock',x:x+s*14,y:G-16,vx:s*300,vy:0,w:0,tx:clamp(x+s*(n||210),20,WW-20),d,c})};
+function rush(o,v,dur,d,cost,unb,rec,pc,next,far){o.s='run';o.vx=o.f*v;o.e=0;o.hitd=0;
  o.run=(o,dt)=>{o.e+=dt;const nx=o.x+o.vx*dt;o.x=clamp(nx,30,WW-30);
   if(rnd()<dt*30)fx.push({x:o.x-o.f*10,y:o.y-2,vx:-o.f*40,vy:-40,l:.3,c:'#c9a46b',s:5,rd:1});
   if(!o.hitd&&Math.abs(P.x-o.x)<34+10*o.sc&&Math.abs(P.y-o.y)<45){o.hitd=1;if(foeHit(o,d,cost,70+10*o.sc,{unb:unb?1:0,pc})===2){o.s='stagger';o.tm=2+frz();o.run=null;o.roll=0;return false}}
   if(nx!==o.x){sw4S('m_crash',o);shake=Math.max(shake,10);debris(o.x,o.y-20,'#999988',10);o.rt=rec+.5;return true}
-  if(o.e>=dur){o.rt=rec;return true}return false}}
+  if(o.e>=dur){if(!o.hitd&&next&&klThen(o,next,far,rec))return false;o.rt=rec;return true}return false}}
 const MV={
- cleave:{wt:.7,tel:'w',go(o){o.af=.2;if(foeHit(o,dm(o,20),30,o.reach+12,{pc:MPC})===2){o.s='stagger';o.tm=1.8+frz();return}ring(o.x+o.f*50,o.y-4,60,'#ffffff');return 1}},
- smash:{wt:1,tel:'w',go(o){o.af=.25;shake=Math.max(shake,12);blast(clamp(o.x+o.f*70,10,WW-10),64,foeCol(o),o.y);debris(o.x+o.f*70,G,'#777777',12);if(foeHit(o,dm(o,26),40,o.reach+16,{pc:MPC})===2){o.s='stagger';o.tm=2.2+frz();return}return 1.3}},
- combo:{wt:.35,tel:'w',go(o){o.s='run';o.cb=o.t==='duelist'?(o.ph>1?4:3):(o.ph>1?3:2);o.e=0;
-  o.run=(o,dt)=>{o.e-=dt;if(o.e>0)return false;if(o.cb<=0){o.rt=.9;return true}
-   o.cb--;o.e=o.t==='duelist'?.22:.34;o.af=.14;o.x=clamp(o.x+o.f*22,30,WW-30);
-   if(foeHit(o,dm(o,12),14,o.reach+10)===2){o.s='stagger';o.tm=1.6+frz();o.run=null}return false}}},
+ /* he steps up to you as he strikes; when it hits nothing the axe comes round a second time, up to 150 above the floor */
+ cleave:{wt:.7,tel:'w',hold(o,dt){klStride(o,dt,100)},go(o){return klCut(o,{d:dm(o,20),cost:30,reach:o.reach+12,pc:MPC,st:1.8,next:'cleave2',far:270})}},
+ cleave2:{wt:.44,tel:'w',hold(o,dt){klStride(o,dt,125)},go(o){return klCut(o,{d:dm(o,20),cost:30,reach:o.reach+12,up:150,pc:MPC,st:1.8})}},   /* the second halves (cleave2, dash2, charge2, downcut, snap, flick) are never picked on their own */
+ /* the Golem's fist: a step, the blow, and what it throws up runs on along the floor in front of him (jump over it) */
+ smash:{wt:1,tel:'w',hold(o,dt){klStride(o,dt,95)},go(o){return klCut(o,{af:.25,d:dm(o,26),cost:40,reach:o.reach+16,pc:MPC,st:2.2,rt:1.3,fx(o,r){const x=clamp(o.x+o.f*70,10,WW-10);shake=Math.max(shake,12);blast(x,64,foeCol(o),o.y);debris(o.x+o.f*70,G,'#777777',12);if(DIFF>0&&r!==2&&r!==3)wave(o.x+o.f*50,o.f*290,dm(o,14),foeCol(o))}})}},
+ combo:{wt:.35,tel:'w',go(o){o.s='run';o.cb=o.t==='duelist'?(o.ph>1?4:3):(o.ph>1?3:2);o.e=0;o.gxv2=0;
+  o.run=(o,dt)=>{o.e-=dt;o.x=clamp(o.x+o.gxv2*dt,30,WW-30);if(o.e>0)return false;if(o.cb<=0){o.rt=.9;return true}
+   o.cb--;const gap=o.t==='duelist'?.22:.34;o.e=gap;o.af=.14;if(DIFF>0&&Math.abs(P.x-o.x)>20)o.f=P.x>o.x?1:-1;
+   const L=klLead(gap);o.gxv2=o.f*(o.cb>0||o.af>0&&o.cb===0?clamp(((L.x-o.x)*o.f-32)/gap,40,(o.t==='duelist'?330:235)*(KLG[DIFF]||1)):0);if(o.cb<=0)o.gxv2=o.f*60;   /* he keeps after you between the cuts; the last one rises when you are in the air */
+   const r=o.cb<=0&&P.y<o.y-45?maReach(o,150,dm(o,12),14,o.reach+10):foeHit(o,dm(o,12),14,o.reach+10);
+   if(r===2){o.s='stagger';o.tm=1.6+frz();o.run=null}return false}}},
  slam:{wt:.9,tel:'r',pre(o){mkZone(o.x,150,.9,dm(o,18),foeCol(o))},go(o){shake=Math.max(shake,14);debris(o.x,o.y,'#887766',14);wave(o.x,300,dm(o,14),foeCol(o));wave(o.x,-300,dm(o,14),foeCol(o));return 1.2}},
  floor:{wt:1.3,tel:'r',pre(o){mkZone(WW/2,WW,1.3,dm(o,20),foeCol(o),MPC);hintOnce('floor','The whole ground is about to erupt! Be in the air when it does')},go(o){shake=Math.max(shake,18);return 1.2}},
- charge:{wt:.6,tel:'w',go(o){rush(o,520,.8,dm(o,18),30,0,1)}},
+ charge:{wt:.6,tel:'w',go(o){rush(o,540,.8,dm(o,18),30,0,1,0,o.ph>1?'charge2':'',520)}},   /* enraged he turns at the end and comes back */
+ charge2:{wt:.42,tel:'w',go(o){rush(o,580,.7,dm(o,18),30,0,1)}},
  roll:{wt:.8,tel:'r',go(o){o.roll=1;rush(o,460,1.4,dm(o,24),0,1,1.1,MPC)}},
- bash:{wt:.45,tel:'w',go(o){rush(o,480,.45,dm(o,16),26,0,.9)}},
- dash:{wt:.4,tel:'w',go(o){rush(o,660,.4,dm(o,16),24,0,.8)}},
- leap:{wt:.5,tel:'r',go(o){const tx=clamp(P.x,60,WW-60),ft=2*760/1500;o.vy=-760;o.on=false;o.vx=clamp((tx-o.x)/ft,-520,520);mkZone(clamp(o.x+o.vx*ft,30,WW-30),125,ft,dm(o,22),foeCol(o),MPC);o.s='run';o.e=0;
-  o.run=(o,dt)=>{o.e+=dt;o.x=clamp(o.x+o.vx*dt,30,WW-30);if(o.on&&o.e>.2){sw4S('m_land',o);shake=Math.max(shake,16);debris(o.x,o.y,'#887766',16);o.rt=1.1;return true}return false}}},
+ bash:{wt:.45,tel:'w',go(o){rush(o,540,.66,dm(o,16),26,0,.9)}},
+ dash:{wt:.4,tel:'w',go(o){rush(o,700,.48,dm(o,16),24,0,.8,0,'dash2',430)}},   /* there, and when it missed, back again */
+ dash2:{wt:.32,tel:'w',go(o){rush(o,720,.46,dm(o,16),24,0,.9)}},
+ leap:{wt:.5,tel:'r',go(o){const ft=2*760/1500,tx=clamp(klLead(ft).x,60,WW-60);o.vy=-760;o.on=false;o.vx=clamp((tx-o.x)/ft,-520,520);mkZone(clamp(o.x+o.vx*ft,30,WW-30),125,ft,dm(o,22),foeCol(o),MPC);o.s='run';o.e=0;
+  o.run=(o,dt)=>{o.e+=dt;o.x=clamp(o.x+o.vx*dt,30,WW-30);if(o.on&&o.e>.2){sw4S('m_land',o);shake=Math.max(shake,16);debris(o.x,o.y,'#887766',16);if(DIFF>0){wave(o.x+60,290,dm(o,12),foeCol(o));wave(o.x-60,-290,dm(o,12),foeCol(o))}o.rt=1.1;return true}return false}}},   /* what he lands on runs out to both sides */
  bolts:{wt:.7,tel:'w',go(o){const n=o.ph>1?5:3;for(let i=0;i<n;i++)shoot(o,'bolt',dm(o,11),330,(i-(n-1)/2)*.16,MB[o.t].col);return .9}},
  fan:{wt:.45,tel:'w',go(o){for(let i=0;i<5;i++)shoot(o,'knife',dm(o,9),470,(i-2)*.17);return .8}},
  beam:{wt:.7,tel:'r',go(o){o.af=.2;wave(o.x+o.f*30,o.f*380,dm(o,15),foeCol(o));after(.35,()=>{if(!o.dead)sw4S('m_beam',o,.85),wave(o.x+o.f*30,o.f*380,dm(o,15),foeCol(o))});return 1.1}},
  summon:{wt:1,tel:'s',go(o){const t=o.t==='necro'?(o.ph>1?'skeleton':'zombie'):'soldier';
   for(const s of [-1,1]){const x=clamp(o.x+s*80,40,WW-40);enemies.push(mk(t,x,G,{boss:1,sm:o,tm:.8}));spark(x,G-20,MB[o.t].col,18);blasts.push({x,y:G,r:40,c:MB[o.t].col,l:.5,m:.5,dl:0})}return 1.2}},
  wraiths:{wt:1,tel:'s',go(o){for(const s of [-1,1]){const x=clamp(o.x+s*120,40,WW-40);enemies.push(mk('wraith',x,G-140,{boss:1,sm:o}));spark(x,G-140,'#99aadd',18)}return 1.2}},
- circles:{wt:1.1,tel:'r',pre(o){const n=o.ph>1?5:3;for(let i=0;i<n;i++)mkZone(clamp(P.x+(i-(n-1)/2)*120,40,WW-40),62,1+i*.12,dm(o,15),foeCol(o));hintOnce('circ','Glowing circles! Step out of them, or be in the air when they burst')},go(){return .5}},
+ circles:{wt:1.1,tel:'r',pre(o){const n=o.ph>1?5:3;for(let i=0;i<n;i++)mkZone(clamp(klLead(.8).x+(i-(n-1)/2)*120,40,WW-40),62,1+i*.12,dm(o,15),foeCol(o));hintOnce('circ','Glowing circles! Step out of them, or be in the air when they burst')},go(){return .5}},
  rain:{wt:.6,tel:'r',go(o){for(let i=0;i<7;i++)eshots.push({kind:'drop',x:clamp(P.x+(rnd()-.5)*460,30,WW-30),y:-30-i*90,vx:0,vy:460,d:dm(o,14),c:MB[o.t].col});return 1.3}},
  spikes:{wt:.7,tel:'r',go(o){for(let i=1;i<=9;i++){const x=o.x+o.f*i*88;if(x>20&&x<WW-20)mkZone(x,48,.5+i*.13,dm(o,15),foeCol(o))}return 1.4}},
  boulder:{wt:.8,tel:'w',go(o){lob(o,'boulder',dm(o,20),MPC);return 1.1}},
- blink:{wt:.25,tel:'s',go(o){spark(o.x,o.y-30,MB[o.t].col,20);blasts.push({x:o.x,y:o.y,r:34,c:MB[o.t].col,l:.4,m:.4,dl:0});o.x=P.x<WW/2?WW-110-rnd()*200:110+rnd()*200;spark(o.x,o.y-30,MB[o.t].col,20);blasts.push({x:o.x,y:o.y,r:44,c:MB[o.t].col,l:.45,m:.45,dl:0});return .3}},
+ /* away from you, and three quick bolts from where she (or he) comes out */
+ blink:{wt:.25,tel:'s',go(o){spark(o.x,o.y-30,MB[o.t].col,20);blasts.push({x:o.x,y:o.y,r:34,c:MB[o.t].col,l:.4,m:.4,dl:0});o.x=P.x<WW/2?WW-110-rnd()*200:110+rnd()*200;spark(o.x,o.y-30,MB[o.t].col,20);blasts.push({x:o.x,y:o.y,r:44,c:MB[o.t].col,l:.45,m:.45,dl:0});if(klSoon(o,'snap'))return;return .3}},
+ snap:{wt:.45,tel:'w',go(o){for(let i=0;i<3;i++)shoot(o,'bolt',dm(o,10),380,(i-1)*.13,MB[o.t].col);return .7}},
  vanish:{wt:.3,tel:'s',go(o){o.s='run';o.inv=1;o.e=0;o.stg=0;spark(o.x,o.y-30,'#ffffff',14);
   o.run=(o,dt)=>{o.e+=dt;
-   if(!o.stg&&o.e>.45){o.stg=1;o.x=clamp(P.x-P.f*70,30,WW-30);o.f=P.x>o.x?1:-1;o.inv=0;sfx('m_vanish',{x:o.x,k:o.t,p:1.25,v:.8});spark(o.x,o.y-30,'#ffffff',14)}
-   if(o.stg===1&&o.e>.75){o.stg=2;o.af=.15;if(foeHit(o,dm(o,18),20,o.reach+12)===2){o.s='stagger';o.tm=2+frz();o.run=null;return false}}
+   if(!o.stg&&o.e>.45){o.stg=1;const q=Math.abs(KLV)>90?-sgn(KLV):P.f;o.x=clamp(P.x-(DIFF>0?q*-1:P.f)*70,30,WW-30);o.f=P.x>o.x?1:-1;o.inv=0;sfx('m_vanish',{x:o.x,k:o.t,p:1.25,v:.8});spark(o.x,o.y-30,'#ffffff',14)}
+   if(o.stg===1&&o.e>.63){o.stg=2;const L=klLead(.12);o.f=L.x>=o.x?1:-1;o.vx=DIFF>0?o.f*clamp(Math.abs(L.x-o.x)-34,0,130*(KLG[DIFF]||1))/.12:0}   /* he comes after you with the blow */
+   if(o.stg===2){if(o.e<.75)o.x=clamp(o.x+o.vx*dt,30,WW-30);else{o.stg=3;o.af=.15;if(foeHit(o,dm(o,18),20,o.reach+12)===2){o.s='stagger';o.tm=2+frz();o.run=null;return false}}}
    if(o.e>1){o.rt=.9;return true}return false}}},
  shatter:{wt:.8,tel:'r',pre(o){o.tp=PL.find(p=>!p.dead&&Math.abs(p.y-P.y)<3&&P.x>p.x-8&&P.x<p.x+p.w+8)||null;if(o.tp)o.tp.warn=.8;hintOnce('shat','Your platform is about to shatter!')},
   go(o){const p=o.tp;if(p&&!p.dead){const onIt=P.on&&Math.abs(p.y-P.y)<3&&P.x>p.x-8&&P.x<p.x+p.w+8;breakPlat(p,7);shake=Math.max(shake,12);if(onIt)hurtP(dm(o,10))}return .8}},
@@ -7976,25 +8090,25 @@ const MV={
  axe:{wt:.6,tel:'w',go(o){o.af=.2;eshots.push({kind:'axe',x:o.x+o.f*24,y:G-34,vx:o.f*430,vy:0,d:dm(o,16),boom:1.2,own:o,c:MB[o.t].col});return 1.3}},
  /* Warlord: throws a hook on a chain straight at you; if it catches you it drags you to his feet. Jump over it, block or parry it */
  hook:{wt:.7,tel:'w',go(o){o.af=.2;eshots.push({kind:'hook',x:o.x+o.f*24,y:G-30,x0:o.x,vx:o.f*640,vy:0,dir:o.f,d:dm(o,12),own:o,c:MB[o.t].col});return 1.1}},
- /* Archmage: a thin line from a rune high above her head follows you, then holds still and turns red, then a ray fires down along it. Step off the line once it holds still, or jump */
- ray:{wt:.5,tel:'r',go(o){eshots.push({kind:'ray',x:o.x,y:o.y-150,vx:0,vy:0,w:RAYW,an:0,d:dm(o,18),c:MB[o.t].col});hintOnce('ray','A ray is aiming at you! Step off the line when it turns red');return 1.4}},
- /* Archmage: a well opens under you and drags you towards its middle (110 a second, slower than you walk), then caves in after 1.5 s. Walk out of it, or be in the air when it caves in */
- well:{wt:.6,tel:'r',go(o){mkZone(clamp(P.x,60,WW-60),85,1.5,dm(o,20),foeCol(o),MPC);const z=zones[zones.length-1];o.s='run';o.e=0;hintOnce('well','A well drags you in! Walk out of it, or jump when it caves in');
-  o.run=(o,dt)=>{o.e+=dt;if(!cut&&Math.abs(P.x-z.x)<z.r*1.6)P.x+=sgn(z.x-P.x)*Math.min(110*dt,Math.abs(z.x-P.x));
+ /* Archmage: a thin line from a rune high above her head follows you, then holds still and turns red, then a ray fires down along it. Step off the line once it holds still, and keep going: the ray swings after you for a moment */
+ ray:{wt:.5,tel:'r',go(o){eshots.push({kind:'ray',x:o.x,y:o.y-150,vx:0,vy:0,w:RAYW,an:0,d:dm(o,18),c:MB[o.t].col});hintOnce('ray','A ray is aiming at you! Step off the line and keep going');return 1.4}},
+ /* Archmage: a well opens where you are going and drags you towards its middle (KLW a second, slower than you run; a dash is not held), then caves in after 1.5 s. Walk out of it, or be in the air when it caves in */
+ well:{wt:.6,tel:'r',go(o){mkZone(clamp(klLead(.6).x,60,WW-60),90,1.5,dm(o,20),foeCol(o),MPC);const z=zones[zones.length-1];o.s='run';o.e=0;hintOnce('well','A well drags you in! Walk out of it, or jump when it caves in');
+  o.run=(o,dt)=>{o.e+=dt;if(!cut&&P.dash<=0&&Math.abs(P.x-z.x)<z.r*2.1)P.x+=sgn(z.x-P.x)*Math.min((KLW[DIFF]||165)*dt,Math.abs(z.x-P.x));
    if(rnd()<dt*30){const an=rnd()*TAU;fx.push({x:z.x+Math.cos(an)*z.r,y:G-4-rnd()*30,vx:-Math.cos(an)*z.r*1.6,vy:-20,l:.5,c:z.c,s:3,rd:1,gl:1,nog:1})}
    if(o.e>=1.5){o.rt=.7;return true}return false}}},
- /* Golem: stone pillars burst from the floor one after another (four, five in his second phase), each where you stand when it is called. Keep moving */
+ /* Golem: stone pillars burst from the floor one after another (four, five in his second phase), by turns where you are going and where you stand when it is called */
  pillars:{wt:.8,tel:'r',go(o){o.af=.25;shake=Math.max(shake,10);o.s='run';o.e=0;o.pn=o.ph>1?5:4;
-  o.run=(o,dt)=>{o.e-=dt;if(o.e>0)return false;if(o.pn<=0){o.rt=1;return true}o.pn--;o.e=.4;mkZone(clamp(P.x,30,WW-30),42,.8,dm(o,16),foeCol(o));debris(o.x,G,'#777777',5);return false}}},
+  o.run=(o,dt)=>{o.e-=dt;if(o.e>0)return false;if(o.pn<=0){o.rt=1;return true}o.pn--;o.e=.4;mkZone(clamp(DIFF>0&&o.pn%2?klLead(.75).x:P.x,30,WW-30),42,.8,dm(o,16),foeCol(o));debris(o.x,G,'#777777',5);return false}}},
  /* Golem: stamps, and two boulders shake loose at the edges of your view, then roll along the floor towards him. Jump over them */
  rocks:{wt:.9,tel:'r',pre(o){hintOnce('rock','Boulders roll in from both sides! Jump over them')},go(o){o.af=.25;shake=Math.max(shake,14);debris(o.x,G,'#777777',14);const c0=clamp(P.x-W/2,0,Math.max(0,WW-W));
-  for(const x of [c0+26,c0+W-26])eshots.push({kind:'rock',x:clamp(x,26,WW-26),y:G-16,vx:0,vy:0,w:.7,tx:o.x,d:dm(o,18),c:MB[o.t].col});return 1.4}},
+  for(const k of DIFF>0?[0,1]:[0])for(const x of [c0+26,c0+W-26])eshots.push({kind:'rock',x:clamp(x,26,WW-26),y:G-16,vx:0,vy:0,w:.7+k*.75,tx:k?2*o.x-clamp(x,26,WW-26):o.x,d:dm(o,18),c:MB[o.t].col});return 1.7}},   /* the second two roll on past him */
  /* Necromancer: wailing skulls (three, four in his second phase) rise and chase you for 3 s, turning slowly. Outrun them, block or parry them (they follow a jump) */
- skulls:{wt:.7,tel:'w',go(o){const n=o.ph>1?4:3;for(let i=0;i<n;i++){const an=-PI/2+(i-(n-1)/2)*.6;eshots.push({kind:'skull',x:o.x+o.f*10,y:o.y-56,vx:Math.cos(an)*SKV,vy:Math.sin(an)*SKV,d:dm(o,10),l:3,c:MB[o.t].col})}
+ skulls:{wt:.7,tel:'w',go(o){const n=o.ph>1?4:3;for(let i=0;i<n;i++){const an=-PI/2+(i-(n-1)/2)*.6;eshots.push({kind:'skull',x:o.x+o.f*10,y:o.y-56,vx:Math.cos(an)*klSk(),vy:Math.sin(an)*klSk(),d:dm(o,10),l:3.4,c:MB[o.t].col})}
   hintOnce('skull','Skulls chase you! Outrun them, block or parry them');return 1.2}},
  /* Necromancer: bone walls rise on the rim of a red circle around you 0.8 s later, and the floor inside erupts 1.6 s after the call. A wall keeps you on your side of it:
     inside the circle it pens you in, outside it keeps you out (a jump clears it). Get out before the walls rise, or be in the air when it erupts */
- cage:{wt:.6,tel:'r',go(o){const x=clamp(P.x,160,WW-160);for(const s of [-1,1])eshots.push({kind:'bwall',x:x+s*110,y:G-30,vx:0,vy:0,w:.8,l:1.9,c:MB[o.t].col});mkZone(x,110,1.6,dm(o,20),foeCol(o),MPC);
+ cage:{wt:.6,tel:'r',go(o){const x=clamp(klLead(.5).x,160,WW-160);for(const s of [-1,1])eshots.push({kind:'bwall',x:x+s*110,y:G-30,vx:0,vy:0,w:.8,l:1.9,c:MB[o.t].col});mkZone(x,110,1.6,dm(o,20),foeCol(o),MPC);
   hintOnce('cage','Bone walls rise around you! Get out, or jump when the floor erupts');return 1.4}},
  /* Duelist: winds up as if to thrust, hops back instead (the feint), winds up again and lunges far across the floor. Parry or block the lunge, or jump over it */
  feint:{wt:.5,tel:'w',go(o){o.s='run';o.e=0;o.vx=-o.f*330;
@@ -8002,22 +8116,24 @@ const MV={
  lunge:{wt:.45,tel:'w',go(o){rush(o,760,.42,dm(o,20),26,0,.9,MPC)}},   /* the second half of the feint, never picked on its own */
  /* Duelist: holds a guard stance. Strike him while he holds it (a blow, not a bleed or a burn: a blow sets o.hf afresh) and 0.5 s later he answers with a fast lunge (parry it, block it or jump it: even after the slowest heavy blow you have more than 0.1 s to raise your shield); leave him be and nothing happens */
  riposte:{wt:1.3,tel:'s',pre(o){o.rh=o.hp;o.rhf=o.hf||0;hintOnce('ripo','A riposte stance! Hit him now and he strikes back at once')},
-  hold(o){const hf=o.hf||0;if(hf>o.rhf&&o.hp<o.rh){o.mv=MV.ripcut;o.tm=MV.ripcut.wt;o.tel='w';spark(o.x,o.y-40,'#ffffff',12);sw4S('m_riposte',o)}o.rhf=hf},go(){return .5}},
+  hold(o){const hf=o.hf||0;if(hf>o.rhf&&o.hp<o.rh){o.mv=MV.ripcut;o.tm=MV.ripcut.wt;o.tel='w';spark(o.x,o.y-40,'#ffffff',12);sw4S('m_riposte',o)}o.rhf=hf},go(o){if(Math.abs(P.x-o.x)>150&&klSoon(o,'flick'))return;return .5}},
+ flick:{wt:.34,tel:'w',go(o){for(let i=0;i<3;i++)shoot(o,'knife',dm(o,9),500,(i-1)*.12);return .8}},   /* you kept away from the stance: three knives */
  ripcut:{wt:.5,tel:'w',go(o){o.f=P.x>o.x?1:-1;rush(o,720,.34,dm(o,22),26,0,.9,MPC)}},   /* the riposte's answer, never picked on its own */
- /* Champion: whirls with his blade held out for 1.4 s, edging towards you, and cuts all around him every 0.35 s, up to 50 above the floor. It cannot be parried or blocked: keep out of the circle, or jump over him */
+ /* Champion: whirls with his blade held out for 1.4 s and comes after you (KLWH a second), and cuts all around him every 0.35 s, up to 50 above the floor. It cannot be parried or blocked: keep out of the circle, or jump over him */
  whirl:{wt:.8,tel:'r',pre(o){mkZone(o.x,WHR,o.tm,dm(o,12),foeCol(o))},go(o){o.s='run';o.e=0;o.sp=.35;eshots.push({kind:'whirl',x:o.x,y:o.y-30,vx:0,vy:0,own:o,c:MB[o.t].col});
-  o.run=(o,dt)=>{o.e+=dt;o.sp-=dt;o.x=clamp(o.x+sgn(P.x-o.x)*70*dt,30,WW-30);o.af=.15;
+  o.run=(o,dt)=>{o.e+=dt;o.sp-=dt;o.x=clamp(o.x+sgn(P.x-o.x)*(KLWH[DIFF]||165)*dt,30,WW-30);o.af=.15;
    if(o.sp<=0){o.sp=.35;sfx('m_whirl_cut',{x:o.x});ring(o.x,o.y-20,WHR,foeCol(o));spark(o.x,o.y-30,foeCol(o),6);if(Math.abs(P.x-o.x)<WHR&&P.y>o.y-50)hurtP(dm(o,12))}
    if(o.e>=1.4){o.rt=1;return true}return false}}},
- /* Champion: a blood brand follows you for 1 s, then holds still for 0.6 s, then bursts on the ground and in the air alike. Step out of it once it holds still */
- brand:{wt:.5,tel:'r',go(o){const x=clamp(P.x,40,WW-40),c=foeCol(o);mkZone(x,64,1.6,dm(o,22),c,MPC);const z0=zones[zones.length-1];mkAir(x,64,1.6,dm(o,22),c,MPC);const z1=zones[zones.length-1];
+ /* Champion: a blood brand follows you for 1 s, then holds still for KLB s, then bursts on the ground and in the air alike. Step out of it once it holds still */
+ brand:{wt:.5,tel:'r',go(o){const x=clamp(P.x,40,WW-40),c=foeCol(o);mkZone(x,64,1.6,dm(o,22),c,MPC);const z0=zones[zones.length-1];mkAir(x,64,1.6,dm(o,22),c,MPC);const z1=zones[zones.length-1],hd=KLB[DIFF]||.5;
   o.s='run';o.e=0;hintOnce('brand','A blood brand follows you! Step out of it when it stops');
-  o.run=(o,dt)=>{o.e+=dt;if(o.e<1)z0.x=z1.x=clamp(z0.x+clamp(P.x-z0.x,-240*dt,240*dt),40,WW-40);if(o.e>=1.6){o.rt=.8;return true}return false}}},
+  o.run=(o,dt)=>{o.e+=dt;if(o.e<1.6-hd)z0.x=z1.x=clamp(z0.x+clamp(klLead(.15).x-z0.x,-330*dt,330*dt),40,WW-40);if(o.e>=1.6){o.rt=.8;return true}return false}}},
  /* --- attacks into the air (air:1): a cut up in front of the boss, a flare around a golem's core, bursts around the hero. They only hit a hero who is off the ground --- */
  upcut:{wt:.7,tel:'r',air:1,pre(o){o.tm=Math.max(o.tm,.7);   /* never shorter than a jump, also when a later phase speeds the boss up */
-  mkAir(clamp(o.x+o.f*60,50,WW-50),86,o.tm,dm(o,18),foeCol(o));hintOnce('air',AIRH)},go(o){o.af=.22;shake=Math.max(shake,8);return 1}},
- flare:{wt:1,tel:'r',air:1,pre(o){mkAir(o.x,122,o.tm,dm(o,22),foeCol(o),MPC);hintOnce('air',AIRH)},go(o){shake=Math.max(shake,14);return 1.2}},
- stars:{wt:1.1,tel:'r',air:1,pre(o){const n=o.ph>1?5:3;for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*124,50,WW-50),58,o.tm+i*.12,dm(o,15),foeCol(o));hintOnce('air',AIRH)},go(){return .5}}};
+  mkAir(clamp(o.x+o.f*60,50,WW-50),86,o.tm,dm(o,18),foeCol(o));o.gxz=zones[zones.length-1];hintOnce('air',AIRH)},hold(o,dt){klTrack(o,dt,DIFF>0?300:0,.24,60)},go(o){o.af=.22;shake=Math.max(shake,8);if(klThen(o,'downcut',210,1))return;return 1}},
+ downcut:{wt:.42,tel:'w',hold(o,dt){klStride(o,dt,110)},go(o){return klCut(o,{d:dm(o,16),cost:26,reach:o.reach+12,st:1.8})}},   /* what goes up comes down: the same blade, on the floor */
+ flare:{wt:1,tel:'r',air:1,pre(o){mkAir(o.x,122,o.tm,dm(o,22),foeCol(o),MPC);hintOnce('air',AIRH)},go(o){shake=Math.max(shake,14);if(DIFF>0)after(.38,()=>{if(!o.dead&&mode==='play'&&!cut&&o.s!=='stagger'){sw4S('m_slam',o,.7);shake=Math.max(shake,8);wave(o.x+40,310,dm(o,14),foeCol(o));wave(o.x-40,-310,dm(o,14),foeCol(o))}});return 1.3}},   /* first stay down, then jump: the shock runs out along the floor */
+ stars:{wt:1.1,tel:'r',air:1,pre(o){const n=o.ph>1?5:3;for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*124,50,WW-50),58,o.tm+i*.12,dm(o,15),foeCol(o));hintOnce('klst',KLSTH);o.gxs=zones.slice(-n)},go(o){if(DIFF>0&&o.gxs)for(const z of o.gxs)after(Math.max(0,z.t)+.12,()=>{if(mode==='play'&&!cut&&!o.dead)klShard(z.x,z.y,dm(o,11),foeCol(o),36)});return .5}}};   /* burst, they fall: stand between them */
 /* the mini bosses' own projectiles: up(a,dt) runs each frame after the usual flight (true keeps it, false ends it, nothing lets the usual hit go on), dr(a,c) draws it */
 const MSK={
  axe:{up(a){if(a.back&&!a.own.dead&&Math.abs(a.x-a.own.x)<30)return sfx('m_axe_catch',{x:a.x}),false},   /* back in his hand */
@@ -8036,24 +8152,27 @@ const MSK={
    halo(a.x,a.y,16,c,.6);g.save();g.translate(a.x,a.y);g.scale(a.dir,1);g.strokeStyle='#e0e6ee';g.lineWidth=3;g.lineCap='round';g.beginPath();g.moveTo(-6,0);g.lineTo(5,0);g.arc(5,6,6,-PI/2,PI*.75);g.stroke();g.restore()}},
  /* aims at you while more than 0.4 s are left, then holds still; fires once, along the line down to the floor */
  ray:{up(a,dt){if(a.w>0){a.w-=dt;if(a.w>.4)a.an=Math.atan2(P.y-26-a.y,P.x-a.x);else if(!a.sw4k){a.sw4k=1;sw4T('r',a.x)}return true}
-   if(!a.fi){a.fi=1;sfx('m_ray',{x:a.x});a.l=.25;const cs=Math.cos(a.an),sn=Math.sin(a.an),L=sn>.01?(G-a.y)/sn:1400,dx=P.x-a.x,dy=P.y-26-a.y,t=dx*cs+dy*sn;shake=Math.max(shake,8);spark(a.x,a.y,a.c,14);
-    if(t>0&&t<L+20&&Math.abs(dy*cs-dx*sn)<22&&P.hurt<=0&&!cut)hurtP(a.d)}
+   /* it burns for RAYL s and swings after you, slower than you run; it hits once */
+   if(!a.fi){a.fi=1;sfx('m_ray',{x:a.x});a.l=a.lm=DIFF>0?.6:.25;shake=Math.max(shake,8);spark(a.x,a.y,a.c,14)}
+   else if(DIFF>0){const to=Math.atan2(P.y-26-a.y,P.x-a.x),w=(KLR[DIFF]||150)/Math.max(120,Math.hypot(P.x-a.x,P.y-26-a.y))*dt;let d=to-a.an;d=Math.atan2(Math.sin(d),Math.cos(d));a.an+=clamp(d,-w,w);if(rnd()<dt*50){const s=Math.sin(a.an),L=s>.01?(G-a.y)/s:600;spark(a.x+Math.cos(a.an)*L,G-4,a.c,2)}}
+   if(!a.hit){const cs=Math.cos(a.an),sn=Math.sin(a.an),L=sn>.01?(G-a.y)/sn:1400,dx=P.x-a.x,dy=P.y-26-a.y,t=dx*cs+dy*sn;
+    if(t>0&&t<L+20&&Math.abs(dy*cs-dx*sn)<22&&P.hurt<=0&&!cut&&!(P.dash>0)){a.hit=1;hurtP(a.d)}}
    a.l-=dt;return a.l>0},
   dr(a,c){const cs=Math.cos(a.an),sn=Math.sin(a.an),L=sn>.01?Math.min(1400,(G-a.y)/sn):1400,ex=a.x+cs*L,ey=a.y+sn*L,ln=()=>{g.beginPath();g.moveTo(a.x,a.y);g.lineTo(ex,ey);g.stroke()};g.lineCap='round';
    if(!a.fi){const lk=a.w<=.4;g.strokeStyle=lk?hexA('#ff3830',.55+.4*Math.sin(T*40)):hexA(c,.5);g.lineWidth=lk?2.6:1.4;if(!lk){g.setLineDash([8,8]);g.lineDashOffset=-T*60}ln();g.setLineDash([]);g.lineDashOffset=0;halo(a.x,a.y,16+5*Math.sin(T*20),lk?'#ff3830':c,.9);return}
-   const u=clamp(a.l/.25,0,1);g.save();g.globalCompositeOperation='lighter';g.strokeStyle=hexA(c,.55*u);g.lineWidth=28*u+2;ln();g.strokeStyle=hexA('#ffffff',.9*u);g.lineWidth=8*u+1;ln();g.restore();halo(a.x,a.y,40*u,c,u);halo(ex,ey,40*u,c,u)}},
+   const u=Math.min(1,a.l/.16)*Math.min(1,((a.lm||.25)-a.l)/.05+.35);g.save();g.globalCompositeOperation='lighter';g.strokeStyle=hexA(c,.55*u);g.lineWidth=28*u+2;ln();g.strokeStyle=hexA('#ffffff',.9*u);g.lineWidth=8*u+1;ln();g.restore();halo(a.x,a.y,40*u,c,u);halo(ex,ey,40*u,c,u)}},
  /* shakes loose for a moment with a red glow, then rolls at 320 to where the golem stood; it hits feet on the floor */
- rock:{up(a,dt){if(a.w>0){a.w-=dt;if(a.w<=0)a.vx=(a.tx>a.x?1:-1)*320;return true}
+ rock:{up(a,dt){if(a.w>0){a.w-=dt;if(a.w<=0)a.vx=(a.tx>a.x?1:-1)*350;return true}
    if((a.tx-a.x)*a.vx<=0){sfx('m_rock_break',{x:a.x});debris(a.x,G,'#999988',10);spark(a.x,G-16,a.c,8);return false}
    if(P.hurt<=0&&!cut&&Math.abs(a.x-P.x)<24&&P.y>G-34)hurtP(a.d);
    if(rnd()<dt*20)debris(a.x,G,'#999988',1);return true},
   dr(a,c){const wt=a.w>0;if(wt)halo(a.x,a.y,34,'#ff3830',.45+.3*Math.sin(T*24));g.save();g.translate(a.x+(wt?(rnd()-.5)*3:0),a.y);g.rotate(wt?0:a.rot*2*sgn(a.vx));
    g.fillStyle=lg(-12,-12,12,12,'#b0b6be','#5c626a');g.strokeStyle='#14181c';g.lineWidth=1.4;g.beginPath();g.moveTo(-16,-4);g.lineTo(-8,-15);g.lineTo(8,-15);g.lineTo(16,-3);g.lineTo(11,13);g.lineTo(-9,14);g.closePath();g.fill();g.stroke();
    g.strokeStyle=hexA(c,.8);g.lineWidth=1.6;g.beginPath();g.moveTo(-6,-10);g.lineTo(1,-1);g.lineTo(-3,9);g.moveTo(1,-1);g.lineTo(9,2);g.stroke();g.restore()}},
- /* turns towards you at 1.7 a second, never into the floor; it hits, is parried or blocked like any shot */
+ /* turns towards you at 1.9 a second, never into the floor; it hits, is parried or blocked like any shot */
  skull:{up(a,dt){a.l-=dt;if(a.l<=0){sfx('m_skull_out',{x:a.x});spark(a.x,a.y,a.c,8);return false}
-   const an=Math.atan2(a.vy,a.vx);let d=Math.atan2(P.y-26-a.y,P.x-a.x)-an;d=Math.atan2(Math.sin(d),Math.cos(d));const na=an+clamp(d,-1.7*dt,1.7*dt);
-   a.vx=Math.cos(na)*SKV;a.vy=Math.sin(na)*SKV;if(a.y>G-14)a.vy=Math.min(a.vy,0);if(rnd()<dt*20)fx.push({x:a.x,y:a.y,vx:-a.vx*.2,vy:-a.vy*.2,l:.35,c:a.c,s:3,rd:1,gl:1,nog:1})},
+   const an=Math.atan2(a.vy,a.vx);let d=Math.atan2(P.y-26-a.y,P.x-a.x)-an;d=Math.atan2(Math.sin(d),Math.cos(d));const na=an+clamp(d,-1.9*dt,1.9*dt),v=klSk();
+   a.vx=Math.cos(na)*v;a.vy=Math.sin(na)*v;if(a.y>G-14)a.vy=Math.min(a.vy,0);if(rnd()<dt*20)fx.push({x:a.x,y:a.y,vx:-a.vx*.2,vy:-a.vy*.2,l:.35,c:a.c,s:3,rd:1,gl:1,nog:1})},
   dr(a,c){halo(a.x,a.y,20,c,.8);g.fillStyle='#e8f0e0';circ(a.x,a.y-1,7);g.fill();g.fillRect(a.x-4,a.y+3,8,4);g.fillStyle='#10201a';circ(a.x-2.6,a.y-1,2);g.fill();circ(a.x+2.6,a.y-1,2);g.fill();g.fillStyle=c;circ(a.x-2.6,a.y-1,1);g.fill();circ(a.x+2.6,a.y-1,1);g.fill()}},
  /* a bone wall: a warning line while it rises, then for l s it keeps you on your side of it (16 away) unless you are above it.
     The cage puts it on the rim of its circle, so a hero outside the circle is never pushed in; the cage's middle is kept 160 from the arena's ends so there is room outside it */
@@ -8172,9 +8291,9 @@ Object.assign(MV,{
  maScythe:{wt:.75,tel:'r',maPun:1,pre(o){maPre(o);const s=P.x>=o.x?1:-1;eshots.push({kind:'maSweep',x:clamp(o.x+s*30,20,WW-20),y:G-120,vx:0,vy:0,dir:s,w:o.tm,m:o.tm,v:MASV*(o.ph>1?1.15:1),d:dm(o,16),c:MB[o.t].col,sd:0})},
   go(o){o.af=.2;sfx('mini_scythe',{x:o.x});return 1}},
  /* Golem: a geyser of molten rock from the floor to the sky where you will land (and, in his second phase, a second one where you stand). Walk or dash out of the column */
- maGeyser:{wt:.8,tel:'r',maPun:1,pre(o){maPre(o);const L=maLead(o.tm),x=clamp(L.x,40,WW-40);mkZone(x,60,o.tm,dm(o,20),foeCol(o),MPC);maTall(2000);
+ maGeyser:{wt:.8,tel:'r',maPun:1,pre(o){maPre(o);const L=maLead(o.tm),x=clamp(L.x,40,WW-40);mkZone(x,60,o.tm,dm(o,20),foeCol(o),MPC);o.gxz=zones[zones.length-1];maTall(2000);
    if(o.ph>1&&Math.abs(P.x-x)>140){mkZone(clamp(P.x,40,WW-40),60,o.tm,dm(o,20),foeCol(o),MPC);maTall(2000)}},
-  go(o){o.af=.25;shake=Math.max(shake,14);debris(o.x,G,'#777777',10);sfx('mini_geyser',{x:o.x});return 1.1}},
+  hold(o,dt){klTrack(o,dt,DIFF>0?230:0,.34)},go(o){o.af=.25;shake=Math.max(shake,14);debris(o.x,G,'#777777',10);sfx('mini_geyser',{x:o.x});return 1.1}},
  /* Necromancer: spectral hands rise in a column where you will land, then close. Parry or block them, or dash out; a hero they catch off the floor is dragged down */
  maGrasp:{wt:.75,tel:'w',maPun:1,pre(o){maPre(o);const L=maLead(o.tm);eshots.push({kind:'maHand',x:clamp(L.x,40,WW-40),y:G-30,vx:0,vy:0,r:52,w:o.tm,m:o.tm,d:dm(o,16),c:MB[o.t].col,own:o})},
   go(o){o.af=.2;return .9}},
@@ -8312,7 +8431,7 @@ function miniAI(o,dt,dx,ad,sl){
   maWalk(o,dt,ad,sl);o.tm-=dt;
   if(o.tm<=0&&!bwOn(o)){const id=ai2Pick(o,ad);if(!id){o.tm=.25;return}
    const m=MV[id];o.last=id;o.mv=m;o.s='wind';o.bwl=bwT();o.tm=Math.max(m.wt*fast,o.ai2W||0);o.ai2W=0;o.tel=m.tel;if(m.pre)m.pre(o)}}
- else if(o.s==='wind'){sw4W(o);if(o.mv.hold)o.mv.hold(o,dt);o.tm-=dt;if(o.tm<=0){sw4Go(o);const r=o.mv.go(o);if(o.s==='wind'){o.s='rec';o.tm=(r||1)*fast}}}
+ else if(o.s==='wind'){sw4W(o);if(o.mv.hold)o.mv.hold(o,dt);o.tm-=dt;if(o.tm<=0){sw4Go(o);const m0=o.mv,r=o.mv.go(o);if(o.s==='wind'&&o.mv===m0){o.s='rec';o.tm=(r||1)*fast}}}   /* a move may hand on to its second half at once (klNext): then he winds up again */
  else if(o.s==='run'){if(o.run){const done=o.run(o,dt);if(done&&o.s==='run'){o.s='rec';o.tm=(o.rt||1)*fast;o.run=null;o.roll=0;o.ng=.5}}else{o.s='rec';o.tm=.5}}
  else{o.tm-=dt;if(o.tm<=0){o.s='idle';o.tm=M.gap*(o.ph>1?.7:1)*maGap(o)}}}
 /* ---------- sounds of the mini bosses (sw4) ----------
@@ -8321,7 +8440,7 @@ function miniAI(o,dt,dx,ad,sl){
    A move that goes off plays m_ + its id; SW4M names the ids whose sound has another name ('' = none: the riposte stance that nobody strikes ends quietly).
    k asks the sound engine for the boss's own version of a sound when it has one; the pitch follows the boss's size (the golem lowest, the duelist highest).
    The laugh's clock is ST.time, which step() advances (T only moves in frame()) */
-const SW4M={axe:'m_axe_throw',bolts:'m_bolt',circles:'m_circle',pillars:'m_pillar',rocks:'m_rockslide',ray:'m_ray_aim',ripcut:'m_ripcut',riposte:'',maHook:'',maScythe:'',maGeyser:'',maFlurry:'',maSky:'',maGrasp:'mini_grasp'},
+const SW4M={cleave2:'m_cleave',charge2:'m_charge',dash2:'m_dash',downcut:'m_cleave',snap:'m_bolt',flick:'m_fan',axe:'m_axe_throw',bolts:'m_bolt',circles:'m_circle',pillars:'m_pillar',rocks:'m_rockslide',ray:'m_ray_aim',ripcut:'m_ripcut',riposte:'',maHook:'',maScythe:'',maGeyser:'',maFlurry:'',maSky:'',maGrasp:'mini_grasp'},
  SW4P={warlord:.95,archmage:1.08,golem:.82,necro:.92,duelist:1.12,champion:1},SW4T={w:'tel_blue',r:'tel_red',s:'tel_purple'};
 function sw4T(c,x){if(SW4T[c])sfx(SW4T[c],{x})}
 function sw4O(o,v){return{x:o.x,k:o.t,p:SW4P[o.t]||1,v}}
@@ -8340,7 +8459,16 @@ sfxDef({
  m_skull_out:{w:'Necromancer: a chasing skull that caught nothing goes out in sparks, a tiny falling whisper',g:'Mini bosses',v:.5,vr:[1.5,10],L:[{tone:'sine',f:[900,300],vib:[14,.6],a:.01,d:.16,c:1.8,v:.14},{noise:'white',bp:[3200,1400],q:2,a:.01,d:.14,c:1.8,v:.1}]},
  oqc_claw_land:{w:'Bell Crab, a second after its bell cracks: the broken-off great claw comes to rest on the sea floor, a small dull thud and two bubbles',g:'The ocean quest: the Bell Crab',v:.36,rv:.15,vr:[1,10],L:[{tone:'sine',f:[105,42],a:.002,d:.3,c:2.5,v:.6},{noise:'pink',lp:[600,150],a:.003,d:.22,c:2,v:.4},{ring:'wood',f:190,lp:900,t:.015,d:.16,v:.14},{tone:'sine',f:[380,760],t:.1,n:2,s:.07,ps:[0,5],d:.05,v:.05}]}});
 /* ================= Count Carmine ================= */
-function wind(){B.s='wind';B.bwl=bwT();B.f=P.x>B.x?1:-1;B.kind=(B.ph===3&&B.combo===0)?'final':'thrust';B.t=B.kind==='final'?.55:(B.ph===3?.24+rnd()*.08:.5);sw4T(B.kind==='final'?'r':'w',B.x)}
+/* kl, his share of "moves that find you" (see klLead): he steps after you while he winds up a thrust (KLCW px a second, by phase; he does not turn in the last .14 s) and lunges as far
+   as you are, up to KLCL further than before; what he throws or drops is aimed at where you will be. KLCV: the pull of the vortex, KLCB: how long a brand holds still (s) */
+const KLCW=[0,165,205,245],KLCL=[90,130,160,180],KLCV=[0,165,190,212],KLCB=[.75,.7,.6,.54];
+/* his thrust: tried in the moment the warning ends and all along the lunge, once. 1: it was parried and he reels */
+function klThr(){if(B.klh)return 0;const fin=B.kind==='final',r=B.klh=klHit(B,bd(fin?27:17),fin?36:(B.ph===3?14:22),br(118),0,fin?{pc:bpc()}:null);
+ if(r!==2)return 0;B.s='stagger';B.t=(fin?2.2:B.ph===1?1.8:B.ph===3?1.6:1.4)+frz();B.combo=0;B.wz=0;if(B.guard){sfx('c_shield_break',{x:B.x});B.guard=0;B.sb=6}return 1}
+function klCount(dt){const L=klLead(B.t),dx=L.x-B.x;if(B.t>.14&&!B.klsky&&Math.abs(P.x-B.x)>14)B.f=P.x>B.x?1:-1;if(B.t>.05&&dx*B.f>96)B.x=clamp(B.x+B.f*Math.min(dx*B.f-96,KLCW[B.ph]*dt),40,WW-40);
+ /* Sky Blink: he hangs at the height you will have when he strikes */
+ if(B.klsky&&B.t>.05){const v=620*dt;B.base=clamp(B.base+clamp(Math.min(G-34,L.y-34)-B.base,-v,v),60,G-34);const w=360*dt,gx=clamp(L.x-B.f*92,40,WW-40);B.x+=clamp(gx-B.x,-w,w)}}
+function wind(){B.s='wind';B.klsky=0;B.bwl=bwT();B.f=P.x>B.x?1:-1;B.kind=(B.ph===3&&B.combo===0)?'final':'thrust';B.t=B.kind==='final'?.55:(B.ph===3?.24+rnd()*.08:.5);sw4T(B.kind==='final'?'r':'w',B.x)}
 const BW=[null,
  {thrust:5,cast:1.5,tp:1.2,wave:1.2,floor:1,geyser:1,blades:1.2,smash:1.5,lance:1.1,stars:1.1,brand:1.2,cahawk:.8},
  {thrust:4,cast:1.2,tp:1,wave:1,floor:1.2,geyser:1.2,bats:1.2,dive:1.3,grab:1.2,blades:1,waltz:1.3,vortex:1.2,swarm:1.1,smash:1.6,lance:1.1,mirror:1.2,stars:1.1,cheq:1.1,brand:1.1,fleche:1.2,tide:.9,cahawk:.8},
@@ -8378,7 +8506,7 @@ const BPD=[1,1,1.2,1.4],BDM=1.6,BPR=[1,1,1.15,1.3],bd=d=>d*BPD[B.ph]*BDM*(B&&B.c
    30%, 35%, 40% in his three phases, 10 points more than touching him (touchPc: 20%, 25%, 30%) */
 const bpc=()=>[0,.3,.35,.4][B.ph]||.3;
 /* Jump Smash: he leaps at where you stand and bursts the ground. One in the Duel, three in a row behind the Blood Shield, five in the Eclipse */
-function smashJump(){B.s='sm2';B.u=0;B.sx0=B.x;B.tx=clamp(P.x,50,WW-50);B.ft=[0,.62,.54,.46][B.ph];B.svx=0;B.svy=0;B.base=G-34;mkZone(B.tx,br(120),B.ft,bd(20),BRED,bpc());B.smz=zones[zones.length-1]}
+function smashJump(){B.s='sm2';B.u=0;B.sx0=B.x;B.ft=[0,.62,.54,.46][B.ph];B.tx=clamp(klLead(B.ft).x,50,WW-50);B.svx=0;B.svy=0;B.base=G-34;mkZone(B.tx,br(120),B.ft,bd(20),BRED,bpc());B.smz=zones[zones.length-1]}
 /* every move of his gets its turn (the owner: "the count has a lot of moves, however when i play i only see a few. could you make it so that all
    bosses, mini bosses use all their moves" and "it's fine if soemtimes they spam"). As the mini bosses do (ai2Pick): a move he has not shown yet
    in this fight comes first (the moves a new phase brings before older ones he has not shown), then one he has not used in this round, and a new
@@ -8443,15 +8571,17 @@ function bossStart(a,dx){
  /* Crimson Stars: bursts up in the air around the hero. Rising Crescent: a cut up into the air in front of him, his answer to a hero who jumps at him.
     Red Chequer: bursts on the floor and in the air side by side across the hall, then the other way round. Which side starts is left to chance, so it has to be read.
     It ends on the round that is answered by a jump: a hero who lands on a platform after it is not caught by another burst in the air */
- else if(a==='stars'){B.s='stars';B.f=dx>0?1:-1;const n=2+B.ph;B.t=1+n*.12;if(B.caP)caStars(n);else for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*116,50,WW-50),br(56),1+i*.12,bd(15),BRED);hintOnce('air',AIRH)}
+ else if(a==='stars'){B.s='stars';B.f=dx>0?1:-1;const n=2+B.ph;B.t=1+n*.12;const kn=zones.length;if(B.caP)caStars(n);else for(let i=0;i<n;i++)mkAir(clamp(P.x+(i-(n-1)/2)*116,50,WW-50),br(56),1+i*.12,bd(15),BRED);
+  if(DIFF>0){const b0=B;for(const z of zones.slice(kn))after(z.t+.12,()=>{if(B===b0&&B.s!=='dying'&&mode==='play'&&!cut)klShard(z.x,z.y,bd(11),BRED,36)})}   /* burst, they fall */
+  if(DIFF>0)hintOnce('klst',KLSTH);else hintOnce('air',AIRH)}
  else if(a==='rise'){B.s='rise';B.t=.7;B.f=dx>0?1:-1;   /* the warning lasts as long as a jump in every phase: a hero already in the air can simply come down */
-  if(B.caP)caRise();mkAir(clamp(B.x+B.f*56,60,WW-60),br(84),B.t,bd(18),BRED);hintOnce('air',AIRH)}
+  if(B.caP)caRise();mkAir(clamp(B.x+B.f*56,60,WW-60),br(84),B.t,bd(18),BRED);B.klz=zones[zones.length-1];hintOnce('air',AIRH)}
  else if(a==='cheq'){B.s='cheq';B.f=dx>0?1:-1;B.cq=0;B.cp=rnd()<.5?1:0;B.t=0;hintOnce('cheq','Red Chequer! Stand under the bursts in the air and jump the ones on the floor. Then they swap')}
  /* Blood Nova: he rises and looses two rings of orbs */
  else if(a==='nova'){B.s='nova1';B.t=.8;spark(B.x,B.y-20,'#ff3b5c',16);hintOnce('nova','Blood Nova! Slip between the orbs')}
  /* Blood Brand: purple marks on the floor follow you, one in the Duel, two behind the Blood Shield, three in the Eclipse, each 0.45 s after the one before.
-    Each holds still for 0.75 s, then erupts as a pillar of blood up the whole hall. No block, no parry and a jump does not help: step out once it holds still */
- else if(a==='brand'){B.s='brand';B.f=dx>0?1:-1;const n=B.ph;B.t=.9+(n-1)*.45;for(let i=0;i<n;i++)eshots.push({kind:'brand',x:P.x,y:G,vx:0,vy:0,fol:.9+i*.45,fix:.75,fm:.75,r:br(40),d:bd(20),pc:bpc()});
+    Each holds still for KLCB s, then erupts as a pillar of blood up the whole hall. No block, no parry and a jump does not help: step out once it holds still */
+ else if(a==='brand'){B.s='brand';B.f=dx>0?1:-1;const n=B.ph;B.t=.9+(n-1)*.45;for(let i=0;i<n;i++)eshots.push({kind:'brand',x:P.x,y:G,vx:0,vy:0,fol:.9+i*.45,fix:KLCB[DIFF]||.6,fm:KLCB[DIFF]||.6,r:br(40),d:bd(20),pc:bpc()});
   spark(B.x,B.y-60,TELC.s,14);hintOnce('brand','Blood Brand! A jump will not help: step out of the purple mark once it holds still')}
  /* Flèche: he blinks to the far end of the hall and salutes for 1 s while the line of his lunge follows you, then the line holds still for 0.45 s and he
     crosses the hall along it. Parry it to daze him (and break the Blood Shield, as a parried thrust does), block it, or jump over him as he comes. From the Blood Shield on; in the Eclipse he blinks back to the far end and does it a second time */
@@ -8561,11 +8691,12 @@ function caSky(){const L=caPred(B.ph===3?.28:.5),s=-(Math.sign(P.ivx||0)||P.f);l
 function caAim(){const L=caPred(Math.min(1.2,B.t+Math.abs(P.x-B.x)/900));B.ax=L.x;B.ay=L.y-34}
 /* Crimson Heron (1.5.0): he blinks beneath you (beneath where you will be, when he answers your jumping) and crouches under a blue column as high as the
    top ledge, then springs straight up through it, rapier first */
-function caHawk(){const t=B.caP?B.caW:.75,L=B.caP?caPred(t):{x:P.x};spark(B.x,B.y-20,'#ff3b5c',16);
+function caHawk(){const t=B.caP?B.caW:.75,L=B.caP?caPred(t):DIFF>0?klLead(t):{x:P.x};spark(B.x,B.y-20,'#ff3b5c',16);
  B.ng=.4;B.cahx=clamp(L.x,40,WW-40);B.x=B.cahx;B.base=G-34;B.y=B.base;B.f=P.x>=B.x?1:-1;B.s='cah1';B.t=t;B.cahm=t;B.hitd=0;spark(B.x,B.y-20,TELC.w,16);
  hintOnce('cahawk','Crimson Heron! Parry him from the floor, or dash out of his column')}
 function caHawkUp(dt){const s=B.s;B.ng=.4;B.x=B.cahx;   /* touching him does not hurt while he does this: the spring is the hit */
- if(s==='cah1'){B.t-=dt;B.f=P.x>=B.x?1:-1;B.y=B.base;if(B.t<=0){B.s='cah2';B.hitd=0;sfx('count_heron');spark(B.x,G-4,TELC.w,18);shake=Math.max(shake,6)}return}
+ if(s==='cah1'){B.t-=dt;if(DIFF>0&&B.t>.26){const v=380*dt;B.cahx=clamp(B.cahx+clamp(klLead(Math.min(B.t,.4)).x-B.cahx,-v,v),40,WW-40);B.x=B.cahx}   /* he glides along under you, and holds still for the last quarter of a second */
+  B.f=P.x>=B.x?1:-1;B.y=B.base;if(B.t<=0){B.s='cah2';B.hitd=0;sfx('count_heron');spark(B.x,G-4,TELC.w,18);shake=Math.max(shake,6)}return}
  if(s==='cah2'){B.base-=1250*dt;B.y=B.base;
   if(!B.hitd&&Math.abs(P.x-B.x)<br(40)){B.f=sgn(P.x-B.x)||B.f;const r=foeHit(B,bd(18),26,br(40)+12);if(r)B.hitd=1;
    if(r===2){B.s='stagger';B.t=1.8+frz();B.base=G-34;B.combo=0;if(B.guard){B.guard=0;B.sb=6}spark(B.x,B.y-10,'#ffffff',20);return}}   /* parried: dazed, and the Blood Shield breaks as for a parried thrust */
@@ -8596,25 +8727,26 @@ function upB(dt){
   if(ad>105)B.x+=B.f*sp*dt;else if(ad<70)B.x-=B.f*sp*.6*dt;
   B.t-=dt;
   if(B.t<=0&&!bwOn(B)){B.wz=0;const a=bossPick();
-   if(a==='thrust'){if(ad<150){if(Math.abs(P.y-G)<50){B.last=a;caBegin(a);B.combo=B.ph===3?3:(B.ph===2?(rnd()<.5?2:1):(rnd()<.4?1:0));wind()}else if(!P.on&&B.last!=='rise'&&rnd()<.5)bossStart('rise',dx);else B.t=.2}else if(caTr().far>.4)bossStart('tp',dx)}   /* you keep away: he blinks to you instead of drifting over */   /* the hero is in mid-jump beside him: half the time he cuts upwards */
+   if(a==='thrust'){if(ad<150||DIFF>0&&Math.abs(klLead(.4).x-B.x)<205){if(Math.abs(P.y-G)<50){B.last=a;caBegin(a);B.combo=B.ph===3?3:(B.ph===2?(rnd()<.5?2:1):(rnd()<.4?1:0));wind()}else if(!P.on&&B.last!=='rise'&&rnd()<.5)bossStart('rise',dx);else B.t=.2}else if(caTr().far>.4)bossStart('tp',dx)}   /* you keep away: he blinks to you instead of drifting over */   /* the hero is in mid-jump beside him: half the time he cuts upwards */
    else bossStart(a,dx)}}
- else if(s0==='wind'){B.t-=dt;if(B.t<=0){B.s='strike';B.t=.12;sfx(B.kind==='final'?'c_final_thrust':'c_thrust',{x:B.x});
-   const fin=B.kind==='final';
-   if(foeHit(B,bd(fin?27:17),fin?36:(B.ph===3?14:22),br(125),fin?{pc:bpc()}:null)===2){B.s='stagger';B.t=(fin?2.2:B.ph===1?1.8:B.ph===3?1.6:1.4)+frz();B.combo=0;B.wz=0;if(B.guard){sfx('c_shield_break',{x:B.x});B.guard=0;B.sb=6}}}}
- else if(s0==='strike'){B.x+=B.f*(B.kind==='final'?560:480)*dt;B.t-=dt;
+ else if(s0==='wind'){B.t-=dt;klCount(dt);if(B.t<=0){B.s='strike';B.t=.12;B.klh=0;{const L=klLead(.1);B.klv=clamp(((L.x-B.x)*B.f-74)/.12,0,(KLCL[DIFF]||160)/.12)}sfx(B.kind==='final'?'c_final_thrust':'c_thrust',{x:B.x});
+   if(klThr())return;
+  }}
+ else if(s0==='strike'){B.x=clamp(B.x+B.f*Math.max(B.kind==='final'?560:480,B.klv||0)*dt,40,WW-40);B.t-=dt;
+  if(klThr())return;
   if(B.t<=0){B.ng=.4;if(B.combo>0){B.combo--;wind()}else if(B.wz>1){B.wz--;B.s='tp';sfx('c_teleport',{x:B.x});B.t=.24;B.sky=0;spark(B.x,B.y-20,'#ff3b5c',14)}else{B.wz=0;B.s='recover';B.t=B.ph===3?1.1:.9}}}
  else if(s0==='cast'){B.t-=dt;if(B.t<=0){const n=B.ph+1;for(let i=0;i<n;i++)shoot(B,'cres',bd(15),320+i*50,(i-(n-1)/2)*.2);sfx('c_cast_fly',{x:B.x});B.s='recover';B.t=.8}}
  else if(s0==='tp'){B.t-=dt;if(B.t<=0){
-   if(B.sky){B.x=clamp(P.x-P.f*90,40,WW-40);B.base=Math.min(G-34,P.y-34);if(B.caP)caSky()}else B.x=clamp(P.x-(B.wz?(B.wz%2?1:-1):P.f)*100,40,WW-40);
-   B.y=B.base;B.f=P.x>B.x?1:-1;spark(B.x,B.y-20,'#ff3b5c',16);B.combo=0;wind();if(B.wz)B.t=Math.min(B.t,.34)}}
+   if(B.sky){B.x=clamp(P.x-P.f*90,40,WW-40);B.base=Math.min(G-34,P.y-34);if(B.caP)caSky()}else B.x=clamp(P.x-(B.wz?(B.wz%2?1:-1):DIFF>0&&Math.abs(KLV)>90?-sgn(KLV):P.f)*100,40,WW-40);   /* in the way of a hero who runs */
+   B.y=B.base;B.f=P.x>B.x?1:-1;spark(B.x,B.y-20,'#ff3b5c',16);B.combo=0;const ks=B.sky&&DIFF>0;wind();if(ks){B.klsky=1;B.t=Math.min(B.t,.42)}if(B.wz)B.t=Math.min(B.t,.34)}}
  else if(s0==='wave'){B.t-=dt;if(B.t<=0){sfx('c_wave_slam',{x:B.x});shake=Math.max(shake,12);blasts.push({x:B.x,y:G,r:60,c:BRED,l:.45,m:.45,dl:0});wave(B.x,340,bd(15),BRED);wave(B.x,-340,bd(15),BRED);B.s='recover';B.t=.8}}
  else if(s0==='dive1'){B.t-=dt;B.y=Math.max(60,B.y-420*dt);if(B.t<=0){B.s='dive2';B.t=.6;sw4T('r',B.x);B.dx=clamp(P.x,40,WW-40)}}
- else if(s0==='dive2'){B.t-=dt;B.x+=(B.dx-B.x)*Math.min(1,dt*6);B.y=60+Math.sin(T*30)*3;if(B.t<=0){B.s='dive3';B.x=B.dx}}
+ else if(s0==='dive2'){B.t-=dt;if(DIFF>0&&B.t>.2)B.dx=clamp(klLead(B.t+.18).x,40,WW-40);B.x+=(B.dx-B.x)*Math.min(1,dt*6);B.y=60+Math.sin(T*30)*3;if(B.t<=0){B.s='dive3';B.x=B.dx}}
  else if(s0==='dive3'){B.y+=1300*dt;if(B.y>=G-34){B.y=G-34;B.f=P.x>B.x?1:-1;shake=Math.max(shake,16);spark(B.x,G,'#ff3b5c',26);sfx('c_dive_land',{x:B.x});zones.push({x:B.x,r:br(110),t:0,m:1,d:bd(24),c:BRED,pc:bpc(),cah:CAH});B.s='recover';B.t=1.3;B.ng=.6}}
  else if(s0==='floor'){B.t-=dt;if(B.t<=0){shake=Math.max(shake,16);B.s='recover';B.t=1}}
  else if(s0==='blades'){B.t-=dt;if(B.t<=0){const b0=B,dir=B.f,thr=()=>{if(B!==b0||B.s==='dying'||mode!=='play')return;eshots.push({kind:'cres',x:B.x+dir*20,y:G-26,vx:dir*400,vy:0,d:bd(14),boom:.85,sz:BPR[B.ph]});spark(B.x+dir*24,G-28,'#ff3b5c',8);sfx('c_blades_throw',{x:B.x})};thr();after(.4,thr);B.s='recover';B.t=1.5}}
  else if(s0==='vortex'){B.t-=dt;
-  if(P.dash<=0){const pd=B.x-P.x;if(Math.abs(pd)>30)P.x=clamp(P.x+sgn(pd)*150*dt,30,WW-30)}
+  if(P.dash<=0){const pd=B.x-P.x;if(Math.abs(pd)>30)P.x=clamp(P.x+sgn(pd)*(DIFF>0?KLCV[B.ph]:150)*dt,30,WW-30)}
   for(let n=dt*85;n>0&&rnd()<n;n--){const an=rnd()*TAU,r=140+rnd()*70;fx.push({x:B.x+Math.cos(an)*r,y:B.y-6+Math.sin(an)*r*.45,vx:-Math.cos(an)*r*2.3,vy:-Math.sin(an)*r*1.05,l:.4,c:'#c58bff',s:4,rd:1,gl:1,nog:1})}
   if(B.t<=0){mkZone(B.x,br(150),.3,bd(24),'#c58bff',bpc());sfx('c_vortex_burst',{x:B.x});B.s='recover';B.t=1.1}}
  else if(s0==='swarm1'){B.t-=dt;if(B.t<=0){B.s='swarm2';B.sd=B.f;B.sn=2;sfx('c_swarm_sweep',{x:B.x});B.hitd=0;B.base=G-34;spark(B.x,B.y-10,'#7a2a7a',26)}}
@@ -8622,7 +8754,7 @@ function upB(dt){
   if(rnd()<dt*55)fx.push({x:B.x-B.sd*24,y:G-18-rnd()*44,vx:-B.sd*70,vy:-20,l:.3,c:'#3a1040',s:5,rd:1,nog:1});
   if(!B.hitd&&Math.abs(P.x-B.x)<br(34)&&P.y>G-64){B.hitd=1;B.f=sgn(P.x-B.x)||1;const r=foeHit(B,bd(18),26,br(64));B.f=B.sd;if(r===2){B.s='stagger';B.t=1.6+frz();B.wz=0;spark(B.x,B.y-10,'#ffffff',20);return}}
   if(B.x<=46||B.x>=WW-46){B.x=clamp(B.x,46,WW-46);if(--B.sn>0){B.sd=-B.sd;B.hitd=0;sfx('c_swarm_sweep',{x:B.x,v:.8})}else{B.s='recover';B.t=1;B.f=P.x>B.x?1:-1;B.ng=.6;spark(B.x,B.y-10,'#ff3b5c',22)}}}
- else if(s0==='grab1'){B.t-=dt;if(B.t<=0){B.s='grab2';B.t=.36;sfx('c_grab_lunge',{x:B.x});B.hitd=0}}
+ else if(s0==='grab1'){B.t-=dt;if(B.t>.14){B.f=dx>0?1:-1;if(DIFF>0&&ad>120)B.x+=B.f*KLCW[B.ph]*.8*dt}if(B.t<=0){B.s='grab2';B.t=clamp((Math.abs(klLead(.4).x-B.x)+30)/640,.36,DIFF>0?.56:.36);sfx('c_grab_lunge',{x:B.x});B.hitd=0}}
  else if(s0==='grab2'){B.x+=B.f*640*dt;B.t-=dt;
   if(!B.hitd&&ad<br(40)){B.hitd=1;if(foeHit(B,bd(20),0,br(62),{unb:1,pc:bpc()})===1){B.hp=Math.min(B.mh,B.hp+60);sfx('c_drain',{x:B.x});pops.push({x:B.x,y:B.y-60,t:'Drained +60',l:1.1,c:'#c58bff'});spark(B.x,B.y-10,'#c58bff',18)}}
   if(B.t<=0){B.s='recover';B.t=1.3;B.ng=.5}}
@@ -8630,14 +8762,15 @@ function upB(dt){
  else if(s0==='sm1'){B.t-=dt;if(B.t<=0)smashJump()}
  else if(s0==='sm2'){const px=B.x,py=B.y;B.u+=dt/B.ft;const u=Math.min(1,B.u);B.x=lerp(B.sx0,B.tx,u);B.y=G-34-600*u*(1-u);B.svx=(B.x-px)/(dt||1);B.svy=(B.y-py)/(dt||1);if(B.tx!==B.sx0)B.f=B.tx>B.sx0?1:-1;
   if(B.u>=1){B.y=G-34;B.sn--;sfx('c_smash_land',{x:B.x,v:B.sn>0?.8:1});if(B.smz){B.smz.t=Math.min(B.smz.t,0);B.smz=null}shake=Math.max(shake,18);hst=Math.max(hst,.05);
-   if(B.sn<=0&&B.ph>1){wave(B.x,360,bd(14),BRED);wave(B.x,-360,bd(14),BRED)}
+   if(B.sn<=0&&(B.ph>1||DIFF>0)){const v=B.ph>1?360:300;wave(B.x,v,bd(14),BRED);wave(B.x,-v,bd(14),BRED)}
    if(B.sn>0){B.s='sm3';B.t=[0,.3,.26,.2][B.ph]}else{B.s='recover';B.t=1.25;B.f=P.x>B.x?1:-1;B.ng=.6}}}
  else if(s0==='sm3'){B.t-=dt;B.f=P.x>B.x?1:-1;if(B.t<=0){smashJump();sfx('c_smash_leap',{x:B.x,p:Math.max(.9,1.25-.06*B.sn)})}}
  else if(s0==='nova1'){B.t-=dt;B.base+=(G-160-B.base)*Math.min(1,dt*5);B.x+=(WW/2-B.x)*Math.min(1,dt*3);if(B.t<=0){B.s='nova2';B.t=1.3;B.nv=0}}
  else if(s0==='nova2'){B.t-=dt;
   if(B.nv<(B.t<=.75?2:1)){const off=B.nv*.5,n=10;B.nv++;sfx('c_nova_ring',{x:B.x,v:B.nv>1?.85:1});for(let i=0;i<n;i++){const an=(i+off)*TAU/n;eshots.push({kind:'orb',x:B.x,y:B.y-10,vx:Math.cos(an)*230,vy:Math.sin(an)*230,d:bd(13),sz:BPR[B.ph]})}blasts.push({x:B.x,y:B.y-10,r:70,c:BRED,l:.45,m:.45,dl:0});shake=Math.max(shake,8)}
   if(B.t<=0){B.s='recover';B.t=1}}
- else if(s0==='rise'){B.t-=dt;if(B.t<=0){spark(B.x+B.f*56,B.y-70,'#ff3b5c',14);sfx('c_rise_cut',{x:B.x});B.s='recover';B.t=.8}}
+ else if(s0==='rise'){B.t-=dt;if(DIFF>0&&B.t>.2&&B.klz&&!B.klz.done){const z=B.klz,L=klLead(B.t),v=340*dt,s=L.x>=B.x?1:-1;z.x=clamp(z.x+clamp(L.x-z.x,-v,v),40,WW-40);if(!L.on)z.y+=clamp(Math.min(G-AIRB-z.r,L.y-30)-z.y,-v,v);B.f=s;B.x=clamp(B.x+clamp(z.x-s*56-B.x,-v,v),40,WW-40)}   /* the cut follows you until a fifth of a second before it falls */
+  if(B.t<=0){spark(B.x+B.f*56,B.y-70,'#ff3b5c',14);sfx('c_rise_cut',{x:B.x});B.s='recover';B.t=.8}}
  else if(s0==='cheq'){B.t-=dt;
   if(B.t<=0){if(B.cq<2){const n=Math.max(3,Math.round(WW/114)),sp=WW/n,tt=B.cq?(B.ph>2?.7:.8):1.1;   /* the columns never overlap: floor and air are never struck at the same place at once */
     for(let i=0;i<n;i++){if((i+B.cq+B.cp)%2)mkAir((i+.5)*sp,sp*.46,tt,bd(16),BRED);else mkZone((i+.5)*sp,sp*.46,tt,bd(16),BRED)}B.cq++;B.t=tt}
@@ -14619,7 +14752,7 @@ function dGolem(o){
    A weapon w has GXB[w] its body, GXO[w] the outline its aura follows, GXT[w] its slash trail, GXH[w] the mark its blow leaves */
 const GXF={},GXS={},GXD={},GXB={},GXO={},GXT={},GXH={},GXJ={},GXA={},GXE={};   /* GXJ[kind](a,c): what a foe shoots or throws; GXA[w](x), GXE[w](x): a weapon's aura behind and in front of it */
 /* how long a foe winds up, in seconds: the rules' own numbers (EN[t].wt, and what upE gives the shooters, the flyers and the wolf) */
-const GXW={archer:.8,spitter:.8,shaman:1,harpy:.5,wraith:.55,wolf:.35},gxq={};
+const GXW={slime:.4,archer:.8,spitter:.8,shaman:1,harpy:.5,wraith:.55,wolf:.35},gxq={};
 let gxDt=0;
 function gxPose(o,live){   /* live: only read it (for the swing over the body): nothing glides on */
  const q=gxq,t=o.gxt===undefined?-9:o.gxt,on=T>=t&&T-t<.25;gxDt=on&&!live?T-t:0;
@@ -17146,6 +17279,7 @@ function drawE(o){if(o.oq)return;
  if(wsg&&o.mini&&!fl){const gy=o.y+2;
   if(tlg==='s'){g.strokeStyle='rgba(205,110,255,.85)';g.lineWidth=2;g.setLineDash([7,5]);g.lineDashOffset=-T*40;g.beginPath();g.ellipse(o.x,gy,44*sc,9*sc,0,0,TAU);g.stroke();g.lineDashOffset=T*40;g.beginPath();g.ellipse(o.x,gy,30*sc,6*sc,0,0,TAU);g.stroke();g.setLineDash([]);g.lineDashOffset=0;pillar(o.x,gy,50*sc,70*sc,'#cd6eff',.35+.2*Math.sin(T*12))}
   else if(tlg==='r'){g.strokeStyle='rgba(255,90,60,'+(.5+.4*Math.sin(T*24)).toFixed(2)+')';g.lineWidth=2.4;g.lineCap='round';g.beginPath();for(let i=0;i<6;i++){const dx=(i-2.5)*16*sc,l=8+hsh(i,Math.floor(T*12))*12;g.moveTo(o.x+dx,gy);g.lineTo(o.x+dx*1.25,gy-l)}g.stroke()}}
+ if(wsg&&(KLM[o.t]&&o.s!=='throw'||o.t==='wolf'||o.t==='slime'))klMark(o,gcol);
  g.save();g.translate(X+(o.hf>0?(rnd()-.5)*3:0),Y);if(o.trZ&&o.trZ.a){const h=fl?0:20*sc;g.translate(0,-h);g.rotate(o.trZ.a);g.translate(0,h)}   /* rocking in a bubble, turning over in the tornado */
  if(o.s==='roar'){g.save();g.globalCompositeOperation='lighter';g.strokeStyle=MB[o.t].col;g.lineWidth=3;g.globalAlpha=.6;circ(0,-24*sc,(40+((T*90)%40))*sc*.6);g.stroke();circ(0,-24*sc,(40+((T*90+20)%40))*sc*.6);g.stroke();g.restore()}
  g.scale(o.f*sc,sc);
@@ -17154,7 +17288,7 @@ function drawE(o){if(o.oq)return;
  g.drawImage(sp.c,-EX,-EY,dw,dh);
  if(o.af>0&&!o.dl)eSwing(o);
  for(let i=0;i<(o.stuck||0);i++){g.save();g.translate(-3+i*7,fl?-2:-27);g.rotate(-.9+i*.5);gxDagIn();g.restore()}
- g.restore();g.globalAlpha=ga;
+ g.restore();g.globalAlpha=ga;if(o.gxf>0&&KLM[o.t])klUp(o);
  const top=o.y-((GXHI[o.t]||(o.t==='golem'?58:(ES[o.t]&&ES[o.t].wide?62:58)))+(o.t==='bomber'&&wsg?18:0))*sc-6;
  if(!o.mini&&o.hp<o.mh&&!dn&&!o.dl){const bw=30*Math.max(1,sc);uiThin(o.x-bw/2,top,bw,4,o.hp/o.mh,'#e8364f');
   let ix=o.x+bw/2+5;if(o.bl>0){g.fillStyle='#e0304a';circ(ix,top+2,2.4);g.fill();ix+=6}if(o.bn>0){g.fillStyle='#ff9a3a';circ(ix,top+2,2.4);g.fill();ix+=6}if(o.ch>0){g.fillStyle='#8ad8ff';circ(ix,top+2,2.4);g.fill()}}
@@ -24297,7 +24431,7 @@ function step(dt){
  {const cw=hudCw();if(!(P.srW>0))for(let i=0;i<2;i++)if(tap(''+(i+1))&&!P.act&&!P.sk0&&cw[i]!==undefined&&P.w!==cw[i]){P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}   /* not while Storm's Rage is wound up to be thrown: the key waits, as E and Q do, so the axe never leaves another weapon's hands */
  upP(dt);shSpStep(dt);srBkStep(dt);srLitStep(dt);platStep(dt);matStep(dt);
  DRF=1;   /* from here to the end of the zones, what bursts is the bosses' (dr) */
- enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
+ klStep(dt);enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
  DRF=0;
  if(rms.length)rmsStep(dt);
@@ -24339,8 +24473,9 @@ function step(dt){
   if(a.boom!==undefined){a.boom-=dt;if(!a.back&&(a.boom<=0||a.x<12||a.x>WW-12)){a.back=1;a.vx=-a.vx*1.1}else if(a.back&&B&&Math.abs(a.x-B.x)<24)return false}
   if(MSK[a.kind]&&MSK[a.kind].up){const r=MSK[a.kind].up(a,dt);if(r!==undefined)return r}   /* mini boss shots with their own flight or hit */
   if(a.kind==='drop'){if(a.y>=G-10){sw6burst(a.x,a.zr||70,.8);zones.push({x:a.x,r:a.zr||70,t:0,m:1,d:a.d,c:a.c});return false}return true}
-  if(a.kind==='boulder'&&a.y>=G-10){zones.push({x:a.x,r:75,t:0,m:1,d:a.d,c:'#c8b89a',pc:a.pc});debris(a.x,G,'#777777',10);sw6one('boulder_land',{x:a.x});return false}
+  if(a.kind==='boulder'&&a.y>=G-10){zones.push({x:a.x,r:75,t:0,m:1,d:a.d,c:'#c8b89a',pc:a.pc});debris(a.x,G,'#777777',10);sw6one('boulder_land',{x:a.x});if(DIFF>0){const x=a.x,d=a.d*.7;after(.01,()=>klStones(x,d,'#c8b89a'))}return false}   /* it breaks, and two stones roll on (a moment later: the shots are being counted through just now) */
   if(a.kind==='lance'&&a.y>=G-6){blasts.push({x:a.x,y:G,r:34,c:'#ff2d55',l:.4,m:.4,dl:0});sw6one('lance_strike',{x:a.x,v:.9});return false}
+  if(a.kind==='acid'&&DIFF>0&&a.y>=G-6&&P.hurt<=0){sw6shot(a,'f');zones.push({x:a.x,r:40,t:0,m:1,d:a.d*.7,c:'#a6e04a'});return false}   /* the spitter's acid splashes where it lands */
   if(a.y>G+8)sw6shot(a,'f');
   if(a.x<-30||a.x>WW+30||a.y>G+8||a.y<(CUR.tall?-1500:-500))return false;
   if(P.hurt>0)return true;
