@@ -20,7 +20,7 @@ try{
  let ts=1e7;const fr=()=>{ts+=1000/60;P.hp=P.mh;frame(ts)};
  const run=sec=>{let t=0;while(t<sec-1e-9){fr();t+=1/60}};
  const px=()=>g.getImageData(0,0,cv.width,cv.height).data;
- const HID=['dzFx','dzCut','dzDrawK'];
+ const HID=['dzFx','dzCut','dzDrawK','dzBack'];   /* dzBack since live131: the long streaks of the daggers and the rapier, behind the fighters */
  function hidden(fn){const keep=HID.map(n=>window[n]),r=P.dzr;HID.forEach(n=>{if(typeof window[n]==='function')window[n]=()=>{}});P.dzr=0;
   try{return fn()}finally{HID.forEach((n,i)=>{if(keep[i])window[n]=keep[i]});P.dzr=r}}
  /* the wall clock held still while one sample is drawn three times (plain, marks hidden, plain again): some of the HUD moves with it */
@@ -41,7 +41,8 @@ try{
   return {sk,dzr,R,X0,landT,noise:Math.round(noise),f}}
  /* over the samples (every 2 frames, 1/30 s apart) before the landing (pre true), after it (false) or all: the area added up over time
     (px²·s) and the largest; the bars sit about halfway between main's and this build's (main: sword 540 and 2200, daggers before 24 and
-    430, after 0; rapier 0) */
+    430, after 0; rapier 0). Since live131 a torn wave on the floor and thorns stand where the two smooth rings were: thinner, so the two
+    last bars are lower */
  const part=(L,pre)=>L.f.filter(q=>pre===undefined||(pre?q[0]<L.landT:q[0]>=L.landT));
  const integ=(L,pre)=>Math.round(part(L,pre).reduce((s,q)=>s+q[1],0)/30);
  const peak=(L,pre)=>Math.max(0,...part(L,pre).map(q=>q[1]));
@@ -51,9 +52,9 @@ try{
   rec(name+': the move is the plain Air Smash'+(w===5?' with the rapier\'s look':''),L.sk==='plunge'&&L.landT>0&&(w!==5||L.dzr),{sk:L.sk,landT:L.landT,dzr:L.dzr});
   if(w===0)rec(name+': the slice is clear outside the burst: 1200 px²·s in all, 3500 px² at its height',integ(L)>=1200&&peak(L)>=3500,{integ:integ(L),pk:peak(L),f:L.f});
   if(w===4){rec(name+': the thrown daggers are clear on the way down: 60 px²·s, 800 px² at the most',integ(L,true)>=60&&peak(L,true)>=800,{integ:integ(L,true),pk:peak(L,true),landT:L.landT,f:L.f});
-   rec(name+': after the landing the palm\'s ring is clear: 90 px²·s, 600 px² at the most',integ(L,false)>=90&&peak(L,false)>=600,{integ:integ(L,false),pk:peak(L,false),f:L.f})}
+   rec(name+': after the landing the palm\'s torn wave is seen beyond the burst: 20 px²·s, 200 px² at the most',integ(L,false)>=20&&peak(L,false)>=200,{integ:integ(L,false),pk:peak(L,false),f:L.f})}
   if(w===5){rec(name+': the needle is clear on the way down: 20 px²·s, 200 px² at the most',integ(L,true)>=20&&peak(L,true)>=200,{integ:integ(L,true),pk:peak(L,true),landT:L.landT,f:L.f});
-   rec(name+': after the landing the needle, petals and ring are clear: 110 px²·s, 400 px² at the most',integ(L,false)>=110&&peak(L,false)>=400,{integ:integ(L,false),pk:peak(L,false),f:L.f})}}
+   rec(name+': after the landing the needle, the petals and the thorns are clear: 60 px²·s, 170 px² at the most',integ(L,false)>=60&&peak(L,false)>=170,{integ:integ(L,false),pk:peak(L,false),f:L.f})}}
 
  /* the rapier: a vampire's R or right click in the air is the Count's jump smash, again once it has recharged, not while it recharges; any other
     hero's right click is the plain Air Smash with the rapier's look */

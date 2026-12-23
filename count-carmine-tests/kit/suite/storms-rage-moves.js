@@ -52,12 +52,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  rec('a tap is one bolt with the short recharge: no held skill, its name never shown',nb===1&&!hk&&Math.abs(P.cdt[7]-WP[7].cd*P.cdm)<1e-9&&P.sk0===''&&!pe,out.data.held);
  /* 6. the axe still makes its Quake Slam */
  reset(2);D.g=.15;step(DT);const s2=P.sk0;run(.5);
- rec('the axe still makes its Quake Slam (and no bolt of Storm\'s Rage)',s2==='slam'&&cracks.some(k=>k.big)&&!fb().length,{s2,cr:cracks.length,fb:fb().length});
+ rec('the axe still makes its Quake Slam (and no bolt of Storm\'s Rage)',s2==='slam'&&cracks.some(k=>k.r>190)&&!fb().length,{s2,cr:cracks.length,fb:fb().length});
  /* 7. blows in blue thunder */
- reset(7);const L=foe(360);D.e=.15;let arc=null;run(.5,()=>{const b=fb().find(q=>!q.hd);if(b&&!arc)arc=Object.assign({},b)});
- rec('a light blow that lands throws a small arc of lightning at the foe',!!arc&&arc.w<1&&Math.abs(arc.x-L.x)<2&&L.hp<L.mh,{arc,hp:L.hp});
- reset(7);foe(360);D.r=.15;let sky=null,bl=[];run(1.2,()=>{const b=fb().find(q=>q.y0<G-200);if(b&&!sky)sky=Object.assign({},b);for(const q of blasts)if(!bl.includes(q.c))bl.push(q.c)});
- rec('its heavy calls a bolt from above the top of the screen and bursts in blue, not in the axe\'s orange',!!sky&&sky.y0<=-10&&bl.includes(AUC[7][0])&&!bl.includes('#ffa040'),{sky,bl});
+ reset(7);const L=foe(360);D.e=.15;let arc=0;run(.5,()=>{if(L.gxlz)arc=1});
+ rec('a light blow that lands wraps the foe in lightning (since live131; a small arc before)',arc===1&&L.hp<L.mh&&!fb().length,{arc,hp:L.hp});
+ reset(7);foe(360);D.r=.15;let sky=null,bl=[],bk=[];run(1.2,()=>{const b=fb().find(q=>q.y0<G-200);if(b&&!sky)sky=Object.assign({},b);for(const q of blasts)if(!bl.includes(q.c))bl.push(q.c);for(const k of cracks)if(!bk.includes(k))bk.push(k)});
+ rec('its heavy calls a bolt from above the top of the screen and breaks the floor open in blue, with lightning in it, not in the axe\'s orange',!!sky&&sky.y0<=-10&&bk.some(k=>k.c===AKW[7][0]&&k.z&&k.r>60)&&!bl.includes('#ffa040'),{sky,bl,n:bk.length});
  reset(2);foe(360);D.r=.15;let bl2=[];run(1.2,()=>{for(const q of blasts)if(!bl2.includes(q.c))bl2.push(q.c)});
  rec('the axe\'s heavy still bursts in orange, with no lightning',bl2.includes('#ffa040')&&!fb().length,{bl2});
  rec('none of it is a storm zone (only the weather\'s lightning counts towards finding the axe)',zb===0&&!zones.some(z=>z.bolt),{zb});

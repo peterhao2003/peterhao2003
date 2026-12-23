@@ -1,0 +1,22 @@
+/* the forge stands outside (the owner, 2026-12-23: "also when forging we don't need a room. just show the outside but keep the animations same with enchance."): behind the smith are the
+   island's own sky and hills, under him its own ground, on every kind of island; nothing of the island is changed by looking at it this way, and everything it took is given back */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+window.requestAnimationFrame=()=>0;
+try{let ts=1e6;const fr=n=>{for(let i=0;i<(n||1);i++){ts+=1000/60;frame(ts)}};
+ const go=(t,haz,ar,s,def)=>{window.__noCamp=1;localStorage.clear();readSave(1);cleanSave();SAVE.oq=4;readRun(1);for(const q of [1,2,3,4,5,6,7])SAVE.wf[q]=1;SAVE.wl=[0,1];SAVE.mat.iron=60;SAVE.mat.wood=60;SAVE.bp.chest=1;SAVE.dsel=1;DIFF=1;save();scErr='';startPlay();setupStage(s||6,Object.assign({s:s||6,kind:'normal',goal:'clear',th:t,name:t,haz:haz||'',chest:false,forge:true},def));cut=null;fade=0;gs.ev=null;enemies=[];cleared=true;P.w=0;P.sp=50;stats();P.x=gs.fx-50;P.y=typeof hnFy==='function'?hnFy():G;P.on=true;P.vy=0;lastMode=mode;fr(3);window.__noCamp=0;if(ar!==null)startForge(ar?P.w:1,ar?0:1,ar||undefined)};
+ /* which pictures are painted, and which ground */
+ const seen=()=>{const L=new Set(),q=CanvasRenderingContext2D.prototype,f=q.drawImage;q.drawImage=function(c){if(this===cv.getContext('2d'))L.add(c);return f.apply(this,arguments)};try{draw()}finally{q.drawImage=f}return L};
+ const small=document.createElement('canvas');small.width=16;small.height=9;const sx=small.getContext('2d',{willReadFrequently:true}),mean=(X,Y,w,h)=>{sx.clearRect(0,0,16,9);sx.drawImage(cv,X*S,Y*S,w*S,h*S,0,0,16,9);const d=sx.getImageData(0,0,16,9).data;let a=[0,0,0];for(let i=0;i<d.length;i+=4){a[0]+=d[i];a[1]+=d[i+1];a[2]+=d[i+2]}return a.map(v=>v/(d.length/4))},gap=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1],a[2]-b[2]);
+ /* 1. the sky behind the smith is the island's own */
+ {const R={},bad=[],P1={},GR=[],old={};for(const k in IZC){const f=old[k]=IZC[k].ground;IZC[k].ground=function(){GR.push(k);return f.apply(this,arguments)}}
+  try{for(const t of Object.keys(IZT)){go(t,'',null);const L0=JSON.stringify(IZL),W0=WW;window.__noCamp=0;GR.length=0;startForge(1,1);fr(30);const up=!!FG&&fsUp(),I=up?seen():new Set(),b=mean(330,20,430,110);P1[t]=b;const L1=JSON.stringify(IZL)===L0&&WW===W0,sky=BGC&&BGC.far&&I.has(BGC.far.cv),hill=!(BGC&&BGC.m1)||I.has(BGC.m1.cv),floor=GR.length===1&&GR[0]===IZT[t].cv&&FSR&&I.has(FSR.room);R[t]=[up,L1,!!sky,!!hill,!!floor].map(Number).join('');if(R[t]!=='11111'||scErr)bad.push([t,R[t],GR.join(),scErr])}}finally{for(const k in old)IZC[k].ground=old[k]}
+  out.data.sky=R;rec('on all '+Object.keys(R).length+' kinds of islands the close view shows the sky, the hills and the ground of that island, and its lights stay as they were',!bad.length,{bad,R});let near=0,all=0;const T9=Object.keys(P1);for(let i=0;i<T9.length;i++)for(let j=0;j<i;j++){all++;if(gap(P1[T9[i]],P1[T9[j]])<6)near++}rec('so it looks different from island to island',near<all*.12,{near,all})}
+ rec('the painters of the old room are gone',typeof fsWall==='undefined'&&typeof fsHearth==='undefined',0);
+ /* 2. special places: a flooded island, a rest island, a stormy one, the crown of a climb */
+ {const bad=[];for(const [t,h,def] of [['lagoon','flood',{}],['snow','',{kind:'rest',goal:'rest'}],['storm','',{}],['sunset','ice',{}]])for(const ar of ['','chest']){try{go(t,h,ar||'',6,def);if(!FG){bad.push([t,h,ar,'did not start']);continue}let n=0;while(FG&&n<60*30){if(n%12===0)D.enter=.15;fr();n++}if(FG||scErr||window.__errs.length)bad.push([t,h,ar,!!FG,scErr,window.__errs.slice(0,1)])}catch(e){bad.push([t,h,ar,String(e).slice(0,120)])}}rec('a whole job runs on a flooded island, on a rest island, in a storm',!bad.length,bad)}
+ /* 3. given back */
+ {go('meadow','','');fr(20);const had=!!FSR&&FSR.room.width>400,room=FSR&&FSR.room;let n=0;while(FG&&n<60*30){if(n%12===0)D.enter=.15;fr();n++}fr(5);rec('when the job is done its pictures are given back',had&&!FG&&(!FSR||FSR.room!==room)&&room.width<=1,{had,left:!!FSR,w:room&&room.width})}
+ rec('nothing broke',!scErr&&!window.__errs.length,[scErr,window.__errs]);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
+finish()})();

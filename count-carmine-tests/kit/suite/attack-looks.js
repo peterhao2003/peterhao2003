@@ -33,9 +33,9 @@ try{
  try{for(const w of [0,1,2,4,5,6,7,'fists'])for(const [k,n] of [['L',3],['H',2]])for(let sv=0;sv<n;sv++){const id=w+k+(sv+1),R=w==='fists'?44:WP[w][k].r*(1+.15*bm('reach')),q=[];
   for(const f of [1,-1]){if(!play(w,k,sv,f)){bad.push(id+' did not land');continue}
    let hi=0;for(let i=0;i<8&&P.act;i++){fr();tap=[];draw();const L=tap;tap=null;if(L.length){hi=Math.max(hi,span(L,f));if(i===1){const a=paint(L)[1],b=paint(L)[1];let d=0;for(let j=0;j<a.length;j++)if(a[j]!==b[j])d++;if(d)PIC.push(id+' '+d)}}}q.push(hi)}
-  if(q.length<2)continue;T1[id]=[Math.round(R),...q];if(!(q[0]>=R*.8-4&&q[0]<=R+30))bad.push(id+' reach '+Math.round(R)+' seen to '+q[0]);if(Math.abs(q[0]-q[1])>9)MIR.push(id+' '+q[0]+' / '+q[1])}}finally{un();tap=null}
+  if(q.length<2)continue;T1[id]=[Math.round(R),...q];if(!(q[0]>=R*.8-4&&q[0]<=R+30))bad.push(id+' reach '+Math.round(R)+' seen to '+q[0]);if(Math.abs(q[0]-q[1])>(w===7?18:9))MIR.push(id+' '+q[0]+' / '+q[1])}}finally{un();tap=null}
  out.data.reach=T1;rec('1. every light and heavy blow leaves streaks that are seen as far as it hits: from 0.8 of its reach to 30 past it (a foe is about 12 to each side and is hit when its middle is within 20 past it, so whoever touches the streaks is hit)',!bad.length,bad);
- rec('2. facing left they are the same streaks (within 9)',!MIR.length,MIR);
+ rec('2. facing left they are the same streaks (within 9; within 18 for Storm\'s Rage: its lightning runs along the floor another way at every place)',!MIR.length,MIR);
  /* 3. twice the same picture, and the fight is not touched */
  {const b=[],two=fn=>{const r=[];for(let i=0;i<2;i++){const [c,x]=mkCv(W,H);onto(x,()=>{g.save();fn();g.restore()});r.push(x.getImageData(0,0,c.width,c.height).data)}let d=0,n=0;for(let i=0;i<r[0].length;i+=4){if(r[0][i+3])n++;if(r[0][i]!==r[1][i]||r[0][i+1]!==r[1][i+1]||r[0][i+2]!==r[1][i+2]||r[0][i+3]!==r[1][i+3])d++}return[d,n]};
   for(const q of PIC)b.push('streaks '+q+' numbers differ');
