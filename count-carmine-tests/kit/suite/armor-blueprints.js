@@ -55,7 +55,7 @@ put({});at('rest');window.__noCamp=1;{const f0=mcFig;let o=null;mcFig=function(q
  const a=see(WW/2-140),fa=gs.mcf,b=see(WW/2+120),fb=gs.mcf;rec('the merchant holds up the blueprint he sells',!!a&&a.k==='legs'&&!!b&&b.k==='legs',{a,b});rec('and looks at the hero, left or right',fa===-1&&fb===1,{fa,fb});
  CUR.shop[1].sold=1;const c=see(WW/2+120);rec('nothing in the hand once it is sold',!!c&&c.k==='',{c});mcFig=f0;rec('no error in his picture',!scErr&&!window.__errs.length,{scErr})}
 /* the Debug tab */
-ADM=true;put({});at('clear');openMenu('admin');showMenu();{const b=$('adl').querySelector('[data-adm="bp"]');rec('Debug: a button for all blueprints',!!b);b.click();rec('it gives all four and no armour',KS.every(k=>SAVE.bp[k]===1)&&!Object.keys(SAVE.ar).length,{bp:SAVE.bp,ar:SAVE.ar});
+ADM=true;put({});at('clear');openMenu('admin');showMenu();{const b=$('adl').querySelector('[data-adm="add:bp"]');rec('Debug: a button for all blueprints',!!b);b.click();rec('it gives all four and no armour',KS.every(k=>SAVE.bp[k]===1)&&!Object.keys(SAVE.ar).length,{bp:SAVE.bp,ar:SAVE.ar});
  $('adl').querySelector('[data-adm="own:ar:helm"]').click();const lv=()=>armLv('helm'),up=()=>$('adl').querySelector('[data-adm="lv:ar:helm:1"]'),dn=()=>$('adl').querySelector('[data-adm="lv:ar:helm:-1"]');rec('owned at stage 1',SAVE.ar.helm===1&&lv()===0);
  up().click();up().click();up().click();rec('stage 4 is the end of its counter',lv()===3&&up().disabled,{l:lv(),d:up().disabled});dn().click();dn().click();dn().click();rec('and stage 1 its beginning',lv()===0&&dn().disabled,{l:lv()})}
 ADM=false;closeMenu();

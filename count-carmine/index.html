@@ -208,6 +208,17 @@ body{background:var(--bg);color:var(--fg);font-family:var(--body);display:flex;f
 .pab .tx>b,.pab .tx>small{grid-column:1}
 #tab-admin .pab .tx>.bt{grid-column:2;grid-row:1/span 2;margin:0}
 #adl button,#adl h3,#adl .adh{scroll-margin-top:2.6em}
+/* the red buttons take something away; a picker's two buttons sit at the end of its heading; what is counted: the number between less and more */
+#menu #adl button.rd{border-image-source:var(--u-brd);color:#fff}
+#menu #adl button.rd:hover:not(:disabled){border-image-source:var(--u-brdh)}
+#adl .adh{display:flex;flex-wrap:wrap;align-items:center;gap:.2em .5em}
+#adl .adm{display:inline-flex;margin:0 0 0 auto;gap:.25em}
+#menu #adl .adm button,#menu #adl .adq button{border-width:.35em;padding:0 .35em}
+.adqs{display:flex;flex-wrap:wrap;gap:.35em 1.6em;margin:.2em 0 .7em}
+.adq{display:flex;align-items:center;gap:.45em}
+.adq:first-child{flex-basis:100%}
+#adl .adq .bt{display:inline-flex;align-items:center;margin:0;gap:.25em}
+.adn{min-width:2.6em;text-align:center;font-variant-numeric:tabular-nums}
 /* the sticky result line spans the whole panel, so rows scrolled under it do not show beside it (.info stops at 74ch) */
 #ad-msg{max-width:none}
 /* a picker's level stepper with its word: kept together, on the right */
@@ -1415,14 +1426,14 @@ const ARENA=[{x:110,y:285,w:180},{x:710,y:285,w:180},{x:400,y:210,w:200}];
 /* a full text as short lines, one fact a line (a function, so that every table on this page can use it) */
 function txL(...a){return a.map(t=>'<span class="ln">'+t+'</span>').join('')}
 const WP=[
- {n:'Sword',lc:'#59b8ff',hc:'#ff4a4a',L:{d:6,t:.28,h:.08,r:80,s:5},H:{d:21,t:.8,h:.46,r:105,s:18},ab:'Whirl Slash',cd:6,info:txL('An all-round blade.','<kbd>G</kbd> Whirl Slash: cuts on both sides.','Hold <kbd>G</kbd> Whirlwind: keep spinning for up to 3 seconds while you walk.','With a shield: a bash joins your light attacks and a slam your heavy attacks.')},
- {n:'Spear',lc:'#ffe45e',hc:'#ff4a4a',L:{d:5,t:.22,h:.06,r:118,s:4},H:{d:16,t:.7,h:.4,r:138,s:16},ab:'Lunge',cd:5,info:txL('Long reach. Dash with it to cut enemies on the way.','<kbd>G</kbd> Lunge: charge forward and stab.','Hold <kbd>G</kbd> Piercing Charge: a long run through every enemy in your way.','With a shield: a bash joins your light attacks and a strong shield thrust your heavy attacks.')},
- {n:'Axe',lc:'#ffa040',hc:'#ff4a4a',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Quake Slam',cd:8,info:txL('Slow, but it hits very hard. Heavy hits knock enemies down.','<kbd>G</kbd> Quake Slam: breaks platforms and sends shockwaves both ways.','Hold <kbd>G</kbd> Earthshaker: three slams in a row, the last one is bigger.')},
- {n:'Bow',lc:'#9dff7a',hc:'#ff4a4a',L:{d:7,t:.3,h:.1,r:0,s:5,sp:820},H:{d:24,t:1.1,h:.8,r:0,s:18,sp:1100},ab:'Arrow Rain',cd:7,info:txL('Tap <kbd>E</kbd>: up to 3 arrows that spread out.','Hold <kbd>E</kbd> for 0.8 s: a strong shot. It hits 78% harder and the arrows stay close together.','<kbd>R</kbd> shoots up to 2 slow arrows that fly through enemies and break a guard.','<kbd>G</kbd> Arrow Rain: arrows fall on the enemies in front of you.','Hold <kbd>G</kbd> Arrow Storm: arrows fall on both sides, again and again.','You have 5 arrows. They are full again every 2 s (with the Deep Quiver: 7 arrows, every 1.6 s).')},
- {n:'Daggers',lc:'#c58bff',hc:'#ff4a4a',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:txL('Very fast.','<kbd>Q</kbd> throws a dagger. It sticks in an enemy and makes it bleed.','<kbd>E</kbd> next to that enemy pulls it out. If the enemy dies, pick it up.','Both daggers thrown? You fight with your fists, and your shield if you have one.','<kbd>G</kbd> Shadow Step: jump behind an enemy (you need a dagger in hand).','Hold <kbd>G</kbd> Shadow Dance: blink between up to six enemies.')},
+ {n:'Sword',lc:'#b7cbea',hc:'#8fb0f4',L:{d:6,t:.28,h:.08,r:80,s:5},H:{d:21,t:.8,h:.46,r:105,s:18},ab:'Whirl Slash',cd:6,info:txL('An all-round blade.','<kbd>G</kbd> Whirl Slash: cuts on both sides.','Hold <kbd>G</kbd> Whirlwind: walk forward for up to 3 seconds while everything close to you gets cut.','With a shield: a bash joins your light attacks and a slam your heavy attacks.')},
+ {n:'Spear',lc:'#ffe45e',hc:'#ffad2e',L:{d:5,t:.22,h:.06,r:118,s:4},H:{d:16,t:.7,h:.4,r:138,s:16},ab:'Lunge',cd:5,info:txL('Long reach. Dash with it to cut enemies on the way.','<kbd>G</kbd> Lunge: charge forward and stab.','Hold <kbd>G</kbd> Piercing Charge: a long run through every enemy in your way.','With a shield: a bash joins your light attacks and a strong shield thrust your heavy attacks.')},
+ {n:'Axe',lc:'#ffa040',hc:'#ff6a24',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Quake Slam',cd:8,info:txL('Slow, but it hits very hard. Heavy hits knock enemies down.','<kbd>G</kbd> Quake Slam: breaks platforms and sends shockwaves both ways.','Hold <kbd>G</kbd> Earthshaker: three slams in a row, the last one is bigger.')},
+ {n:'Bow',lc:'#9dff7a',hc:'#3fdc92',L:{d:7,t:.3,h:.1,r:0,s:5,sp:820},H:{d:24,t:1.1,h:.8,r:0,s:18,sp:1100},ab:'Arrow Rain',cd:7,info:txL('Tap <kbd>E</kbd>: up to 3 arrows that spread out.','Hold <kbd>E</kbd> for 0.8 s: a strong shot. It hits 78% harder and the arrows stay close together.','<kbd>R</kbd> shoots up to 2 slow arrows that fly through enemies and break a guard.','<kbd>G</kbd> Arrow Rain: arrows fall on the enemies in front of you.','Hold <kbd>G</kbd> Arrow Storm: arrows fall on both sides, again and again.','You have 5 arrows. They are full again every 2 s (with the Deep Quiver: 7 arrows, every 1.6 s).')},
+ {n:'Daggers',lc:'#c58bff',hc:'#e07bff',L:{d:5,t:.16,h:.05,r:60,s:3},H:{d:14,t:.45,h:.22,r:68,s:10},ab:'Shadow Step',cd:9,info:txL('Very fast.','<kbd>Q</kbd> throws a dagger. It sticks in an enemy and makes it bleed.','<kbd>E</kbd> next to that enemy pulls it out. If the enemy dies, pick it up.','Both daggers thrown? You fight with your fists, and your shield if you have one.','<kbd>G</kbd> Shadow Step: jump behind an enemy (you need a dagger in hand).','Hold <kbd>G</kbd> Shadow Dance: blink between up to six enemies.')},
  {n:"Carmine's Rapier",lc:'#ff7a92',hc:'#ff2d55',L:{d:6,t:.2,h:.06,r:104,s:4},H:{d:19,t:.62,h:.3,r:150,s:15},ab:'Crimson Crescents',hb:'Crescents',cd:7,info:txL('The blade of Count Carmine. He drops it only on Hard or God.','Very fast, long thrusts that find the nearest enemy by themselves.','<kbd>R</kbd> is a long lunge.','<kbd>G</kbd> Crimson Crescents: two blades of blood fly out and come back.','Hold <kbd>G</kbd> Crescent Storm: three more rounds of blades.','As a vampire you also get his powers:','<kbd>Q</kbd> throws blood orbs that chase enemies.','<kbd>C</kbd> blinks and cuts through enemies.','<kbd>R</kbd> in the air is his jump smash.','Every third thrust steps behind your target.','Your blood bar fills 60% faster.','Hold <kbd>G</kbd> to become a swarm of bats that ends in a burst.')},
- {n:'Trident',lc:'#4fe0c8',hc:'#ff4a4a',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:txL('A bit stronger than the spear, a bit shorter.','<kbd>Q</kbd> throws it through every enemy in line, guards too (not a boss). It hits again on its way back.','You can throw it again after 4 s. Until it is back, <kbd>E</kbd>, <kbd>R</kbd> and <kbd>G</kbd> wait.','<kbd>R</kbd> pins an enemy to the ground, then the next one throws enemies back.','<kbd>R</kbd> in the air: a smash and a tide that pushes enemies back.','<kbd>G</kbd> Tidal Aegis: a bubble for 2 s. It blocks every attack, red ones too, and hurts enemies that touch it.','Hold <kbd>G</kbd> Tidal Burst: the bubble grows for up to 1.2 s and bursts in one big wave.','+25% damage in water, rain, wind and lightning.','In water <kbd>G</kbd> traps every enemy in a bubble for 3.2 s. It slowly hurts them, and your hits do 45% more damage.','In water, hold <kbd>G</kbd>: a water tornado pulls them all in and blocks every attack. Let go and it explodes and throws them everywhere.','In water <kbd>R</kbd> in the air sends a small tsunami: a wave 70% bigger, with 30% more damage.','With a shield: a bash joins your light attacks and a strong shield thrust your heavy attacks.')},
- {n:"Storm's Rage",lc:'#7fd4ff',hc:'#4aa8ff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:txL('An axe of thunder, held in both hands.','<kbd>G</kbd> Thunderbolt: lightning hits the first enemy in its way, stuns it (not a boss) and bursts around it.','Hold <kbd>G</kbd> Thunderfall: five more bolts, then you leap and smash down where your mouse is. With keys: on the closest enemy. It goes right through platforms, and lightning runs along the cracks.','<kbd>R</kbd> in the air: a smash with a thunderbolt first.','<kbd>Q</kbd> throws the axe. It sticks in the first enemy and stuns it for 2 s (not a boss).','<kbd>Q</kbd> again calls it back. It pulls that enemy to you and hurts every enemy on its way. The Count, the Warlord, the Golem and the Champion are too heavy to pull.','Until it is back you fight with your fists.','<kbd>F</kbd> blocks with half a bubble of lightning, but only from the front. You cannot use a shield with it.','In water everything but the light attack shocks the enemies near the hit. Thunderbolt splits into three. The smash and the skills burst wider and hurt every enemy in the water a little. The thrown axe stuns for 4 s and keeps shocking.','In a thunderstorm lightning hits the axe, not you: +35% damage for 7 s. Every further bolt in that time gives +15% more and starts the 7 s again.')}];
+ {n:'Trident',lc:'#4fe0c8',hc:'#46b8f2',L:{d:6,t:.24,h:.07,r:108,s:4},H:{d:18,t:.72,h:.42,r:128,s:16},ab:'Tidal Aegis',cd:9,info:txL('A bit stronger than the spear, a bit shorter.','<kbd>Q</kbd> throws it through every enemy in line, guards too (not a boss). It hits again on its way back.','You can throw it again after 4 s. Until it is back, <kbd>E</kbd>, <kbd>R</kbd> and <kbd>G</kbd> wait.','<kbd>R</kbd> pins an enemy to the ground, then the next one throws enemies back.','<kbd>R</kbd> in the air: a smash and a tide that pushes enemies back.','<kbd>G</kbd> Tidal Aegis: a bubble for 2 s. It blocks every attack, red ones too, and hurts enemies that touch it.','Hold <kbd>G</kbd> Tidal Burst: the bubble grows for up to 1.2 s and bursts in one big wave.','+25% damage in water, rain, wind and lightning.','In water <kbd>G</kbd> traps every enemy in a bubble for 3.2 s. It slowly hurts them, and your hits do 45% more damage.','In water, hold <kbd>G</kbd>: a water tornado pulls them all in and blocks every attack. Let go and it explodes and throws them everywhere.','In water <kbd>R</kbd> in the air sends a small tsunami: a wave 70% bigger, with 30% more damage.','With a shield: a bash joins your light attacks and a strong shield thrust your heavy attacks.')},
+ {n:"Storm's Rage",lc:'#7fd4ff',hc:'#5c8dff',L:{d:13,t:.4,h:.15,r:80,s:8},H:{d:44,t:.95,h:.58,r:98,s:26},ab:'Thunderbolt',cd:8,info:txL('An axe of thunder, held in both hands.','<kbd>G</kbd> Thunderbolt: lightning hits the first enemy in its way, stuns it (not a boss) and bursts around it.','Hold <kbd>G</kbd> Thunderfall: five more bolts, then you leap and smash down where your mouse is. With keys: on the closest enemy. It goes right through platforms, and lightning runs along the cracks.','<kbd>R</kbd> in the air: a smash with a thunderbolt first.','<kbd>Q</kbd> throws the axe. It sticks in the first enemy and stuns it for 2 s (not a boss).','<kbd>Q</kbd> again calls it back. It pulls that enemy to you and hurts every enemy on its way. The Count, the Warlord, the Golem and the Champion are too heavy to pull.','Until it is back you fight with your fists.','<kbd>F</kbd> blocks with half a bubble of lightning, but only from the front. You cannot use a shield with it.','In water everything but the light attack shocks the enemies near the hit. Thunderbolt splits into three. The smash and the skills burst wider and hurt every enemy in the water a little. The thrown axe stuns for 4 s and keeps shocking.','In a thunderstorm lightning hits the axe, not you: +35% damage for 7 s. Every further bolt in that time gives +15% more and starts the 7 s again.')}];
 /* held skills (keep G down): recharge time in seconds, and names */
 const HCD=[24,20,28,24,30,22,24],HNM=['Whirlwind','Piercing Charge','Earthshaker','Arrow Storm','Shadow Dance','Crescent Storm','Tidal Burst'];
 const SKN=['whirl','lunge','slam','rain','step','blades','aegis'];
@@ -1874,9 +1885,9 @@ function hurtFoe(o,a,k){if(o.oq&&o.oq.pz&&!OQHP){const w=a;a=oqhPay(o,a,k);if(w>
  if(P.lust>0)a*=1+.25*bm('lust');if(bo('combo'))a*=1+bm('combo')*Math.min(.4,.04*(P.cbn||0));if(P.wolf&&P.hp<P.mh*.5)a*=1.1;if(P.airD&&!P.on)a*=1+P.airD;
  if(P.fish&&wtIn(P))a*=1.2;let crit=false;if(k!=='X'&&P.crit&&rnd()<P.crit){a*=2;crit=true}
  if(o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0;sfx('dagger_pull',{x:o.x,p:1.2});pops.push({x:o.x,y:cy(o)-40,t:'Dagger knocked loose!',l:1,c:'#c58bff'})}   /* a thief that is hit lets go of the dagger */
- dmg(o,a,col,crit);sw2Hit(o,a,k,crit);o.hf=.12;if(SRQ)o.gxlz=T;
+ dmg(o,a,col,crit);if(k==='A'||k==='Q')o.gxC=WP[P.w].hc;sw2Hit(o,a,k,crit);o.hf=.12;if(SRQ)o.gxlz=T;
  zhFoe(o,k,a);shake=Math.max(shake,k==='H'||k==='Q'?8:3);
- if(k==='H'||k==='A'||crit){const an=(rnd()-.5)*1.5,c0=Math.cos(an)*38*(o.sc||1),s0=Math.sin(an)*38*(o.sc||1);if(k!=='H')streak(o.x-c0,cy(o)-s0,o.x+c0,cy(o)+s0,col,5,.2)}hst=Math.max(hst,k==='H'||k==='Q'?.07:.03);
+ if(k==='H'||k==='A'||crit){const an=(rnd()-.5)*1.5,c0=Math.cos(an)*38*(o.sc||1),s0=Math.sin(an)*38*(o.sc||1);if(k!=='H')streak(o.x-c0,cy(o)-s0,o.x+c0,cy(o)+s0,k==='A'?WP[P.w].hc:col,5,.2)}hst=Math.max(hst,k==='H'||k==='Q'?.07:.03);
  if(k!=='X'){P.cbn=(P.cbn||0)+1;P.cbt=2;{const hb=k==='H'||k==='Q'?bm('burn'):0;if(P.ember||hb)o.bn=Math.max(o.bn||0,3*Math.max(1,hb))}/* Hot Iron: 3 s of fire, 4.5 s with 2 copies, 6 s with 3 */if(P.frost&&(k==='H'||k==='Q'))o.ch=3;
   if(P.stm&&++P.hc>=4){P.hc=0;zap(o)}}
  afterHit(o);return true}
@@ -1975,7 +1986,7 @@ function srBoltDraw(b){const d=1-clamp(b.l/b.m,0,1),w=b.w||1;if(b.gxf===undefine
 /* a bolt of the storm itself: yellow, from the clouds */
 const ZBY=['#4a2c06','#d8900c','#ffd22e','#fff08a','#fffce0'];
 function zbSky(b){const d=1-clamp(b.l/.22,0,1),y0=b.y0===undefined?-10:b.y0,sd=(b.sd*7|0)%997,x0=b.x+(hsh(1,b.sd)-.5)*90;zbPaint(x0,y0,b.x,b.y,{w:1.4,C:ZBY,Y:0,sd,d});if(b.y>=G-9)zbFoot(b.x,G,54,{C:ZBY,Y:0,sd,d})}
-function zbDraw(){for(const o of gs.oqB&&gs.oqB.pz?enemies.concat(gs.oqB.pz):enemies)if(o.gxlz&&!o.dead)zbOver(o,o.x,o.oq?o.y:cy(o),(o.oq?o.oqr*.8:15*(o.sc||1)),(o.oq?o.oqr*.7:(FLY[o.t]?17:27)*(o.sc||1)));if(B&&B.gxlz)zbOver(B,B.x,cy(B),26,42);for(const b of bolts)if(b.gxb)continue;else if(b.ft)srBoltDraw(b);else zbSky(b);srWildFoot();g.globalAlpha=1}
+function zbDraw(){for(const o of gs.oqB&&gs.oqB.pz?enemies.concat(gs.oqB.pz):enemies)if(o.gxlz&&!o.dead)zbOver(o,o.x,o.oq?o.y:cy(o),(o.oq?o.oqr*.8:15*(o.sc||1)),(o.oq?o.oqr*.7:(FLY[o.t]?17:27)*(o.sc||1)));if(B&&B.gxlz)zbOver(B,B.x,cy(B),26,42);for(const b of bolts)if(b.gxb)continue;else if(b.ft)srBoltDraw(b);else zbSky(b);srWildFoot();slFoot();g.globalAlpha=1}
 /* a light or heavy blow of Storm's Rage that lands: a small arc of lightning from the axe to the foe */
 function srArc(o){o.gxlz=T;}
 let SRQ=0;   /* set while Storm's Rage's skill hurts a foe: hurtFoe shows the hit in blue instead of a skill's gold */
@@ -2368,7 +2379,7 @@ const GDP={0:{ang:-1.28,aa:.82,off:0,two:31,lean:-.05},1:{ang:-.98,aa:.95,off:-2
    for that call, so the axe thrown, on the back, lying or in an icon never lights) */
 const SRL={up:.08,dn:.3};let SRLV=0;
 const srLitOn=()=>P.w===7&&!P.srX&&(P.act==='H'&&!P.fst||P.sk0==='srbolt'||P.sk0==='plunge'&&!P.fst);
-function srLitStep(dt){const v=P.srLit||0;P.srLit=srLitOn()?Math.min(1,v+dt/SRL.up):Math.max(0,v-dt/SRL.dn)}
+function srLitStep(dt){const v=P.srLit||0,z=srLitOn()?1:P.w===7&&!P.srX&&P.act==='L'&&!P.fst?.7+.15*(P.sv%3):0;P.srLit=v<z?Math.min(z,v+dt/SRL.up):Math.max(z,v-dt/SRL.dn)}   /* its light attacks light it too, each blow brighter (block slz) */
 /* Storm's Rage charged by the storm (2026-12-21, the owner: "in a thunder storm, the lighting that are going to fall will hit the storm's rage and
    charge it up. when lighting hits the weapon you get a 35% damage boost for all storm rage moves and atks for 7 seconds"; asked, the owner chose
    that every storm bolt bends to the axe while it is held, and that the axe takes it, the hero unhurt). srRod(): the axe in hand (yours, not
@@ -7161,7 +7172,7 @@ function trStrike(k){
  if(fx.length<650){const n=k==='H'?10:5;for(let i=0;i<n;i++){const sd=t==='twirl'?(i%2?1:-1):P.f;fx.push({x:P.x+sd*(30+rnd()*r*.6),y:P.y-30+(rnd()-.5)*44-(t==='fork'?30:0),vx:sd*(100+rnd()*200),vy:-60-rnd()*160,l:.3+rnd()*.3,c:rnd()<.4?'#e8fffb':col,s:2+rnd()*2.5,rd:1})}}
  if(t==='pin'&&P.on){const x=clamp(P.x+P.f*74,10,WW-10);shake=Math.max(shake,11);hst=Math.max(hst,.05);ring(x,P.y-4,80,'#4fe0c8');zgSmash(x,P.y,70,akCol('#4fe0c8'),{l:2.5,n:6});drKick(0,6);
   if(fx.length<650)for(let i=0;i<12;i++)fx.push({x:x+(rnd()-.5)*30,y:P.y-4,vx:(rnd()-.5)*260,vy:-160-rnd()*260,l:.45+rnd()*.35,c:rnd()<.4?'#e8fffb':'#4fe0c8',s:2.5+rnd()*3,rd:1})}
- if(t==='surge'){shake=Math.max(shake,9);ring(P.x+P.f*60,P.y-30,70,'#4fe0c8')}}
+ if(t==='surge'){shake=Math.max(shake,9);if(P.on)ring(P.x+P.f*60,P.y-2,70,'#4fe0c8')}}
 /* everything the trident has under way stops, and it is back in hand: on a new island, and when the hero walks off to the next one */
 /* a new island (gs is new) puts everything back first: checked before any trident move starts, so a move begun on an island's first tick is kept */
 const trSync=()=>{if(P.trGs!==gs)trHome()};
@@ -7469,7 +7480,7 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
  if(P.w===3){
   const n0=(k==='H'?1:2)+(P.quiver?1:0)+splitN(),n=bqTake(k,n0),ch=k==='H'?undefined:bqCharge(),sp=a.sp*(1+BQ.fast*(ch||0)),t=P.lock&&foes().includes(P.lock)?P.lock:null;
   if(!n)return;let base=P.f>0?0:PI;if(t){base=Math.atan2(cy(t)-(P.y-35),t.x-P.x);P.f=t.x>=P.x?1:-1}
-  base=sgAng(base,18,-35);sfx(k==='H'?'bow_shot_heavy':'bow_shot',{p:n>2?.95:1});rings.push({x:P.x+P.f*22,y:P.y-35,l:.16,m:.16,R:k==='H'?26:16,c:k==='H'?WP[3].hc:WP[3].lc});
+  base=sgAng(base,18,-35);sfx(k==='H'?'bow_shot_heavy':'bow_shot',{p:n>2?.95:1});rings.push({x:P.x+P.f*22,y:P.y-35,l:.16,m:.16,R:k==='H'?26:16,c:k==='H'?WP[3].hc:WP[3].lc,gxn:1});   /* gxn: not painted, the bow has its own release (GXT[3]) */
   for(let i=0;i<n;i++){const an=base+(i-(n-1)/2)*bqFan(ch);knives.push({x:P.x+P.f*18,y:P.y-35,vx:Math.cos(an)*sp,vy:Math.sin(an)*sp,a:0,d:bqD(a.d,ch)*(n<n0?1:splitD(i,n)),ar:1,bq:1,pierce:k==='H',k:k==='H'?'H':'K',hit:[],lk:t,lkr:5*(1+(ch||0)),c:k==='H'?WP[3].hc:WP[3].lc,tr:0})}
   return}
  let d=a.d,r=a.r*(1+.15*bm('reach')),kk=k,stn=0,kb=0;
@@ -7479,15 +7490,16 @@ function strike(k){if(P.w===6&&!P.sb)return trStrike(k);   /* the trident's own 
  /* shield moves: the bash breaks guards, stuns and shoves; the slam and braced thrust stun harder */
  if(P.sb){const L=SAVE.shs[SAVE.she]|0,ad=P.w===4?(k==='H'?8:4):a.d;   /* a bash from bare fists has its own base, not the daggers' */
   if(k==='L'){d=ad*.8+L;r=64;kk='A';stn=.5;kb=28}else if(P.w===0){d=a.d*.9+2*L;r=86;stn=1;kb=18}else{d=ad+2*L;stn=.7;kb=22;if(P.w===4)r=64}}
- foes(1).forEach(o=>{const dd=(o.x-P.x)*P.f,big=(o.sc||1)>1;
+ let slN=0;foes(1).forEach(o=>{const dd=(o.x-P.x)*P.f,big=(o.sc||1)>1;
   if(rpHit(o,k,r)||dd>-15&&dd<r+20+(big?12*(o.sc-1):0)&&cy(o)-(P.y-26)<(P.air?90:55)+(big?20:0)&&(P.y-26)-cy(o)<55+(big?20:0)){   /* a swing begun in the air also reaches down below you */
-   if(hurtFoe(o,d,kk)){if(mw===7)srArc(o);if(axeW(mw)&&k==='H'&&!FLY[o.t])stun(o,.8);
+   if(hurtFoe(o,d,kk)){slN++;if(mw===7)srArc(o);if(axeW(mw)&&k==='H'&&!FLY[o.t])stun(o,.8);
     if(stn){stun(o,stn);if(o!==B&&!o.mini&&!o.dead&&o.s!=='down'&&o.t!=='totem')o.x=clamp(o.x+P.f*kb,20,WW-20)}}}});
+ if(mw===7&&k==='L')slLand(slN);
  if(mw===7&&k==='H'&&wtIn(P))srShock(P.x+P.f*SRW.x,P.y-24,SRW.r,SRW.d);   /* Storm's Rage in water: lightning bursts out of the blow, a little past its reach */
  if(P.sb){sfx('shield_bash',{v:k==='L'?.75:1,p:k==='L'?1.1:.85});const sx=clamp(P.x+P.f*30,10,WW-10);ring(sx,P.y-28,k==='L'?40:70,'#dff0ff');spark(sx,P.y-28,'#dff0ff',k==='L'?8:14);shake=Math.max(shake,k==='L'?5:11);
-  if(k==='H'&&P.w===0){ring(sx,P.y-4,90,'#ff4a4a');zgSmash(sx,P.y,78,AKSH,{l:3,n:9});drKick(0,7);}}
- if(mw===7&&k==='H'){sfx('sr_ground');const x=clamp(P.x+P.f*60,10,WW-10),C=AUC[7];shake=Math.max(shake,12);flash=Math.max(flash,.08);srBolt(x+P.f*30,Math.min(-10,P.y-460),x,P.y-2,{l:.26,w:1.15});ring(x,P.y-4,84,C[0]);zgSmash(x,P.y,74,AKW[7][0],{l:3,z:1,n:8});drKick(0,7);}   /* Storm's Rage: a bolt from the sky where the heavy lands */
- else if(axeW(mw)&&k==='H'){sfx('sw2_axe_ground');const x=clamp(P.x+P.f*60,10,WW-10);shake=Math.max(shake,12);blast(x,62,'#ffa040',P.y,1);ring(x,P.y-4,84,'#ffa040');zgSmash(x,P.y,78,akCol('#ffa040'),{l:3.2,n:10,up:1.2});drKick(0,8);}}
+  if(k==='H'&&P.w===0){if(zgOn(sx,P.y))ring(sx,P.y-4,90,'#dff0ff');zgSmash(sx,P.y,78,AKSH,{l:3,n:9});drKick(0,7);}}
+ if(mw===7&&k==='H'){sfx('sr_ground');const x=clamp(P.x+P.f*60,10,WW-10),C=AUC[7];shake=Math.max(shake,12);flash=Math.max(flash,.08);srBolt(x+P.f*30,Math.min(-10,P.y-460),x,P.y-2,{l:.26,w:1.15});if(zgOn(x,P.y))ring(x,P.y-4,84,C[0]);zgSmash(x,P.y,74,AKW[7][0],{l:3,z:1,n:8});drKick(0,7);}   /* Storm's Rage: a bolt from the sky where the heavy lands */
+ else if(axeW(mw)&&k==='H'){sfx('sw2_axe_ground');const x=clamp(P.x+P.f*60,10,WW-10);shake=Math.max(shake,12);blast(x,62,'#ffa040',P.y,1);if(zgOn(x,P.y))ring(x,P.y-4,84,'#ffa040');zgSmash(x,P.y,78,akCol('#ffa040'),{l:3.2,n:10,up:1.2});drKick(0,8);}}
 /* ---------- the bow, reworked (bq, 1.7): a quiver that refills, a shot that is drawn by holding E, arrows that glance off armour and stone,
    and the way out of a raised guard ----------
    Quiver: BQ.max arrows (BQ.maxQ with the Deep Quiver relic), full on arrival at every island. The whole quiver comes back every BQ.re seconds (BQ.all=1; with BQ.all=0 only one arrow comes back each time)
@@ -7752,12 +7764,12 @@ function upP(dt){
  if(!K.g)P.gh=0;
  if(P.sk0){if(!P.hk)P.hurt=Math.max(P.hurt,.2);P.e+=dt;const s=P.sk0,hd=(K.d?1:0)-(K.a?1:0);
   if(s==='whirl'){
-   if(!P.hk){if(!P.did&&P.e>=.15){P.did=1;sfx('skill_whirl');shake=Math.max(shake,8);hst=.05;spark(P.x,P.y-30,'#59b8ff',22);for(let i=0;i<14;i++)spark(P.x+(rnd()-.5)*190,P.y-30+(rnd()-.5)*50,'#9fd6ff',1);ring(P.x,P.y-30,100,'#59b8ff');
+   if(!P.hk){if(oqIn())P.vy=-1500*dt;/* in the deep sea he does not sink while he turns */if(!P.did&&P.e>=.15){P.did=1;sfx('skill_whirl');shake=Math.max(shake,8);hst=.05;
      foes(1).forEach(o=>{if(Math.abs(o.x-P.x)<100+((o.sc||1)>1?14:0)&&Math.abs(cy(o)-(P.y-26))<65)hurtFoe(o,14,'A')})}
     if(P.e>=.45)skEnd(.45)}
-   else{/* Whirlwind: keeps spinning while G is held, and you can walk */
-    P.ht+=dt;P.hf=1-P.ht/3;if(hd){P.f=hd;P.x=clamp(P.x+hd*P.spd*.75*dt,30,WW-30)}
-    P.hn-=dt;if(P.hn<=0){P.hn=.25;sfx('skill_whirl',{v:.55,p:1.15});shake=Math.max(shake,4);ring(P.x,P.y-30,108,'#59b8ff');spark(P.x+(rnd()-.5)*130,P.y-30,'#9fd6ff',6);spark(P.x+(rnd()-.5)*180,P.y-24,'#59b8ff',5);
+   else{/* Whirlwind: while G is held he walks on the way he looks, and everything inside the circle is cut four times a second (thc, block wf). A and D turn him and hurry him on */
+    P.ht+=dt;P.hf=1-P.ht/3;if(hd)P.f=hd;P.x=clamp(P.x+P.f*thcV(hd)*dt,30,WW-30);thcStep(dt,hd);
+    P.hn-=dt;if(P.hn<=0){P.hn=.25;thcTick();
      foes(1).forEach(o=>{if(Math.abs(o.x-P.x)<108+((o.sc||1)>1?14:0)&&Math.abs(cy(o)-(P.y-26))<70)hurtFoe(o,9,'A')})}
     if(!K.g||P.ht>=3)heldEnd()}}
   else if(s==='lunge'){
@@ -10208,9 +10220,9 @@ function waFr(wa,arm2,c1,c2,skin,wX,wY,ang,hX,hY){const B=wa.B;
 /* the trail of a blow made with the back hand (bt: its kind, the sweep or the direction, 1 = the front hand's trail as well) */
 function waTr(sp){const wa=sp.wa,bt=wa.bt,B=wa.B;if(!bt||!B)return false;const fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA);if(!(fa>0))return !bt[3];
  const a=wa.d2?wa.d2.a:bt[2],C=akC(),hv=P.act==='H',d=1-fa;g.globalAlpha=1;
- if(bt[0]==='arc'){const D=sgn(bt[2]-bt[1]),cur=sp.q<1?a:bt[2],as=cur-D*Math.min(Math.abs(cur-bt[1]),2.7);akPair(B[0],B[1],akRe()-B[0],as,cur,1,C,d,hv,P.aid+4)}
- else if(wa.d2)akLance(B[2],B[3],a,akRe()-B[2],hv?4.6:3.7,C,d,{n:2,v:1,sd:P.aid+4});
- else akPunch(B[2],B[3],a,hv?13:9.5,Math.max(15,akRe()-B[2]),C,d,{n:hv?3:2});
+ if(bt[0]==='arc'){const D=sgn(bt[2]-bt[1]),cur=sp.q<1?a:bt[2],as=cur-D*Math.min(Math.abs(cur-bt[1]),2.7);{const R=akRe()-B[0];wfClaw(B[0],B[1],R*.79,as+D*.24,cur-D*.12,1,hv?.19:.14,C,d,{sd:P.aid+7});wfClaw(B[0],B[1],R,as,cur,1,hv?.2:.15,C,d,{sd:P.aid+4})}}
+ else if(wa.d2)wfFang(B[2],B[3],a,akRe()-B[2],hv?4.2:3.4,C,d,P.aid+4);
+ else wfPunch(B[2],B[3],a,Math.max(15,akRe()-B[2]),hv,C,sp.q<1?.35*ease(sp.q):.35+.65*d,P.aid+4);
  g.globalAlpha=1;return !bt[3]}
 waSet(SWG[0].L[0],[{u:.45,an:-2.15,aa:-1.15,rd:11,ln:-.06,dx:-1,ba:-.7,br:12,tf:-.15,kf:.2,tb:.2,kb:.2},{u:1,an:.3,aa:.05,rd:15.5,ln:.13,dx:4,ba:.7,tf:-.5,kf:.35,tb:.45,kb:.1},{u:1.6,an:.95,aa:.75,rd:13,ln:.17,dx:5,ba:1},{u:3,an:.75,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:-2.15,a1:.95});
 waSet(SWG[0].L[1],[{u:.5,an:1.1,aa:1.9,rd:9,ln:.1,dx:1,ba:-.2,tf:-.45,kf:.6,tb:.35,kb:.45,tw:2},{u:1,an:-.1,aa:-.2,rd:15.5,ln:.02,dx:4,ba:.9,tf:-.4,kf:.25,tb:.4,kb:.05,tw:0},{u:1.3,an:-.45,aa:-.45},{u:2,an:-1.55,aa:-1,rd:14,ln:-.08,dx:4,dy:-2,ba:1.2},{u:3,an:-1.2,aa:.14,rd:9.8,ln:0,dx:0,dy:0,ba:.3,tf:-.3,kf:.2,tb:.26,kb:.08}],{a0:1.1,a1:-1.55});
@@ -10351,15 +10363,82 @@ function trPoseK(k0,sp){
  return null}
 /* where the back hand holds the shaft, as a distance along it from the front hand (0: one hand) */
 function trTwo(sp,k0){return sp?sp.two||0:(k0==='aegis'||k0==='plunge'?-14:0)}
-/* trident: three strands of water, one for each tine */
-function trTrail(sp,px,py,hX,hY,ca,sa,ang){const t=sp.t,hv=P.act==='H',C=AKW[6][hv?1:0],fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA),d=1-fa,k={px,py,ang,fa};g.globalAlpha=1;
- if(t==='tthr'){const L=akRe()-hX;for(const s of [1,-1])akLance(hX-sa*8.5*s,hY+ca*8.5*s,ang+.035*s,L*.86,3.2,C,d,{n:0,v:0,sd:P.aid+s});akLance(hX,hY,ang,L,6,C,d,{v:2,sd:P.aid});
-  akDrops(C,6,1.7,(i,h,q)=>{const s=i%2?1:-1,o=s*(9+15*h*(.3+d)),b=L*(.35+.6*q);return[hX+ca*b-sa*o,hY+sa*b+ca*o+d*d*10,ang+s*.35,(6+7*h)*(1-d)]})}
- else if(t==='twirl'){const cur=sp.q<1?ang:sp.a1,sw=Math.min(2.5,cur-sp.a0),R=akRe(.75)-px*.5;for(const h of [PI,0])akCut(px,py,h?R*.82:R,cur+h-sw,cur+h,.95,.26,C,d,{s:AKS.t,o:2,sd:P.aid+h})}
- else{const R=(t==='fork'?akRe(.85)+8:t==='pin'?(sp.a1>1.2?akRe(.62):akRe()):akRe())-px,D=sgn(sp.a1-sp.a0),cur=sp.q<1?ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.7);
-  if(t==='fork'){for(const i of [2,1])akCut(px,py,R*(1-.12*i),as+D*.16*i,cur-D*.05*i,.95,.1,C,d,{s:AKS.t.slice(1),o:0,sd:P.aid+i});akCut(px,py,R,as,cur,.95,.15,C,d,{s:AKS.t.slice(1),o:0,sd:P.aid})}
-  else akCut(px,py,R,as,cur,.92,hv?.44:.3,C,d,{s:AKS.h,o:0,sd:P.aid});
-  akDrops(C,hv?9:6,2,(i,h,q)=>{const b=cur-D*(.05+1.5*h),r=R*(1.03+.12*q+.3*d*(.4+q));return[px+Math.cos(b)*r,py+Math.sin(b)*r*.92+d*d*12,b-D*.5+(D>0?PI:0)*0+D*.9,(6+8*q)*(1-d)]})}
+/* ---------- the sword's held skill, Whirlwind (the owner, 2026-12-24: "the move stays the same but instead of constaintly spinning it will be you walking forward and anything
+   inside the radious will be cut constantly until the move ends"): he walks on, his hand hardly moves, and cuts run through the circle round him. Each goes from edge to edge of
+   it, so the cuts themselves show how far it reaches (THCR to each side); the floor stops them and keeps a slit. What it does to the foes stands in upP (s==='whirl').
+   THC: the cuts there are now, drawing only, no rnd(). z 'c' a cut, 'e' one along the circle's edge on the floor, 's' a slit in the floor, 'h' half of an arrow */
+const THC=[],THCR=108,THCV=.4;let thcN=0;
+/* how fast he walks while he cuts, hd: D or A is held. In heavy armour he is slow already: then nearly as fast as he can */
+const thcV=hd=>hd?Math.max(P.spd*.75,Math.min(P.spd,100)):Math.max(P.spd*THCV,Math.min(P.spd*.85,95));
+function thcCut(big){const X=P.x,Y=P.y-32,on=P.on||P.y>=G-1;for(let k=0;k<4;k++){const i=thcN=(thcN+1)%9973,t1=big?(i&1?PI:0)+(hsh(i,1)-.5)*.9:hsh(i,1)*TAU,t2=t1+PI+(hsh(i,2)-.5)*(big?.5:1.7);
+  let a=[X+Math.cos(t1)*THCR,Y+Math.sin(t1)*66],b=[X+Math.cos(t2)*THCR,Y+Math.sin(t2)*66],s=null;const fl=P.y+1.5;if(on){if(a[1]>fl&&b[1]>fl)continue;const lo=a[1]>fl?a:b[1]>fl?b:null,hi=lo===a?b:a;if(lo){const u=(fl-hi[1])/(lo[1]-hi[1]);lo[0]=hi[0]+(lo[0]-hi[0])*u;lo[1]=fl;s=lo[0]}}
+  if(Math.hypot(a[0]-b[0],a[1]-b[1])<70)continue;THC.push({z:'c',a,b,w:big?2.5:.9+.8*hsh(i,3),bw:(hsh(i,4)-.5)*(big?18:44),t:T,m:big?.26:.21,i,k:i%3===0?0:1});if(s!==null&&s>GX0+8)THC.push({z:'s',x:s,y:P.y,t:T,m:.5,i,f:a[0]<b[0]?1:-1});break}}
+function thcStep(dt,hd){P.gxHr=(P.gxHr||0)+((hd?1:0)-(P.gxHr||0))*Math.min(1,dt*8);if(P.on){P.mv=true;P.wt+=dt*lerp(8.6,12.5,P.gxHr);sw1Step()}
+ if(oqIn())P.vy=((K.s?1:0)-(K.w?1:0))*120-1500*dt;   /* in the deep sea he glides on at his height; W and S lift and lower him */
+ P.gxCn=(P.gxCn||0)+dt*24;while(P.gxCn>=1){P.gxCn--;thcCut(0)}P.gxEn=(P.gxEn||0)+dt*9;while(P.gxEn>=1){P.gxEn--;const i=thcN=(thcN+1)%9973;if(P.on)THC.push({z:'e',a0:hsh(i,5)*TAU,l:.7+.9*hsh(i,6),t:T,m:.2,i})}}
+/* each time the circle cuts (four times a second): his wrist turns over, one long cut goes through it all, and arrows and knives inside are cut in two */
+function thcTick(){P.gxSn=(P.gxSn|0)+1;thcCut(1);sfx('swing_sword',{v:.62,p:[1.16,1.3,1.22,1.4][P.gxSn&3]});shake=Math.max(shake,2);
+ if(eshots.some(thcHas))eshots=eshots.filter(a=>{if(!thcHas(a))return true;for(const s of [1,-1])THC.push({z:'h',x:a.x,y:a.y,vx:(a.vx||0)*.12+s*46,vy:-70-30*s,r:Math.atan2(a.vy||0,a.vx||1),s,c:a.kind==='bone'?1:0,t:T,m:.55});impact(a.x,a.y,WP[0].lc,0,(thcN%7)-.9,.8,0);sfx('ck_arrow_swat',{x:a.x});return false})}
+const thcHas=a=>!(a.dl>0)&&(a.kind==='arrow'||a.kind==='knife'||a.kind==='bone')&&Math.abs(a.x-P.x)<THCR&&Math.abs(a.y-(P.y-32))<70;
+/* the hand: low, then up, then low again; u how far this turn of the wrist is */
+function thcHand(){const n=P.gxSn&1,u=clamp((.25-P.hn)/.1,0,1),A=[-.72,.92];return{u,a0:A[n],a1:A[1-n],ang:lerp(A[n],A[1-n],eOut(u)),d:clamp((.25-P.hn-.07)/.13,0,1)}}
+function thcTrail(px,py){const z=thcHand();if(z.d<1&&z.u>.05)wfSword(px,py,66,z.a0,z.ang,.96,AKW[0][0],z.d,{t:1.9,sd:P.gxSn*3|0})}
+/* part 0 behind the hero, 1 in front of him */
+function thcDraw(p){if(!THC.length)return;const C=AKW[0][0],D=AKW[0][1],al=g.globalAlpha;g.save();g.lineJoin='round';
+ for(let j=THC.length-1;j>=0;j--){const q=THC[j],u=(T-q.t)/q.m;if(!(u>=0&&u<1)){if(p)THC.splice(j,1);continue}
+  if(q.z==='c'){if(q.k!==p)continue;const dx=q.b[0]-q.a[0],dy=q.b[1]-q.a[1],L=Math.hypot(dx,dy)||1,nx=-dy/L,ny=dx/L,s1=Math.min(1,.15+u*5),s0=u<.34?0:.97*ease((u-.34)/.66),W=q.w*(u<.15?1.5:1.1-.7*u)*Math.min(1,.12+(s1-s0)*1.15),n=16,op=Math.max(0,u-.3)*(q.w>2?9:6),
+    /* the cut, or a hair of it: m how thick, o how far beside the line, v0 to v1 the part of it that is there */
+    sh=(m,o,v0,v1)=>{const A=[],B=[];for(let i=0;i<=n;i++){const e=i/n,v=lerp(v0,v1,e),k=4*v*(1-v)*q.bw+o*Math.sin(PI*v),w=W*m*Math.pow(Math.sin(PI*clamp(e,.001,.999)),.7)*(1+.3*wfN(v*12,q.i)),x=q.a[0]+dx*v+nx*k,y=q.a[1]+dy*v+ny*k;A.push([x+nx*w,y+ny*w]);B.push([x-nx*w,y-ny*w])}wfPoly(A,B)};
+    g.globalAlpha=al*clamp((1-u)*3.2,0,1);
+    /* a second, finer one runs along beside it */
+    if(q.i%3===1||q.w>2)wfInk(C[0],1.3,C[2],()=>sh(.45,q.i&1?6.5:-6.5,lerp(s0,s1,.22),lerp(s0,s1,.9)));
+    if(op<.4){wfInk(C[0],1.8,C[4],()=>sh(1,0,s0,s1))}else wfInk(C[0],1.4,C[3],()=>{sh(.5,op,s0,s1);sh(.38,-op,lerp(s0,s1,.12),s1)})}   /* then it opens: two hairs drift apart */
+  else if(q.z==='e'){const lw=2.3*(1-u*.8),n=16,A=[[],[]],B=[[],[]];for(let i=0;i<=n;i++){const e=i/n,a=q.a0+q.l*lerp(u*.5,1,e),h=Math.sin(a)>0?1:0,w=lw*Math.sin(PI*clamp(e,.001,.999)),c=Math.cos(a),s=Math.sin(a);A[h].push([P.x+c*(THCR+w),P.y+1+s*(12+w*.5)]);B[h].push([P.x+c*(THCR-w),P.y+1+s*(12-w*.5)])}
+    if(A[p].length>1){g.globalAlpha=al*clamp((1-u)*3,0,1);wfInk(C[0],1.5,C[3],()=>wfPoly(A[p],B[p]))}}
+  else if(p)continue;
+  else if(q.z==='s'){const l=(15+12*hsh(q.i,7))*Math.min(1,u*9),x0=q.x-l*(q.f>0?.3:.7),x1=q.x+l*(q.f>0?.7:.3),h=1-u*u;g.globalAlpha=al*clamp((1-u)*3,0,1);g.beginPath();akLens(x0,q.y+2.6,x1,q.y+4,.95*h);g.fillStyle=C[0];g.fill();g.beginPath();akLens(x0+l*.1,q.y+4.3,x1-l*.12,q.y+5.3,.45*h);g.fillStyle=C[3];g.fill()}
+  else if(q.z==='h'){const s=T-q.t,x=q.x+q.vx*s,y=Math.min(G-2,q.y+q.vy*s+430*s*s),r=q.r+q.s*s*13,c=Math.cos(r),n=Math.sin(r),l=8;g.globalAlpha=al*clamp((1-u)*4,0,1);for(const [k,w] of [['#1c1008',3.4],[q.c?'#e9e0c8':'#b98a52',1.6]]){g.strokeStyle=k;g.lineWidth=w;g.lineCap='round';g.beginPath();g.moveTo(x-c*l,y-n*l);g.lineTo(x+c*l,y+n*l);g.stroke()}}}
+ g.globalAlpha=al;g.restore()}
+/* Storm's Rage's light attacks (block slz; the owner, 2026-12-24: "can you make stomr rage's light atks more intense"): the axe lights up, real bolts run along each stroke and tear loose
+   ahead of the blade, lightning runs into the floor where it lands, and each of the three blows is wilder than the one before it. Picture, shake and sound only: 13 damage every 0.4 s, reach 80,
+   as before. Nothing here throws dice; its shapes change 26 times a second */
+const SLF=[];   /* lightning a blow left in the floor: x, y, when, how long, how wide */
+let SLM=110;   /* no bolt goes farther to either side than this: a little past what the blow hits (slBlow sets it) */
+/* a bolt bent along a stroke: a few points on the curve, a little off it, joined by lightning (zbLine) */
+function slArc(cx,cy,R,a0,a1,ys,q){const L=Math.abs(a1-a0),n=Math.max(2,Math.round(L*R/30)),Q=[];for(let i=0;i<=n;i++){const a=lerp(a0,a1,i/n)+(i&&i<n?(hsh(i,q)-.5)*.5*(a1-a0)/n:0),r=R*(1+(i&&i<n?(hsh(i,q+1)-.5)*.15:0));Q.push([cx+Math.cos(a)*r,cy+Math.sin(a)*r*ys])}
+ let P=[Q[0]];for(let i=1;i<=n;i++)P=P.concat(zbLine(Q[i-1][0],Q[i-1][1],Q[i][0],Q[i][1],.2,5.6,q+i*3).slice(1));return P}
+/* paints it: thin where it began, thick at the blade, n arms; from d .4 on it falls to pieces */
+function slBolt(P,w,C,n,L,q,d){if(P.length<3||d>=1)return;const A=n&&d<.7?zbArms(P,n,L,w*.75,.24,5.4,q,q).filter(a=>a[0].every(p=>Math.abs(p[0])<SLM)):[],PP=[],al=g.globalAlpha,lw=clamp(.9+w*.22,1,1.9),k=1-d*.55;
+ if(d<.4)PP.push(P);else for(let i=0,j=0;i<P.length-1;j++){const m=3+Math.floor(hsh(j,q+61)*4);if(hsh(j,q+63)>(d-.4)*1.5)PP.push(P.slice(i,Math.min(P.length,i+m+1)));i+=m}
+ if(!PP.length)return;const all=(a,b,s)=>{g.beginPath();for(const p of PP)zbRib(p,d<.4?a*k:b*k*.7,b*k,q+s,1,1);};g.save();g.lineJoin='miter';g.miterLimit=3;
+ if(A.length){g.beginPath();A.forEach((a,i)=>zbRib(a[0],a[1]*k,.22,q+i*3,1));g.strokeStyle=C[0];g.lineWidth=lw*1.9;g.stroke();g.fillStyle=C[3];g.fill()}
+ all(w*.35,w,2);g.strokeStyle=C[0];g.lineWidth=lw*2;g.stroke();g.fillStyle=C[2];g.fill();all(w*.22,w*.64,4);g.fillStyle=C[3];g.fill();all(w*.1,w*.32,6);g.fillStyle=C[4];g.fill();g.restore();g.globalAlpha=al}
+/* where the head bites: an uneven burst of bolts, two of them yellow, for a tenth of a second */
+function slHead(x,y,r,a,u,q){if(u<0||u>=1)return;const L=[],n=7,o0=r*.12*(1+3*u),far=c=>Math.abs(c)>.05?(SLM-x*sgn(c))/Math.abs(c)-3:1e3;   /* o0: where the bolts begin; far: how long one may be before it passes SLM */
+ for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.62+(hsh(i,q)-.5)*.5,l=Math.min(r*(.55+.75*hsh(i,q+1))*(i===3?1.25:1)*(1-u*.35),Math.max(7,far(Math.cos(b))-o0));L.push([x+Math.cos(b)*o0,y+Math.sin(b)*o0,b,l,r*.085*(1-u*.6),i%3===1])}zbSpray(L,q);
+ /* its white-hot heart: a torn splinter towards every bolt, none like the other */
+ if(u<.5)for(const [c,k,o] of [[AKW[7][0][0],1,1.7],[AKW[7][0][4],1,0]]){g.fillStyle=c;g.beginPath();for(let i=0;i<n;i++){const b=a+(i-(n-1)/2)*.62+(hsh(i,q)-.5)*.5,l=Math.min(far(Math.cos(b)),r*(.2+.42*hsh(i,q+1)*(i%2?.7:1.25))*(1-u*1.5)*k)+o,s=r*.085*(1-u)+o;g.lineTo(x+Math.cos(b-.31)*s,y+Math.sin(b-.31)*s);g.lineTo(x+Math.cos(b)*l,y+Math.sin(b)*l)}g.closePath();g.fill()}}
+/* one light blow; k as in GXT, d: how far its trail is gone */
+function slBlow(sp,k,C,d,R,sd,hv){SLM=akRe()+17;const z=hv?2.6:P.sv%3,q=(Math.floor(T*26)%331)*7+sd%7,m=1+.17*z,h=WP[7][hv?'H':'L'].h,u=(P.e-h)/.1,w=3.1*m,b=clamp(d/.6,0,1),more=P.srChg>0?Math.min(P.srCn|0,5):0;g.globalAlpha=1;
+ if(sp.t==='arc'){const [as,cur,D]=wfSw(sp,k);if(Math.abs(cur-as)<.12)return true;const at=(a,r)=>[k.px+Math.cos(a)*r,k.py+Math.sin(a)*r*.92];
+  wfStorm(k.px,k.py,R,as,cur,.92,hv?.5:.38,C,b,{sd});slBolt(slArc(k.px,k.py,R*.66,as+D*.25,cur,.92,q+3),w*.8,AKY,1+more,R*1.1,q+3,d);slBolt(slArc(k.px,k.py,R*.98,as+D*.08,cur+D*.05,.92,q),w,C,hv?6:3+z,R*1.35,q,d);
+  if(u>=-.6)slHead(...at(cur,R*.86),34*m,Math.atan2(Math.cos(cur)*.92*D,-Math.sin(cur)*D),clamp(u,0,1),q);return true}
+ if(sp.t==='spin'){const c0=sp.spin;wfTurn(R,-35,()=>{wfStorm(0,-35,R,c0-2.75,c0,.3,.4,C,b,{sd});slBolt(slArc(0,-35,R*.98,c0-2.5,c0+.05,.3,q),w,C,4,R*1.2,q,d);wfStorm(0,-35,R*.86,c0-2.6+PI,c0+PI,.3,.26,AKY,b,{sd:sd+1});slBolt(slArc(0,-35,R*.84,c0-2.3+PI,c0+PI,.3,q+5),w*.85,AKY,2+more,R*1.1,q+5,d)});
+  if(u>=-.6)for(const s of [0,PI])slHead(Math.cos(c0+s)*R*.9,-35+Math.sin(c0+s)*R*.27,26*m,c0+s,clamp(u,0,1),q+(s?9:0));return true}
+ if(sp.t==='thr'){/* the ram: a bolt runs down the haft, bursts out of the head to all sides and leaps ahead */
+  const L=akRe()-k.hX,on=(v,y)=>[k.hX+k.ca*v-k.sa*y,k.hY+k.sa*v+k.ca*y];slBolt(zbLine(...on(4,-3),...on(L*.92,-1),.13,5.6,q+5),w*.75,AKY,1+more,L,q+5,d);slBolt(zbLine(...on(4,1),...on(L+13,0),.13,5.6,q),w*1.05,C,3,L*1.3,q,d);
+  if(u>=-.4)slHead(...on(L*.86,0),42*m,k.ang,clamp(u*.8,0,1),q);return true}
+ return false}
+/* the blow lands: the floor takes the lightning, the picture jolts, and it cracks when it bites (hit: whom it struck) */
+function slLand(hit){const z=P.sv%3,X=z===2||P.air&&z===1?[-62,66]:z===0&&!P.air||z===2?[72]:[];for(const x of X){const wx=P.x+P.f*x,y=zbOn(wx,P.y);if(y!==null&&Math.abs(y-P.y)<30)SLF.push({x:wx,y,t:T,l:.2+.04*z,r:30+6*z,sd:P.aid*13+x|0})}
+ if(!hit){sfx('sr_spark',{x:P.x+P.f*50,v:.3,p:1.1});return}
+ hst=Math.max(hst,z===2?.065:.045);shake=Math.max(shake,5+1.6*z);drKick(P.f*(3+z),z?0:3);sfx('sr_crack',{x:P.x+P.f*60,v:.5+.15*z,p:1.22-.12*z})}
+function slFoot(){for(let i=SLF.length-1;i>=0;i--){const f=SLF[i],u=(T-f.t)/f.l;if(u>=1||u<0){SLF.splice(i,1);continue}zbFoot(f.x,f.y,f.r,{d:u,sd:f.sd,k:.55})}}
+/* the trident: waves and jets (block wf) */
+function trTrail(sp,px,py,hX,hY,ca,sa,ang){const t=sp.t,hv=P.act==='H',C=AKW[6][hv?1:0],fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA),d=1-fa,sd=P.aid;g.globalAlpha=1;
+ if(t==='tthr')wfJets(hX,hY,ang,akRe()-hX,hv?11:8.4,C,d,{ph:sp.q*2.2+sd%5});
+ else if(t==='twirl'){const cur=sp.q<1?ang:sp.a1,sw=Math.min(2.5,cur-sp.a0),R=akRe(.75)-px*.5;for(const h of [PI,0])wfWave(px,py,h?R*.82:R,cur+h-sw,cur+h,.95,C,d,{th:.26,f:4,k:4,sd:sd+h})}
+ else{const R=(t==='fork'?akRe(.85)+8:t==='pin'?(sp.a1>1.2?akRe(.62):akRe()):akRe())-px,D=sgn(sp.a1-sp.a0),cur=sp.q<1?ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.7);wfWave(px,py,R,as,cur,.93,C,d,{th:hv?.42:t==='fork'?.36:.3,k:hv?10:6,f:hv?6:5,sd})}
  g.globalAlpha=1}
 /* ---------- wb: attacks drawn with the whole body, for the Spear, the rapier, the bow and the shield moves (the owner: "also imrpove all weapon's
    animations"; 2026-12-22). Only the drawing: when a blow lands, what it reaches, costs and does stay with WP and strike(). A row of the swing book
@@ -10816,9 +10895,10 @@ function drawP(){
  let aim=w===3?sgPose():0;if(w===3&&P.lock&&foes().includes(P.lock)&&(P.lock.x-P.x)*P.f>0)aim=clamp(Math.atan2(cy(P.lock)-(P.y-35),Math.abs(P.lock.x-P.x)),-1.2,1.2);
  let ang=w===3?aim+(mv?Math.sin(ph)*.05:0):w===7?srRestAng(mv,ph,air,vy):-.3+(mv?Math.sin(ph)*.16:(air?-.5+vy*.45:Math.sin(T*2.2)*.05)),off=0,spin=0,dx=0,dy=0,lean=mv?.1:(air?vy*.06:0),st=0;const ang0=ang;   /* the weapon at rest (psm: anything that turns it is an action) */
  if(sp){off=sp.off;spin=sp.spin;dx=sp.dx;dy=sp.dy;lean+=sp.lean;st=sp.st;ang=w===3?aim+sp.tilt+sp.kick:rpAng(sp)}
- if(k0==='whirl'){spin=(P.hk?P.e/.42:clamp(P.e/.42,0,1))*TAU*2;ang=0;st=1}
+ if(k0==='whirl'&&P.hk){ang=thcHand().ang;lean=lerp(.025,.1,P.gxHr||0)+(air?vy*.05:0)}   /* walking on, only the wrist turns */
+ else if(k0==='whirl'){spin=eOut(clamp((P.e-.03)/.34,0,1))*TAU;ang=0;st=1}   /* one quick turn */
  else if(k0==='lunge'){ang=-.05;off=30;lean+=.22;st=1}
- else if(k0==='slam'){const u=P.e/.35;ang=u<1?lerp(-.3,-3,eOut(u)):lerp(-3,1.3,ease((P.e-.35)/.1));dy=u<1?-16*Math.sin(u*PI*.9):0;lean+=u<1?-.1:.2;st=1}
+ else if(k0==='slam'){const s=ease(clamp((P.e-.25)/.095,0,1));ang=P.e<.25?lerp(-.3,-3,eOut(P.e/.25)):lerp(-3,1.3,s);dy=P.e<.35?-16*Math.sin(P.e/.35*PI):0;lean+=lerp(-.1,.2,s);st=1}   /* the axe is down at .35 s, when it hits */
  else if(k0==='rain'){ang=-1.15;off=P.e<.25?14*(P.e/.25):0;lean-=.08}
  else if(k0==='blades'){const u=clamp(P.e/.3,0,1);ang=lerp(-2.3,.8,ease(u));lean+=.14*u;st=1}
  else if(k0==='smash'){ang=1.25;off=8;lean+=.28;st=1}
@@ -10877,6 +10957,7 @@ function drawP(){
  else if(crouch){tf=-.55*crouch;kf=1.1*crouch;tb=.3*crouch;kb=.9*crouch}
  else if(air){const tk=P.flip>0?1:1-Math.abs(vy)*.5,fl=Math.max(0,vy);tf=-.8*tk-.1*fl;kf=1.3*tk+.1;tb=.2*tk+.5*fl;kb=1.35*tk+.25*fl;
   if(lgA){const E=LGE[lgm.m],e=ease(clamp((1-lgm.t/LGT[lgm.m]-.25)/.75,0,1));tf=lerp(E[0],tf,e);kf=lerp(E[1],kf,e);tb=lerp(E[2],tb,e);kb=lerp(E[3],kb,e)}}   /* a ledge move in the air: its own pose for the first quarter, then into the air pose by its end */
+ else if(mv&&k0==='whirl'){const q=lerp(.42,.6,P.gxHr||0),v=lerp(.62,.95,P.gxHr||0);tf=-q*Math.sin(ph);kf=.07+v*Math.max(0,Math.cos(ph));tb=q*Math.sin(ph);kb=.07+v*Math.max(0,-Math.cos(ph))}   /* a calm walk */
  else if(mv){tf=-.64*Math.sin(ph);kf=.1+1.0*Math.max(0,Math.cos(ph));tb=.64*Math.sin(ph);kb=.1+1.0*Math.max(0,-Math.cos(ph))}
  else{tf=-.46*st;kf=.3*st;tb=.4*st;kb=.12*st}
  if(lgL){const w=ease(clamp(lgm.t/LGT.ls,0,1)),q=lgm.q;tf=lerp(tf,-.55*q,w);kf=lerp(kf,1.1*q,w);tb=lerp(tb,.3*q,w);kb=lerp(kb,.9*q,w)}   /* a soft landing: the deep bend's shape, q deep, easing back into the run or the stance */
@@ -10902,7 +10983,7 @@ function drawP(){
  g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;
  const by=bob+hipY,cs=oqpCs(P.dash>0?16:(mv?10:(air?6:3))),wq=air&&!camp&&wtSw(),cw=wq?Math.sin(T*2.2)*5:Math.sin(T*8)*2.5+(mv?Math.sin(ph*2)*1.5:0),lift=oqpOn()?oqpLift():wq?-6+Math.sin(T*1.6)*3:air?clamp(P.vy*.02,-10,12):0;
  if(wq&&!sp&&!k0){const q=T*5.5;tf=-.3+Math.sin(q)*.45;kf=.45+.35*Math.max(0,Math.cos(q));tb=-.3-Math.sin(q)*.45;kb=.45+.35*Math.max(0,-Math.cos(q))}   /* water: swimming off the ground, the cape drifts and the legs flutter-kick */
- if(oqpOn()){const L=oqpLegs(tf,kf,tb,kb,sp,k0);tf=L[0];kf=L[1];tb=L[2];kb=L[3]}   /* the ocean: the swim kick */
+ if(oqpOn()){const L=oqpLegs(tf,kf,tb,kb,sp,k0==='whirl'&&P.hk?'':k0);tf=L[0];kf=L[1];tb=L[2];kb=L[3]}   /* the ocean: the swim kick */
  const aBt=arSt('boots'),aLg=arSt('legs'),aCh=arSt('chest'),aHm=arSt('helm'),GD='#ffd24a';
  let [skin,skinD]=heroSkin();
  if(pz&&pz.pal){skin=mix(skin,'#d6dae2',pz.pal);skinD=mix(skinD,'#a8aebb',pz.pal)}   /* a scene's pallor */
@@ -10957,7 +11038,7 @@ function drawP(){
  else if(shFront)arm2(-3.9,bsy,shX-1.5,shY+1.5,sleeve,sleeve2);
   else if(w===6&&trTwo(sp,k0))arm2(-3.9,bsy,hX+ca*trTwo(sp,k0),hY+sa*trTwo(sp,k0),sleeve,sleeve2);   /* both hands on the trident's shaft */
  else if(oqpBk(sp,k0))arm2(-3.9,bsy,OQPV.ax-3.9,OQPV.ay+bsy,sleeve,sleeve2);   /* the ocean: the swim stroke */
- else if(!(sk&&P.blk)&&!(sp&&sp.sh)){dgB=w===4&&P.dg===2&&!sx&&!pz&&!FG&&!(dw>0)&&!camp;const ab=dgB&&!mv&&!air&&!crouch?-.62+Math.sin(T*2.6)*.05:mv?-.75*Math.sin(ph):(air?(vy<0?-2.3:-1.4-vy*.3):(crouch?.5*crouch:-.55*st+Math.sin(T*2.6)*.04));
+ else if(!(sk&&P.blk)&&!(sp&&sp.sh)){dgB=w===4&&P.dg===2&&!sx&&!pz&&!FG&&!(dw>0)&&!camp;const ab=dgB&&!mv&&!air&&!crouch?-.62+Math.sin(T*2.6)*.05:mv?(k0==='whirl'?-.36:-.75)*Math.sin(ph):(air?(vy<0?-2.3:-1.4-vy*.3):(crouch?.5*crouch:-.55*st+Math.sin(T*2.6)*.04));
   let bX=-3.9-13.2*Math.sin(ab),bY=bsy+13.2*Math.cos(ab),sbx=-3.9,sby=bsy;if(sp&&sp.wa){const z=waBk(sp.wa,bX,bY,bsy,hX,hY,ca,sa);sbx=z[0];bX=z[2];bY=z[3]}
   if(srU>0){const two=s2?s2.two:lerp(SRH.two,SRGD.two,srLo);if(s2){sbx=-3.9+s2.tw*srU;sby=bsy-s2.up*srU}bX=lerp(bX,hX+ca*two,srU);bY=lerp(bY,hY+sa*two,srU);P.srHd={f:[hX,hY],b:[bX,bY],sf:[shx,shy-(s2?s2.up:0)],sb:[sbx,sby],u:srU}}
   if(dgB){const ra=air?.2+clamp(ab,-2.4,0)*.62:mv?.42+clamp(ab,-1,.8)*.5:.74;if(sp&&sp.wa&&sp.wa.d2){sp.wa.ra=ra;if(!sp.wa.fr)waDg(sp.wa)}else weapon2(bX,bY,gxDagTurn(ra),4,0,1,(P.en&&P.en[4])|0)}   /* the second dagger, in the back hand */
@@ -11043,10 +11124,10 @@ function drawP(){
    if((k0==='srbolt'&&(P.srJ?P.srJ<3:!P.did))||(k0==='plunge'&&w===7&&P.dzk==='sr'&&!P.did&&P.e<SRA.hg)){const u=k0==='plunge'?clamp(P.e/SRA.hg,0,1):P.srJ?1:clamp(P.e/SRK.f,0,1),tx=wX+Math.cos(ang)*SRK.tip,ty=wY+Math.sin(ang)*SRK.tip,q=Math.floor(T*30),r0=4+10*u;halo(tx,ty,6+16*u,AUC[7][0],.4+.6*u);   /* the Thunderbolt gathers at the spike */
     g.strokeStyle=AUC[7][2];g.lineWidth=1;g.beginPath();for(let i=0;i<3;i++){const an=hsh(i,q)*TAU;g.moveTo(tx+Math.cos(an)*r0,ty+Math.sin(an)*r0);g.lineTo(tx+Math.cos(an+.4)*r0*.55,ty+Math.sin(an+.4)*r0*.55);g.lineTo(tx+Math.cos(an-.2)*r0*.2,ty+Math.sin(an-.2)*r0*.2)}g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
   /* a heavy blow gathers light at the weapon's end while it is wound up */
-  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L;akGather(cx,cy1,sp.p/sp.hp,akC())}}
+  if(sp&&P.act==='H'&&sp.p<sp.hp&&!isBow){const L=w===1?104:w===6?104-TRGR:w===4?(P.fst?5:30):w===5?64:axeW(w)?62:55,cx=wX+ca*L,cy1=wY+sa*L;wfGather(w===4&&P.fst?'fists':w,cx,cy1,sp.p/sp.hp,akC(),ang,L)}}
  if(sp&&sp.zy&&!shFront&&!sp.sh){g.fillStyle=skin;circ(sp.zb[0],sp.zb[1]+by,2.9);g.fill();g.stroke()}   /* wb: the other hand's fist round the shaft */
  g.fillStyle=skin;circ(hX,hY,sp&&w===4&&P.fst?3.7:2.85);g.fill();g.stroke();{g.save();g.translate(shx-1.9,shy+1);g.scale(.86,.86);pauldron(0,0);g.restore()}
- if(sp&&sp.chg>0)akGather(px+ca*(38-off),py+sa*(38-off),clamp(sp.chg,0,1),AKW[3][1]);
+ if(sp&&sp.chg>0)wfGather(3,px+ca*(38-off),py+sa*(38-off),clamp(sp.chg,0,1),AKW[3][1],ang,38);
  if(sp&&sp.sh&&SAVE.she){const s=sp.sh;arm2(-3.9,bsy,s.x-2,s.y+by,sleeve,sleeve2);drawShield(SAVE.she,s.x,s.y+by,s.rot,s.sc,sp.q>0&&sp.q<1,P.shSp||0)}
  if(P.w===7&&!pz){if(P.srBk>0)srGuardDraw(by,P.blk&&P.bt<=pwin(),P.srBk)}   /* Storm's Rage: the front half of a bubble of lightning, grown and faded with P.srBk,
    the axe in hand or away (P.w: the local w is 4 then); it never takes a shield */
@@ -11056,20 +11137,19 @@ function drawP(){
  g.restore();
  /* slash trails: shape follows the move, size and angle differ on every swing */
  AKX=0;if(sp&&PSMD)akLand(sp);AKX=sp?dx+34*Math.sin(P.ln||0):0;   /* what a heavy blow does to the floor; how far the body is drawn ahead */
- if(sp&&!isBow&&P.did&&!(sp.wa&&waTr(sp))){const fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA);
+ if(sp&&P.did&&!(sp.wa&&waTr(sp))){const fa=sp.q<1?1:Math.max(0,1-sp.r*AKFA);
   if(fa>0){g.globalAlpha=1;const th=.3+.1*Math.abs(sp.j),gt=GXT[w===4&&P.fst?'fists':w];
    if(gt&&gt(sp,{fa,th,px,py,hX,hY,ca,sa,ang})){}
    else if(sp.t==='bash')akPunch(sp.sh.x+10,-34,0,17,13+5*sp.q,AKSH,1-fa,{n:3});   /* the shield's rush */
    else if(sp.t==='slam')akCut(5,-39,45,sp.sa-Math.min(sp.sa-sp.sa0,2.4),sp.sa,1,.42,AKSH,1-fa,{s:AKS.h,o:3,sd:P.aid});
    else if(sp.tr)trTrail(sp,px,py,hX,hY,ca,sa,ang);
     else akLance(hX,hY,ang,akRe()-hX,6,sp.col,1-fa,{sd:P.aid})}}
- if(k0==='whirl'){/* two blades of wind chase each other round you, with dust skimming the ground */
-  g.globalAlpha=.9;crescent(0,-35,78,spin-3,spin,'#59b8ff',.3,.34);g.globalAlpha=.7;crescent(0,-35,70,spin-3+PI,spin+PI,'#bfe6ff',.3,.32);
-  g.globalAlpha=.55;g.strokeStyle='#e8f6ff';g.lineWidth=1.4;g.lineCap='round';for(let i=0;i<9;i++){const a=spin*.7+i*1.26,r=48+i*5.5;g.beginPath();g.ellipse(0,-35+(i-4)*4.5,r,r*.3,0,a,a+.9);g.stroke()}
-  g.globalAlpha=.16;g.fillStyle='#59b8ff';g.beginPath();g.ellipse(0,0,96,10,0,0,TAU);g.fill();g.globalAlpha=.4;g.strokeStyle='#59b8ff';g.lineWidth=3;g.beginPath();g.ellipse(0,0,84,9,0,spin,spin+4.4);g.stroke();g.globalAlpha=1;halo(0,-35,60,'#59b8ff',.35)}
- else if(k0==='slam'&&P.e>=.35){g.globalAlpha=clamp(1-(P.e-.35)/.3,0,1);crescent(px,py,88,-2.6,1.2,'#ffa040',1,.4)}
- else if(k0==='lunge'){g.globalAlpha=.9;thrustFx(-70,-36,1,0,196,'#ffe45e',P.aid);g.globalAlpha=.5;g.fillStyle=lg(-150,0,-40,0,'rgba(255,228,94,0)','rgba(255,228,94,.7)');g.fillRect(-150,-52,110,3);g.fillRect(-130,-30,90,3);g.fillRect(-160,-18,120,2.4)}
- else if(k0==='blades'&&P.e<.34){g.globalAlpha=clamp(1.2-P.e/.3,0,1);crescent(px,py,54,ang-2.2,ang,'#ff5d7a',1,.34)}
+ if(k0==='whirl'&&P.hk)thcTrail(px,py);
+ else if(k0==='whirl'){/* one sweep all round him, as far as it cuts */
+  const d=clamp((P.e-.3)/.16,0,1);wfTurn(104,-35,()=>wfSword(0,-35,104,Math.max(0,spin-5.2),spin,.3,AKW[0][1],d,{t:3.6,sd:P.aid+3}))}
+ else if(k0==='slam'&&P.e>=.27)wfTimber(px,py,90,-2.7,lerp(-2.7,1.2,ease(clamp((P.e-.25)/.095,0,1))),.93,AKW[2][1],clamp((P.e-.38)/.3,0,1),{th:.5,n:5,sd:(P.aid|0)+(P.hn|0)*7,k:10});
+ else if(k0==='lunge'){{const f=wfLine(-64,-36,0,190);wfRibbon(f,190,11,['#4a0a12','#a01424','#e0323c'],0,P.e*9);wfDrill(f,190,19,AKW[1][1],0,{tn:3.1,bw:.075,ph:P.e*13,s0:.04})}g.globalAlpha=.5;g.fillStyle=lg(-150,0,-40,0,'rgba(255,228,94,0)','rgba(255,228,94,.7)');g.fillRect(-150,-52,110,3);g.fillRect(-130,-30,90,3);g.fillRect(-160,-18,120,2.4)}
+ else if(k0==='blades'&&P.e<.36){const d=clamp((P.e-.2)/.16,0,1),f=wfRound(px,py,66,ang-2.3,ang,1);wfStem(f,1,8,d,P.aid|0,{tn:2.6});wfNeedle(f,AKW[5][1],3,d,.02)}
  else if(k0==='smash'){g.globalAlpha=.75;g.fillStyle=lg(0,-150,0,-20,'rgba(255,45,85,0)','rgba(255,45,85,.8)');g.beginPath();g.moveTo(-10,-150);g.lineTo(10,-150);g.lineTo(7,-24);g.lineTo(-7,-24);g.closePath();g.fill()}
  else if(k0==='plunge'&&!P.did&&P.e>=plHang()){const c=w===4&&P.fst?'#ffd9a0':WP[w].hc;const C=akCol(c),u=clamp((P.e-plHang())/.09,.2,1);g.globalAlpha=.92;for(const k of [0,1]){g.beginPath();for(const [x,l,r] of [[-3,1,3.2],[-13,.62,2],[8,.76,2.3],[-19,.4,1.4],[18,.5,1.5]]){const y=-72+Math.max(0,Math.abs(x)-9)*2.3;akLens(x,y-k*5,x*.62,y-(k?96:128)*l*u,k?r*.45:r)};if(!k){g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=1.7;g.stroke()}g.fillStyle=C[k?4:2];g.fill()}}
  g.globalAlpha=1;g.globalCompositeOperation='source-over';
@@ -15038,16 +15118,16 @@ function gxSky(){if(GXK.th!==th){GXK.th=th;const k=th.orb||th.glow||(th.sky&&th.
 /* its shadow lies on the floor under it, also while it leaps: smaller and paler the higher it is */
 function gxShade(o,fl,sc){const y=fl?G:o.on===false&&!o.dl?scFloor(o.x,o.y-2):o.y,h=fl?0:clamp((y-o.y)/160,0,1);g.fillStyle='rgba(0,0,0,'+(.22*(1-.6*h)).toFixed(3)+')';g.beginPath();g.ellipse(o.x,y+2,(fl?10:15)*sc*(1-.45*h),4*(1-.3*h),0,0,TAU);g.fill()}
 /* ---------- ak: each weapon's own blows. AKW[w] = [light, heavy], the colours of its cuts (ink, deep, body, lit, top) */
-const AKW={0:[['#0c2244','#1d5aa8','#3f96e8','#9bd4ff','#f0faff'],['#3c0814','#96142a','#e0343f','#ff947c','#fff0e8']],
- 1:[['#5c3206','#d08a12','#ffcb38','#ffeb9c','#ffffff'],['#5a1a04','#c84a12','#ff8428','#ffc878','#fffaf0']],
- 2:[['#4a2006','#c0601a','#ff9c34','#ffd086','#fff6e2'],['#3a0c04','#9a260a','#ec4e18','#ff9a48','#ffecc8']],
- 3:[['#0e3412','#2c8a2c','#62cf4a','#b4f590','#f4ffe8'],['#3c0814','#a01e20','#ee4a36','#ffa87c','#fff2e2']],
- 4:[['#26103e','#6a34b4','#a868f0','#dcb8ff','#fbf4ff'],['#3c0620','#a0164c','#ee3a72','#ff9cbc','#fff0f5']],
+const AKW={0:[['#1b2536','#53678a','#aebfda','#dfe9f8','#ffffff'],['#141a2c','#3a4c78','#8ea6d6','#d3e1fb','#ffffff']],
+ 1:[['#5a3408','#c8860f','#ffcb38','#ffe99a','#fffdf0'],['#4e2206','#b8640c','#f7a326','#ffd97c','#fffaf0']],
+ 2:[['#331407','#8a3f14','#e87a2a','#ffb060','#ffe2ae'],['#2a0c05','#7a240c','#d8501c','#ff9444','#ffdc9c']],
+ 3:[['#0e3412','#2c8a2c','#62cf4a','#b4f590','#f4ffe8'],['#0a2a1c','#157048','#2fb574','#93efb4','#f0fff2']],
+ 4:[['#1a0b30','#4a2288','#9d63ec','#d3adff','#f7efff'],['#1e0830','#5c1c90','#c052f0','#eeb0ff','#fff0ff']],
  5:[['#3c0616','#a81838','#f04266','#ff9fb2','#fff2f5'],['#3c0410','#94082a','#e41c44','#ff7f94','#ffeef1']],
- 6:[['#063238','#127a80','#2fbfb4','#8ff0de','#f0fffb'],['#04223a','#0e5a90','#2a9ad8','#86dcf4','#effcff']],
+ 6:[['#042e34','#0f7078','#2bb0a8','#8ce8d8','#dffaf0'],['#032238','#0c5484','#2590cc','#84d4ee','#dcf6fb']],
  7:[['#0a1c48','#2450c0','#4a94ff','#a4d6ff','#f4faff'],['#0a1c48','#2450c0','#4a94ff','#b4e0ff','#f4faff']],
- fists:[['#33283c','#94838c','#dccbd0','#f6ecec','#ffffff'],['#4a2008','#b8641c','#f2a044','#ffd494','#fff6e4']]},
- AKY=['#1e2450','#c8860c','#ffd22e','#fff08a','#fffce0'],AKSH=['#26324a','#6f86ac','#b4c8e6','#e4eefb','#ffffff'],AKSS=['#7a4c0c','#eeb63a','#ffe48a','#fff6cc','#ffffff'],
+ fists:[['#3c1d16','#a05a3c','#e2a074','#ffcfa4','#fff0de'],['#461608','#b04418','#f08434','#ffc078','#fff0d4']]},
+ AKY=['#1e2450','#c8860c','#ffd22e','#fff08a','#fffce0'],AKSH=['#26324a','#6f86ac','#b4c8e6','#e4eefb','#ffffff'],
  AKFA=1.15;   /* how fast a trail lets go: it is gone when 1/AKFA of the recovery is over */
 /* the colours of c; the damage colours of the weapon in hand stand for that weapon's own */
 const akCol=c=>{const W=WP[P.w];return W&&c===W.hc?AKW[P.w][1]:W&&c===W.lc?AKW[P.w][0]:akPal(c)};
@@ -15056,13 +15136,7 @@ const akWk=()=>{const w=mvW();return w===4&&P.fst?'fists':w},akC=()=>AKW[akWk()]
    stands (its step and its lean), which the streaks must not add to their length */
 let AKX=0;
 const akRe=k=>{const w=mvW(),f=w===4&&(P.fst||P.dg<=0);return Math.max(34,(f?44:WP[w][P.act].r*(1+.15*bm('reach')))*(k||1))+8-AKX};
-/* a cut of the swing going on: k.px,k.py its middle, k.ang the weapon */
-function akArc(sp,k,R,th,C,o,max){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),max||2.7);akCut(k.px,k.py,R,as,cur,R>70?.92:1,th,C,1-k.fa,o);return[as,cur,D]}
-/* a turn of the whole body: the cut lies round the hero, its far half behind the body. n cuts, evenly round */
-function akTurn(R,sa,th,Cs,d,o,y){const n=Cs.length,ys=.3;for(const h of [0,1]){g.save();g.beginPath();if(h)g.rect(-R*1.6,(y||-35),R*3.2,R);else{g.rect(-R*1.6,(y||-35)-R,R*3.2,R);g.ellipse(0,-34,13,31,0,0,TAU)}g.clip(h?'nonzero':'evenodd');
-  for(let i=n-1;i>=0;i--)akCut(0,y||-35,R*(1-.1*i),sa-2.75+i*TAU/n,sa+i*TAU/n,ys,th*(i?.72:1),Cs[i],d,Object.assign({sd:P.aid+i},o));g.restore()}}
-/* needles of water, light or air flying off a line: n of them, f(i,h) gives [x,y,angle,length] */
-function akDrops(C,n,w,f){akInk(C,1.5,C[3],()=>{for(let i=0;i<n;i++){const q=f(i,hsh(i,P.aid+21),hsh(i,P.aid+27));if(q&&q[3]>1.2)akSh(q[0],q[1],q[2],q[3],Math.min(w,q[3]*.16))}})}
+
 /* a petal: round at one end, pointed at the other */
 function akPetal(x,y,s,a,C,j){g.save();g.translate(x,y);g.rotate(a);g.scale(1,.55+.4*Math.abs(Math.sin(a*1.7)));g.beginPath();g.moveTo(0,-s*1.25);g.bezierCurveTo(s*.95,-s*.55,s*.8,s*.75,s*.12,s*.8);g.quadraticCurveTo(0,s*.5,-s*.12,s*.8);g.bezierCurveTo(-s*.8,s*.75,-s*.95,-s*.55,0,-s*1.25);g.closePath();g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=1.3;g.stroke();g.fillStyle=C[j?3:2];g.fill();g.restore()}
 /* a punch: bows of pressed air in front of the fist and streaks behind it. s: size, L: how far in front the first bow stands */
@@ -15072,90 +15146,273 @@ function akPunch(x,y,a,s,L,C,d,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,
   g.beginPath();akBl(cx,0,r,-w,0,1,t,.93,0);akBl(cx,0,r,w,0,1,t,.93,0);g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke();
   for(const q of [[0,1,1],[.05,.72,2],[.1,.42,3],[.15,.18,4]]){const m=(sg)=>{const N=12,p=(j,v)=>{const u=j/N*2-1,f=Math.pow(Math.cos(u*PI/2),.8),R=r-t*q[0]-v*t*(q[1]-q[0]*0)*f;return[cx+Math.cos(u*w)*R,Math.sin(u*w)*R]};let z=p(0,0);g.moveTo(z[0],z[1]);for(let j=1;j<=N;j++){z=p(j,0);g.lineTo(z[0],z[1])}for(let j=N-1;j>0;j--){z=p(j,1);g.lineTo(z[0],z[1])}g.closePath()};g.beginPath();m();if(!q[0]){g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke()}g.fillStyle=C[q[2]];g.fill()}}
  g.restore();g.globalAlpha=al}
-/* sword: one clean stroke; heavy: a broad red one; the turn: two strokes chase each other */
-GXT[0]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa;g.globalAlpha=1;
- if(sp.t==='arc'){akArc(sp,k,akRe()-k.px,hv?.46:.33,C,{s:hv?AKS.h:AKS.l,o:2,sd:P.aid});return true}
- if(sp.t==='spin'){akTurn(akRe(),sp.spin,hv?.4:.3,[C,C],d,{s:AKS.l,o:2});return true}
- if(sp.t==='thr'){akLance(k.hX,k.hY,k.ang,akRe()-k.hX,hv?8.5:6.2,C,d,{sd:P.aid});return true}
- return false};
-/* spear: one long lance; heavy: broader, with two pairs of bows of air standing along it */
-GXT[1]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa;g.globalAlpha=1;
- if(sp.t==='arc'){akArc(sp,k,akRe()-k.px,hv?.26:.15,hv?C:AKSS,{s:AKS.t,o:0,sd:P.aid,sp:.06});return true}
- if(sp.t==='thr'||sp.t==='phal'){akLance(k.hX,k.hY,k.ang,akRe()-k.hX,hv?9.6:7.2,C,d,{n:2,v:hv?2:1,gp:.36,sd:P.aid});return true}
- return false};
-/* axe: the broadest cut; a heavy one tears splinters off its own edge */
-function akTear(cx,cy0,R,A0,A1,ys,C,d){const D=A1>=A0?1:-1,L=Math.abs(A1-A0),al=g.globalAlpha,n=3;if(d>=1||L<.6)return;if(d>.75)g.globalAlpha=al*(1-d)/.25;const e=1-(1-d)*(1-d),T0=[];
- for(let i=0;i<n;i++){const h=hsh(i,P.aid+2),u=(i+.2+.6*h)/n,b=A1-D*L*(.04+.6*u),l=R*(.34+.26*hsh(i,P.aid+3))*(1-.4*u)*(1-.55*d),r=R*(.99+.14*e*h);T0.push([cx+Math.cos(b)*r,cy0+Math.sin(b)*r*ys,Math.atan2(Math.sin(b)*ys,Math.cos(b))-D*(1.3+.16*h),l,l*.085*(1-d*.5)])}
- akInk(C,1.9,C[1],()=>{for(const q of T0)akSh(...q)});g.beginPath();for(const q of T0)akSl(...q);g.fillStyle=C[2];g.fill();g.globalAlpha=al}
-GXT[2]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,R=akRe()-(sp.t==='spin'?0:k.px);g.globalAlpha=1;
- if(sp.t==='arc'){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.75);if(hv)akTear(k.px,k.py,R,as,cur,.92,C,d);akArc(sp,k,R,hv?.6:.48,C,{s:AKS.h,o:hv?0:2,sd:P.aid},2.75);return true}
- if(sp.t==='spin'){akTurn(R*.93,sp.spin,hv?.55:.44,[C,C],d,{s:AKS.l,o:2});return true}
- return false};
-/* daggers: two thin cuts side by side, one for each blade */
-const akPair=(cx,cy0,R,a0,a1,ys,C,d,hv,sd)=>{const D=sgn(a1-a0);akCut(cx,cy0,R*.8,a0+D*.24,a1-D*.12,ys,hv?.2:.17,C,d,{s:AKS.t,o:0,sd:sd+3});akCut(cx,cy0,R,a0,a1,ys,hv?.24:.19,C,d,{s:AKS.t,o:1,sd})};
-GXT[4]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,R=akRe()-k.px,D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.6);g.globalAlpha=1;
- if(sp.t==='arc'){akPair(k.px,k.py,R,as,cur,1,C,d,hv,P.aid);return true}
- if(sp.t==='cross'){akPair(k.px,k.py,R*.97,-as+.25,-cur+.25,1,C,d,hv,P.aid+5);akPair(k.px,k.py,R,as,cur,1,C,d,hv,P.aid);return true}
- if(sp.t==='spin'){akTurn(akRe(),sp.spin,.26,[C,C,C],d,{s:AKS.t,o:1});return true}
- if(sp.t==='thr'||sp.t==='stab2'){const L=akRe()-k.hX;for(const s of [1,-1])akLance(k.hX-k.sa*5*s,k.hY+k.ca*5*s,k.ang,L*(s<0?1:.88),3.7,C,d,{n:2,v:1,sd:P.aid+s});return true}
- return false};
-/* rapier: a needle, and petals torn loose along it */
-const akPetals=(n,d,C,f)=>{for(let i=0;i<n;i++){const w=hsh(i,P.aid),q=f(i,w,hsh(i,P.aid+2));akPetal(q[0],q[1]+d*d*9,(2+1.5*w)*(1-d*.35),T*5*(i%2?1:-1)+i*1.9,C,i%3===0)}};
-GXT[5]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,dr=sp.q<1?sp.q*.4:.4+d*.8,n=hv?9:5;g.globalAlpha=1;
- if(sp.t==='thr'){const L=akRe()-k.hX;akLance(k.hX,k.hY,k.ang,L,hv?5.6:3.9,C,d,{v:hv?3:1,n:hv?4:2,sd:P.aid});akPetals(n,d,C,(i,w,h)=>{const o=(i%2?1:-1)*(4+dr*(9+13*w)),t=L*(.3+.68*h);return[k.hX+k.ca*t-k.sa*o,k.hY+k.sa*t+k.ca*o]});return true}
- if(sp.t==='arc'){const R=akRe()-k.px,[as,cur,D]=akArc(sp,k,Math.min(R,hv?118:R),hv?.2:.15,C,{s:AKS.t,o:0,sd:P.aid,sp:.05});akPetals(n,d,C,(i,w,h)=>{const b=cur-D*(.1+1.1*h),r=Math.min(R,hv?118:R)*(1.02+.06*w+dr*(.08+.16*w));return[k.px+Math.cos(b)*r,k.py+Math.sin(b)*r*.92]});return true}
- return false};
-/* Storm's Rage: a broad blue stroke, a yellow one inside it, jagged bolts leaping off the edge */
-function akForks(cx,cy0,R,A1,D,ys,n,d,l){const q=Math.floor(T*22),L=[];if(d>=.95)return;n=Math.min(n,3);for(let i=0;i<n;i++){const b=A1-D*(.1+1.25*hsh(i,q));L.push([cx+Math.cos(b)*R*.97,cy0+Math.sin(b)*R*.97*ys,Math.atan2(Math.sin(b)*ys,Math.cos(b))-D*(.4+.6*hsh(i,q+2)),R*(l||.3)*(.8+1.1*hsh(i,q+1)*hsh(i,q+4))*(1-d*.6),1.7*(1-d*.5),i%3===1])}zbSpray(L,q)}
-GXT[7]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,s=sp.t==='spin',R=akRe()-(s?0:k.px);g.globalAlpha=1;
- if(sp.t==='arc'){const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1,as=cur-D*Math.min(Math.abs(cur-sp.a0),2.7);akCut(k.px,k.py,R*.68,as+D*.3,cur-D*.05,.92,.26,AKY,d,{s:AKS.t,o:0,sd:P.aid+3});akArc(sp,k,R,hv?.5:.38,C,{s:hv?AKS.h:AKS.l,o:0,sd:P.aid});akForks(k.px,k.py,R,cur,D,.92,hv?8:6,d);return true}
- if(s){akTurn(R,sp.spin,.42,[C,AKY],d,{s:AKS.l,o:0});akForks(0,-35,R,sp.spin,1,.3,6,d,.22);return true}
- if(sp.t==='thr'){const L=akRe()-k.hX;akPunch(k.hX+k.ca*L*.42,k.hY+k.sa*L*.42,k.ang,17,L*.66,C,d,{n:3});akForks(k.hX+k.ca*L*.7,k.hY+k.sa*L*.7,20,k.ang+.9,1,1,5,d,.9);return true}
- return false};
-/* a heavy blow is wound up: splinters of its colour run into the end of the weapon, more and faster, until a star stands on it; u 0..1 */
-function akGather(x,y,u,C){const L=[],n=5+Math.round(4*u),al=g.globalAlpha;for(let i=0;i<n;i++){const p=(hsh(i,P.aid)+T*(1.7+2.3*u))%1,a=i*TAU/n+hsh(i,P.aid+1)*.7,l=(13+17*u)*Math.sin(PI*Math.pow(p,.8)),r=lerp(38,4,p)*(.75+.25*u)+l;if(l>1.6)L.push([x+Math.cos(a)*r,y+Math.sin(a)*r,a+PI,l,l*.055+.4])}
- g.globalAlpha=al*clamp(u*5,0,1);akInk(C,1.5,C[2],()=>{for(const q of L)akSh(...q)});g.beginPath();for(const q of L)akSl(...q);g.fillStyle=C[3];g.fill();akGlint(x,y,(2+11*u*u)*(1+.14*Math.sin(T*34)),.4,C);g.globalAlpha=al}
 /* a guard without a shield: two blades of air that meet in front, a finer pair inside; on a perfect block they flare up pale */
 function akGuard(x,y,r,par){const C=par?AKSH:AKW[7][0],al=g.globalAlpha;g.globalAlpha=al*(par?1:.8);akInk(C,1.6,C[1],()=>{for(const s of [-1,1])akBl(x-5,y,r-5,s*1.12,-s*.1,1,2.4,.7,.03)});akInk(C,1.9,C[par?3:2],()=>{for(const s of [-1,1])akBl(x,y,r+(par?2:0),s*1.38,-s*.06,1,par?7:5,.72,.05)});
  g.beginPath();for(const s of [-1,1])akBl(x,y,r+(par?1.4:-.6),s*1.1,s*.02,1,par?3:2.2,.7,.03);g.fillStyle=C[par?4:3];g.fill();g.globalAlpha=al}
-/* bare fists */
-GXT.fists=(sp,k)=>{if(sp.t!=='thr')return false;const hv=P.act==='H';g.globalAlpha=1;akPunch(k.hX,k.hY,k.ang,hv?13:9.5,Math.max(15,akRe()-k.hX),akC(),1-k.fa,{n:hv?3:2});return true};
+/* ================= wf: every weapon strikes in its own way (the owner, 2026-12-23: "the atk effects of sword trident and stomr's rage look too similar. i belive this
+   is a problem for all weapons so please make sure each weapon has unuqie atk effects that represent the weapon"; "you can make the light and heavy trails
+   look rougher") =================
+   Not one shape in many colours: each weapon has its own shape, its own way of going away, its own wind-up (wfGather) and its own mark on what it strikes (GXH).
+     Sword     a hair of steel and the sheet the blade sweeps      Spear   a drill: flat bands wound round the shaft, a red ribbon
+     Axe       split timber that comes apart and falls             Bow     arrow heads of wind, feathers, the string's tremble
+     Daggers   thin dark cuts with a bright rim, shadows behind    Rapier  a needle in a thorny stem, petals, a rose
+     Trident   a wave whose crest curls over; three jets           Storm's Rage   the broad blue stroke and the yellow one, torn like lightning
+     Fists     a fist of light that flies out of his own
+   These are the hero's; foes, bosses and the Count keep the ak painters. Only pictures: no rnd(), nothing here changes a fight.
+   Everywhere: C five colours (ink, deep, body, lit, top), d how far the trail is gone 0..1, ys how flat a ring lies, sd a seed. */
+/* ================= wf: every weapon has its own kind of blow (the owner, 2026-12-23: "the atk effects of sword trident and stomr's rage look too similar", "make sure
+   each weapon has unuqie atk effects that represent the weapon", "make the light and heavy trails look rougher") =================
+   Sword: the blade itself, seen several times in one swing, and one thin line of steel. Spear: a drill of flat bands. Axe: a slab that breaks to pieces.
+   Bow: wind in arrow heads, feathers, the string's snap. Daggers: dark cuts with a bright rim, and their shadows. Rapier: a needle, a thorny stem, petals.
+   Trident: a wave with three tails and a curling crest. The thunder axe: a stroke whose edge is lightning. Fists: pressed air.
+   Nothing here calls rnd(): P.aid and hsh() give every blow its own look. */
+/* a number between -1 and 1 that wanders with x; k: its own row */
+const wfN=(x,k)=>{const i=Math.floor(x),f=x-i,s=f*f*(3-2*f);return lerp(hsh(i,k),hsh(i+1,k),s)*2-1};
+const wfPoly=(A,B)=>{g.moveTo(A[0][0],A[0][1]);for(let i=1;i<A.length;i++)g.lineTo(A[i][0],A[i][1]);if(B)for(let i=B.length-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath()};
+/* lay ink round what fn adds to the path, then fill it: every inner border vanishes under the fill */
+const wfInk=(ink,lw,fill,fn)=>{g.beginPath();fn();g.lineJoin='round';g.strokeStyle=ink;g.lineWidth=lw;g.stroke();g.fillStyle=fill;g.fill()};
+/* one hair of a torn brush along a round cut, from angle s to e: r(u) its way (u 0 tail, 1 head), t half its thickness, ra how ragged, hb how blunt its head, k its own number.
+   The raggedness belongs to the place, not to the hair: it stands still while the cut grows */
+function wfHair(cx,cy,r,s,e,ys,t,ra,hb,k,tl){const fr=typeof r==='function'?r:()=>r,R=fr(.7),L=Math.abs(e-s)*R;if(L<3||t<.15)return;const n=clamp(Math.ceil(L/6),4,28),A=[],B=[],T0=tl||.45;
+ for(let i=0;i<=n;i++){const u=i/n,a=lerp(s,e,u),c=Math.cos(a),q=Math.sin(a)*ys,w=Math.pow(Math.sin(Math.min(1,u/T0)*PI/2),1.15)*(u>.86?hb+(1-hb)*Math.sqrt(Math.max(0,1-Math.pow((u-.86)/.14,2))):1),x=a*R/7,m=fr(u),o=m+(t+ra*wfN(x,k))*w,j=m-(t+ra*wfN(x*1.13,k+7))*w;A.push([cx+c*o,cy+q*o]);B.push([cx+c*j,cy+q*j])}wfPoly(A,B)}
+/* ---------- sword */
+/* the blade alone, from the middle outwards along angle a: r0 where it begins to show, r1 its point, w half its width; al how solid */
+function wfBlade(cx,cy,a,r0,r1,ys,w,C,al){if(al<=.02)return;const c=Math.cos(a),s=Math.sin(a)*ys,l=Math.hypot(c,s)||1,nx=-s/l,ny=c/l,p=(r,o)=>[cx+c*r+nx*o,cy+s*r+ny*o],tp=r1-w*3.1,x0=cx+c*r0,y0=cy+s*r0,x1=cx+c*r1,y1=cy+s*r1,G0=(k,b)=>lg(x0,y0,x1,y1,hexA(k,0),hexA(k,al*(b||.75)),hexA(k,al));
+ const O=[p(r0,-w*.8),p(tp,-w),p(r1,0),p(tp,w),p(r0,w*.8)];g.beginPath();O.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.lineJoin='round';g.strokeStyle=G0(C[0]);g.lineWidth=2.3;g.stroke();g.fillStyle=G0(C[2]);g.closePath();g.fill();
+ g.beginPath();[p(r0,0),p(tp,-w*.12),p(r1,0),p(tp,-w),p(r0,-w*.8)].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=G0(C[4]);g.fill();
+ g.beginPath();[p(r0,w*.8),p(tp,w),p(r1,0),p(tp+w,w*.34),p(r0,w*.3)].forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath();g.fillStyle=G0(C[1],.6);g.fill()}
+/* the sheet of steel the blade sweeps: splinters of light side by side, none as broad as the next, each beginning somewhere else; and the line its point leaves.
+   d: how far it is gone; the oldest splinters go first */
+function wfSword(cx,cy,R,a0,a1,ys,C,d,o){o=o||{};const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.08||d>=1)return;const sd=o.sd||0,al=g.globalAlpha,e=1-(1-d)*(1-d),P0=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r*ys],SP=[];
+ for(let i=0,a=0;a<L&&i<40;i++){const h=hsh(i,sd+3),w=.035+.17*h*h*h+(i%4===2?.05:0);SP.push([a,Math.min(L,a+w),i]);a+=w+(hsh(i,sd+4)>.62?.05+.09*hsh(i,sd+5):0)}
+ const G0=(c,k)=>{const q=g.createRadialGradient(cx,cy,R*.2,cx,cy,R);q.addColorStop(0,hexA(c,0));q.addColorStop(.42,hexA(c,k*.35));q.addColorStop(1,hexA(c,k));return q},m0=u=>clamp((1-d*1.2)*1.5-(1-u)*.62,0,1),F=[G0(C[1],.62),G0(C[2],.7),G0(C[3],.82),G0(C[4],.95)];
+ g.save();if(ys<.6){g.translate(cx,cy);g.scale(1,ys);g.translate(-cx,-cy)}const y1=ys<.6?1:ys,p0=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r*y1];
+ for(const [s,q,i] of SP){const u=(s+q)/2/L,k=m0(u);if(k<=.03)continue;const h=hsh(i,sd+6),h2=hsh(i,sd+7),r0=R*(.3+.42*h*h2+.16*(1-u)),A=a0+D*s,B=a0+D*q,m=(A+B)/2;g.globalAlpha=al*k*(.3+.7*u*u)*(o.a||1);g.beginPath();g.moveTo(...p0(m,r0));g.lineTo(...p0(A,R*.985));g.lineTo(...p0(m,R*1.0));g.lineTo(...p0(B,R*.985));g.closePath();g.fillStyle=F[h2<.24?0:h2<.55?1:h2<.82?2:3];g.fill()}
+ g.restore();
+ /* the line its point leaves: a hair of steel, two finer ones beside it, dry towards the tail */
+ const u0=lerp(0,.86,Math.pow(d,.75)),s=lerp(a0,a1,u0),E=a1+D*.05*e,t=(o.t||2.5)*(1-d*.75);g.globalAlpha=al*clamp((1-d)*3.2,0,1);
+ wfInk(C[0],1.6,C[2],()=>{wfHair(cx,cy,R*.93,lerp(s,E,.34),lerp(s,E,.95),ys,t*.36,.3,0,sd+12,.55);wfHair(cx,cy,R*(1.055+.03*e),lerp(s,E,.45),lerp(s,E,1),ys,t*.32,.2,0,sd+13,.55)});wfInk(C[0],2.4,C[3],()=>wfHair(cx,cy,R,s,E,ys,t,.35,0,sd+11,.6));
+ g.beginPath();wfHair(cx,cy,R*1.004,lerp(s,E,.3),lerp(s,E,.99),ys,t*.42,0,0,sd+11,.6);g.fillStyle=C[4];g.fill();
+ /* where the cut ends it flashes: one long thin glint along its way */
+ if(o.gl&&d<.55){const p=P0(a1,R*.93),q=a1+D*PI/2,z=R*(.62+.25*e)*(1-d/.55),c=Math.cos(q),n=Math.sin(q);wfInk(C[0],2.2,C[4],()=>{akLens(p[0]-c*z,p[1]-n*z,p[0]+c*z,p[1]+n*z,1.7*(1-d));akLens(p[0]-n*z*.36,p[1]+c*z*.36,p[0]+n*z*.36,p[1]-c*z*.36,1.4*(1-d))})}
+ g.globalAlpha=al}
+/* a thrust: the blade stands three times on its way, the last at the end of its reach */
+function wfLunge(x,y,a,L,w,C,d,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,n=o.n||3,e=1-(1-d)*(1-d);for(let i=0;i<n;i++){const u=(i+1)/n,m=clamp((1-d*1.2)*1.4-(1-u)*.7,0,1);wfBlade(x,y,a+(i<n-1?(hsh(i,P.aid)-.5)*.07:0),L*(.12+.34*u*(1-.3*u)),L*(.55+.45*u)+L*.05*e,1,w*(.6+.4*u),C,al*m*(.34+.5*u*u))}
+ const c=Math.cos(a),s=Math.sin(a);g.globalAlpha=al*clamp((1-d)*3,0,1);wfInk(C[0],2.3,C[4],()=>{for(const q of o.big?[-1,1,-1.9,1.9]:[-1,1]){const y0=q*w*(1.55+.8*e),l=L*(.5+.3*hsh(q+3,P.aid))*(1-d*.7),m=L*(.98-.12*Math.abs(q))+L*.05*e;akLens(x+c*(m-l)-s*y0,y+s*(m-l)+c*y0,x+c*m-s*y0*.55,y+s*m+c*y0*.55,1.15*(1-d*.6))}});g.globalAlpha=al}
+/* ---------- axe: split timber. Broken boards one beside the other along the way of the blade, each split off at a slant and with its own grain; they come apart and fall */
+function wfTimber(cx,cy,R,a0,a1,ys,C,d,o){o=o||{};const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.12||d>=1)return;const sd=o.sd||0,W=Math.min(R*(o.th||.42),R*L*.3),n=o.n||6,al=g.globalAlpha,BD=[];g.lineJoin='round';
+ for(let i=0;i<n;i++){const v=(i+.5)/n,h=hsh(i,sd+1),h2=hsh(i,sd+2),us=clamp(.02+.5*v+.3*(h-.4),0,.7),ue=i===0?1:clamp(1-.1*v-.12*h2,.7,1),di=clamp((d-.16*(1-h))/.84,0,1),e=1-Math.pow(1-di,2);if(L*(ue-us)*R<8||di>=1)continue;
+  const t=W/n*(.6+.3*h2)*(1-.35*di),r0=R-W*v+e*(6+20*h)*(1-1.5*v),A=[],B=[],M=[],m=Math.max(4,Math.round(L*(ue-us)*R/9)),c0=a0+D*L*lerp(us,ue,.55),tw=(h-.5)*.55*e,oy=di*di*(16+26*h2);
+  const P0=(a,r)=>{const x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*ys,mx=cx+Math.cos(c0)*r0,my=cy+Math.sin(c0)*r0*ys,c=Math.cos(tw),s=Math.sin(tw);return[mx+(x-mx)*c-(y-my)*s,my+(x-mx)*s+(y-my)*c+oy]};
+  for(let j=0;j<=m;j++){const q=j/m,u=lerp(us,ue,q),a=a0+D*L*u,w=t*(.55+.45*Math.pow(u,.7))*(1+.1*wfN(a*R/8,sd+i)),k=a*R/10,sl=h2>.5?[.05,.3]:[.3,.05],f=(z,b)=>lerp(.12,1,Math.min(1,(1-z)/b)*Math.min(1,z/.16)),wa=w*f(q,sl[0]),wb=w*f(q,sl[1]);A.push(P0(a,r0+wa+.7*wfN(k,sd+i+20)));B.push(P0(a,r0-wb+.7*wfN(k,sd+i+40)));M.push(P0(a,r0+lerp(-wb,wa,.55+.15*wfN(k*.5,sd+i+60))))}
+  BD.push([A,B,M,h,i,di])}
+ for(let k=BD.length-1;k>=0;k--){const [A,B,M,h,i,di]=BD[k],sh=()=>wfPoly(A,B);g.globalAlpha=al*clamp((1-di)*3,0,1);
+  wfInk(C[0],2.7,i===0?C[2]:h<.36?C[1]:h<.7?mix(C[1],C[2],.55):C[2],sh);g.beginPath();wfPoly(A,M);g.fillStyle=i===0?C[4]:h<.36?mix(C[1],C[3],.4):C[3];g.fill();
+  /* the grain */
+  g.beginPath();const a=Math.floor(M.length*.18),b=Math.ceil(M.length*(.6+.3*h));for(let j=a;j<b;j++){const p=[lerp(M[j][0],B[j][0],.45),lerp(M[j][1],B[j][1],.45)];j===a?g.moveTo(...p):g.lineTo(...p)}g.strokeStyle=C[0];g.lineWidth=1;g.stroke()}
+ /* splinters and chips flung off along the way of the blade */
+ const N=o.k===undefined?6:o.k,ex=1-Math.pow(1-d,2);if(N){g.globalAlpha=al*clamp((1-d)*2.6,0,1);for(const z of [0,1])wfInk(C[0],1.9,z?C[3]:o.wd||'#8a5a30',()=>{for(let i=0;i<N;i++){if((i&1)!==z)continue;const h=hsh(i,sd+21),v=L*(1-.62*h),b=a0+D*(v+ex*(.12+.3*hsh(i,sd+22))),r=R*(1.03+.1*hsh(i,sd+23)+ex*(.12+.34*hsh(i,sd+24))),l=(z?7:13)*(.6+.8*hsh(i,sd+25))*(1-d*.5),t=(z?2.6:1.5)*(1-d*.4),q=b+D*(PI/2-.5*hsh(i,sd+26))+D*ex*(z?2.2:.8),x=cx+Math.cos(b)*r,y=cy+Math.sin(b)*r*ys+d*d*16,c=Math.cos(q),s=Math.sin(q);g.moveTo(x-c*l*.5,y-s*l*.5);g.lineTo(x-c*l*.1-s*t,y-s*l*.1+c*t);g.lineTo(x+c*l*.5,y+s*l*.5);g.lineTo(x+c*l*.05+s*t*.7,y+s*l*.05-c*t*.7);g.closePath()}})}
+ g.globalAlpha=al}
+/* ---------- spear: a drill. Flat bands wind round the line f(s) -> [x,y,nx,ny] (s 0..1), wide behind, to nothing at the point; ph: how far it has turned */
+function wfDrill(f,L,W,C,d,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),tn=o.tn||2.3,ph=(o.ph||0)+e*1.6,wd=s=>W*(1+.9*e)*(s<.16?.5+.5*Math.sin(s/.16*PI/2):Math.pow(Math.max(0,1-Math.pow((s-.16)/.84,1.7)),.72)),bw=(o.bw||.085)*(1-d*.82),s0=o.s0===undefined?.06:o.s0;g.lineJoin='round';g.globalAlpha=al*clamp((1-d)*3,0,1);
+ const at=(s,y)=>{const p=f(clamp(s,-.05,1.02));return[p[0]+p[2]*y,p[1]+p[3]*y]};
+ /* half a turn: the band comes over one edge, crosses, and goes under at the other */
+ const band=(k,fr)=>{const A=[],B=[],n=9;for(let i=0;i<=n;i++){const q=i/n,fi=(k+q)*PI,s=(fi+ph)/(tn*TAU);if(s<s0||s>.985)continue;const y=wd(s)*Math.cos(fi)*(fr?1:.96),t=bw*(.55+.45*(1-s))*Math.pow(Math.sin(PI*clamp(q*.94+.03,0,1)),.65)*(1+.16*wfN(i*1.7+k*9,3));A.push(at(s-t*.5,y));B.push(at(s+t*.5,y))}return A.length>1?[A,B]:null};
+ const K0=Math.floor(-ph/PI)-1,K1=Math.ceil((tn*TAU-ph)/PI)+1,BK=[],FR=[];for(let k=K0;k<=K1;k++){const b=band(k,k&1);if(b)(k&1?FR:BK).push(b)}
+ wfInk(C[0],2.2,C[1],()=>{for(const b of BK)wfPoly(b[0],b[1])});
+ /* the steel line in the middle of it */
+ const core=(t,a,b)=>{const A=[],B=[],n=12;for(let i=0;i<=n;i++){const u=i/n,s=lerp(a,b,u),w=t*Math.pow(Math.sin(Math.min(1,u/.7)*PI/2),1.2)*(u>.8?Math.sqrt(Math.max(0,1-Math.pow((u-.8)/.2,2))):1);A.push(at(s,-w));B.push(at(s,w))}wfPoly(A,B)},cs=lerp(s0,.8,Math.pow(d,.7));
+ wfInk(C[0],2.6,C[3],()=>core(W*.2*(1-d*.7),cs,1.02));g.beginPath();core(W*.085*(1-d*.7),lerp(cs,1,.25),1.01);g.fillStyle=C[4];g.fill();
+ wfInk(C[0],2.4,C[2],()=>{for(const b of FR)wfPoly(b[0],b[1])});
+ g.beginPath();for(const b of FR){const A=b[0],B=b[1],M=A.map((p,i)=>[lerp(p[0],B[i][0],.46),lerp(p[1],B[i][1],.46)]);wfPoly(M,B)}g.fillStyle=C[3];g.fill();g.globalAlpha=al}
+/* the red ribbon of the spear, blown back along the line f */
+function wfRibbon(f,L,W,C,d,ph){const A=[],B=[],n=16,al=g.globalAlpha;for(let i=0;i<=n;i++){const u=i/n,s=lerp(.86,.86-.62*(1-d*.3),u),p=f(clamp(s,0,1)),y=(W*(.5+1.1*u))*Math.sin(ph+u*7.4-d*3)*Math.min(1,u*3),t=(1.9*Math.sin(PI*Math.min(1,.22+u*.78))+.3)*(1-d*.6);A.push([p[0]+p[2]*(y-t),p[1]+p[3]*(y-t)]);B.push([p[0]+p[2]*(y+t),p[1]+p[3]*(y+t)])}g.globalAlpha=al*clamp((1-d)*3,0,1);wfInk(C[0],2,C[2],()=>wfPoly(A,B));g.globalAlpha=al}
+const wfLine=(x,y,a,L)=>{const c=Math.cos(a),s=Math.sin(a);return u=>[x+c*L*u,y+s*L*u,-s,c]},wfRound=(cx,cy,R,a0,a1,ys)=>u=>{const a=lerp(a0,a1,u);return[cx+Math.cos(a)*R,cy+Math.sin(a)*R*ys,Math.cos(a),Math.sin(a)]};
+/* ---------- trident: a wave. Three tails, one for each tine, run together into a body whose crest curls over at its head */
+function wfDrop(x,y,a,l,t){const c=Math.cos(a),s=Math.sin(a);g.moveTo(x-c*l,y-s*l);g.quadraticCurveTo(x-c*l*.2-s*t*.9,y-s*l*.2+c*t*.9,x+c*l*.16-s*t,y+s*l*.16+c*t);g.quadraticCurveTo(x+c*l*.42,y+s*l*.42,x+c*l*.16+s*t,y+s*l*.16-c*t);g.quadraticCurveTo(x-c*l*.2+s*t*.9,y-s*l*.2-c*t*.9,x-c*l,y-s*l);g.closePath()}
+function wfWave(cx,cy,R,a0,a1,ys,C,d,o){o=o||{};const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.12||d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),sd=o.sd||0,W=R*(o.th||.3)*Math.min(1,L/1.3)*(1-d*.72),cl=Math.min(1,L/1.1)*(o.cl===undefined?1:o.cl),A1=a1+D*.1*e,u0=lerp(0,.74,Math.pow(d,.85)),fall=d*d*20;
+ const P0=(u,r)=>{const a=lerp(a0,A1,u);return[cx+Math.cos(a)*r,cy+Math.sin(a)*r*ys+fall]},sw=u=>R*(1+.02*Math.sin(u*9+sd)),wd=u=>W*Math.pow(clamp((u-u0)/(.8-u0*.8),0,1),.8);g.save();g.lineJoin='round';g.globalAlpha=al*clamp((1-d)*3,0,1);
+ /* a strand of water between the shares v0 and v1 of the body's width (0 outside, 1 inside), its own tail behind at us */
+ const str=(v0,v1,us,ue,k)=>{const n=16,A=[],B=[];for(let i=0;i<=n;i++){const q=i/n,u=lerp(us,ue,q),w=wd(u),z=Math.pow(Math.min(1,q/.5),.8),m=lerp(v0,v1,.5),h=(v1-v0)/2*z,rp=.035*R*Math.sin(u*15+k*2.1+sd)*(1-z*.75);A.push(P0(u,sw(u)-Math.max(w,W*.32*(1-d))*(m-h)-rp));B.push(P0(u,sw(u)-Math.max(w,W*.32*(1-d))*(m+h)-rp))}return[A,B]};
+ /* the crest: it leaves the body at its head, reaches forward and bends inwards */
+ const h0=.88,cr=[[h0,0],[.97,-.05],[1.06,.02],[1.135,.2],[1.17,.48],[1.15,.8],[1.085,1.03],[.985,1.1]],ci=[[.985,1.1],[1.045,.96],[1.075,.76],[1.06,.56],[1.0,.45],[.94,.55],[.905,.8],[.89,1.04]],Q=(p)=>P0(1+(p[0]-1)*cl*(2.05/Math.max(1,L))*1.05,sw(1)-W*1.06*p[1]);
+ const body=()=>{for(const [v0,v1,us,k] of [[-.02,.42,0,0],[.3,.78,.1,1],[.62,1.04,.2,2]]){const s=str(v0,v1,lerp(u0,1,us),.93,k);wfPoly(s[0],s[1])}const A=cr.map(Q),B=ci.map(Q);g.moveTo(A[0][0],A[0][1]);for(let i=1;i<A.length;i++){const m=[(A[i-1][0]+A[i][0])/2,(A[i-1][1]+A[i][1])/2];g.quadraticCurveTo(A[i-1][0],A[i-1][1],m[0],m[1])}g.lineTo(A[A.length-1][0],A[A.length-1][1]);for(let i=1;i<B.length;i++){const m=[(B[i-1][0]+B[i][0])/2,(B[i-1][1]+B[i][1])/2];g.quadraticCurveTo(B[i-1][0],B[i-1][1],m[0],m[1])}g.lineTo(B[B.length-1][0],B[B.length-1][1]);g.closePath()};
+ wfInk(C[0],2.8,C[2],body);
+ /* its deep underside, two flat lines of light that follow the stream, the foam's claws on the crest */
+ const ln=(v0,v1,us,ue,c)=>{const s=str(v0,v1,lerp(u0,1,us),ue,5);g.beginPath();wfPoly(s[0],s[1]);g.fillStyle=c;g.fill()};ln(.8,1.03,.3,.93,C[1]);ln(.3,.36,.12,.8,C[1]);ln(.06,.19,.2,.99,C[3]);ln(.42,.5,.42,.96,C[3]);ln(.6,.64,.55,.92,C[3]);
+ /* foam: flat drops torn off where the crest rolls over */
+ const F=[];for(let i=0;i<(o.f||4);i++){const h=hsh(i,sd+8),q=[1.12+.07*h+.05*e*(1+h),.02+.34*i*(.8+.4*h)],w=Q(q),v=Q([q[0]+.03,q[1]+.1]),an=Math.atan2(v[1]-w[1],v[0]-w[0]);F.push([w[0],w[1],an,(5+6*h)*(1-d*.4)*Math.min(1,W/14),(1.5+1.3*h)*(1-d*.4)*Math.min(1,W/14)])}
+ wfInk(C[0],1.9,C[3],()=>{for(const q of F)wfDrop(...q)});
+ /* drops thrown off its back */
+ const N=o.k===undefined?6:o.k;wfInk(C[0],1.8,C[3],()=>{for(let i=0;i<N;i++){const h=hsh(i,sd+31),u=.35+.62*h,a=lerp(a0,A1,u),r=R*(1.05+.08*hsh(i,sd+32)+e*(.1+.3*hsh(i,sd+33))),x=cx+Math.cos(a)*r,y=cy+Math.sin(a)*r*ys+d*d*30*(.5+h),q=Math.atan2(Math.sin(a)*ys*.6+Math.cos(a)*D+d*1.6,Math.cos(a)*.6-Math.sin(a)*D);wfDrop(x,y,q,(6+6*hsh(i,sd+34))*(1-d*.55),1.5+.9*hsh(i,sd+35))}});g.restore();g.globalAlpha=al}
+/* a thrust with the trident: three jets that twist round each other and part again as three points of water */
+function wfJets(x,y,a,L,W,C,d,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),c=Math.cos(a),s=Math.sin(a),tn=o.tn||1.15,ph=(o.ph||0)+e*1.4,P0=(u,v)=>[x+c*L*u-s*v,y+s*L*u+c*v+d*d*12],u0=lerp(0,.62,Math.pow(d,.8));g.lineJoin='round';g.globalAlpha=al*clamp((1-d)*3,0,1);
+ const J=[0,1,2].map(i=>{const A=[],B=[],M=[],N=[],n=20;let z=0;for(let k=0;k<=n;k++){const u=lerp(u0,.86,k/n),f=ph+i*TAU/3+u*tn*TAU,w=W*(1+.6*e)*(u<.7?1-.35*u/.7:.65+.55*(u-.7)/.16),v=w*Math.cos(f)*(k/n>.8?lerp(1,0,(k/n-.8)/.2):1)+(k/n>.8?(i-1)*W*.95*(k/n-.8)/.2:0),t=W*.4*Math.pow(Math.sin(Math.min(1,(k/n)/.4)*PI/2),1.1)*(1-d*.75)*(1+.13*wfN(k*.9,i+2));if(k===n>>1)z=Math.sin(f);A.push(P0(u,v-t));B.push(P0(u,v+t));M.push(P0(u,v-t*.55));N.push(P0(u,v-t*.05))}
+  /* its point */
+  const tl=(i===1?.17:.12)*(1-d*.3),v=(i-1)*W*.95,t=W*.42*(1-d*.75);return{A,B,M,N,z,p:[P0(.85,v-t),P0(.85+tl*.55,v+(i-1)*W*.28-t*.8),P0(.86+tl,v+(i-1)*W*.42),P0(.85+tl*.5,v+(i-1)*W*.28+t*.8),P0(.85,v+t)]}}).sort((p,q)=>p.z-q.z);
+ J.forEach((j,k)=>{wfInk(C[0],2.4,k?C[2]:C[1],()=>{wfPoly(j.A,j.B);g.moveTo(...j.p[0]);g.quadraticCurveTo(...j.p[1],...j.p[2]);g.quadraticCurveTo(...j.p[3],...j.p[4]);g.closePath()});g.beginPath();wfPoly(j.M,j.N);g.fillStyle=k===2?C[4]:C[3];g.fill()});
+ const N=o.k||6;wfInk(C[0],1.8,C[3],()=>{for(let i=0;i<N;i++){const h=hsh(i,P.aid+31),q=i%2?1:-1,u=.35+.6*hsh(i,P.aid+32),v=q*W*(1.5+1.2*h+2.4*e*h),p=P0(u+.08*e,v);wfDrop(p[0],p[1]+d*d*18,a+q*(.3+.4*h)+d*.6,(6+5*h)*(1-d*.5),1.4+.8*h)}});g.globalAlpha=al}
+/* ---------- the thunder axe: the old broad stroke, but its edge is lightning: straight facets, teeth that lean forward, a tail in tongues */
+function wfStorm(cx,cy,R,a0,a1,ys,th,C,d,o){o=o||{};const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.1||d>=1)return;const al=g.globalAlpha,e=1-(1-d)*(1-d),sd=(o.sd||0)+(d>.3?Math.floor(d*9)*17:0),W=Math.min(R*th,R*L*.24)*clamp(L/1.5,.3,1)*(1-d*.72),A1=a1+D*.08*e,u0=lerp(0,.7,Math.pow(d,.8));
+ const P0=(a,r)=>[cx+Math.cos(a)*r,cy+Math.sin(a)*r*ys];g.save();g.lineJoin='miter';g.miterLimit=3;if(d>.3&&d<.38)g.globalAlpha=al*.45;else g.globalAlpha=al*clamp((1-d)*3,0,1);
+ /* one tongue: v0..v1 its share of the width, us where its tail is; w: 1 the whole, less: a thinner one inside */
+ const tong=(v0,v1,us,ue,k,w,am)=>{const A=[],B=[],st=12/R,s=lerp(a0,A1,lerp(u0,1,us)),E=lerp(a0,A1,ue),n=Math.max(3,Math.round(Math.abs(E-s)/st));for(let i=0;i<=n;i++){const q=i/n,j=Math.round((lerp(s,E,q)-a0)/st),u=lerp(lerp(u0,1,us),ue,q),z=Math.pow(Math.sin(PI*Math.pow(clamp(q,0,1),1.55)),.62),W1=W*Math.pow(clamp(u/.62,0,1),.7),m=(v0+v1)/2,h=(v1-v0)/2*z*w,tk=(hsh(j,sd+k)>.52?1:-.35)*(.5+.7*hsh(j,sd+k+1)),t2=(hsh(j,sd+k+4)>.5?1:-.4)*(.4+.8*hsh(j,sd+k+5)),a=lerp(s,E,q)+(i&&i<n?D*(tk>0?.05:0)*am:0);
+   A.push(P0(a,R*(1+.02*e)-W1*(m-h)+(i&&i<n?tk*W*.13*am*z:0)));B.push(P0(lerp(s,E,q)-(i&&i<n?D*.03*am:0),R-W1*(m+h)-(i&&i<n?t2*W*.16*am*z:0)))}return[A,B]};
+ const T0=[[-.02,.5,0,1,1],[.3,.82,.14,.985,11],[.62,1.05,.3,.95,21]],all=(w,am)=>{for(const q of T0){const s=tong(q[0],q[1],q[2],q[3],q[4],w,am);wfPoly(s[0],s[1])}};
+ g.beginPath();all(1,1);g.strokeStyle=C[0];g.lineWidth=3;g.stroke();g.fillStyle=C[2];g.fill();
+ g.beginPath();for(const q of [[.02,.3,.16,.985,31],[.44,.6,.3,.95,41]]){const s=tong(q[0],q[1],q[2],q[3],q[4],1,.8);wfPoly(s[0],s[1])}g.fillStyle=C[3];g.fill();
+ g.beginPath();{const s=tong(.07,.17,.4,.97,51,1,.7);wfPoly(s[0],s[1])}g.fillStyle=C[4];g.fill();g.restore();g.globalAlpha=al}
+/* ---------- daggers: thin dark cuts with a bright rim, and behind each its shadow, a little late */
+function wfClaw(cx,cy,R,a0,a1,ys,th,C,d,o){o=o||{};const D=a1>=a0?1:-1,L=Math.abs(a1-a0);if(L<.1||d>=1)return;const al=g.globalAlpha,sd=o.sd||0,e=1-(1-d)*(1-d),W=Math.min(R*th,R*L*.2)*(1-d*.6),A1=a1+D*.07*e,u0=lerp(0,.78,Math.pow(d,.8));
+ const sick=(r,s,E,w,k,ra)=>{const A=[],B=[],n=16;for(let i=0;i<=n;i++){const q=i/n,a=lerp(s,E,q),z=Math.pow(Math.sin(PI*Math.pow(q,1.5)),.8),x=a*R/6,c=Math.cos(a),v=Math.sin(a)*ys;A.push([cx+c*(r+wfN(x,k)*ra*z),cy+v*(r+wfN(x,k)*ra*z)]);const j=r-w*z-Math.abs(wfN(x*1.2,k+3))*w*.4*z;B.push([cx+c*j,cy+v*j])}return[A,B]};
+ for(let i=2;i>0;i--){const s=sick(R*(1-.075*i),lerp(a0,A1,u0)-D*.1*i,A1-D*(.17*i+.12*i*e),W*.95,sd+i*5,1);g.beginPath();wfPoly(s[0],s[1]);g.globalAlpha=al*(i>1?.2:.38)*clamp((1-d*1.3)*2,0,1);g.fillStyle=C[0];g.fill()}
+ g.globalAlpha=al*clamp((1-d)*3,0,1);const s=sick(R,lerp(a0,A1,u0),A1,W,sd,.8);wfInk(C[2],2.6,mix(C[0],C[1],.34),()=>wfPoly(s[0],s[1]));
+ /* the rim: light on the outer edge only, thickest near the head */
+ const m=s[0].map((p,i)=>{const z=.34*Math.sin(PI*Math.pow(i/16,1.7));return[lerp(p[0],s[1][i][0],z),lerp(p[1],s[1][i][1],z)]});g.beginPath();wfPoly(s[0],m);g.fillStyle=C[3];g.fill();g.globalAlpha=al}
+function wfFang(x,y,a,L,w,C,d,sd){if(d>=1)return;const al=g.globalAlpha,c=Math.cos(a),s=Math.sin(a),e=1-(1-d)*(1-d),u0=lerp(0,.7,Math.pow(d,.8)),P0=(u,v)=>[x+c*L*u-s*v,y+s*L*u+c*v];for(let i=2;i>=0;i--){const A=[],B=[],M=[],n=12;for(let k=0;k<=n;k++){const q=k/n,u=lerp(u0,1.02+.05*e,q)-.13*i,z=Math.pow(Math.sin(PI*Math.pow(q,1.7)),.8),o=i*w*.9*(sd%2?1:-1);A.push(P0(u,o-w*z*(1-d*.6)+wfN(k*1.3,sd+i)*.5*z));B.push(P0(u,o+w*z*(1-d*.6)));M.push(P0(u,o-w*z*.3*(1-d*.6)))}
+  if(i){g.beginPath();wfPoly(A,B);g.globalAlpha=al*(i>1?.2:.38)*clamp((1-d*1.3)*2,0,1);g.fillStyle=C[0];g.fill()}else{g.globalAlpha=al*clamp((1-d)*3,0,1);wfInk(C[2],2.6,mix(C[0],C[1],.34),()=>wfPoly(A,B));g.beginPath();wfPoly(A,M);g.fillStyle=C[3];g.fill()}}g.globalAlpha=al}
+/* ---------- rapier: a needle; round it winds a thorny stem, which breaks and drops its petals */
+const WFG=['#0f2212','#2c5a34','#4f8a4a','#8cc276'];
+function wfStem(f,L,W,d,sd,o){o=o||{};if(d>=1)return;const al=g.globalAlpha,n=22,s0=lerp(.1,.55,d),s1=o.s1||.86,A=[],B=[],T0=[],LV=[],tn=o.tn||2.4;for(let i=0;i<=n;i++){const u=lerp(s0,s1,i/n),p=f(u),w=W*(1-.55*u)*(1+1.1*d),y=w*Math.sin(u*tn*TAU+sd)*Math.min(1,(1-u)*5),t=.85*(1-d*.4);A.push([p[0]+p[2]*(y-t),p[1]+p[3]*(y-t)]);B.push([p[0]+p[2]*(y+t),p[1]+p[3]*(y+t)]);if(i%3===1){const q=i%2?1:-1;T0.push([p,y,q])}if(i%7===4)LV.push([p,y,i%2?1:-1,i])}
+ g.globalAlpha=al*clamp((1-d)*2.6,0,1);wfInk(WFG[0],2,WFG[2],()=>{wfPoly(A,B);for(const [p,y,q] of T0){const tx=p[3],ty=-p[2],h=3.1;g.moveTo(p[0]+p[2]*y+tx*1.6,p[1]+p[3]*y+ty*1.6);g.lineTo(p[0]+p[2]*(y+q*h)-tx*1.2,p[1]+p[3]*(y+q*h)-ty*1.2);g.lineTo(p[0]+p[2]*y-tx*1.6,p[1]+p[3]*y-ty*1.6);g.closePath()}});
+ wfInk(WFG[0],1.7,WFG[3],()=>{for(const [p,y,q,i] of LV){const b=Math.atan2(p[3],p[2])+(q>0?-.8:PI+.8),x=p[0]+p[2]*y,z=p[1]+p[3]*y+d*d*10,l=6.4*(1-d*.3),c=Math.cos(b),s=Math.sin(b);g.moveTo(x,z);g.quadraticCurveTo(x+c*l*.5-s*l*.4,z+s*l*.5+c*l*.4,x+c*l,z+s*l);g.quadraticCurveTo(x+c*l*.5+s*l*.4,z+s*l*.5-c*l*.4,x,z);g.closePath()}});g.globalAlpha=al}
+function wfNeedle(f,C,w,d,s0){const A=[],B=[],n=12,a=lerp(s0||0,.72,Math.pow(d,.7)),al=g.globalAlpha,mk=(k,a0)=>{A.length=B.length=0;for(let i=0;i<=n;i++){const q=i/n,p=f(lerp(a0,1.02,q)),t=w*k*Math.pow(Math.sin(Math.min(1,q/.5)*PI/2),1.1)*(q>.5?1-Math.pow((q-.5)/.5,1.6):1)*(1-d*.6);A.push([p[0]-p[2]*t,p[1]-p[3]*t]);B.push([p[0]+p[2]*t,p[1]+p[3]*t])}wfPoly(A,B)};g.globalAlpha=al*clamp((1-d)*3,0,1);wfInk(C[0],2.4,C[2],()=>mk(1,a));g.beginPath();mk(.42,lerp(a,1,.2));g.fillStyle=C[4];g.fill();g.globalAlpha=al}
+/* a rose half open, seen a little from above: broad outer leaves with a turned-over lip, and the heart rolled up in itself; u 0..1 how far it is open */
+function wfRose(x,y,r,u,C,sd){if(r<1.2)return;g.save();g.translate(x,y);g.rotate(sd);g.scale(1,.86);g.lineJoin='round';const lw=Math.max(1,Math.min(2.2,r*.11)),lf=(a,q,w,c,l)=>{const ca=Math.cos(a),sa=Math.sin(a),p=(m,n)=>[ca*m*r-sa*n*r,sa*m*r+ca*n*r];g.beginPath();g.moveTo(...p(-.12*q,-w*.5));g.bezierCurveTo(...p(q*.25,-w*1.15),...p(q*.92,-w*1.02),...p(q,-w*.16));g.quadraticCurveTo(...p(q*1.1,0),...p(q*.95,w*.2));g.bezierCurveTo(...p(q*.85,w*1.05),...p(q*.2,w*1.1),...p(-.12*q,w*.5));g.closePath();g.strokeStyle=C[0];g.lineWidth=lw;g.stroke();g.fillStyle=c;g.fill();
+  /* the lip */
+  if(r>4){g.beginPath();g.moveTo(...p(q*.5,-w*.94));g.bezierCurveTo(...p(q*.92,-w*1.0),...p(q*1.0,-w*.3),...p(q,-w*.1));g.quadraticCurveTo(...p(q*.86,-w*.36),...p(q*.5,-w*.94));g.closePath();g.fillStyle=l;g.fill()}};
+ const o=.55+.45*u;for(let i=0;i<5;i++)lf(i*TAU/5+.3*hsh(i,7),(.96+.14*hsh(i,3))*o,.5,i%2?C[1]:mix(C[1],C[2],.45),C[2]);for(let i=0;i<3;i++)lf(i*TAU/3+.9,.66*o,.4,i%2?C[2]:mix(C[1],C[2],.7),C[3]);
+ /* the heart: rolled leaves, each a hook round the next */
+ const hk=(q,a0,a1,w)=>akBl(0,0,r*q,a0,a1,1,r*w,.6,.2);g.beginPath();for(let i=0;i<7;i++){const a=i*TAU/7,m=r*(.35+.04*(i&1));g[i?'lineTo':'moveTo'](Math.cos(a)*m,Math.sin(a)*m)}g.closePath();g.strokeStyle=C[0];g.lineWidth=lw;g.stroke();g.fillStyle=C[2];g.fill();if(r>4){g.beginPath();hk(.36,.4,3.7,.15);hk(.2,3.3,6.5,.13);g.strokeStyle=C[0];g.lineWidth=lw*.8;g.stroke();g.fillStyle=C[3];g.fill()}g.restore()}
+/* ---------- bow: a great arrow of wind round the real one, and feathers that come off it */
+function wfFeather(x,y,a,l,C){const c=Math.cos(a),s=Math.sin(a),p=(u,v)=>[x+c*l*u-s*l*v,y+s*l*u+c*l*v];wfInk(C[0],1.7,C[2],()=>{const A=[[-.5,0],[-.3,.17],[.1,.2],[.36,.13],[.52,0],[.3,-.08],[.16,-.05],[.05,-.15],[-.05,-.07],[-.32,-.1]].map(q=>p(...q));A.forEach((q,i)=>i?g.lineTo(q[0],q[1]):g.moveTo(q[0],q[1]));g.closePath()});g.beginPath();g.moveTo(...p(-.72,.02));g.lineTo(...p(.46,.02));g.strokeStyle=C[4];g.lineWidth=1;g.stroke()}
+/* the arrow of wind: x,y its point, a its way, L how long it is by now, h half as wide as its head; f 0..1 how far it falls apart (head and feathers part from the shaft) */
+function wfArrow(x,y,a,L,h,C,f,sd){if(h<1.5)return;f=f||0;const c=Math.cos(a),s=Math.sin(a),p=(u,v)=>[x+c*u-s*v,y+s*u+c*v],z=1-.6*f,lw=Math.max(1.3,Math.min(2.3,h*.17));g.lineJoin='round';
+ /* the shaft: two hairs of wind, wavy, thin at both ends */
+ if(L>h*3)wfInk(C[0],lw*.85,C[2],()=>{for(const q of [-1,1]){const A=[],B=[],x0=-L*(1-.45*f)+h*(q>0?1.1:.3),x1=-h*1.5-L*.3*f,n=12;if(x1-x0<4)return;for(let i=0;i<=n;i++){const u=i/n,X=lerp(x0,x1,u),Y=q*h*(.17+.05*wfN(X/9,(sd||0)+q)),t=h*.1*z*Math.pow(Math.sin(PI*Math.pow(u,1.3)),.7);A.push(p(X,Y-t));B.push(p(X,Y+t))}wfPoly(A,B)}});
+ /* the feathers of its tail: slanted blades, the hindmost the longest */
+ const fl=Math.min(1,(L-h*2.4)/(h*3));if(fl>.15)for(const q of [-1,1])for(let i=0;i<3;i++){const X=-L+h*(.62*i)-f*h*(1.2+i*.5),l=h*(1.5-.22*i)*fl,o=q*h*(.2+f*(.9+.3*i)),A=p(X+l*.92,o),E=p(X-l*.35,o+q*l*.62),M=p(X+l*.45,o+q*l*.52),N=p(X+l*.05,o+q*l*.14);wfInk(C[0],lw*.8,i===1?C[1]:C[2],()=>{g.moveTo(...A);g.quadraticCurveTo(...M,...E);g.quadraticCurveTo(...N,...A);g.closePath()})}
+ /* the head: long, barbed, one side lit */
+ const H=(k,q0)=>{const w=h*z;for(const q of q0){g.moveTo(...p(h*.55*(1-f*.3),0));g.quadraticCurveTo(...p(-w*.75,q*w*.42*k),...p(-w*2.15,q*w*1.02*k));g.quadraticCurveTo(...p(-w*1.45,q*w*.5*k),...p(-w*1.3,q*w*.16*k));g.lineTo(...p(-w*1.05,0));g.closePath()}};
+ g.beginPath();H(1,[-1,1]);g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();H(1,[-1]);g.fillStyle=C[3];g.fill();if(h>8){g.beginPath();H(.4,[-1]);g.fillStyle=C[4];g.fill()}}
+/* petals torn loose along a line: f(i,..) says where */
+const akPetals=(n,d,C,f)=>{for(let i=0;i<n;i++){const w=hsh(i,P.aid),q=f(i,w,hsh(i,P.aid+2));akPetal(q[0],q[1]+d*d*9,(2+1.5*w)*(1-d*.35),T*5*(i%2?1:-1)+i*1.9,C,i%3===0)}};
+/* what each weapon draws for its moves. sp.t the kind of move, k where hand and pivot are (see drawP) */
+const wfSw=(sp,k,mx)=>{const D=sgn(sp.a1-sp.a0),cur=sp.q<1?k.ang:sp.a1;return[cur-D*Math.min(Math.abs(cur-sp.a0),mx||2.7),cur,D]};
+/* a turn of the whole body: fn paints the cut on a flat ring; its far half lies behind the hero */
+function wfTurn(R,y0,fn){for(const h of [0,1]){g.save();g.beginPath();if(h)g.rect(-R*1.7,y0,R*3.4,R*1.2);else{g.rect(-R*1.7,y0-R*1.2,R*3.4,R*1.2);g.ellipse(0,-34,13,31,0,0,TAU)}g.clip(h?'nonzero':'evenodd');fn();g.restore()}}
+GXT[0]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,sd=P.aid;g.globalAlpha=1;
+ if(sp.t==='arc'){const [as,cur]=wfSw(sp,k);wfSword(k.px,k.py,akRe()-k.px,as,cur,.94,C,d,{t:hv?3.4:2.4,sd,gl:sp.q>=1});return true}
+ if(sp.t==='spin'){const R=akRe();wfTurn(R,-35,()=>wfSword(0,-35,R,sp.spin-3.6,sp.spin,.3,C,d,{t:hv?3.2:2.4,sd}));return true}
+ if(sp.t==='thr'){wfLunge(k.hX,k.hY,k.ang,akRe()-k.hX,hv?7:5.2,C,d,{big:hv,n:hv?4:3});return true}
+ return false};
+GXT[1]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,RB=['#4a0a12','#a01424','#e0323c'];g.globalAlpha=1;
+ if(sp.t==='arc'){const [as,cur]=wfSw(sp,k),f=wfRound(k.px,k.py,akRe()-k.px,as,cur,.94);if(Math.abs(cur-as)<.12)return true;wfDrill(f,1,hv?10:7,C,d,{tn:hv?2.6:2.1,bw:.075,ph:sp.q*3});return true}
+ if(sp.t==='thr'||sp.t==='phal'){const L=akRe()-k.hX,f=wfLine(k.hX,k.hY,k.ang,L);wfRibbon(f,L,hv?9:7,RB,d,P.aid);wfDrill(f,L,hv?17:11.5,C,d,{tn:hv?2.5:2,bw:hv?.1:.088,ph:sp.q*2.4+(P.aid%7)});return true}
+ return false};
+GXT[2]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,s=sp.t==='spin',R=akRe()-(s?0:k.px),sd=P.aid;g.globalAlpha=1;
+ if(sp.t==='arc'){const [as,cur]=wfSw(sp,k,2.75);wfTimber(k.px,k.py,R,as,cur,.93,C,d,{th:hv?.5:.38,n:hv?5:4,sd,k:hv?10:6});return true}
+ if(s){wfTurn(R,-35,()=>wfTimber(0,-35,R*.95,sp.spin-3.4,sp.spin,.3,C,d,{th:hv?.46:.38,n:hv?5:4,sd,k:7}));return true}
+ return false};
+GXT[4]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,R=akRe()-k.px,sd=P.aid,th=hv?.2:.15;g.globalAlpha=1;
+ const pr=(a0,a1,q)=>{const D=sgn(a1-a0);wfClaw(k.px,k.py,R*.79,a0+D*.24,a1-D*.12,1,th*.95,C,d,{sd:sd+3+q});wfClaw(k.px,k.py,R,a0,a1,1,th,C,d,{sd:sd+q})};
+ if(sp.t==='arc'||sp.t==='cross'){const [as,cur]=wfSw(sp,k,2.6);if(sp.t==='cross')pr(-as+.25,-cur+.25,5);pr(as,cur,0);return true}
+ if(sp.t==='spin'){const Q=akRe();wfTurn(Q,-35,()=>{for(let i=0;i<3;i++)wfClaw(0,-35,Q*(1-.1*i),sp.spin-2+i*TAU/3,sp.spin+i*TAU/3,.3,.13,C,d,{sd:sd+i})});return true}
+ if(sp.t==='thr'||sp.t==='stab2'){const L=akRe()-k.hX;for(const s of [1,-1])wfFang(k.hX-k.sa*5.4*s,k.hY+k.ca*5.4*s,k.ang,L*(s<0?1:.88),3.4,C,d,sd+(s>0?1:2));return true}
+ return false};
+GXT[5]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=1-k.fa,dr=sp.q<1?sp.q*.4:.4+d*.8,n=hv?9:5,sd=P.aid;g.globalAlpha=1;
+ if(sp.t==='thr'){const L=akRe()-k.hX,f=wfLine(k.hX,k.hY,k.ang,L);wfStem(f,L,hv?9:6.4,d,sd,{tn:hv?3:2.2});wfNeedle(f,C,hv?3.4:2.5,d,.02);akPetals(n,d,C,(i,w,h)=>{const o=(i%2?1:-1)*(4+dr*(9+13*w)),t=L*(.3+.68*h);return[k.hX+k.ca*t-k.sa*o,k.hY+k.sa*t+k.ca*o]});return true}
+ if(sp.t==='arc'){const R=Math.min(akRe()-k.px,hv?118:999),[as,cur,D]=wfSw(sp,k),f=wfRound(k.px,k.py,R,as,cur,.94);if(Math.abs(cur-as)<.15)return true;wfStem(f,1,hv?10:7,d,sd,{tn:hv?3.4:2.4});wfNeedle(f,C,hv?3.6:2.7,d,.02);akPetals(n,d,C,(i,w,h)=>{const b=cur-D*(.1+1.1*h),r=R*(1.02+.06*w+dr*(.08+.16*w));return[k.px+Math.cos(b)*r,k.py+Math.sin(b)*r*.92]});return true}
+ return false};
+GXT[7]=(sp,k)=>{g.globalAlpha=1;return slBlow(sp,k,akC(),1-k.fa,akRe()-(sp.t==='spin'?0:k.px),P.aid,P.act==='H')};   /* block slz */
+/* a great fist, its knuckles towards +x; s half its height: the back of the hand, four bent fingers one over the other, the thumb laid across them */
+function wfFist(x,y,a,s,C,sq){const c=Math.cos(a),n=Math.sin(a),k=sq||1,p=(u,v)=>[x+c*s*u*k-n*s*v/k,y+n*s*u*k+c*s*v/k],lw=Math.max(1.2,Math.min(2.4,s*.14)),F=[[-.98,-.5,1.02],[-.52,-.04,1.14],[-.06,.42,1.1],[.4,.84,.92]];g.lineJoin='round';
+ /* back of the hand and wrist */
+ const bk=()=>{g.moveTo(...p(-1.15,-.5));g.quadraticCurveTo(...p(-.5,-.72),...p(-.1,-1.02));g.quadraticCurveTo(...p(.2,-1.1),...p(.5,-.96));g.lineTo(...p(.5,.8));g.quadraticCurveTo(...p(-.2,1),...p(-.62,.78));g.quadraticCurveTo(...p(-.9,.62),...p(-1.15,.6));g.quadraticCurveTo(...p(-1.02,.05),...p(-1.15,-.5));g.closePath()};
+ const fg=([y0,y1,x1],o)=>{const m=(y1-y0)*.5,q=.12+o;g.moveTo(...p(.02,y0+o));g.lineTo(...p(x1-.34,y0+o));g.quadraticCurveTo(...p(x1+.02-o,y0+o),...p(x1+.03-o,y0+m*.8));g.quadraticCurveTo(...p(x1+.05-o,y1-o),...p(x1-.36,y1-o));g.lineTo(...p(.02,y1-o));g.quadraticCurveTo(...p(-.1,y0+m),...p(.02,y0+o));g.closePath()};
+ wfInk(C[0],lw*1.7,C[2],bk);for(const f of F){g.beginPath();fg(f,0);g.strokeStyle=C[0];g.lineWidth=lw*1.7;g.stroke()}
+ wfInk(C[0],lw*.9,C[2],bk);g.beginPath();g.moveTo(...p(-1.02,-.44));g.quadraticCurveTo(...p(-.4,-.62),...p(-.05,-.92));g.quadraticCurveTo(...p(.1,-.6),...p(-.02,-.34));g.quadraticCurveTo(...p(-.5,-.3),...p(-1.02,-.1));g.closePath();g.fillStyle=C[3];g.fill();
+ for(const f of F){wfInk(C[0],lw*.9,C[2],()=>fg(f,0));const h=(f[1]-f[0]);g.beginPath();g.moveTo(...p(.1,f[0]+.07));g.lineTo(...p(f[2]-.36,f[0]+.07));g.quadraticCurveTo(...p(f[2]-.1,f[0]+.08),...p(f[2]-.08,f[0]+h*.46));g.quadraticCurveTo(...p(f[2]-.4,f[0]+h*.36),...p(.1,f[0]+h*.42));g.closePath();g.fillStyle=C[3];g.fill()}
+ /* the thumb */
+ wfInk(C[0],lw,C[2],()=>{g.moveTo(...p(-.6,.62));g.quadraticCurveTo(...p(-.25,.2),...p(.25,.08));g.quadraticCurveTo(...p(.72,-.02),...p(.86,.2));g.quadraticCurveTo(...p(.9,.46),...p(.5,.5));g.quadraticCurveTo(...p(.1,.56),...p(-.12,.86));g.closePath()});g.beginPath();g.moveTo(...p(-.36,.5));g.quadraticCurveTo(...p(-.05,.24),...p(.3,.17));g.quadraticCurveTo(...p(.62,.1),...p(.74,.22));g.quadraticCurveTo(...p(.3,.28),...p(-.36,.5));g.closePath();g.fillStyle=C[3];g.fill()}
+/* fists: a fist of light flies out of his own, flat streaks behind it */
+GXT.fists=(sp,k)=>{if(sp.t!=='thr')return false;const hv=P.act==='H',C=akC(),d=1-k.fa,sd=P.aid,al=g.globalAlpha;g.globalAlpha=1;wfPunch(k.hX,k.hY,k.ang,Math.max(15,akRe()-k.hX),hv,C,sp.q<1?.35*ease(sp.q):.35+.65*d,sd);g.globalAlpha=al;return true};
+function wfPunch(x,y,a,L,hv,C,d,sd){if(d>=1)return;const al=g.globalAlpha,c=Math.cos(a),s=Math.sin(a),p=(u,v)=>[x+c*u-s*v,y+s*u+c*v],e=1-Math.pow(1-d,2.6),S0=(hv?13.5:8)*(.72+.42*Math.min(1,d*3)),X=lerp(4,L-S0*.55,e),A=[];g.globalAlpha=al*clamp((1-d)*2.8,0,1);
+ for(let i=0;i<(hv?6:4);i++){const n=hv?6:4,v=(i/(n-1)-.5)*S0*2,h=hsh(i,sd),x0=X-S0*(.75+.35*h),l=Math.min((hv?44:27)*(.55+.7*h),x0+9)*(1-d*.55);if(l>3)A.push([...p(x0,v*.92),a+PI,l,S0*(.12+.07*h)*(1-d*.6)])}
+ wfInk(C[0],1.8,C[2],()=>{for(const q of A)akSh(...q)});g.beginPath();for(const q of A)akSl(...q);g.fillStyle=C[3];g.fill();const q=p(X,0);wfFist(q[0],q[1],a,S0,C,1.06-.1*d);g.globalAlpha=al}
+/* ---------- the wind-up of a heavy blow, u 0..1: every weapon gathers its strength in its own way. x,y the weapon's end, a the way it points, L how far that is from the hand */
+function wfGather(w,x,y,u,C,a,L){if(u<=.02)return;const al=g.globalAlpha,ca=Math.cos(a),sa=Math.sin(a),p=(q,v)=>[x+ca*q-sa*v,y+sa*q+ca*v],e=ease(u),t=T,sd=P.aid;g.save();g.globalAlpha=al*clamp(u*5,0,1);g.lineJoin='round';
+ if(w===0){/* light climbs the blade up to its point */
+  const A=p(-L*.74,0),B=p(lerp(-L*.74,0,e),0);g.beginPath();akLens(...A,...B,1+1.3*u);g.fillStyle=C[4];g.fill();
+  const H=[];for(let i=0;i<4;i++){const f=(t*1.7+i/4)%1,v=(i%2?1:-1)*lerp(19,4,f),q=-L*lerp(.7,.15,f),l=(12+8*u)*Math.sin(PI*f);if(l>2)H.push([...p(q,v),a,l,.9+.5*u])}wfInk(C[0],1.7,C[3],()=>{for(const q of H)akSh(...q)});akGlint(...B,(3+9*u*u)*(1+.12*Math.sin(t*34)),a,C)}
+ else if(w===1){/* the drill begins to turn */
+  const A=p(-44,0);wfDrill(wfLine(A[0],A[1],a,54),54,lerp(11,6.5,e),C,0,{tn:2.3,ph:t*(6+10*u),s0:0,bw:.075})}
+ else if(w===2){/* splinters and stones lift and tremble round the head */
+  for(const z of [0,1])wfInk(C[0],1.8,z?C[3]:'#6b5644',()=>{for(let i=0;i<7;i++){if((i&1)!==z)continue;const h=hsh(i,sd+3),b=i*TAU/7+h*.9+t*.7,r=lerp(38,15,e)*(.8+.45*h)+1.4*u*Math.sin(t*47+i*2.1),s=(2.2+2.6*h)*(.5+.5*u),X=x+Math.cos(b)*r,Y=y+Math.sin(b)*r;for(let j=0;j<5;j++){const c=t*(i%2?2.2:-1.8)+j*TAU/5,m=s*(.62+.7*hsh(i*5+j,7));g[j?'lineTo':'moveTo'](X+Math.cos(c)*m*1.35,Y+Math.sin(c)*m)}g.closePath()}});
+  akGlint(x,y,(2+8*u*u)*(1+.14*Math.sin(t*34)),.4,C)}
+ else if(w===3){/* feathers of wind come flying to the arrow, and its great head grows round the real one */
+  for(let i=0;i<5;i++){const f=(t*(1+.6*u)+i/5)%1,h=hsh(i,sd+Math.floor(t*(1+.6*u)+i/5)),q=p(lerp(50,4,f),(h-.5)*lerp(60,3,f*f));g.globalAlpha=al*Math.sin(PI*f)*clamp(u*4,0,1);wfFeather(q[0],q[1],a+PI+(h-.5)*1.5+f*1.2,7+4*u,C)}g.globalAlpha=al*clamp(u*4,0,1);const q=p(2+4*e+.8*u*Math.sin(t*52),0);wfArrow(q[0],q[1],a,0,2+8.5*e,C,0,sd)}
+ else if(w===4){/* shadows close round the points like shears */
+  for(let i=0;i<3;i++){const b=-t*(5+4*u)+i*TAU/3;wfClaw(x,y,lerp(21,9,e),b,b+1.5,1,.3,C,0,{sd:sd+i})}}
+ else if(w===5){/* petals fly to the point, a bud opens there */
+  for(let i=0;i<7;i++){const f=(t*(.8+.5*u)+i/7)%1,b=i*TAU/7+f*3.2+hsh(i,sd),r=lerp(34,4,f);akPetal(x+Math.cos(b)*r,y+Math.sin(b)*r*.8,2.7*Math.min(1,f*5)*(.6+.4*u),b+t*4,C,i%3===0)}wfRose(x,y,1+6.5*e,.2+.8*u,C,t*1.6)}
+ else if(w===6){/* a small whirl: three arms of water run into the tines */
+  const r=lerp(34,17,e),ar=(q,th,c0)=>{for(let i=0;i<3;i++){const b=t*(6+3*u)+i*TAU/3;akBl(x,y,r*q,b,b+1.75,.86,r*th,.45,-.75)}};g.save();wfInk(C[0],2.2,C[2],()=>ar(.62,.26));g.beginPath();ar(.6,.1);g.fillStyle=C[3];g.fill();g.restore()}
+ else if(w===7){/* bolts jump over to the head */
+  const q=Math.floor(t*20),M=[];for(let i=0;i<4;i++){const b=i*TAU/4+hsh(i,q)*1.3,r=lerp(40,26,e)*(.75+.5*hsh(i,q+3));M.push([x+Math.cos(b)*r,y+Math.sin(b)*r,b+PI+(hsh(i,q+5)-.5)*.5,r*.95,(1.1+1.5*u),i%2===1])}zbSpray(M,q);akGlint(x,y,(2+9*u*u)*(1+.2*Math.sin(t*41)),.4,C)}
+ else{/* the fist: a second one of light grows round it */
+  const H=[];for(let i=0;i<5;i++){const f=(t*1.9+i/5)%1,h=hsh(i,sd),q=p(-lerp(34,8,f),(h-.5)*lerp(34,12,f)),l=(9+9*u)*Math.sin(PI*f);if(l>2)H.push([...q,a,l,1+.6*u])}wfInk(C[0],1.6,C[2],()=>{for(const q of H)akSh(...q)});g.globalAlpha=al*clamp((u-.15)*2.5,0,1);const q=p(2+.9*u*Math.sin(t*50),.6*u*Math.sin(t*61));wfFist(q[0],q[1],a,3.5+6*e,C,1)}
+ g.restore()}
+/* ---------- the bow lets go: the string trembles, feathers fly up (the arrow itself: wfDive) */
+GXT[3]=(sp,k)=>{const hv=P.act==='H',C=akC(),d=sp.q<1?sp.q*.25:.25+.75*(1-k.fa),e=1-(1-d)*(1-d),c=k.ca,s=k.sa,al=g.globalAlpha,p=(q,v)=>[k.px+c*q-s*v,k.py+s*q+c*v];if(d>=1)return true;g.lineJoin='round';
+ for(const v of [1,-.6]){const b=v*7*(1-d)*Math.cos(d*34),A=p(3,-27),B=p(3,27),M=p(3+b*2,0);g.globalAlpha=al*(1-d)*(v>0?.95:.5);g.beginPath();g.moveTo(...A);g.quadraticCurveTo(...M,...B);g.strokeStyle=v>0?C[4]:C[3];g.lineWidth=1.1;g.stroke()}
+ g.globalAlpha=al*clamp((1-d)*2.4,0,1);for(let i=0;i<(hv?6:3);i++){const h=hsh(i,P.aid),v=i%2?1:-1,q=p(10+26*h+(12+34*h)*e,v*(6+(12+20*h)*e));wfFeather(q[0],q[1]+d*d*18,k.ang+v*(.5+h)+d*3.4*v,(hv?12:9)*(.8+.4*h),C)}g.globalAlpha=al;return true};
+/* the arrow in flight, its point at 0, along +x; l how far it has flown: the arrow of wind round it grows until it is L long */
+const wfDive=(l,L,h,C,sd)=>{if(l>4)wfArrow(3,0,0,Math.min(l+12,L)*(1+.03*Math.sin(T*31+sd)),h*(.45+.55*Math.min(1,l/70)),C,0,sd%7)};
 /* ---------- ak: where a blow strikes. The x axis is its way; b: the burst, u: its age 0..1, R: its size */
 const akTone=b=>{const p=AKW[b.w];if(!p)return akPal(b.c);const W=WP[b.w==='fists'?4:b.w];return b.c===W.hc?p[1]:b.c===W.lc?p[0]:akPal(b.c)};
 /* a long thin splinter lying across the middle, a point at both ends */
 function akLens(x0,y0,x1,y1,w){const dx=x1-x0,dy=y1-y0,d=Math.hypot(dx,dy)||1,nx=-dy/d*w,ny=dx/d*w,m=.56,mx=lerp(x0,x1,m),my=lerp(y0,y1,m);g.moveTo(x0,y0);g.quadraticCurveTo(lerp(x0,x1,.3)+nx*.9,lerp(y0,y1,.3)+ny*.9,mx+nx,my+ny);g.quadraticCurveTo(lerp(x0,x1,.8)+nx*.8,lerp(y0,y1,.8)+ny*.8,x1,y1);g.quadraticCurveTo(lerp(x0,x1,.8)-nx*.8,lerp(y0,y1,.8)-ny*.8,mx-nx,my-ny);g.quadraticCurveTo(lerp(x0,x1,.3)-nx*.9,lerp(y0,y1,.3)-ny*.9,x0,y0);g.closePath()}
 function akGash(x0,y0,x1,y1,w,C){if(w<.35)return;g.beginPath();akLens(x0,y0,x1,y1,w);g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=Math.max(1.4,Math.min(2.6,w*.5+1));g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();akLens(lerp(x0,x1,.08),lerp(y0,y1,.08),lerp(x0,x1,.95),lerp(y0,y1,.95),w*.62);g.fillStyle=C[3];g.fill();g.beginPath();akLens(lerp(x0,x1,.24),lerp(y0,y1,.24),lerp(x0,x1,.9),lerp(y0,y1,.9),w*.26);g.fillStyle=C[4];g.fill()}
 const akOut=u=>1-Math.pow(1-u,3);
-/* small angular chips thrown out along the blow; they turn as they fly */
-function akChips(R,u,n,C,sd,sp){akInk(C,1.4,C[2],()=>{for(let i=0;i<n;i++){const w=hsh(i,sd),an=(w-.5)*(sp||2.4)+(i%4===3?PI:0),r=R*(.3+(.9+.8*hsh(i,sd+2))*akOut(u)*1.35),s=R*.1*(.7+w)*(1-u*.6),x=Math.cos(an)*r,y=Math.sin(an)*r+R*.4*u*u,q=i*1.7+u*7;for(let j=0;j<5;j++){const b=q+j*TAU/5,m=s*(.7+.6*hsh(i*5+j,3));g[j?'lineTo':'moveTo'](x+Math.cos(b)*m,y+Math.sin(b)*m*.8)}g.closePath()}})}
 function akHit(b,u,R){const C=akPal(b.c);if(b.big)akGash(-R*(.9+.7*akOut(u)),0,R*(1.1+.9*akOut(u)),0,R*.13*Math.pow(1-u,.9),C);akStar(R*.85,u,C,{n:b.big?9:6,f:.35,sd:b.x|0});if(u<.4)akGlint(0,0,R*.5*(1-u*2),.5,C)}
-/* sword: one long gash along the blow, splinters round it */
-GXH[0]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akStar(R*.85,u,C,{n:b.big?7:5,f:.35,sd:b.x|0,w:.1});akGash(-R*(.6+.4*e),0,R*(1.4+1.3*e),0,R*(b.big?.19:.2)*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.6*(1-u*1.8),.5,C)};
-/* spear: a sheaf of long splinters driven out behind the foe */
-GXH[1]=(b,u,R)=>{const C=akTone(b);akStar(R*(b.big?.68:.85),u,C,{n:5,sp:1.7,f:.9,sd:b.x|0,w:.11});if(u<.5)akGlint(0,0,R*(b.big?.55:.75)*(1-u*1.7),.2,C)};
-/* axe: broad wedges, chips of stone between them */
-GXH[2]=(b,u,R)=>{const C=akTone(b);akStar(R*.95,u,C,{n:b.big?6:5,sp:2.5,f:.55,sd:b.x|0,w:.19});akChips(R,u,b.big?8:5,['#2a2018','#6a5a48','#a08c70','#c8b490','#eadfc6'],(b.x|0)+3);if(u<.35)akGlint(0,0,R*.6*(1-u*2),.3,C)};
-/* arrow: goes straight through, a few splinters round it */
-GXH[3]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akStar(R*.7,u,C,{n:b.big?6:5,sp:3.4,f:.6,sd:b.x|0,w:.09});akGash(-R*(.7+.4*e),0,R*(1.7+1.4*e),0,R*.12*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.5*(1-u*2),.5,C)};
-/* daggers: two fine cuts that cross */
-GXH[4]=(b,u,R)=>{const C=akTone(b);akStar(R*.6,u,C,{n:b.big?8:5,f:.2,sd:b.x|0,w:.12});for(const s of [-1,1]){const q=akOut(clamp(u*1.6-(s>0?.18:0),0,1)),l=R*(.55+1.05*q),c=Math.cos(s*.66),n=Math.sin(s*.66);akGash(-c*l,-n*l,c*l,n*l,R*.14*Math.pow(1-u,.7),C)}};
-/* rapier: one needle right through, a small cross on it, petals */
-GXH[5]=(b,u,R)=>{const C=akTone(b),e=akOut(u);akGash(0,-R*(.55+.4*e),0,R*(.55+.4*e),R*.075*(1-u),C);akGash(-R*(1.1+.7*e),0,R*(2+1.3*e),0,R*.1*Math.pow(1-u,.8),C);if(u<.4)akGlint(0,0,R*.55*(1-u*1.8),.8,C);
- for(let i=0;i<(b.big?9:5);i++){const w=hsh(i,(b.x|0)+5),an=(i%2?1:-1)*(.3+1.3*w)+(i%3?0:PI),r=R*(.3+(1+.8*w)*e*1.3);akPetal(Math.cos(an)*r,Math.sin(an)*r+u*u*R*.4,R*.115*(1-u*.4),an+u*5+i*1.7,C,i%2)}};
-/* trident: three cuts side by side, one for each tine, slanting across the blow; spray that falls */
-GXH[6]=(b,u,R)=>{const q=b.c===WP[6].hc?AKW[6][1]:akTone(b),e=akOut(u),c=Math.cos(1.02),n=Math.sin(1.02);
- akInk(q,1.5,q[3],()=>{for(let i=0;i<(b.big?10:6);i++){const h=hsh(i,b.x|0),an=(h-.5)*2.6,v=R*(.9+1.1*hsh(i,3))*e,x=Math.cos(an)*v,y=Math.sin(an)*v+R*.9*u*u,l=R*.42*(1-u)*(.6+.7*hsh(i,5));if(l>1)akSh(x,y,Math.atan2(Math.sin(an)+1.7*u,Math.cos(an)),l,l*.11)}});
- for(const s of [-1,1,0]){const l=R*(s?.72:1)*(.55+.6*akOut(clamp(u*1.7-.12*(s+1),0,1))),o=s*R*.42*(1+.35*e);akGash(o*n-c*l,-o*c-n*l,o*n+c*l,-o*c+n*l,R*(s?.12:.15)*Math.pow(1-u,.7),q)}};
+/* ---------- what a blow leaves where it lands. The picture lies along the way of the blow; R its size, u 0..1 its age */
+/* the colours of a mark: always the weapon's own, whatever colour the number has (skills and thrown things count in gold) */
+const wfC=b=>{const p=AKW[b.w];return p?p[b.big||b.c===WP[b.w==='fists'?4:b.w].hc?1:0]:akPal(b.c)};
+const wfDkL=(x0,y0,x1,y1,w,C)=>{if(w<.4)return;wfInk(C[2],2.6,mix(C[0],C[1],.34),()=>akLens(x0,y0,x1,y1,w));g.beginPath();akLens(lerp(x0,x1,.2),lerp(y0,y1,.2)-w*.4,lerp(x0,x1,.94),lerp(y0,y1,.94)-w*.12,w*.3);g.fillStyle=C[3];g.fill()};
+/* sword: one razor cut, clean through, and slivers of steel that leave along it */
+GXH[0]=(b,u,R)=>{const C=wfC(b),e=akOut(u),l=R*(b.big?3.1:2.5),z=Math.pow(clamp((u-.3)/.7,0,1),1.4),sd=b.x|0,Q=[];for(let i=0;i<(b.big?6:4);i++){const h=hsh(i,sd+1),s=i%2?1:-1;Q.push([l*(-.25+.5*h)*(.6+e),s*R*(.12+.5*e*(.4+.8*hsh(i,sd+2))),s*(.12+.3*h),R*(.55+.5*hsh(i,sd+3))*(1-u*.7),R*.05*(1-u)])}
+ wfInk(C[0],1.7,C[2],()=>{for(const q of Q)if(q[4]>.25)akSh(...q)});akGash(-l*(.55-.75*z),0,l*(.35+.4*e),0,R*(b.big?.17:.14)*Math.pow(1-u,.7),C);if(b.big)akGash(-l*(.34-.5*z),R*.42,l*(.2+.42*e),R*.36,R*.07*Math.pow(1-u,.7),C);if(u<.45)akGlint(0,0,R*.62*(1-u*2),PI/2,C)};
+/* spear: the point goes through; a torn ring of air stays behind it */
+GXH[1]=(b,u,R)=>{const C=wfC(b),e=akOut(u),sd=b.x|0,x=R*(-.15+.75*e);g.save();g.translate(x,0);g.rotate(PI/2);akRing(0,0,R*(.42+.62*e),R*(.15+.2*e),C,R*(b.big?.2:.17)*Math.pow(1-u,.8),sd%7+u,5);g.restore();
+ wfInk(C[0],2,C[2],()=>{for(const s of [-1,0,1]){const w=R*(s?.09:.15)*Math.pow(1-u,.8);if(w>.35)akLens(-R*(s?.2:.7)*(1-e)+R*.5*e,s*R*(.1+.12*e),R*(s?1.5:2.2)*(.55+.55*e),s*R*(.16+.42*e),w)}});g.beginPath();akLens(-R*.4*(1-e)+R*.7*e,0,R*2.1*(.55+.55*e),0,R*.07*(1-u));g.fillStyle=C[4];g.fill()};
+/* axe: it bursts: broken pieces, each with a lit side, and splinters */
+GXH[2]=(b,u,R)=>{const C=wfC(b),e=akOut(u),sd=b.x|0,n=b.big?8:6,PC=[];for(let i=0;i<n;i++){const h=hsh(i,sd+1),a=(i/(n-1)-.5)*(b.big?3.5:3)+(h-.5)*.5,r=R*(.22+(.55+.75*h)*e),s=R*(i%3===1?.36:.24)*(.75+.5*hsh(i,sd+2))*Math.pow(1-u,.45),q=a+(h-.5)*3+u*(i%2?4:-3.4),V=[];for(let j=0;j<5;j++){const c=q+j*TAU/5+(hsh(i*7+j,sd+4)-.5)*.7,m=s*(j===0?1.5:.62+.5*hsh(i*5+j,sd+5));V.push([Math.cos(a)*r+Math.cos(c)*m,Math.sin(a)*r+Math.sin(c)*m*.86+R*.3*u*u])}PC.push([V,i])}
+ g.lineJoin='round';for(const [V,i] of PC){wfInk(C[0],2.1,i%3===2?'#8a7a66':C[1],()=>{V.forEach((v,j)=>g[j?'lineTo':'moveTo'](v[0],v[1]));g.closePath()});g.beginPath();g.moveTo(...V[0]);g.lineTo(...V[1]);g.lineTo(lerp(V[1][0],V[3][0],.55),lerp(V[1][1],V[3][1],.55));g.lineTo(...V[4]);g.closePath();g.fillStyle=i%3===2?'#c9b99c':i%3?C[3]:C[2];g.fill()}
+ const Q=[];for(let i=0;i<5;i++){const h=hsh(i,sd+9),a=(h-.5)*3.6,r=R*(.5+1.3*e*(.6+.6*h));Q.push([Math.cos(a)*r,Math.sin(a)*r,a+(h-.5)+u*3,R*.42*(1-u*.7),R*.045*(1-u*.6)])}wfInk(C[0],1.6,C[3],()=>{for(const q of Q)akSh(...q)});if(u<.3)akGlint(0,0,R*.7*(1-u*2.6),.3,C)};
+/* bow: the great arrow goes through and out at the back, its head flies on, the shaft breaks up, feathers whirl where it went in */
+GXH[3]=(b,u,R)=>{const C=wfC(b),e=akOut(u),sd=b.x|0,al=g.globalAlpha,h=R*(b.big?.44:.38);g.globalAlpha=al*clamp((1-u)*2.6,0,1);
+ for(let i=0;i<(b.big?6:4);i++){const q=hsh(i,sd+2),v=i%2?1:-1;wfFeather(-R*(.3+(.3+.8*q)*e),v*R*(.15+1.15*e*(.45+.6*q))+R*.45*u*u,v*(.6+u*2.8)+q,R*(b.big?.46:.42),C)}
+ wfArrow(R*(.5+1.15*e),0,0,R*(1.9+.5*e),h,C,Math.pow(u,1.4),sd%7);g.globalAlpha=al;if(u<.35)akGlint(0,0,R*.6*(1-u*2.6),0,C)};
+/* daggers: two dark cuts across each other, the second a blink later */
+GXH[4]=(b,u,R)=>{const C=wfC(b),n=b.big?3:2;for(let i=0;i<n;i++){const z=clamp(u*1.5-.16*i,0,1);if(u*1.5<.16*i)continue;const q=akOut(z),a=[.78,-.62,.62][i],l=R*(.7+1*q)*(i>1?.8:1),c=Math.cos(a),s=Math.sin(a),k=Math.pow(clamp((u-.4)/.6,0,1),1.5);const o=R*[-.16,.13,.34][i],q0=o*(i>1?0:s),q1=i>1?o*1.5:o*c;wfDkL(-c*l*(1-1.3*k)+q0,-s*l*(1-1.3*k)+q1,c*l+q0,s*l+q1,R*(b.big?.16:.14)*Math.pow(1-u,.6),C)}};
+/* rapier: a hair-thin line and, where it went in, a rose that opens and lets its petals go */
+GXH[5]=(b,u,R)=>{const C=wfC(b),e=akOut(u),sd=b.x|0,n=b.big?7:5;akGash(-R*(1.2-1.5*Math.max(0,u-.3)),0,R*(1.7+1.2*e),0,R*.075*Math.pow(1-u,.8),C);for(let i=0;i<n;i++){const h=hsh(i,sd+3),a=i*TAU/n+h,r=R*(.35+(.6+.7*h)*e);akPetal(Math.cos(a)*r,Math.sin(a)*r+R*.3*u*u,R*.12*(1-u*.5),a+u*5*(i%2?1:-1),C,i%3===0)}const q=u<.62?1:1-(u-.62)/.38;if(q>.05)wfRose(0,0,R*(b.big?.46:.42)*(.4+.6*akOut(Math.min(1,u*2.2)))*q,Math.min(1,u*2.4),C,sd%6+u*.5)};
+/* trident: three jets of water, one for each tine, go right through and tear off in drops */
+GXH[6]=(b,u,R)=>{const C=wfC(b),e=akOut(u),sd=b.x|0,m=b.big?1.15:1,z=Math.pow(1-u,.75),J=[-1,1,0].map(i=>{const h=hsh(i+1,sd),y0=i*R*.26*m,x1=R*m*(i?1.25:1.75)*(.5+.75*e),x0=lerp(-R*(i?.35:.6),x1*.72,Math.pow(u,1.3)),sw=i*R*(.1+.5*e)+R*.35*u*u,n=12;return(k,o)=>{const A=[],B=[];for(let q=0;q<=n;q++){const v=q/n,x=lerp(x0,x1,v),y=y0+sw*v*v+R*.045*Math.sin(v*8+h*6+u*9)*(1-v)+o*R*.05,w=R*m*(i?.13:.18)*z*k*(v<.68?Math.pow(Math.sin(v/.68*PI/2),1.2):Math.sqrt(Math.max(0,1-Math.pow((v-.68)/.32,2)))*(1-.0*v));A.push([x,y-w]);B.push([x,y+w])}wfPoly(A,B)}});
+  const N=b.big?10:6;if(u>.08)wfInk(C[0],1.7,C[3],()=>{for(let i=0;i<N;i++){const h=hsh(i,sd+11),a=((i+.5)/N-.5)*2.6+(h-.5)*.3,r=R*m*(.3+(.8+.9*hsh(i,sd+12))*e);wfDrop(Math.cos(a)*r,Math.sin(a)*r+R*.5*u*u,Math.atan2(Math.sin(a)+u,Math.cos(a)),R*(.18+.2*h)*(1-u*.6),R*.055*(1-u*.4))}});
+ for(const j of J){wfInk(C[0],2.3,C[2],()=>j(1,0));g.beginPath();j(.34,-1);g.fillStyle=C[3];g.fill()}};
+/* fists: the blow bursts: a rough star, no two rays alike, that flies apart into its rays */
+GXH.fists=(b,u,R)=>{const C=wfC(b),k=b.x|0,n=b.big?8:6,e=akOut(u),z=clamp((1-u*1.7)*1.5,0,1),st=(r,q,o)=>{for(let i=0;i<n*2;i++){const h=hsh(i,k),an=(i+(i%2?0:(h-.5)*.7))*PI/n+.25,f=Math.cos(an),rr=i%2?r*q*(.8+.4*h):r*(.62+.62*h+.3*Math.max(0,f));g[i?'lineTo':'moveTo'](Math.cos(an)*rr+o,Math.sin(an)*rr)}g.closePath()},r=R*(b.big?.82:.72)*(.75+.5*e)*z;
+ akStar(R*.8,u,C,{n:b.big?7:5,f:.35,sd:k+2,w:.14,r0:.3});if(r>2){g.beginPath();st(r,.42,0);g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=2;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();st(r*.66,.4,R*.03);g.fillStyle=C[3];g.fill();g.beginPath();st(r*.34,.42,R*.05);g.fillStyle=C[4];g.fill()}};
 /* Storm's Rage: jagged bolts, blue and yellow */
 GXH[7]=(b,u,R)=>{const sd=(b.x|0)%97,q=sd+Math.floor(u*4)*7,e=akOut(u),n=b.big?4:3,L=[],o0=hsh(1,sd)*TAU;for(let i=0;i<n;i++){const an=o0+i*TAU/n+(hsh(i,sd+2)-.5)*.8,r=R*(.12+.5*e),m=i?1:1.35;L.push([Math.cos(an)*r,Math.sin(an)*r,an+(hsh(i,q)-.5)*.3,R*(.95+.7*hsh(i,sd+1))*m*(1-u*.55),(R*.06+1)*(i?.72:1)*(1-u*.65),i===2])}zbSpray(L,q);
  if(u<.4)akGlint(0,0,R*.55*(1-u*2),.4,AKW[7][0])};
-/* fists: a small solid star that bursts at once into broad wedges */
-GXH.fists=(b,u,R)=>{const C=akTone(b),k=b.x|0,n=b.big?9:7,s=R*(b.big?.72:.66)*(1+.9*u)*Math.min(1,(1-u*1.9)*1.6),star=(r,q)=>{for(let i=0;i<n*2;i++){const an=i*PI/n+.3,rr=i%2?r*q:r*(1+.34*hsh(i,k));g[i?'lineTo':'moveTo'](Math.cos(an)*rr,Math.sin(an)*rr)}g.closePath()};
- akStar(R*(b.big?.78:.9),u,C,{n,f:.2,sd:k+2,w:.17,r0:.3});if(s>2){g.beginPath();star(s,.5);g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=2;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();star(s*.74,.46);g.fillStyle=C[3];g.fill();g.beginPath();star(s*.46,.44);g.fillStyle=C[4];g.fill()}};
+
 /* a blow that strikes several foes standing together leaves one large mark, and a small star on each of the others: how many marks as young as this one lie near it */
 const akNear=i=>{const b=bursts[i];let n=0;for(let j=0;j<i;j++){const q=bursts[j];if(Math.abs(q.l/q.m-b.l/b.m)<.12&&Math.hypot(q.x-b.x,q.y-b.y)<66)n++}return n};
 /* rings: blades that chase each other, as wide as the ring was */
-function akRings(){for(const r of rings){const u=1-r.l/r.m,C=akCol(r.c),a=clamp((.84-u)*3.4,0,1),w=(5*(1-u)+1)*(r.R<40?.75:1);if(u<=0||a<=0)continue;g.globalAlpha=a;if(r.gxw===undefined)r.gxw=wtY()!==null&&Math.abs(r.y-wtLv)<4;if(r.gxw){akRing(r.x,r.y,r.R*u*1.3,r.R*u*.13,C,w*.55,(r.x*.37)%TAU+u,5);continue}if(r.gxf===undefined)r.gxf=zgOn(r.x,r.y+5);if(r.gxf){const R=r.R*eOut(u),W1=(3.2+r.R*.016)*(1-u);zgWave(r.x,r.y+2,R,C,W1,(r.x|0)%89,-1,r.gxf);zgWave(r.x,r.y+2,R,C,W1,(r.x|0)%89,1,r.gxf);continue}const n=r.R*u>44?8:r.R*u>20?6:4,t=(r.x*.37+r.R)%TAU+u*1.5;akRing(r.x,r.y,r.R*u,r.R*u*.5,C,w,t,n);if(r.R>=85)akRing(r.x,r.y,r.R*u*.64,r.R*u*.32,C,w*.7,-t,n-2)}g.globalAlpha=1}
+function akRings(){for(const r of rings){if(r.gxn)continue;const u=1-r.l/r.m,C=akCol(r.c),a=clamp((.84-u)*3.4,0,1),w=(5*(1-u)+1)*(r.R<40?.75:1);if(u<=0||a<=0)continue;g.globalAlpha=a;if(r.gxw===undefined)r.gxw=wtY()!==null&&Math.abs(r.y-wtLv)<4;if(r.gxw){akRing(r.x,r.y,r.R*u*1.3,r.R*u*.13,C,w*.55,(r.x*.37)%TAU+u,5);continue}if(r.gxf===undefined)r.gxf=zgOn(r.x,r.y+5);if(r.gxf){const R=r.R*eOut(u),W1=(3.2+r.R*.016)*(1-u);zgWave(r.x,r.y+2,R,C,W1,(r.x|0)%89,-1,r.gxf);zgWave(r.x,r.y+2,R,C,W1,(r.x|0)%89,1,r.gxf);continue}const n=r.R*u>44?8:r.R*u>20?6:4,t=(r.x*.37+r.R)%TAU+u*1.5;akRing(r.x,r.y,r.R*u,r.R*u*.5,C,w,t,n);if(r.R>=85)akRing(r.x,r.y,r.R*u*.64,r.R*u*.32,C,w*.7,-t,n-2)}g.globalAlpha=1}
 /* a spark is a needle that flies point first, smoke a flat drift, a clod a small broken stone */
 function akMote(p){const v=Math.hypot(p.vx||0,p.vy||0),s=p.s||4;g.fillStyle=p.c[0]==='#'?akCol(p.c)[2]:p.c;
  if(s>=9){g.beginPath();const h=s*.3,w=s*1.15;g.moveTo(p.x-w,p.y+h*.5);g.quadraticCurveTo(p.x-w*.35,p.y-h*1.4,p.x+w*.12,p.y-h*.8);g.quadraticCurveTo(p.x+w*.6,p.y-h*.7,p.x+w*1.1,p.y+h*.35);g.quadraticCurveTo(p.x+w*.2,p.y+h*1.1,p.x-w,p.y+h*.5);g.closePath();g.fill();return}
@@ -15299,7 +15556,9 @@ function akLoop(x,y,R,ys,C,w,h,t,n,d){if(R<4||w<.4)return;const q=TAU/n,k=d<0?.7
 /* `blasts`: a blow that bursts. On a floor a torn spray thrown outwards, high only behind the fighters; in the air a rough star. z: lightning instead (Storm's Rage) */
 function akBlast(b,d){const u=clamp(1-b.l/b.m,0,1);if(u>=1)return;if(b.gxf===undefined)b.gxf=zgOn(b.x,b.y);const f=b.gxf,v0=clamp(u*1.35,0,1);if(v0>=1)return;const C=akCol(b.c),r=b.r,sd=Math.abs(b.x|0)%89,e=akOut(v0),k=1-v0,L=[];g.save();g.globalAlpha=clamp(k*3.4,0,1);
  if(b.z){const n=d<0?9:4,q=Math.floor(u*6)*7+sd,Z=[];for(let i=0;i<n;i++){const v=d<0?(i+.5)/n*2-1+(hsh(i,q)-.5)*.2:(i%2?1:-1)*(.62+.3*(i>>1)+.1*hsh(i,q)),l=(d<0?(16+r*.5)*(.45+.85*hsh(i,q+1)):(14+r*.2)*(.6+.7*hsh(i,q+1)))*Math.min(1,.4+v0*6)*(1-.35*v0);Z.push([b.x+v*r*(d<0?.14+.42*e:.2+.5*e),b.y-1,-PI/2+v*(d<0?1.12:1.3),l,(1.3+r*.013)*(1-.5*v0),i%3===1])}zbSpray(Z,q)}
- else if(!f){if(d<0){const n=11;for(let i=0;i<n;i++){const a=(i+.7*hsh(i,sd))*TAU/n,l=r*(.5+.6*hsh(i,sd+1))*(.35+.65*Math.min(1,v0*6))*(1-.55*v0);L.push([b.x+Math.cos(a)*r*(.08+.42*e),b.y+Math.sin(a)*r*(.08+.42*e),a,l,l*.1+1.2,sd+i])}}}
+ else if(!f){if(d<0){/* nothing under it: torn splinters fly off, four long ones and between them bundles of short ones; each has its own way, length and end, so it never looks like a sun or a star */
+   const a0=hsh(3,sd)*TAU,m=4;for(let i=0;i<m;i++){const a=a0+(i+.62*hsh(i,sd))*TAU/m,h=hsh(i,sd+1),w=clamp(v0*(1.05+.45*h),0,1);if(w<1){const l=r*(.72+.62*h)*Math.min(1,.3+w*5)*Math.pow(1-w,.8),q=r*(.04+.62*akOut(w));L.push([b.x+Math.cos(a)*q,b.y+Math.sin(a)*q,a,l,l*.05+1.3,sd+i])}
+    for(let j=0;j<3;j++){const k1=i*5+j,h1=hsh(k1,sd+5),a1=a+.38+.95*(j+.7*hsh(k1,sd+7))/3,w1=clamp(v0*(1.15+1.1*h1),0,1);if(w1>=1)continue;const l1=r*(.16+.3*h1*h1)*Math.min(1,.4+w1*5)*Math.pow(1-w1,.7),q1=r*(.1+(.5+.55*hsh(k1,sd+9))*akOut(w1));L.push([b.x+Math.cos(a1)*q1,b.y+Math.sin(a1)*q1,a1+.5*(hsh(k1,sd+11)-.5),l1,l1*.12+1,sd+k1+20])}}}}
  else{if(d<0){const n=clamp(Math.round(9+r*.07),10,19);for(let i=0;i<n;i++){const v=((i+.5)/n*2-1)+(hsh(i,sd)-.5)*.2,h=hsh(i,sd+1),l=(12+r*.36)*(.35+1.05*h*h)*(1.1-.4*v*v)*Math.min(1,.35+v0*7)*(1-.62*v0),z=(5+r*.34)*e*(.35+hsh(i,sd+2));L.push([b.x+v*r*(.26+.6*e),b.y-z*(1-v0*.7)+1,-PI/2+v*(1.05+.2*e),l,l*.075+1.3,sd+i])}}
   else for(let i=0;i<6;i++){const s=i%2?1:-1,q=.5+.17*(i>>1)+.1*hsh(i,sd+3),l=(8+r*.12)*(.6+.8*hsh(i,sd+4))*Math.min(1,.4+v0*6)*(1-.75*v0);L.push([b.x+s*r*q*(.4+.62*e),b.y+2-5*e,-PI/2+s*(1.16+.2*hsh(i,sd+5)),l,l*.1+1,sd+i+30])}
   zgWave(b.x,b.y,r*(.3+.72*e),C,(3.4+r*.036)*k,sd,d,f)}
@@ -15308,7 +15567,7 @@ function akBlast(b,d){const u=clamp(1-b.l/b.m,0,1);if(u>=1)return;if(b.gxf===und
  if(d>0&&v0<.2){const q=1-v0*5,R=(16+r*.42)*(.6+.6*q);g.globalAlpha=1;for(const [c,m] of [[C[0],1.12],[C[3],1],[C[4],.62]]){g.fillStyle=c;g.beginPath();for(let i=0;i<18;i++){const a=i*TAU/18+.1,z=R*m*(i%2?.34:1)*(.62+.7*hsh(i,sd+11))*q;g.lineTo(b.x+Math.cos(a)*z*(f?1.5:1),b.y-(f?3:0)+Math.sin(a)*z*(f?.34:1))}g.closePath();g.fill()}}
  g.restore()}
 /* what a struck foe looks like: for a moment nearly white, then washed with the colour of the blow, its lines still to be seen */
-const akWash=o=>{const C=akCol(o.gxC||'#ffffff'),h=o.hf>.075;return[h?C[4]:C[3],h?.74:.46]};
+const akWash=o=>{const C=akCol(o.gxC||'#ffffff'),h=o.hf>.075;if(P.hk&&P.sk0==='whirl')return[C[2],h?.48:.24];/* cut four times a second: only a breath of steel, or it would stay white */return[h?C[4]:C[3],h?.74:.46]};
 const akTint=(o,c)=>{if(!(o.hf>0)||typeof c!=='string'||c.length!==7)return c;const w=akWash(o);return mix(c,w[0],w[1])};
 /* ---------- ak: what a heavy blow does to the floor and the air round it. AKG: [kind, x, y, way, born, lasts, size, colours, seed]; pushed by the hero's own
    drawing in the first frame in which the blow has landed (akLand), so it is only a picture; the clock is T, so it stands still when the game does */
@@ -16075,9 +16334,10 @@ GXB[3]=(off,cnt,en,bb)=>{const v=BQV,bq=v.on;if(bq)v.on=0;
  const o=bq?Math.max(0,off):off,q=gxBowGeo(bq?o*.2:0),hum=bq&&v.vib>0?Math.sin(T*95)*2.4*v.vib:0,nx=-5-o+hum,tx=q.tx,ty=q.ty;
  g.lineCap='round';g.lineJoin='round';
  /* the string, with its serving where the arrow sits */
+ if(SPP!==3){   /* 3: the bow before it is strung (the forge) */
  g.strokeStyle='#f4f1e6';g.lineWidth=1;g.beginPath();g.moveTo(tx,-ty);g.lineTo(nx,0);g.lineTo(tx,ty);g.stroke();
  if(hum){g.globalAlpha*=.4;g.beginPath();g.moveTo(tx,-ty);g.lineTo(-5-o-hum,0);g.lineTo(tx,ty);g.stroke();g.globalAlpha/=.4}
- g.strokeStyle='#d0a648';g.lineWidth=1.5;g.beginPath();g.moveTo(lerp(nx,tx,.1),-ty*.1);g.lineTo(nx,0);g.lineTo(lerp(nx,tx,.1),ty*.1);g.stroke();
+ g.strokeStyle='#d0a648';g.lineWidth=1.5;g.beginPath();g.moveTo(lerp(nx,tx,.1),-ty*.1);g.lineTo(nx,0);g.lineTo(lerp(nx,tx,.1),ty*.1);g.stroke()}
  /* the limbs: face, pale back, dark belly, the cut signs */
  g.fillStyle=lg(0,-34,0,34,'#bd8748','#8f5f2f','#6f4520');g.fill(q.out);g.fillStyle='#ecd4a2';g.fill(q.bk);g.fillStyle='#4b2a12';g.fill(q.be);
  g.strokeStyle='rgba(255,250,232,.85)';g.lineWidth=.5;g.stroke(q.hl);
@@ -16110,7 +16370,7 @@ GXE[3]=x=>{const st=x.st,k=x.k,c=x.c,al=x.al,u=x.u,u2=x.u2,off=x.off,b=Math.roun
 /* the hero's flying arrow: a streak in its colour k.c, a wooden shaft, feathers in three parts, a steel head with barbs; piercing ones push rings of air */
 GXB.arrow=k=>{const c=k.c||'#9dff7a';g.save();g.translate(k.x,k.y);g.rotate(Math.atan2(k.vy||0,k.vx));
  const W=c===WP[3].hc?AKW[3][1]:c===WP[3].lc?AKW[3][0]:akPal(c),pc=k.pierce;const fl=Math.min(pc?116:80,akFl(k));   /* its tail is never longer than it has flown */
- if(fl>12){g.save();g.translate(-11,0);akTail(fl,(pc?4.8:3.3)*Math.min(1,fl/50),W,pc?5:3);g.restore()}
+ if(fl>12){g.save();g.translate(24,0);wfDive(fl,pc?104:74,pc?12:8,W,Math.abs(k.gxX|0));g.restore()}
  g.fillStyle='#f0d9a4';g.fillRect(-15,-1.1,29,2.2);g.fillStyle=c;g.fillRect(-15,-1.1,29,.9);
  g.beginPath();g.moveTo(-14,-1);g.lineTo(-17.5,-4.2);g.lineTo(-11,-4.2);g.lineTo(-7.5,-1);g.closePath();g.moveTo(-14,1);g.lineTo(-17.5,4.2);g.lineTo(-11,4.2);g.lineTo(-7.5,1);g.closePath();g.fill();
  g.strokeStyle='#ffffff';g.lineWidth=.7;g.beginPath();g.moveTo(-15.5,0);g.lineTo(-8,0);g.moveTo(-14.6,-3.8);g.lineTo(-12.4,-1.2);g.moveTo(-14.6,3.8);g.lineTo(-12.4,1.2);g.stroke();
@@ -17034,20 +17294,28 @@ const GXSPE={
  shoe:new Path2D('M-14 0L-11.6 -2.3L-8 -2.3L-8 2.3L-11.6 2.3Z'),
  grain:new Path2D('M19.6 -.9L30 -1.2M22 .9L27 .7M32 .5L38.6 .9M44.6 -1L55 -.7M47 .9L52.6 1.1M57 -.2L63.6 .2M11 -.8L13 -.9M60 1.2L64 1.1'),
  stitch:new Path2D('M-6.4 -2.3L-5 2.3M-3.8 -2.3L-2.4 2.3M-1.2 -2.3L.2 2.3M1.4 -2.3L2.8 2.3M4 -2.3L5.4 2.3M6.6 -2.3L8 2.3')};
+/* SPP: which part of the spear is painted: 0 all of it, 1 the shaft alone, its end cut to a peg, 2 the head alone, its socket open (the forge puts the two together);
+   SPTL: how much of the tassel hangs already (0 none is tied on yet) */
+let SPP=0,SPTL=1;
 GXB[1]=()=>{const A=GXSPE;
+ if(SPP===2){g.fillStyle=lg(0,-3,0,3,'#3a1a08','#1a0a06','#4a2410');g.strokeStyle='#3a240a';g.lineWidth=.8}else{
  /* the shaft, its grain, the shoe, the grip, the rings */
  g.fillStyle=lg(0,-2,0,2,'#f6e6bf','#d8b982','#8f6c40');g.fillRect(-9,-2,76,4);g.strokeStyle='#4a3518';g.lineWidth=.7;g.strokeRect(-9,-2,76,4);
  g.strokeStyle='rgba(120,86,44,.6)';g.lineWidth=.4;g.stroke(A.grain);
  g.fillStyle=gxGold(-13,-2.4,-9,2.4);g.fill(A.shoe);g.strokeStyle='#3a240a';g.lineWidth=.8;g.lineJoin='round';g.stroke(A.shoe);
  g.fillStyle=gxHide(0,-2.5,0,2.5);g.fillRect(-7,-2.4,15.6,4.8);g.strokeStyle='#22120a';g.lineWidth=.7;g.strokeRect(-7,-2.4,15.6,4.8);g.strokeStyle='rgba(232,196,104,.8)';g.lineWidth=.45;g.stroke(A.stitch);
  g.fillStyle=gxGold(0,-2.9,0,2.9);g.fillRect(14,-2.8,4,5.6);g.fillRect(40,-2.8,3,5.6);g.strokeStyle='#3a240a';g.lineWidth=.7;g.strokeRect(14,-2.8,4,5.6);g.strokeRect(40,-2.8,3,5.6);
- g.strokeStyle='rgba(255,250,220,.85)';g.lineWidth=.5;g.beginPath();g.moveTo(14.4,-1.7);g.lineTo(17.6,-1.7);g.moveTo(40.4,-1.7);g.lineTo(42.6,-1.7);g.moveTo(-8,-1.2);g.lineTo(66,-1.2);g.stroke();
+ g.strokeStyle='rgba(255,250,220,.85)';g.lineWidth=.5;g.beginPath();g.moveTo(14.4,-1.7);g.lineTo(17.6,-1.7);g.moveTo(40.4,-1.7);g.lineTo(42.6,-1.7);g.moveTo(-8,-1.2);g.lineTo(66,-1.2);g.stroke();}
+ if(SPP===1){/* the peg it was cut to: raw pale wood, three strokes of the knife */
+  g.lineJoin='round';g.beginPath();g.moveTo(66.2,-1.7);g.lineTo(76.6,-1.15);g.quadraticCurveTo(78.4,0,76.6,1.15);g.lineTo(66.2,1.7);g.closePath();g.fillStyle=lg(0,-1.7,0,1.7,'#fff6dc','#ecd2a0','#b08a54');g.fill();g.strokeStyle='#4a3518';g.lineWidth=.7;g.stroke();
+  g.strokeStyle='rgba(140,100,50,.65)';g.lineWidth=.35;g.beginPath();g.moveTo(67.6,-.5);g.lineTo(75.6,-.35);g.moveTo(68.4,.6);g.lineTo(74,.45);g.stroke();return}
  /* the tassel: many threads, each swinging a little after the one before; a gold bead ties it */
- g.lineCap='round';for(const o of [0,1]){g.beginPath();for(let i=o;i<9;i+=2){const x0=66.2+i*.42,sw=Math.sin(T*7-i*.5)*1.7+Math.sin(T*3.1+i)*.7,L=10+3.2*hsh(i,5);g.moveTo(x0,2.6);g.quadraticCurveTo(x0-3.4+sw*.3,2.6+L*.55,x0-2.4+sw+i*.25,2.6+L)}
-  g.strokeStyle=o?'#f0564e':'#b02430';g.lineWidth=o?1.05:1.35;g.stroke()}
+ if(SPP!==2&&SPTL>.04){g.lineCap='round';for(const o of [0,1]){g.beginPath();for(let i=o;i<9;i+=2){const x0=66.2+i*.42,sw=(Math.sin(T*7-i*.5)*1.7+Math.sin(T*3.1+i)*.7)*SPTL,L=(10+3.2*hsh(i,5))*SPTL;g.moveTo(x0,2.6);g.quadraticCurveTo(x0-3.4+sw*.3,2.6+L*.55,x0-2.4+sw+i*.25,2.6+L)}
+  g.strokeStyle=o?'#f0564e':'#b02430';g.lineWidth=o?1.05:1.35;g.stroke()}}
  /* the socket and its wings */
  g.fillStyle=gxGold(0,-7,0,7);g.fill(A.wing);g.strokeStyle='#3a240a';g.lineWidth=.75;g.stroke(A.wing);
- g.fillStyle=lg(0,-3,0,3,'#ffe9a0','#cf9a34','#7a5212');g.fill(A.sock);g.stroke(A.sock);g.fillStyle='#b02430';g.fillRect(65.8,-2.9,2.6,5.8);g.fillStyle='#ffe9a0';g.beginPath();g.arc(67.1,2.9,1.15,0,TAU);g.fill();
+ g.fillStyle=lg(0,-3,0,3,'#ffe9a0','#cf9a34','#7a5212');g.fill(A.sock);g.stroke(A.sock);if(SPP===2){/* the open mouth of the socket */g.beginPath();g.ellipse(65.7,0,1.25,2.75,0,0,TAU);g.fillStyle='#20100a';g.fill();g.strokeStyle='#3a240a';g.lineWidth=.8;g.stroke();g.strokeStyle='#ffe9a0';g.lineWidth=.5;g.beginPath();g.ellipse(65.9,0,1.5,2.9,0,-1.2,1.2);g.stroke()}
+ else if(SPTL>.04){g.fillStyle='#b02430';g.fillRect(65.8,-2.9,2.6,5.8);g.fillStyle='#ffe9a0';g.beginPath();g.arc(67.1,2.9,1.15,0,TAU);g.fill()}
  /* the blade: the lower flat, the upper flat in the light, the gold ridge, the sun at its root */
  g.fillStyle=lg(75,0,107,0,'#7e8ba0','#a3b0c4','#ccd6e4');g.fill(A.blade);g.fillStyle=lg(75,0,107,0,'#cfdae9','#f0f5fb','#ffffff');g.fill(A.up);
  g.strokeStyle='#59637a';g.lineWidth=.6;g.stroke(A.rays);g.fillStyle=lg(79,0,105,0,'#c88a22','#ffd866','#fff3c0');g.fill(A.ridge);g.strokeStyle='rgba(70,44,10,.6)';g.lineWidth=.35;g.stroke(A.ridge);
@@ -18309,7 +18577,7 @@ const TUTS=[
  {m:'H',n:'Heavy attack',k:'r',pad:'Heavy',tx:'Press R for a heavy attack',pt:'Tap Heavy for a heavy attack'},
  {m:'air',n:'Air Smash',k:'r',pad:'Heavy',tx:'Jump with W, then press R in the air',pt:'Tap Jump, then Heavy in the air',up:'Now press R!',pu:'Now tap Heavy!'},
  {m:'g',n:'Skill',k:'g',pad:'Skill',tx:'Press G to use your skill',pt:'Tap Skill to use your skill'},
- {m:'gh',n:'Long skill',k:'g',pad:'Skill',tx:'Hold G down to keep spinning',pt:'Hold Skill down to keep spinning',hold:1},
+ {m:'gh',n:'Long skill',k:'g',pad:'Skill',tx:'Hold G down: walk on and cut everything around you',pt:'Hold Skill down: walk on and cut everything around you',hold:1},
  {m:'q',n:'Throw knives',k:'q',pad:'Throw',tx:'Press Q to throw knives',pt:'Tap Throw to throw knives'},
  {m:'c',n:'Dash',k:'c',pad:'Dash',tx:'Press C to dash',pt:'Tap Dash to dash'}];
 function hudCw(){return TUT?[0]:carried()}
@@ -21765,8 +22033,8 @@ function fsHammer(k){const L=k==='sledge'?33:k==='small'?20:26,w=k==='sledge'?1.
  g.save();g.translate(L,0);g.scale(w,w);if(k==='mallet'){rr(-4.6,-7.6,9.2,15.2,1.4);fsF(lg(-4.6,0,4.6,0,'#d89c5c','#9a6234','#5a3420'),1.3);g.strokeStyle='rgba(60,30,18,.6)';g.lineWidth=.6;g.beginPath();g.moveTo(-2,-7);g.lineTo(-1.8,7);g.moveTo(1.6,-7);g.lineTo(1.4,6);g.stroke()}
  else{fsP(-3.2,3,-3.2,-2.6,-1.7,-7.6,1.7,-7.6,3.2,-2.6,3.2,3);fsF(lg(-3.2,0,3.2,0,'#c3cbdb','#7e869a','#3e4456'),1.4);g.fillStyle='rgba(255,255,255,.45)';fsP(-2.3,-2.4,-1.1,-6.8,-.3,-6.8,-1.3,-2.4);g.fill();fsP(-4.6,2.6,-3.6,1.6,3.6,1.6,4.6,2.6,4.6,8.2,3.8,9,-3.8,9,-4.6,8.2);fsF(lg(-4.6,0,4.6,0,'#dfe5f0','#949cb0','#4b5165'),1.4);g.fillStyle='rgba(255,255,255,.75)';g.fillRect(-3.5,2.8,1.1,5);g.fillStyle='rgba(20,14,26,.3)';g.fillRect(-4.3,7,8.6,1.3)}g.restore()}
 /* the finished weapon's own picture, the hand at 0,0, along +x; h: how hot it still is; only its part from x0 to x1 */
-function fsWpn(w,h,x0,x1,en){const q=fsPic('w'+w+(en?'e'+en:''),156,76,42,38,()=>{const t0=T;T=2.1;try{weapon2(0,0,0,w,0,w===4?1:2,en)}finally{T=t0}});let b=q;
- if(h>.03){const k=Math.round(h*20)/20,R=fsReady().p,n='hot'+w;b=R[n];if(!b){const c=document.createElement('canvas');c.width=q.c.width;c.height=q.c.height;b=R[n]={c,w:q.w,h:q.h,ox:q.ox,oy:q.oy,k:-1}}
+function fsWpn(w,h,x0,x1,en){const q=fsPic('w'+w+(en?'e'+en:'')+(SPP?'p'+SPP:''),156,76,42,38,()=>{const t0=T;T=2.1;try{weapon2(0,0,0,w,0,w===4?1:2,en)}finally{T=t0}});let b=q;
+ if(h>.03){const k=Math.round(h*20)/20,R=fsReady().p,n='hot'+w+(SPP?'p'+SPP:'');b=R[n];if(!b){const c=document.createElement('canvas');c.width=q.c.width;c.height=q.c.height;b=R[n]={c,w:q.w,h:q.h,ox:q.ox,oy:q.oy,k:-1}}
   if(b.k!==k){b.k=k;const x=b.c.getContext('2d'),C=fsHeat(k);x.globalCompositeOperation='copy';x.globalAlpha=1;x.drawImage(q.c,0,0);x.globalCompositeOperation='multiply';x.fillStyle=mix('#ffffff',mix(C[2],C[3],.22),clamp(k*3,0,1));x.fillRect(0,0,b.c.width,b.c.height);x.globalCompositeOperation='lighter';x.globalAlpha=.42*k;x.fillStyle=C[2];x.fillRect(0,0,b.c.width,b.c.height);x.globalAlpha=1;x.globalCompositeOperation='destination-in';x.drawImage(q.c,0,0)}}
  x0=x0===undefined?-q.ox:x0;x1=x1===undefined?q.w-q.ox:x1;const z=b.c.width/b.w,a=clamp(x0+q.ox,0,q.w),e=clamp(x1+q.ox,0,q.w);if(e>a)g.drawImage(b.c,a*z,0,(e-a)*z,b.c.height,a-q.ox,-q.oy,e-a,q.h)}
 /* tongs from the hand to what they hold, L long */
@@ -21890,19 +22158,19 @@ FSJ.f1={t:'Forging the Spear',did:'The Spear is forged',dn:3.7,st:[[0,'Pump the 
  hold(f){return[-20.5,-30]},
  off:f=>-17*(1-clamp((f.q-.76)/.24,0,1))-1.4*f.hk,
  pose(f,k,z,s,e){if(k!==2)return null;const x=f.j.off(f);z.lean=.12+.12*e;z.legs=[-.5-.1*e,.26+.3*e,.46,.14+.2*e];z.hand=fsAt(f,z,x-25.5,-30);z.back=fsAt(f,z,x-39,-30,HNSB);z.ang=-z.lean;return z},
- tool(f,k){if(k===2){g.translate(25.5-86,0);fsWpn(1,0,-20,66.6)}else return false},
+ tool(f,k){if(k===2){/* the shaft with its peg, as far as the socket's mouth */g.translate(25.5-86,0);SPP=1;try{fsWpn(1,0,-20,65.7-f.j.off(f))}finally{SPP=0}}else return false},
  tap(f,k){if(k===0){sfx('forge_hiss',{v:.4+.3*f.p,p:.7+f.p*.5});fsAdd(f,6,{x:-134,y:-52,w:24,a0:-2.2,a1:-.9,v0:60,v1:140,g:-20,l:.6,s:1.2,fl:-39})}
   else if(k===1){sfx('forge_hammer',{v:.8,p:.92+.3*f.p});f.shk=1.5;const n=10+Math.round(8*f.hh);fsAdd(f,n,{x:0,y:-32,a0:-.7,a1:-.05,v0:140,v1:380,l:.38,w:6});fsAdd(f,n,{x:-3,y:-32,a0:-3.1,a1:-2.44,v0:140,v1:360,l:.38,w:6});fsAdd(f,3,{k:'ch',x:0,y:-31,w:14,a0:-2.6,a1:-.5,v0:40,v1:110,c:FSIR,s:.5,l:.7})}
   else{sfx('forge_hammer',{v:.6,p:.6});f.shk=1.2;fsAdd(f,5,{k:'ch',x:-20,y:-31,a0:-2.7,a1:-.4,v0:40,v1:120,c:FSWC,s:.6,l:.7});fsAdd(f,5,{x:-20,y:-31,a0:-2.4,a1:-.7,v0:80,v1:190,l:.3})}},
  bk(f,k){const u=clamp((f.q-.3)/.44,0,1),h=k===0||f.mv?0:k===1?.92-.2*u+.08*f.hk:.62*(1-clamp((f.q-.76)/.2,0,1));fsAnvilDraw(h,0);if(k===0||f.mv)return;
-  g.save();g.translate(0,-30.2);if(k===1){const v=f.n%2?1:-1,a=f.ht<.16?Math.cos(ease(f.ht/.16)*PI):-1;g.scale(1,(.4+.6*Math.abs(a))*(v*a<0?1:-1));fsMetal(fsMix(FSBAR,FSLEAF,u),h)}else{g.translate(-86,0);fsWpn(1,h,66.6,112)}g.restore()},
+  g.save();g.translate(0,-30.2);if(k===1){const v=f.n%2?1:-1,a=f.ht<.16?Math.cos(ease(f.ht/.16)*PI):-1;g.scale(1,(.4+.6*Math.abs(a))*(v*a<0?1:-1));fsMetal(fsMix(FSBAR,FSLEAF,u),h)}else{g.translate(-86,0);SPP=2;try{fsWpn(1,h,60,112)}finally{SPP=0}}g.restore()},
  fr(f,k){if(k===1&&!f.mv)fsMark(-1,-32,f.ht,['#fffbe0','#ff9a2a'],1,0);if(k===2)fsMark(-19.6,-30,f.ht,['#fff4d0','#ffb43a'],.55,PI/2)},
  /* the end: up from the anvil, whirled over the head, thrust, set down on its foot */
  W:e=>-.5-TAU*2.5*ease(clamp((e-.55)/1.15,0,1))-.0,
  fin(f,e){const A=[[0,{lean:.12,legs:[-.4,.3,.4,.14],ang:-.12,hand:[13.4,-32],back:[1,-30]}],[.5,{lean:0,legs:[-.3,.16,.3,.08],ang:-.5,hand:[4,-53.4],back:[1,-53]}],[1.72,{lean:0,legs:[-.34,.2,.34,.1],ang:-.02,hand:[4,-53.4],back:[1,-53]}],[1.95,{lean:-.16,legs:[.12,.5,-.52,.42],ang:.1,hand:[2,-36],back:[-13,-35]}],[2.06,{lean:.28,legs:[-.86,.66,.64,.1],ang:-.3,hand:[18,-35],back:[5,-33]}],[2.4,{lean:.25,legs:[-.84,.64,.62,.1],ang:-.27,hand:[17.6,-35],back:[4.6,-33]}],[2.68,{lean:0,legs:[-.12,.06,.14,.04],ang:-PI/2,hand:[15,-33.4],back:[-3.9,-25.7]}]],z=fsKeys(A,e);if(e>.5&&e<1.72)z.ang=fsWhirl(f.j.W(e)).ang;return z},
  ev(f,e){if(fsAtT(f,'a',.02))sfx('forge_done');if(fsAtT(f,'w',.6))sfx('swing_spear_heavy');if(fsAtT(f,'w2',1.15))sfx('swing_spear');if(fsAtT(f,'t',1.98)){sfx('tri_thrust');f.shk=1.8;const h=fsHand(f,92);fsAdd(f,14,{x:h[0]+14,y:h[1],a0:-.42,a1:.34,v0:150,v1:420,l:.36,c:[['#ffffff','#9ab4d8'],['#fff2c8','#ffb43a']]})}if(fsAtT(f,'p',2.66)){sfx('m_land',{v:.6});f.shk=2.2;fsDust(f,f.wx+15,8)}},
  fcam:()=>[-2,-58,1.14],
- ftool(f,e){const O=e<.5?lerp(-61,-42,ease(e/.5)):e<1.72?-42:e<2.06?lerp(-42,-16,ease((e-1.72)/.34)):e<2.4?-16:lerp(-16,-20,ease((e-2.4)/.28));if(e>.5&&e<1.72)g.scale(fsWhirl(f.j.W(e)).k,1);g.translate(O,0);weapon2(0,0,0,1,0,2)},
+ ftool(f,e){const O=e<.5?lerp(-61,-42,ease(e/.5)):e<1.72?-42:e<2.06?lerp(-42,-16,ease((e-1.72)/.34)):e<2.4?-16:lerp(-16,-20,ease((e-2.4)/.28));if(e>.5&&e<1.72)g.scale(fsWhirl(f.j.W(e)).k,1);g.translate(O,0);SPTL=ease(clamp((e-.12)/.42,0,1));   /* its tassel drops as he lifts it */try{weapon2(0,0,0,1,0,2)}finally{SPTL=1}},
  fbk(f,e){fsAnvilDraw(0);const a=clamp((e-.6)/.2,0,1)*clamp((1.86-e)/.16,0,1);fsRing(f.wx+3,-62,66,13,f.j.W(e),a,-1,FSCOLD)},
  ffr(f,e){const a=clamp((e-.6)/.2,0,1)*clamp((1.86-e)/.16,0,1);fsRing(f.wx+3,-62,66,13,f.j.W(e),a,1,FSCOLD);if(e>2&&e<2.4){const h=fsHand(f,10);fsRush(h[0],h[1],h[2],92,(e-2)/.4,FSCOLD)}if(e>2.75)fsGlintUp(e-2.75,f.wx+15,-50,-121)}};
 /* ---------- forging the axe: iron melted in a crucible, poured into a mould of stone, the mould broken off with a mallet */
@@ -21973,7 +22241,9 @@ FSJ.f3={t:'Making the Bow',did:'The Bow is made',C:['#a8e070','#3c7a24'],dn:4,st
  next(f,k){if(k===1)fsAdd(f,6,{k:'st',x:0,y:-32,w:24,a0:-1.8,a1:-1.3,v0:20,v1:44,l:1.3,s:1.1,c:FSST,vr:0})},
  bk(f,k){const q=clamp(f.q/.5,0,1),b=clamp((f.q-.5)/.3,0,1);if(k>=1)fsKettle(0);fsBench(q);
 
-  if(k<2)fsStave(q,b*(1-.06*f.hk),-31.6);else{const u=clamp((f.q-.8)/.18,0,1),x1=lerp(-36,37,u);g.save();g.beginPath();g.rect(x1,-80,90,70);g.clip();fsStave(1,1,-31.6);g.restore();g.save();g.beginPath();g.rect(-60,-80,x1+60,70);g.clip();g.translate(0,-33);g.rotate(-PI/2);fsWpn(3,0);g.restore();if(u<1){g.fillStyle='#e8ffd0';g.beginPath();star4(x1,-44+9*Math.pow((x1)/36,2),4+3*f.hk,T*3);g.fill();g.strokeStyle='rgba(244,241,230,.9)';g.lineWidth=.8;g.beginPath();g.moveTo(x1,-28);g.lineTo(-30+4*Math.sin(T*30)*f.hk,-33);g.stroke()}}
+  if(k<2)fsStave(q,b*(1-.06*f.hk),-31.6);else{const u=clamp((f.q-.8)/.18,0,1),x1=lerp(-36,37,u);g.save();g.beginPath();g.rect(x1,-80,90,70);g.clip();fsStave(1,1,-31.6);g.restore();g.save();g.beginPath();g.rect(-60,-80,x1+60,70);g.clip();g.translate(0,-33);g.rotate(-PI/2);SPP=u<1?3:0;try{fsWpn(3,0)}finally{SPP=0}g.restore();if(u<1){g.fillStyle='#e8ffd0';g.beginPath();star4(x1,-44+9*Math.pow((x1)/36,2),4+3*f.hk,T*3);g.fill();
+   /* the string: tied at the far end, slack at first, pulled straight blow by blow towards his fingers */
+   const G0=gxBowGeo(0),sg=13*(1-u)*(1-u)+1.5*Math.sin(T*46)*f.hk*(1-u),X0=G0.ty,Y0=-33-G0.tx,X1=-24-2*f.hk,Y1=-34;g.lineCap='round';for(const [w,c] of [[2.1,'rgba(30,18,10,.55)'],[1,'#f4f1e6']]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();g.moveTo(X0,Y0);g.bezierCurveTo(X0-16,Y0+3+sg*1.4,X1+16,Y1+5+sg*1.3,X1,Y1);g.stroke()}g.lineCap='butt'}}
   for(const x of [-31,29]){fsP(x-2.4,FSBN-8,x+2.6,FSBN-8,x+2.6,FSBN+1,x-2.4,FSBN+1);fsF(lg(x-2.4,0,x+2.6,0,'#8f96a8','#4a5064'),1.3)}},
  /* the end: the bow turned upright, an arrow of light drawn, shot through the ring that hangs from the beam */
  fin(f,e){const dr=e<.75?0:e<1.55?ease((e-.75)/.7):e<1.6?1-(e-1.55)/.05:0;f.dr=dr*17;return fsKeys([[0,{lean:.18,legs:[-.5,.4,.42,.2],ang:-1.5,hand:[12,-35],back:[2,-34]}],[.5,{lean:-.02,legs:[-.4,.2,.4,.12],ang:0,hand:[15,-40],back:[2,-40]}],[.75,{lean:-.02,legs:[-.44,.22,.42,.12],ang:0,hand:[16,-40.4],back:[3,-40.4]}],[1.5,{lean:-.1,legs:[-.56,.3,.46,.2],ang:.02,hand:[18,-40.6],back:[-12,-40.4]}],[1.55,{lean:-.1,legs:[-.56,.3,.46,.2],ang:.02,hand:[18,-40.6],back:[-12.2,-40.4]}],[1.66,{lean:-.04,legs:[-.52,.28,.44,.18],ang:.1,hand:[18.4,-39],back:[-17,-43]}],[2.5,{lean:-.04,legs:[-.5,.26,.42,.16],ang:.1,hand:[18,-39],back:[-16,-42]}],[3,{lean:0,legs:[-.12,.06,.14,.04],ang:-.5,hand:[13,-32],back:[-3.9,-25.7]}]],e)},
@@ -23334,11 +23604,12 @@ const ADT={
  wp:{d:k=>WP[k].info,h:'Weapons',ids:()=>WP.map((_,i)=>String(i)).filter(k=>k!=='7'||srLive()),n:k=>WP[k].n,ic:k=>icon('weapon',+k),tag:()=>'',own:k=>forged(+k),keep:k=>k==='0',use:k=>carried().includes(+k),cap:()=>2,u:['Carry','Carried'],uh:'carried'},
  sh:{d:k=>SH[k].d,h:'Shields',ids:()=>Object.keys(SH),n:k=>SH[k].n,ic:k=>icon('shield',k,0),tag:()=>'',own:k=>SAVE.shs[k]>0,use:k=>SAVE.she===k,cap:()=>1,u:['Carry','Carried'],uh:'carried',lv:[1,5],gl:k=>SAVE.shs[k]|0,sl:(k,n)=>{SAVE.shs[k]=n}},
  ar:{d:k=>armorDesc(k),h:'Armor',ids:()=>Object.keys(AR),n:k=>AR[k].n,ic:k=>icon('armor',k,SAVE.ar[k]?armLv(k):0),tag:k=>AR[k].slot,own:k=>!!SAVE.ar[k],use:k=>SAVE.aw.includes(k),cap:()=>Object.keys(AR).length,u:['Wear','Worn'],uh:'worn',lv:[1,ARUP+1],gl:k=>armLv(k)+1,sl:(k,n)=>{SAVE.al[k]=n-1}},
+ bp:{d:k=>'With it a forge can make the '+AR[k].n+'.',h:'Blueprints',ids:()=>Object.keys(AR),n:k=>AR[k].n,ic:k=>icon('bp',k),tag:k=>AR[k].slot,own:k=>!!(SAVE.bp&&SAVE.bp[k]),use:()=>false,cap:()=>0,u:null,uh:''},   /* u: null: it has no second button */
  pk:{d:k=>PK[k].d,h:'Perks',ids:()=>Object.keys(PK),n:k=>PK[k].n,ic:k=>icon('perk',k),tag:()=>'',own:k=>SAVE.perks.includes(k),use:k=>P.pk.includes(k),cap:()=>2,u:['Use','In use'],uh:'in use',lv:[1,5],gl:k=>clamp(SAVE.pl[k]|0,1,5),sl:(k,n)=>{SAVE.pl[k]=n}},
  rl:{d:k=>RL[k].d,h:'Relics',ids:()=>Object.keys(RL),n:k=>RL[k].n,ic:k=>icon('relic',k),tag:()=>'',own:k=>SAVE.relics.includes(k),use:k=>P.eq.includes(k),cap:()=>relCap(),u:['Use','In use'],uh:'in use'},
  rc:{d:k=>RC[k].d,h:'Races',ids:()=>Object.keys(RC),n:k=>RC[k].n,ic:k=>icon('race',k),tag:()=>'',own:k=>k==='human'||SAVE.races.includes(k),keep:k=>k==='human',use:k=>SAVE.race===k,cap:()=>1,u:['Choose','Current'],uh:''}};
-/* buttons: o.on green (owned, in use), o.pr a toggle that is pressed, o.dis greyed out, o.lab what a screen reader says */
-const adBt=(a,t,o)=>{o=o||{};return'<button data-adm="'+a+'"'+(o.on?' class="on"':'')+(o.pr!==undefined?' aria-pressed="'+(o.pr?'true':'false')+'"':'')+(o.lab?' aria-label="'+o.lab+'"':'')+(o.dis?' disabled':'')+'>'+t+'</button>'},
+/* buttons: o.on green (in use), o.rd red (takes something away), o.pr a toggle that is pressed, o.dis greyed out, o.lab what a screen reader says */
+const adBt=(a,t,o)=>{o=o||{};return'<button data-adm="'+a+'"'+(o.on?' class="on"':o.rd?' class="rd"':'')+(o.pr!==undefined?' aria-pressed="'+(o.pr?'true':'false')+'"':'')+(o.lab?' aria-label="'+o.lab+'"':'')+(o.dis?' disabled':'')+'>'+t+'</button>'},
  adEsc=t=>String(t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
  /* a chip: picture, name, a short state line and its buttons; the full description shows on hover (tip) */
  adChip=(ic,name,tag,btns,cls,tip)=>'<div class="adc '+(cls||'')+'"'+(tip?' title="'+adEsc(tip)+'"':'')+'>'+(ic===null?'':img(ic))+'<div class="tx"><b>'+name+'</b>'+(tag?'<small>'+tag+'</small>':'')+'<div class="bt">'+btns+'</div></div></div>',
@@ -23353,7 +23624,8 @@ function adFix(){
 /* owning: set directly, the same as a find (a first shield is put on, as a chest does) */
 function adGive(t,k){
  const had=Object.keys(SH).some(q=>SAVE.shs[q]>0);
- if(t==='wp')SAVE.wf[k]=1;else if(t==='sh')SAVE.shs[k]=Math.max(1,SAVE.shs[k]|0);else if(t==='ar')SAVE.ar[k]=1;
+ if(t==='wp'){SAVE.wf[k]=1;if(k==='6')SAVE.oq=(SAVE.oq|0)|4}   /* the trident stays locked until its quest is won (trLock): given here, the quest counts as won */
+ else if(t==='bp')SAVE.bp[k]=1;else if(t==='sh')SAVE.shs[k]=Math.max(1,SAVE.shs[k]|0);else if(t==='ar')SAVE.ar[k]=1;
  else if(t==='pk'){if(!SAVE.perks.includes(k))SAVE.perks.push(k);if(!SAVE.pl[k])SAVE.pl[k]=1}
  else if(t==='rl'){if(!SAVE.relics.includes(k))SAVE.relics.push(k)}else if(t==='rc'&&!SAVE.races.includes(k))SAVE.races.push(k);
  if(t==='sh'&&!had&&!SAVE.she)SAVE.she=k}
@@ -23362,7 +23634,8 @@ function adGive(t,k){
 function adDrop(t,k,lv){
  const D=ADT[t];
  if(lv!==undefined){if(D.lv&&D.own(k)&&D.gl(k)>lv)D.sl(k,lv);return}
- if(t==='wp'){delete SAVE.wf[k];SAVE.wl=carried().filter(w=>w!==+k)}
+ if(t==='wp'){delete SAVE.wf[k];if(k==='6')SAVE.oq=(SAVE.oq|0)&~4;SAVE.wl=carried().filter(w=>w!==+k)}   /* without the trident its quest can be won again */
+ else if(t==='bp')delete SAVE.bp[k];
  else if(t==='sh'){delete SAVE.shs[k];if(SAVE.she===k)SAVE.she=''}
  else if(t==='ar'){delete SAVE.ar[k];delete SAVE.al[k];SAVE.aw=SAVE.aw.filter(q=>q!==k)}
  else if(t==='pk'){SAVE.perks=SAVE.perks.filter(q=>q!==k);delete SAVE.pl[k];P.pk=P.pk.filter(q=>q!==k)}
@@ -23379,14 +23652,33 @@ function adRunSet(t,k,n,abs){
  /* a boon offer waiting to be taken drops the boons that are now full (taking a full one does nothing, and the way on waits for a boon) */
  if(b&&BOFF&&!BOFF.done){BOFF.ids=BOFF.ids.filter(q=>bo(q)<BOONS[q].max);if(!BOFF.ids.length)BOFF=null}
  return true}
+/* a whole picker at once (the owner, 2026-12-24: "for the debug menu add the ability to remove items"): c 'add' or 'rem', k a picker of ADT, 'bo' the boons, 'sk' the skills,
+   or 'all': everything this panel can give. What every hero has (the Sword, the human race) stays. admAct asks once more before a 'rem' */
+function adMany(c,k){
+ const play=mode==='play',rem=c==='rem',L=k==='all'?[...Object.keys(ADT),'bo','sk']:[k];let n=0;
+ if(!L.every(t=>ADT[t]||t==='bo'||t==='sk'))return'';
+ if(k!=='all'&&!play&&!ADT[k])return'!Boons and skills belong to a run: start or continue one first.';
+ if(rem&&L.includes('wp')&&P.w!==0&&(P.act||P.sk0))return'!Finish the attack in progress first.';
+ for(const t of L){if(t==='bo'||t==='sk'){if(play)for(const q of t==='bo'?Object.keys(BOONS):SK.map(s=>s.k))n+=adRunSet(t,q,rem?0:t==='bo'?BOONS[q].max:10,1);continue}
+  const D=ADT[t];for(const q of D.ids())if(rem?D.own(q)&&!(D.keep&&D.keep(q)):!D.own(q)){if(rem){adMark(t+':'+q);adDrop(t,q)}else adGive(t,q);n++}}
+ if(k==='all'&&rem){if(play&&P.sp>0){P.sp=0;if(CKA&&CKA.p)CKA.p.sp=0;n++}for(const m of ['iron','wood'])if(SAVE.mat[m]>0){SAVE.mat[m]=0;n++}}
+ if(!n)return rem?'!There is nothing to remove.':'!You have all of them already.';
+ adFix();adNorm();save();if(play)saveRun();if(rem)adSync();
+ const w=k==='all'?'Everything':'All '+(k==='bo'?'boons':k==='sk'?'skills':ADT[k].h.toLowerCase());
+ return w+(rem?k==='sk'?' are back at level 0.':k==='all'?' is gone. You still have the Sword.':k==='wp'?' but the Sword are gone.':' are gone.':k==='sk'?' are at level 10.':k==='all'?' is yours now.':' are yours now.')}
+/* the red "remove all" buttons ask once more: which one was pressed, and when */
+let adAsk='',adAskT=0;
+const adSure=a=>adAsk===a&&performance.now()-adAskT<6000;
 /* one admin button other than unlock, lock and teleport. Returns the line to show; one that starts with ! is a refusal */
 function adDo(c,k){
  if(!ADM)return'!';   /* admAct checks the lock first; this is a second guard */
  const play=mode==='play',run='!Boons, skills and skill points belong to a run: start or continue one first.';
- if(c==='sp'){const n=+k;if(!ADMSP.includes(n))return'';if(!play)return run;
+ if(c==='sp'){const n=k==='none'?-P.sp:+k;if(k!=='none'&&!ADMSP.includes(Math.abs(n)))return'';if(!play)return run;if(n<=0&&P.sp<=0)return'!You have no skill points.';const p0=P.sp;
   /* the points are also written into the checkpoint of this island, so they are still there after "quit and continue" in the middle of a fight */
-  P.sp=clamp(P.sp+n,0,99999);if(CKA&&CKA.p)CKA.p.sp=clamp((CKA.p.sp|0)+n,0,99999);saveRun();return'Added '+n+' skill points.'}
- if(c==='mat'){if(k!=='iron'&&k!=='wood')return'';SAVE.mat[k]=clamp((SAVE.mat[k]|0)+50,0,9999);save();return'Added 50 '+k+'.'}
+  P.sp=clamp(P.sp+n,0,99999);if(CKA&&CKA.p)CKA.p.sp=clamp((CKA.p.sp|0)+n,0,99999);saveRun();return n>0?'Added '+n+' skill points.':'Took away '+(p0-P.sp)+' skill points.'}
+ if(c==='mat'){const p=k.split(':'),m=p[0],w=p[1]||'';if(m!=='iron'&&m!=='wood'||!['','-1','none'].includes(w))return'';const n0=SAVE.mat[m]|0;if(w&&!n0)return'!You have no '+m+'.';
+  SAVE.mat[m]=w==='none'?0:clamp(n0+(w?-50:50),0,9999);save();return w?'Took away '+(n0-SAVE.mat[m])+' '+m+'.':'Added 50 '+m+'.'}
+ if(c==='add'||c==='rem')return adMany(c,k);
  if(c==='bp'){let n=0;for(const q in AR)if(!arPlan(q)){SAVE.bp[q]=1;n++}save();return n?'You have every blueprint now. Make the armor at a forge.':'You already have every blueprint.'}
  if(c==='boons'||c==='stats'){if(!play)return run;let n=0;
   if(c==='boons')for(const q in BOONS)n+=adRunSet('bo',q,BOONS[q].max,1);else for(const s of SK)n+=adRunSet('sk',s.k,10,1);
@@ -23462,26 +23754,29 @@ function renderAdm(){
  if(!ADM){$('adl').innerHTML='';return}
  /* the list is drawn again after every button: keyboard focus goes back to the button that was pressed */
  const ae=document.activeElement,fo=ae&&ae.dataset&&ae.dataset.adm?ae.dataset.adm:'';
- const play=mode==='play',ro=!play,mat='Forge materials: '+(SAVE.mat.iron|0)+' iron, '+(SAVE.mat.wood|0)+' wood.';
- let h='<h3>Quick actions</h3><p class="info">'+(play?'You have '+P.sp+' skill points. Boons, skills and skill points belong to this run, and what this panel gives is also written into this island\'s checkpoint, so it is still there after quit and continue.':'Greyed out: boons, skills and skill points belong to a run. Start or continue one, then open the camp again.')+'</p>';
- h+='<div class="bt">'+adBt('boons','Give all boons',{dis:ro})+adBt('stats','Max stats',{dis:ro})+ADMSP.map(n=>adBt('sp:'+n,'+'+n+' skill points',{dis:ro})).join('')+'</div>';
- h+='<p class="info">'+mat+'</p><div class="bt">'+adBt('all','Unlock everything')+adBt('max','Max all upgrades')+adBt('rc:all','Unlock all races')+adBt('mat:iron','+50 iron')+adBt('mat:wood','+50 wood')+adBt('bp','All blueprints')+'</div>';
+ const play=mode==='play',ro=!play;
+ let h='<h3>Quick actions</h3><p class="info">'+(play?'Boons, skills and skill points last until this run ends. Everything you change here is saved.':'Greyed out: boons, skills and skill points belong to a run. Start or continue one, then open the camp again.')+'</p>';
+ /* what is counted: take away on the left, give on the right */
+ const cnt=(ic,nm,n,less,more)=>'<div class="adq">'+icU(ic)+'<b>'+nm+'</b><span class="bt">'+less+'<b class="adn">'+n+'</b>'+more+'</span></div>',mt=m=>{const n=SAVE.mat[m]|0;return cnt(m,m==='iron'?'Iron':'Wood',n,adBt('mat:'+m+':none','None',{rd:1,dis:!n,lab:'Take away all '+m})+adBt('mat:'+m+':-1','&minus;50',{rd:1,dis:!n,lab:'Take away 50 '+m}),adBt('mat:'+m,'+50',{lab:'Add 50 '+m}))};
+ h+='<div class="adqs">'+cnt('skills','Skill points',play?P.sp:0,adBt('sp:none','None',{rd:1,dis:ro||P.sp<=0,lab:'Take away all skill points'})+[50,10].map(n=>adBt('sp:-'+n,'&minus;'+n,{rd:1,dis:ro||P.sp<=0,lab:'Take away '+n+' skill points'})).join(''),ADMSP.map(n=>adBt('sp:'+n,'+'+n,{dis:ro,lab:'Add '+n+' skill points'})).join(''))+mt('iron')+mt('wood')+'</div>';
+ h+='<div class="bt">'+adBt('add:all','Add everything')+adBt('max','Max all upgrades')+adBt('boons','Give all boons',{dis:ro})+adBt('stats','Max stats',{dis:ro})+adBt('rem:all',adSure('rem:all')?'Sure? Press again':'Remove everything',{rd:1})+'</div>';
+ const many=(t,n,of,off)=>'<span class="bt adm">'+adBt('add:'+t,'Add all',{dis:off||n>=of})+adBt('rem:'+t,adSure('rem:'+t)?'Sure? Press again':'Remove all',{rd:1,dis:off||n<1})+'</span>';
  /* this run: boons and skills */
  const bl=Object.keys(BOONS),nb=bl.filter(k=>bo(k)>0).length,nf=bl.filter(k=>bo(k)>=BOONS[k].max).length;
  h+='<h3>This run <span class="nt">Boons and skills, until the run ends</span></h3>'+'<div'+(ro?' class="adoff"':'')+'>';
- h+='<p class="adh"><b>Boons</b> <span class="nt">'+nb+' of '+bl.length+' held, '+nf+' fully stacked</span></p><div class="adg">'+bl.map(k=>{const b=BOONS[k],n=bo(k);
+ h+='<p class="adh"><b>Boons</b> <span class="nt">'+nb+' of '+bl.length+' held, '+nf+' fully stacked</span>'+many('bo',nb,nf>=bl.length?nb:nb+1,ro)+'</p><div class="adg">'+bl.map(k=>{const b=BOONS[k],n=bo(k);
   return adChip(icon('boon',k),b.n,n>=b.max?'Fully stacked':n?'Held':'Not held',adStep('lv:bo:'+k,b.n,n,0,b.max,ro,'copies of '),(n?'adu':'adx')+' pab',b.d)}).join('')+'</div>';
- h+='<p class="adh"><b>Skills</b> <span class="nt">level 0 to 10</span></p><div class="adg">'+SK.map(s=>{const l=play?P.sk[s.k]|0:0;
+ h+='<p class="adh"><b>Skills</b> <span class="nt">level 0 to 10</span>'+many('sk',SK.filter(s=>play&&P.sk[s.k]>0).length,SK.every(s=>play&&P.sk[s.k]>=10)?0:99,ro)+'</p><div class="adg">'+SK.map(s=>{const l=play?P.sk[s.k]|0:0;
   return adChip(null,s.n,s.d,adStep('lv:sk:'+s.k,s.n,l,0,10,ro,'the level of '),(l?'adu':'adx')+' pab',s.d)}).join('')+'</div></div>';
  /* kept forever: one picker per table */
- h+='<h3>Kept forever <span class="nt">Owned by this save</span></h3><p class="info">Green means owned or in use. Press a green button again to undo it: removing an item also takes it off. '+(play&&!campFull()?'These changes work in the middle of a fight too.':'')+'</p>';
- for(const t of ['wp','sh','ar','pk','rl','rc']){const D=ADT[t],ids=D.ids(),own=ids.filter(k=>D.own(k)),use=own.filter(k=>D.use(k)),cap=D.cap();
-  h+='<p class="adh"><b>'+D.h+'</b> <span class="nt">'+own.length+' of '+ids.length+' owned'+(D.uh?', '+use.length+' of '+cap+' '+D.uh:', current: '+ids.filter(k=>D.use(k)).map(D.n).join(''))+(D.lv?', level '+D.lv[0]+' to '+D.lv[1]:'')+'</span></p><div class="adg">'+ids.map(k=>{
+ h+='<h3>Kept forever <span class="nt">Owned by this save</span></h3><p class="info">Red takes an item away for good. Green: you carry or wear it, press it to put it down.'+(play&&!campFull()?' This works in the middle of a fight too.':'')+'</p>';
+ for(const t of ['wp','sh','ar','bp','pk','rl','rc']){const D=ADT[t],ids=D.ids(),own=ids.filter(k=>D.own(k)),use=own.filter(k=>D.use(k)),cap=D.cap();
+  h+='<p class="adh"><b>'+D.h+'</b> <span class="nt">'+own.length+' of '+ids.length+' owned'+(!D.u?'':D.uh?', '+use.length+' of '+cap+' '+D.uh:', current: '+ids.filter(k=>D.use(k)).map(D.n).join(''))+(D.lv?', level '+D.lv[0]+' to '+D.lv[1]:'')+'</span>'+many(t,own.filter(k=>!(D.keep&&D.keep(k))).length,own.length<ids.length?99:0)+'</p><div class="adg">'+ids.map(k=>{
    const o=D.own(k),u=o&&D.use(k),full=!u&&cap>1&&use.length>=cap,nm=D.n(k);
-   const b=adBt('own:'+t+':'+k,o?(D.keep&&D.keep(k)?'&#10003; Always owned':'&#10003; Owned'):'Own',{on:o,pr:o,dis:o&&!!D.keep&&D.keep(k),lab:(o?'Remove ':'Own ')+nm})
-    +adBt('use:'+t+':'+k,u?D.u[1]:D.u[0],{on:u,pr:u,dis:!o||(u&&t==='rc')||full,lab:D.u[0]+' '+nm})
+   const kp=!!D.keep&&D.keep(k),b=(kp?'':adBt('own:'+t+':'+k,o?'Remove':'Add',{rd:o,lab:(o?'Remove ':'Add ')+nm}))
+    +(D.u?adBt('use:'+t+':'+k,u?D.u[1]:D.u[0],{on:u,pr:u,dis:!o||(u&&t==='rc')||full,lab:D.u[0]+' '+nm}):'')
     +(D.lv?'<span class="palv">Level '+adStep('lv:'+t+':'+k,nm,o?D.gl(k):D.lv[0],D.lv[0],D.lv[1],!o,'the level of ')+'</span>':'');
-   return adChip(D.ic(k),nm,D.tag(k),b,u?'adu':o?'':'adx',D.d(k))}).join('')+'</div>'}
+   return adChip(D.ic(k),nm,[D.tag(k),kp?'Always owned':o?'Owned':'Not owned'].filter(Boolean).join(' &middot; '),b,u?'adu':o?'':'adx',D.d(k))}).join('')+'</div>'}
  h+='<h3>Teleport</h3><p class="info">'+(play?'Jumps':'Continues your saved run, or starts a new one, and jumps')+' straight to an island, with full health. The island you leave is not finished for you.</p><div class="bt">'+STN.map((n,s)=>admB('tp:'+s,(s+1)+' &middot; '+n+(MINI[s]?' (mini boss)':''),play&&CUR.s===s)).join('')+admB('tp:'+NS,'Castle &middot; Count Carmine',play&&CUR.s===NS)+'</div>';
  h+='<h3>Lock</h3><div class="bt">'+admB('lock','Lock the admin panel')+'</div>';
  $('adl').innerHTML=h;
@@ -23494,6 +23789,7 @@ function admAct(a){
  const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),k=i<0?'':a.slice(i+1);admM='';adNo=false;
  if(c==='lock'){ADM=false;sfx('ui_click');return false}
  if(c==='tp'){const r=/^\d{1,2}$/.test(k)&&admGo(+k);sfx(r?'ui_click':'ui_deny');return r}
+ if(c==='rem'&&!adSure(a)){adAsk=a;adAskT=performance.now();admM='Press the red button once more to remove '+(k==='all'?'everything':'them all')+'.';sfx('ui_click');return false}adAsk='';
  const m=adDo(c,k);adNo=!m||m[0]==='!';admM=m.replace(/^!/,'');sfx(adNo?'ui_deny':'ui_click');
  return false}
 /* teleport: island s of this run (0 is the first island, NS the castle). From the title screen the saved run is continued first, or a new one begun */
@@ -25191,7 +25487,7 @@ function drawWorld(){
  if(B&&!B.scGone)drawB();else if(B&&B.rm)rmDraw(B.rm);
  drMid();jxoCamp(0);if(SCN)scDraw('bk');
  if(SCN&&PZ){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ.x||0),scFloor(P.x+(PZ.x||0),Math.min(G,P.y+(PZ.y||0))-6)+2,15,4,0,0,TAU);g.fill()}else izShade(P.x,P.y,15,.25);
- PSMD=1;try{drawP()}finally{PSMD=0}qfShim();   /* psm: only this hero blends */
+ thcDraw(0);PSMD=1;try{drawP()}finally{PSMD=0}qfShim();thcDraw(1);   /* psm: only this hero blends */
  jxoFront();jxoCamp(1);if(SCN)scDraw('fr');
  if(P.hk&&P.sk0){const bw=46,bx=P.x-bw/2,by=P.y-98;uiThin(bx,by,bw,5,P.hf,WP[P.w].lc)}
  enemies.forEach(o=>{if(FLY[o.t]&&!o.dead)drawE(o)});
