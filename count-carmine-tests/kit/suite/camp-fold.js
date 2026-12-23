@@ -25,7 +25,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  CUR.forge=1;cleared=true;openMenu('forge');render();tabs.push(['forge',snap('forge')]);
  CUR.shop=[{k:'boon',id:'might',cost:1,sold:0},{k:'armor',id:Object.keys(AR)[2],cost:1,sold:0}];CUR.goal='rest';mtab='shop';openMenu('shop');render();tabs.push(['shop',snap('shop')]);
  openMenu('admin');render();tabs.push(['admin',snap('admin')]);ADM=true;render();render();tabs.push(['admin unlocked',snap('admin')]);ADM=false;render();
- const unknown=[],arrows=[],starts=[],OPEN=['forge:Make a weapon'];   /* shows although it is not its tab's first section */
+ const unknown=[],arrows=[],starts=[],OPEN=['forge:Armor','forge:Make a weapon'];   /* these show although they are not their tab's first section */
  for(const [t,L] of tabs){let first=true;for(const h of L){const k=h.k,fixed=k==='bnh'||k==='rth';
    if(!fixed&&!CFT[k])unknown.push(k);if(h.n!==(fixed?0:1))arrows.push([k,h.n]);
    if(h.hid)continue;   /* a box the game keeps hidden (the online save; the lock once unlocked) */
@@ -33,10 +33,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  out.data.tabs=tabs.map(([t,L])=>t+': '+L.map(h=>h.k).join(', '));
  rec('every section heading of every tab is in CFT (or is the boon offer or the way ahead)',!unknown.length,unknown);
  rec('one arrow per heading after the camp drew it twice; none on the boon offer and the way ahead',!arrows.length,arrows);
- rec('each tab opens with its first section showing and the others folded (the forge shows both); the boon offer and the way ahead show',!starts.length,starts);
+ rec('each tab opens with its first section showing and the others folded (the forge shows all three); the boon offer and the way ahead show',!starts.length,starts);
  /* 1b. the forge: Enhance a weapon on top and showing, with a button in view for each weapon carried; The forge under it, showing too */
  {const L=tabs.find(t=>t[0]==='forge')[1];
-  rec('the forge tab: Enhance a weapon is its first section and shows, Make a weapon comes next and shows too',L.length===2&&L[0].k==='forge:Enhance a weapon'&&L[0].sh===true&&L[1].k==='forge:Make a weapon'&&L[1].sh===true,L.map(h=>h.k+' '+h.sh));
+  rec('the forge tab: Enhance a weapon first, then Armor, then Make a weapon, all three showing',L.length===3&&L[0].k==='forge:Enhance a weapon'&&L[1].k==='forge:Armor'&&L[2].k==='forge:Make a weapon'&&L.every(h=>h.sh===true),L.map(h=>h.k+' '+h.sh));
   CUR.forge=1;cleared=true;gs.fu=0;openMenu('forge');render();const eb=[...$('fgel').querySelectorAll('[data-enh]')];
   rec('every weapon carried has its Enhance button in view, and it can be pressed',eb.length===carried().length&&eb.length>0&&eb.every(visible)&&eb.every(b=>!b.disabled),{n:eb.length,c:carried(),vis:eb.map(visible),dis:eb.map(b=>b.disabled)});
   sgSet('cfold','d');CFO=null;render();

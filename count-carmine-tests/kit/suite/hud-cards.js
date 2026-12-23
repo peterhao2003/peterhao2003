@@ -60,7 +60,7 @@ try{window.__noCamp=1;
  rec('island line: goal and tags',hdIsleTx(dd)==='Break the totems, then beat all enemies. Bigger reward. Forge. Watch out: lightning.'&&hdIsleTx({kind:'boss'})===''&&hdIsleTx({kind:'rest'})==='No fight: full heal, a merchant and a forge.',{t:hdIsleTx(dd)});
  /* the shop */
  camp();CUR.shop=[{k:'boon',id:'yank',cost:1,sold:0},{k:'armor',id:'boots',cost:1,sold:0},{k:'gear',id:'sh:lng',cost:1,sold:0},{k:'gear',id:'second',cost:1,sold:0}];CUR.goal='rest';mtab='shop';openMenu('shop');
- rec('the merchant\'s cards are shortened too, full text kept',$('shl').querySelectorAll('details.hdd').length>=3&&$('shl').innerHTML.includes(html(uiCw(bdesc('yank'))))&&$('shl').textContent.includes('You put it on at once'),{n:$('shl').querySelectorAll('details.hdd').length});closeMenu();
+ rec('the merchant\'s cards are shortened too, full text kept',$('shl').querySelectorAll('details.hdd').length>=3&&$('shl').innerHTML.includes(html(uiCw(bdesc('yank'))))&&$('shl').textContent.includes('With this blueprint you can make them at any forge from 7 iron.'),{n:$('shl').querySelectorAll('details.hdd').length});closeMenu();
  /* the player's own keys */
  camp(rich);sgBind('g',0,'k');sgBind('q',0,'mouse2');openMenu('inv');
  const t1=det(cardOf('invl','Sword')).querySelector('.hds').textContent,t2=det(cardOf('invl','Daggers')).querySelector('.hds').textContent;
