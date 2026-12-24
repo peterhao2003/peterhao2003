@@ -39,6 +39,7 @@ try{
  rec('at x '+OQH.SEE+' it wakes (the banner names it) and its first attack starts '+(t1===null?'never':t1.toFixed(2))+' s later (3.2)',woke&&said&&t1!==null&&t1>3&&t1<3.4,{woke,said,t1});
  {let n=0;run(12,()=>{P.x=300;P.hp=P.mh;n=Math.max(n,gs.oqW.length)});rec('once awake it stays awake when the hero flees to the far end',n>0&&st.in===1,{n})}
  /* ---- 4. the sweep reaches as far as the neck ---- */
+ b=ocean(3,1,400);   /* a new fight: she stands at the wall again (she walks, see ocean-hydra-walk) */
  for(const [x,hit] of [[OQH.BX-OQH.SWP-30,0],[OQH.BX-OQH.SWP+30,1],[OQH.BX-200,1],[OQH.XR,1]]){b=ocean(3,1,x);st=b.st;P.hurt=0;oqhGo(b,st.hd[0],'sweep');const w=gs.oqW[0],x0=w.x,w0=w.w;run(3,()=>{P.x=x;P.y=G;P.vy=0;return !!w.done&&!(w.last>0)});
   rec('sweep: a hero on the floor at x '+x+' is '+(hit?'hit':'out of its reach'),w.done&&w.res===hit&&x0===OQH.BX-OQH.SWP&&w0===OQH.SWP+40,{res:w.res,x0,w0})}
  /* ---- 5. the camera looks ahead in this hall only ---- */

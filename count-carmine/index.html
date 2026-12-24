@@ -21148,6 +21148,7 @@ function oqBoth(k){const b=gs.oqB;if(b&&b.oqvRm!==undefined){if(b.oqvRm&&b.oqvRm
 function oqBack(){
  oqvLight();oqvSway();
  oqBoth('bk');
+ if(gs.oqStp&&gs.oqStp.length)oqmStumps();
  const hp=oqHid()?P.oqPx:null;for(const p of gs.oqPil||[])if(p.x!==hp)oqPilDraw(p)}
 /* in front of everything in the world (in place of wtFront): the pillar the hero hides behind, the boss's front layer, parts, warnings, bubbles, the blue of the deep */
 function oqFront(){
@@ -21768,8 +21769,8 @@ const OQH={W:2000,PIL:[165,450,735,1020,1310],HP:[800,900,1000],R:44,RCH:440,BX:
  SLP:[[1500,-64],[1506,-170],[1560,-236]],   /* asleep against the body */
  GAP:[2.4,2,1.7],GODG:.85,   /* seconds from the start of one attack to the start of the next, by stage; on God times GODG */
  LAND:.7,HAFT:1.6,HGAP:9,WAKE:2,DAZE:2.2,LIE:1.6,FADE:1.1,RR:1.5,RAGEAT:.45,   /* see the header; RR: how long a head roars when it wakes or rages; WAKE: a head that wakes does not attack for this long; DAZE: a head whose bite or bash was parried; LIE, FADE: a head that dropped off lies on the sea floor this long, then dissolves in this time */
- PAT:[['bite','frenzy','sweep','tail','bite','hide'],['volley','beam','whirl','volley','tail','hide'],['bash','geyser','hide','bash','tail','geyser']],   /* what the awake head does, in a loop */
- RAGE:['geyser','bash','whirl','hide','tail','bash'],   /* the last head in its rage */
+ PAT:[['bite','frenzy','stomp','tail','bite','sweep','hide'],['volley','beam','stomp','whirl','volley','tail','hide'],['bash','stomp','geyser','hide','bash','tail','geyser']],   /* what the awake head does, in a loop */
+ RAGE:['stomp','bash','geyser','whirl','hide','tail','bash'],   /* the last head in its rage */
  /* every blue warning is longer than the longest heavy swing under water (1.3 s), so a hero can always still raise the shield */
  /* t warning; fz: the shape follows the hero until this long before it goes off; r radius; h height; pc share of max health; rec: how long the head stays out afterwards;
     last: how long its picture stands solid and hurts; v: how fast it travels, px a second */
@@ -21782,15 +21783,96 @@ const OQH={W:2000,PIL:[165,450,735,1020,1310],HP:[800,900,1000],R:44,RCH:440,BX:
   whirl:{f:'whirl',t:4.2,r:112,R:470,far:255,pull:62,pc:.26,rec:.7},   /* R: how far it draws the hero, far: how far from him it opens, pull: px a second at its heart */
   bash:{f:'bash',t:1.6,fz:.8,r:70,pc:.24,cost:26,rec:.7},
   geyser:{f:'geyser',t:2,n:2,gap:.95,w:84,sp:170,pc:.24,rec:.9,last:.22},   /* two rows of jets, sp apart; the second row stands in the gaps of the first */
+  stomp:{f:'stomp',t:2.7,h:56,wl:120,far:640,v:1250,nr:90,nh:96,pc:.26,rec:1.2,last:.62},   /* she rears up and comes down (oqm): the ridge that runs along the floor is h high, wl wide and runs far; nr, nh: how far before her claws and how high it hurts where she lands */
   hide:{f:'hide',t:3.4,pc:.4,rec:1.4,last:.3,v:5600}},
  C:{sk:['#4fa254','#479a58','#409057'],dk:['#236040','#205a44','#1c523f'],cr:['#e0483a','#ffd24a','#ff9a3d'],wd:'#56705f',bel:'#ecd98a',ol:'#04121e',
   hd:['#ffb38a','#c8ff6a','#e2b8ff']}};   /* skin, shade and crest of each head; the skin of a head that has dropped off; belly; outline; the colour of each head's attack to hide from */
 let oqhBC=null;
+/* ================= oqm: the Hydra walks =================
+   The owner, 2026-12-23: "can you also allow the hyrdra to move? i think it makes the fight more intresting".
+   OQM keeps her places as she stands at the wall; x says how far she has come from there (0: at the wall, below 0: towards the hero), y how deep her body has
+   sunk into its legs, a how far she has reared up (she turns about her haunch). oqmPut writes the three into every number of OQH that a rule or a picture reads:
+   the chest, the hero's bound, the necks, where the heads hang and sleep, the circles of her body. So a blow, a warning and a picture never disagree about where she is.
+   How she moves: between two attacks, and while she bites, bashes or spits, she walks to the distance her next attack wants (GD): near for a bite, back for a beam.
+   Every other attack begins only when she stands (oqhNext), and nobody is hurt by her walking: her chest only pushes the hero before it. She gains ground: she
+   never goes back more than BACK from the farthest place she has reached, and how far she may come is LIM, by stage, so that three pillars always stand.
+   A pillar her claws reach breaks (oqmCrush); a hero hidden behind it stands in the open. The attack to hide from warns long enough for this hero to reach the
+   next one (oqmHideT). When a head falls she is thrown back (oqmRecoil).
+   The stomp (purple): she rears up, staggers forward on her hind legs and comes down; where her feet land it hurts, and the floor's slabs rise in a ridge that
+   runs away from her: swim above it. No dice in here: her steps follow from the hero's place and the clock */
+const OQM={x:0,y:0,a:0,v:0,BX:OQH.BX,XR:OQH.XR,NK:OQH.NK.map(q=>q.slice()),HOME:OQH.HOME.map(q=>q.slice()),SLP:OQH.SLP.map(q=>q.slice()),
+ PX:OQH.W-205,PY:105,   /* the haunch she turns about: x, y above the floor */
+ LIM:[-310,-420,-590],V:[54,64,76],BACK:50,RUN:150,   /* how far she comes and how fast she walks, by stage; how far she goes back at most (little: she presses on, and whoever stands at her heads can strike them); how far she is thrown back when a head falls */
+ GD:{bite:185,frenzy:165,sweep:240,tail:210,volley:235,beam:260,whirl:240,bash:175,geyser:230,hide:200,stomp:215},   /* how far before her chest she wants the hero for each attack */
+ GO:{bite:1,frenzy:1,bash:1,volley:1},   /* the attacks she walks in */
+ REAR:.31,LUNGE:120,TOE:1478,   /* how far she rears up; how far forward the stomp carries her; how far her claws reach before her at the wall */
+ LG:[[85,298,1],[142,298,0],[318,298,1],[278,298,0]]};   /* her feet: near fore, far fore, near hind, far hind: the ankle in the measures of her picture (its floor at 320); 1: on the near side */
+/* a place on her body as she stands at the wall -> where it is now */
+const oqmT=(x,y)=>{const M=OQM,c=Math.cos(M.a),s=Math.sin(M.a),u=x-M.PX,v=y-(G-M.PY);return[M.PX+M.x+u*c-v*s,G-M.PY+M.y+u*s+v*c]};
+function oqmPut(b,x,y,a){const M=OQM,put=(T,F,q)=>{for(let i=0;i<3;i++){const n=oqmT(F[i][0],G+F[i][1]);T[i][0]=n[0]+q;T[i][1]=n[1]-G}};M.x=x;M.y=y;M.a=a;OQH.BX=M.BX+x;OQH.XR=M.XR+x;
+ put(OQH.NK,M.NK,0);put(OQH.SLP,M.SLP,0);put(OQH.HOME,M.HOME,M.v*.27);   /* the heads glide after their places: a little ahead, so that they do not trail */
+ for(const z of b.pz||[])if(z.oqz){const n=oqmT(z.oqz[0],G+z.oqz[1]);z.x=n[0];z.y=n[1]}}
+/* a new fight: she stands at the wall. wa: v her speed, vy va how fast she sinks and turns, far the farthest she has come, rc thrown back, lu the stomp, hold: she stops for an attack;
+   ft the four feet: x where it stands (as far from its place at the wall), s 0 planted, 1 about to lift, 2 in the air, air 1 while she is reared up */
+function oqmNew(b){OQM.v=0;gs.oqStp=[];b.st.wa={v:0,vy:0,va:0,far:0,pr:0,nw:1,on:0,hold:0,rc:null,lu:null,sc:0,ft:OQM.LG.map(()=>({x:0,s:0,u:1,x0:0,le:0,T:.4,H:14,l:0,d:0,air:0}))};oqmPut(b,0,0,0)}
+/* beaten: she stands on her four feet where she is */
+function oqmCalm(b){const m=b.st.wa;m.v=m.vy=m.va=OQM.v=0;m.rc=m.lu=null;oqmPut(b,OQM.x,0,0);for(const f of m.ft){f.x=OQM.x;f.s=f.l=f.air=0;f.u=1}
+ for(const p of gs.oqStp||[])if(p.T===undefined)p.T=T-(b.t-p.t)}   /* her own clock stands still while a scene plays: a pillar that is just toppling goes on by the clock of the pictures */
+const oqmStands=(b,k)=>{const m=b.st.wa;return Math.abs(m.v)<.5&&!m.rc&&(k!=='stomp'||m.ft.every(f=>!f.s&&!f.air)&&Math.abs(OQM.a)<.01)};
+/* how long the attack to hide from warns: long enough for this very hero to end the longest heavy swing and to swim to the next pillar (full armor makes slow: 41 px a second), at most 6.5 s */
+function oqmHideT(){const l=gs.oqPil||[],d=l.length?Math.min(...l.map(p=>Math.abs(p.x-P.x))):0;return clamp(1.65+(d+50-OQ_HIDR)/Math.max(30,P.spd*wtSpd()),OQH.A.hide.t,6.5)}
+/* where she wants to stand now; null: she stays */
+function oqmWant(b,h){const st=b.st,m=st.wa;if(!st.in||st.cd>1e6||m.hold||!h||h.daze>0||h.wk>0||h.rr>0||h.a&&!OQM.GO[h.a.f])return null;
+ const p=st.rage?OQH.RAGE:OQH.PAT[h.i];return clamp(P.x+OQM.GD[h.a?h.a.f:p[h.n%p.length]]-OQM.BX,OQM.LIM[st.stg-1],Math.min(0,m.far+OQM.BACK))}
+/* the stomp by the clock of its warning, t of T seconds: she crouches, rears up, staggers half the way forward, falls */
+function oqmRear(l,t,T){const E=u=>u*u*(3-2*u),A=.4,B=1.1,F=T-.2,R=OQM.REAR;
+ if(t<A){const u=E(t/A);return[l.x0,9*u,-.05*u]}
+ if(t<B){const e=1-Math.pow(1-(t-A)/(B-A),2.6);return[l.x0,9*(1-e),lerp(-.05,R,e)]}
+ if(t<F){const u=(t-B)/(F-B);return[l.x0-l.D*.5*u,0,R+.013*Math.sin((t-B)*8.5)*Math.min(1,u*5)]}
+ const u=clamp((t-F)/(T-F),0,1);return[l.x0-l.D*(.5+.5*u*u),7*u*u,lerp(R,-.045,u*u)]}
+/* one step of time: her body, her feet, what she breaks and what she pushes along */
+function oqmStep(b,dt){const M=OQM,st=b.st,m=st.wa,h=st.hd.find(q=>q.m===1),a=h&&h.a,w=a&&a.f==='stomp'&&!a.ws[0].done?a.ws[0]:null;let x=M.x,y=M.y,r=M.a;
+ if(w&&m.lu){const q=oqmRear(m.lu,w.m-w.t,w.m);m.v=(q[0]-x)/dt;x=q[0];y=q[1];r=q[2];m.vy=m.va=0;if(r>.04)for(let i=0;i<2;i++){const f=m.ft[i];f.air=1;f.s=f.l=0;f.x=x}}
+ else{m.lu=null;
+  if(m.rc){const c=m.rc;c.t+=dt;const u=clamp(c.t/c.T,0,1),n=lerp(c.x0,c.x1,1-Math.pow(1-u,2.2));m.v=(n-x)/dt;x=n;if(u>=1){m.rc=null;m.v=0}}
+  else{let n=oqmWant(b,h),d=n===null?0:n-x;if(n===null)m.on=0;else if(Math.abs(d)>26)m.on=1;else if(Math.abs(d)<3)m.on=0;if(!m.on)d=0;
+   const v=M.V[st.stg-1]*(DIFF>=3?1.15:1)*(d>0?.6:1)*(1+.6*clamp((Math.abs(d)-150)/250,0,1)),g0=d?sgn(d)*Math.min(v,12+Math.abs(d)*2):0,k=(d?190:280)*dt;
+   m.v+=clamp(g0-m.v,-k,k);const n1=clamp(x+m.v*dt,Math.min(x,M.LIM[st.stg-1]),0);if(n1===x)m.v=0;x=n1}
+  /* her weight on its legs: two springs, set swinging by every step (oqmThud) and by the stomp */
+  m.vy+=(-150*y-14*m.vy)*dt;y+=m.vy*dt;m.va+=(-120*r-15*m.va)*dt;r+=m.va*dt;if(Math.abs(y)<.05&&Math.abs(m.vy)<.8)y=m.vy=0;if(Math.abs(r)<6e-4&&Math.abs(m.va)<.006)r=m.va=0;
+  if(m.ft[0].air&&r<.05)oqmDown4(b,x,.6)}
+ m.far=Math.min(m.far,x);M.v=m.v;oqmPut(b,x,y,r);oqmFeet(b,dt);oqmCrush(b);
+ for(const d of gs.oqDr||[])if(d.x>OQH.XR-12)d.x=OQH.XR-12;for(const d of drops)if(d.x>OQH.XR-8)d.x=OQH.XR-8}   /* what lies on the floor before her she pushes along: it stays in reach */
+/* the forefeet are back on the floor */
+function oqmDown4(b,x,k){const F=b.st.wa.ft;F[0].x=x-9;F[1].x=x+5;for(let i=0;i<2;i++){F[i].air=F[i].s=F[i].l=0;F[i].H=14*k;oqmThud(b,i)}}
+/* the stomp lands (oqhHit) */
+function oqmLand(b){const m=b.st.wa,l=m.lu;if(!l)return;m.lu=null;oqmPut(b,l.x0-l.D,7,-.045);m.far=Math.min(m.far,OQM.x);oqmDown4(b,OQM.x,1.2);m.v=OQM.v=0;m.vy=70;m.va=-.12;shake=Math.max(shake,17);hst=Math.max(hst,.05);oqmCrush(b)}
+/* thrown back, her claws scrape over the floor */
+function oqmRecoil(b){const m=b.st.wa,x1=Math.min(0,OQM.x+OQM.RUN);m.lu=null;m.on=m.hold=0;m.va+=1.1;m.far=x1;if(x1-OQM.x<8)return;m.rc={t:-.12,T:1.25,x0:OQM.x,x1};sfx('oqh_slide',{x:OQH.BX})}
+/* a foot comes down */
+function oqmThud(b,i){const m=b.st.wa,f=m.ft[i],k=clamp(f.H/14,.4,1.2),x=OQH.W-540+OQM.LG[i][0]+f.x;f.H=14;m.vy+=(i<2?72:44)*k;m.va+=(i<2?-.3:.2)*k;oqhFx(b,'step',{h:0,x,p:k,nr:OQM.LG[i][2],d:.8});if(b.t-(m.tS||-9)>=.18){m.tS=b.t;sfx('oqh_step',{x,v:k*(i<2?1:.7),p:i<2?1:.88})}   /* two feet that land together make one sound */
+ shake=Math.max(shake,(i<2?2.6:1.5)*k)}
+/* her feet: a planted foot stays where it is while her body goes over it; two feet that stand crosswise step together, the hind one a little later */
+function oqmFeet(b,dt){const M=OQM,m=b.st.wa,F=m.ft,x=M.x,d=m.v<-5?-1:m.v>5?1:0,v=Math.abs(m.v),L=clamp(v*.42,15,34),PR=[[0,3],[1,2]],still=!F.some(f=>f.s),
+  lift=(i,le,T,H,w)=>Object.assign(F[i],{s:1,d:w,le,T,H});
+ if(m.rc&&m.rc.t>0){m.sc-=dt;for(const f of F){f.s=f.l=f.air=0;f.x=Math.max(f.x,x-40)}if(m.sc<=0){m.sc=.07;oqhFx(b,'step',{h:0,x:OQH.W-540+M.LG[0][0]+F[0].x+10,p:.7,nr:1,sl:1,d:.6})}m.nw=1;return}
+ for(let i=0;i<4;i++){const f=F[i];if(f.air)continue;if(f.s===1&&(f.d-=dt)<=0){f.s=2;f.u=0;f.x0=f.x}
+  if(f.s===2){f.u+=dt/f.T;const u=Math.min(1,f.u);f.x=lerp(f.x0,x+m.v*(1-u)*f.T+f.le,u*u*(3-2*u));f.l=f.H*Math.sin(PI*Math.pow(u,.8));if(u>=1){f.s=f.l=0;oqmThud(b,i)}}
+  else f.x=clamp(f.x,x-58,x+58)}   /* no leg is longer than that: the foot is dragged along */
+ if(!still)return;
+ if(F[0].air){for(const i of [2,3])if(d&&-d*(F[i].x-x)>14&&!F[5-i].s){lift(i,d*20,.24,11,0);break}return}   /* on her hind legs */
+ if(d){const q=PR[m.pr];if(m.nw||Math.max(...q.map(i=>-d*(F[i].x-x)))>=L){const T=clamp(25/v,.2,.44),le=d*L*(m.nw?.5:1);lift(q[0],le,T,15,0);lift(q[1],le,T,13,T*.22);m.pr=1-m.pr;m.nw=0}}
+ else{m.nw=1;if(m.lu)return;const q=PR.find(q=>q.some(i=>Math.abs(F[i].x-x)>1.5));if(q)q.forEach((i,k)=>{if(Math.abs(F[i].x-x)>1.5)lift(i,0,.32,8,k*.08)});else for(const f of F)f.x=Math.abs(f.x-x)<.06?x:f.x+(x-f.x)*Math.min(1,dt*5)}}
+/* her claws reach a pillar: it breaks and falls behind her. Whoever hid behind it stands in the open */
+function oqmCrush(b){const l=gs.oqPil;if(!l||!l.length||b.st.wa.ft[0].air)return;const x=OQM.TOE+OQM.x-26;for(const p of l.slice())if(p.x>=x){const k=l.indexOf(p)%2;gs.oqPil=gs.oqPil.filter(q=>q!==p);(gs.oqStp||(gs.oqStp=[])).push({x:p.x,k,t:b.t});if(P.oqHid&&P.oqPx===p.x)oqUnhide();
+  oqhFx(b,'crush',{h:0,x:p.x,d:1.7});sfx('oqh_crush',{x:p.x});shake=Math.max(shake,12);if(!b.st.hcr){b.st.hcr=1;say('It breaks the pillars! Hide behind the next one',2.6)}}}
+/* the stomp begins: how far forward it carries her */
+function oqmLunge(b){const D=clamp(OQM.x-OQM.LIM[b.st.stg-1],0,OQM.LUNGE);b.st.wa.lu={x0:OQM.x,D};b.st.wa.v=0;return D}
 /* the camera's look ahead in the Hydra's hall: none in the far half, up to 250 px as the hero nears it, so that from about 330 px before the chest
    the whole beast is on the screen (its last 800 px). Drawing only: no rule reads the camera */
-function oqhLead(){const u=clamp((P.x-(OQH.W-1500))/500,0,1),b=gs.oqB,a=b&&b.st&&b.st.hd&&!b.dead?b.st.hd.map(h=>h.a).find(a=>a&&a.f==='whirl'&&a.ws[0].x<P.x):0;return a?Math.min(0,a.ws[0].x-P.x+190):250*u*u*(3-2*u)}   /* a whirlpool behind the hero: back, so that it is in the picture */
+function oqhLead(){const u=clamp((P.x-(OQH.W-1500+OQM.x))/500,0,1),b=gs.oqB,a=b&&b.st&&b.st.hd&&!b.dead?b.st.hd.map(h=>h.a).find(a=>a&&a.f==='whirl'&&a.ws[0].x<P.x):0;return a?Math.min(0,a.ws[0].x-P.x+190):250*u*u*(3-2*u)}   /* a whirlpool behind the hero: back, so that it is in the picture */
 function oqLead(){const b=oqIn()&&mode==='play'?gs.oqB:null;return b&&b.def.lead?b.def.lead():0}
-function oqhSetup(b){const st=b.st;st.cd=3.2;st.turn=0;st.land=-9;st.hideT=-99;st.stg=1;st.rage=0;st.hd=[];b.fx=[];
+function oqhSetup(b){const st=b.st;oqmNew(b);st.cd=3.2;st.turn=0;st.land=-9;st.hideT=-99;st.stg=1;st.rage=0;st.hd=[];b.fx=[];
  for(let i=0;i<3;i++){const p=i?OQH.SLP[i]:OQH.HOME[0],o=oqTgt(b,{x:p[0],y:G+p[1],r:OQH.R,hp:OQH.HP[i]});if(i)o.inv=1;
   st.hd.push({i,o,m:i?0:1,x:p[0],y:G+p[1],tx:p[0],ty:G+p[1],k:3,jaw:0,jt:0,ang:i?2.3:PI,a:null,n:0,daze:0,wk:0,rr:0,ph:i*2.1})}
  oqhParts(b)}
@@ -21802,7 +21884,7 @@ function oqhSetup(b){const st=b.st;st.cd=3.2;st.turn=0;st.land=-9;st.hideT=-99;s
 let OQHP=0;
 function oqhParts(b){b.pz=[];const z=(x,y,r,q)=>b.pz.push(Object.assign({t:'oqt',oq:b,oqPt:1,x,y,oqr:r,sc:Math.max(1,r/22),hp:1,mh:1,f:-1,s:'idle',vy:0,guard:0,a:0,cd:0,on:false,d:0,mini:0,ph:1,phz:0,stuck:0,boss:1,off:0},q));
  for(let i=0;i<3;i++){for(const v of [5,10,15])z(0,0,30,{oqN:i,oqV:v});if(i)z(0,0,OQH.R,{oqN:i,oqV:-1})}
- for(const q of OQH.BZ)z(q[0],G+q[1],q[2]);oqhPlace(b)}
+ for(const q of OQH.BZ)z(q[0],G+q[1],q[2],{oqz:q});oqhPlace(b)}
 function oqhPlace(b){for(const h of b.st.hd){const C=h.m===2?null:hbNeckPts(h,0);for(const z of b.pz){if(z.oqN!==h.i)continue;
   if(z.oqV<0){z.off=h.m?1:0;z.x=h.x;z.y=h.y}else if(C){z.x=C[z.oqV].x;z.y=C[z.oqV].y;z.off=0}else{z.x=OQH.NK[h.i][0]-12;z.y=G+OQH.NK[h.i][1]-12;z.off=z.oqV===5?0:1}}}}   /* of a neck whose head has dropped off only the stump */
 function oqhAll(l,X){const b=gs.oqB;b.hx=null;if(b.dead||b.won)return l;const p=X===1?[]:X.filter(q=>q&&q.oq===b);
@@ -21826,7 +21908,7 @@ function oqhRoar(b,h,name){h.rr=OQH.RR+.3;oqhFx(b,'roar',{h:h.i,d:OQH.RR+.6});if
 function oqhAim(h,w){const n=OQH.NK[h.i],bx=n[0],by=G+n[1],dx=P.x-bx,dy=P.y-26-by,d=Math.hypot(dx,dy)||1,q=Math.min(1,OQH.RCH/d);w.x=bx+dx*q;w.y=by+dy*q}
 /* what is said once in a fight about the attacks that are dodged by swimming, not by hiding (all purple) */
 const OQHSAY={sweep:'Purple over the sea floor: the Biter sweeps it. Swim up, over it!',beam:'Purple line: the Spitter\'s beam. Swim above or below it!',tail:'The sand bulges: its tail comes up there. Swim aside!',
- whirl:'A whirlpool! Swim away from it before it bursts',geyser:'The sea floor boils! Swim between the jets, then into the next gap'};
+ stomp:'It rears up! Swim up, over the wave of stone',whirl:'A whirlpool! Swim away from it before it bursts',geyser:'The sea floor boils! Swim between the jets, then into the next gap'};
 /* head h starts attack k: its warnings (the only thing that can hurt) */
 function oqhGo(b,h,k){const A=OQH.A[k],f=A.f,a=h.a={f,A,ws:[],rec:0,by:0,t0:b.t},cx=P.x,cy=P.y-26,on=(w,res)=>oqhHit(b,h,a,w,res),met=(w,res)=>oqhMet(b,h,a,w,res),
   s=(q,t)=>a.ws.push(oqWarn('s',Object.assign({d:1,pc:A.pc,hide:false,last:A.last||0,on,met},q),t));
@@ -21839,15 +21921,19 @@ function oqhGo(b,h,k){const A=OQH.A[k],f=A.f,a=h.a={f,A,ws:[],rec:0,by:0,t0:b.t}
  else if(f==='tail')s({x:clamp(cx,46,OQH.BX-80)-A.w/2,y:G-A.h,w:A.w,h:A.h+12},A.t);
  else if(f==='whirl')s({x:cx+A.far<=OQH.BX-130?cx+A.far:cx-A.far,y:clamp(cy,150,G-A.r-14),r:A.r},A.t);
  else if(f==='geyser'){const x0=clamp(cx,50,OQH.BX-90);for(let i=0;i<A.n;i++)for(let j=-3;j<=3;j++){const x=x0+(j+i/2)*A.sp;if(x>24&&x<OQH.BX-46)s({x:x-A.w/2,y:44,w:A.w,h:G-32,row:i,dim:i?A.gap+.25:0},A.t+i*A.gap)}}
- else a.ws.push(oqWarn('r',{x:0,y:0,w:WW,h:G+12,d:1,pc:A.pc,last:A.last,on,met,mv(w,q){const x=Math.max(0,h.x-A.v*q);w.x=x;w.w=WW-x}},A.t));   /* the whole level: hide behind a pillar */
+ else if(f==='stomp'){const D=oqmLunge(b),x1=OQH.BX-D,xe=Math.max(20,x1-A.nr-A.far);a.x1=x1;a.xe=xe;   /* where she comes down, from her claws there to where they are now, and the way of the ridge */
+  s({x:x1-A.nr,y:G-A.nh,w:A.nr+D+34,h:A.nh+12,last:.14},A.t);s({dir:'left',x:xe,y:G-A.h,w:x1-A.nr-xe,h:A.h+12,mv(w,q){const x=Math.max(xe,x1-A.v*q);w.x=x;w.w=Math.min(x1,x+A.wl)-x}},A.t)}
+ else a.ws.push(oqWarn('r',{x:0,y:0,w:WW,h:G+12,d:1,pc:A.pc,last:A.last,on,met,mv(w,q){const x=Math.max(0,h.x-A.v*q);w.x=x;w.w=WW-x}},oqmHideT()));   /* the whole level: hide behind a pillar */
  if(f==='tail')b.tlA=b.t;   /* drawing only: the tail at the wall dives */
  if(OQHSAY[f]&&!b.st['h'+f]){b.st['h'+f]=1;say(OQHSAY[f],2.8)}
  for(const w of a.ws)w.own=1;   /* what lands has a picture of its own (oqWarnDraw) */
  oqhFx(b,'wind',{f,h:h.i,a,d:a.ws[a.ws.length-1].m+.1});sfx('oqh_'+f+'_wind',{x:f==='tail'?P.x:h.x});
- if(f==='whirl')after(1.7,()=>{if(gs.oqB===b&&h.a===a)sfx('oqh_whirl_wind',{x:h.x,p:1.16})})}   /* its long pull: the sound comes again, higher */
+ if(f==='whirl')after(1.7,()=>{if(gs.oqB===b&&h.a===a)sfx('oqh_whirl_wind',{x:h.x,p:1.16})});
+ if(f==='hide'&&a.ws[0].m>4.2)after(a.ws[0].m-2.9,()=>{if(gs.oqB===b&&h.a===a)sfx('oqh_hide_wind',{x:h.x,p:1.1})})}   /* its long pull: the sound comes again, higher */
 /* a warning of head h went off */
 function oqhHit(b,h,a,w,res){if(h.a!==a)return;const f=a.f,first=a.at!==b.t;a.at=b.t;if(first)sfx('oqh_'+f+'_hit',{x:w.r?w.x:f==='tail'?w.x+w.w/2:h.x});
- oqhFx(b,f,{h:h.i,a,x:w.r?w.x:w.x+w.w/2,y:w.r?w.y:w.y+w.h/2,r:w.r||0,w:w.w||0,res,n:a.ws.indexOf(w),by:a.by,d:OQHFD[f]||.9});
+ oqhFx(b,f,{h:h.i,a,x:w.r?w.x:w.x+w.w/2,y:w.r?w.y:w.y+w.h/2,r:w.r||0,w:w.w||0,res,n:a.ws.indexOf(w),by:a.by,x1:a.x1,xe:a.xe,d:OQHFD[f]||.9});
+ if(f==='stomp')oqmLand(b);
  if(f==='tail')b.tlB=b.t;
  if(f==='hide'){shake=Math.max(shake,15);flash=Math.max(flash,.2)}
  else if(f==='sweep')shake=Math.max(shake,10);
@@ -21877,6 +21963,7 @@ function oqhAct(b,h,dt){const a=h.a,A=a.A,f=a.f,ws=a.ws,w=ws[0],p=OQH.HOME[h.i],
  else if(f==='whirl'){h.tx=hx+30;h.ty=hy-20;h.jt=live?.55+.2*Math.sin(b.t*13):.2;
   if(live&&!oqHid()&&!(P.dash>0)&&mode==='play'){const dx=w.x-P.x,dy=w.y-(P.y-26),d=Math.hypot(dx,dy)||1,v=d<A.R?A.pull*Math.min(1,(w.m-w.t)/.9)*(1-.45*d/A.R):0;   /* it draws the hero in; a dash or a pillar holds against it */
    if(v){P.x=clamp(P.x+dx/d*v*dt,10,OQH.XR);if(!P.on)P.y=clamp(P.y+dy/d*v*dt*.6,OQ_TOP,G)}}}
+ else if(f==='stomp'){const t=w.m-w.t,up=!w.done;h.k=up?9:a.rec<.3?24:5;h.tx=hx+(up?t<.4?26:34:a.rec<.3?-34:0);h.ty=Math.max(up?46:-99,hy+(up?t<.4?2:-22:a.rec<.3?14:4));h.jt=up?t<.5?.2:.75+.2*Math.sin(b.t*11):a.rec<.3?.1:.4}
  else if(f==='geyser'){const u=live&&nx?nx.t:9,up=live&&w.t>.2&&!w.done;h.tx=hx+20;h.ty=up?Math.max(120,hy-50):G-44;h.k=up?4:26;h.jt=up?.3:.6;if(!up&&u<9&&a.rec===0&&w.done&&nx.t>.25){h.ty=G-70;h.k=8}}
  else{if(live){h.tx=hx+30;h.ty=Math.max(122,hy-50);h.jt=.2+.8*(1-w.t/w.m)}else{h.tx=hx-14;h.ty=hy+6;h.k=a.rec<.2?22:5;h.jt=a.rec<.9?1:.4}}}
 /* THE scheduler: the awake head's next attack, and the three rules of the header */
@@ -21884,10 +21971,11 @@ function oqhNext(b){const st=b.st,h=st.hd.find(q=>q.m===1);if(!h||h.a||h.daze>0|
  const pat=st.rage?OQH.RAGE:OQH.PAT[h.i];let k=pat[h.n%pat.length];
  if(k==='hide'){if(b.t-st.hideT<OQH.HGAP){h.n++;k=pat[h.n%pat.length]}   /* too soon after the last one: its next attack instead */
   else if(gs.oqW.some(w=>!w.done))return}   /* it waits until every other warning has gone off */
- const A=OQH.A[k];
- if(k!=='hide'&&b.t+A.t<st.land+OQH.LAND){st.cd=st.land+OQH.LAND-b.t-A.t;return}
- oqhGo(b,h,k);h.n++;st.land=b.t+A.t+(A.n>1?A.gap*(A.n-1):0);
- if(k==='hide'){st.hideT=st.land;st.cd=A.t+OQH.HAFT}else st.cd=OQH.GAP[st.stg-1]*(DIFF>=3?OQH.GODG:1)+(A.n>1?A.gap*(A.n-1):0)}
+ const A=OQH.A[k],t=k==='hide'?oqmHideT():A.t;
+ if(k!=='hide'&&b.t+t<st.land+OQH.LAND){st.cd=st.land+OQH.LAND-b.t-t;return}
+ if(!OQM.GO[k]&&!oqmStands(b,k)){st.wa.hold=1;return}   /* she ends her step first */
+ st.wa.hold=0;oqhGo(b,h,k);h.n++;st.land=b.t+t+(A.n>1?A.gap*(A.n-1):0);
+ if(k==='hide'){st.hideT=st.land;st.cd=t+OQH.HAFT}else st.cd=OQH.GAP[st.stg-1]*(DIFF>=3?OQH.GODG:1)+(A.n>1?A.gap*(A.n-1):0)}
 /* a head that has dropped off: it sinks to the sea floor in front of the chest, lies there OQH.LIE s and dissolves in bubbles over OQH.FADE s */
 function oqhFall(b,h,dt){if(h.gone||h.att)return;h.dt+=dt;const fy=G-HBLIE[h.i];
  if(!h.ld){h.dv=Math.min(300,h.dv+520*dt);h.y+=h.dv*dt;h.x+=(Math.min(h.x,OQH.BX-40)-h.x)*Math.min(1,dt*6);h.ang+=(((PI-h.ang+PI*3)%TAU+TAU)%TAU-PI)*Math.min(1,dt*5);h.jaw+=(.25-h.jaw)*Math.min(1,dt*8);
@@ -21898,10 +21986,11 @@ function oqhFall(b,h,dt){if(h.gone||h.att)return;h.dt+=dt;const fy=G-HBLIE[h.i];
 function oqhAi(b,dt){const st=b.st;
  if(!st.in){if(P.x<OQH.SEE)st.cd=Math.max(st.cd,3.2);else{st.in=1;say('The Hydra! Hit the head that is awake: other parts take 25% less',3.6);sfx('oqh_rise');oqhRoar(b,st.hd[0],'')}}   /* it sleeps until the hero has come into its hall */
  if(st.stg===3&&!st.rage){const h=st.hd[2];if(h.m===1&&!h.a&&!(h.daze>0)&&h.o.hp<h.o.mh*OQH.RAGEAT){st.rage=1;st.rgT=b.t;h.n=0;st.cd=Math.max(st.cd,OQH.RR+.4);say('The Roarer rages!',2.4);oqhRoar(b,h,'oqh_rage')}}   /* the last head's last part of the fight */
+ oqmStep(b,dt);
  for(const h of st.hd){if(h.m===2){oqhFall(b,h,dt);continue}if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;if(h.rr>0)h.rr-=dt;
   if(h.a)oqhAct(b,h,dt);else oqhRest(b,h);
   const e=Math.min(1,dt*h.k);h.x+=(h.tx-h.x)*e;h.y+=(h.ty-h.y)*e;h.jaw+=(h.jt-h.jaw)*Math.min(1,dt*12);
-  const a=h.a,want=!h.m?2.3:!a&&h.rr>0?PI+.42:a&&(a.f==='beam'||a.f==='sweep')?PI:a&&a.f==='geyser'?PI-.35:a&&a.f==='hide'?(a.ws[0].done?PI-.05:PI+.3):a&&a.f==='bash'&&!a.ws[0].done?1.9:Math.atan2(P.y-26-h.y,P.x-h.x),wt=Math.cos(want)>-.14?(Math.sin(want)>0?PI/2+.14:PI*1.5-.14):want,da=((wt-h.ang+PI*3)%TAU+TAU)%TAU-PI;h.ang+=da*Math.min(1,dt*7);   /* it never looks over its own neck: a hero behind it is looked at straight down */
+  const a=h.a,want=!h.m?2.3:!a&&h.rr>0?PI+.42:a&&(a.f==='beam'||a.f==='sweep')?PI:a&&a.f==='geyser'?PI-.35:a&&a.f==='stomp'&&!a.ws[0].done?PI+.34:a&&a.f==='hide'?(a.ws[0].done?PI-.05:PI+.3):a&&a.f==='bash'&&!a.ws[0].done?1.9:Math.atan2(P.y-26-h.y,P.x-h.x),wt=Math.cos(want)>-.14?(Math.sin(want)>0?PI/2+.14:PI*1.5-.14):want,da=((wt-h.ang+PI*3)%TAU+TAU)%TAU-PI;h.ang+=da*Math.min(1,dt*7);   /* it never looks over its own neck: a hero behind it is looked at straight down */
   if(!h.o.dead){h.o.oqx=h.x;h.o.oqy=h.y}}
  oqhPlace(b);st.cd-=dt;if(st.cd<=0)oqhNext(b)}
 /* a head is beaten: its part of the trident, its own warnings are taken back, it drops off its neck (oqhFall), and the next one wakes. The last
@@ -21910,7 +21999,8 @@ function oqhDown(b,o){const st=b.st,h=st.hd[o.oqi];oqDrop(o.oqi,Math.min(o.x,OQH
  if(h.a){const l=h.a.ws;for(const w of l)if(!w.done){w.x=-1e5;w.on=null}gs.oqW=gs.oqW.filter(w=>l.indexOf(w)<0||w.done);h.a=null}
  h.m=2;h.daze=0;h.wk=0;h.n=0;h.dt=0;h.dv=0;h.ld=0;h.al=1;h.gone=0;h.att=b.tg.every(q=>q.dead)?1:0;sfx('oqh_head_down',{x:h.x});
  st.stg=Math.min(3,st.hd.filter(q=>q.m===2).length+1);
- const nx=st.hd.find(q=>q.m===0&&!q.o.dead);if(!nx)return;
+ const nx=st.hd.find(q=>q.m===0&&!q.o.dead);if(!nx){oqmCalm(b);return}
+ oqmRecoil(b);
  nx.m=1;nx.o.inv=0;nx.wk=OQH.WAKE;st.cd=Math.max(st.cd,OQH.WAKE);oqhRoar(b,nx,'oqh_wake');
  say(nx.i===1?'A head falls! The second one wakes: the Spitter':'Another head falls! The last one wakes: the Roarer',3.4)}
 /* marks on the health bar where a head ends */
@@ -21920,7 +22010,7 @@ function oqhBar(b,x,y,w,h){let m=0,s=0;for(const o of b.tg)m+=o.mh;if(!m)return;
    that hurts and paints its solid part exactly that large; bubbles, sand, light and thin rings may fly further. b.fx holds what is going on:
    {k: what, t0: since when, d: how long it is seen, ...} (oqhFx adds one, oqhFxDraw paints them: layer 0 behind necks and heads, 1 in front of the hero). */
 const HYC={sand:['#ead9a8','#c2aa78','#7d7258','#4c473c'],dust:['#f2e6bd','#cdb585','#8e7a5a'],foam:['#b7e2ef','#7fc0da','#3f87ad'],wat:['#bfe8f3','#7cc8e0','#3c94b8','#17577a','#0b2f48'],ac:['#fbffd6','#cfff6e','#7fd43a','#2f7428','#123a1a'],ink:'#04121e'},
- OQHFD={bite:.5,frenzy:.42,sweep:1.6,tail:1.2,volley:.6,beam:1,whirl:.9,bash:1,geyser:1.1,hide:1.5};   /* seconds each is seen after it went off */
+ OQHFD={bite:.5,frenzy:.42,sweep:1.6,tail:1.2,volley:.6,beam:1,whirl:.9,bash:1,geyser:1.1,stomp:1.5,hide:1.5};   /* seconds each is seen after it went off */
 function oqhFx(b,k,o){o.k=k;o.t0=b.t;b.fx=(b.fx||[]).filter(q=>b.t-q.t0<q.d);b.fx.push(o);return o}
 const hyOut=u=>1-Math.pow(1-clamp(u,0,1),3);
 function hyPuff(c,x,y,r,a){if(!(a>.01&&r>0))return;const al=g.globalAlpha;g.globalAlpha=al*Math.min(1,a);g.drawImage(jxPuff(c),x-r,y-r,2*r,2*r);g.globalAlpha=al}
@@ -22079,7 +22169,7 @@ function hyDust(u,sd){if(u>=1)return;const al=g.globalAlpha;for(let i=0;i<9;i++)
 function hyDash(hx,hy,x,y,a,c,sd){const dx=x-hx,dy=y-hy,d=Math.hypot(dx,dy);if(d<20||a<=.02)return;const ux=dx/d,uy=dy/d,al=g.globalAlpha;g.lineCap='round';for(let i=0;i<9;i++){const s=(i-4)*8.5,l=d*(.4+.55*hsh(sd+i,1)),o=d*.08*hsh(sd+i,2);g.globalAlpha=al*a*(1-Math.abs(i-4)/6);g.strokeStyle=i%3===1?'#ffffff':c;g.lineWidth=1.6+2.6*hsh(sd+i,3);g.beginPath();g.moveTo(x-ux*o-uy*s,y-uy*o+ux*s);g.lineTo(x-ux*(o+l)-uy*s*1.25,y-uy*(o+l)+ux*s*1.25);g.stroke()}g.globalAlpha=al}
 /* everything of b.fx: layer 0 behind the necks, 1 in front of the hero */
 function oqhFxDraw(b,l){if(b.dead||!b.fx)return;const st=b.st,t=b.t,z=OQH.HS;
- for(const q of b.fx){const u=(t-q.t0)/q.d,s=t-q.t0,h=st.hd[q.h],a=q.a,sd=Math.floor(q.t0*7)%97+(q.n||0)*13;if(u<0||u>=1||!h)continue;
+ for(const q of b.fx){const u=(t-q.t0)/q.d,s=t-q.t0,h=st.hd[q.h],a=q.a,sd=Math.floor(q.t0*7)%97+(q.n||0)*13;if(u<0||u>=1||!h)continue;if(q.k==='step'||q.k==='crush'||q.k==='stomp'){oqmFxDraw(b,q,u,s,l);continue}
   const mx=h.x+Math.cos(h.ang)*34*z,my=h.y+Math.sin(h.ang)*34*z,k=q.k;
   if(k==='wind'){if(h.a!==a)continue;const w=a.ws.find(v=>!v.done);if(!w)continue;const v=clamp(1-w.t/w.m,0,1),f=q.f,c=OQH.C.hd[q.h];
    if(!l){if(f==='whirl')hyWhirl(w.x,w.y,w.r,a.A.R,v,t,0);continue}
@@ -22171,13 +22261,7 @@ const HBSP=[[206,46],[232,60],[262,62],[292,58],[320,52],[346,44],[368,35],[386,
    chest with ribs, a narrow waist, a haunch, a torn sail on its spine, old harpoons of those who came before, barnacles and weed */
 const HBT=[[57,152],[82,106],[126,74],[176,60],[236,66],[292,90],[342,122],[380,158],[401,198],[398,236],[374,252],[334,234],[288,224],[238,232],[190,255],[150,280],[112,287],[78,268],[53,236],[46,194]];
 const hbBack=x=>{const L=[[126,74],[176,60],[236,66],[292,90],[342,122],[380,158],[401,198]];for(let i=1;i<L.length;i++)if(x<=L[i][0]){const u=(x-L[i-1][0])/(L[i][0]-L[i-1][0]),s=u*u*(3-2*u);return lerp(lerp(L[i-1][1],L[i][1],u),lerp(L[i-1][1],L[i][1],s),.2)-2}return 198};
-function hbBody(){const K=HYB.sk,ink=HYB.ink;g.lineJoin='round';g.lineCap='round';
- /* its shadow on the sea floor */
- if(!hbAir)for(const [x,w,a] of [[80,84,.5],[150,60,.4],[316,86,.5],[230,190,.32]]){g.fillStyle=radg(0,0,0,1,'rgba(2,10,18,'+a+')','rgba(2,10,18,'+a*.6+')','rgba(2,10,18,0)');g.save();g.translate(x,322);g.scale(w,7);g.beginPath();g.arc(0,0,1,0,TAU);g.fill();g.restore()}
- /* far legs, in the body's shadow */
- const FAR=[K[4],K[4],mix(K[3],K[4],.6),mix(K[3],K[4],.8),K[5],K[5]];
- hbForm([[132,196],[176,204],[196,240],[176,268],[164,292],[172,318,1],[110,319,1],[122,292],[132,262],[122,226]],lg(0,200,0,320,K[4],mix(K[3],K[4],.5),K[5]),3);hbFoot(168,320,84,3,FAR,1);
- hbForm([[272,190],[318,184],[344,222],[322,262],[304,284],[312,319,1],[238,319,1],[262,296],[268,266],[256,226]],lg(0,190,0,320,K[4],mix(K[3],K[4],.5),K[5]),3);hbFoot(306,320,92,3,FAR,1);
+function hbBody1(){const K=HYB.sk,ink=HYB.ink;g.lineJoin='round';g.lineCap='round';
  /* the sail: long thorns with a torn skin between them; a darker row stands behind */
  const SP=HBSP.map(q=>[q[0],hbBack(q[0])+5,q[0]+q[1]*.46,hbBack(q[0])-q[1]]);
  for(const q of [[219,46],[248,52],[278,52],[307,46],[334,39],[358,30]])hbHorn(q[0],hbBack(q[0])+6,q[0]+q[1]*.5,hbBack(q[0])-q[1]*.94,15,-7,[HYB.rd[1],HYB.rd[2],HYB.rd[3]],2.2);
@@ -22208,21 +22292,8 @@ function hbBody(){const K=HYB.sk,ink=HYB.ink;g.lineJoin='round';g.lineCap='round
   out();g.strokeStyle=ink;g.lineWidth=5.6;g.stroke();g.fillStyle=lg(0,150,0,282,B[0],B[1],B[2]);g.fill();
   g.save();out();g.clip();for(let i=2;i<F.length-1;i+=2){const p=F[i],q=F[Math.max(0,i-2)],a=[p.x+p.nx*p.w,p.y+p.ny*p.w],b=[p.x-p.nx*p.w,p.y-p.ny*p.w],m=[p.x+p.tx*5,p.y+p.ty*5];g.strokeStyle=B[3];g.globalAlpha=.5;g.lineWidth=5.5;g.beginPath();g.moveTo(a[0]-p.tx*2.5,a[1]-p.ty*2.5);g.quadraticCurveTo(m[0]-p.tx*2.5,m[1]-p.ty*2.5,b[0]-p.tx*2.5,b[1]-p.ty*2.5);g.stroke();g.globalAlpha=1;g.strokeStyle=ink;g.lineWidth=2;g.beginPath();g.moveTo(a[0],a[1]);g.quadraticCurveTo(m[0],m[1],b[0],b[1]);g.stroke();g.globalAlpha=.7;g.strokeStyle='#fff8d8';g.lineWidth=1.2;g.beginPath();g.moveTo(a[0]+p.tx*2,a[1]+p.ty*2);g.quadraticCurveTo(m[0]+p.tx*2,m[1]+p.ty*2,p.x+p.tx*3.4,p.y+p.ty*3.4);g.stroke()}
   g.globalAlpha=.5;g.strokeStyle='#3b2c2a';g.lineWidth=9;g.beginPath();D.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();g.restore();g.globalAlpha=1}
- /* a limb grows out of the body: its line of ink comes up only below y0 */
- const limb=(P,f,y0)=>{g.beginPath();hbPath(P);g.strokeStyle=lg(0,y0,0,y0+34,hexA(ink,0),ink);g.lineWidth=7.2;g.stroke();g.fillStyle=f;g.fill()};
- /* the haunch, shin and foot */
- {const H=[[330,166],[360,158],[388,168],[404,198],[397,234],[368,260],[348,274],[352,296],[362,319,1],[276,319,1],[300,300],[308,284],[284,270],[274,248],[290,212]];limb(H,lg(330,156,330,320,mix(K[2],K[1],.45),mix(K[2],K[1],.25),K[2],K[3],K[4]),196);
-  hbIn(H,()=>{hbScales(270,158,410,262,13,(x,y)=>clamp(1.15-(y-160)/110,0,.95));g.fillStyle=radg(334,204,4,58,hexA(K[0],.34),hexA(K[1],.16),hexA(K[1],0));g.fillRect(262,150,150,130);
-   /* the muscle over the knee, the fold of the shin */
-   g.strokeStyle=K[5];g.lineCap='round';g.globalAlpha=.34;g.lineWidth=11;g.beginPath();g.moveTo(286,262);g.bezierCurveTo(318,274,346,262,372,232);g.stroke();g.globalAlpha=.3;g.lineWidth=5;g.beginPath();g.moveTo(312,196);g.quadraticCurveTo(300,222,304,246);g.stroke();g.globalAlpha=.45;g.strokeStyle='#3f8fa8';g.lineWidth=4;g.beginPath();g.moveTo(403,206);g.quadraticCurveTo(394,250,352,276);g.stroke();
-   g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1.7;for(let i=0;i<4;i++){g.beginPath();g.moveTo(304+i*1.2,284+i*7);g.quadraticCurveTo(320,290+i*7,336,284+i*7);g.stroke()}g.globalAlpha=1});hbFoot(354,320,104,3,K);
-  hbHorn(284,262,262,252,13,3,HYB.bo,2.2)}
- /* the shoulder, the near foreleg planted in front of the chest */
- {const F=[[96,182],[130,176],[160,196],[168,232],[150,262],[128,280],[118,300],[122,319,1],[34,319,1],[56,300],[72,282],[78,256],[74,214]];limb(F,lg(100,176,120,320,K[1],mix(K[2],K[1],.3),K[2],K[3],K[4]),206);
-  hbIn(F,()=>{hbScales(72,178,172,264,13,(x,y)=>clamp(1.1-(y-178)/80,0,.95));g.fillStyle=radg(112,206,4,56,hexA(K[0],.42),hexA(K[1],.14),hexA(K[1],0));g.fillRect(60,170,120,110);
-   g.strokeStyle=K[5];g.lineCap='round';g.globalAlpha=.32;g.lineWidth=11;g.beginPath();g.moveTo(82,268);g.bezierCurveTo(108,272,136,262,158,238);g.stroke();g.globalAlpha=.26;g.lineWidth=5;g.beginPath();g.moveTo(92,206);g.quadraticCurveTo(86,232,92,252);g.stroke();g.globalAlpha=.4;g.strokeStyle='#3f8fa8';g.lineWidth=4;g.beginPath();g.moveTo(168,236);g.quadraticCurveTo(150,266,122,288);g.stroke();
-   g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1.7;for(let i=0;i<4;i++){g.beginPath();g.moveTo(68-i*2,282+i*8);g.quadraticCurveTo(84,290+i*8,102,284+i*8);g.stroke()}g.globalAlpha=1});hbFoot(119,320,102,3,K);
-  hbHorn(160,244,186,262,15,-3,HYB.bo,2.2)}
+}
+function hbBody2(){const K=HYB.sk,ink=HYB.ink;g.lineJoin='round';g.lineCap='round';
  /* the collars the necks come out of: the rear half (the front half is painted with the neck, hbCuff) */
  [[96,192],[126,124],[180,82]].forEach((n,i)=>{for(let k=0;k<7;k++){const a=-1.7+3.4*[0,6,1,5,2,4,3][k]/6;hbLeaf(n[0]+Math.cos(a)*24,n[1]+Math.sin(a)*24,a,25,25,[K[1],mix(K[1],K[2],.7),K[4]],mix(K[1],HYB.ac[i][1],.5))}});
  /* harpoons */
@@ -22287,7 +22358,7 @@ function hbJaw(i,K,wd){const P=HBJW[i],BE=wd?['#a39c88','#857e6c','#5c574b','#3a
  hbIn(P,()=>{g.strokeStyle=BE[2];g.lineWidth=11;const l=P.slice(6);const run=()=>{g.beginPath();g.moveTo(P[5][0],P[5][1]+3);for(const q of l)g.lineTo(q[0],q[1]+1.5);g.stroke()};run();g.strokeStyle=BE[1];g.lineWidth=6;run();g.strokeStyle='rgba(4,18,30,.5)';g.lineWidth=1.2;for(let k=0;k<7;k++){g.beginPath();g.moveTo(4+k*8,6);g.quadraticCurveTo(1+k*8,13,4+k*8,24);g.stroke()}
   g.fillStyle='rgba(3,14,22,.34)';g.fillRect(-12,-8,80,9);g.strokeStyle=hexA(K[0],.45);g.lineWidth=1.6;g.beginPath();g.moveTo(4,1.6);g.lineTo(28,2.6);g.lineTo(50,1);g.stroke()})}
 /* everything of the beast that is painted once: kept for the sharpness S and the island's layers, given back together */
-function hbKeep(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC;if(oqhBC){kbFree(oqhBC.c);kbFree(oqhBC.tl);for(const k in oqhBC.hd){kbFree(oqhBC.hd[k].s);kbFree(oqhBC.hd[k].j)}}return oqhBC={s:S,gc:groundCv,c:null,tl:null,hd:{}}}
+function hbKeep(){if(oqhBC&&oqhBC.s===S&&oqhBC.gc===groundCv)return oqhBC;if(oqhBC){for(const q of ['c','tl','ca','b1','b2'])kbFree(oqhBC[q]);for(const k in oqhBC.hd){kbFree(oqhBC.hd[k].s);kbFree(oqhBC.hd[k].j)}}return oqhBC={s:S,gc:groundCv,c:null,tl:null,hd:{}}}
 let hbAir=0;   /* 1 while the body is painted without its shadow on the floor: for a Hydra that is lifted (the kill scenes) */
 function oqhBodyCv(air){const k=hbKeep();if(air){if(!k.ca){const p=mkCv(540,356);hbAir=1;try{onto(p[1],()=>{g.translate(0,26);hbBody()})}finally{hbAir=0}k.ca=p[0]}return k.ca}if(!k.c){const p=mkCv(540,356);onto(p[1],()=>{g.translate(0,26);hbBody()});k.c=p[0]}return k.c}
 function hbTailCv(){const k=hbKeep();if(!k.tl){const p=mkCv(206,224);onto(p[1],()=>{g.translate(0,18);hbTail()});k.tl=p[0]}return k.tl}
@@ -22351,11 +22422,116 @@ function hbRage(b,dy){const k=clamp((b.t-b.st.rgT)/.8,0,1),X=OQH.W-540,Y=G-320+d
  for(let i=0;i<14;i++){const u=(b.t*(.35+.2*hsh(i,1))+hsh(i,2))%1,x=X+206+hsh(i,3)*180,y=Y+hbBack(clamp(x-X,126,400))-20-u*95;halo(x+Math.sin(b.t*2.4+i)*9,y,3.5+4*(1-u),i%3?'#ff8a3a':'#ffd98a',k*Math.sin(PI*u))}}
 /* the beast falls (the last part of its defeat scene, b.oqhSk 0..1): its legs give way, its belly strikes the floor, and the sand flies up along it */
 function hbFallFx(b){const u=b.oqhSk;if(!(u>.24&&u<1))return;const v=(u-.24)/.76;for(const q of [[60,96,54,1],[218,120,70,.94],[392,110,62,1.04]])hyBlast(OQH.BX+q[0],q[1],q[2],clamp(v*q[3],0,1),q[0]);hyGrit(OQH.BX+230,250,150,26,clamp(v,0,.999),7)}
+/* ----- the walking Hydra's picture (oqm) -----
+   DRAWING ONLY. At rest the whole body is one picture (oqhBodyCv). While she moves it is put together: shadows, far legs, trunk (hbLay 1), near legs, collars and
+   scars (hbLay 2). A leg hangs between its hip, which goes with the body, and its foot, which stands on the floor: everything between is bent to fit.
+   HBLG: her legs, in the measures of her picture: P the outline, h the hip, a the ankle, f where the foot is painted and how wide, k which way the joint bends, n the horn on it */
+const HBLG=[
+ {P:[[96,182],[130,176],[160,196],[168,232],[150,262],[128,280],[118,300],[122,319,1],[34,319,1],[56,300],[72,282],[78,256],[74,214]],h:[120,200],a:[85,298],f:[119,102],k:1,n:[160,244,186,262,15,-3],s:80,w:84,o:.5},
+ {P:[[132,196],[176,204],[196,240],[176,268],[164,292],[172,318,1],[110,319,1],[122,292],[132,262],[122,226]],h:[160,212],a:[142,298],f:[168,84],k:1,s:150,w:60,o:.4},
+ {P:[[330,166],[360,158],[388,168],[404,198],[397,234],[368,260],[348,274],[352,296],[362,319,1],[276,319,1],[300,300],[308,284],[284,270],[274,248],[290,212]],h:[350,205],a:[318,298],f:[354,104],k:-1,n:[284,262,262,252,13,3],s:316,w:86,o:.5},
+ {P:[[272,190],[318,184],[344,222],[322,262],[304,284],[312,319,1],[238,319,1],[262,296],[268,266],[256,226]],h:[296,206],a:[278,298],f:[306,92],k:-1,s:282,w:62,o:.3}];
+const hbFar=()=>{const K=HYB.sk;return[K[4],K[4],mix(K[3],K[4],.6),mix(K[3],K[4],.8),K[5],K[5]]};
+/* the shadow on the sea floor under one part: its middle, half its width, how dark */
+function hbShade(x,w,a){g.fillStyle=radg(0,0,0,1,'rgba(2,10,18,'+a+')','rgba(2,10,18,'+a*.6+')','rgba(2,10,18,0)');g.save();g.translate(x,322);g.scale(w,7);g.beginPath();g.arc(0,0,1,0,TAU);g.fill();g.restore()}
+/* leg i without its foot, along the outline P */
+function hbLimb(i,P){const K=HYB.sk,ink=HYB.ink;
+ if(i&1){hbForm(P,lg(0,i>1?190:200,0,320,K[4],mix(K[3],K[4],.5),K[5]),3);return}
+ /* a near limb grows out of the body: its line of ink comes up only below y0 */
+ const limb=(f,y0)=>{g.beginPath();hbPath(P);g.strokeStyle=lg(0,y0,0,y0+34,hexA(ink,0),ink);g.lineWidth=7.2;g.stroke();g.fillStyle=f;g.fill()};
+ if(i){   /* the haunch and the shin: the muscle over the knee, the fold of the shin */
+  limb(lg(330,156,330,320,mix(K[2],K[1],.45),mix(K[2],K[1],.25),K[2],K[3],K[4]),196);
+  hbIn(P,()=>{hbScales(270,158,410,262,13,(x,y)=>clamp(1.15-(y-160)/110,0,.95));g.fillStyle=radg(334,204,4,58,hexA(K[0],.34),hexA(K[1],.16),hexA(K[1],0));g.fillRect(262,150,150,130);
+   g.strokeStyle=K[5];g.lineCap='round';g.globalAlpha=.34;g.lineWidth=11;g.beginPath();g.moveTo(286,262);g.bezierCurveTo(318,274,346,262,372,232);g.stroke();g.globalAlpha=.3;g.lineWidth=5;g.beginPath();g.moveTo(312,196);g.quadraticCurveTo(300,222,304,246);g.stroke();g.globalAlpha=.45;g.strokeStyle='#3f8fa8';g.lineWidth=4;g.beginPath();g.moveTo(403,206);g.quadraticCurveTo(394,250,352,276);g.stroke();
+   g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1.7;for(let i=0;i<4;i++){g.beginPath();g.moveTo(304+i*1.2,284+i*7);g.quadraticCurveTo(320,290+i*7,336,284+i*7);g.stroke()}g.globalAlpha=1});return}
+ /* the shoulder and the foreleg */
+ limb(lg(100,176,120,320,K[1],mix(K[2],K[1],.3),K[2],K[3],K[4]),206);
+ hbIn(P,()=>{hbScales(72,178,172,264,13,(x,y)=>clamp(1.1-(y-178)/80,0,.95));g.fillStyle=radg(112,206,4,56,hexA(K[0],.42),hexA(K[1],.14),hexA(K[1],0));g.fillRect(60,170,120,110);
+  g.strokeStyle=K[5];g.lineCap='round';g.globalAlpha=.32;g.lineWidth=11;g.beginPath();g.moveTo(82,268);g.bezierCurveTo(108,272,136,262,158,238);g.stroke();g.globalAlpha=.26;g.lineWidth=5;g.beginPath();g.moveTo(92,206);g.quadraticCurveTo(86,232,92,252);g.stroke();g.globalAlpha=.4;g.strokeStyle='#3f8fa8';g.lineWidth=4;g.beginPath();g.moveTo(168,236);g.quadraticCurveTo(150,266,122,288);g.stroke();
+  g.strokeStyle=ink;g.globalAlpha=.5;g.lineWidth=1.7;for(let i=0;i<4;i++){g.beginPath();g.moveTo(68-i*2,282+i*8);g.quadraticCurveTo(84,290+i*8,102,284+i*8);g.stroke()}g.globalAlpha=1})}
+const hbToes=i=>{const L=HBLG[i];hbFoot(L.f[0],320,L.f[1],3,i&1?hbFar():HYB.sk,i&1)},hbSpur=(L,d)=>{const n=L.n;if(n)hbHorn(n[0]+d,n[1],n[2]+d,n[3],n[4],n[5],HYB.bo,2.2)};
+function hbLeg(i){const L=HBLG[i];hbLimb(i,L.P);hbToes(i);hbSpur(L,0)}
+/* the whole body at rest */
+function hbBody(){g.lineJoin='round';g.lineCap='round';if(!hbAir){for(const L of HBLG)if(L!==HBLG[3])hbShade(L.s,L.w,L.o);hbShade(230,190,.32)}hbLeg(1);hbLeg(3);hbBody1();hbLeg(2);hbLeg(0);hbBody2()}
+/* the trunk and the collars as layers of their own, for the moving body */
+function hbLay(n){const k=hbKeep(),q='b'+n;if(!k[q]){const p=mkCv(540,356);onto(p[1],()=>{g.translate(0,26);n>1?hbBody2():hbBody1()});k[q]=p[0]}return k[q]}
+/* leg i of the walking body, dy: how far she has sunk into the sand (beaten) */
+function oqmLeg(b,i,dy){const L=HBLG[i],M=OQM,f=b.st.wa.ft[i],X=OQH.W-540,Y=G-320,e=f.air?M.a:M.a*.55,c=Math.cos(e),s=Math.sin(e),hx=L.h[0],hy=L.h[1],ax=L.a[0],ay=L.a[1],H=oqmT(X+hx,Y+hy);let A,r;
+ if(f.air){const w=Math.sin(b.t*7.5+i*2.4),k=clamp(M.a/.2,0,1);A=oqmT(X+ax+(i?-6:14)*k+3*w*k,Y+ay-(i?10:24)*k-4*w*k);r=M.a-(.62+.1*w)*k}
+ else{const u=f.s===2?clamp(f.u,0,1):0;A=[X+ax+f.x,Y+ay-f.l];r=(-.26*Math.sin(PI*clamp(u*1.7,0,1))+.13*Math.sin(PI*clamp(u*2-1,0,1)))*clamp(f.H/14,0,1)}
+ const n=ay-hy,vx=(A[0]-H[0]-(ax-hx)*c)/n,vy=(A[1]-H[1]-(ax-hx)*s)/n,D=c*vy-s*vx,cr=Math.cos(r),sr=Math.sin(r),bend=clamp(1-Math.hypot(A[0]-H[0],A[1]-H[1])/Math.hypot(ax-hx,n),0,.4)*58*L.k,
+  P=L.P.map(q=>{if(q[1]>=296){const u=q[0]-ax,v=q[1]-ay,x=A[0]+u*cr-v*sr-H[0],y=A[1]+u*sr+v*cr-H[1],o=[hx+(vy*x-vx*y)/D,hy+(c*y-s*x)/D];if(q[2])o.push(1);return o}const w=clamp((q[1]-hy)/n,0,1);return[q[0]+bend*4*w*(1-w),q[1]]});
+ g.save();g.transform(c,s,vx,vy,H[0]-hx*c-hy*vx,H[1]+dy-hx*s-hy*vy);hbLimb(i,P);g.restore();
+ g.save();g.translate(A[0],A[1]+dy);g.rotate(r);g.translate(-ax,-ay);hbToes(i);g.restore();
+ if(L.n){g.save();g.transform(c,s,vx,vy,H[0]-hx*c-hy*vx,H[1]+dy-hx*s-hy*vy);hbSpur(L,bend);g.restore()}}
+/* the body where it is now */
+function oqmBody(b,dy){const M=OQM,F=b.st.wa.ft,X=OQH.W-540,Y=G-320;
+ for(const q of b.dead?[]:b.fx||[]){const u=(b.t-q.t0)/q.d,k=q.p,sd=Math.floor(q.t0*11)%89;if(!(u>=0&&u<1))continue;if(q.k==='stomp'&&!q.n){hyDome(q.x,q.w*.8,OQH.A.stomp.nh,Math.min(.999,u*1.25),sd,1.7);hyCrown(q.x,q.w,OQH.A.stomp.nh,q.x1,b.t-q.t0,sd,0)}else if(q.k==='step')hySand(q.x-(q.sl?30:78*k),q.x+(q.sl?110:74*k),q.sl?34:16+14*k,u,sd,q.sl?.8:.75*k)}   /* what her steps and the stomp throw up behind her feet */
+ const still=!M.a&&!M.y&&F.every(f=>!f.s&&!f.air&&Math.abs(f.x-M.x)<.5),rg=b.st.rage&&!b.dead;
+ if(still){g.save();g.translate(M.x,0);hbTailDraw(b,dy);blit(oqhBodyCv(),X,Y-26+dy);if(rg)hbRage(b,dy);g.restore();return}
+ const on=fn=>{g.save();g.translate(M.PX+M.x,G-M.PY+M.y+dy);g.rotate(M.a);g.translate(-M.PX,M.PY-G);fn();g.restore()};
+ g.lineJoin='round';g.lineCap='round';on(()=>hbTailDraw(b,0));
+ g.save();g.translate(X,Y+dy);HBLG.forEach((L,i)=>{const f=F[i],u=f.air?clamp(1-M.a*3.4,.12,1):1-f.l/40;hbShade(L.s+f.x,L.w*(1.25-.25*u),L.o*u)});hbShade(230+M.x,190,.32);g.restore();
+ oqmLeg(b,1,dy);oqmLeg(b,3,dy);on(()=>blit(hbLay(1),X,Y-26));oqmLeg(b,2,dy);oqmLeg(b,0,dy);on(()=>{blit(hbLay(2),X,Y-26);if(rg)hbRage(b,0)})}
+/* ----- a pillar she has broken: its shaft topples over behind her in three drums, a stump and rubble stay ----- */
+function oqmStumps(){const b=gs.oqB;for(const p of gs.oqStp||[]){if(p.x<cam-330||p.x>cam+W+60)continue;const s=p.T!==undefined?T-p.T:b?b.t-p.t:9,Z=zgTone(),X=p.x-32,cv=oqvCache().pil[p.k];
+ if(s<1.25){const u=clamp(s/.95,0,1),th=1.5*u*u,dn=26*u*u,al=g.globalAlpha;g.globalAlpha=al*(1-clamp((s-.85)/.4,0,1));let x=p.x+4*u,y=322+dn;   /* the drums, from the lowest up: each leans a little less than the one below it */
+  for(const [y0,y1,k] of [[204,302,1],[100,204,.86],[0,100,.7]]){const a=th*k,h=y1-y0;g.save();g.translate(x,y);g.rotate(a);g.translate(-32,-h);g.beginPath();const n=7;for(let i=0;i<=n;i++)g.lineTo(i*64/n,(y0?(hsh(i,y0+3)-.5)*9:0));for(let i=n;i>=0;i--)g.lineTo(i*64/n,h+(hsh(i,y1+3)-.5)*9);g.closePath();g.save();g.clip();g.drawImage(cv,0,-y0,cv.lw,cv.lh);g.restore();g.restore();x+=Math.sin(a)*(h+5*u);y-=Math.cos(a)*(h+5*u)}
+  g.globalAlpha=al}
+ /* the stump: the foot of the same picture under a broken edge */
+ const E=[[-24,-37],[-17,-46],[-10,-41],[-3,-55],[5,-45],[12,-49],[19,-38],[24,-41]];g.save();g.beginPath();g.moveTo(p.x-34,G+3);g.lineTo(p.x-34,G-34);for(const q of E)g.lineTo(p.x+q[0],G+q[1]);g.lineTo(p.x+34,G-34);g.lineTo(p.x+34,G+3);g.closePath();g.clip();blit(cv,X,20);g.restore();
+ g.lineJoin='round';g.lineCap='round';for(const [c,w,d] of [[Z.ik,3.4,0],[Z.lit,1.3,2.2]]){g.strokeStyle=c;g.lineWidth=w;g.beginPath();E.forEach((q,i)=>g.lineTo(p.x+q[0],G+q[1]+d));g.stroke()}
+ for(let i=0;i<9;i++){const k=clamp(s/(.35+.4*hsh(i,41)),0,1),sx=(hsh(i,42)-.42)*118,q=3.5+6.5*hsh(i,43)*(i<3?1.3:1);zgRock({x:p.x+sx*k,y:G-q*.55-(1-k)*k*4*(26+46*hsh(i,44)),a:hsh(i,45)*6+(1-k)*7,s:q,k:i+7})}}}
+/* ----- the stomp's ridge: the paving of the hall swings up slab after slab while the shock runs through it to the left, and falls back behind it.
+   x its front, w how wide it hurts, h how high, x0 x1 the way it runs, dn 0..1 how far it has sunk at its end ----- */
+const HYF={ik:'#0a1826',lit:'#9db0d6',top:'#8094be',body:'#61759d',mid:'#465a80',sh:'#2c3c5a',hole:'#0b1626'};
+/* one slab of the paving, L long and T thick, swung up by a round its right end (0,0); q 1: of the rear row */
+function hyFlag(L,T,a,sd,q){const F=HYF,c=Math.cos(a),s=Math.sin(a),ex=7*c-5*s,ey=-7*s-5*c,r=k=>hsh(sd,k),   /* ex, ey: the way into the picture, turned into the slab's measures */
+  E=[[-L*(.93+.05*r(1)),0],[-L,T*(.22+.12*r(2))],[-L*(.945+.03*r(3)),T*.52],[-L*(.985+.02*r(4)),T*.78],[-L*(.9+.04*r(5)),T]];
+ g.save();g.rotate(a);g.lineJoin='round';
+ const face=()=>{g.beginPath();g.moveTo(0,0);for(const e of E)g.lineTo(e[0],e[1]);g.lineTo(0,T);g.closePath()},top=()=>{g.beginPath();g.moveTo(0,0);g.lineTo(E[0][0],0);g.lineTo(E[0][0]+ex-L*.03*r(6),ey);g.lineTo(ex,ey);g.closePath()};
+ g.strokeStyle=F.ik;g.lineWidth=4.4;top();g.stroke();face();g.stroke();
+ top();g.fillStyle=q?F.top:F.lit;g.fill();
+ face();g.fillStyle=lg(-L,0,0,0,q?F.mid:F.body,q?mix(F.mid,F.sh,.5):mix(F.body,F.mid,.6),F.sh);g.fill();
+ g.strokeStyle=F.ik;g.lineWidth=1.5;g.beginPath();g.moveTo(0,0);g.lineTo(E[0][0],0);g.stroke();
+ const k=-L*(.34+.26*r(7));g.lineWidth=1.3;g.beginPath();g.moveTo(k+ex*.8,ey*.8);g.lineTo(k,0);g.lineTo(k-4,T*.4);g.lineTo(k+2,T*.62);g.lineTo(k-2,T);g.stroke();   /* a crack runs over it */
+ g.strokeStyle=q?F.body:F.top;g.lineWidth=1.4;g.lineCap='round';g.beginPath();g.moveTo(E[0][0]*.95,2.2);g.lineTo(k-3,2.2);g.stroke();g.restore()}
+function hyRidge(x,w,h,x0,x1,dn,t){const F=HYF,N=30,L=[],al=g.globalAlpha;
+ for(let i=Math.floor((x0-40)/N);i*N<x1+30;i++){const X=i*N+(hsh(i,61)-.5)*8,p=(X-24-x)/w;if(p<-.3||p>1.5||X-50<x0-26)continue;
+  const e=(p<.12?hyOut(clamp((p+.3)/.42,0,1)):p<.5?1:p<1.05?1-Math.pow((p-.5)/.55,1.7):.09*Math.sin(clamp((p-1.05)/.45,0,1)*PI))*(1-dn);if(e>.015)L.push([i,X,e])}
+ for(const q of [1,0]){const y=G+(q?-1:2);
+  g.fillStyle=F.hole;for(const [i,X,e] of L)if((i&1)===q){g.globalAlpha=al*Math.min(1,e*4);g.beginPath();g.moveTo(X-60,y);g.lineTo(X+2,y);g.lineTo(X-1,y+9);g.lineTo(X-58,y+9);g.fill()}g.globalAlpha=al;   /* the hole it leaves in the floor */
+  for(const [i,X,e] of L)if((i&1)===q){const len=58+8*hsh(i,62),T=9.5+1.5*hsh(i,63),up=h*(q?.93:1)*(.86+.14*hsh(i,64))+y-G-4;g.save();g.translate(X,y);hyFlag(len,T,Math.asin(clamp(up/len,0,.95))*e,i*5+q,q);g.restore()}}
+ /* chips break off the tips, sand flies ahead of it */
+ for(let i=0;i<11;i++){const q=(t*2.7+hsh(i,71))%1,X=x+w*(.02+.62*hsh(i,72))-q*22,Y=G-h*(.55+.4*hsh(i,75))-Math.sin(q*PI)*30*hsh(i,73)+q*q*20;if(X<x0-10||X>x1)continue;g.globalAlpha=al*(1-q)*(1-dn);
+  if(i%3)zgRock({x:X,y:Y,a:hsh(i,76)*6+t*9,s:2.6+3.6*hsh(i,74),k:i+4});else{g.fillStyle=HYC.sand[0];jxBit(X,Y,2.4,-160,-120*Math.cos(q*PI),i)}}g.globalAlpha=al}
+/* dust that swells up in a dome, w to each side, h high */
+function hyDome(x,w,h,u,sd,a){if(u>=1)return;const n=Math.round(w/11),o=hyOut(u*1.6);for(let j=0;j<2;j++)for(let i=0;i<n;i++){const q=sd+i*5+j*97,v=(i+.5)/n*2-1+(hsh(q,1)-.5)*.16,k=Math.sqrt(Math.max(0,1-v*v)),r=h*(.3+.2*hsh(q,2))*(.6+.6*k)*(.7+.6*u),y=G+5-r*.45-h*k*(.12+.62*hsh(q,3))*o;
+ hyPuff(HYC.sand[j?1:2],x+v*w*(.62+.5*o),y,r,a*(1-u)*(j?.6:.85)*Math.min(1,u*9+.3))}}
+/* where her feet come down the paving breaks up in a crown: x the middle of the zone, w its width, h its height, c the tips of her claws, s the seconds since.
+   l 0: behind her legs, 1: before them */
+function hyCrown(x,w,h,c,s,sd,l){const F=HYF,up=hyOut(s*9),dn=clamp((s-.3)/.55,0,1),k=up*(1-dn*dn),x0=x-w/2,x1=x+w/2;if(s>1.1)return;
+ /* place of the hinge, length, how high its tip comes, the way it leans, how far it is thrown off the floor */
+ const R=l?[[c+6,66,.8,1,16],[c-30,74,1,1,30],[c+w*.52,52,.5,-1,8]]:[[c+30,60,.62,1,10],[c-6,72,.92,1,22],[c+w*.3,56,.6,-1,10],[c+w*.62,60,.56,-1,8]];
+ g.save();const al=g.globalAlpha;g.globalAlpha=al*(1-clamp((s-.75)/.35,0,1));
+ if(!l){g.fillStyle=F.hole;g.beginPath();g.moveTo(x0+8,G+1);for(let i=1;i<9;i++)g.lineTo(lerp(x0+8,x1-8,i/9),G+(i&1?-1.5:2.5));g.lineTo(x1-8,G+1);g.lineTo(x1-22,G+11);g.lineTo(x0+24,G+11);g.closePath();g.fill()}
+ for(let i=0;i<R.length;i++){const q=R[i],T=10+2*hsh(sd+i,1),j=q[4]*Math.sin(PI*clamp(s/.62,0,1)),len=q[1],A=Math.asin(clamp((h*q[2]-q[4]*.8)/len,0,.96));g.save();g.translate(q[0],G+(l?2:-1)-j);if(q[3]<0)g.scale(-1,1);hyFlag(len,T,A*k+.1*Math.sin(s*21+i)*(1-dn)*up,sd+i*7,l?0:1);g.restore()}
+ /* pieces of the slabs in the air */
+ for(let i=0;i<6;i++){if((i&1)===(l?0:1))continue;const T0=.62+.3*hsh(sd+i,11),p=s/T0;if(p>=1)continue;const d=(i-2.6)/3,X=x+(c-x)*.55+d*w*(.22+.5*p),Y=G-6-4*p*(1-p)*h*(.6+.36*hsh(sd+i,12));g.save();g.translate(X,Y);if(d>0)g.scale(-1,1);hyFlag(17+13*hsh(sd+i,13),7+2*hsh(sd+i,14),i*1.3+p*(5+4*hsh(sd+i,15)),sd+i*11,i&1);g.restore()}
+ g.restore();
+ for(let i=0;i<8;i++){if((i&1)===(l?0:1))continue;const d=(i-3.5)/3.5,p=clamp(s/(.5+.3*hsh(sd+i,81)),0,1);if(p<1)zgRock({x:x+(c-x)*.4+d*w*(.2+.45*p),y:G-4-Math.sin(PI*p)*h*(.5+.42*hsh(sd+i,82))*(1-.35*Math.abs(d)),a:i*2+p*(4+3*hsh(sd+i,83))*sgn(d),s:4+5*hsh(sd+i,84),k:i+3})}}
+/* what her steps, the broken pillar and the stomp throw up: q the entry of b.fx, u 0..1 its time, s its seconds, l 1 before the hero */
+function oqmFxDraw(b,q,u,s,l){const sd=Math.floor(q.t0*11)%89,A=OQH.A.stomp;
+ if(q.k==='step'){if(l&&q.nr&&(k=>k>.7||q.sl)(q.p))hyGrit(q.x,96,26,5,u,sd);return}
+ if(q.k==='crush'){if(!l)return;hyDome(q.x+8,104,84,u,sd,1.5);hyGrit(q.x,120,120,14,u,sd);if(s>.8)hySand(q.x+60,q.x+300,60,clamp((s-.8)/.9,0,1),sd+5,.7);return}
+ if(q.n){const x=Math.max(q.xe,q.x1-A.v*s),run=(q.x1-q.xe)/A.v,dn=clamp((s-run)/.26,0,1);if(!l){if(dn<1)hyRidge(x,A.wl,A.h,q.xe,q.x1,dn,b.t);return}hySand(x+A.wl*.55,q.x1,38,clamp(s/q.d,0,1),sd,.75);return}
+ if(!l){hyCrown(q.x,q.w,A.nh,q.x1,s,sd,1);return}
+ hyGrit(q.x1,q.w*.6,A.nh*1.1,9,u,sd);hyDust(u,sd)}
 function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
  if(k==='bk'){
   if(b.oqhA!==undefined)g.globalAlpha=clamp(b.oqhA,0,1);
   if(dy>0){g.save();g.beginPath();g.rect(cam-60,-300,W+120,G+303);g.clip()}   /* going down it sinks behind the line of the sea floor */
-  if(cam+W>OQH.W-550){hbTailDraw(b,dy);blit(oqhBodyCv(),OQH.W-540,G-346+dy);if(st.rage&&!b.dead)hbRage(b,dy)}
+  if(cam+W>OQH.W-550+OQM.x)oqmBody(b,dy);
   oqhFxDraw(b,0);
   for(let i=2;i>=0;i--){const h=hd[i];if(h.m===2&&!h.att){oqhStump(h,dy,b.t);continue}oqhNeck(h,dy);oqhHead(h,dy);oqhNeck(h,dy,1)}
   if(dy>0)g.restore();
@@ -22367,11 +22543,11 @@ function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
   if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1,x=h.x-(26+u*8)*z,y=h.y-(18+u*30)*z,r=(2.4+u*2.6)*z;g.globalAlpha=.85*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.8;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(x-r,y-r);g.lineTo(x+r,y-r);g.lineTo(x-r,y+r);g.lineTo(x+r,y+r);g.stroke();g.globalAlpha=1}   /* asleep: a Z */
   if(h.daze>0){g.fillStyle='#ffd24a';g.strokeStyle=C.ol;g.lineWidth=1.5;for(let i=0;i<3;i++){const q=b.t*5+i*2.09;circ(h.x+Math.cos(q)*22*z,h.y-(40-Math.sin(q)*6)*z,3.5*z);g.fill();g.stroke()}}}
  for(const d of gs.oqDr||[])trjLie(d,d.y+Math.sin(d.a*3)*3)}   /* the parts of the trident: the real one's pieces */
-oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,xr:OQH.XR,lead:oqhLead,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
+oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,get xr(){return OQH.XR},lead:oqhLead,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
 /* the defeat scene (3.6 s; the frame makes it skippable and never plays it with scenes off): the heads still on their necks rear up and scream, then
    drop to the sea floor one after the other (a head that dropped a moment ago finishes its fall); then its legs give way and the whole beast comes
    down on its belly in a cloud of sand. It only moves the heads and two drawing fields of b */
-oqScene('hydra',b=>{const hd=b.st.hd,E=u=>u*u*(3-2*u),fx=[1336,1418,1500],up=hd.filter(h=>h.m!==2||!h.dt),air=hd.filter(h=>h.m===2&&h.dt>0&&!h.ld&&!h.gone),
+oqScene('hydra',b=>{const hd=b.st.hd,E=u=>u*u*(3-2*u),fx=[1336,1418,1500].map(x=>x+OQM.x),up=hd.filter(h=>h.m!==2||!h.dt),air=hd.filter(h=>h.m===2&&h.dt>0&&!h.ld&&!h.gone),
   p0=hd.map(h=>({x:h.x,y:h.y,a:h.ang})),p1=[{},{},{}],
   land=(h,x)=>{h.ld=h.dt||.01;h.y=G-HBLIE[h.i];h.ang=PI;sfx('oqh_head_fall',{x});shake=Math.max(shake,9);spark(x,G-8,'#d8c890',8);ring(x,G-10,60,'#bfeaff')},bt=[
   [0,()=>{for(const h of up){h.a=null;h.daze=0;h.m=2;h.att=1;h.dt=0;h.dv=0;h.ld=0;h.gone=0;h.al=1}sfx('oqh_death_roar');shake=Math.max(shake,16)}],
@@ -27305,6 +27481,11 @@ sfxReal({
  oqh_whirl_hit:{v:1.4,rv:.25,as:'oqh_volley_hit',w:'Hydra, the Spitter: the whirlpool bursts',g:'The ocean quest: the Hydra',L:[{smp:'boom',r:.7,lp:1100,d:.9,c:1.2,v:.6},{smp:'splash',r:.6,lp:2300,d:.6,c:1.2,v:.6},{smp:'sxgurg',r:.8,x:.2,lp:2200,t:.05,d:.5,c:1,v:.4},{smp:'sxbub',o:.2,r:.9,lp:2500,t:.12,d:.9,c:1,v:.4}]},
  oqh_geyser_wind:{v:1,rv:.1,as:'oqh_volley_wind',w:'Hydra, the Roarer: the sea floor glows, cracks and boils (purple columns, swim between them)',g:'The ocean quest: the Hydra',L:[{noise:'brown',lp:[180,800],trem:[13,.6],a:1.1,h:.7,d:1.95,c:1,v:.5},{smp:'sxbub',r:.6,gl:[.7,1.5],lp:2300,a:.8,d:1.9,c:1,v:.5},{smp:'rubble',r:.6,lp:1800,t:.2,n:4,s:.42,fa:1.2,d:.4,c:1,v:.25},{tone:'sine',f:[52,96],a:1.2,h:.6,d:1.95,c:1,v:.25}]},
  oqh_geyser_hit:{v:1.5,rv:.2,vr:[2,12],as:'oqh_beam_hit',w:'Hydra, the Roarer: a row of jets shoots up from the sea floor',g:'The ocean quest: the Hydra',L:[{smp:'splash',r:.55,lp:2600,d:.6,c:1.1,v:.6},{smp:'boom',r:.9,lp:900,d:.6,c:1.4,v:.5},{noise:'white',bp:[500,2200],q:.8,a:.04,d:.5,c:1.5,v:.25},{smp:'rubble',r:.8,lp:2200,t:.05,d:.45,c:1,v:.35}]},
+ oqh_step:{v:1.05,rv:.1,vr:[2,10],as:'oqh_head_fall',w:'Hydra: a foot comes down while it walks',g:'The ocean quest: the Hydra',L:[{smp:'thump',r:.5,lp:620,v:.7},{smp:'low',r:.6,lp:800,d:.4,c:1,v:.35},{smp:'rubble',r:.6,lp:1500,t:.02,d:.24,c:1,v:.3}]},
+ oqh_slide:{v:1.35,rv:.1,as:'oqh_sweep_wind',w:'Hydra: a head has fallen, the beast is thrown back and its claws scrape over the stone',g:'The ocean quest: the Hydra',L:[{smp:'sxgrind',r:.6,lp:2200,a:.05,d:1.1,c:1,v:.55},{smp:'rubble',r:.5,lp:1500,a:.05,d:1.1,c:1,v:.45},{noise:'brown',lp:[700,200],a:.05,d:1.1,c:1.2,v:.4}]},
+ oqh_crush:{v:1.65,rv:.15,as:'oqh_bash_hit',w:'Hydra: a pillar breaks under its claws and falls',g:'The ocean quest: the Hydra',L:[{smp:'crash',r:.55,lp:2400,d:.7,c:1,v:.45},{smp:'rubble',r:.6,lp:2600,d:.8,c:1,v:.6},{smp:'exstone',r:.6,lp:2200,v:.5},{smp:'boom',r:.6,lp:900,t:.62,d:.7,c:1.3,v:.55},{smp:'rubble',r:.45,lp:1500,t:.66,d:.9,c:1,v:.5}]},
+ oqh_stomp_wind:{v:1,rv:.15,as:'oqh_hide_wind',w:'Hydra: it rears up on its hind legs to come down with all its weight (purple, swim up)',g:'The ocean quest: the Hydra',L:[{smp:'giant',r:.5,lp:1900,t:.35,d:1.5,c:.8,v:.5},{smp:'snarl',r:.45,lp:1800,t:.5,n:2,s:.8,fa:.9,v:.4},{smp:'sxabyss',r:.45,gl:[.8,1.25],lp:1200,a:1,d:2.3,v:.45},{tone:'sine',f:[40,72],a:1.4,h:.7,d:2.5,c:1,v:.25}]},
+ oqh_stomp_hit:{v:1.22,rv:.25,as:'oqh_bash_hit',w:'Hydra: it comes down, the slabs of the floor stand up in a wave',g:'The ocean quest: the Hydra',L:[{smp:'boom',r:.55,x:.2,lp:1100,d:.9,c:1.2,v:.65},{smp:'low',r:.55,lp:1600,v:.55},{smp:'thump',r:.5,lp:1200,v:.5},{smp:'rubble',r:.55,lp:2500,t:.03,d:1.1,c:1,v:.65},{smp:'exstone',r:.7,lp:2400,t:.06,n:4,s:.11,fa:.82,v:.3},{smp:'splash',r:.5,lp:1300,t:.05,d:.6,c:1.2,v:.25}]},
  oqh_rage:{v:0.8,rv:.3,as:'oqh_wake',w:'Hydra, the Roarer: badly hurt, it rears up and roars in rage',g:'The ocean quest: the Hydra',L:[{smp:'roar',r:.62,x:.4,lp:2600,t:.35,d:1.5,c:.8,v:.75},{smp:'deep',r:.6,x:.4,lp:2300,t:.4,d:1.4,c:.7,v:.55},{smp:'snarl',r:.5,lp:2400,t:.35,n:3,s:.4,fa:.85,v:.4},{noise:'brown',lp:[300,900,250],t:.35,a:.2,h:.6,d:1.6,c:1.2,v:.45},{smp:'rubble',r:.5,lp:1600,t:.7,d:1,c:1,v:.3}]}
 });
 /* the sounds of the new beats (the others are as they were) */
@@ -27436,7 +27617,7 @@ const OQKS={},OQKV={t:-1,m:.86,a:0,k:0,C:null},OQKB={crab:{h:150,hw:80,R:60,y:60
 /* the reared serpent: where its body runs, from the head back to the tail (x towards the hero, y up from the floor) */
 const OQKR=[[30,150],[6,156],[-18,140],[-20,108],[-2,80],[18,54],[16,26],[-8,16],[-50,15],[-100,19],[-146,30],[-186,50],[-216,80]];
 function oqkCtx(b){const k=b.key,D=OQKB[k],st=b.st,L=oqvLv(),w=IZO[L].w,tc=clamp(P.x-W/2+oqLead(),0,Math.max(0,WW-W)),hd=k==='hydra'?st.hd.find(z=>z.att)||st.hd[2]:null,
-  x0=hd?hd.x:k==='crab'?st.x:st.hx,y0=hd?hd.y:k==='crab'?st.y:st.hy,X=hd?1462:clamp(x0,tc+300,tc+W-300),f=hd?1:P.x<=X?1:-1,W0=fists()?'fists':P.w,sg=[];
+  x0=hd?hd.x:k==='crab'?st.x:st.hx,y0=hd?hd.y:k==='crab'?st.y:st.hy,X=hd?1462+OQM.x:clamp(x0,tc+300,tc+W-300),f=hd?1:P.x<=X?1:-1,W0=fists()?'fists':P.w,sg=[];
  if(k==='serp')for(let i=0;i<OQS_N;i++)sg.push([OQS_SX[i],OQS_SY[i]]);
  return{b,key:k,L,hd,sg,f,X,Y:G-D.y,x0,y0,hx:P.x,hy:P.y,w:W0,R:D.R,tt:0,cx:tc+W/2,
   C:[mix(w[4],'#02060c',.6),w[3],w[2],w[1],w[0]],K:AKW[W0][1],
@@ -27460,8 +27641,8 @@ const OQKP={
   if(q.s!==1){g.translate(q.x,q.y);g.scale(q.s,q.s);g.translate(-q.x,-q.y)}
   try{oqsDraw(b,0)}finally{for(const n in st)if(!(n in k0))delete st[n];Object.assign(st,k0);OQS_SX.set(sx);OQS_SY.set(sy);OQS_SL.set(sl);o.oqx=o0[0];o.oqy=o0[1];o.hf=o0[2]}},
  hydra(c,q,b,st){const h=c.hd,k0=Object.assign({},h),h0=h.o.hf;Object.assign(h,{x:q.x,y:q.y,ang:PI+q.a,jaw:q.m,m:1,a:null,daze:q.d?1:0,att:0});h.o.hf=0;
-  if(q.w){g.translate(q.w.x,q.w.y);g.rotate(q.w.a);g.scale(q.w.s,q.w.s);g.translate(-1700,-(G-80))}   /* the whole Hydra lifted, turned, made smaller: its belly stands at w */
-  try{hbTailDraw(b,0);blit(oqhBodyCv(q.w?1:0),OQH.W-540,G-346);for(let i=2;i>=0;i--)if(st.hd[i]!==h)oqhStump(st.hd[i],0,b.t);oqhNeck(h,0);oqhHead(h,0)}finally{for(const n in h)if(!(n in k0))delete h[n];Object.assign(h,k0);h.o.hf=h0}}};
+  if(q.w){g.translate(q.w.x,q.w.y);g.rotate(q.w.a);g.scale(q.w.s,q.w.s);g.translate(-1700-OQM.x,-(G-80))}   /* the whole Hydra lifted, turned, made smaller: its belly stands at w */
+  try{g.save();g.translate(OQM.x,0);hbTailDraw(b,0);blit(oqhBodyCv(q.w?1:0),OQH.W-540,G-346);g.restore();for(let i=2;i>=0;i--)if(st.hd[i]!==h)oqhStump(st.hd[i],0,b.t);oqhNeck(h,0);oqhHead(h,0)}finally{for(const n in h)if(!(n in k0))delete h[n];Object.assign(h,k0);h.o.hf=h0}}};
 function oqkBeast(c){const q=c.q,b=c.b;if(!(q.al>0))return;const sh=shake,d0=b.dead;g.save();b.dead=0;g.globalAlpha*=Math.min(1,q.al);try{OQKP[b.key](c,q,b,b.st)}finally{b.dead=d0;shake=sh;g.restore()}}
 /* from where it was to its place on the stage (dx towards the hero's side is negative), u 0..1 */
 const oqkTo=(c,u,dx,dy)=>{const e=ease(clamp(u,0,1));c.q.x=lerp(c.x0,c.X+c.f*(dx||0),e);c.q.y=lerp(c.y0,c.Y+(dy||0),e)},oqkH=(c,x,y,z)=>scHero(x,y,Object.assign({f:c.f},z)),oqkV=()=>{const v=epView();return{x:v.x-30,y:v.y-30,w:v.w+60,h:v.h+60}};

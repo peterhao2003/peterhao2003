@@ -47,7 +47,7 @@ try{
  /* 7. it fades as a whole, on a canvas that is given back */
  {const b=ocean(2,2,null,1),st=b.st;run(1.5,hold(330,G-60));draw();st.sink=.5;b.def.draw(b,'fr');const c=BEFC.cv;rec('a fading beast is painted on a canvas of its own first',!!c&&c.width===g.canvas.width,{});st.sink=0;b.def.draw(b,'fr');rec('... which is given back afterwards',!BEFC.cv&&c.width===1,{w:c&&c.width})}
  /* 8. the owner: no bubbles, no little rings. No water effect draws a circle's line, and the Hydra carries no barnacles */
- {const bad=[];for(const f of [hyBub,hyBoil,hySplat,hyWhirl,hyCloud,hyJet,oqcFx,beSand,beRoar,beRing,oqBack,oqFront,wtFront,oqpFx1,oqvBubbles])if(/circ\(|\.arc\(/.test(String(f)))bad.push(f.name);rec('no water effect paints circles',!bad.length,{bad});rec('the Hydra has scars instead of barnacles',!/barnacle/i.test(String(hbBody))&&/scars/.test(String(hbBody)),{})}
+ {const bad=[];for(const f of [hyBub,hyBoil,hySplat,hyWhirl,hyCloud,hyJet,oqcFx,beSand,beRoar,beRing,oqBack,oqFront,wtFront,oqpFx1,oqvBubbles])if(/circ\(|\.arc\(/.test(String(f)))bad.push(f.name);rec('no water effect paints circles',!bad.length,{bad});const src=[hbBody,hbBody1,hbBody2,hbLimb].map(String).join();rec('the Hydra has scars instead of barnacles',!/barnacle/i.test(src)&&/scars/.test(src),{})}
  out.data.oqErr=oqErr||undefined;rec('no error inside an oq hook',!oqErr,oqErr);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

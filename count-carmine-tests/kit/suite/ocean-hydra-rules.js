@@ -28,7 +28,7 @@ try{
  /* quiet */
  b=ocean(3,2,null,1);run(20);rec('quiet (b.st.cd=1e9): no attack in 20 s',gs.oqW.length===0,{n:gs.oqW.length});
  /* stages and parts */
- b=ocean(3,2);st=b.st;P.x=1090;run(3);   /* it rears up and roars first (OQH.RR) */
+ b=ocean(3,2);st=b.st;P.x=OQH.BX-OQM.GD.bite;run(3);   /* it rears up and roars first (OQH.RR); the hero is as near as she wants them for a bite, so she stands */
  rec('heads follow oqx/oqy: head 1 rests beside the last pillar',Math.abs(b.tg[0].x-OQH.HOME[0][0])<12&&Math.abs(b.tg[0].y-(G+OQH.HOME[0][1]))<14&&b.tg[0].x-gs.oqPil[4].x<120,{x:b.tg[0].x,y:b.tg[0].y});
  st.cd=0;run(.05);const w0=gs.oqW[0];rec('stage 1: the Biter attacks first with a blue bite',st.stg===1&&w0&&w0.k==='w'&&st.hd[0].a&&st.hd[0].a.f==='bite',{});
  kill(b.tg[0]);
