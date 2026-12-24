@@ -16,6 +16,12 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **The dives of the ocean quest are little stories now.** A leap from a jetty across the moon, and something rings a bell far below. A blue body behind the kelp that goes on and on. A drowned city, and then the light goes out.
+
+  ![Three pairs of eyes open in the dark: the heads of the Hydra, and the diving knight before them](docs/pictures/heads.jpg)
+
+- **What you see is what hits.** Every blow of yours was measured at dozens of places around the knight, and now it reaches as far as it is painted.
+- **Sharper and quicker:** the game starts faster, and when the computer was busy for a moment, the picture gets its full sharpness back by itself.
 - **Weapon combos.** Hold **G** and press the key of your other weapon: both strike as one. Every pair has an attack of its own, more than forty in all. A bow with an axe on your back rains axes. An axe with a bow on your back does something else entirely.
 
   ![Axes fall out of the storm clouds, the last one as tall as a house](docs/pictures/combo.jpg)
@@ -32,7 +38,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 - **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis have brand new scenes for the moment they beat you. And the three beasts of the ocean quest have one each now, their first.
 
-  ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg)
+## Also in the game
 
 - **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another.
 - **Every race wears armor of its own:** bat plates for the vampire, hide and bronze for the wolfkin, scrap for the goblin, leaves for the sylph, shells and coral for the fish.
@@ -53,6 +59,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
 | ![Count Carmine in his castle](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
 | ![The map in the travel book](docs/pictures/map.jpg) | ![The merchant, drawn by the knight](docs/pictures/merchant.jpg) |
+| ![The Sea Serpent opens one yellow eye, as tall as the knight](docs/pictures/serpent.jpg) | ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg) |
 | ![Mortis tears the knight's soul out like a puppet on threads](docs/pictures/mortis.jpg) | ![The Quarry Golem closes a hand of stone around the knight](docs/pictures/golem.jpg) |
 | ![On the back of a whale to the next island](docs/pictures/whale.jpg) | ![Down the mountain in a sled, the avalanche behind](docs/pictures/sled.jpg) |
 

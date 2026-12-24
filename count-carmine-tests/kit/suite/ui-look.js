@@ -8,6 +8,8 @@ const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{
  window.__noCamp=1;window.requestAnimationFrame=()=>0;
+ /* spx (2026-12-25): the pictures only the camp's book shows are painted right after the title is up, no longer before it; the camp asks for them with spxArt() when it opens, and so does this test before it counts them. Nothing else is changed here */
+ if(typeof spxArt==='function')spxArt();
  const RK=Object.keys(RC),fresh=o=>{o=o||{};localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.oq|=4;window.__srOn=1;for(let w=0;w<8;w++)SAVE.wf[w]=1;SAVE.races=RK.slice();SAVE.race=o.race||'human';SAVE.wl=[o.w||0,o.w===1?0:1];SAVE.ar={};SAVE.aw=[];for(const k of o.ar||[]){SAVE.ar[k]=1;SAVE.aw.push(k)}
   SAVE.shs={std:1,thr:1,lng:1};SAVE.she=o.she||'';SAVE.perks=Object.keys(PK);SAVE.relics=Object.keys(RL);SAVE.dsel=1;DIFF=1;save();startPlay();cut=null;P.w=o.w||0;stats();P.on=true;enemies=[];draw()};   /* one picture first: the painters keep a few numbers of their own in P */
  const hash=d=>{let h=2166136261>>>0;for(let i=0;i<d.length;i+=3){h^=d[i];h=Math.imul(h,16777619)>>>0}return h.toString(36)};

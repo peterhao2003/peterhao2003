@@ -43,7 +43,8 @@ try{
   const on=!!SCN;run(8,()=>!SCN);run(.05);const won=cleared&&b.gone===1,r0=rmDraw;rmDraw=function(r){if(b.oqvRm&&(r===b.oqvRm.bk||r===b.oqvRm.fr))n++;return r0(r)};draw();draw();rmDraw=r0;
   rec('level '+L+': after its defeat scene the boss is still drawn (its remains, '+n+' times in 2 frames), the win is the frame\'s',on&&won&&b.oqvStay===1&&n>=2&&!oqErr&&!scErr,{on,won,stay:b.oqvStay,n,oqErr,scErr});
   const t=run(6,()=>gs.oqB!==b);rec('level '+L+': the dive follows as before ('+t.toFixed(2)+' s after the win) and the next boss is level '+(L+1),gs.oqB&&gs.oqB.L===L+1&&t>2.9&&t<3.4&&cut&&cut.jn==='oqDive',{t,L:gs.oqB&&gs.oqB.L,cut:cut&&cut.jn});
-  const du=cut&&cut.dur;const t2=run(6,()=>!cut||cut.kind!=='journey');rec('level '+L+': the dive scene lasts '+du+' s (2 to 4) and ends by itself',du>=2&&du<=4&&Math.abs(t2-du)<.1&&!scErr,{du,t2,scErr});
+  /* div, 2026-12-25: the dives were rebuilt as small stories of 6 to 7 s (the owner: "make it more dramatic"), so the length asked for is 6 to 7.2 s, not 2 to 4, and the wait is 10 s, not 6; a dive that ran to its end is followed by the game at once (no arrival cut) */
+     const du=cut&&cut.dur;const t2=run(10,()=>!cut||cut.kind!=='journey');rec('level '+L+': the dive scene lasts '+du+' s (6 to 7.2) and ends by itself, and the game goes on at once in the next arena',du>=6&&du<=7.2&&Math.abs(t2-du)<.1&&!scErr&&!cut&&P.x===70&&P.y===G&&gs.oqB&&gs.oqB.L===L+1,{du,t2,scErr,cut:cut&&cut.kind,x:P.x});
   window.__noCamp=1}
  {const b=ocean(1,2,null,1);kill(b.tg[0]);for(const o of b.tg)if(!o.dead)kill(o);run(.05);let n=0;const d0=b.def.draw;b.def.draw=function(q,k){n++;return d0.call(this,q,k)};draw();b.def.draw=d0;
   rec('scenes off: the win is at once and the boss is not drawn (as before)',cleared&&b.gone===1&&!b.oqvStay&&n===0,{n,stay:b.oqvStay})}
@@ -70,8 +71,8 @@ try{
  {const b=ocean(3,2,null,1);for(const o of b.tg)kill(o);run(.1);rec('scenes off: no joining scene, the trident at once',!SCN&&cleared&&SAVE.wf[6]===1&&gs.oqParts===7)}
  /* ---- 7. the way in, and washed ashore ---- */
  {fresh(2);keys();setupStage(11,def(11,'clear','meadow'));cut=null;window.__noCamp=0;const jf=CUR,d=oqDef(1);setupStage(d.s,d);jnBegin(jf,oqJn());
-  const ok=cut&&cut.kind==='journey'&&cut.jn==='oqDive'&&cut.oqvIn===true,du=cut&&cut.dur;draw();const t=run(6,()=>!cut||cut.kind!=='journey');
-  rec('the way in is the dive journey ('+du+' s, 2 to 4), drawn without error, ends by itself',ok&&du>=2&&du<=4&&Math.abs(t-du)<.1&&!scErr,{ok,du,t,scErr});
+  const ok=cut&&cut.kind==='journey'&&cut.jn==='oqDive'&&cut.oqvIn===true,du=cut&&cut.dur;draw();const t=run(10,()=>!cut||cut.kind!=='journey');
+  rec('the way in is the dive journey ('+du+' s, 6 to 7.2), drawn without error, ends by itself',ok&&du>=6&&du<=7.2&&Math.abs(t-du)<.1&&!scErr,{ok,du,t,scErr});
   setupStage(d.s,d);jnBegin(jf,oqJn());run(1);draw();D.enter=1;run(.05);keys();rec('Enter skips the way in',!cut||cut.kind!=='journey',{});
   window.__noCamp=1;cut=null;setupStage(d.s,d);jnBegin(jf,oqJn());rec('scenes off: no dive scene',!cut||cut.kind!=='journey',{k:cut&&cut.kind})}
  {const snap=()=>({x:P.x,y:P.y,hp:P.hp,out:CUR.oqOut,th:CUR.th,cl:cleared,ex:exit,T:gs.oqT});
