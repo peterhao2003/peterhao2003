@@ -1,0 +1,25 @@
+/* two kinds of bats (the owner, 2026-12-24: "also can you add 2 bat variation one is normal and one is count bats", then "the count bats looks disgusting. make thme look better"): the ones of the islands are
+   animals of fur in three coats, the ones the Count calls (o.boss) wear his white mask, his black and his crimson, with a small closed smile. Told apart by their colours, not cut off by the little canvas
+   an enemy is kept in, alive (every picture of the wing beat another), and painted without dice */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const D0=out.data,r2=v=>Math.round(v*1000)/1000;
+ const start=()=>{localStorage.clear();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;setupStage(9,{s:9,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;fade=0;enemies=[];P.x=3000;P.y=G};
+ start();const bat=(boss,n,far)=>{const o=mk('bat',500,250,boss?{boss:1,d:0,dm:1}:{});o.gxn=n;o.gxt=0;o.s='idle';o.ng=0;P.x=far?1500:o.x-60;P.y=270;return o};
+ /* the picture of one bat alone: colours in shares of its dots, and how near the rim of its box it comes */
+ const pic=(o,t)=>{T=t;const w=260,h=260,c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d',{willReadFrequently:true});onto(x,()=>{g.setTransform(2,0,0,2,130,130);g.translate(-o.x,-o.y);FRD=1;try{g.save();g.translate(o.x,o.y);GXF.bat(o,gxPose(o));g.restore()}finally{FRD=0}});
+  const q=x.getImageData(0,0,w,h).data;let n=0,wh=0,cr=0,br=0,dk=0,rx=0,hs=0,l=999,r=-999,u=999,d=-999;for(let j=0;j<h;j++)for(let i=0;i<w;i++){const p=(j*w+i)*4,a=q[p+3];if(a<120)continue;const R=q[p],Gr=q[p+1],B=q[p+2];n++;hs=(hs*31+R*3+Gr*5+B)>>>0;if(R>225&&Gr>215&&B>215)wh++;if(R>110&&Gr<70&&B<90)cr++;if(R>90&&Gr>55&&Gr<R&&B<Gr&&R-B>30)br++;if(R<70&&Gr<50&&B<60)dk++;l=Math.min(l,i);r=Math.max(r,i);u=Math.min(u,j);d=Math.max(d,j)}
+  return{n,white:r2(wh/n),crimson:r2(cr/n),brown:r2(br/n),dark:r2(dk/n),box:[(l-130)/2,(r-130)/2,(u-130)/2,(d-130)/2],hs}};
+ const A=[0,1,2].map(n=>pic(bat(0,n,1),7.3)),C=pic(bat(1,0,1),7.3),N=pic(bat(1,0,0),7.3);D0.cave=A;D0.count=C;D0.near=N;
+ rec('the bat the Count calls: his white mask, his crimson, his black',C.white>.03&&C.crimson>.2&&C.dark>.2,C);rec('a bat of the islands has none of his crimson',A.every(q=>q.crimson<.06),A.map(q=>q.crimson));
+ rec('the islands have three coats',new Set(A.map(q=>q.hs)).size===3);{const E=[1,2].map(n=>pic(bat(1,n,1),7.3));rec('his all wear the same',E.every(q=>['white','crimson','dark'].every(k=>Math.abs(q[k]-C[k])<.07)),E)}
+ /* alive: the beat of the wings; not cut off by the box of eSprite, at any moment, near and far, both kinds */
+ {const seen=new Set(),B=[0,0,0,0];for(const k of [0,1])for(const f of [0,1]){const o=bat(k,1,f);for(let i=0;i<24;i++){const q=pic(o,10+i*.043);seen.add(k+'|'+f+'|'+q.hs);B[0]=Math.min(B[0],q.box[0]);B[1]=Math.max(B[1],q.box[1]);B[2]=Math.min(B[2],q.box[2]);B[3]=Math.max(B[3],q.box[3])}}D0.box=B;rec('their wings beat: hardly two pictures alike',seen.size>60,seen.size);
+  rec('nothing of them is cut off by the small canvas an enemy is painted in',B[0]>-(EX-2)&&B[1]<EW-EX-2&&B[2]>-(EY-2)&&B[3]<EH-EY-2,{B,EX,EY,EW,EH})}
+ /* the light ones for swarms: the Count's crimson, the violet of a vampire hero, both without dice */
+ {const lt=v=>{const c=document.createElement('canvas');c.width=c.height=200;const x=c.getContext('2d');onto(x,()=>{g.setTransform(2,0,0,2,100,100);gxBat({a:1,hf:0,v})});const q=x.getImageData(0,0,200,200).data;let cr=0,vi=0,n=0,hs=0;for(let i=0;i<q.length;i+=4){if(q[i+3]<120)continue;n++;hs=(hs*31+q[i]*3+q[i+1]*5+q[i+2])>>>0;if(q[i]>110&&q[i+1]<70&&q[i+2]<90)cr++;if(q[i+2]>110&&q[i]<140&&q[i+1]<90)vi++}return{cr:r2(cr/n),vi:r2(vi/n),hs}},a=lt(0),b=lt(1);D0.light=[a,b];rec('a swarm of the Count is crimson, a vampire hero turns into violet ones',a.cr>.3&&a.vi<.02&&b.vi>.2&&b.cr<.05,[a,b]);rec('painted twice it is the same',lt(0).hs===a.hs&&lt(1).hs===b.hs)}
+ {const s=[GXF.bat,gxBat,typeof gxBatC==='function'?gxBatC:'',typeof gxBatN==='function'?gxBatN:''].map(String).join('');rec('no dice in their painters',!/\brnd\(|Math\.random/.test(s))}
+ /* in his fight he calls his own */
+ {start();setupStage(NS,routeOpts(NS)[0]);cut=null;gs.ev=null;P.x=300;P.y=G;for(let i=0;i<90;i++){B.s='recover';B.t=9;step(1/60)}enemies=[];bossStart('bats',-200);let n=0,k=0;for(let i=0;i<40;i++){P.hp=P.mh=1e6;step(1/60);for(const o of enemies)if(o.t==='bat'){n++;if(o.boss)k++}}rec('the bats he calls in his fight are his own',n>0&&n===k,[n,k])}
+ rec('no error',!window.__errs.length,window.__errs);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}finish()})();

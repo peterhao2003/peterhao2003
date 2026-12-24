@@ -85,7 +85,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const diff=(a,b)=>{let n=0;for(let i=0;i<a.length;i+=4)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>48)n++;return n};
  own('13',()=>{x.fillStyle='#102030';x.fillRect(0,0,CW,CH);const bg=lum(x.getImageData(0,0,CW,CH).data),L=(en,lv)=>{const q=lum(shot(7,en,lv));return{s:Math.round(q.s-bg.s),b:Math.round(q.b-bg.b)}};
   const r={off:L(0,0),half:L(0,.5),on:L(0,1),off5:L(5,0),on5:L(5,1)};r.k=+(r.on.s/r.off.s).toFixed(3);r.k5=+(r.on5.s/r.off5.s).toFixed(3);out.data.light=r;
-  rec('13. lit, the axe gives clearly more light, and bluer, than unlit (with no aura and at stage 5), and half lit lies between',r.k>=1.5&&r.k5>=1.2&&r.half.s>r.off.s&&r.half.s<r.on.s&&r.on.b>r.off.b+20000&&r.on5.b>r.off5.b,r)});
+  rec('13. lit, the axe gives clearly more light than unlit (with no aura, where it is bluer too, and at stage 5), and half lit lies between',r.k>=1.5&&r.k5>=1.2&&r.half.s>r.off.s&&r.half.s<r.on.s&&r.on.b>r.off.b+20000,r)});   /* at stage 5 it is not bluer any more but yellower: since 2026-12-24 the white-hot bolts of its aura turn yellow while it is lit (13b, storms-rage-aura.js) */
  /* 13b. yellow mixed with the blue (the owner, 2026-12-21: "yellow lighting mixed with blue"): pixels clearly yellow and clearly blue */
  own('13b',()=>{const cnt=d=>{let y=0,bl=0;for(let i=0;i<d.length;i+=4){const r=d[i],gg=d[i+1],b=d[i+2];if(r>200&&gg>150&&b<140&&r-b>90)y++;else if(b>190&&b-r>50)bl++}return{y,bl}};
   const R={off:cnt(shot(7,0,0)),off5:cnt(shot(7,5,0)),on:[.37,1.234,2.9,4.1].map(tt=>cnt(shot(7,0,1,tt))),on5:[.37,1.234].map(tt=>cnt(shot(7,5,1,tt)))};out.data.yb=R;

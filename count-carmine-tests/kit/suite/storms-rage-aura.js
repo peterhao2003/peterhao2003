@@ -1,0 +1,18 @@
+/* the aura of an enhanced Storm's Rage is a small storm (the owner, 2026-12-24: "could you also give stomr's rage better enchance aura?"): each stage is richer than the one before, it has a rhythm (a knot of lightning
+   climbs the haft and bursts at the head), it moves all the time, it is painted without dice, and it stays close enough to the axe not to hide a fight */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__srOn=1;const D0=out.data,r2=v=>Math.round(v*100)/100;
+ localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.wf[7]=1;save();startPlay();cut=null;
+ /* the axe alone at stage st and time t: how many dots the aura adds to the bare axe, how bright, how far from it, its hash */
+ const pic=(st,t)=>{T=t;const c=document.createElement('canvas');c.width=320;c.height=280;const x=c.getContext('2d',{willReadFrequently:true});onto(x,()=>{g.setTransform(2,0,0,2,110,140);weapon2(0,0,0,7,0,0,st)});return x.getImageData(0,0,320,280).data};
+ const bare=pic(0,5),box={l:999,r:-999,u:999,d:-999};const diff=(q)=>{let n=0,br=0,ye=0,hs=0,far=0;for(let j=0;j<280;j++)for(let i=0;i<320;i++){const p=(j*320+i)*4,a=q[p+3],b=bare[p+3];const dd=Math.abs(q[p]-bare[p])+Math.abs(q[p+1]-bare[p+1])+Math.abs(q[p+2]-bare[p+2])+Math.abs(a-b);hs=(hs*31+q[p]*3+q[p+1]*5+q[p+2]*7+a)>>>0;if(dd<40)continue;n++;if(a>150&&q[p]+q[p+1]+q[p+2]>600)br++;if(a>150&&q[p]>200&&q[p+1]>140&&q[p+2]<120)ye++;
+   if(a>110&&b<40){const X=(i-110)/2,Y=(j-140)/2,D=Math.min(Math.hypot(Math.max(0,-26-X,X-30),Math.max(0,Math.abs(Y)-3)),Math.hypot(Math.max(0,X-64,28-X),Math.max(0,Math.abs(Y)-26)));far=Math.max(far,D)}}return{n,br,ye,hs,far}};
+ const M=[];for(let st=1;st<=5;st++){const S0={n:0,br:0,ye:0,far:0},seen=new Set();for(let i=0;i<40;i++){const q=diff(pic(st,20+i*.071));S0.n+=q.n/40;S0.br+=q.br/40;S0.ye+=q.ye/40;S0.far=Math.max(S0.far,q.far);seen.add(q.hs)}S0.seen=seen.size;for(const k of ['n','br','ye','far'])S0[k]=r2(S0[k]);M.push(S0)}D0.stages=M;
+ rec('every stage is richer than the one before',M.every((q,i)=>!i||q.br>M[i-1].br*1.05),M.map(q=>q.br));rec('no yellow in it: yellow is the sign that the axe is charged',M.every(q=>q.ye<2),M.map(q=>q.ye));{let ye=0;SRLV=1;try{for(let i=0;i<12;i++)ye+=diff(pic(5,20+i*.071)).ye/12}finally{SRLV=0}D0.charged=r2(ye);rec('charged, yellow joins the blue',ye>40,ye)}rec('it never stands still: forty pictures, hardly two alike',M.every(q=>q.seen>30),M.map(q=>q.seen));
+ rec('it stays near the axe: 32 units at most beside it, at the highest stage',M.every(q=>q.far<=32),M.map(q=>q.far));
+ rec('painted twice, one moment is one picture',[1,3,5].every(st=>diff(pic(st,33.3)).hs===diff(pic(st,33.3)).hs));
+ if(typeof sruAt==='function'){let n=0,l=-1;const per=[];for(let i=0;i<1200;i++){T=50+i/60;const q=sruAt(5);if(l>=0&&q.n!==l)n++;l=q.n}rec('at the highest stage it bursts about once a second',n>=17&&n<=21,n);let ok=1;for(let i=0;i<300;i++){T=80+i/60;const q=sruAt(3);if(q.up>0&&q.hit>0)ok=0}rec('first it climbs, then it bursts',!!ok)}else rec('it has a rhythm',false,'no sruAt');
+ {const s=[enhBack,enhFront].concat(typeof sruBack==='function'?[sruBack,sruFront,sruForks,sruArcs,sruHaft,sruBolts]:[]).map(String).join('');rec('no dice in it',!/\brnd\(|Math\.random/.test(s))}
+ rec('no error',!window.__errs.length,window.__errs);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}finish()})();

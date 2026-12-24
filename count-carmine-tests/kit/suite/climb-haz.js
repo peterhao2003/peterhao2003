@@ -19,7 +19,8 @@ try{
  /* a rock from above: warning first, then it falls. The owner: "why does rocks fall from above the moutain. can you fix that so that the rocks only
     spawn on the moutain": it comes loose from the rock face in view (under the top of the view the camera heads for, and under the face's top),
     and wobbles longer than 0.9 s when it has a shorter way to fall than from 330 px over the hero, where it started before, out of view */
- stage(6,0);hang(400,300);c().rt=0;run(2*DT);c().rt=1e9;let r=rock();const lv0=c().lv,vt=Math.min(0,P.y-270),t0=r?r.t:0;
+ stage(6,0);PL=PL.filter(p=>p.x>440||p.x+p.w<360||p.y<40||p.y>330);   /* no ledge under him by chance: he would land on it instead of catching the rock */
+ hang(400,300);c().rt=0;run(2*DT);c().rt=1e9;let r=rock();const lv0=c().lv,vt=Math.min(0,P.y-270),t0=r?r.t:0;
  rec('a rockfall starts as a warning on the rock face in view, above the hero and out of reach, and it wobbles at least 0.9 s',!!r&&r.s==='warn'&&!r.sky&&r.t>=.899&&r.y>=vt+r.r&&r.y>=ckRim(r.x)+r.r&&r.y<=P.y-150&&Math.abs(r.x-P.x)<=111,Object.assign({vt,rim:ckRim(r?r.x:0),py:P.y},r));
  r.x=P.x;const hp0=P.hp;let tw=run(3,()=>r.s!=='warn');
  rec('the warning lasts its time and nothing can hurt during it',near(tw,t0,.04)&&P.hp===hp0,{tw,t0});

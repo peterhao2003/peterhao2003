@@ -187,7 +187,7 @@ try{
  const big=b=>!!b&&b.n>=28&&b.h>b.w*1.1&&b.al===0,RH={};
  for(const tp of TPS)for(const [sd,hx] of [['left',440],['right',560]])own('15 '+tp+' '+sd,()=>{const R=holes(()=>setup(tp,500,hx));RH[tp+' '+sd]=R;const o=R.out,Q=R.Q;
   rec('15. the '+tp+', the hero on the '+sd+': once the axe is out there is a wound in the middle of its chest, painted on the body (nothing see-through, the outline as it was; none before the pull), higher than wide, and the body that lies and crumbles has it',
-   R.err===''&&big(o)&&R.see<=R.see0+1&&R.before&&R.before.n<o.n*.35&&Math.hypot(o.x-Q[0],o.y-Q[1])<16*R.ps&&R.rest&&R.rest.al===0&&Math.abs(R.rest.n-o.n)<o.n*.35&&R.crumbles&&R.crumbles.al===0&&Math.abs(R.crumbles.n-o.n)<o.n*.4,R)});
+   R.err===''&&big(o)&&R.see<=R.see0+1&&R.before&&R.before.n<o.n*.35&&Math.hypot(o.x-Q[0],o.y-Q[1])<16*R.ps&&R.rest&&R.rest.al===0&&Math.abs(R.rest.n-o.n)<o.n*.35&&R.crumbles&&R.crumbles.al===0&&Math.abs(R.crumbles.n-o.n)<Math.max(o.n*.4,30),R)});   /* 30: the remains are cut into cells of 2.5, a small wound is a dozen of them */
  own('15 leap',()=>{const R=holes(()=>{const o=setup('duelist',500,440);o.y=G-60;return o});RH.leap=R;rec('15. killed in mid-leap: the hole is there too',R.err===''&&big(R.out)&&R.crumbles&&R.crumbles.n>R.out.n*.6,R)});
  for(const tp of ['duelist','golem'])own('15 skip '+tp,()=>{const R=holes(()=>setup(tp,500,440),.4);RH['skip '+tp]=R;rec('15. the '+tp+', the scene skipped before the axe has even landed: its remains crumble with the hole',R.err===''&&R.dur<.6&&R.crumbles&&R.crumbles.n>=20&&R.crumbles.al===0,R)});
  out.data.holes=RH;
