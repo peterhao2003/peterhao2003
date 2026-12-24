@@ -102,9 +102,10 @@ try{
   run(5,()=>{P.hp=P.mh;if(B.s==='fl1'&&B.fn===1&&!st)st={x:Math.round(B.x),t:+B.t.toFixed(2),far:Math.abs(B.x-P.x)};freeze()});f3[x]=st}
  out.data.fleche2=f3;
  rec('Flèche, Eclipse: the second salute starts at the far end (60 or 740) and lasts 1 s',XS.every(x=>f3[x]&&(f3[x].x===60||f3[x].x===740)&&f3[x].t===1&&f3[x].far>=300),f3);
- /* jumping over him (as the hint says) clears both lunges in the Eclipse, from everywhere in the hall */
+ /* jumping over him (as the hint says) clears both lunges in the Eclipse, from everywhere in the hall. His blade reaches 90 px before him, as it is
+    drawn, and he comes 900 px a second: a jump that begins 220 px away or earlier clears it */
  const fj3={};for(const ph of [2,3])for(const x of XS){castle(0,ph,1000);P.x=x;B.x=x<400?700:100;log=[];bossStart('fleche',P.x-B.x);let pr=0,jmp=0;
-  run(5,()=>{keys();P.hp=P.mh;const app=B.s==='fl2'&&(P.x-B.x)*B.vx>0;if(app&&Math.abs(P.x-B.x)<200&&P.on&&!pr){pr=1;jmp++;press('w')}if(B.s!=='fl2')pr=0;freeze()});
+  run(5,()=>{keys();P.hp=P.mh;const app=B.s==='fl2'&&(P.x-B.x)*B.vx>0;if(app&&Math.abs(P.x-B.x)<240&&P.on&&!pr){pr=1;jmp++;press('w')}if(B.s!=='fl2')pr=0;freeze()});
   fj3[ph+'@'+x]=log.length+' hit, '+jmp+' jumps'}
  out.data.flecheJump=fj3;
  rec('Flèche: jumping over him as he comes clears every lunge, phases 2 and 3, 8 places',Object.keys(fj3).every(k=>fj3[k].startsWith('0 hit, '+(k[0]==='3'?2:1))),fj3);
