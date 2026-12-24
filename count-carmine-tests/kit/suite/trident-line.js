@@ -1,6 +1,6 @@
 /* the trident's water line (the owner: "instead of just flying back there will be a line of water holding the back and pulling it back to your
-   hands"): none on the way out; from the turn a line of water runs from the hand to the butt (trLine), lashing out at TRLV px/s, never past
-   the butt, gone as the butt reaches the hand, joined to the butt also on a short return off a wall; a splash at the catch; none in a scene
+   hands"): none on the way out; from the turn a line of water runs from the hand to the butt (trLine), lashing out at TRLV px/s, past
+   the butt only with the three fingers of water that hold it (17 px), gone as the butt reaches the hand, joined to the butt also on a short return off a wall; a splash at the catch; none in a scene
    or on the walk to the next island */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
@@ -31,7 +31,7 @@ try{
   const all=d=>{let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>40)n++;return n};
   {const d=paint(520,1),butt=520-TRLB;
    rec('a line runs from the hand to the butt',ink(d,230,250)>0&&ink(d,300,320)>0&&ink(d,Math.round(butt)-20,Math.round(butt)-6)>0,{a:ink(d,230,250),b:ink(d,300,320),c:ink(d,Math.round(butt)-20,Math.round(butt)-6)});
-   rec('and never past the butt (along the trident)',ink(d,Math.round(butt)+10,520)===0,{n:ink(d,Math.round(butt)+10,520)})}
+   rec('and past the butt only with the fingers of water that hold it, 17 px (along the trident)',ink(d,Math.round(butt)+19,520)===0,{n:ink(d,Math.round(butt)+19,520)})}
   {const d=paint(520,(520-TRLB-208)/2/TRLV),mid=208+(520-TRLB-208)/2;
    rec('half way through the lash it reaches half way',ink(d,215,Math.round(mid)-12)>0&&ink(d,Math.round(mid)+14,520)===0,{near:ink(d,215,Math.round(mid)-12),far:ink(d,Math.round(mid)+14,520)})}
   {const d=paint(520,0);rec('at the turn it has not left the hand',ink(d,226,520)===0,{n:ink(d,226,520)})}

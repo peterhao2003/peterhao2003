@@ -30,18 +30,18 @@ try{
  rec('W and D along the rim: the hero follows it and is pulled onto the summit ledge, which wins the island',P.on&&Math.abs(P.y-top())<3&&man&&cleared&&worst>=-.01,{y:P.y-top(),on:P.on,man,cleared,worst});
 
  /* under the ledge: the pull-up starts when the hands reach the rim */
- stage();hang(gs.top.x,110);press('w');let minY=1e9,pz=null;run(6,()=>{keep();if(c().face)minY=Math.min(minY,P.y-top());if(c().man>0&&!pz)pz=ckPose();return P.on});rel('w');
+ stage();hang(gs.top.x,110);press('w');let minY=1e9,pz=null,hop=null,yl=null;const drawn=()=>{const z=ckPose();return P.y+(z&&z.y||0)};run(6,()=>{keep();if(c().face)minY=Math.min(minY,P.y-top());if(c().man>0&&!pz){pz=ckPose();hop=drawn()-yl}yl=drawn();return P.on});rel('w');
  rec('under the summit ledge the hero never hangs higher than CKHAND under it, then pulls up onto it',P.on&&Math.abs(P.y-top())<3&&minY>=CKHAND-.01&&minY<CKHAND+2,{minY,on:P.on,y:P.y-top()});
- rec('the pull onto the summit starts where the hero hung, with the hands on the rim',!!pz&&pz.y>CKHAND-4&&pz.y<=CKHAND&&pz.hand[1]-(-pz.y)>-6&&pz.hand[1]+pz.y<6,pz);
+ rec('the pull onto the summit starts where the hero was drawn hanging (1.5 px at most), with the hands on the rim',!!pz&&Math.abs(hop)<=1.5&&pz.hand[1]-(-pz.y)>-6&&pz.hand[1]+pz.y<6,{hop,pz});
  run(.6,keep);rec('and the island is won',cleared&&exit,{cleared,exit});
 
  /* hanging at the rim inside the span without W: no pull-up until W */
  stage();hang(gs.top.x,CKHAND+4);run(1,keep);const still=c().face===1&&!P.on;press('w');run(1,()=>{keep();return P.on});rel('w');
  rec('at the rim under the ledge the hero hangs until W is held, then pulls up',still&&P.on&&Math.abs(P.y-top())<3,{still,on:P.on});
 
- /* a pull-up onto a rest ledge is as before */
- stage();const L=PL[2];hang(L.x+L.w/2,40+(L.y-top()));press('w');let pz2=null;run(3,()=>{keep();if(c().man>0&&!pz2)pz2=ckPose();return P.on});rel('w');
- rec('a pull-up onto a rest ledge keeps its old pose (starts 40 low)',P.on&&Math.abs(P.y-L.y)<1&&!!pz2&&pz2.y>36&&pz2.y<=40,{on:P.on,pz2});
+ /* a pull-up onto a rest ledge starts where he was drawn, too (the owner, 2026-12-24: "find bugs specially with anuimation": before, the drawn hero dropped 40 px in that one picture) */
+ stage();const L=PL[2];hang(L.x+L.w/2,40+(L.y-top()));press('w');let pz2=null,hop2=null,y2=null;run(3,()=>{keep();if(c().man>0&&!pz2){pz2=ckPose();hop2=drawn()-y2}y2=drawn();return P.on});rel('w');
+ rec('a pull-up onto a rest ledge starts where the hero was drawn hanging (1.5 px at most) and ends on it',P.on&&Math.abs(P.y-L.y)<1&&!!pz2&&Math.abs(hop2)<=1.5,{on:P.on,hop2,pz2});
 
  /* catching the rock from the air only where the hands would be on it */
  stage();P.x=160;P.y=lim(160)-12;P.on=false;P.vy=0;Object.assign(c(),{face:0,air:1,no:0,kt:0,hold:0,man:0,lie:0,dn:0});press('w');let cy=null;run(1.5,()=>{keep();if(c().face&&cy===null)cy=P.y;return cy!==null});rel('w');

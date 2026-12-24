@@ -93,7 +93,8 @@ try{
   rec('mouse aim: holding the left button draws, letting go shoots a full-draw shot at the pointer, no lock',sgAim()&&ke&&dr>=.8&&none&&k0&&near(k0.d,11.8125,1e-6)&&!k0.lk&&k0.an<-.3&&z.hp<1e6&&P.lock==null,{aim:sgAim(),ke,dr,none,k0,hp:z.hp});
   sgSet('ctl','keys');sgMode();keys()}
  /* ---- taking up the bow ---- */
- {stage([0,3]);rec('starts with the sword',P.w===0,{});press('2');rel('2');run(.02);const g0=P.bqGr;tapE();run(.2);rec('switch to the bow: the taking-up move runs 0.25 s and a shot can be made during it',P.w===3&&near(g0,.25,.02)&&knives.length===2,{g0,n:knives.length,w:P.w});run(.3);rec('the move ends by itself',!(P.bqGr>0),{g:P.bqGr})}
+ {stage([0,3]);rec('starts with the sword',P.w===0,{});press('2');rel('2');run(.02);tapE();run(.2);rec('switch to the bow: a shot can be made at once',P.w===3&&knives.length===2,{n:knives.length,w:P.w})}
+ {stage([0,3]);press('2');rel('2');run(.02);const g1=P.bqGr>0;let t=.02,t0=0,t1=0;while(t<1){run(1/120);t+=1/120;if(P.bqGr>0){if(!t0)t0=t;t1=t}}rec('the old weapon goes home first, within 0.18 s, then the taking-up move of the bow runs 0.25 s and ends by itself',P.w===3&&!g1&&t0>.1&&t0<.18&&near(t1-t0,.25,.03)&&!(P.bqGr>0),{g1,t0,t1})}
  /* ---- saves ---- */
  {stage();const s=JSON.stringify(SAVE)+JSON.stringify(runSnap('b'));rec('nothing of the bow is saved (no bq field in SAVE or in the run checkpoint)',!/"bq/.test(s),{})}
  rec('the info text of the bow is the new one',/You have 5 arrows\. They are full again every 2 s/.test(WP[3].info)&&WP[3].H.h===.8&&WP[3].H.t===1.1,{});
