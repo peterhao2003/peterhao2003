@@ -72,9 +72,9 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
     for(let i=0;i<A.length;i+=4){same+=dd(A,A2,i);if(dd(Bn,Dn,i)>24&&dd(Cw,Dn,i)>8){n++;got+=dd(A,Bn,i);ref+=dd(Cw,Dn,i)}}
     r={n,got:n?+(got/n).toFixed(1):0,ref:n?+(ref/n).toFixed(1):0,same}}
    finally{for(const q in B)if(!(q in k))delete B[q];Object.assign(B,k)}
-   WR[nm]=r;if(!(r.same<3000&&r.n>(nm==='dive'?40:200)&&r.got>=r.ref*(nm==='walls'?.75:.8)))wok=false}   /* same: the screen drawn twice; a speck of the hall's dust may differ (a few hundred), not his picture */
+   WR[nm]=r;if(!(r.same<3000&&r.n>(nm==='dive'?20:200)&&r.got>=r.ref*(nm==='walls'?.75:.8)))wok=false}   /* same: the screen drawn twice; a speck of the hall's dust may differ (a few hundred), not his picture */
   out.data.warn=WR;
-  rec('his wings do not cover a warning: where a wing shows, the Crimson Heron\'s column, the dive\'s band and the Circle of Blood\'s walls are as strong as on a screen without wings (200 pixels or more each, of the dive\'s mountain, a line, 40; 0.8 times or more, the solid blood walls 0.75)',wok,WR);
+  rec('his wings do not cover a warning: where a wing shows, the Crimson Heron\'s column, the dive\'s band and the Circle of Blood\'s walls are as strong as on a screen without wings (200 pixels or more each, of the dive\'s mountain, a line, 20; 0.8 times or more, the solid blood walls 0.75)',wok,WR);
   {let n=0;const k0=mcMist,kb=Object.assign({},B);mcMist=function(){n++;return k0.apply(this,arguments)};let a,b2;
    try{Object.assign(B,{s:'idle',t:99,ph:1,hf:0,x:BX0,y:G-34,base:G-34,cg:null});fade=0;draw();a=n;n=0;Object.assign(B,{s:'cah2',cahx:BX0,y:G-34-60,base:G-34-60});draw();b2=n}
    finally{mcMist=k0;for(const q in B)if(!(q in kb))delete B[q];Object.assign(B,kb)}

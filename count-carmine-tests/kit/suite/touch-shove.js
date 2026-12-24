@@ -1,0 +1,27 @@
+/* touching an enemy shoves the hero away (the owner, 2026-12-24: "touching enemies applies slight knockback now"): a short slide one can see instead of a jump from one picture to the next. How far it
+   goes, that it never carries anybody off a ledge or a crumbling edge, that walking against it does not cancel it, what the enemy does, that a dash ends it, and the lean of the body */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+window.requestAnimationFrame=()=>0;
+try{window.__noCamp=1;window.__noFast=1;const DT=1/60,keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+ const fresh=(def,s)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.wf[1]=1;SAVE.wl=[0,1];SAVE.dsel=1;DIFF=1;save();startPlay();cut=null;setupStage(s||9,Object.assign({s:9,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false},def||{}));cut=null;gs.ev=null;fade=0;enemies=[];chests=[];zones=[];eshots=[];PL=[];gs.qfArr=0;P.w=0;P.bo={};stats();P.mh=P.hp=5000;P.x=800;P.y=G;P.on=true;P.vy=0;P.f=1;P.hurt=0;P.tgh=0;goalStep=()=>{};keys()};
+ const foe=(x,t,y)=>{const o=mk(t||'zombie',x,y===undefined?(FLY[t]?G-34:G):y,{});o.hp=o.mh=1e5;o.guard=0;o.s='idle';o.tm=99;o.ng=0;enemies.push(o);return o};
+ /* n steps after a touch: where he goes, the largest step, what the enemy does */
+ const run=(o,n,each)=>{const x0=P.x,ox=o.x;let mx=0,hit=0,fm=0;for(let i=0;i<(n||24);i++){const a=P.x;if(each)each(i);o.tm=99;step(DT);mx=Math.max(mx,Math.abs(P.x-a));if(P.tkb>0)hit=1;if(Math.abs(o.x-ox)>Math.abs(fm))fm=o.x-ox}return{way:+(P.x-x0).toFixed(1),mx:+mx.toFixed(1),hit,foe:+fm.toFixed(1),y:P.y}};
+ const D0=out.data;
+ {fresh();D0.zombie=run(foe(812));fresh();P.x=800;D0.left=run(foe(788));rec('a zombie shoves him some 30 to 42 px, to the side he stands on',D0.zombie.way<-30&&D0.zombie.way>-42&&D0.left.way>30&&D0.left.way<42,D0);
+  rec('never more than 8 px in one step (it was 30)',D0.zombie.mx<8&&D0.left.mx<8,D0);rec('the zombie is nudged the other way, a little',D0.zombie.foe>2&&D0.zombie.foe<22&&D0.left.foe<-2,D0)}
+ {fresh();D0.big=run(foe(815,'brute'));rec('a brute shoves him farther than a zombie',D0.big.way<D0.zombie.way-3,D0.big);
+  fresh({goal:'mini',kind:'mini',mini:'warlord',th:'volcano',s:4},4);let m=enemies.find(o=>o.mini);if(!m){m=mk('warlord',900,G,{mini:1,sc:1.75});enemies=[m]}m.s='idle';m.tm=99;m.ng=0;P.x=800;m.x=815;P.hurt=0;gs.qfArr=0;const x0=m.x;D0.mini=run(m,14,()=>{m.s='idle';m.run=null;m.x=x0});rec('a mini boss shoves him farthest',D0.mini.hit===1&&D0.mini.way<D0.zombie.way-3,D0.mini)}
+ {fresh();D0.against=run(foe(812),14,()=>{K.d=1});keys();fresh();D0.withit=run(foe(812),14,()=>{K.a=1});keys();rec('walking against it does not cancel it',D0.against.way<-10,D0.against);rec('walking along with it is faster still',D0.withit.way<D0.zombie.way-15,D0.withit)}
+ /* whoever runs on gets past the enemy, hurt once and not again and again (else every enemy were a wall) */
+ {fresh();P.hp=P.mh=5000;const o=foe(860);let n=0,h=P.hp;const f0=hurtP;hurtP=function(d,pc){if(pc>0&&!(P.hurt>0))n++;return f0.apply(this,arguments)};let t=0;try{while(t<1.6&&P.x<o.x+40){K.d=1;o.tm=99;step(DT);t+=DT}}finally{hurtP=f0;keys()}D0.past={t:+t.toFixed(2),n,x:Math.round(P.x-o.x)};rec('running on he gets past it in about a second, hurt once',P.x>=o.x+40&&n===1&&t<1.4,D0.past)}
+ {fresh();P.hp=P.mh=5000;const o=foe(812);let n=0;const f0=hurtP;hurtP=function(d,pc){if(pc>0&&!(P.hurt>0))n++;return f0.apply(this,arguments)};try{for(let i=0;i<180;i++){o.tm=99;o.x=P.x+8;step(DT)}}finally{hurtP=f0}D0.stay=n;rec('standing in it for three seconds he is hurt again and again, though not more than five times',n>=3&&n<=5,n)}
+ {fresh();PL=[{x:780,y:285,w:200}];P.x=800;P.y=285;const o=foe(812,'zombie',285);D0.ledge=run(o,30);rec('on a ledge he stays on it',D0.ledge.y===285&&P.x>=780&&D0.ledge.way<-10,{r:D0.ledge,x:P.x});
+  fresh();PL=[{x:780,y:285,w:40}];P.x=800;P.y=285;const q=foe(811,'zombie',285);const r=run(q,30);rec('and the enemy stays on it too',q.y===285&&q.x<=822,{r,x:q.x,y:q.y})}
+ {fresh();const o=foe(812);run(o,3);P.st=P.ms;P.dcd=0;D.c=.2;K.a=1;step(DT);step(DT);rec('a dash ends the shove',P.dash>0&&!(P.tkb>0),{dash:P.dash,tkb:P.tkb});keys()}
+ {fresh();P.f=1;foe(812);step(DT);FRD=1;P.hurt=0;P.ln=0;for(let i=0;i<4;i++){step(DT);P.hurt=0;P.tgh=9;const [,x]=mkCv(W,H);PSMD=1;try{onto(x,()=>drawP())}finally{PSMD=0}}const back=P.ln;fresh();P.f=-1;foe(812);step(DT);P.ln=0;for(let i=0;i<4;i++){step(DT);P.hurt=0;P.tgh=9;const [,x]=mkCv(W,H);PSMD=1;try{onto(x,()=>drawP())}finally{PSMD=0}}FRD=0;D0.lean=[+back.toFixed(2),+P.ln.toFixed(2)];rec('his body leans with it: back when the enemy stands before him, forward when it stands behind him',back<-.08&&P.ln>.08,D0.lean)}
+ {fresh();const o=foe(812);const f0=sfx,L=[];sfx=function(n){L.push(n);return f0.apply(this,arguments)};try{step(DT)}finally{sfx=f0}rec('one hears the bump',L.includes('hero_bump')&&L.includes('hero_hurt'),L);const h=P.hp;for(let i=0;i<10;i++){o.tm=99;step(DT)}rec('one touch hurts once',P.hp>=h,[h,P.hp])}
+ rec('no error',!window.__errs.length&&!scErr,[window.__errs,scErr]);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
+finish()})();

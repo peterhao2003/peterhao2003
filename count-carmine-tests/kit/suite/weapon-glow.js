@@ -27,7 +27,9 @@ try{
    if(!m[i+CW]&&m[i-CW]&&!m[i+3*CW]){s+=Math.abs(d[P2(X,y-1)]-d[P2(X,y+3)])+Math.abs(d[P2(X,y-1)+1]-d[P2(X,y+3)+1])+Math.abs(d[P2(X,y-1)+2]-d[P2(X,y+3)+2]);n++}}return n?s/n:0};
  const HB=800,NM=['sword','spear','axe','bow','daggers','rapier'],HUE=[205,51,27,104,0,349],TIP=[57,107,67,12.5,32,66];NM[7]="Storm's Rage";HUE[7]=208;TIP[7]=66.5;   /* weapon 7, switched on for this test */
  const CP=CanvasRenderingContext2D.prototype,names=['fill','stroke','drawImage','fillRect'],orig={};let calls=0;
- for(const w of [0,1,2,3,4,5,7]){const n=NM[w],GL=[0,1,2,3,4,5].map(en=>glow(w,en));out.data[n]={sum:GL.map(q=>q.sum),hue:GL.map(q=>q.hue)};
+ /* Storm's Rage's aura has a rhythm (since 2026-12-24 a knot of lightning climbs the haft again and again and bursts at its head), so its glow is measured over many moments */
+ const mean=(w,en)=>{if(w!==7)return glow(w,en);let sum=0,hx=0,hy=0;for(let k=0;k<16;k++){const q=glow(w,en,1.234+k*.37);sum+=q.sum/16;hx+=q.sum*Math.cos(q.hue*PI/180);hy+=q.sum*Math.sin(q.hue*PI/180)}return{sum:Math.round(sum),hue:Math.round((Math.atan2(hy,hx)*180/PI+360)%360)}};
+ for(const w of [0,1,2,3,4,5,7]){const n=NM[w],GL=[0,1,2,3,4,5].map(en=>mean(w,en));out.data[n]={sum:GL.map(q=>q.sum),hue:GL.map(q=>q.hue)};
   rec(n+': stage 0 adds no light',GL[0].sum===0,GL[0]);
   rec(n+': every stage glows more than the one before (1 to 5)',GL[1].sum>0&&GL.slice(2).every((q,i)=>q.sum>GL[i+1].sum*1.08),GL.map(q=>q.sum));
   rec(n+': the glow is the weapon\'s own colour (within 30 degrees)',[3,5].every(s=>hd(GL[s].hue,HUE[w])<=30),{want:HUE[w],st3:GL[3].hue,st5:GL[5].hue});

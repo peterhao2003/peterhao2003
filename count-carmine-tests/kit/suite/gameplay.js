@@ -84,8 +84,8 @@ try{
 
  /* ===== 3. touch damage ===== */
  const touchLoss=(t,dx,ex,setup)=>{stage(7,'clear',0);const o=foe(t,400+dx,undefined,ex);if(setup)setup(o);log=[];const h0=P.hp;step(DT);return{loss:+(h0-P.hp).toFixed(3),touch:touches().length,o}};
- const z=touchLoss('zombie',10);const x1=P.x;
- rec('walking into a zombie: 8.3% of your health, knocked back 30, untouchable 0.4 s',near(z.loss,8.333,.02)&&z.touch===1&&near(x1,370,.5)&&near(P.hurt,.4-DT,.01)&&pops.some(p=>p.t==='Touched'),{loss:z.loss,x1,hurt:P.hurt});
+ const z=touchLoss('zombie',10);const hu1=P.hurt,po1=pops.some(p=>p.t==='Touched');let x1=P.x,mst=0;z.o.tm=99;for(let t=0;t<.32;t+=DT){const x0=P.x;step(DT);mst=Math.max(mst,Math.abs(P.x-x0))}x1=P.x;
+ rec('walking into a zombie: 8.3% of your health, shoved about 36 px away in a quarter of a second, no more than 8 px in one step, untouchable 0.4 s',near(z.loss,8.333,.02)&&z.touch===1&&near(x1,364,4)&&mst<8&&near(hu1,.4-DT,.01)&&po1,{loss:z.loss,x1,mst,hurt:hu1});
  const br=touchLoss('brute',10),gb=touchLoss('goblin',10),rg=touchLoss('rogue',10);
  rec('a brute 15%, a goblin 7.5%, a rogue 6.8%',near(br.loss,15,.02)&&near(gb.loss,7.55,.05)&&near(rg.loss,6.76,.05),{br:br.loss,gb:gb.loss,rg:rg.loss});
  const none={};

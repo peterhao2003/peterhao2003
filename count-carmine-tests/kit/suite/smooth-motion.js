@@ -45,9 +45,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  {const k=off.findIndex((r,i)=>!on[i]||r.x!==on[i].x||r.y!==on[i].y||r.lm!==on[i].lm||r.am!==on[i].am);
   rec('the hero goes the same way with and without: only the drawing changes',off.length===on.length&&k<0,{n:[off.length,on.length],k,off:off[k],on:on[k]})}
  /* outside a blend the pose is exactly the one drawn before: PSMT after each change of state, every frame matches */
- {const nb=Math.ceil(PSMT*120)+1;let last=-1e9,bad=null,n=0;
+ {const nb=Math.ceil(PSMT*120)+1,na=Math.ceil((typeof THWB==='number'?THWB:PSMT)*120)+1;let last=-1e9,bad=null,n=0;   /* the sword comes home over THWB (.3 s, since 2026-12-24), the legs over PSMT */
   for(let i=0;i<on.length;i++){if(i>0&&(on[i].lm!==on[i-1].lm||on[i].am!==on[i-1].am))last=i;if(i-last<nb)continue;n++;
-   if(dmax(on[i].lg,off[i].lg)>1e-9||Math.abs(on[i].an-off[i].an)>1e-9){bad={i,on:on[i],off:off[i]};break}}
+   if(dmax(on[i].lg,off[i].lg)>1e-9||i-last>=na&&Math.abs(on[i].an-off[i].an)>1e-9){bad={i,on:on[i],off:off[i]};break}}
   rec('0.1 s after each change of state the legs and the weapon are exactly as before (the run cycle keeps its full swing)',!bad&&n>300,bad||{n})}
  /* ---- 2. every weapon, every move ---- */
  const walkW=(on,w)=>{HZ=60;PSM=on;start(w);rows=[];ii=0;pd=null;hook=null;cur='';
@@ -79,14 +79,14 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    if(p&&p.am==='pz'&&n.am!=='pz'&&!pzBad&&Math.abs(o.an-n.an)>1e-9)pzBad={w:WN[w],i,what:'weapon out',off:o,on:n};
    if(n.lm==='dh'&&dmax(n.lg,[-.75,.35,.7,.5])<1e-9)stride++;
    if(p&&(n.lm!==p.lm||n.am!==p.am)){lc=n.c;lf=p;lt=n}if(n.lm==='dh')ldh=n.c;
-   const inB=n.c-lc<(w===7?SRBT+1.5/60:BW);   /* Storm's Rage goes back to rest over SRBT: its rest is far from where its attacks end */
+   const inB=n.c-lc<(w===7?SRBT+1.5/60:BW),inA=n.c-lc<(w===0&&typeof THWB==='number'?THWB+1.5/60:w===7?SRBT+1.5/60:BW);   /* Storm's Rage goes back to rest over SRBT: its rest is far from where its attacks end */
    /* how fast the pose moves at a change of state and through its blend, between two frames in a row (not into or out of a pose made by
       hand; the weapon not into an attack) */
    if(p&&p.i===n.i-1&&inB){const lgOk=lt.lm!=='pz'&&lf.lm!=='pz',anOk=rest(lt.am)&&lf.am!=='pz';
     if(lgOk){const v=dmax(p.lg,n.lg)*60;if(v>d.onLg){d.onLg=v;d.at=lf.lm+'>'+lt.lm+' @'+i}if(n===lt)d.offLg=Math.max(d.offLg,dmax(q.lg,o.lg)*60)}
     if(anOk){const v=Math.abs(n.an-p.an)*60;if(v>d.onAn){d.onAn=v;d.atA=lf.am+'>'+lt.am+' @'+i}if(n===lt)d.offAn=Math.max(d.offAn,Math.abs(o.an-q.an)*60)}}
    /* after the blend, exactly as before (not in a dash's stride, which is new, nor in the blend out of it) */
-   if(!inB&&n.c-ldh>=BW&&n.lm!=='dh'){nAfter++;if(!afterBad&&(dmax(o.lg,n.lg)>1e-9||Math.abs(o.an-n.an)>1e-9))afterBad={w:WN[w],i,off:o,on:n}}}
+   if(!inB&&n.c-ldh>=BW&&n.lm!=='dh'){nAfter++;if(!afterBad&&(dmax(o.lg,n.lg)>1e-9||!inA&&Math.abs(o.an-n.an)>1e-9))afterBad={w:WN[w],i,off:o,on:n}}}
   for(const k of ['onLg','offLg','onAn','offAn'])d[k]=+d[k].toFixed(1);W[WN[w]]=d;
   {const M={};for(const r of b){if(!r.cur)continue;const m=M[r.cur]||(M[r.cur]={act:new Set(),sk0:new Set(),fl:0,a:0,pz:0});if(r.act)m.act.add(r.act);if(r.sk0)m.sk0.add(r.sk0);m.fl|=r.fl;if(r.am==='a')m.a=1;if(r.am==='pz')m.pz=1}
    MOV[WN[w]]=Object.fromEntries(Object.entries(M).map(([k,m])=>[k,{act:[...m.act].join(','),sk0:[...m.sk0].join(','),fl:m.fl,a:m.a,pz:m.pz}]));MOV[WN[w]].xok=!!b.xok}}

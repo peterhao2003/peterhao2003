@@ -1,0 +1,19 @@
+/* what grows on the path grows on its earth and never on its stones (the owner, 2026-12-24: "there is a graphics issue where grass can spawn on rocks when enchancing look into that and fix it"). One saw it best in
+   the close view of the forge scene, but it was so on every island with a path of flat stones: 15 of 20 plants of a meadow stood on one. Every stone and every plant of the ground is listened to while it is painted */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const r2=v=>Math.round(v*100)/100,D0=out.data;
+ const start=(th,s)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.wf[1]=1;SAVE.wl=[0,1];save();startPlay();cut=null;setupStage(s||9,{s:s||9,kind:'normal',goal:'clear',th,name:'Test',haz:'',chest:false,forge:true});cut=null;gs.ev=null;fade=0;enemies=[]};
+ const ear=f=>{const L=[],W=[izSt,jxMound,izClover,izHeath,jxTuss];izSt=function(x,y,w){L.push(['stone',x,y,w]);return W[0].apply(this,arguments)};jxMound=function(x,y,w){L.push(['mound',x-w/2,y,w]);return W[1].apply(this,arguments)};izClover=function(M,r,x,y,w){L.push(['clover',x-w/2,y,w]);return W[2].apply(this,arguments)};
+  izHeath=function(M,r,x,y,w){L.push(['heath',x-w/2,y,w]);return W[3].apply(this,arguments)};jxTuss=function(x,y,h,w){L.push(['grass',x-w*.3,y,w*.6]);return W[4].apply(this,arguments)};try{f()}finally{[izSt,jxMound,izClover,izHeath,jxTuss]=W}return L};
+ let tot=0;for(const th of ['meadow','highsky','sunset','storm','autumn','dusk','night','snow','grave'])for(const s of [3,9]){start(th,s);const L=ear(()=>izGround()).map((a,i)=>[...a,i]),st=L.filter(a=>a[0]==='stone'&&a[2]<-1),last=Math.max(-1,...st.map(a=>a[4])),pl=L.filter(a=>a[0]!=='stone'&&a[4]>last&&a[2]>-4&&a[2]<8),bad=[];
+  for(const p of st.length?pl:[]){let c=0;for(const q of st)c+=Math.max(0,Math.min(p[1]+p[3],q[1]+q[3])-Math.max(p[1],q[1]));if(c>3)bad.push([p[0],Math.round(p[1]),'covers',r2(c)])}
+  tot+=st.length?pl.length:0;D0[th+s]=[st.length,pl.length,bad.length];rec(th+', island '+(s+1)+': no plant of the path stands on one of its '+st.length+' stones ('+pl.length+' plants)',!bad.length,bad.slice(0,6))}
+ rec('there are still plants enough between the stones: '+tot+' on eighteen islands',tot>150&&tot<700,tot);
+ /* the forge scene: at the foot of furnace and post nothing grows (they stand on paving); leaves in autumn, snow in winter, coals elsewhere */
+ for(const [th,cv] of [['meadow','moss'],['highsky','heath'],['sunset','gold'],['storm','bog'],['night','moss'],['autumn','leaf'],['snow','snow']]){start(th,9);const L=ear(()=>{const [,x]=mkCv(200,60);onto(x,()=>{g.translate(100,40);foFoot(izMood(),jnR(5),0,60,4)})}),K=[...new Set(L.map(a=>a[0]))];rec(th+': nothing grows at the foot of the furnace',!K.some(k=>k!=='stone'),K);
+  const [c,x]=mkCv(200,60);onto(x,()=>{g.translate(100,40);foFoot(izMood(),jnR(5),0,60,4)});const q=x.getImageData(0,0,c.width,c.height).data;let n=0;for(let i=3;i<q.length;i+=4)if(q[i]>60)n++;rec(th+': but something lies there',n>60,n)}
+ /* the same ground is painted twice alike */
+ {start('meadow',9);const h=()=>{izGround();const c=groundCv,q=c.getContext('2d').getImageData(0,0,Math.min(900,c.width),c.height).data;let v=0;for(let i=0;i<q.length;i+=4)v=(v*31+q[i]*3+q[i+1]*5+q[i+2])>>>0;return v};rec('one island has one ground: painted twice it is the same',h()===h())}
+ rec('no error',!window.__errs.length,window.__errs);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}finish()})();

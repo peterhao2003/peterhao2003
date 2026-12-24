@@ -1,0 +1,29 @@
+/* the beam of the Hydra's second head goes after the hero (the owner, 2026-12-24: "make it so that the hydra's second head beam can move to make it more exciting"): it is lit on the line that was marked, stands there
+   for .4 s, then its mouth follows his height, slower than he swims. Whoever goes on swimming is never caught, not even the slowest hero there is, out of the longest heavy swing; whoever stops is. It leaves room at the
+   surface and on the sea floor. The rule and the picture ask one and the same function for its height, and the far end comes later than the mouth */
+(function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
+function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
+try{window.__noCamp=1;window.__oqOn=1;const DT=1/120,D0=out.data,r2=v=>Math.round(v*100)/100,has=typeof oqhSwing==='function';
+ const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
+ const ocean=pre=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=2;DIFF=2;SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1};SAVE.wl=[2];cleanSave();save();startPlay();cut=null;keys();setupStage(OQ_AT-1,oqDef(3));cut=null;gs.oqB.st.cd=1e9;gs.oqB.st.in=1;return gs.oqB};
+ const run=(sec,each)=>{let t=0;while(t<sec){if(each&&each(t)===true)break;step(DT);t+=DT}return t},over=w=>!!w.done&&!(w.last>0);
+ /* the second head awake, the first one beaten; the slowest hero with the slowest weapon at x, y */
+ const at=(x,y,slow)=>{const b=ocean();b.tg[0].hp=1;hurtFoe(b.tg[0],5,'X');gs.oqDr=[];b.st.cd=1e9;for(const h of b.st.hd)h.rr=h.wk=0;P.w=2;stats();if(slow)P.spd=97.1/wtSpd();P.x=x;P.y=y;P.vy=0;P.on=y>=G;P.hp=P.mh;P.st=P.ms;P.hurt=0;return b};
+ const go=(x,y,slow)=>{const b=at(x,y,slow),h=b.st.hd[1];oqhGo(b,h,'beam');return{b,h,a:h.a,w:gs.oqW[0]}};
+ /* 1. it is lit where the line was, and stands there a moment */
+ {const q=go(1000,230),y0=q.w.y;let mv=0;run(6,()=>{P.x=1000;P.y=G;P.vy=0;P.hp=P.mh;if(!q.w.done)mv=Math.max(mv,Math.abs(q.w.y-y0));return !!q.w.done});let st=0;run(.36,()=>{P.x=1000;P.y=G;P.vy=0;st=Math.max(st,Math.abs(q.w.y-y0))});D0.mark=[r2(mv),r2(st)];rec('it is lit on the marked line and stands there for the first moment',mv===0&&st<1.5,D0.mark);
+  let vm=0,l=q.a.by,far=0;run(3,()=>{P.x=1000;P.y=G;P.vy=0;P.hp=P.mh;if(over(q.w))return true;if(has){vm=Math.max(vm,Math.abs(q.a.by-l)/DT);l=q.a.by;far=Math.max(far,Math.abs(oqhBeamY(q.a,60)-q.a.by))}});D0.speed=[r2(vm),r2(far),r2(l-y0)];rec('then its mouth goes after him, more than 60 px a second and never more than 101',vm>60&&vm<=101,D0.speed);rec('the far end comes later: it bends like a whip',far>12,far)}
+ /* 2. who stays at one height beside it is caught, above and below, near and far */
+ for(const [n,x,y0,y1] of [['above it, near the beast',1300,300,190],['above it, far away',300,300,190],['below it, near the beast',1300,180,268],['below it, far away',300,180,268]]){const q=go(x,y0);let t=0;run(6,()=>{P.x=x;P.vy=0;P.y=q.w.done||q.w.t<.3?y1:y0;if(q.w.done)t+=DT;return over(q.w)||q.w.res>0});D0[n]=[q.w.res,r2(t)];rec('a hero who swims out of the line and then stays '+n+', is caught ('+r2(t)+' s after it was lit)',q.w.res===1&&t>.35&&t<2.1,D0[n])}
+ /* 3. who goes on swimming is not, from every height, out of a heavy swing */
+ for(const x of [1380,900,300])for(const y0 of [G,G-60,230,120]){const q=go(x,y0,1);press('r');run(.05);rel('r');const a0=P.act,up=q.w.y-6>=OQ_TOP;run(5,()=>{if(over(q.w))return true;if(P.act)return;P.x=x;if(up){K.w=1;if(P.y>q.w.y-6&&!(D.w>0)&&P.vy>-60)D.w=.15}else K.s=1});keys();rec('from x '+x+', feet at '+y0+': the slowest hero, just in a heavy swing, swims '+(up?'up':'down')+' and on, and is never caught',a0==='H'&&q.w.res===0&&P.hp===P.mh&&over(q.w),{a0,res:q.w.res,y:P.y,wy:q.w.y})}
+ /* 4. room at the surface and on the floor */
+ {let lo=1e9,hi=-1e9;for(const y1 of [G,OQ_TOP]){const q=go(900,230);run(6,()=>{P.x=900;P.vy=0;P.y=y1;if(q.w.done&&q.w.last>0){lo=Math.min(lo,q.w.y);hi=Math.max(hi,q.w.y+q.w.h)}return over(q.w)});rec('a hero '+(y1===G?'on the sea floor':'at the surface')+' is safe from it to the end',q.w.res===0,q.w.res)}D0.room=[r2(lo),r2(hi)];rec('it leaves the sea floor and the surface free by the height of the hero',lo>=OQ_TOP+4&&hi<=G-54,D0.room)}
+ /* 5. what hurts is what is seen */
+ {const q=go(900,230),f0=hyBeam;let n=0,bad=0,seen=0;run(6,()=>{P.x=900;P.vy=0;P.y=q.w.done?G:230;P.hp=P.mh;if(q.w.done&&q.w.last>0&&n++%12===0){let y=null;hyBeam=function(mx,x0,yy){y=typeof yy==='function'?yy(P.x):yy;return f0.apply(this,arguments)};try{fade=0;draw()}finally{hyBeam=f0}if(y!==null){seen++;if(Math.abs(y-(q.w.y+q.w.h/2))>1)bad++}}return over(q.w)});D0.seen=[seen,bad];rec('where the picture shows it, there it hurts: '+seen+' pictures compared',seen>8&&bad===0,D0.seen)}
+ /* 6. the head beaten while it shoots: the beam goes out and hurts nobody any more */
+ {const q=go(900,230);run(6,()=>{P.x=900;P.y=G;P.vy=0;return !!q.w.done});run(.3,()=>{P.x=900;P.y=G;P.vy=0});q.h.o.hp=1;hurtFoe(q.h.o,9,'X');gs.oqDr=[];run(2.5,()=>{P.x=900;P.vy=0;P.y=q.w.y+30>G?G:q.w.y+40;P.hurt=0});rec('its head beaten in the middle of it: the beam goes out',q.w.res!==1&&!(q.w.last>0),[q.w.res,q.w.last])}
+ /* 7. it says so, one hears it, and nothing in it rolls dice */
+ rec('one hears it run',!!SFX.oqh_beam_run);{const s=[typeof oqhSwing==='function'?oqhSwing:'',typeof oqhBeamY==='function'?oqhBeamY:'',typeof hyWake==='function'?hyWake:'',hyBeam].map(String).join('');rec('no dice in it',!/\brnd\(|Math\.random/.test(s))}
+ rec('no error',!window.__errs.length&&!oqErr,[window.__errs,oqErr]);
+}catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}finish()})();
