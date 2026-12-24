@@ -66,14 +66,14 @@ try{
  rec('starting a run clears the banner and what waited',!(msg.l>0)&&msg.t===''&&!qfQ.length,{t:msg.t,l:msg.l});
  stage(5,'clear');window.__qfQ=1;say(A,4);draw();const on1=hudOn[4];mode='lose';hudT=-1;draw();const on2=hudOn[4];mode='play';
  rec('the banner is drawn in play and not on the Defeated screen',on1===true&&on2===false,{on1,on2});
- /* ---- long banners wrap onto two lines at 17 px ---- */
+ /* ---- long banners wrap onto two lines at 22 px ---- */
  const lay=t=>{clr();say(t,4);let r;onto(hudC[4][1],()=>{r=qfBanLay()});return r};
  const l1=lay(A),l2=lay(L99),l3=lay('Red Chequer! Stand under the bursts in the air and jump the ones on the floor. Then they swap');
  out.data.lay=[l1,l2,l3];
- rec('a short banner is one line at 17 px',l1.a.length===1&&l1.fs===17,l1);
- rec('a 99 character banner is two lines at 17 px, each inside the 700 px box',l2.a.length===2&&l2.fs===17&&l2.w<=700&&l2.a.join(' ')===L99,l2);
+ rec('a short banner is one line at 22 px',l1.a.length===1&&l1.fs===22,l1);
+ rec('a 99 character banner is two lines at 22 px, each inside the 700 px box',l2.a.length===2&&l2.fs===22&&l2.w<=700&&l2.a.join(' ')===L99,l2);
  rec('it breaks after a full stop when that fits',/\.$/.test(l2.a[0]),l2);
- rec('another long one too',l3.a.length===2&&l3.fs===17&&l3.w<=700,l3);
+ rec('another long one too',l3.a.length===2&&l3.fs===22&&l3.w<=700,l3);
  rec('the banner strip of the HUD is tall enough for two lines',HUDP[4][1]+HUDP[4][3]>=152+54+1,HUDP[4]);
  const again=lay(A);const same=msg.qfL;onto(hudC[4][1],()=>{qfBanLay()});rec('the lines are measured once per banner',msg.qfL===same,{});
  /* ---- floating texts ---- */

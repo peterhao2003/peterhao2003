@@ -34,7 +34,7 @@ try{window.requestAnimationFrame=()=>0;window.__noFast=1;window.__noCamp=1;const
   rec('a click on each of the four trophy places (won or still under its cloth) opens its plate and never leaves the victory screen',L.length===4&&L.every(q=>q.mode==='win'&&q.open===q.d),L)}
  if(mode==='win'&&NEW){
   const w=words();out.data.plateNotWon=w.filter(s=>/won|Mode|God/.test(s));
-  rec('the plate of a trophy not won yet says so, and names its mode (God)',w.includes('Not won yet')&&w.includes(DIFN[3]),w.slice(-12));
+  rec('the plate of a trophy not won yet says so, and names its mode (God)',w.join('').includes('Not won yet')&&w.includes(DIFN[3]),w.slice(-12));
   click(TX[1],TY);const wp=words();out.data.plate=wp.slice(-18);
   rec('the plate of the Normal trophy shows the mode, how often it was won, the best time ('+fmt(2215)+'), the damage dealt and taken, the weapon and the race',TRO.open===1&&['Mode',DIFN[1],'Times won','1','Best time',fmt(2215),'Most damage dealt','Least damage taken','1,022',WP[2].n,RC.human.n].every(s=>wp.includes(String(s)))&&wp.includes(SAVE.tro[1].dl.toLocaleString('en-US'))&&SAVE.tro[1].dl>=48211,wp.slice(-18));
   click(TX[1],TY);rec('a second click on the same trophy shuts its plate; still the victory screen',TRO.open===-1&&mode==='win',{open:TRO.open,mode});

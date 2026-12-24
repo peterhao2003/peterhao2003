@@ -12,9 +12,10 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  rec('the castle walk starts',jnOn()&&s.jn==='castle'&&!!s.lay.road&&!!s.lay.par,{on:jnOn()});
  const top=x=>{let y=-240;const a=px(s.lay.road,-340,-240);while(y<330&&!(a(x+3.5,y)>200&&a(x-3.5,y)>200&&a(x,y)>200&&y>jnCy(x)-40))y++;return y};
  const road=px(s.lay.road,-340,-240),gap=[],feet=[];
- for(const x of JNC.TOR.slice(0,8)){const y0=jnCy(x)-44;let hole=0;for(let y=y0;y<y0+60;y++){if(road(x,y)<200){hole++}else if(hole&&road(x,y)>200)break;if(road(x-8,y)>200&&road(x+8,y)>200)break}
+ for(const x of JNC.TOR.slice(0,8)){const y0=jnCy(x)-44;let hole=0;for(let y=y0;y<y0+60;y++){if(road(x,y)<200){hole++}else if(hole&&road(x,y)>200)break;if(road(x-6,y)>200&&road(x+6,y)>200)break}
+  /* felt 6 beside the post: its foot is 5 to each side, and at 8 stands the outline of the next step (inked since 2.1.0) */
   /* from the cup down, the post's own column stays painted until it meets the walking surface (the deck, a step) */
-  let y=y0,miss=0;while(y<330&&!(road(x-8,y)>200||road(x+8,y)>200)){if(road(x,y)<200)miss++;y++}
+  let y=y0,miss=0;while(y<330&&!(road(x-6,y)>200||road(x+6,y)>200)){if(road(x,y)<200)miss++;y++}
   if(miss)gap.push([x,miss,Math.round(jnCy(x)),y]);
   if(!(road(x-3,y-1)>200&&road(x+3,y-1)>200))feet.push([x,y])}
  out.data.torches=JNC.TOR.slice(0,8);
