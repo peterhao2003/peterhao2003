@@ -18,7 +18,7 @@ try{
  const swingH=()=>{press('r');run(.05);rel('r')};
  /* ---- 1. all of them are in the fight ---- */
  {const inPat=new Set([].concat(...OQH.PAT,OQH.RAGE)),A=Object.keys(OQH.A);
-  rec('every attack of the table is used, and each has its two sounds ('+A.join(', ')+')',A.length===10&&A.every(k=>inPat.has(k)&&SFX['oqh_'+OQH.A[k].f+'_wind']&&SFX['oqh_'+OQH.A[k].f+'_hit'])&&!!SFX.oqh_rage,{A,p:[...inPat]});
+  rec('every attack of the table is used, and each has its two sounds ('+A.join(', ')+')',A.length===11&&A.every(k=>inPat.has(k)&&SFX['oqh_'+OQH.A[k].f+'_wind']&&SFX['oqh_'+OQH.A[k].f+'_hit'])&&!!SFX.oqh_rage,{A,p:[...inPat]});
   rec('no attack repeats at once, also from the end of a loop to its beginning',[...OQH.PAT,OQH.RAGE].every(p=>p.every((k,i)=>k!==p[(i+1)%p.length])),{p:OQH.PAT,r:OQH.RAGE})}
  /* ---- 2. the frenzy ---- */
  {let b=at(0,1384,G,1);oqhGo(b,b.st.hd[0],'frenzy');let l=gs.oqW.slice();swingH();const a0=P.act;press('f');run(6,()=>all(l));rel('f');keys();
@@ -60,7 +60,7 @@ try{
  /* ---- 8. every attack is drawn from start to end without an error, and the pictures use no chance (rnd) ---- */
  {const src=[oqhFxDraw,hyBlast,hyArm,hyBurst,hyBeam,hyWave,hyTail,hyJet,hyWhirl,hyRoar,hyCloud,oqhHead,oqhNeck,oqhStump,hbTailDraw,hbRage].map(String).join('\n');rec('the painters of the beast and its effects never call rnd(): they cannot change a fight',!/\brnd\(|Math\.random/.test(src),{});
   const bad=[];for(const k of Object.keys(OQH.A)){const b=at(k==='bash'||k==='geyser'||k==='hide'?2:k==='volley'||k==='beam'||k==='whirl'?1:0,1200,G-40);const h=b.st.hd.find(q=>q.m===1);oqhGo(b,h,k);let n=0;run(7,()=>{P.hp=P.mh;if(n++%5===0){fade=0;try{draw()}catch(e){bad.push(k+': '+e)}}return !h.a&&!b.fx.length});if(oqErr){bad.push(k+': '+oqErr);oqErr=''}}
-  rec('all ten attacks are drawn from the first mark to the last grain of sand without an error',!bad.length,bad.slice(0,4))}
+  rec('all eleven attacks are drawn from the first mark to the last grain of sand without an error',!bad.length,bad.slice(0,4))}
  rec('no error inside an oq hook',!oqErr,oqErr);
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();
