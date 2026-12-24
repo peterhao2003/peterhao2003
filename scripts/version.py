@@ -2,10 +2,11 @@
 """The one place the version lives: count-carmine/version.json.
 
 Nothing else holds the number. The game (index.html) and the desktop app read version.json when they start, and
-count-carmine-app/src-tauri/tauri.conf.json is copied from it by this script. Never edit version.json by hand.
+count-carmine-app/src-tauri/tauri.conf.json is copied from it by this script, and docs/pictures/version.svg, the badge on
+the project's front page (README.md), is drawn from it. Never edit version.json by hand.
 
   python3 scripts/version.py check                   fails if anything disagrees or index.html hardcodes a version (every pull request runs this)
-  python3 scripts/version.py set 1.8.0-beta.1        the owner raises the version: version.json and tauri.conf.json
+  python3 scripts/version.py set 1.8.0-beta.1        the owner raises the version: version.json, tauri.conf.json and the badge
   python3 scripts/version.py shipped web 1.8.0-beta.1     record what a platform now has (after copying it to the public link,
   python3 scripts/version.py shipped tauri 1.8.0-beta.1   or after the app's release is published)
 """
@@ -15,6 +16,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 GAME = os.path.join(ROOT, 'count-carmine', 'index.html')
 JSONF = os.path.join(ROOT, 'count-carmine', 'version.json')
 TAURI = os.path.join(ROOT, 'count-carmine-app', 'src-tauri', 'tauri.conf.json')
+
+BADGE = os.path.join(ROOT, 'docs', 'pictures', 'version.svg')
 
 STAGES = ['beta', 'pre', 'rc']                       # oldest to newest; no stage = final release
 STAGE_NAMES = {'beta': 'Beta', 'pre': 'Pre-Release', 'rc': 'RC'}   # the same words as STAGE_NAMES in index.html
@@ -53,6 +56,19 @@ def record(v):
         'prerelease': bool(st),
         'label': f'v{num} {STAGE_NAMES[st]} {n}' if st else f'v{num}',
     }
+
+
+def badge(v):
+    """The picture README.md shows, so that nobody has to change the number there by hand."""
+    t = record(v)['label']
+    w = 74 + 9 * len(t)
+    return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="28" viewBox="0 0 {w} 28" role="img" aria-label="Version {t}">'
+            f'<title>Version {t}</title>'
+            f'<path d="M6 .5H{w - 6}L{w - .5} 6V22L{w - 6} 27.5H6L.5 22V6Z" fill="#2a1430" stroke="#c98a1c"/>'
+            f'<path d="M64 1H{w - 6}L{w - 1} 6V22L{w - 6} 27H64Z" fill="#8c1430"/>'
+            '<g font-family="Georgia,serif" font-weight="700" font-size="13">'
+            '<text x="12" y="18.5" fill="#d9c9e6">Version</text>'
+            f'<text x="{(64 + w) / 2:g}" y="18.5" fill="#ffe39a" text-anchor="middle">{t}</text></g></svg>\n')
 
 
 def read(p):
@@ -101,6 +117,8 @@ def check():
         tv = json.loads(read(TAURI)).get('version')
         if tv != v:
             errs.append(f'count-carmine-app/src-tauri/tauri.conf.json version is {tv!r}, should be {v!r}')
+    if not errs and (not os.path.exists(BADGE) or read(BADGE) != badge(v)):
+        errs.append('docs/pictures/version.svg (the badge in README.md) does not show this version. Run: python3 scripts/version.py set ' + v)
     pl = d.get('platforms')
     if not isinstance(pl, dict) or set(pl) != set(PLATFORMS):
         errs.append(f'version.json platforms must list exactly: {", ".join(PLATFORMS)}')
@@ -148,6 +166,8 @@ def set_version(v):
         cfg = json.loads(read(TAURI))
         cfg['version'] = v
         write(TAURI, json.dumps(cfg, indent=2, ensure_ascii=False) + '\n')
+    os.makedirs(os.path.dirname(BADGE), exist_ok=True)
+    write(BADGE, badge(v))
     print('version is now', v)
     return check()
 

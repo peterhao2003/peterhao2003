@@ -21,6 +21,7 @@ How each part of the game works is in [`docs/game-notes.md`](docs/game-notes.md)
 | `count-carmine-app/` | The desktop app (Tauri) that wraps the game for Windows, macOS and Linux. Its own `README.md`. |
 | `scripts/version.py` | Sets and checks the version everywhere it is written. |
 | `docs/game-notes.md` | How each part of the game works, one section per feature. |
+| `docs/pictures/` | The pictures of `README.md`, the project's front page. Bring the README up to date with every release. |
 | `count-carmine-tests/` | The tests (`kit/suite/`) and the tools that run them (`kit/`). `kit/work/` holds each feature's notes and edit lists. |
 | `count-carmine-backups/` | A numbered copy of every released version. Read-only. |
 | `count-carmine-saves/` | Dated copies of saves and a `READ-ME.txt`. Your live saves appear here when you play (ignored by git). |
@@ -59,7 +60,7 @@ A test build carries a stage after the number. Oldest to final: beta, pre, rc, r
 - A stage comes before its final release: `1.7.0-beta.1` is older than `1.7.0`. `v1.7.0` was released before stages existed, so the next build must be numbered above it (`1.7.1-...` or `1.8.0-...`). `scripts/version.py check` warns while the version is below the newest tag.
 
 ### Where the version is written
-**Only in `count-carmine/version.json`.** Do not write a version number anywhere else: not in `index.html` (the game and the app read `version.json` when they start, and the title screen shows it), not in a README, not in a workflow. `count-carmine-app/src-tauri/tauri.conf.json` is a copy that the script keeps in step. **Never edit `version.json` or `tauri.conf.json` by hand, and never put a `const VERSION = '...'` back into `index.html`.** Every version change goes through the script:
+**Only in `count-carmine/version.json`.** Do not write a version number anywhere else: not in `index.html` (the game and the app read `version.json` when they start, and the title screen shows it), not in a README, not in a workflow. `count-carmine-app/src-tauri/tauri.conf.json` is a copy that the script keeps in step, and the badge on the front page (`docs/pictures/version.svg`, shown by `README.md`) is drawn by it. **Never edit `version.json` or `tauri.conf.json` by hand, and never put a `const VERSION = '...'` back into `index.html`.** Every version change goes through the script:
 
 ```sh
 python3 scripts/version.py set 1.8.0-beta.1   # owner only: raise the version

@@ -1,11 +1,10 @@
 /* the wait between attacks, and the Count's Jump Smash in a row more often (the owner: "make the final boss use the mutiple ariel smash i mentioned more often
    and make it so that on eassy mode bosses at mini bosses have a 4 second wait period before atking. normal 3 sec. hard 2 and god 1.5 sec. if parried the
-   timer starts when their unstunned").
+   timer starts when their unstunned"; since 2026-12-25 the last part is changed: "i wan tto make it so that after a stun it immediatily atks").
    Whole fights as boss-all-moves.js plays them (the boss's health falls on a schedule, the hero has 5000 health and plays like a person). The attacks are read
    from the boss's states, never from the game's own clock of the wait: for the Count an attack is a run of steps in a state other than idle, recover, intro,
-   trans, stagger; for a mini boss a run of steps in wind or run (a sidestep left out). A gap runs from the end of an attack, or from the end of the stun
-   a parry gave him after it, to the start of the next. Only a parry's stun starts the wait again (the test knows a parry by foeHit returning 2);
-   any other stagger (the axe's pull, Quake Slam's daze) leaves the clock running. rnd is not seeded; the thresholds of the smash checks were found over many fights (see the helper's report).
+   trans, stagger; for a mini boss a run of steps in wind or run (a sidestep left out). A gap runs from the end of an attack, or from the end of a stun
+   after it, to the start of the next. A stun of any kind (a parry, the axe's pull, Quake Slam's daze) ends the wait: he attacks as soon as it is over. rnd is not seeded; the thresholds of the smash checks were found over many fights (see the helper's report).
    main (before the wait) fails the gap checks, the parry checks and the smash check */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -15,7 +14,7 @@ try{window.__noCamp=1;window.__srOn=1;const DT=1/120,WAIT=[4,3,2,1.5],DN=['Easy'
  const castle=d=>{fresh();keys();DIFF=d;SAVE.dsel=DIFF;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];P.bo={};stats();P.mh=P.hp=5000;P.st=P.ms;P.stun=0;P.hurt=0;P.tgh=0;P.x=300;P.y=G;P.on=true;P.vy=0;P.f=1;B.s='idle';B.t=1;B.ph=1;B.guard=0;B.x=650;B.y=G-34;B.base=G-34};
  const REST={idle:1,recover:1,intro:1,trans:1,stagger:1,dying:1};
  const FH=foeHit;window.foeHit=function(o){const r=FH.apply(this,arguments);if(r===2)o.__pp=3;return r};   /* a parry: the stagger that begins within 3 steps is its stun */
- const pst=(o,was)=>{if(o.s==='stagger'&&was!=='stagger')o.__ps=o.__pp>0;if(o.__pp>0)o.__pp--;return o.s==='stagger'&&o.__ps};
+ const pst=(o,was)=>{if(o.s==='stagger'&&was!=='stagger')o.__ps=o.__pp>0;if(o.__pp>0)o.__pp--;return o.s==='stagger'};
  const BS=bossStart;let nm='';window.bossStart=function(a,dx){nm=a;return BS(a,dx)};
  /* one fight with the Count: the hero jumps never ('ground'), now and then ('mixed') or nearly all the time ('jumpy') */
  const fight=(style,FT,d)=>{castle(d);let t=0,next=0,act='stand',hold=0,cur=null,prev='idle',lost=0;const at=[];
@@ -42,7 +41,7 @@ try{window.__noCamp=1;window.__srOn=1;const DT=1/120,WAIT=[4,3,2,1.5],DN=['Easy'
  const firsts=[];
  for(let d=0;d<4;d++){const g=[];let n=0,lost=0;
   for(const st of ['mixed','mixed','jumpy']){const f=fight(st,60,d);n+=f.at.length;lost+=f.lost;if(f.at.length)firsts.push(f.at[0].t0);for(const x of gaps(f.at))g.push(x)}
-  const l=g.map(x=>x.g),lo=mn(l),m=med(l),bad=g.filter(x=>x.g<WAIT[d]-EPS).slice(0,4),sg=g.filter(x=>x.st).map(x=>x.g);
+  const l=g.filter(x=>!x.st).map(x=>x.g),lo=mn(l),m=med(l),bad=g.filter(x=>!x.st&&x.g<WAIT[d]-EPS).slice(0,4),sg=g.filter(x=>x.st).map(x=>x.g);
   out.data['count'+d]={attacks:n,gaps:l.length,shortest:lo,median:m,afterStun:sg};
   rec(DN[d]+': the Count starts no attack sooner than '+WAIT[d]+' s after the one before, against a hero who jumps now and then and one who jumps nearly all the time ('+n+' attacks in 3 fights of 60 s, shortest gap '+lo.toFixed(2)+' s)',l.length>=12&&lo>=WAIT[d]-EPS&&!lost,{bad,n,lost});
   rec(DN[d]+': and he waits no longer than that when the hero is there: the median gap is '+m.toFixed(2)+' s, at most '+(WAIT[d]+.5)+' s',l.length>=12&&m<=WAIT[d]+.5,{m})}
@@ -72,46 +71,46 @@ try{window.__noCamp=1;window.__srOn=1;const DT=1/120,WAIT=[4,3,2,1.5],DN=['Easy'
    if(!inA&&st==='rec')cur=null;
    prev=st}
   keys();return{t:m.t,at,lost}};
- for(let d=0;d<4;d++){const per={},bad=[];let lo=99,few=0,lost=0,stn=0;
+ for(let d=0;d<4;d++){const per={},bad=[];let lo=99,few=0,lost=0,stn=0,late=0;
   for(const s of [4,8,12,15,18,21]){let t='',g=[],n=0;
-   for(const hop of [0,3]){const f=mfight(s,d,hop,30);t=f.t;n+=f.at.length;lost+=f.lost;for(const x of gaps(f.at)){g.push(x.g);if(x.st)stn++;if(x.g<WAIT[d]-EPS&&bad.length<4)bad.push([t,x])}}
+   for(const hop of [0,3]){const f=mfight(s,d,hop,30);t=f.t;n+=f.at.length;lost+=f.lost;for(const x of gaps(f.at)){if(x.st){stn++;late=Math.max(late,x.g);continue}g.push(x.g);if(x.g<WAIT[d]-EPS&&bad.length<4)bad.push([t,x])}}
    per[t]={attacks:n,shortest:mn(g),median:med(g)};lo=Math.min(lo,mn(g));if(g.length<5)few++}
   out.data['minis'+d]=per;
-  rec(DN[d]+': none of the six mini bosses starts an attack sooner than '+WAIT[d]+' s after the one before, against a hero on the floor and one who hops (2 fights of 30 s each, shortest gap '+lo.toFixed(2)+' s, '+stn+' of the gaps after the stun of a parry)',!few&&lo>=WAIT[d]-EPS&&!lost,{bad,per,lost})}
- /* ===== 3. parried: the wait counts from the end of the stun ===== */
+  rec(DN[d]+': none of the six mini bosses starts an attack sooner than '+WAIT[d]+' s after the one before, against a hero on the floor and one who hops (2 fights of 30 s each, shortest gap '+lo.toFixed(2)+' s, '+stn+' stuns, after each he attacked again within '+late.toFixed(2)+' s: at once, unless he goes into his next phase first)',!few&&lo>=WAIT[d]-EPS&&!lost&&late<=2.2,{bad,per,lost,late})}
+ /* ===== 3. parried: he strikes back as soon as the stun is over ===== */
  for(const d of [0,2]){castle(d);B.x=400;P.x=310;P.f=1;B.combo=0;B.last='thrust';wind();
   let t=0,tS=-1,tE=-1,tA=-1,was='';
   while(t<14&&tA<0){P.mh=5000;P.hp=P.mh;P.st=P.ms;if(tS<0&&B.s==='wind'&&B.t<=.05)press('f');else rel('f');
    step(DT);T+=DT;t+=DT;const s=B.s;
    if(s==='stagger'&&tS<0)tS=t;if(tS>=0&&tE<0&&s!=='stagger')tE=t;if(tE>=0&&!REST[s])tA=t;was=s}
   keys();out.data['parryCount'+d]={stunFrom:tS,stunTo:tE,next:tA};
-  rec(DN[d]+': the Count\'s thrust is parried and he is stunned for '+(tE-tS).toFixed(2)+' s; his next attack starts '+(tA-tE).toFixed(2)+' s after the stun ends: the wait of '+WAIT[d]+' s counts from there',tS>0&&tE-tS>1&&tA>0&&tA-tE>=WAIT[d]-EPS&&tA-tE<=WAIT[d]+1,{tS,tE,tA})}
+  rec(DN[d]+': the Count\'s thrust is parried and he is stunned for '+(tE-tS).toFixed(2)+' s; his next attack starts '+(tA-tE).toFixed(2)+' s after the stun ends: at once, without the wait of '+WAIT[d]+' s',tS>0&&tE-tS>1&&tA>0&&tA-tE<=.1,{tS,tE,tA})}
  for(const d of [1,3]){const m=miniIsle(4,d);ground(400);m.x=470;m.f=-1;P.f=1;maStart(m,'cleave');
   let t=0,tS=-1,tE=-1,tA=-1;
   while(t<14&&tA<0){P.mh=5000;P.hp=P.mh;P.st=P.ms;if(tS<0&&m.s==='wind'&&m.tm<=.05)press('f');else rel('f');
    step(DT);t+=DT;const s=m.s;if(s!=='run')m.__hop=0;
    if(s==='stagger'&&tS<0)tS=t;if(tS>=0&&tE<0&&s!=='stagger')tE=t;if(tE>=0&&(s==='wind'||s==='run'&&!m.__hop))tA=t}
   keys();out.data['parryMini'+d]={stunFrom:tS,stunTo:tE,next:tA};
-  rec(DN[d]+': the Warlord\'s cleave is parried and he is stunned for '+(tE-tS).toFixed(2)+' s; his next attack starts '+(tA-tE).toFixed(2)+' s after the stun ends: the wait of '+WAIT[d]+' s counts from there',tS>0&&tE-tS>1&&tA>0&&tA-tE>=WAIT[d]-EPS&&tA-tE<=WAIT[d]+1.5,{tS,tE,tA})}
- /* ===== 3b. the other ways an attack starts obey the wait, and any stun restarts it ===== */
+  rec(DN[d]+': the Warlord\'s cleave is parried and he is stunned for '+(tE-tS).toFixed(2)+' s; his next attack starts '+(tA-tE).toFixed(2)+' s after the stun ends: at once, without the wait of '+WAIT[d]+' s',tS>0&&tE-tS>1&&tA>0&&tA-tE<=.3,{tS,tE,tA})}
+ /* ===== 3b. the other ways an attack starts obey the wait, and any stun ends it ===== */
  /* the Count's quick thrust for a heavy blow that missed him (caIdleAct): on Easy, from the end of a thrust on, the hero is said to have just missed (wh) on every step */
  {castle(0);B.x=400;P.x=310;P.f=1;B.combo=0;B.last='thrust';wind();let t=0,tE=-1,tA=-1;
   while(t<12&&tA<0){P.mh=5000;P.hp=P.mh;P.st=P.ms;if(tE>=0&&B.s==='idle'){const c=caTr();c.wh=.45;c.wcd=0;B.hf=0}
    step(DT);T+=DT;t+=DT;if(tE<0&&REST[B.s])tE=t;else if(tE>=0&&!REST[B.s])tA=t}
   out.data.quickThrust={end:tE,next:tA};
   rec('Easy: his quick thrust for a heavy blow that missed him waits too: asked for on every step, it starts '+(tA-tE).toFixed(2)+' s after his last attack ended (the wait is 4 s; before it came at once)',tE>0&&tA>0&&tA-tE>=4-EPS&&tA-tE<=4.5,{tE,tA})}
- /* a daze that is no parry (Quake Slam's) in the middle of a wait, on the Count and on a mini boss: the wait is not started again and not made longer */
+ /* a daze that is no parry (Quake Slam's) in the middle of a wait, on the Count and on a mini boss: it ends the wait as well */
  {castle(1);B.x=400;P.x=310;P.f=1;B.combo=0;B.last='thrust';wind();let t=0,tE=-1,tQ=-1,tS=-1,tA=-1;
   while(t<14&&tA<0){P.mh=5000;P.hp=P.mh;P.st=P.ms;if(tE>=0&&tQ<0&&t>tE+.5&&(B.s==='idle'||B.s==='recover')){tQ=t;quakeDaze(B,1)}
    step(DT);T+=DT;t+=DT;if(tE<0&&REST[B.s])tE=t;if(tQ>=0&&tS<0&&B.s!=='stagger')tS=t;if(tS>=0&&!REST[B.s])tA=t}
   out.data.dazeCount={end:tE,dazed:tQ,dazeEnd:tS,next:tA};
-  rec('Normal: the Count is dazed 0.5 s after an attack (not by a parry) for '+(tS-tQ).toFixed(2)+' s; his next attack still starts '+(tA-tE).toFixed(2)+' s after the attack before ended: the daze does not make the wait of 3 s longer',tQ>0&&tS-tQ>1&&tA>0&&tA-tE>=3-EPS&&tA-tE<=3.3,{tE,tQ,tS,tA})}
+  rec('Normal: the Count is dazed 0.5 s after an attack (not by a parry) for '+(tS-tQ).toFixed(2)+' s; his next attack starts '+(tA-tS).toFixed(2)+' s after the daze',tQ>0&&tS-tQ>1&&tA>0&&tA-tS<=.1,{tE,tQ,tS,tA})}
  const inMove=m=>{if(m.s!=='run')m.__hop=0;return m.s==='wind'||m.s==='run'&&!m.__hop};
  {const m=miniIsle(4,2);ground(330);m.x=420;m.f=-1;maStart(m,'cleave');let t=0,tE=-1,tQ=-1,tS=-1,tA=-1,go=0;
   while(t<14&&tA<0){P.mh=5000;P.hp=P.mh;P.st=P.ms;if(tE>=0&&tQ<0&&t>tE+.3&&(m.s==='idle'||m.s==='rec')){tQ=t;quakeDaze(m,1)}
    step(DT);t+=DT;const a=inMove(m);if(a&&tE<0)go=1;if(go&&tE<0&&!a)tE=t;if(tQ>=0&&tS<0&&m.s!=='stagger')tS=t;if(tS>=0&&a)tA=t}
   out.data.dazeMini={end:tE,dazed:tQ,dazeEnd:tS,next:tA};
-  rec('Hard: the Warlord is dazed 0.3 s after an attack (not by a parry) for '+(tS-tQ).toFixed(2)+' s; his next attack still starts '+(tA-tE).toFixed(2)+' s after the attack before ended: the daze does not make the wait of 2 s longer',tQ>0&&tS-tQ>.9&&tA>0&&tA-tE>=2-EPS&&tA-tE<=2.6,{tE,tQ,tS,tA})}
+  rec('Hard: the Warlord is dazed 0.3 s after an attack (not by a parry) for '+(tS-tQ).toFixed(2)+' s; his next attack starts '+(tA-tS).toFixed(2)+' s after the daze',tQ>0&&tS-tQ>.9&&tA>0&&tA-tS<=.3,{tE,tQ,tS,tA})}
  /* a stun the hero can repeat: Storm's Rage thrown into a slight mini boss and called back every time it has recharged (the pull staggers him).
     He must go on attacking, about as often as against the same hero who does not throw */
  {const axe=(s,d,thr)=>{localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[7,2];SAVE.she='';save();readRun(1);startPlay();cut=null;SCN=null;keys();

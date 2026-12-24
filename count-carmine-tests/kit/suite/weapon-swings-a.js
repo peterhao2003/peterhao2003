@@ -18,6 +18,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  drawP=function(){if(PSMD){M0=g.getTransform();CAP={w:[],c:[]}}return d0.apply(this,arguments)};
  weapon2=function(x,y,ang,w,off,cnt){if(PSMD&&CAP&&w===HW&&g.globalAlpha>.95)CAP.w.push({x,y,ang,cnt,M:M0.inverse().multiply(g.getTransform())});return w0.apply(this,arguments)};
  circ=function(x,y,r){if(PSMD&&CAP&&r===3.7){const p=M0.inverse().multiply(g.getTransform()).transformPoint({x,y});CAP.c.push([p.x,p.y])}return c0(x,y,r)};
+ /* since 2026-12-25 his bare fists are small drawn hands (bfHand), no circles */
+ if(typeof bfHand!=='undefined'){const b0=bfHand;bfHand=function(x,y){if(PSMD&&CAP){const p=M0.inverse().multiply(g.getTransform()).transformPoint({x,y});CAP.c.push([p.x,p.y])}return b0.apply(this,arguments)}}
  const TIPS={0:[[57,0]],2:[[62,0]],4:[[32,-4]]},WN=['sword','axe','daggers','fists'],WI={sword:0,axe:2,daggers:4,fists:4};
  let far=null;
  const hero=(wn,f,air,dg)=>{keys();enemies=[];far=null;bolts=[];blasts=[];zones=[];eshots=[];PL=[];knives=[];drops=[];HW=P.w=WI[wn];stats();P.dg=2;
