@@ -10,12 +10,12 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  const isle=()=>{setupStage(3,{s:3,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;fade=0;enemies=[];eshots=[];P.x=400;P.y=G;P.on=true};
  const arm=w=>{P.w=w;stats();P.dg=2};
  /* what one drawing of the corner shows: the icons, the picture each used (a ready one is painted twice, its shadow first), the texts and the flashes (an outline larger than the plate) */
- const look=()=>{const r={ic:[],pic:[],tx:[],rings:0},i0=hdIcon,f=g.fillText,c0=uiCut,H0={};
+ const look=()=>{const r={ic:[],pic:[],tx:[],rings:0},i0=hdIcon,f=g.fillText,c0=circ,H0={};
   for(const k in HDG){H0[k]=HDG[k];HDG[k]=function(){r.pic[r.ic.length-1]=k;return H0[k].apply(this,arguments)}}
   g.fillText=function(t,x,y){r.tx.push({t:String(t),x,y});return f.apply(this,arguments)};
-  uiCut=function(x,y,w,h){if(r.ic.length&&w>2*HDIR+6.8)r.rings++;return c0.apply(this,arguments)};
+  circ=function(x,y,q){if(r.ic.length&&q>HDIR+4.5)r.rings++;return c0.apply(this,arguments)};   /* the tokens are round since 2.1.0, and so is the ring */
   hdIcon=function(x,y,v,c,gl){r.ic.push({x,y,v,c,gl});return i0.apply(this,arguments)};
-  try{hdBars()}finally{hdIcon=i0;g.fillText=f;uiCut=c0;for(const k in H0)HDG[k]=H0[k]}return r};
+  try{hdBars()}finally{hdIcon=i0;g.fillText=f;circ=c0;for(const k in H0)HDG[k]=H0[k]}return r};
  const nums=r=>r.tx.filter(o=>/^\d+$/.test(o.t)),keys=r=>r.tx.filter(o=>!/^\d+$/.test(o.t)).map(o=>o.t);
  fresh('human');
  /* 1. a picture per weapon */

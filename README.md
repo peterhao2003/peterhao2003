@@ -16,6 +16,16 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Weapon combos.** Hold **G** and press the key of your other weapon: both strike as one. Every pair has an attack of its own, more than forty in all. A bow with an axe on your back rains axes. An axe with a bow on your back does something else entirely.
+
+  ![Axes fall out of the storm clouds, the last one as tall as a house](docs/pictures/combo.jpg)
+
+- **Finishing moves worth the wait:** all nine are drawn anew, on land and under the sea. The sword cuts the clouds open and the sun rises behind the fallen.
+
+  ![The knight and the beaten Warlord, black against the rising sun](docs/pictures/sunrise.jpg)
+
+- **The fight screen** is made of the same paper, cloth and ink as the book: bars painted with a brush, ribbons with a seam, his own handwriting.
+- **Five journeys look new:** the snow pass, the graveyard, the merchant's camp, the gates of the mini bosses, and the road to the castle, where somebody's shadow waits behind the door.
 - **The menus are the knight's own travel book.** He drew it, he wrote it, and he has something to say about everything he owns. Every page is drawn for the way things are right now: your armor, your weapons, the way you have come.
 
   ![The Skills page of the travel book](docs/pictures/book.jpg)
@@ -34,9 +44,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Cursed boons:** strong ones, but each has its price. And once on every island you may **roll again**.
 - **The bow** lets a real rain of arrows fall. Light shots fly green, heavy ones red.
 - **Every mini boss vanishes in a way of its own**, and a boss who was stunned strikes back at once. Be ready.
-- **Two chests on every mountain climb.**
 - **The Hydra walks**, and the beam of her second head follows you.
-- **Bare fists** are real fists now: small, wrapped in linen, and quick.
 
 ## A look inside
 
@@ -62,6 +70,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | **Q** | Throw knives (daggers, the trident, or blood orbs with the rapier as a vampire) |
 | **X** | Throw the Throwing Shield |
 | **G** | Weapon skill. Hold it for a longer, stronger version |
+| hold **G**, then **1** / **2** | Weapon combo: press the key of your other weapon, and both strike as one |
 | **V** | Change the bow's lock-on |
 | **H** | Hide behind a pillar (in the ocean quest) |
 | **1** / **2** | Swap between the two weapons you carry |
