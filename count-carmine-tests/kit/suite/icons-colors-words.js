@@ -1,6 +1,6 @@
 /* simple icons, colors that mean something, simple words (the owner, 2026-12-23: "also try to simpfy words for the ui", "also revamp the icons ... simple icons",
    "also for the ui can you use more colors to symbize things"). Block ic.
-   Checked here: everything the menus can show has a picture of its own, on a tile in the color its table names; the rim changes with the level; a card, a slot and a
+   Checked here: everything the menus can show has a picture of its own, on a blot of water color in the hue its table names; the rim changes with the level; a card, a slot and a
    heading take the color of what they show; the words of a text get the color of their meaning and keys and tags stay as they are; the buttons of a kind have the
    color of that kind; no page, card, banner or hint says foe, isle or Peril; the signs of the tabs and prices are there */
 (function(){
@@ -11,24 +11,25 @@ try{
  const RK=Object.keys(RC),fresh=o=>{o=o||{};localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.oq=o.oq===undefined?4:o.oq;for(const k in SAVE.wf)SAVE.wf[k]=o.few?(+k?0:1):1;SAVE.races=o.few?[]:RK.slice();SAVE.race='human';SAVE.wl=o.few?[0]:[0,1];SAVE.ar={};SAVE.aw=[];
   SAVE.shs=o.few?{}:{std:1,thr:2,lng:5};SAVE.she=o.few?'':'thr';SAVE.perks=o.few?[]:Object.keys(PK);SAVE.relics=o.few?[]:Object.keys(RL);if(!o.few)for(const k of Object.keys(AR)){SAVE.ar[k]=1;SAVE.aw.push(k)}SAVE.dsel=1;DIFF=2;save();startPlay();cut=null;P.w=0;P.sp=9;SAVE.mat.iron=40;SAVE.mat.wood=40;stats();P.on=true;enemies=[];cleared=true;draw()};
  const px=c=>c.getContext('2d').getImageData(0,0,c.width,c.height).data,hash=d=>{let h=2166136261>>>0;for(let i=0;i<d.length;i++){h^=d[i];h=Math.imul(h,16777619)>>>0}return h.toString(36)};
- const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+ const rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16)),hue=c=>{const [r,g0,b]=c.map(v=>v/255),mx=Math.max(r,g0,b),d=mx-Math.min(r,g0,b);if(d<.001)return[0,0];return[60*(mx===r?((g0-b)/d+6)%6:mx===g0?(b-r)/d+2:(r-g0)/d+4),d/mx]};
  fresh();
  /* 1. a picture for everything, on a tile of its color */
  const kinds={skill:SK.map(q=>q.k),weapon:[0,1,2,3,4,5,6,7],shield:Object.keys(SH),perk:Object.keys(PK),relic:Object.keys(RL),armor:Object.keys(AR),race:RK,boon:Object.keys(BOONS),isle:['clear','survive','totems','chase','goblin','climb','rest','mini','boss','clear!','survive!','totems!','chase!','goblin!'],diff:[0,1,2,3]};
- {const none=[],wrong=[],dup=[],rim=[],sym={},T0=HTMLCanvasElement.prototype.toDataURL;let last=null,n=0;HTMLCanvasElement.prototype.toDataURL=function(){if(this.width===132&&this.height===132)last=px(this).slice();return T0.apply(this,arguments)};
+ {const none=[],wrong=[],dup=[],rim=[],sym={},T0=HTMLCanvasElement.prototype.toDataURL;let last=null,n=0;HTMLCanvasElement.prototype.toDataURL=function(){if(this.width===176&&this.height===176)last=px(this).slice();return T0.apply(this,arguments)};
   try{for(const k in kinds)for(const id of kinds[k]){const el=String(id).endsWith('!'),q=ICS[k+':'+(el?id.slice(0,-1):id)];n++;if(!q){none.push(k+' '+id);continue}
     for(const l of [0,1,2,3,5,10])for(let r=0;r<3;r++)delete ICN[k+':'+id+':'+r];last=null;const u=icon(k,id,0);if(!/^data:image\/png/.test(u)||!last){none.push(k+' '+id);continue}
-    const C=rgb(ICH[el?'bad':q[0]][1]);let m=0;for(let i=0;i<last.length;i+=4)if(Math.abs(last[i]-C[0])+Math.abs(last[i+1]-C[1])+Math.abs(last[i+2]-C[2])<6&&last[i+3]>250)m++;if(m<500)wrong.push([k,id,m]);
-    if(ICM[u]!==ICH[el?'bad':q[0]][0])wrong.push([k,id,'words '+ICM[u]]);
+    /* the ring outside the symbol: at least 45% of its painted dots have the hue of the table (greys have none) */
+    const C=hue(rgb(ICH[el?'bad':q[0]][1]));let m=0,mm=0;for(let y=0;y<176;y++)for(let x=0;x<176;x++){const i=(y*176+x)*4,r=Math.hypot(x-87.5,y-87.5)/4;if(r<13.5||r>18.5||last[i+3]<=40)continue;mm++;const h=hue([last[i],last[i+1],last[i+2]]),dh=Math.abs(h[0]-C[0]);if(h[1]>.12&&Math.min(dh,360-dh)<30)m++}if(mm<2500||C[1]>.25&&m<mm*.45)wrong.push([k,id,mm,+(m/mm).toFixed(2)]);
+    if(ICM[u]!==icInk(el?'bad':q[0]))wrong.push([k,id,'words '+ICM[u]]);
     if(k!=='isle'&&k!=='diff'){UINB=1;let c;try{c=icon(k,id,0)}finally{UINB=0}const h=hash(px(c));if(sym[h])dup.push(sym[h]+' = '+k+' '+id);sym[h]=k+' '+id}
     if(ICLV[k]){const a=icon(k,id,0),b=icon(k,id,ICLV[k][0]),c=icon(k,id,ICLV[k][1]);if(a===b||b===c||a===c)rim.push(k+' '+id)}}}
   finally{HTMLCanvasElement.prototype.toDataURL=T0}
   out.data.icons=n;rec('everything the menus can show has a picture ('+n+')',n>75&&!none.length,none);rec('its tile and its words have the color of the table',!wrong.length,wrong.slice(0,8));rec('no symbol is used for two things',!dup.length,dup);rec('the rim shows the level: none, silver, gold',!rim.length,rim)}
  {const bad=[];for(const k in ICU){const u=icU(k);if(!/^<img class="uc" alt="" src="data:image\/png/.test(u))bad.push(k)}rec('every small sign is painted',!bad.length&&Object.keys(ICU).length>15,bad)}
  /* 2. the color goes from the picture to the card, the slot and the heading */
- {const c=card(icon('perk','vamp',1),'Perk','Test','Text',''),s=slot('Shield',icon('shield','thr',1),'X');rec('a card and a slot take the color of their picture',c.includes('--h:'+ICH.hp[0])&&s.includes('--h:'+ICH.def[0]),{c:c.slice(0,120),s:s.slice(0,120)});
-  const st=document.documentElement.style,b=Object.keys(ICH).filter(k=>st.getPropertyValue('--i-'+k)!==ICH[k][0]);rec('the style sheet knows the same colors',!b.length,b);
-  openMenu('inv');const H={};for(const h of document.querySelectorAll('#tab-inv h3'))H[h.firstChild.textContent.trim()]=h.style.getPropertyValue('--h');closeMenu();out.data.heads=H;rec('headings have the color of what they hold',H.Weapons===ICH.atk[0]&&H.Shields===ICH.def[0]&&H.Perks===ICH.mag[0]&&H.Relics===ICH.gold[0],H)}
+ {const c=card(icon('perk','vamp',1),'Perk','Test','Text',''),s=slot('Shield',icon('shield','thr',1),'X');rec('a card and a slot take the color of their picture',c.includes('--h:'+icInk('hp'))&&s.includes('--h:'+icInk('def')),{c:c.slice(0,120),s:s.slice(0,120)});
+  const st=document.documentElement.style,b=Object.keys(ICH).filter(k=>st.getPropertyValue('--i-'+k)!==icInk(k));rec('the style sheet knows the same colors',!b.length,b);
+  openMenu('inv');const H={};for(const h of document.querySelectorAll('#tab-inv h3'))H[h.firstChild.textContent.trim()]=h.style.getPropertyValue('--h');closeMenu();out.data.heads=H;rec('headings have the color of what they hold',H.Weapons===icInk('atk')&&H.Shields===icInk('def')&&H.Perks===icInk('mag')&&H.Relics===icInk('gold'),H)}
  /* 3. words with a meaning, numbers, keys */
  {const h=uiCw('+25 max health. <kbd>G</kbd> skill: 5% less damage, more damage <b title="health 5">dash</b>'),w=(c,t)=>h.includes('<i class="w-'+c+'">'+t+'</i>');
   rec('words get the color of their meaning, numbers stand out, tags and keys stay',w('hp','health')&&w('mag','skill')&&w('def','less damage')&&w('atk','damage')&&w('spd','dash')&&h.includes('<i class="wn">+25</i>')&&h.includes('<i class="wn">5%</i>')&&h.includes('<kbd>G</kbd>')&&h.includes('<b title="health 5">'),{h});
@@ -48,6 +49,6 @@ try{
   out.data.pages=n;out.data.banners=q;rec('no page, card, banner or hint says foe, isle or Peril',!bad.length&&n>20&&q>60,{bad:bad.slice(0,10),n,q})}
  /* 6. the tabs carry their signs, prices their sign */
  {const no=[];for(const k of ['next','shop','forge','inv','skills','race','run','save','sound','admin'])if(!document.querySelector('#tb-'+k+' img.ti'))no.push(k);rec('every tab has its sign',!no.length,no);
-  rec('a price shows its sign and its number',/<img[^>]*>/.test(uiSP(4))&&/4 SP/.test(uiSP(4))&&/10/.test(uiFe(10))&&/<img/.test(uiFe(10)),{a:uiSP(4).replace(/src="[^"]*"/,''),b:uiFe(10).replace(/src="[^"]*"/,'')})}
+  rec('a price shows its sign and its number',/<img[^>]*>/.test(uiSP(4))&&/4 SP/.test(uiSP(4).replace(/<[^>]*>/g,''))&&/10 iron/.test(uiFe(10).replace(/<[^>]*>/g,''))&&/<img/.test(uiFe(10)),{a:uiSP(4).replace(/src="[^"]*"/,''),b:uiFe(10).replace(/src="[^"]*"/,'')})}
 }catch(e){out.steps.push({name:'the test ran to its end',ok:false,info:String(e&&e.stack||e)})}
 finish()})();

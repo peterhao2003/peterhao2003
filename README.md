@@ -16,6 +16,10 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **The menus are the knight's own travel book.** He drew it, he wrote it, and he has something to say about everything he owns. Every page is drawn for the way things are right now: your armor, your weapons, the way you have come.
+
+  ![The Skills page of the travel book](docs/pictures/book.jpg)
+
 - **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis have brand new scenes for the moment they beat you. And the three beasts of the ocean quest have one each now, their first.
 
   ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg)
@@ -40,6 +44,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | --- | --- |
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
 | ![Count Carmine in his castle](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
+| ![The map in the travel book](docs/pictures/map.jpg) | ![The merchant, drawn by the knight](docs/pictures/merchant.jpg) |
 | ![Mortis tears the knight's soul out like a puppet on threads](docs/pictures/mortis.jpg) | ![The Quarry Golem closes a hand of stone around the knight](docs/pictures/golem.jpg) |
 | ![On the back of a whale to the next island](docs/pictures/whale.jpg) | ![Down the mountain in a sled, the avalanche behind](docs/pictures/sled.jpg) |
 

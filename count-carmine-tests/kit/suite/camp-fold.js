@@ -26,7 +26,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  CUR.shop=[{k:'boon',id:'might',cost:1,sold:0},{k:'armor',id:Object.keys(AR)[2],cost:1,sold:0}];CUR.goal='rest';mtab='shop';openMenu('shop');render();tabs.push(['shop',snap('shop')]);
  openMenu('admin');render();tabs.push(['admin',snap('admin')]);ADM=true;render();render();tabs.push(['admin unlocked',snap('admin')]);ADM=false;render();
  const unknown=[],arrows=[],starts=[],OPEN=['forge:Armor','forge:Make a weapon'];   /* these show although they are not their tab's first section */
- for(const [t,L] of tabs){let first=true;for(const h of L){const k=h.k,fixed=k==='bnh'||k==='rth';
+ for(const [t,L] of tabs){let first=true;for(const h of L){const k=h.k,fixed=k==='bnh'||k==='rth'||!!TMF1[k];   /* a part of the book that is one section only has nothing to fold: its name stands on top of the page */
    if(!fixed&&!CFT[k])unknown.push(k);if(h.n!==(fixed?0:1))arrows.push([k,h.n]);
    if(h.hid)continue;   /* a box the game keeps hidden (the online save; the lock once unlocked) */
    const want=fixed||first||OPEN.includes(k);if(h.sh!==want)starts.push([t,k,h.sh]);first=false}}

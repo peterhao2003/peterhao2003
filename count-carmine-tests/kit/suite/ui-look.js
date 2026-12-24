@@ -23,11 +23,11 @@ try{
   rec('nothing of the old look is left in the style sheet (see-through tiles and pastel buttons)',!/--m-card|--m-btn|--m-ok:|--m-go:/.test(css),{})}
 
  /* 2. the small pictures: every one there, inside its plate, like no other of its kind */
- fresh();{const got={},T0=HTMLCanvasElement.prototype.toDataURL;let last=null;HTMLCanvasElement.prototype.toDataURL=function(){if(this.width===132&&this.height===132)last=px(this).slice();return T0.apply(this,arguments)};
+ fresh();{const got={},T0=HTMLCanvasElement.prototype.toDataURL;let last=null;HTMLCanvasElement.prototype.toDataURL=function(){if(this.width===176&&this.height===176)last=px(this).slice();return T0.apply(this,arguments)};
   const kinds={skill:SK.map(q=>q.k),weapon:[0,1,2,3,4,5,6,7],shield:Object.keys(SH),perk:Object.keys(PK),relic:Object.keys(RL),armor:Object.keys(AR),race:RK,boon:Object.keys(BOONS),isle:['clear','survive','totems','chase','goblin','climb','rest','mini','boss','clear!','survive!','totems!','chase!','goblin!']},none=[],outside=[],dup=[];let n=0;
   try{for(const k in kinds){const H1={};for(const id of kinds[k]){delete ICN[k+':'+id+':0'];last=null;const u=icon(k,id,0);n++;if(!/^data:image\/png/.test(u)||!last){none.push(k+' '+id);continue}H1[id]=hash(last);
-     /* the four cut corners are empty, the middle is not */
-     let c=0,m=0;for(let y=0;y<132;y++)for(let x=0;x<132;x++){const a=last[(y*132+x)*4+3],e=Math.min(x,131-x)+Math.min(y,131-y);if(e<15&&a>8)c++;if(Math.abs(x-66)<20&&Math.abs(y-66)<20&&a<250)m++}if(c||m)outside.push([k,id,c,m])}const d=same(H1);if(d.length)dup.push([k,d])}}finally{HTMLCanvasElement.prototype.toDataURL=T0}
+     /* the corners of the paper stay bare, the middle is painted (a white skull may leave the paper bare: 40% of the middle is enough) */
+     let c=0,m=0,mm=0;for(let y=0;y<176;y++)for(let x=0;x<176;x++){const a=last[(y*176+x)*4+3],e=Math.min(x,175-x)+Math.min(y,175-y);if(e<20&&a>8)c++;if(Math.abs(x-88)<27&&Math.abs(y-88)<27){mm++;if(a>30)m++}}if(c||m<mm*.4)outside.push([k,id,c,m/mm])}const d=same(H1);if(d.length)dup.push([k,d])}}finally{HTMLCanvasElement.prototype.toDataURL=T0}
   out.data.icons=n;rec('every small picture of the menus is painted ('+n+')',n>60&&!none.length,none);rec('each stays inside its plate with the cut corners',!outside.length,outside.slice(0,8));rec('no two of a kind are the same',!dup.length,dup)}
 
  /* 3. levels as small gold plates */
