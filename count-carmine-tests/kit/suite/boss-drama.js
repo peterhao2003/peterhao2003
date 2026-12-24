@@ -18,12 +18,12 @@ const mm=window.matchMedia;try{window.__noCamp=1;window.__noFast=1;window.reques
   const r=watch(o,2.6);if(who==='count'){B.s='idle';B.t=99}else{o.s='idle';o.tm=99;o.run=null}eshots=[];zones=[];enemies=who==='count'?[]:[o];for(let i=0;i<150;i++){if(who==='count'){B.s='idle';B.t=99}else{o.s='idle';o.tm=99}tick()}r.left=DR.L.length;r.dk1=r2(DR.dk);r.dk=r2(r.dk);n++;D1[who+' '+id]=r;if(e0||r.err||r.dk<.12||!r.on||!r.fx||r.left||r.dk1>.02)bad.push([who,id,e0,r])}
  rec(n+' moves: each darkens the stage in its wind-up, throws something up, and leaves nothing behind',n>=70&&!bad.length,bad.slice(0,6));
  for(const who of ['warlord','golem','necro','count']){const o=stage(who,1);if(who==='count'){B.hp=B.mh*.6;check()}else{o.hp=o.mh*.45;hurtFoe(o,1,'L')}const r=watch(o,1);rec(who+': a new phase has the dark, the rays and a name',r.dk>.6&&DR.tt&&DR.tt.s.length>4&&r.err==='',{r,tt:DR.tt})}
- /* the layer looks and never touches: it is run and drawn many times in the middle of every kind of moment, and nothing of the fight changes but its own notes (dr...) */
- {const own=o=>{const r={};for(const k of Object.keys(o))if(!/^dr[A-Z]/.test(k)){const v=o[k];if(typeof v==='number'||typeof v==='string'||typeof v==='boolean'||v===null||v===undefined)r[k]=v;else if(Array.isArray(v))r[k]=v.length}return JSON.stringify(r)};
+ /* the layer looks and never touches: it is run and drawn many times in the middle of every kind of moment, and nothing of the fight changes but its own notes (dr..., and gx... that only pictures read) */
+ {const own=o=>{const r={};for(const k of Object.keys(o))if(!/^dr[A-Z]|^gx/.test(k)){const v=o[k];if(typeof v==='number'||typeof v==='string'||typeof v==='boolean'||v===null||v===undefined)r[k]=v;else if(Array.isArray(v))r[k]=v.length}return JSON.stringify(r)};
   const all=()=>JSON.stringify([own(P),B?own(B):0,enemies.map(own),eshots.map(own),zones.map(own),pw.length,knives.length,timers.length,own(ST),own(SS),mode,cam,T]);let diff=[],m=0;
   for(const who of [...Object.keys(PUN),'count'])for(const id of who==='count'?['floor','smash','rain','tide']:MB[who].mv.slice(0,8).map(q=>q[0])){const o=stage(who,2);if(who==='count'){B.bwl=0;bossStart(id,-150)}else{o.bwl=0;maStart(o,id)}
    for(let i=0;i<100;i++){tick();if(i%4)continue;const a=all();for(let k=0;k<3;k++)drStep(1/120);drBack();drMid();drShots();drFront();const b=all();m++;if(a!==b&&diff.length<4)diff.push([who,id,i,a.length,b.length])}}
-  const F=[drStep,drBlast,drGo,drCut,drRun,drRoar,drName,drAdd,drKick,drBack,drMid,drShots,drFront,drRays,drCrack,drSlab,drTongue];
+  const F=[drStep,tbBlast,drGo,tbCut,tbRush,tbBurst,tbAir,tbWave,drRun,drRoar,drName,drAdd,drKick,drBack,drMid,drShots,drFront,drRays,drCrack,drSlab];
   rec('the layer changes nothing of a fight: '+m+' moments, the hero, the bosses, their shots and zones the same after it ran',!diff.length&&m>1000,diff);
   rec('... and never rolls the fight\'s dice',F.every(f=>!/(?<![\w$])rnd\(|Math\.random/.test(f.toString())),F.filter(f=>/(?<![\w$])rnd\(|Math\.random/.test(f.toString())).map(f=>f.name))}
  /* names once a fight; flashes */
