@@ -1,0 +1,13 @@
+(async()=>{const log=[];const put=(id,b)=>{const p=document.createElement('pre');p.id='f_'+id;p.textContent=b;document.body.appendChild(p)};
+try{const b64=u=>{let s='';for(let i=0;i<u.length;i+=8192)s+=String.fromCharCode.apply(null,u.subarray(i,i+8192));return btoa(s)};
+ const t0=performance.now();const A=hgFont({w:101,t:39,ang:.66,slant:.07,vars:3,name:'Carmine Hand',rough:.34,tol:2.2,sp:62,dig:430}),B=hgFont({w:134,t:50,ang:.66,slant:.05,vars:2,name:'Carmine Hand',bold:1,rough:.3,tol:2.2,sp:70,dig:460,seed:50000});
+ log.push('sizes '+A.ttf.length+' '+B.ttf.length+' glyphs '+A.glyphs.length+' ms '+Math.round(performance.now()-t0));
+ const fa=new FontFace('CH',A.ttf.buffer,{weight:'400'}),fb=new FontFace('CH',B.ttf.buffer,{weight:'700'});await fa.load();await fb.load();document.fonts.add(fa);document.fonts.add(fb);log.push('loaded');
+ const c=document.createElement('canvas');c.width=1500;c.height=1240;const x=c.getContext('2d');x.fillStyle='#ead9b4';x.fillRect(0,0,1500,1240);x.fillStyle='#2a1a16';x.textBaseline='alphabetic';let y=0;
+ const L=(t,s,w,g)=>{y+=s*(g||1.35);x.font=(w||400)+' '+s+'px CH';x.fillText(t,30,y)};
+ L('Skills   Inventory   Forge   Race   Run',64,700);L('Count Carmine',90,700);L('The quick brown fox jumps over the lazy dog, 0123456789',44);L('ABCDEFGHIJKLMNOPQRSTUVWXYZ',44);L('ABCDEFGHIJKLMNOPQRSTUVWXYZ',44,700);L('abcdefghijklmnopqrstuvwxyz aaaa eeee ssss tttt llll',44);
+ L('Strength: +10% damage per level. Level 5 of 10',30);L('Took an axe to the chest. Still here. The goblin was faster. Was.',30);L('Everything you throw: faster, farther, stronger. More knives (Details)',22);L('+0.8 health a second per level while nobody hits you. Paid with skill points, only for this run',18);L('+0.8 health a second per level while nobody hits you. Paid with skill points, only for this run',15);L('+0.8 health a second per level while nobody hits you! Really? "Yes" - 12 x 3 = 36 & more; a/b',15,700);
+ L('Gorrak the Warlord, Archmage Velisca, The Quarry Golem, Mortis',34);L('In hand. Iron 7 \u2713  \u2190 \u2191 \u2193 \u2192 \u25b6 \u25be \u25b4 \u2212 + 50 Touch\u00e9 J\u00fcrgen $5 @ ~ | {a} \u00b0 \\ `',34);L('Sable the Masked Duelist; The Crimson Champion; Count Carmine?',34,700);
+ const js=f=>({ch:f.chars,sets:f.sets,g:f.glyphs.map(q=>({a:q.adv,c:q.c.map(P=>P.flat())}))});put('hand_json',btoa(unescape(encodeURIComponent(JSON.stringify({r:js(A),b:js(B)})))));
+ put('sample_png',c.toDataURL('image/png').split(',')[1]);put('hand_ttf',b64(A.ttf));put('handb_ttf',b64(B.ttf));
+}catch(e){log.push('ERR '+(e&&e.stack||e))}log.push('errors '+JSON.stringify(window.__e));const p=document.createElement('pre');p.id='log';p.textContent=log.join('\n');document.body.appendChild(p)})();

@@ -20,6 +20,7 @@ How each part of the game works is in [`docs/game-notes.md`](docs/game-notes.md)
 | `count-carmine/` | The game: `index.html` (all of it), `version.json` (**the only place the version is written**, written by `scripts/version.py`), `server.py` (the local save server), `start-game.command` (starts both). |
 | `count-carmine-app/` | The desktop app (Tauri) that wraps the game for Windows, macOS and Linux. Its own `README.md`. |
 | `scripts/version.py` | Sets and checks the version everywhere it is written. |
+| `scripts/carmine-hand/` | The source of the handwriting font of the menus and the tool that builds it. |
 | `docs/game-notes.md` | How each part of the game works, one section per feature. |
 | `docs/pictures/` | The pictures of `README.md`, the project's front page. Bring the README up to date with every release. |
 | `count-carmine-tests/` | The tests (`kit/suite/`) and the tools that run them (`kit/`). `kit/work/` holds each feature's notes and edit lists. |

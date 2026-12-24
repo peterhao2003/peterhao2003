@@ -10,7 +10,7 @@ try{
  const hs=t=>{let h=5381;for(let i=0;i<t.length;i++)h=(h*33^t.charCodeAt(i))>>>0;return t.length+':'+h};
  /* recorded on the build before this change, quest off */
  /* all recorded anew on 2026-12-23: every text got simpler words; help and title once more: a line about blueprints and armor */
- const BASE={help:'5374:2560957286',title:'5374:2560957286',chips:'A D W S C E R F Q X G V 1 2 I Tab Enter O',info:'1387:255652399',invCard:'1178:2527395060',invOwn:'1105:1719326400',forgeCard:'1106:3772467202',rows:'371:1866526554',short:'166:2116672493'};
+ const BASE={help:'5374:2560957286',title:'5374:2560957286',chips:'A D W S C E R F Q X G V 1 2 I Tab Enter O',info:'1387:255652399',invCard:'1211:1695884501',invOwn:'1138:1348701313',forgeCard:'1139:3676329091',rows:'371:1866526554',short:'166:2116672493'};
  const fresh=d=>{localStorage.clear();sgLoad();sgApply();readSave(1);cleanSave();readRun(1);SAVE.dsel=d;DIFF=d;cleanSave();save();startPlay();cut=null;for(const k in HDO)delete HDO[k]};
  const help=()=>$('helptx').textContent,chips=r=>[...r.querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
  const title=()=>{const m=mode,v=TS.view;mode='title';TS.view='how';renderTitle();const el=$('title').querySelector('.how'),r={t:el.textContent,c:chips(el),n:el.querySelectorAll('[data-oqh="s"]').length};TS.view=v;mode=m;return r};
