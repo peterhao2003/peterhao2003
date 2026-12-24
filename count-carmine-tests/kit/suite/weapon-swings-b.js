@@ -13,7 +13,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   localStorage.clear();readSave(1);cleanSave();SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1,7:1};SAVE.wl=[1,5];SAVE.she=o.sh||'';if(o.sh)SAVE.shs={[o.sh]:1};SAVE.race=o.vamp?'vampire':'human';save();readRun(1);startPlay();cut=null;SCN=null;goalStep=()=>{};
   setupStage(5,{s:5,kind:'normal',goal:'clear',th:o.wet?'lagoon':'meadow',name:'T',haz:o.wet?'flood':'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0;flash=0;shake=0;last=ts};
  const hero=(w,f,air)=>{keys();enemies=[];bolts=[];blasts=[];zones=[];eshots=[];PL=[];knives=[];P.w=w;stats();P.hp=P.mh=5000;P.st=P.ms;P.x=400;P.y=G;P.on=true;P.vy=0;P.vx=0;P.f=f;P.act='';P.sk0='';P.blk=0;P.dash=0;P.hurt=0;P.e=0;P.cds=P.cds.map(()=>0);P.acd=0;P.bqN=5;P.bqRt=0;P.bqDr=0;P.lock=null;P.crit=0;fr(24);
-  T=0;if(air){P.y=G-120;P.on=false;P.vy=-60;P.acd=9}P.lat=0;P.aid=40};
+  T=0;if(air){P.y=G-120;P.on=false;P.vy=-60;P.acd=9}P.lat=0;P.aid=40;delete P.psj};   /* psj: no jump left over from the play before is still melting */
  const dummy=x=>{const z=mk('zombie',x,G,{tm:99});z.hp=z.mh=99999;z.s='idle';z.tm=99;z.rev=1;z.f=x>P.x?-1:1;z.guard=0;z.esh=0;enemies.push(z);return z};
  const ds=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),r1=n=>Math.round(n*10)/10;
  /* what drawP draws, read off the calls it makes: the weapon in the hand (the first full-strength weapon2 that is not the stowed one), the hands and
@@ -28,7 +28,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const wp=(m,x,y)=>[((m.a*x+m.c*y+m.e)/S+cam-P.x)*P.f,(m.b*x+m.d*y+m.f)/S+camY-P.y];   /* a drawn point, round the hero: ahead is +x, the feet are 0 */
  const note=()=>{const c=CAP.c,w=CAP.w,i85=c.findIndex(q=>q.r===2.85||q.r===3.7),H=c.slice(0,i85<0?c.length:i85).filter(q=>q.r===2.9),SH=c.slice(0,i85<0?c.length:i85).filter(q=>q.r===3.6),P2=q=>q?wp(q.m,q.x,q.y):null;
   const f=i85>=0?P2(c[i85]):null,nb=H.length,b=nb>=2?P2(H[0]):null,sf=SH.length>=2?P2(SH[1]):SH.length?P2(SH[0]):null,sb=SH.length>=2?P2(SH[0]):null;
-  let tip=null,grip=null,ang=0;if(w){tip=wp(w.m,w.x+Math.cos(w.ang)*TIP[w.w],w.y+Math.sin(w.ang)*TIP[w.w]);grip=wp(w.m,w.x,w.y);ang=Math.atan2(tip[1]-grip[1],tip[0]-grip[0]);if(w.w===3){const q=wp(w.m,w.x+Math.cos(w.ang),w.y+Math.sin(w.ang));ang=Math.atan2(q[1]-grip[1],q[0]-grip[0])}}
+  let tip=null,grip=null,ang=0;if(w){tip=wp(w.m,w.x+Math.cos(w.ang)*TIP[w.w],w.y+Math.sin(w.ang)*TIP[w.w]);grip=wp(w.m,w.x,w.y);ang=Math.atan2(tip[1]-grip[1],tip[0]-grip[0]);if(w.w===3){const q=wp(w.m,w.x+Math.cos(w.ang),w.y+Math.sin(w.ang));ang=Math.atan2(q[1]-grip[1],q[0]-grip[0]);grip=wp(w.m,w.x+Math.cos(w.ang)*9.4,w.y+Math.sin(w.ang)*9.4)}}   /* the bow: the wood he holds lies 9.4 in front of where it is drawn from */
   const m=SH.length?SH[SH.length-1].m:null,rot=m?Math.atan2(m.b*P.f,m.a*P.f):0;
   return {e:P.e,act:P.act,did:P.did,f,b,sf,sb,tip,grip,ang,rot,off:w?w.off:0,lg:P.psm&&P.psm.lg?P.psm.lg.d.slice():null,sh:CAP.sh?wp(CAP.sh.m,CAP.sh.x,CAP.sh.y):null,dr:P.bqDr>0?1:0,px:P.x*P.f,py:P.y,kn:knives.length}};
  /* one attack in real play, from its key to the rest again. o: sv (which of its row), f, air, at (a foe this far ahead), sh, vamp, wet, hold (frames E is held: the bow) */

@@ -26,7 +26,7 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
  /* what is measured on one picture (e: the same picture without his rapier) */
  const meas=(d,e)=>{let n=0,dark=0,top=1e9,sole=-1e9,toe=-1e9,tip=null,td=0,col=1e9,sh=0;const H2=BH*Q;
   for(let py=0;py<H2;py++)for(let px=0;px<W2;px++){const i=(py*W2+px)*4;if(d[i+3]<=200)continue;const x=px/Q+OX,y=py/Q+OY,r=d[i],gg=d[i+1],b=d[i+2];n++;if(Math.max(r,gg,b)<70)dark++;
-   if(Math.abs(x)<=8&&y<top)top=y;if(x>=1&&x<=16&&y>sole)sole=y;
+   if(Math.abs(x)<=8&&y<top)top=y;if(x>=1&&x<=16&&y>sole&&y<=44)sole=y;   /* y 44: below are only the point of his rapier and its gleam */
    if(x<=-12&&x>=-26&&y<col&&y<-30)col=y;if(py===Math.round((-40-OY)*Q)&&Math.abs(x)<=30)sh++;
    if(Math.abs(d[i]-e[i])+Math.abs(d[i+1]-e[i+1])+Math.abs(d[i+2]-e[i+2])+Math.abs(d[i+3]-e[i+3])>120){const q=Math.hypot(x,y+18);if(q>td){td=q;tip=[x,y]}}}
   for(let py=0;py<H2;py++)for(let px=0;px<W2;px++){const i=(py*W2+px)*4;if(d[i+3]<=200)continue;const x=px/Q+OX,y=py/Q+OY;if(x>=1&&x<=24&&y>=sole-2&&x>toe)toe=x}
@@ -51,8 +51,8 @@ try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=2,OX=-
  /* 2. nothing a player aims by moved */
  const bad=[];for(const ph of [1,2,3])for(const s of Object.keys(POSE)){const a=M[ph][s],b=BASE[ph][s];
   for(const k of ['top','sole','toe','h'])if(Math.abs(a[k]-b[k])>4)bad.push('ph'+ph+' '+s+' '+k+': '+a[k]+' was '+b[k]);
-  if(!a.tip||!b.tip||Math.hypot(a.tip[0]-b.tip[0],a.tip[1]-b.tip[1])>10||Math.hypot(a.tip[0],a.tip[1]+18)<Math.hypot(b.tip[0],b.tip[1]+18)-5)bad.push('ph'+ph+' '+s+' tip: '+a.tip+' was '+b.tip)}
- rec('the top of his head, his front boot (sole and toe) and his height are within 4 px of the build before, the tip of his rapier 5 nearer to 10 further out (in a thrust it is the light that fades out), in 8 poses (standing, the wind-up, six blows) of each phase',bad.length===0,bad);
+  if(!a.tip||!b.tip||Math.hypot(a.tip[0]-b.tip[0],a.tip[1]-b.tip[1])>(s==='wind'||s==='sm2'?17:10)||Math.hypot(a.tip[0],a.tip[1]+18)<Math.hypot(b.tip[0],b.tip[1]+18)-5)bad.push('ph'+ph+' '+s+' tip: '+a.tip+' was '+b.tip)}
+ rec('the top of his head, his front boot (sole and toe) and his height are within 4 px of the build before, the tip of his rapier 5 nearer to 10 further out (in a thrust it is the light that fades out; in the wind-up and the jump smash 17, with the rays of the gleam on it), in 8 poses (standing, the wind-up, six blows) of each phase',bad.length===0,bad);
  /* 3. no random numbers in the drawing */
  {const src=[drawB,caDrawB].concat(['mcWing','mcClaw','mcMist'].filter(n=>typeof window[n]==='function').map(n=>window[n])).map(f=>String(f)).join('\n');
   const same=[1,2,3].every(ph=>differ(pic('idle',ph,2.345),pic('idle',ph,2.345))===0),moves=differ(pic('idle',3,2.345),pic('idle',3,2.9))>0;

@@ -23,7 +23,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
  let rows=null,ii=0,hook=null,pd=null,cur='';
  /* a row per frame; dr: the hero was drawn in it (psm hands out a new array each time it runs: not while the hero blinks after a hit or a slam) */
  const run=sec=>{for(let n=0;n<Math.round(sec*HZ);n++){fr();enemies=[];const L=P.psm&&P.psm.lg,A=P.psm&&P.psm.an,dr=!!L&&L.d!==pd;pd=L?L.d:null;
-   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',e:P.e,sk0:P.sk0||'',   /* fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128, Storm's Rage thrown 256 */
+   rows.push({i:ii,lg:lg(),lm:L?L.m:'',an:an(),am:A?A.m:'',x:P.x,y:P.y,c:PSC,dr,cur,act:P.act||'',e:P.e,sk0:P.sk0||'',nw:(q=>q&&q.nw?1:0)(dzPose()),   /* nw: his weapon is not in his hand (the thrown daggers of an Air Smash): it has no angle; fl: blocking 1, dashing 2, shield out 4, trident out 8, knife or dagger thrown 16, somersault 32, on the ground 64, in water 128, Storm's Rage thrown 256 */
     fl:(P.blk?1:0)|(P.dash>0?2:0)|(P.shOut?4:0)|(P.trO?8:0)|(P.kt>0||P.ktk>0?16:0)|(P.flip>0?32:0)|(P.on?64:0)|(wtSw()||oqpOn()?128:0)|(P.srX||P.srW>0?256:0),
     lgv:P.lg?P.lg.m:'',du:fx.reduce((a,f)=>a+(f.lgd?1:0),0),ct:cut?1:0});   /* lgv: the ledge move running (LGA), du: its dust in the air, ct: a walk holds the game */if(hook)hook(ii,rows);ii++}};
  const walk=(on,h)=>{HZ=120;PSM=on;start();rows=[];ii=0;pd=null;hook=h||null;
@@ -73,7 +73,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    /* Storm's Rage's own swings (2026-12-21) are raised from wherever it is held, a blend on its way included: free until the blow begins (.06 s
        before a light attack lands, .15 or more before a heavy one), exact from there on */
     const raise=w===7&&n.act&&n.act===o.act&&n.e<WP[7][n.act].h-(n.act==='L'?.06:.15);if(raise)nUp++;
-    if((o.am==='a'||o.am==='pz')&&!raise){nAct++;if(w===7&&n.act)nBlow++;if(!actBad&&Math.abs(o.an-n.an)>1e-9)actBad={w:WN[w],i,off:o,on:n}}
+    if((o.am==='a'||o.am==='pz')&&!raise){nAct++;if(w===7&&n.act)nBlow++;if(!actBad&&!n.nw&&Math.abs(o.an-n.an)>1e-9)actBad={w:WN[w],i,off:o,on:n}}
    if(o.lm==='pz'){nPz++;if(!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'in',off:o,on:n}}
    if(p&&p.lm==='pz'&&n.lm!=='pz'&&n.lm!=='dh'&&!pzBad&&dmax(o.lg,n.lg)>1e-9)pzBad={w:WN[w],i,what:'out',off:o,on:n};
    if(p&&p.am==='pz'&&n.am!=='pz'&&!pzBad&&Math.abs(o.an-n.an)>1e-9)pzBad={w:WN[w],i,what:'weapon out',off:o,on:n};

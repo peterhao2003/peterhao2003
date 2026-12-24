@@ -23,7 +23,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const hero=(wn,f,air,dg)=>{keys();enemies=[];far=null;bolts=[];blasts=[];zones=[];eshots=[];PL=[];knives=[];drops=[];HW=P.w=WI[wn];stats();P.dg=2;
   if(wn==='fists'||dg===1){far=mk('zombie',40,G,{tm:99});far.hp=far.mh=99999;far.s='idle';far.tm=99;far.stuck=dg===1?1:2;enemies.push(far);P.dg=dg===1?1:0}
   P.hp=P.mh=5000;P.st=P.ms;P.x=400;P.y=G;P.on=true;P.vy=0;P.vx=0;P.f=f;P.act='';P.sk0='';P.blk=0;P.dash=0;P.hurt=0;P.e=0;P.cds=P.cds.map(()=>0);P.acd=0;P.kt=0;P.ktk=0;fr(24);P.jt=1;P.lt=0;P.flip=0;
-  T=0;if(air){P.y=G-air;P.on=false;P.vy=-60;P.acd=9}delete P.psm;CAP=null;fr(1);if(air){P.vy=-60;P.acd=9}P.lat=0;P.aid=40};   /* the last frame before the key: the same clock every time (the weapon at rest sways with T), and no blend left over from the play before */
+  T=0;if(air){P.y=G-air;P.on=false;P.vy=-60;P.acd=9}delete P.psm;delete P.psj;CAP=null;fr(1);if(air){P.vy=-60;P.acd=9}P.lat=0;P.aid=40};   /* the last frame before the key: the same clock every time (the weapon at rest sways with T), and no blend left over from the play before */
  const dummy=x=>{const z=mk('zombie',x,G,{tm:99});z.hp=z.mh=99999;z.s='idle';z.tm=99;z.rev=1;z.f=x>P.x?-1:1;z.guard=0;z.esh=0;enemies.push(z);return z};
  /* one frame's record. g, a: the weapon's grip and angle in the hero's own space; t1: the end of the weapon in the front hand, t2: the end that is furthest
     ahead (blades and fists), both round the hero (ahead is +x, the feet are 0); b: the back hand, d: the second dagger's grip and angle (own space);

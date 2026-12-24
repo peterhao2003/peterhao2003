@@ -11,7 +11,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'T',haz:'',chest:false,forge:false});cut=null;enemies=[];gs.ev=null;eshots=[];zones=[];PL=[];fade=0;flash=0;shake=0;
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};let ts=performance.now();last=ts;const fr=n=>{for(let i=0;i<n;i++){ts+=1000/60;hst=0;frame(ts)}};
  const hero=(f,air)=>{keys();enemies=[];bolts=[];blasts=[];zones=[];eshots=[];PL=[];P.w=7;stats();P.hp=P.mh=5000;P.st=P.ms;P.x=400;P.y=G;P.on=true;P.vy=0;P.vx=0;P.f=f;P.act='';P.sk0='';P.blk=0;P.dash=0;P.hurt=0;P.e=0;P.cds=P.cds.map(()=>0);P.srX=null;P.srBk=0;P.srChg=0;P.acd=0;fr(24);
-  T=0;if(air){P.y=G-60;P.on=false;P.vy=-60;P.acd=9}P.lat=0;P.aid=40};
+  T=0;if(air){P.y=G-60;P.on=false;P.vy=-60;P.acd=9}P.lat=0;P.aid=40;delete P.psj};   /* psj: no jump left over from the play before is still melting */
  const dummy=x=>{const z=mk('zombie',x,G,{tm:99});z.hp=z.mh=99999;z.s='idle';z.tm=99;z.rev=1;z.f=x>P.x?-1:1;z.guard=0;z.esh=0;enemies.push(z);return z};
  const ds=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]),r1=n=>Math.round(n*10)/10;
  /* one frame's record: the hands (the hero's own space), the axe's angle, the spike round the hero (ahead is +x, the feet are 0) */
