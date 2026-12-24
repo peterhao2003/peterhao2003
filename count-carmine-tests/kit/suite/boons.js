@@ -68,8 +68,8 @@ try{
 
  /* every boon is in this test, and every boon stacks to exactly 3 */
  const covered=new Set(Object.keys(T).map(id=>T[id].k||id));
- rec('every boon is measured',Object.keys(BOONS).every(k=>covered.has(k)),Object.keys(BOONS).filter(k=>!covered.has(k)));
- rec('every boon stacks to 3 and says what copies 2 and 3 add',Object.values(BOONS).every(b=>b.max===3&&b.x&&b.x.length===2),0);
+ rec('every boon is measured (the cursed ones: cursed-boons.js)',Object.keys(BOONS).every(k=>BOONS[k].cu||covered.has(k)),Object.keys(BOONS).filter(k=>!BOONS[k].cu&&!covered.has(k)));
+ rec('every boon stacks to 3 (a cursed one is taken once) and says what copies 2 and 3 add',Object.values(BOONS).every(b=>b.cu?b.max===1&&b.x.length===0:b.max===3&&b.x&&b.x.length===2),0);
 
  /* Hearty Meal's pickup heal: 25, then 12.5, then 12.5 (what each copy adds to max health) */
  stage(7);P.bo={};stats();const heals=[];for(let i=0;i<3;i++){P.hp=10;takeBoon('vigor');heals.push(P.hp-10)}

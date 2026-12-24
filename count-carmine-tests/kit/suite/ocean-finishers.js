@@ -34,9 +34,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
     if(q.skip&&s.t>=q.skip)D.enter=.15}}
   r.wall=r2(r.wall);r.dark=r2(r.dark);r.seen=r2(nd/Math.max(1,n));if(E)r.flash=E.worst();r.wind=P.gxWd||0;r.w=P.w===w0;r.after=!!(SCN&&SCN.k==='oq'&&!SCN.sea);r.offNow=b.oqfOn||0;if(L===3){const h=b.st.hd[2];r.head=[h.m,h.att,h.gone||0].join()}r.wave=OQKV.t>=0;r.x=r2(P.x);r.y=r2(G-P.y);r.ww=WW;r.hp=P.hp>=h0;r.err=scErr+oqErr;
   const on=()=>cleared||gs.oqB!==b||!!cut;let t=0;while((SCN||!on())&&t<14&&mode==='play'){P.hp=P.mh;tick();t+=1/60}for(let i=0;i<30;i++)tick();r.won=on();r.err2=scErr+oqErr;r.mode=mode;r.wave2=OQKV.t>=0;OQF_ON=1;window.__noCamp=1;return r};
- const well=(r,L)=>r.sea&&r.err===''&&r.err2===''&&r.wall>=3.4&&r.wall<=6.4&&r.after&&r.wave&&!r.wave2&&!r.offNow&&(L<3||r.head==='2,1,0')&&r.x>=20&&r.x<=r.ww-20&&r.y>=-1&&r.y<=G&&r.hp&&r.w&&r.won&&r.mode==='play',names={};
+ const well=(r,L)=>r.sea&&r.err===''&&r.err2===''&&r.wall>=3.4&&r.wall<=6.4&&!r.after&&r.wave&&!r.wave2&&!r.offNow&&(L<3||r.head==='2,0,0')&&r.x>=20&&r.x<=r.ww-20&&r.y>=-1&&r.y<=G&&r.hp&&r.w&&r.won&&r.mode==='play',names={};
  for(let L=1;L<=3;L++)for(const w of WL){const r=D1[L+' '+WN[w]]=play(L,w,{look:1,eye:1});(names[w]=names[w]||new Set).add(r.name);
-  rec(NM[L-1]+' finished with the '+WN[w]+': a scene of its own, then the beast\'s own death, and the way goes on',well(r,L)&&r.name.length>5&&r.dark>=.7,r);
+  rec(NM[L-1]+' finished with the '+WN[w]+': a scene of its own, no second death after it (the Hydra: the trident scene), and the way goes on',well(r,L)&&r.name.length>5&&r.dark>=.7,r);
   rec('... the beast itself plays in it, nothing else draws it, no bubbles, no wind left',r.seen>=.6&&!r.out&&!r.air&&!r.wind,{seen:r.seen,out:r.out,air:r.air,wind:r.wind});
   rec('... the wave covers the whole picture when the scene is over',r.free===0,{open:r.free});
   rec('... painting it changes nothing of the beast and throws no dice',r.same===1,r.same);
@@ -49,8 +49,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  [[1,{x:60},'beside the left wall',[2,5]],[2,{x:940},'beside the right wall',[0,3]],[1,{x:940},'beside the right wall',['fists',7]],[1,{up:150},'swimming high above it',[1,6]],[3,{up:120},'swimming beside its heads',[4]]].forEach(([L,q,n,ws])=>{for(const w of ws){const r=D1[L+' '+WN[w]+' '+n]=play(L,w,q);rec(NM[L-1]+', '+WN[w]+', the hero '+n+': no error, and the hero stays in the level',well(r,L)&&r.free===0,r)}});
  /* the beast dies of a burn while the hero hides behind a pillar: they step out of hiding for the finish */
  {const q=play(1,5,{hide:1});D1.hidden=q;rec('the hero hiding when the beast dies: they step out, finish it, and are not hiding afterwards',q.hid0===1&&q.sea&&q.hid1===0&&q.err===''&&q.won,q)}
- {const r=play(1,5,{skip:1});rec('Enter in the finishing move: it ends at once and the beast\'s own scene follows',r.sea&&r.wall<2.2&&r.after&&r.won&&r.err===''&&!r.offNow&&!r.wave&&!r.wind,r)}
- {const r=play(3,1,{skip:2});rec('Enter while the hero and the Hydra are high above the sea: both are back in their place',r.sea&&r.wall<4&&r.after&&r.won&&r.err===''&&!r.offNow&&r.head==='2,1,0'&&r.y>=-1&&r.y<=G,r)}
+ {const r=play(1,5,{skip:1});rec('Enter in the finishing move: it ends at once, no second death follows, the level is won',r.sea&&r.wall<2.2&&!r.after&&r.won&&r.err===''&&!r.offNow&&!r.wave&&!r.wind,r)}
+ {const r=play(3,1,{skip:2});rec('Enter while the hero and the Hydra are high above the sea: both are back in their place',r.sea&&r.wall<4&&!r.after&&r.won&&r.err===''&&!r.offNow&&r.head==='2,0,0'&&r.y>=-1&&r.y<=G,r)}
  {const r=play(1,5,{on:0});rec('OQF_ON 0: only the beast\'s own scene, as before',!r.sea&&r.after&&r.won,r)}
  {const {b}=go(2,5,{off:1});rec('scenes off: no scene, the beast beaten at once',!SCN&&!!b.dead,{s:!!SCN})}
  rec('no error',!(window.__errs&&window.__errs.length),window.__errs);

@@ -5,13 +5,38 @@
 
 A sword action game that runs in your browser. You cross twenty-two sky islands, then storm the castle to face Count Carmine, a vampire who fights back harder in every phase.
 
-**Version:** 1.9.1 (the play link below may be a version behind)
+![Version](docs/pictures/version.svg) (the play link below may be a version behind)
+
+![Count Carmine spreads his wings behind his castle, the knight waits on the broken bridge](docs/pictures/title.jpg)
 
 ## Play
 
 **In your browser:** <https://peterhao2003.github.io/count-carmine-game/> <- Click it to play (✿◠‿◠) 
 
 
+## New in the last updates
+
+- **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another.
+- **Every race wears armor of its own:** bat plates for the vampire, hide and bronze for the wolfkin, scrap for the goblin, leaves for the sylph, shells and coral for the fish.
+- **The sword's held skill** is a show now: ghosts of the knight dash through everybody in the mist, and it ends in one huge cross cut.
+
+  ![The great cross cut on an autumn island](docs/pictures/cut.jpg)
+
+- **Trophies:** beat Count Carmine and a trophy lands beside your throne, a different one for each difficulty. Click it to read your best time and damage.
+- **Cursed boons:** strong ones, but each has its price. And once on every island you may **roll again**.
+- **The bow** lets a real rain of arrows fall. Light shots fly green, heavy ones red.
+- **Every mini boss vanishes in a way of its own**, and a boss who was stunned strikes back at once. Be ready.
+- **Two chests on every mountain climb.**
+- **The Hydra walks**, and the beam of her second head follows you.
+- **Bare fists** are real fists now: small, wrapped in linen, and quick.
+
+## A look inside
+
+| | |
+| --- | --- |
+| ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
+| ![Count Carmine in his castle](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
+| ![On the back of a whale to the next island](docs/pictures/whale.jpg) | ![Down the mountain in a sled, the avalanche behind](docs/pictures/sled.jpg) |
 
 ## Controls (Can customise key binds in settings) 
 
@@ -28,6 +53,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | **X** | Throw the Throwing Shield |
 | **G** | Weapon skill. Hold it for a longer, stronger version |
 | **V** | Change the bow's lock-on |
+| **H** | Hide behind a pillar (in the ocean quest) |
 | **1** / **2** | Swap between the two weapons you carry |
 | **I** | Inventory |
 | **Tab** | Camp |
@@ -39,11 +65,14 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 ## How a run works
 
 - You start with the sword. Forges turn iron (dropped by knights) and wood (dropped by goblins) into the other weapons, and can enhance a weapon for the rest of the run.
-- After each island you pick one of three boons and choose where to go next.
+- After each island you pick one of three boons and choose where to go next. Once per island you may roll for three others. A blood-red card is a **cursed boon**: strong, but it takes something from you.
+- Merchants sell blueprints. With a blueprint and iron any forge makes a piece of armor, and skill points make it stronger.
 - While foes remain on an island, the camp only lets you spend skill points. Clear the island to change weapons, armor, perks, relics or race.
 - Mini bosses and Count Carmine read how you fight. Stay in the air too long and they answer with a move that reaches you there, so fight them from the floor.
 - From island 4 on, an island may be flooded: you swim, and your air runs out.
-- Every weapon has its own finishing move for a beaten boss.
+- After island 16 on Hard and God a door into the deep sea opens: three sea bosses, and the Trident for whoever beats them all.
+- Every weapon has its own finishing move for a beaten boss, on land and under water.
+- Beating Count Carmine earns a trophy, one for each difficulty.
 
 ## Difficulty
 

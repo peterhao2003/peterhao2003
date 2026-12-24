@@ -61,13 +61,13 @@ try{
  /* the summit */
  P.x=gs.top.x;const sp0=P.sp;run(30,()=>cleared);rel('w');
  rec('climbing to the summit ledge wins the island',cleared&&exit&&P.on&&near(P.y,gs.top.y,3),{cleared,y:P.y,top:gs.top.y});
- rec('the summit gives its skill points and the chest stands there',P.sp>sp0&&chests.length===1&&near(chests[0].y,gs.top.y,60),{sp0,sp:P.sp,ch:chests.length});
+ rec('the summit gives its skill points and the chest stands there (a second one waits on a ledge halfway up)',P.sp>sp0&&chests.length===2&&near(chests[0].y,gs.top.y,60)&&chests[1].y>gs.top.y+150&&chests[1].y<G-150,{sp0,sp:P.sp,ch:chests.length});
  rec('the Sylph race is unlocked by the summit',SAVE.races.includes('sylph'),SAVE.races);
  P.x=gs.top.x1-20;run(.3);rec('the exit at the right end of the summit ledge opens the next-island menu',pending===true,{pending});
  /* death by a foe: the climb starts again, the run and its checkpoint stay */
  stage(8,1);arrived();const run0=JSON.stringify(RUN),sp1=P.sp,nf=gs.ck.foes.length;P.x=400;press('w');run(3);rel('w');P.hurt=0;P.hp=1;hurtP(50);run(3*DT);
  rec('a killing blow on the climb does not end the run',mode==='play'&&gs.ck.tries===1&&P.hp===P.mh&&P.st===P.ms&&P.y===G,{mode,tries:gs.ck.tries,hp:P.hp,y:P.y});
- rec('the checkpoint of the run is untouched, no skill point and no second chest came of it',JSON.stringify(RUN)===run0&&!!RUN&&P.sp===sp1&&chests.length===1,{sp1,sp:P.sp,ch:chests.length,run:!!RUN});
+ rec('the checkpoint of the run is untouched, no skill point and no further chest came of it',JSON.stringify(RUN)===run0&&!!RUN&&P.sp===sp1&&chests.length===2,{sp1,sp:P.sp,ch:chests.length,run:!!RUN});
  rec('foes and loose rocks are set up again',enemies.length===nf&&gs.ck.rk.length>=2&&gs.ck.rk.every(r=>r.s==='perch'),{n:enemies.length,nf,rk:gs.ck.rk.length});
  run(1);P.hurt=0;P.hp=1;hurtP(50);run(3*DT);rec('it can happen again and again',mode==='play'&&gs.ck.tries===2,{mode,tries:gs.ck.tries});
  /* other islands are untouched */

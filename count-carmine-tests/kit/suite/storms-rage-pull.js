@@ -67,13 +67,13 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
   B=null});
 
  /* 9: the move in hand is dropped: a wind-up fires nothing */
- own('9',()=>{const o=mini('archmage');q();run(.5);o.s='wind';o.mv=MV.bolts;o.tm=.3;o.tel='w';eshots=[];keys();q();tk(1);const z=o.s;let sh=0;run(1.2,()=>{sh=Math.max(sh,eshots.length)});
-  rec('9. yanked in a wind-up (the archmage\'s bolts): staggered, dragged, and the move never goes off',S()===null&&z==='stagger'&&sh===0&&Math.abs(Math.abs(o.x-P.x)-T4.pd)<40,{z,sh,gap:Math.abs(o.x-P.x),s:S()})});
+ own('9',()=>{const o=mini('archmage');q();run(.5);o.s='wind';o.mv=MV.bolts;o.tm=.3;o.tel='w';eshots=[];keys();q();tk(1);const z=o.s;let sh=0,gap=null,on=1;run(1.2,()=>{if(o.s!=='stagger')on=0;if(on){sh=Math.max(sh,eshots.length);gap=Math.abs(o.x-P.x)}});   /* as long as he is staggered: since 2026-12-25 he begins a new attack as soon as that is over */
+  rec('9. yanked in a wind-up (the archmage\'s bolts): staggered, dragged, and the move never goes off',S()===null&&z==='stagger'&&sh===0&&Math.abs(gap-T4.pd)<40,{z,sh,gap,s:S()})});
  /* 10: a rush under way ends */
  own('10',()=>{const o=mini('duelist',600);q();run(.4);const in1=!!(P.srX&&P.srX.o===o);o.f=-1;MV.dash.go(o);const z0=o.s,r0=!!o.run;const h0=P.hp;keys();q();tk(1);const z=o.s,r=!!o.run;let hit=false;run(.5,()=>{if(P.hp<h0)hit=true});
   rec('10. yanked in a rush (the duelist\'s dash): the rush ends, it is dragged staggered and its blow never lands',in1&&z0==='run'&&r0&&z==='stagger'&&!r&&!hit&&Math.abs(Math.abs(o.x-P.x)-T4.pd)<3,{in1,z0,r0,z,r,hit,gap:Math.abs(o.x-P.x)})});
  /* 11: the riposte stance gives no answer */
- own('11',()=>{const o=mini('duelist',560);q();run(.4);o.s='wind';o.mv=MV.riposte;o.tm=MV.riposte.wt;o.tel='s';MV.riposte.pre(o);const h0=P.hp;keys();q();tk(1);const z=o.s;let rip=false,hit=false;run(1,()=>{if(o.mv===MV.ripcut&&o.s!=='stagger')rip=true;if(P.hp<h0)hit=true});
+ own('11',()=>{const o=mini('duelist',560);q();run(.4);o.s='wind';o.mv=MV.riposte;o.tm=MV.riposte.wt;o.tel='s';MV.riposte.pre(o);const h0=P.hp;keys();q();tk(1);const z=o.s;let rip=false,hit=false,on=1;run(1,()=>{if(o.mv===MV.ripcut&&o.s!=='stagger')rip=true;if(o.s!=='stagger')on=0;if(on&&P.hp<h0)hit=true});
   rec('11. yanked in the riposte stance (the duelist): dragged staggered, no answering lunge',z==='stagger'&&!rip&&!hit,{z,rip,hit})});
  /* 12: a vanished duelist lets the axe drop (as before); called back from the floor it drags nobody */
  own('12',()=>{const o=mini('duelist',560);q();run(.4);const s1=S();MV.vanish.go(o);tk(1);const s2=S(),x0=o.x;keys();q();tk(1);const s3=S();let c=-1;run(1.6,i=>{if(c<0&&!P.srX)c=i});
