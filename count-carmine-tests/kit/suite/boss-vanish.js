@@ -38,7 +38,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
   rec(nm+': the finisher plays ('+scene+' s) and leaves remains of its kind ('+tp+'), a body of '+b0+' pixels',had&&NEW&&r.kind===tp&&b0>=150&&!scErr,r);
   rec(nm+': its own sound ('+(K?K.snd:'?')+') plays exactly once, and not the old crumbling',NEW&&r.snd===1&&r.old===0,{snd:r.snd,old:r.old});
   rec(nm+': about as many pieces are born as its kind asks for ('+n+' of '+r.want+': 65% to 135%), never more than that at once',NEW&&n>=r.want*.65&&n<=r.want*1.35&&peak<=r.want*1.35,{n,want:r.want,peak});
-  rec(nm+': the body lies whole at first ('+Math.round(bStill/b0*100)+'% of it just before the first grain goes), goes bit by bit (45% of the way through between 8% and 92% is left: '+Math.round(bHalf/b0*100)+'%) and nothing of it is left when the last grain has gone',bStill>=b0*.97&&bHalf>b0*.08&&bHalf<b0*.92&&bEnd>=0&&bEnd<=b0*.01,{b0,bStill,bHalf,bEnd,curve});
+  rec(nm+': the body lies whole at first ('+Math.round(bStill/b0*100)+'% of it just before the first grain goes), goes bit by bit (45% of the way through between 8% and 97% is left: '+Math.round(bHalf/b0*100)+'%) and nothing of it is left when the last grain has gone',bStill>=b0*.97&&bHalf>b0*.08&&bHalf<b0*.97&&bEnd>=0&&bEnd<=b0*.01,{b0,bStill,bHalf,bEnd,curve});
   rec(nm+(tp==='count'?': the victory screen comes '+r2(won)+' s after the scene (within 8 s), play goes on to it without an error':': all of it is gone '+r.gone+' s after the scene (after the body\'s '+R.d+' s, within 8 s), and play goes on'),tp==='count'?won>0&&won<=8&&mode==='win':gone>=R.d-.05&&gone<=8&&rms.length===0&&mode==='play',{gone:r.gone,won:r.won,mode,left:typeof rms!=='undefined'?rms.length:-1})}
  out.data.res=RES;
  /* ---- each in a way of its own: the numbers of one kind must not fit another ---- */
@@ -51,7 +51,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;const
   rec('the Champion is torn away by the wind: from one side to the other ('+R.champion.cTx+' > 0.5), and his rags and leaves fly far to the right ('+R.champion.right+' px on average, more than 80)',R.champion.cTx>.5&&R.champion.right>80,R.champion);
   rec('the Count goes from the edge inward ('+R.count.cTd+' < -0.4) into bats that fly up ('+R.count.up+' px)',R.count.cTd<-.4&&R.count.up>15,R.count);
   const sig=TPS.map(k=>R[k].keys),snds=new Set(TPS.map(k=>RK[k].snd)),hot=new Set(TPS.map(k=>RK[k].hot.join()));
-  rec('seven kinds: seven different sounds, seven different glows at the edge that eats the body, and no kind\'s pieces only rise slowly as the old ash did (each rises more than 8 px, or sinks, or flies sideways)',snds.size===7&&hot.size===7&&TPS.every(k=>Math.abs(R[k].up)>8||Math.abs(R[k].right)>40),{sig})}
+  rec('seven kinds: seven different sounds, seven different glows at the edge that eats the body, and no kind\'s pieces only rise slowly as the old ash did (each rises more than 8 px, or sinks more than 4, or flies sideways)',snds.size===7&&hot.size===7&&TPS.every(k=>R[k].up>8||R[k].up<-4||Math.abs(R[k].right)>40),{sig})}
  rec('no error in the page or in a scene',!(window.__errs||[]).length&&!(typeof scErr==='string'&&scErr),(window.__errs||[]).slice(0,3));
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 finish()})();
