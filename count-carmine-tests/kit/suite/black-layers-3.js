@@ -3,7 +3,8 @@
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;localStorage.clear();readSave(1);cleanSave();readRun(1);save();startPlay();cut=null;
  let ts=1e6;const play=(sec,stop)=>{for(let t=0;t<sec;t+=1/60){ts+=1000/60;frame(ts);if(stop&&stop())break}};
- const all=[],ce=document.createElement.bind(document);document.createElement=function(t){const c=ce(t);if(String(t).toLowerCase()==='canvas')all.push(c);return c};
+ const all=[],ce=document.createElement.bind(document);document.createElement=function(t){const c=ce(t);/* an enemy's own picture (o.sv) goes when the enemy goes; only this list would still hold it, so it is left out */
+  if(String(t).toLowerCase()==='canvas'&&!/eSprite/.test(new Error().stack||''))all.push(c);return c};
  const live=()=>Math.round(all.reduce((m,c)=>m+c.width*c.height*4,0)/1048576);
  Object.defineProperty(window,'devicePixelRatio',{value:2.5,configurable:true});fit();
  const def=(s,t,goal)=>({s,kind:'normal',goal:goal||'clear',th:t,name:'T',haz:'',chest:false,forge:false});
@@ -17,6 +18,6 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
   cut=null;play(.5);res[k]={on,left:live()-l0};if(scErr&&k!=='jcGate')errs.push([k,scErr.slice(0,200)])}
  out.data.jn=res;out.data.maxArea=maxA;out.data.live=live();
  rec('every journey runs without an error',!errs.length,errs);
- rec('after all '+JNL.length+' journeys less than 200 MB of pictures are still alive (base: 1205)',live()<200,{live:live(),res});
+ rec('after all '+JNL.length+' journeys less than 120 MB of pictures are still alive (once: 1205)',live()<120,{live:live(),res});
  rec('no picture of the game is near the safe size (16.7 million pixels)',maxA<12e6,{maxA});
 }catch(e){rec('threw',false,String(e&&e.stack||e))}finish()})();

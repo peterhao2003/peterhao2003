@@ -72,14 +72,14 @@ try{
  if(HAS){
  {stage();P.bqN=0;P.bqRt=0;const z=dummy('zombie',P.x+60);press('w');run(.25,holdAll);rel('w');press('r');rel('r');run(1.2,holdAll);rec('Sky Shot works with an empty quiver',z.hp<1e6,{hp:z.hp})}
  /* ---- arrow defence ---- */
- const loss=(t,f,sec,dx)=>{stage();hint={};const z=dummy(t,P.x+(dx||170));holdAll();f();run(sec,holdAll);keys();return {d:1e6-z.hp,z}};
+ const loss=(t,f,sec,dx)=>{stage();hint={};TIPS={};const z=dummy(t,P.x+(dx||170));holdAll();f();run(sec,holdAll);keys();return {d:1e6-z.hp,z}};
  const acts={E:[()=>tapE(),.8],Efull:[()=>{press('e');run(.85,holdAll);rel('e')},.8],R:[()=>{press('r');rel('r')},1.5],rain:[()=>{press('g');rel('g')},1.5],storm:[()=>press('g'),6],
   sky:[()=>{press('w');run(.25,holdAll);rel('w');press('r');rel('r')},1.5,60]};
  const tb={};for(const a in acts){const b=loss('zombie',...acts[a]).d;tb[a]={zombie:b};for(const f of ['golem','warlord','champion','knight']){tb[a][f]=Math.round(loss(f,...acts[a]).d/b*1000)/1000}}
  out.data.armour=tb;let okA=true;for(const a in tb){if(!(tb[a].zombie>0))okA=false;for(const f of ['golem','warlord','champion'])if(!near(tb[a][f],.7,.005))okA=false;if(!near(tb[a].knight,1,.005))okA=false}
  rec('arrow defence: Golem, Warlord, Champion take 0.7 of E, full-draw E, R, Sky Shot, Arrow Rain and Arrow Storm; a knight takes all of it',okA,tb);
  {const a=loss('zombie',()=>tapE(),.6,50);stage([0]);const z0=dummy('zombie',P.x+50);holdAll();tapE();run(.6,holdAll);const b0=1e6-z0.hp;stage([0]);const g1=dummy('golem',P.x+70);holdAll();tapE();run(.6,holdAll);const b1=1e6-g1.hp;rec('a sword hit is not reduced on the Golem',b0>0&&near(b1/b0,1,.001),{b0,b1})}
- {stage();hint={};msg=null;const z=dummy('golem',P.x+170);holdAll();tapE();run(.6,holdAll);const m1=msg&&msg.t,np=pops.filter(p=>p.t==='Stone').length;rec('first arrow on the Golem: the player is told (30% less), a "Stone" pop',/arrows deal 30% less/.test(m1||'')&&np>=1&&hint.bqarm,{m1,np});
+ {stage();hint={};TIPS={};msg=null;const z=dummy('golem',P.x+170);holdAll();tapE();run(.6,holdAll);const m1=msg&&msg.t,np=pops.filter(p=>p.t==='Stone').length;rec('first arrow on the Golem: the player is told (30% less), a "Stone" pop',/arrows deal 30% less/.test(m1||'')&&np>=1&&hint.bqarm,{m1,np});
   msg=null;tapE();run(.6,holdAll);rec('told only once',!msg||!/arrows deal/.test(msg.t),{m:msg&&msg.t})}
  {stage();const z=mk('golem',P.x+150,G,{tm:1e9});enemies.push(z);z.s='idle';z.inv=0;const k={x:P.x+60,y:cy(z),vx:800,vy:0,a:0,d:5,ar:1,dfl:z,k:'K',hit:[],lk:null,c:'#fff',tr:0};knives.push(k);run(.3,()=>{z.s='idle';z.inv=0;P.hp=P.mh});rec('a parried sniper arrow is not the bow\'s: it still fells the Golem in one hit',z.dead||z.hp<=0||z.s==='down'||z.s==='dying',{hp:z.hp,s:z.s,mh:z.mh})}
  /* ---- mouse aim ---- */
