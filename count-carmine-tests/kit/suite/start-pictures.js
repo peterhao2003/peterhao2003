@@ -1,7 +1,8 @@
 /* spx (2026-12-25, the owner: "btw try to optimize the game without change anything"): a quicker start with the same pictures. Checked: at the first picture of
    the title the pictures of the camp's book are still waiting and nothing that is visible needs one of them; opening the camp, or a panel of the title, brings them at
    once; all 66 pictures of the page are then set and no two are alike; under the living title page no layer of an island is alive, and the island is painted as soon as
-   the game shows it; the caches of puffs and glows are let go at a journey's end when they have grown large, and the same colour then gives the same picture again */
+   the game shows it; the caches of puffs and glows are let go at a journey's end when they have grown large, and the same colour then gives the same picture again; the web fonts are asked for while
+   the title stands and the star of a stagger is drawn once ahead, on a canvas of one dot (seen on the real chip: t/m/heal6_*.json, pa_*_skill.json) */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){window.__noCamp=1;out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;let ts=1e6;const run=sec=>{for(let t=0;t<sec-1e-9;t+=1/60){ts+=1000/60;frame(ts)}};
@@ -30,5 +31,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;let t
  const nb=[Object.keys(JXPF).length,Object.keys(HALO).length];spxTrim();const na=[Object.keys(JXPF).length,Object.keys(HALO).length];
  rec('large caches of puffs and glows are let go',nb[0]>48&&nb[1]>96&&na[0]===0&&na[1]===0,{nb,na});rec('and the same colour paints the same picture again',one('#8090a0')===h0&&fnv(haloCv('#ff9a3a').toDataURL())===g0);
  jxPuff('#112233');spxTrim();rec('a small cache is kept',Object.keys(JXPF).length===2);
+ /* the letters: asked for ahead, on a canvas of their own; the game's canvas and its dice are not touched */
+ {const h0=fnv(cv.toDataURL()),r0=Math.random;let dice=0;Math.random=function(){dice++;return r0()};let thr='';try{spxFonts();spxGlyph()}catch(e){thr=String(e)}Math.random=r0;
+  rec('the letters are warmed on a canvas of one dot, with no dice and without touching the picture',!thr&&!!spxG&&spxG.width===1&&spxG.height===1&&dice===0&&fnv(cv.toDataURL())===h0,{thr,dice})}
  rec('nothing went wrong on the way',!tmErr&&!scErr,{tmErr,scErr});
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,600))}finish()})();

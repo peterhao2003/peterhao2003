@@ -15,7 +15,7 @@ try{
  window.__qfQ=1;
  /* tick = what frame() does while the game runs: step, then the banner clock */
  const tick=(s,each)=>{let t=0;while(t<s-1e-9){if(each)each(t);step(DT);qfBanT(DT);t+=DT}};
- const clr=()=>{qfBanClr();hint={}};
+ const clr=()=>{qfBanClr();hint={};TIPS={}};
  const A='The chest holds skill points',Bx='Tip: keep G held and the skill carries on, for a much longer recharge';
  clr();say(A,4);say(Bx,3.6);
  rec('a second ordinary banner waits while the first has not been up long enough',msg.t===A&&qfQ.length===1,{t:msg.t,n:qfQ.length});

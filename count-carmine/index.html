@@ -1821,7 +1821,7 @@ const qfBanOn=()=>!noScene()||!!window.__qfQ;
 function qfKind(t){if(QF4.test(t))return 4;if(FG||QF2.test(t))return 2;if(QF3.test(t))return 3;if(QF1.test(t))return 1;
  if(!qfPN){qfPN={};for(const k in MB)(MB[k].pn||[]).forEach(x=>{if(x)qfPN[x]=1})}return qfPN[t]?3:0}
 const qfNeed=m=>Math.min(m.m,QFRD0+QFRD1*m.t.length),qfRead=m=>!(m.l>0)||m.m-m.l>=(m.qfP===1?Math.min(QFURG,qfNeed(m)):qfNeed(m));
-function qfShow(o){msg={t:o.t,l:o.s,m:o.s,qfP:o.p,qfK:o.k}}
+function qfShow(o){if(o.k)tipSeen(o.k);msg={t:o.t,l:o.s,m:o.s,qfP:o.p,qfK:o.k}}
 function qfBanClr(){qfQ.length=0;msg={t:'',l:0,m:1}}
 function qfUnhint(o){if(o.k&&hint[o.k]===1)delete hint[o.k]}   /* a hint that was never shown may come again */
 /* t is the text as shown (keys already translated), s its seconds; u=1 a warning, k the hint it belongs to */
@@ -1850,10 +1850,10 @@ function qfBanLay(){const m=msg;if(m.qfL&&m.qfG===qfFG&&m.qfT===m.t)return m.qfL
   if(bi>0){a=[m.t.slice(0,bi),m.t.slice(bi+1)];w=Math.max(g.measureText(a[0]).width,g.measureText(a[1]).width)}
   if(w>664){fs=Math.max(14,Math.floor(22*664/w));g.font='700 '+fs+'px '+PNF;w=Math.min(664,Math.max(g.measureText(a[0]).width,a[1]?g.measureText(a[1]).width:0))}}
  m.qfG=qfFG;m.qfT=m.t;return m.qfL={a,w:w+36,fs}}
-function qfBanDraw(){const L=qfBanLay(),n=L.a.length,h=n>1?54:32;
+function qfBanDraw(){const L=qfBanLay(),n=L.a.length,h=n>1?54:32,Y=hdOn()?112:152;
  g.globalAlpha=clamp(msg.l/.4,0,1);g.textAlign='center';g.font='700 '+L.fs+'px '+PNF;
- {const q=Math.min(W/2,L.w/2+74);uiRib(W/2-q,W/2+q,152,h,'lr',.88,96);for(const s of [-1,1])uiDia(W/2+s*(L.w/2-4),152+h/2,3.6,5.8)}g.fillStyle='#ffffff';
- for(let i=0;i<n;i++)g.fillText(L.a[i],W/2,Math.round(168+L.fs*.29)+i*22,L.w-24);
+ {const q=Math.min(W/2,L.w/2+74);uiRib(W/2-q,W/2+q,Y,h,'lr',.88,96);for(const s of [-1,1])uiDia(W/2+s*(L.w/2-4),Y+h/2,3.6,5.8)}g.fillStyle='#ffffff';
+ for(let i=0;i<n;i++)g.fillText(L.a[i],W/2,Math.round(Y+16+L.fs*.29)+i*22,L.w-24);
  g.globalAlpha=1}
 /* floating texts: kept inside the screen, and two texts in the same place are set one above the other, the newer on top (numbers are left as they are).
    The width of a text is measured once and kept on it */
@@ -1888,11 +1888,23 @@ const qfWeb=()=>{const c=window.claude;return!(c&&typeof c.use==='function')&&!o
  QFSVTX='Your progress is kept only in this browser, on this device. If you clear the browser\'s data, your progress is gone too. To keep a copy, or to play on another device, use the save code below: make a code, keep it somewhere safe, and load it where you want to play.';
 function qfSvTx(){if(!qfWeb())return;$('sv-h').textContent=QFSVH;$('sv-cl').textContent=QFSVTX;$('sv-sync').hidden=true}   /* nothing to sync with here: the button (greyed out anyway) is put away, as it is when there is no save file */
 function say(t,s){qfSay(sgTx(t),s)}
+/* ---------- tips that step back (tip, 2026-12-25) ----------
+   Every tip came again on every island (hint is cleared by setupStage), for weeks: "It is blocking! Break its guard ..." in the middle of the fight. A tip is shown on TIPN islands now,
+   then the player knows it and it stays away. TIPS: how often each was read, on this device (cc_tips, {key: times}); the Settings tab can bring them back or switch them off
+   (sgGet('tips'): few, all, off). TIPALL: warnings of something that happens this very moment; they always come */
+const TIPN=3,TIPALL={wtair:1,cklow:1,thief:1};let TIPS={};
+try{const o=JSON.parse(localStorage.getItem('cc_tips')||'null');if(o&&typeof o==='object'&&!Array.isArray(o))for(const k of Object.keys(o).slice(0,120))if(Number.isInteger(o[k])&&o[k]>0&&k.length<24)TIPS[k]=Math.min(TIPN,o[k])}catch(e){}
+function tipStore(){try{localStorage.setItem('cc_tips',JSON.stringify(TIPS))}catch(e){}}
+function tipOK(k){if(TIPALL[k])return true;const m=sgGet('tips','few');return m==='all'||m!=='off'&&(TIPS[k]|0)<TIPN}
+function tipSeen(k){if(!k||TIPALL[k]||(TIPS[k]|0)>=TIPN)return;TIPS[k]=(TIPS[k]|0)+1;tipStore()}
+/* a tip of its own, not one of hintOnce's */
+function tipSay(k,t,s){if(!tipOK(k))return;tipSeen(k);say(t,s)}
+let jnTold=null;   /* the island whose name and goal were read on the way here (jnCard): its first banner would only say it again */
 let ptHM=null;   /* the banner of the last hint. In hint (cleared on every island, like SS.time): ptT when the last hint was (or will be) shown, 'pt '+k until when hint k waits its turn */
-function hintOnce(k,t){if(hint[k])return;if(qfBanOn()){hint[k]=1;qfSay(sgTx(t),2.6,1,k);return}const now=SS?SS.time:0,q='pt '+k;if(hint[q]>now)return;
+function hintOnce(k,t){if(hint[k]||!tipOK(k))return;if(qfBanOn()){hint[k]=1;qfSay(sgTx(t),2.6,1,k);return}const now=SS?SS.time:0,q='pt '+k;if(hint[q]>now)return;
  const d=ptHM===msg&&hint.ptT!==undefined?hint.ptT+1.4-now:0;
- if(d>0&&d<=4.2){hint.ptT+=1.4;hint[q]=now+d+.05;after(d,()=>{if(mode==='play'&&!hint[k]){hint[k]=1;say(t,2.6);ptHM=msg}});return}   /* seen only once shown: if the timers are wiped (a new phase, a boss down) a later call shows it */
- hint[k]=1;say(t,2.6);ptHM=msg;hint.ptT=now}
+ if(d>0&&d<=4.2){hint.ptT+=1.4;hint[q]=now+d+.05;after(d,()=>{if(mode==='play'&&!hint[k]){hint[k]=1;tipSeen(k);say(t,2.6);ptHM=msg}});return}   /* seen only once shown: if the timers are wiped (a new phase, a boss down) a later call shows it */
+ hint[k]=1;tipSeen(k);say(t,2.6);ptHM=msg;hint.ptT=now}
 function spark(x,y,c,n){if(fx.length>700)return;for(let i=0;i<n;i++)fx.push({x,y,vx:(rnd()-.5)*340,vy:-rnd()*280,l:.3+rnd()*.3,c,s:3+rnd()*3,rd:1,gl:1})}
 function debris(x,y,c,n){if(fx.length>700)return;for(let i=0;i<n;i++)fx.push({x:x+(rnd()-.5)*30,y,vx:(rnd()-.5)*260,vy:-80-rnd()*260,l:.5+rnd()*.5,c,s:(3+rnd()*5)*.55,rk:1,a:drR()*TAU,va:(drR()-.5)*17,k:(drR()*97)|0,fy:y})}
 function ring(x,y,R,c){rings.push({x,y,l:.4,m:.4,R,c})}
@@ -2015,7 +2027,8 @@ function kill(o){
  if(bo('leech'))P.hp=Math.min(P.mh,P.hp+3*bm('leech'));if(bo('cthirst')&&P.hp>0)P.hp=Math.min(P.mh,P.hp+P.mh*.08);if(bo('lust'))P.lust=4;
  if(o.mini)miniDown(o)}
 function miniDown(o){
- shake=20;flash=.45;hst=.15;ring(o.x,cy(o),160,'#ffd24a');ring(o.x,cy(o),90,'#ffffff');debris(o.x,cy(o),'#ffd24a',24);
+ if(o.afQ)shake=Math.max(shake,4);   /* afin: his finishing move was the blow; the chest's thud is all that is left */
+ else{shake=20;flash=.45;hst=.15;ring(o.x,cy(o),160,'#ffd24a');ring(o.x,cy(o),90,'#ffffff');debris(o.x,cy(o),'#ffd24a',24)}
  enemies.forEach(e=>{if(e!==o&&!e.dead){e.dead=1;spark(e.x,cy(e),'#ffffff',10);ghosts.push(Object.assign({},e,{dl:.45,stuck:0}))}});
  eshots=[];zones=[];timers=[];PL.forEach(p=>{p.warn=0});sw4S('mini_down',o);
  chests.push({x:clamp(o.x,80,WW-150),y:o.y-30,vy:-320,open:0,item:gs.nol?'':pickItem()});
@@ -2104,7 +2117,7 @@ function hurtFoe(o,a,k){if(o.oq&&o.oq.pz&&!OQHP){const w=a;a=oqhPay(o,a,k);if(w>
   if(o.esh>0){if(k!=='X')sw2One('hit_elite_shield',{x:o.x,v:k==='H'||k==='Q'?1:.7});o.esh-=a*P.mul*(k==='H'||k==='Q'?2:1);o.hf=.08;spark(o.x,cy(o),'#6fb8ff',6);if(o.esh<=0){o.esh=0;sw2One('guard_break',{x:o.x,p:1.2});ring(o.x,cy(o),50,'#6fb8ff');pops.push({x:o.x,y:cy(o)-30,t:'Shield broken',l:.8,c:'#6fb8ff'})}return false}}
  const col=k==='L'?WP[P.w].lc:k==='H'?WP[P.w].hc:k==='X'?SRQ===2?WP[7].hc:'#ffe14a':SRQ?WP[7].hc:'#ffd24a';
  if(o.guard>0){
-  if(k==='H'||k==='A'||k==='Q'){o.guard=0;shake=Math.max(shake,10);hst=Math.max(hst,.08);flash=Math.max(flash,.12);spark(o.x,cy(o),'#ff3b5c',24);ring(o.x,cy(o),60,'#ff3b5c');say('Guard broken! Strike now',1.2);
+  if(k==='H'||k==='A'||k==='Q'){o.guard=0;shake=Math.max(shake,10);hst=Math.max(hst,.08);flash=Math.max(flash,.12);spark(o.x,cy(o),'#ff3b5c',24);ring(o.x,cy(o),60,'#ff3b5c');pops.push({x:o.x,y:cy(o)-(o===B?56:44),t:'Guard broken!',l:1,c:'#ffd24a'});tipSay('broke','Guard broken! Strike now',1.2);
    if(o===B){B.s='stagger';B.t=2.4;B.sb=6;sfx('c_shield_break',{x:B.x});B.combo=0;B.base=G-34;dmg(B,12/P.mul,col)}
    else{sfx('guard_break',{x:o.x});o.gt=o.t==='champion'?5:7;o.s='stagger';o.tm=2;o.run=null;o.inv=0;dmg(o,a,col)}
    o.hf=.12;afterHit(o);return true}
@@ -2684,7 +2697,7 @@ function hurtP(d,pc,iv){
 /* a killing blow can be survived once per island by the Second Wind perk, and once more by the Warded Helm */
 function lastStand(){
  if(P.sw&&!P.swUsed){P.swUsed=1;P.hp=Math.max(1,P.mh*P.sw);P.hurt=2;flash=.4;ring(P.x,P.y-30,120,'#7dff9b');sfx('hero_second_wind');say('Second Wind!',1.8);return true}
- if(P.helm&&!P.hlUsed){P.hlUsed=1;P.hp=1;P.hurt=P.helm;sfx('hero_second_wind',{p:.85});flash=.4;ring(P.x,P.y-30,120,'#ffd24a');ring(P.x,P.y-30,70,'#ffffff');say('The Warded Helm saves you! Nothing can hurt you for a moment',2.2);return true}
+ if(P.helm&&!P.hlUsed){P.hlUsed=1;P.hp=1;P.hurt=P.helm;sfx('hero_second_wind',{p:.85});flash=.4;ring(P.x,P.y-30,120,'#ffd24a');ring(P.x,P.y-30,70,'#ffffff');say('The Warded Helm saves you!',1.8);return true}
  sfx('hero_death');return false}
 /* ---------- scripted scenes (SCN): the hero's finishing moves on bosses (FIN) and the bosses' executions of the hero (EXE) ----------
  While a scene runs, step() only advances it: no foe, shot, zone or timer moves and the hero cannot be hurt or open the camp. Sparks, rings, streaks and
@@ -2828,7 +2841,7 @@ function epFront(s){const e=s.ep;if(!e)return;const al=g.globalAlpha,op=g.global
   g.fillStyle=c.c;g.fillRect(0,0,W,H);
   for(const d of [1,-1]){g.save();{const n=o*.2*d,px=sx-dy*n,py=sy+dx*n;g.beginPath();g.moveTo(px-dx*F,py-dy*F);g.lineTo(px+dx*F,py+dy*F);g.lineTo(px+dx*F-dy*F*d,py+dy*F+dx*F*d);g.lineTo(px-dx*F-dy*F*d,py-dy*F+dx*F*d);g.closePath()}g.clip();g.translate(dx*o*d-dy*o*.2*d+W/2,dy*o*d+dx*o*.2*d+H/2);g.scale(zz,zz);g.drawImage(EPT,-W/2,-H/2,W,H);g.restore()}
   g.globalCompositeOperation='lighter';g.globalAlpha=al*(1-u);g.strokeStyle='#ffffff';g.lineWidth=lerp(7,1,u);g.beginPath();g.moveTo(sx-dx*F,sy-dy*F);g.lineTo(sx+dx*F,sy+dy*F);g.stroke();g.globalAlpha=al;g.globalCompositeOperation=op}
- if(e.im&&e.im.t<.075&&!e.calm){g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='difference';g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.globalCompositeOperation=op}
+ if(e.im&&e.im.t<.075&&!e.calm&&s.k!=='exe'){g.globalCompositeOperation='saturation';g.fillStyle='#808080';g.fillRect(0,0,W,H);g.globalCompositeOperation='difference';g.fillStyle='#ffffff';g.fillRect(0,0,W,H);g.globalCompositeOperation=op}
  const t=e.tt;if(t&&t.t>0&&t.t<1.75){const i=eOut(clamp(t.t/.22,0,1)),o=1-clamp((t.t-1.4)/.35,0,1),x=40+(1-i)*-30+(1-o)*40,y=H-68;g.textAlign='left';g.font='700 20px '+FD;if('letterSpacing' in g)g.letterSpacing='1.2px';/* 31 until the owner found it too big */const w=g.measureText(t.s).width;
   g.save();g.globalAlpha=al*o;g.beginPath();g.rect(0,H-130,x+w*i+(i<1?0:40),90);g.clip();g.fillStyle='rgba(6,2,10,.55)';g.fillText(t.s,x+2,y+2.5);g.fillStyle='#ffffff';g.fillText(t.s,x,y);g.restore();
   g.globalAlpha=al*o;g.globalCompositeOperation='lighter';g.fillStyle=lg(x-20,0,x+w*i+34,0,hexA(t.c,0),hexA(t.c,.95),'#ffffff',hexA(t.c,0));g.beginPath();g.moveTo(x-20,y+9);g.lineTo(x+w*i+34,y+7);g.lineTo(x-20,y+11);g.closePath();g.fill();if(i<1)halo(x+w*i+20,y+7,14,t.c,.9);if('letterSpacing' in g)g.letterSpacing='0px'}
@@ -2920,7 +2933,7 @@ function tbBurst(q,d){const u=clamp(q.t/q.m,0,1);if(u>=1)return;if(q.h>=1000){tb
  if(q.mt==='light'){if(d<=0){const n=Math.max(4,Math.round(L/(d?9:17)));for(let i=0;i<n;i++){const k=i+D[2];add(x0+(i+.5+(hsh(k,q.sd)-.5)*.7)*L/n,k,i%3?.5+.3*hsh(k,q.sd+1):.92+.12*hsh(k,q.sd+2),(d?15:20)*(.8+.5*hsh(k,q.sd+3)),(hsh(k,q.sd+4)-.5)*.2)}
    Z.sort((a,b)=>b[3]-a[3]);g.lineJoin='round';for(const [j,a,b] of d?[[0,1,1],[1,1,1],[2,.56,.8]]:[[0,1,1],[2,1,1],[3,.5,.72]]){g.beginPath();for(const z of Z)TBT.blood(z[0],z[1],z[2]*a,z[3]*b,z[4]*b*.6,z[5],0);if(!j){g.strokeStyle=q.C[0];g.lineWidth=2.6;g.stroke()}g.fillStyle=q.C[j];g.fill()}
    /* long thin rays race up through it */
-   g.fillStyle=q.C[4];g.beginPath();const m=Math.round(L/(d?11:16));for(let i=0;i<m;i++){const k=i+D[2]+40,h=hsh(k,q.sd),x=x0+4+(L-8)*(i+hsh(k,q.sd+1))/m,v=q.wd?0:(x-q.x)/q.r,H=top(x),p=clamp(q.t*3.4-.5*h+.25,0,1.4),y1=q.y-H*(.3+.72*p),l=H*(.5+.3*h)*dn;if(p<1.3)akLens(x-v*l*.16,Math.min(q.y,y1+l),x+v*l*.16,y1,1.1+.9*hsh(k,q.sd+2))}g.fill()}g.restore();return}
+   g.fillStyle=q.C[3];g.beginPath();const m=Math.round(L/(d?11:16));for(let i=0;i<m;i++){const k=i+D[2]+40,h=hsh(k,q.sd),x=x0+4+(L-8)*(i+hsh(k,q.sd+1))/m,v=q.wd?0:(x-q.x)/q.r,H=top(x),p=clamp(q.t*3.4-.5*h+.25,0,1.4),y1=q.y-H*(.3+.72*p),l=H*(.5+.3*h)*dn;if(p<1.3)akLens(x-v*l*.16,Math.min(q.y,y1+l),x+v*l*.16,y1,1.1+.9*hsh(k,q.sd+2))}g.fill()}g.restore();return}
  if(q.mt==='ghost'&&d>0){g.restore();return}   /* nothing before the hands */
  if(q.mt==='ghost'&&d===0){const n=Math.max(2,Math.round(L/27)),gr=clamp((q.t-.05)/.16,0,1);for(let i=0;i<n;i++){const k=i+D[2],x=x0+(i+.5+(hsh(k,q.sd)-.5)*.5)*L/n,s=(.8+.13*hsh(k,q.sd+1))*(tall?1.6:1),up=rise(k)*dn,a=(hsh(k,q.sd+2)-.5)*.7+(q.wd?0:(x-q.x)/q.r*.22),X=clamp(x,x0+18*s,Math.max(x0+18*s,x1-18*s));tbHand(X,q.y+(1-up)*44*s-4,q.wd?a:clamp(a,-Math.asin(clamp((X-x0-14*s)/(40*s),0,1)),Math.asin(clamp((x1-14*s-X)/(40*s),0,1))),s,q.C,.25+.75*ease(gr),(k*3+(q.sd|0))|0)}g.restore();return}
  if(q.mt==='crystal'){const cs=33*(tall?1.3:1)*(d>0?1.9:1),n=Math.max(tall?3:2,Math.round(L/cs)),m=tall?5:4;for(let i=0;i<n;i++){const c=x0+(i+.5+(hsh(i,q.sd+D[2])-.5)*.4)*L/n,big=.92+.16*hsh(i,q.sd+D[2]+1);for(let j=0;j<m;j++){const k=i*m+j+D[2],a=j/(m-1)*2-1,b=a+(hsh(k,q.sd)-.5)*.5;add(c+b*cs*.48,k,big*(1.06-.3*Math.abs(b))*(.86+.18*hsh(k,q.sd+2)),cs*.46*(.7+.6*hsh(k,q.sd+3)),b*.3)}}}
@@ -3060,8 +3073,20 @@ function tbClone(a){const d=sgn(a.vx)||1,C=TBM.count[1],Y=G-34,fig=()=>{const k=
   wfInk(C[3],1.6,'#3d0410',()=>{for(let i=0;i<6;i++){const p=(T*3.1+hsh(i,3))%1,x=a.x-d*(30+34*p),y=Y-40+i*13+6*Math.sin(T*9+i*2),l=(15-9*p)*(.7+.6*hsh(i,8));akLens(x-d*l,y+3,x+d*l*.6,y-1,2.6*(1-p)+.3)}});g.restore();
  g.fillStyle='#ffd0d0';g.beginPath();akLens(a.x+d*3,Y-31,a.x+d*9,Y-30,1.1);g.fill()}
 /* the mark of blood on the floor: it follows, its jaws close, and what it will be fills up from the floor */
+/* ================= ab: warnings that fill up (2026-12-25, the owner: "less sloppy") =================
+   The Count's warnings that fill while he gathers (Blood Brand, the column of Rising Crescent, the walls of the Circle of Blood) and the lane of
+   Mirror Duel were plain rectangles of light with a ruler-straight edge; the lane also flashed 3.5 times a second over the whole width of the hall.
+   abRise fills from yb up to yt with ONE flat shape whose upper edge is a row of pointed tongues, each of its own width and height (hsh: no dice of the
+   fight), swaying slowly; d = -1/1 lets them lean and run that way (the way the next phantom comes). It only draws. */
+function abRise(x0,x1,yt,yb,c,a,d,sd){const w=x1-x0;if(yb-yt<3||w<4||a<=0)return;d=d||0;sd=sd||0;
+ const cw=clamp(w/Math.max(3,Math.round(w/27)),9,30),h=Math.min(22,(yb-yt)*.6),o=d*T*70,k0=Math.floor((x0-o)/cw),k1=Math.ceil((x1-o)/cw),ph=T*(d?2.4:1.1);
+ g.beginPath();g.moveTo(x0,yb);g.lineTo(x0,yt+h);
+ for(let k=k0;k<k1;k++){const q=Math.abs(k)+sd,xa=clamp(k*cw+o,x0,x1),xb=clamp((k+1)*cw+o,x0,x1);if(xb-xa<1)continue;
+  const r=hsh(q,sd+3),tip=yt+h*(1-(.45+.55*r)*(.8+.2*Math.sin(ph+q*1.7+r*6))),tx=clamp(k*cw+o+cw*(.3+.4*hsh(q,sd+5))+d*h*.7,xa,xb);
+  g.quadraticCurveTo(lerp(xa,tx,.62),yt+h,tx,tip);g.quadraticCurveTo(lerp(tx,xb,.3),yt+h*.86,xb,yt+h)}
+ g.lineTo(x1,yb);g.closePath();g.fillStyle=hexA(c,a);g.fill()}
 function tbBrand(a){const st=a.fol<=0,p=st?1-Math.max(0,a.fix)/a.fm:0,pu=.5+.5*Math.sin(T*(st?30:14)),r=a.r,c=TELC.s,C=akPal(c),q=T*(st?1:2.2),al=g.globalAlpha;
- g.fillStyle=hexA(c,st?.13+.1*p:.05);g.fillRect(a.x-r,st?G*(1-p):0,r*2,st?G*p:G);g.strokeStyle=hexA(c,.35+.45*pu);g.lineWidth=st?3:1.6;g.setLineDash([9,8]);g.lineDashOffset=-T*40;g.beginPath();g.moveTo(a.x-r,G);g.lineTo(a.x-r,0);g.moveTo(a.x+r,G);g.lineTo(a.x+r,0);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
+ if(st)abRise(a.x-r,a.x+r,G*(1-p),G,c,.13+.1*p,0,5);else{g.fillStyle=hexA(c,.05);g.fillRect(a.x-r,0,r*2,G)}g.strokeStyle=hexA(c,.35+.45*pu);g.lineWidth=st?3:1.6;g.setLineDash([9,8]);g.lineDashOffset=-T*40;g.beginPath();g.moveTo(a.x-r,G);g.lineTo(a.x-r,0);g.moveTo(a.x+r,G);g.lineTo(a.x+r,0);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
  g.fillStyle=hexA(C[1],.55);g.beginPath();g.ellipse(a.x,G+1,r,11,0,0,TAU);g.fill();g.strokeStyle=c;g.lineWidth=2.4;g.stroke();
  const k=1-.62*p;wfInk(C[0],2,C[3],()=>{for(let i=0;i<5;i++){const b=q+i*TAU/5,x=Math.cos(b),y=Math.sin(b),R=r*.9,e=.34;g.moveTo(a.x+Math.cos(b-e*.6)*R,G+1+Math.sin(b-e*.6)*9.6);g.quadraticCurveTo(a.x+x*R*.8,G+1+y*8,a.x+Math.cos(b+.5)*R*k*.5,G+1+Math.sin(b+.5)*9.6*k*.5);g.quadraticCurveTo(a.x+Math.cos(b+.2)*R*.86,G+1+Math.sin(b+.2)*9,a.x+Math.cos(b+e)*R,G+1+Math.sin(b+e)*9.6);g.closePath()}});g.globalAlpha=al}
 /* a wall of bone: three ribs that rise out of the floor and lean into each other, h high */
@@ -3195,8 +3220,8 @@ function drMid(){const e=DR;if(SCN||cut)return;for(const o of enemies)if(o.mini&
  for(const q of e.L){if(q.t<0)continue;const u=clamp(q.t/q.m,0,1),k=1-u;
   if(q.k==='burst')tbBurst(q,0);
   /* dust: flat drifts that slide apart along the floor, and one behind a runner */
-  else if(q.k==='dust'){const R=q.r*eOut(u);g.globalAlpha=al*.62*k;g.fillStyle=dc;g.beginPath();for(let i=0;i<10;i++){const v=(i+.5)/5-1,r=(16+hsh(i,q.sd)*16)*(.6+.7*u)*(q.r/90),x=q.x+v*R*1.25,y=q.y-r*.2-hsh(i,q.sd+3)*R*.16*u,s=v<0?-1:1;akLens(x-s*r*1.5,y+r*.1,x+s*r*1.3,y-r*.12,r*.3*(1-.5*u))}g.fill();g.globalAlpha=al}
-  else if(q.k==='puff'){g.globalAlpha=al*.6*k;g.fillStyle=dc;g.beginPath();const x=q.x-q.f*20*u;akLens(x+q.f*q.r*.8,q.y-1,x-q.f*q.r*(1.5+u),q.y-4-8*u,q.r*.32*(1-.4*u));g.fill();g.globalAlpha=al}
+  else if(q.k==='dust'){const R=q.r*eOut(u),z=1-ease(clamp((u-.12)/.88,0,1));if(z>.04)for(const p of [0,1]){g.globalAlpha=al*.95;g.fillStyle=p?mix(dc,'#fffaf0',.34):dc;g.beginPath();for(let i=0;i<8;i++){const v=(i+.2+.6*hsh(i,q.sd+7))/4-1,r=(7+hsh(i,q.sd)*15)*(.7+.6*u)*(q.r/90),x=q.x+v*R*1.45,y=q.y-1-hsh(i,q.sd+3)*(5+R*.13)*z,s=v<0?-1:1,w=r*(.16+.16*hsh(i,q.sd+5))*z;if(p)akLens(x-s*r*.8,y-w*.4,x+s*r*1.05,y-r*.1*z-w*.4,w*.42);else akLens(x-s*r*1.5,y+w*.3,x+s*r*1.3,y-r*.12*z,w)}g.fill()}g.globalAlpha=al}
+  else if(q.k==='puff'){g.globalAlpha=al*.95;g.fillStyle=dc;g.beginPath();const x=q.x-q.f*20*u;akLens(x+q.f*q.r*.8,q.y-1,x-q.f*q.r*(1.5+u),q.y-3-5*u*k,q.r*.24*k);g.fill();g.globalAlpha=al}
   else if(q.k==='line'){g.globalAlpha=al*Math.min(1,k*1.6);akGash(q.x-q.f*q.r,q.y,q.x,q.y,q.w*.95*k,akPal(q.c));g.globalAlpha=al}
   else if(q.k==='cut')tbCutD(q,u);
   else if(q.k==='gate')tbGate(q,u);
@@ -3223,7 +3248,7 @@ function drFront(){const e=DR;if(SCN||cut||mode!=='play')return;const al=g.globa
 function scDrop(){SCN=null;PZ=null}
 /* the only way out: the shots come back, the message shown when it began gets its time back, then the old code runs */
 function scEnd(skip){
- const s=SCN;if(!s)return;SCN=null;PZ=null;
+ const s=SCN;if(!s)return;if(s.k==='fin'&&!skip&&PZ&&(PZ.f===1||PZ.f===-1)&&!(PZ.x>1||PZ.x<-1))P.f=PZ.f;SCN=null;PZ=null;
  if(s.keep){eshots=s.keep.eshots.concat(eshots);zones=s.keep.zones.concat(zones);knives=s.keep.knives.concat(knives);pw=s.keep.pw.concat(pw)}
  msg.l=Math.max(msg.l,s.ml);
  if(skip&&s.last)try{s.last()}catch(e){scErr=String(e&&e.stack||e)}
@@ -3376,7 +3401,7 @@ function scFin(o){
  const c=scCtx(o),inv=o.inv,x0=o.x,y0=o.y;let s;   /* x0,y0: where the blow found it (the rest of that tick may still move it) */
  try{s=(FIN[c.w]||FIN.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
  Object.assign(s,{k:'fin',o,c,here:()=>cnt?B===o:enemies.includes(o),over:()=>false,
-  end(skip){o.scD=1;
+  end(skip){o.scD=1;o.afQ=skip?0:1;
    if(cnt){const lie=s.body&&(!skip||s.t>=(s.rest==null?1e9:s.rest));   /* played out, or skipped once he has come to rest (s.rest): his body as the scene left it */
     const ok=lie?rmTake(c,()=>{const s0=SCN;SCN=s;try{s.body()}finally{SCN=s0}},skip?2.4:RM.t):skip?rmTake(c,()=>scPic(c,1,0,0,0),2.4):false;if(!ok)B.scGone=skip||s.body?0:1;return}   /* his death already ran in check(): his remains crumble (rm), then the win follows */
    /* a mini boss's remains crumble the same way where the scene left it (rms), while its death runs as before (asked for: "do that for all boss
@@ -3395,7 +3420,7 @@ function scExe(){
  try{s=(EXE[c.t]||EXE.gen)(c)}catch(e){scErr=String(e&&e.stack||e);return false}
  Object.assign(s,{k:'exe',o,c,here:()=>cnt?B===o:enemies.includes(o)||!!o.dead,   /* a mini boss slain in the very tick the hero fell is no longer in enemies: over() still ends the scene in the defeat */
   over:()=>cnt?B.s==='dying':!!o.dead,
-  end(){if(cnt)B.scGone=0;if(s.kx!==undefined)P.x=s.kx;P.hp=0;P.scKO=s.ko||null;mode='lose'}});
+  end(){if(cnt)B.scGone=0;if(s.kx!==undefined)P.x=s.kx;P.hp=0;P.scKO=s.ko||null;falNo=T;mode='lose'}});
  if(!scPlay(s))return false;
  runOver(false);   /* the run is lost now, as before: closing the game during the scene cannot bring it back */
  return true}
@@ -3441,7 +3466,7 @@ function touchFoes(dt){
   if(P.blk&&P.f===-sd)continue;   /* the shield faces the foe */
   hurtP(0,touchPc(o),.4);
   if(P.hurt>0){tkbGo(o,sd);pops.push({x:P.x,y:P.y-70,t:'Touched',l:.7,c:'#ff8a8a'});
-   if(!touchTip){touchTip=1;say('Touching an enemy hurts. Keep your distance',3.2)}}
+   if(!touchTip){touchTip=1;tipSay('touch','Touching an enemy hurts. Keep your distance',3.2)}}
   return}}
 /* how far a lunge can carry you before you would bump into the foe in front of you */
 /* A blow, a lunge or a roar moves somebody in one go: the rules must know at once who stands where. The picture used to jump with it (34 px for a hit, 48 for the axe's held slams, 70 for a boss's roar);
@@ -3500,7 +3525,7 @@ function endCut(){
  const g0=CUR.goal;
  if(g0==='boss')say('Count Carmine rises from his throne',2.8),sfx('boss_intro',{x:B?B.x:P.x});
  else if(g0==='mini')say(EN[CUR.mini].nm+' blocks the way!',3),sfx('mini_roar',{x:(enemies.find(e=>e.mini)||P).x,k:CUR.mini});
- else{say(CUR.name+': '+GOALS[g0],g0==='clear'?2.8:4);if(CUR.haz)after(g0==='clear'?3:4.2,()=>{if(!cleared)say('Watch out! '+HZN[CUR.haz],3.2)});if(gs.ev)after((g0==='clear'?3:4.2)+(CUR.haz?2.8:0),()=>{if(!cleared&&gs.ev)say('Watch out: '+EVN[gs.ev.k],3.4)})}}
+ else{if(jnTold!==CUR)say(CUR.name+': '+GOALS[g0],g0==='clear'?2.8:4);if(CUR.haz)after(g0==='clear'?3:4.2,()=>{if(!cleared)tipSay('hz'+CUR.haz,'Watch out! '+HZN[CUR.haz],3.2)});if(gs.ev)after((g0==='clear'?3:4.2)+(CUR.haz?2.8:0),()=>{if(!cleared&&gs.ev)say('Watch out: '+EVN[gs.ev.k],3.4)})}}
 
 /* ---------- journeys between islands ----------
    After the hero hops off an island (startCut('leave')) the next island is set up at once (setupStage, exactly as before) and a JOURNEY
@@ -3534,6 +3559,7 @@ function jnDef(k,o){if(!JN[k])JNL.push(k);JN[k]=o;return o}
 function jnPick(from,to){
  const bos=to.goal==='boss';let c=JNL.map(k=>({k,w:!!JN[k].castle===bos?Math.max(0,+JN[k].pick(from,to)||0):0})).filter(o=>o.w>0);
  if(c.some(o=>o.k!==jnLast))c=c.filter(o=>o.k!==jnLast);
+ if(c.some(o=>o.w>1e5))c=c.filter(o=>o.w>1e5);   /* a climb: the climbing journey and no other (seen often, its million was pushed down too, and once in 1,600 climbs another came) */
  const lo=Math.min(...c.map(o=>jnSeen[o.k]||0));for(const o of c)o.w*=Math.pow(.2,Math.min(3,(jnSeen[o.k]||0)-lo));   /* seen once more than another that fits: a fifth of the chance */
  let r=rnd()*c.reduce((a,o)=>a+o.w,0);for(const o of c)if((r-=o.w)<0)return o.k;return c.length?c[c.length-1].k:''}
 /* called by endCut right after the next island is set up; from = the island just left; k forces a journey (tests, films) */
@@ -3564,7 +3590,7 @@ function jnCardTxt(){
  const gl=c.goal==='mini'?EN[c.mini].nm+' waits here':c.goal==='boss'?GOALS.boss:GOALS[c.goal]+(c.kind==='elite'?' · elite enemies':'');
  return[t,gl,c.haz&&HZN[c.haz]?HZN[c.haz]:'']}
 function jnCard(s){
- const q=JN[s.jn]&&JN[s.jn].ct?JN[s.jn].ct(s):[.5,s.card[2]?4.7:3.9],a=clamp(Math.min((s.t-q[0])/.45,(Math.min(q[1],s.dur-.6)-s.t)/.45),0,1);if(a<=0)return;   /* from .. to: long enough to read it, then the picture is free */
+ const q=JN[s.jn]&&JN[s.jn].ct?JN[s.jn].ct(s):[.5,s.card[2]?4.7:3.9],a=clamp(Math.min((s.t-q[0])/.45,(Math.min(q[1],s.dur-.6)-s.t)/.45),0,1);if(s.t>q[0]+1.4)jnTold=s.to;if(a<=0)return;   /* from .. to: long enough to read it, then the picture is free */
  const L=s.card;if(!s.cw){g.font='700 22px '+PNF;let w=g.measureText(L[0]).width;s.cn=Math.min(290,w/2+17);g.font='400 15.5px '+PNF;w=Math.max(w,g.measureText(L[1]).width,g.measureText(L[2]).width);s.cw=Math.min(700,Math.ceil(w)+150)}
  const w=s.cw,h=L[2]?72:56,c=jnLayer(s,'card',w,h,()=>{
   uiRib(0,w,2,h-4,'lr',.84,96);for(const x of [w/2-s.cn,w/2+s.cn])uiDia(x,23.4,3.8,6.2);
@@ -3856,7 +3882,7 @@ const JCG={GY:360,GX:590,OW:120,OH:170,HS:390,BX:600,PY:232,
 function jcGx(s,t){const a=s.xt,i=clamp(t*120,0,a.length-1),k=Math.floor(i);return k>=a.length-1?a[a.length-1]:lerp(a[k],a[k+1],i-k)}
 /* where the challenge is at time t: [x,y,turn]; it lands (or settles) at HS+50 on the causeway */
 function jcGch(s,t){
- const m=s.cm,X=JCG.HS+50,GY=JCG.GY;
+  const m=s.cm,X=JCG.HS+(m==='stick'?96:50),GY=JCG.GY;   /* what sticks in the ground stands clear of the hero's own blade */
  if(m==='stick'){const u=clamp((t-1.8)/.35,0,1),x0=JCG.GX-6,y0=JCG.GY-JCG.OH+30;
   const tl=s.mb==='warlord'?-.5:0;   /* the axe bites in at a slant, the blades stand straight */
   if(u<1)return[lerp(x0,X,u),lerp(y0,GY-6,u)-150*u*(1-u),u*(3*TAU+tl)];
@@ -4254,7 +4280,11 @@ function jxIsle(w,top,seed,c,o){o=o||{};const r=jnR(seed),lx=o.lx||1,L=o.L,D=o.d
  jxTurf(0,w,top,c,r,{lip:1,h:c.leaf?9:4,fl:c.fl?Math.round(w/26):0,st:Math.round(w/70),lx});
  if(o.haze){g.save();g.setTransform(1,0,0,1,0,0);g.globalCompositeOperation='source-atop';g.fillStyle=hexA(L.hz,o.haze);g.fillRect(0,0,g.canvas.width,g.canvas.height);g.restore()}}
 function jxBlur(s,k,w,h,z,fn){if(z>2)return jxSoft(s,k,w,h,Math.max(2,z*.5),z>6?3:2,fn);let c=s.lay[k];if(c)return c;const a=document.createElement('canvas');a.width=Math.ceil(w/z);a.height=Math.ceil(h/z);onto(a.getContext('2d'),()=>{g.scale(1/z,1/z);fn()});a.lw=w;a.lh=h;return s.lay[k]=a}
-function jxFog(s,k,w,h,seed,col){return jxBlur(s,k,w,h,4,()=>{const r=jnR(seed);for(let i=0;i<Math.round(w/34);i++){const x=r()*w,y=h*(.3+r()*.5),q=h*(.18+r()*.26);for(const d of [-w,0,w]){g.save();g.translate(x+d,y);g.scale(2.4,1);g.fillStyle=radg(0,0,0,q,hexA(col,.3),hexA(col,.12),hexA(col,0));circ(0,0,q);g.fill();g.restore()}}})}
+/* since 2.3.0: painted 40 wider on both sides and softened there, then the middle cut out (so the strip repeats without a seam), and thinned out to nothing toward its upper and lower edge
+   (its lumps reached past the canvas and were cut there: a straight line over the whole picture). The same dice, the same lumps */
+function jxFog(s,k,w,h,seed,col){let c=s.lay[k];if(c)return c;const m=40,b=jxBlur(s,k+'~',w+2*m,h,4,()=>{const r=jnR(seed);g.translate(m,0);for(let i=0;i<Math.round(w/34);i++){const x=r()*w,y=h*(.3+r()*.5),q=h*(.18+r()*.26);for(const d of [-w,0,w]){g.save();g.translate(x+d,y);g.scale(2.4,1);g.fillStyle=radg(0,0,0,q,hexA(col,.3),hexA(col,.12),hexA(col,0));circ(0,0,q);g.fill();g.restore()}}
+  g.globalCompositeOperation='destination-out';g.fillStyle=lg(0,0,0,h*.2,'rgba(0,0,0,1)','rgba(0,0,0,1)','rgba(0,0,0,0)');g.fillRect(-w,-1,3*w,h*.2+1);g.fillStyle=lg(0,h*.76,0,h,'rgba(0,0,0,0)','rgba(0,0,0,1)','rgba(0,0,0,1)');g.fillRect(-w,h*.76,3*w,h*.24+1);g.globalCompositeOperation='source-over'}),
+  q=b.width/(w+2*m),a=document.createElement('canvas');a.width=Math.max(1,Math.round(w*q));a.height=b.height;a.getContext('2d').drawImage(b,-m*q,0);a.lw=w;a.lh=h;return s.lay[k]=a}
 function jxMist(c,x,y,a){if(!(a>.01))return;const al=g.globalAlpha,w=c.lw;g.globalAlpha=al*a;const z=Math.max(1,S),d=v=>Math.round(v*z)/z;let q=x%w;if(q>0)q-=w;for(;q<W;q+=w)g.drawImage(c,d(q),y,d(q+w)-d(q),c.lh);g.globalAlpha=al}
 /* the rays are painted once, small and soft, and turned slowly against each other */
 function jxGod(s,x,y,R,a){if(!(a>.01))return;const L=jxL(s);a*=1-.42*(L.br||0);const c=jxBlur(s,'jxgod',512,512,2,()=>{const r=jnR(77);g.translate(256,256);for(let i=0;i<26;i++){const b=i*TAU/26+(r()-.5)*.16,w=.018+r()*.06;g.fillStyle=radg(0,0,8,254,hexA(L.c,0),hexA(L.c,.3*(.4+r()*.6)),hexA(L.c,.1),hexA(L.c,0));g.beginPath();g.moveTo(0,0);g.arc(0,0,254,b-w,b+w);g.closePath();g.fill()}}),al=g.globalAlpha,op=g.globalCompositeOperation;
@@ -5317,7 +5347,7 @@ const PNB={b:[['#fbf2da','#f3e4bf','#e6d1a2'],'rgba(104,68,34,.6)'],bh:[['#fffae
    Those are handed to set() as a function now and painted by the book's own queue (tmJob) right after the title is up, the same pictures from the same
    seeds; all of them are set in one go. The ten small pictures on the book's bookmarks (icPage, 30 ms) wait the same way (spxTabs). Whoever needs them before that (the camp opens, a panel of the title opens) calls spxArt() and gets them at once. */
 let spxJ=null,spxK=null;
-function*spxLate(L,put){for(const q of L){q[1]=q[1]();yield 0}for(const q of L)put(q[0],q[1])}
+function*spxLate(L,put){for(const q of L){q[1]=q[1]();yield 0}for(const q of L)put(q[0],q[1]);yield 0;spxFonts()}
 function spxArt(){for(const j of [spxK,spxJ])if(j)tmRush(j);spxK=spxJ=null}
 /* gain 2: under the living title page the island is not seen: its layers are given back once (kbDrop frees, paints nothing) and painted when the island is shown again */
 let spxD=0;
@@ -5326,6 +5356,16 @@ function spxIsle(){if(mode==='title'&&TLS.on&&!SCN&&!cut&&!TUT){if(!spxD){spxD=1
    mixed on the way: 167 puffs (6 MB) after six journeys, growing by about a MB with each. At a journey's end a cache that has grown large is let go
    (only forgotten, not emptied: nobody is left holding a cleared picture); the same colour paints the same picture again when it is asked for. */
 function spxTrim(){let n=0;for(const k in JXPF)n++;if(n>48)for(const k in JXPF)delete JXPF[k];n=0;for(const k in HALO)n++;if(n>96)for(const k in HALO)delete HALO[k]}
+/* gain 4: letters. Two pauses came with the first blow of a visit, in the middle of the fight:
+   (a) the browser fetches a web font only when a letter of it is first drawn. Nunito Sans (the numbers of a hit, the bars) is not on the title page, so it
+       arrived in the first fight, and when a font arrives everything painted once is painted again (qfFont -> kbHeal): 37 to 54 ms, the whole island.
+       spxFonts() asks for the page's Latin faces (the four of its style sheet) while the title stands, where that repaint paints no island.
+   (b) the first star of a stagger made the browser search its fonts for that shape: 25 ms alone, 33 to 52 ms in a picture with eight enemies.
+       spxGlyph() draws the star and the marks once on a canvas of one dot when the fonts are in. Nothing on the screen is different. */
+let spxG=null;
+function spxGlyph(){try{if(!spxG){spxG=document.createElement('canvas');spxG.width=spxG.height=1}const x=spxG.getContext('2d');x.lineWidth=4;for(const [f,t] of [['bold 24px '+FD,'!'],['bold 14px '+FB,'0'],['bold 19px '+FB,'0']]){x.font=f;x.strokeText(t,0,0);x.fillText(t,0,0)}}catch(e){}}
+function spxFonts(){try{const fs=document.fonts,L=[];if(fs&&fs.forEach)fs.forEach(f=>{if(f.status==='unloaded'&&(!f.unicodeRange||/U\+0+-0*FF\b/i.test(f.unicodeRange)))L.push(f.load().catch(()=>0))});Promise.all(L).then(spxGlyph,spxGlyph)}catch(e){spxGlyph()}}
+try{addEventListener('load',()=>spxFonts())}catch(e){}   /* the style sheet of the fonts may come after the script */
 function uiArt(){const st=document.documentElement&&document.documentElement.style;if(!st||!st.setProperty)return;const put=(k,u)=>st.setProperty('--u-'+k,u),LT=[],set=(k,u)=>{if(typeof u==='function')LT.push([k,u]);else put(k,u)};let n=0;
  for(const k in PNB){const q=PNB[k];n++;set(k,uiPic(48,48,3,()=>pnScrap(2.6,1.4,42.6,42,30+n,{c:q[0],lc:q[1],ln:q[2],lnw:1,q:3.6,lw:.9,ex:3.4,sx:.7,sy:1.9,sh:k[0]==='t'?.5:.34})))}
  /* a line of the book: what parts it from the next one; the wash over the one that is worn, chosen, in hand. w: the weapons' own inks */
@@ -5472,7 +5512,53 @@ function uiKey(l,x,y,h){g.font='700 '+(h*.72)+'px '+PNF;const w=Math.max(h,Math.
 /* a line of keys and words round x: [key or '', words] each */
 function uiKeys(L,x,y,h,c){const f='400 17px '+PNF,wd=q=>{let w=0;if(q[0]){g.font='700 '+(h*.72)+'px '+PNF;w=Math.max(h,Math.ceil(g.measureText(q[0]).width+h*.6))+7}g.font=f;return w+g.measureText(q[1]).width};let a=x-(L.reduce((s,q)=>s+wd(q),0)+(L.length-1)*24)/2;for(const q of L){const e=a+wd(q);if(q[0])a=uiKey(q[0],a,y,h)+7;g.font=f;g.textAlign='left';g.fillStyle=c||UIC.cream;g.fillText(q[1],a,y+5);a=e+24}}
 /* the defeat: a word about it, what the run came to in columns, what is kept, what to press */
-function panel(title,say,st,notes,keys){g.fillStyle='rgba(8,4,16,.55)';g.fillRect(0,0,W,H);const n=notes.length,h=238+n*20,y=(H-h)/2-6;uiPanel(130,y,540,h,36);uiHead(title,W/2,y+58,34,120,1);
+/* ---------- fal: the knight falls. Beaten by an ordinary enemy he used to go on standing behind the "Defeated" sheet, weapon in hand, flickering for ever: the sheet slammed down in the
+   very picture of the blow. Now he is struck, goes down on his knees, the weapon slips out of his hand, he topples over, the world grows dark round him, and then the sheet comes down.
+   A picture and nothing else: mode is 'lose' and the run is over from the first moment, as before. Enter, or a click that is not one of the fight's last ones, brings the sheet at once.
+   A boss's own scene (P.scKO) and scenes switched off (window.__noCamp) leave everything as it was ---------- */
+const FALT=1.7,FALS=.36;   /* when the sheet begins to come down, and how long it takes */
+let falK=null;   /* the fall on show: t0 its beginning, fl the floor he falls to, td how long he drops, w what he lets go, sea: in deep water, gone: already out of the picture */
+const falQ=()=>falK?T-falK.t0:99,falWait=()=>mode==='lose'&&!!falK&&falQ()<FALT;
+let falNo=-1;   /* a boss's scene has just ended in the defeat: he lies already */
+function falGo(){falK=null;if(mode!=='lose')return;qfBanClr();msg.l=0;   /* no banner of the fight peeks out from behind the sheet */
+ if(P.scKO||falNo===T||window.__noCamp||SCN||TUT)return;
+ const sea=!!oqIn(),fl=P.on?P.y:scFloor(P.x,P.y),wn=mvW(),gone=P.y>H+20||P.x<GX0-10;
+ falK={t0:gone?T-FALT+.45:T,fl,sea,gone,td:sea?0:Math.sqrt(2*Math.max(0,fl-P.y)/1500),w:typeof wn==='number'&&!(wn===4&&P.dg<1)?wn:-1,s:0,rm:999};
+ if(fl<G)for(const p of PL)if(!p.dead&&p.y===fl&&P.x>p.x-6&&P.x<p.x+p.w+6)falK.rm=P.f>0?p.x+p.w-P.x:P.x-p.x;   /* on a ledge: how much of it lies before him, so his weapon stays on it */
+ eshots=[];zones=[];pw=[]}   /* nothing of the fight hangs in the air over him */
+/* how far his weapon can point down before it meets the floor */
+const FALL=[58,100,86,38,30,64,100,86],falAng=w=>w<0?.9:Math.min(1.2,Math.asin(clamp(23/FALL[w],0,1)));
+/* his pose, q seconds after the blow */
+function falPose(){const k=falK;if(!k||mode!=='lose'||P.scKO)return null;const q=falQ(),u=(a,b)=>ease(clamp((q-a)/(b-a),0,1));
+ if(k.sea)return{nb:1,red:q<.13,limp:u(.1,.5),shut:q>.55?1:0,lean:-.3*u(0,.2),rot:-1.25*u(.15,1.5),y:46*u(.2,1.9),pal:.3*u(.3,1.4),nw:q>.45?1:0,ang:1.1*u(0,.4)};
+ const d=k.td,dy=d?Math.min(k.fl-P.y,750*q*q):0,kn=u(d+.12,d+.42),tp=clamp((q-d-.7)/.4,0,1),t2=tp*tp,ld=q-d-1.1,bo=ld>0&&ld<.2?-3*Math.sin(PI*ld/.2):0;   /* he topples from his knee, slowly at first */
+ const L=[-1.7*kn*(1-t2),1.7*kn*(1-t2*t2),.3*kn*(1-t2),1.3*kn*(1-t2*t2)],rt=PI/2*.98*t2;   /* one knee on the floor, the other shin upright (drawPq lowers the hips to it); then his legs slide out behind him */
+ return{nb:1,red:q<.13,air:dy>0&&dy<k.fl-P.y?1:0,shut:q>d+.3?1:0,pal:.3*u(d+.3,d+1.2),limp:Math.max(.25*kn,tp),nw:q>d+.3||k.w<0?1:0,
+  lean:-.36*u(0,.09)*(1-kn)+.3*kn*(1-t2),ang:lerp(-.3,falAng(k.w),u(.04,d+.3)),legs:L,piv:12,rot:rt,y:dy+bo+(kn>0?falOnFl(L,rt)*Math.min(1,kn*3):0)}}
+/* how far the body must go down (or up) so that its lowest point, a sole, a knee, the chest or the helmet, lies exactly on the floor: turned by r round a point 12 above his feet, his legs as in L
+   (thigh 11, shin and boot 14, the hips 23 high less what drawPq takes off for bent legs; standing, his soles are at +2) */
+function falOnFl(L,r){const E=(t,k)=>11*Math.cos(t)+14*Math.cos(t+k),hy=-23+(25-Math.max(E(L[0],L[1]),E(L[2],L[3])))*.9,c=Math.cos(r),s=Math.sin(r);let m=-99;const pt=(x,y)=>{m=Math.max(m,s*x+c*(y+12)-12)};
+ for(const [hx,t,k] of [[1.3,L[0],L[1]],[-1.5,L[2],L[3]]]){const kx=hx-11*Math.sin(t),ky=hy+11*Math.cos(t),a=t+k,ca=Math.cos(a),sa=Math.sin(a);pt(kx,ky+2.4);pt(kx+8*ca-14*sa,ky+8*sa+14*ca);pt(kx-3.6*ca-14*sa,ky-3.6*sa+14*ca)}
+ for(const [x,y] of [[8,-21],[9,-34],[9.5,-45],[7,-54]])pt(x,y+hy+23);return 2-m}
+/* what his hand lets go: knocked away, it turns once more and lies before him the way such a thing lies: a sword on its guard and its point, an axe on the lower edge of its head and the end of
+   its haft, a bow on the tips of its limbs. [how high the hand's place lies over the floor, the angle, how long it is from there to the point] */
+const FALW=[[8,.13,58],[3,-.03,100],[4,-.33,70],[13,-PI/2,0],[3,.04,30],[7,.1,64],[3,-.12,100],[4,-.38,70]];
+function falDrop(){const k=falK;if(!k||mode!=='lose'||P.scKO||k.sea||k.gone)return;  if(k.w<0)return;const t1=k.td+.3,q=falQ()-t1,W3=FALW[k.w];if(q<=0||!W3)return;
+ const h0=25,te=Math.sqrt(2*(h0-W3[0])/1000),v=Math.min(1,q/te),h=h0-(h0-W3[0])*v*v,x=P.x+P.f*(20+clamp(k.rm-24-[58,100,80,40,30,64,100,80][k.w],-80,k.w===3?40:k.w===4?30:48)*(q<te?v:1)),hop=q>te&&q<te+.18?5*Math.sin(PI*(q-te)/.18):0;
+ let a=lerp(falAng(k.w),W3[1],v*v)-(hop?.1*Math.sin(PI*(q-te)/.18):0);if(W3[2])a=Math.min(a,Math.asin(clamp((h+hop+2)/W3[2],0,1)));   /* its point never goes into the floor */
+ g.save();g.translate(x,k.fl-h-hop);g.scale(P.f,1);weapon2(0,0,a,k.w,0,1,0);if(k.w===4)weapon2(-17,1,a+.6*(1-v)-.1,k.w,0,1,0);g.restore()}
+/* flat wisps of dust behind him: his knee, his fall */
+function falDust(){const k=falK;if(!k||mode!=='lose'||P.scKO||k.sea||k.gone)return;const q=falQ()-k.td;ermDust(P.x,k.fl,(q-.42)/.5,1.1,2);ermDust(P.x+P.f*2,k.fl,(q-1.1)/.6,1.5,3);ermDust(P.x+P.f*30,k.fl,(q-1.1)/.7,1.7,5)}
+/* once a picture: sounds at their moment */
+function falTick(){const k=falK;if(!k||mode!=='lose'||P.scKO||k.gone)return;const q=falQ();
+ if(k.s<1&&q>=k.td+.5){k.s=1;if(!k.sea){if(k.w>=0)sfx('fin_dag_drop',{x:P.x})}}
+ if(k.s<2&&q>=k.td+1.1){k.s=2;if(!k.sea){sfx('exe_body',{x:P.x});shake=Math.max(shake,5);if(wtY()!==null)wtBubble(P.x+P.f*20,k.fl-16,7,16)}}}
+/* the picture moves in on him, slowly */
+function falCam(){const z=1+.16*ease(clamp((falQ()-.05)/1.4,0,1));if(!(z>1.001)||falK.gone)return;const qx=clamp(P.x-cam,W/2/z,W-W/2/z),qy=clamp(falK.fl-34-camY,H/2/z,H-H/2/z);g.translate(W/2,H/2);g.scale(z,z);g.translate(-qx,-qy)}
+/* the dark before the sheet (the sheet brings its own, as deep), and how far above its place the sheet still hangs */
+function falDark(){const a=.55*ease(clamp((falQ()-.2)/(FALT-.25),0,1));if(a>0){g.fillStyle='rgba(8,4,16,'+a.toFixed(3)+')';g.fillRect(0,0,W,H)}}
+const falDY=()=>{if(!falK)return 0;const u=clamp((falQ()-FALT)/FALS,0,1);return u>=1?0:-400*(1-u)*(1-u)*(1-1.6*u)};
+function panel(title,say,st,notes,keys){g.fillStyle='rgba(8,4,16,.55)';g.fillRect(0,0,W,H);{const d=falDY();if(d)g.translate(0,d)}const n=notes.length,h=238+n*20,y=(H-h)/2-6;uiPanel(130,y,540,h,36);uiHead(title,W/2,y+58,34,120,1);
  g.textAlign='center';g.font='400 18px '+PNF;g.fillStyle='#6b4a35';g.fillText(say,W/2,y+84);st.forEach((q,i)=>{const x=W/2+(i-(st.length-1)/2)*156;g.font='400 15.5px '+PNF;g.fillStyle='#74490a';g.fillText(q[0],x,y+116);g.font='700 23.5px '+PNF;g.fillStyle=HBI;g.fillText(q[1],x,y+138,146);if(i){g.fillStyle=lg(0,y+102,0,y+146,'rgba(107,66,38,0)','rgba(107,66,38,.6)','rgba(107,66,38,0)');g.fillRect(x-78.5,y+102,1,44)}});
  g.font='400 17px '+PNF;g.fillStyle=HBI;notes.forEach((l,i)=>g.fillText(l,W/2,y+174+i*20,488));uiKeys(keys,W/2,y+186+n*20,24,HBI)}
 /* what this victory brought, in a panel on the right: picture, what it is, its name, where to find it */
@@ -6012,7 +6098,7 @@ jnDef('jaStorm',{pick:(f,t)=>t.goal==='rest'?0:t.th==='storm'?5:0,dur:7.2,
     /* the fire: on the standing half it dies in the rain, on the fallen one it burns: [x, y, size, before the hero] */
     const F=[];for(const [x,y,k] of [[-20,-62,1.1],[-27,-104,1.25],[-34,-146,1.35],[-56,-190,1.2],[-78,-232,1.05],[-100,-262,.8]]){const p=jxwPt(c,x,y);F.push([p[0],p[1],k*burn,p[1]>-16])}
     const kb=c<4.2?1:lerp(1,.25,jnE((c-4.2)/1.6));F.push([J.TX+6,-164,1.05*kb,0],[J.TX+28,-196,.75*kb,0]);s.F=F;const fl=Math.max(0,1-(s.t-s.tl)/.6);
-    for(const f of F)halo(f[0],f[1]-12*f[2],(40+fl*80)*f[2],'#ff9a3c',.42+.3*fl);{const Q=F.slice(0,6).filter(f=>!f[3]);if(Q.length>1)jxBlaze(Q,s.t,1+fl*.5,-.8);F.forEach((f,i)=>{if(!f[3]&&(i>5||Q.length<2))jxFire(f[0],f[1]+3,f[2]*(1+fl*.8),s.t,i,-.8)})}
+    F.forEach((f,i)=>{if(i>=F.length-2||i%3===0||fl>.5)halo(f[0],f[1]-12*f[2],(40+fl*80)*f[2],'#ff9a3c',.42+.3*fl)});{const Q=F.slice(0,6).filter(f=>!f[3]);if(Q.length>1)jxBlaze(Q,s.t,1+fl*.5,-.8);F.forEach((f,i)=>{if(!f[3]&&(i>5||Q.length<2))jxFire(f[0],f[1]+3,f[2]*(1+fl*.8),s.t,i,-.8)})}
     if(c>=3.7){halo(J.LX+10,-10,170,'#ff9a3c',.34*burn);g.save();g.translate(J.LX+6,6);g.scale(1,.16);halo(0,0,190,'#ffb060',.4*burn);g.restore()}}else s.F=null}
   /* the hero: head down into the wind; the flinch; a step back from the falling wood; the run and the leap */
   {const lo=P.w===1||axeW(P.w)||P.w===6?.15:.5,W0={ang:lo,back:[5,-47],lean:.3,legs:jaWalk(s.wt,1)},FL={ang:-.3,back:[8,-55],lean:-.14,legs:[-.3,.5,.25,.4]};let pz=null,k=.95+.25*Math.sin(s.t*2.1),ln=.3,mv=false;
@@ -6281,7 +6367,7 @@ jnDef('cave',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='quarry'||t.
    for(let i=0;i<30;i++){const x=-410+r()*860,l=14+r()*r()*74;jxvTooth(x,ceil(x)-4,4+l*.11,l,1,Cn,1)}
    const flr=()=>{g.moveTo(-420,0);for(let x=-420;x<=456;x+=18)g.lineTo(x,(r()-.5)*2.4);g.lineTo(462,2);for(let y=20;y<=290;y+=20)g.lineTo(452+Math.sin(y*.06)*12-y*.12+r()*8,y);g.lineTo(-420,290)};jxRock(flr,-420,0,890,290,r,Cn,{n:90,k:4});
    g.globalCompositeOperation='source-atop';g.fillStyle=lg(0,10,0,250,hexA(s.dark,0),hexA(s.dark,.85));g.fillRect(-420,10,900,290);g.globalCompositeOperation='source-over';for(let i=0;i<13;i++){const x=-400+r()*840,l=8+r()*24;if(x>200&&x<420&&l>16)continue;jxvTooth(x,1,3+l*.16,l,-1,Cn,1)}
-   g.fillStyle=hexA(Cn.lit,.75);g.fillRect(-420,-.6,880,1.6);for(let i=0;i<70;i++){const x=-420+r()*870,y=3+r()*r()*40;g.fillStyle=hexA(r()<.5?Cn.lit:Cn.sh,.6);g.beginPath();g.ellipse(x,y,1.5+r()*3.5,1+r()*1.6,0,0,TAU);g.fill()}
+   ajRim(-420,460,Cn.lit,.75);for(let i=0;i<70;i++){const x=-420+r()*870,y=3+r()*r()*40;g.fillStyle=hexA(r()<.5?Cn.lit:Cn.sh,.6);g.beginPath();g.ellipse(x,y,1.5+r()*3.5,1+r()*1.6,0,0,TAU);g.fill()}
    g.fillStyle=hexA(mix(GL,'#ffffff',.5),.13);for(const x of [-150,120,318]){g.beginPath();g.ellipse(x,5,34,2.6,0,0,TAU);g.fill()}});
   /* the bridge the water left standing: a humped deck, two arches' worth of piers down into the lake. World x = layer x+400, y = layer y-50 */
   s.br=jnLayer(s,'br',720,400,()=>{const r=jnR(31),P0=[400,610,830,1120],wl=V.WY;g.translate(-400,50);
@@ -6305,7 +6391,7 @@ jnDef('cave',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='quarry'||t.
    for(let i=0;i<=22;i++){const u=i/22,onA=u>.28&&u<.72,a=onA?PI+(u-.28)/.44*PI:0,px=onA?X+Math.cos(a)*(aw/2+9):X+(u<.5?-1:1)*(aw/2+9),py=onA?at+aw/2+Math.sin(a)*(aw/2+9):u<.5?lerp(-8,at+aw/2,u/.28):lerp(at+aw/2,-8,(u-.72)/.28);
     g.save();g.translate(px,py);g.rotate(onA?a+PI/2:u<.5?-PI/2:PI/2);g.fillStyle=i%2?mix(Cn.body,Cn.lit,.45):mix(Cn.body,Cn.lit,.2);g.strokeStyle=hexA(Cn.sh,.8);g.lineWidth=1.2;rr(-12,-9,24,18,3);g.fill();g.stroke();g.restore()}
    g.strokeStyle=hexA('#ffffff',.8);g.lineWidth=2.5;g.beginPath();g.moveTo(X-aw/2,0);g.lineTo(X-aw/2,at+aw/2);g.arc(X,at+aw/2,aw/2,PI,0);g.lineTo(X+aw/2,0);g.stroke();
-   g.globalCompositeOperation='source-atop';g.fillStyle=lg(0,10,0,250,hexA(s.dark,0),hexA(s.dark,.85));g.fillRect(980,10,560,290);g.globalCompositeOperation='source-over';g.fillStyle=hexA(Cn.lit,.8);g.fillRect(1000,-.6,540,1.6);for(let i=0;i<9;i++){const x=1010+r()*70,l=8+r()*20;jxvTooth(x,1,3+l*.15,l,-1,Cn,1)}
+   g.globalCompositeOperation='source-atop';g.fillStyle=lg(0,10,0,250,hexA(s.dark,0),hexA(s.dark,.85));g.fillRect(980,10,560,290);g.globalCompositeOperation='source-over';ajRim(1000,X-aw/2-2,Cn.lit,.8);for(let i=0;i<9;i++){const x=1010+r()*70,l=8+r()*20;jxvTooth(x,1,3+l*.15,l,-1,Cn,1)}
    g.fillStyle=lg(X-aw/2,0,X-aw/2-150,0,hexA(day,.3),hexA(day,0));g.fillRect(X-aw/2-150,-3,150,4);
    if(s.ban){const b=jbBan(s,s.ban);g.fillStyle='#2a1c14';for(const x of [X-aw/2-34,X+aw/2+34]){g.fillRect(x-2,at+34,4,8);blit(b,x-15,at+38)}}});
   /* what wakes, four shapes of it, dull above and lit below: crystals (on the volcano they glow like embers) or carved stones. A cell is 64 x 80, its foot at 32,70 */
@@ -6721,7 +6807,7 @@ jnDef('jcFerry',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='highsky'
    /* the landing: a mooring post with a ring and a coil of rope */
    const x=58;g.fillStyle=lg(x-6,0,x+6,0,'#3a2413','#7c522c',mix('#a8764a',L.hi,.25));g.strokeStyle='#1c1008';g.lineWidth=1.4;rr(x-5.5,-40,11,44,2.4);g.fill();g.stroke();g.fillStyle='#c9a46b';for(const y of [-30,-26,-22]){rr(x-7,y,14,3.2,1.5);g.fill();g.stroke()}g.fillStyle='#e2b24e';rr(x-7,-43,14,4.6,2);g.fill();g.stroke()});
   s.sh=jnLayer(s,'sh',420,420,()=>jxeShipLay(s,L,c));s.sl=jnLayer(s,'sl',420,270,()=>jxeSails(s,L,c));s.wh=jnLayer(s,'wh',640,270,()=>jxeWhale(s,L,c));
-  s.nr=jxBlur(s,'nr',760,330,5,()=>jxCloud(380,318,540,250,jnR(5),L.cl,1));s.fog=jxFog(s,'fog',1000,170,3,L.cl.lit);jxSky(s,{tw:7});},
+  s.nr=jnLayer(s,'nr',760,330,()=>jxCloud(380,318,540,250,jnR(5),L.cl,1));s.fog=jxFog(s,'fog',1000,170,3,L.cl.lit);jxSky(s,{tw:7});},
  step(s,dt){const t=s.t,cm=jxeCam(t),X=jxeO(s,t)+cm.cx,toS=(x,y)=>[W/2+(x-cm.cx)*cm.z,H/2+(y-cm.cy)*cm.z];s.dx=(X-s.pX)*cm.z;s.pc+=s.dx;s.pX=X;
   jnAt(s,'bed',0,'jn_ferry_wind');jnAt(s,'bed2',3,'jn_ferry_wind',{v:.8});jnAt(s,'bed3',5.6,'jn_ferry_wind',{v:.5});jnAt(s,'f1',.2,'jn_ferry_flap');jnAt(s,'f2',.6,'jn_ferry_flap',{v:.7});
   if(jnAt(s,'gust',.9,'jn_ferry_gust'))for(let i=0;i<4;i++)jcPart(s,{k:'line',x:W+40+i*60,y:120+i*34,vx:-1100,s:1.3,c:'#ffffff',a:.7,l:.8,z:1});
@@ -6729,7 +6815,7 @@ jnDef('jcFerry',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='highsky'
   if(jxeV(t)>200&&(s.stk-=dt)<=0){s.stk=.22;for(let i=0;i<5;i++)jcPart(s,{k:'line',x:W+20+rnd()*200,y:70+rnd()*330,vx:-1300-rnd()*500,s:1,c:'#ffffff',a:.4,l:.7,z:1})}
   /* the plunge into the cloud: the boot drags a trail of wisps */
   if(jnAt(s,'wake',1.9,'jn_ferry_wake'))s.wk=12;
-  if(s.wk>0&&t>=1.9&&(s.wt0=(s.wt0||0)-dt)<=0){s.wt0=.05;s.wk--;const p=jxeP(cm.b,JXE.HX+24,jxeG(JXE.HX)+24),q=toS(p[0],p[1]);jcPart(s,{k:'puff',x:q[0],y:q[1],vx:-230-rnd()*90,vy:-14-rnd()*30,s:7+rnd()*5,gr:1.6,c:jxL(s).cl.lit,a:.8,l:.7})}
+  if(s.wk>0&&t>=1.9&&(s.wt0=(s.wt0||0)-dt)<=0){s.wt0=.05;s.wk--;const p=jxeP(cm.b,JXE.HX+24,jxeG(JXE.HX)+24),q=toS(p[0],p[1]);jcPart(s,{k:'line',x:q[0],y:q[1]+hsh(s.wk,3)*10-3,vx:-430-rnd()*260,vy:-14-rnd()*30,s:.9+rnd()*.6,c:jxL(s).cl.lit,a:.5,l:.5})}
   jnAt(s,'out',2.85,'jn_ferry_gust',{v:.5,p:.8});
   jnAt(s,'isl',3.7,'jn_ferry_island');jnAt(s,'luff',5.5,'jn_ferry_luff');
   if(jnAt(s,'bump',JXE.BUMP,'jn_ferry_bump')){s.shk=2.4;const q=toS(JXE.EDGE+4,JXE.IT);for(let i=0;i<8;i++)jcPart(s,{x:q[0]+rnd()*8,y:q[1]+2,vx:-40+rnd()*130,vy:-70-rnd()*90,gv:520,s:2.6,c:s.th.gr[1+(i&1)],l:.7})}
@@ -6770,7 +6856,7 @@ jnDef('jcFerry',{pick:(f,t)=>t.goal==='rest'||t.goal==='boss'?0:t.th==='highsky'
   jxMist(s.fog,-pc*.9-t*40,344,.7);
   const cb=jnE((t-1.72)/.45)*(1-jnE((t-2.5)/.5));
   if(cb>.01){g.fillStyle=hexA(L.cl.body,.55*cb);g.fillRect(0,0,W,H);g.save();g.scale(1,2.7);jxMist(s.fog,-t*900,0,.9*cb);jxMist(s.fog,-t*1400+300,-20,.7*cb);g.restore();if(L.dk<.5)halo(L.x,L.y,260,L.hi,.14*cb)}
-  for(const [t0,y,q,v2] of [[1.5,120,1,2000],[2.62,190,1.25,2300],[5.05,300,.8,1500]]){const x=W+60-(t-t0)*v2;if(x<W&&x>-760*q)g.drawImage(s.nr,x,y,760*q,330*q)}
+  for(const [t0,y,q,v2] of [[1.5,134,1,2000],[2.62,190,1.25,2300],[5.05,300,.8,1500]]){const x=W+60-(t-t0)*v2;if(x<W&&x>-760*q)g.drawImage(s.nr,x,y,760*q,330*q)}
   jcParts(s);jdAmb(s,s.dx*.8,u);jdGrade(s,u)}});
 /* ===== down to the fire, painted anew (jx): the walk down to a rest stop, the only journey for rest stops, on any theme (the destination's colours
    graded to dusk). A wide evening valley: the sun going down behind the far shore of a lake, mountains, the first stars. The hero strolls down a
@@ -7904,11 +7990,10 @@ jnDef('jcGate',{pick:(f,t)=>t.goal==='mini'&&MB[t.mini]?3:0,dur:6.6,
   const mk1=cp(sp.c);mk1[1].globalCompositeOperation='source-in';mk1[1].fillStyle='#06040a';mk1[1].fillRect(0,0,mk1[0].width,mk1[0].height);
   s.sil={m:mk1[0],r:cp(rim)[0],w:sp.c.width/sp.q,h:sp.c.height/sp.q};
   const tall=ES[m]&&ES[m].wide?4:0;s.ey=m==='golem'?[[2.2,-46.8],[-1.8,-46.8]]:[[2.6,-44.3-tall],[6.6,-44.3-tall]];
-  /* the title: the boss's name in spaced capitals over the island line */
-  s.tw=760;s.title=jnLayer(s,'title',s.tw,80,()=>{const nm=EN[m].nm.toUpperCase(),ch=Array.from(nm);let fs=30,sp=6,ws,tw;
-   for(;;){g.font='700 '+fs+'px '+FD;ws=ch.map(k=>g.measureText(k).width);tw=ws.reduce((a,b)=>a+b,0)+sp*(ch.length-1);if(tw<=600||fs<=18)break;fs-=1;sp=Math.max(3,sp-.3)}let cx=s.tw/2-tw/2;g.textAlign='left';g.lineJoin='round';g.lineWidth=4;g.strokeStyle='#000000';g.fillStyle='#f4efe6';
-   ch.forEach((k,i)=>{g.strokeText(k,cx,36);g.fillText(k,cx,36);cx+=ws[i]+sp});
-   g.textAlign='center';g.font='14px '+FB;g.globalAlpha=.85;g.lineWidth=3;g.strokeText(s.card[0],s.tw/2,70);g.fillStyle='#f4efe6';g.fillText(s.card[0],s.tw/2,70);g.globalAlpha=1});
+  /* the title: the boss's name in the knight's hand on a strip of cloth dyed in the boss's colour, the island's line under it */
+  s.tw=700;s.title=jnLayer(s,'title',s.tw,84,()=>{const nm=EN[m].nm,k=s.tw/2,cl=mix(col,'#1c0a14',.68);let fs=37,w;for(;;){g.font='700 '+fs+'px '+PNF;w=g.measureText(nm).width;if(w<=500||fs<=20)break;fs--}
+   s.nw=Math.min(690,Math.max(300,w+132));hbCloth(k-s.nw/2,k+s.nw/2,6,68,1,1,cl,1);for(const e of [-1,1])uiDia(k+e*(w/2+24),32,4.6,7.6);
+   g.textAlign='center';g.lineJoin='round';g.lineWidth=4.4;g.strokeStyle='#17090b';g.strokeText(nm,k,43);g.fillStyle='#fff6e0';g.fillText(nm,k,43);g.font='400 15.5px '+PNF;g.fillStyle='#f3e6c8';g.fillText(s.card[0],k,64)});
   /* the portcullis: iron bars with spikes, lit from the arena behind */
   s.port=jnLayer(s,'port',OW,160,()=>{g.fillStyle=lg(0,0,OW,0,'#14101c','#2c2638','#14101c');for(let x=7;x<OW;x+=15){g.fillRect(x-2.5,0,5,152);g.beginPath();g.moveTo(x-4,152);g.lineTo(x,161);g.lineTo(x+4,152);g.fill()}
    for(let y=8;y<150;y+=24){g.fillRect(0,y,OW,5);g.fillStyle='rgba(255,255,255,.16)';g.fillRect(0,y,OW,1);g.fillStyle='#221c2c'}g.fillStyle=hexA(col,.45);for(let x=7;x<OW;x+=15)g.fillRect(x+1.4,0,1.1,152);g.fillStyle='#8a8494';for(let x=7;x<OW;x+=15)for(let y=10.5;y<150;y+=24){circ(x,y,1.5);g.fill()}});
@@ -8016,10 +8101,9 @@ jnDef('jcGate',{pick:(f,t)=>t.goal==='mini'&&MB[t.mini]?3:0,dur:6.6,
   /* mist over the gulf */
   jxMist(jxFog(s,'fog',1000,170,3,L.cl.lit),-pc*.7-t*22,338+(cy-225)*.4,.6);if(t>.2)jouPass(s,[[jovGateA(s),980,0],[jovGateB(s),120,0]],pc,H+8,1.5);
   jnAmb(s.dx*.6);jxGrade(s,{a:.05});
-  /* the name: 3.1 s, scaling 1.2 to 1 and fading in over 0.3 s; a rule line in the boss's colour grows under it */
-  if(t>=3.1){const u=jnE((t-3.1)/.3),q=1.2-.2*u,tw=s.tw;{const w=tw*.5+70,al=g.globalAlpha;g.globalAlpha=al*u;g.fillStyle=lg(W/2-w,0,W/2+w,0,'rgba(6,3,12,0)','rgba(6,3,12,.62)','rgba(6,3,12,.62)','rgba(6,3,12,0)');g.fillRect(W/2-w,66,2*w,64);g.globalAlpha=al}   /* a soft dark band, so the name is not lost on the emblem behind it */
-   g.save();g.globalAlpha=u;g.translate(W/2,104);g.scale(q,q);g.drawImage(s.title,-tw/2,-44,tw,80);g.restore();
-   const rl=260*u;g.fillStyle=col;g.globalAlpha=u;g.fillRect(W/2-rl/2,107,rl,2);halo(W/2,108,40*u,col,.4*u);g.globalAlpha=1}}});
+  /* the name: at 3.1 s the cloth unrolls from its middle; at both ends the rest of the roll, thinner and thinner */
+  if(t>=3.1){const u=jnE((t-3.1)/.34),w=s.nw*u,r=9*(1-u),y=62;g.save();g.beginPath();g.rect(W/2-w/2-1,y-4,w+2,92);g.clip();g.drawImage(s.title,W/2-s.tw/2,y,s.tw,84);g.restore();
+   if(r>.6){const cl=mix(col,'#1c0a14',.68);g.lineJoin='round';for(const e of [-1,1]){const x=W/2+e*w/2;g.beginPath();g.moveTo(x-r,y+4);g.quadraticCurveTo(x,y,x+r,y+4);g.lineTo(x+r,y+76);g.quadraticCurveTo(x,y+81,x-r,y+76);g.closePath();g.fillStyle=lg(x-r,0,x+r,0,mix(cl,'#ffdcb4',.3),cl,mix(cl,'#0e0508',.5));g.fill();g.strokeStyle='#17090b';g.lineWidth=1.4;g.stroke()}}}}});
 /* ================= jxo: the forge, the chests, the camp and the Count's hall, repainted =================
    The owner, 2026-12-22: "also improve animations of the platform's forging castle and more". Drawing only: no rule, timing, key or text is touched.
    What does not move is painted ONCE into a picture kept in JXO (jxoLay) and only copied each frame; buildCaches empties JXO (jxoDrop), so the pictures
@@ -8206,7 +8290,7 @@ function jxoForge(){
    g.font='700 18px '+PNF;g.textAlign='center';uiTx(f.ar?(f.enh?'Strengthening the ':FTTL[k])+AR[f.ar].n:FTTL[k]+WP[w].n,x,by-10,UIC.gold[2],3.4);g.font='700 15.5px '+PNF;g.strokeStyle='rgba(12,6,18,.92)';g.lineWidth=3;
    {g.globalAlpha=.72+.28*Math.sin(T*6);const t2=sgTx(forgeHint(f));g.fillStyle='#ffd24a';g.strokeText(t2,x,by+30);g.fillText(t2,x,by+30);g.globalAlpha=1}
    g.font='400 13px '+PNF;g.fillStyle='#e8e0f4';g.strokeText(sgKey('tab')+' stops',x,by+44);g.fillText(sgKey('tab')+' stops',x,by+44)}}
- else if(mode==='play'&&!cut&&cleared&&Math.abs(P.x-x)<56&&hnAtF())prompt(x,G-82,'E  forge')}
+ }
 /* drawn right after the hero: the light of the furnace on him, of the hot steel while he hammers, of the camp fire while he rests */
 function jxoFront(){
  if(SCN||PZ||cut)return;
@@ -8747,7 +8831,7 @@ const SHCD=3,SHRET=.6;
 function shRdy(){return !P.shOut&&!(P.shcd>0)}
 function throwShield(){
  if(!shRdy())return;
- if(shK()!=='thr'){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:'You need the Throwing Shield, with sword, spear, trident or fists',l:1.2,c:'#8fdcff'});return}
+ if(shK()!=='thr'){sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:SAVE.she==='thr'&&shOwn('thr')?'Not with this weapon':'Needs the Throwing Shield',l:1.2,c:'#8fdcff'});return}
  const L=shL(),pk=pmK(),v=620*(P.sheath?1.3:1)*pk;P.shOut={x:P.x+P.f*18,y:P.y-28,vx:P.f*v,vy:0,sp:v,k:pk,tr:0,rng:(300+40*L)*pk,d:(12+4*L)*oqWeak(),stun:L>=5,ret:0,hit:[],rh:[],a:0,b:shBounces(L),tg:null};dzShThrow(P.shOut);sfx('shield_throw');P.shcd=SHCD;sgShield()}
 /* the thrown shield no longer passes through foes: it bounces from one to the nearest other (more bounces at higher levels), then flies back */
 const shBounces=L=>L>=5?4:L>=3?3:2;
@@ -9321,7 +9405,7 @@ function upP(dt){
   else if(D.q>0&&(P.w===7?srQok():P.w===4?!(P.dkt>0):P.w===5&&P.vamp?P.kt<=0:!(P.ktk>0))){tap('q');if(P.w===7)srQkey();else throwQ();tutDid('q')}   /* Storm's Rage: Q throws the axe, and calls it back */
   else if(D.g>0&&fists()){tap('g');sfx('ui_deny',{v:.6});pops.push({x:P.x,y:P.y-66,t:P.w===7?'Thunderbolt needs the axe in hand':'Shadow Step needs a dagger in hand',l:1.2,c:P.w===7?AUC[7][1]:'#c58bff'})}
   else if(D.g>0&&P.cds[P.w]<=0){tap('g');tutDid('g');P.cds[P.w]=P.cdt[P.w]=w.cd*P.cdm;P.sk0=SKN[P.w];sw2Sk();P.e=0;P.did=0;P.hs=[];P.gh=1;P.hk=0;P.ht=0;P.hn=0;P.srJ=0;
-   if(!heldTip&&!TUT){heldTip=1;after(1.2,()=>{if(mode==='play'&&!cut)say('Tip: keep G held for a longer, stronger skill. You then wait longer for the next one',3.6)})}}
+   if(!heldTip&&!TUT){heldTip=1;after(1.2,()=>{if(mode==='play'&&!cut&&P.sk0!=='cbo')tipSay('held','Tip: keep G held for a longer, stronger skill. You then wait longer for the next one',3.6)})}}
   else if(D.x>0){tap('x');throwShield()}
    else sw1NoSt(D.e>0&&P.st<w.L.s?'e':D.r>0&&P.st<w.H.s?'r':'')}
  if(P.act){const a=WP[mvW()][P.act];P.e+=dt*(P.aspd||1)*oqSwing();if(!P.did&&P.e>=a.h){P.did=1;strike(P.act)}if(P.e>=a.t)P.act=''}
@@ -10487,8 +10571,8 @@ function kbHeal(den){if(T>=kbBadT&&T-kbBadT<2){kbAll=1;return}
  if(den&&kbTry++>0&&S>1){scM=SCAP=Math.max(1,S-.5);fit()}
  dirty=true;
  /* the other pictures that are painted once */
- if(VIG){kbFree(VIG.l);kbFree(VIG.r);kbFree(VIG.red);VIG=null}if(DRK){kbFree(DRK.c);DRK=null}if(wtC){kbFree(wtC.sh);kbFree(wtC.ca);wtC=null}if(TLC){kbFree(TLC.c);TLC=null}
- hudC.forEach(p=>kbFree(p[0]));hudS=0;for(const o of [cboSk,cboAr,hbPg,hbBl])for(const k in o){kbFree(o[k]);delete o[k]}for(const k in HALO)delete HALO[k];for(const k in COLM)delete COLM[k];for(const k in TRJI)delete TRJI[k];if(FG)FG.cs=0}
+ if(VIG){kbFree(VIG.l);kbFree(VIG.r);kbFree(VIG.red);kbFree(VIG.sl);kbFree(VIG.sr);VIG=null}if(DRK){kbFree(DRK.c);DRK=null}if(wtC){kbFree(wtC.sh);kbFree(wtC.ca);wtC=null}if(TLC){kbFree(TLC.c);TLC=null}
+ hudC.forEach(p=>kbFree(p[0]));hudS=0;if(PSBK){kbFree(PSBK.c);PSBK=null}for(const o of [cboSk,cboAr,hbPg,hbBl])for(const k in o){kbFree(o[k]);delete o[k]}for(const k in HALO)delete HALO[k];for(const k in COLM)delete COLM[k];for(const k in TRJI)delete TRJI[k];if(FG)FG.cs=0}
 /* before an island's layers are painted: the old ones give their memory back */
 function kbDrop(){for(const c of kbLayers())kbFree(c);for(const c of kbL)kbFree(c);kbL=[];kbI=0;kbAll=1;kbT=Math.min(kbT,T-.7)}
 /* paints the layers; a painting that fails is tried again on the next frames (three times) instead of never */
@@ -11151,14 +11235,14 @@ function izSpring(p){const q=p.bt>0?1-p.bt/.3:1,hh=9.5*(.42+.58*q),n=Math.max(1,
 /* a ledge that falls: cracks that split turf and rock, wide above and thin below, loose stones under them; once somebody stands on it the cracks glow */
 function izCrack(p){const sd=(p.x*7+p.y*3)|0,n=Math.max(2,Math.round(p.w/62)),C=IZM&&IZM.c===th?IZM.ST:{body:'#8a8078',lit:'#c8beb0'},L=[];for(let i=0;i<n;i++){let x=p.x+p.w*(i+.5+(hsh(i,sd)-.5)*.44)/n,y=p.y-4;const s=hsh(i,sd+1)<.5?-1:1,P=[[x,y,2.7]];for(let j=1;j<6;j++){x+=s*(j%2?-1:1)*(2.4+5*hsh(i*7+j,sd))+s*.8;y+=5.4+2.6*hsh(j,sd+i);P.push([x,y,2.7*(1-j/5.4)+.25])}L.push(P)}
  const D=k=>{g.beginPath();for(const P of L){g.moveTo(P[0][0]-P[0][2]*k,P[0][1]);for(let j=1;j<6;j++)g.lineTo(P[j][0]-P[j][2]*k,P[j][1]);for(let j=5;j>=0;j--)g.lineTo(P[j][0]+P[j][2]*k,P[j][1]);g.closePath();const q=P[2],b=P[3][0]>q[0]?-1:1;g.moveTo(q[0],q[1]-1.2*k);g.lineTo(q[0]+b*7,q[1]+4);g.lineTo(q[0],q[1]+1.4*k);g.closePath()}g.fill()};
- g.save();g.translate(1.2,.7);g.fillStyle='rgba(255,240,214,.4)';D(1);g.restore();g.fillStyle='#120a0c';D(1.1);if(p.ct>0){g.globalAlpha=.6+.4*Math.sin(T*38);g.fillStyle='#ffb43c';D(.8);g.fillStyle='#fff2c0';D(.3);g.globalAlpha=1}
+ g.save();g.translate(1.2,.7);g.fillStyle='rgba(255,240,214,.4)';D(1);g.restore();g.fillStyle='#120a0c';D(1.1);if(p.ct>0){g.globalAlpha=.6+.4*Math.sin(T*10);g.fillStyle='#ffb43c';D(.8);g.fillStyle='#fff2c0';D(.3);g.globalAlpha=1}
  for(let i=0;i<n;i++)for(let k=0;k<2;k++){const P=L[i][5],h=hsh(i*2+k,sd+3),f=p.ct>0?(T*2.2+h)%1:0,x=P[0]+(k?9:-4)+(h-.5)*8,y=P[1]+4+k*3+f*36,z=(k?2.2:3.4)+1.6*h,V=[[-1,.1],[-.35,-.8],[.6,-.7],[1.05,.15],[.4,.85],[-.5,.75]];g.globalAlpha=1-f;for(const [e,c] of [[1.2,'#120a0c'],[0,mix(C.body,C.lit,k?.1:.35)]]){g.fillStyle=c;g.beginPath();V.forEach((v,m)=>{const a=x+v[0]*(z+e),b=y+v[1]*(z*.8+e);m?g.lineTo(a,b):g.moveTo(a,b)});g.closePath();g.fill()}g.globalAlpha=1}}
 function izMarks(p){if(p.dead)return;if(p.mvx){const a=.4+.18*Math.sin(T*4),m=p.x+p.w/2;izShard(m-p.w/2-9,p.y+11,-1,a);izShard(m+p.w/2+9,p.y+11,1,a)}if(p.cr)izCrack(p);if(p.bo)izSpring(p)}
 /* the shadow of whoever stands, jumps or flies at x,y: it lies on the floor below, smaller and fainter the higher that is (in a scene at the feet, as the scene has its own floor) */
 function izShade(x,y,w,a){let b=SCN?y:x>GX0-5&&x<WW+5?G:null;if(!SCN)for(const p of PL)if(!p.dead&&x>p.x-6&&x<p.x+p.w+6&&p.y>=y-1&&(b===null||p.y<b))b=p.y;if(b===null)return;const q=clamp(1-(b-y)/260,.3,1);g.fillStyle='rgba(0,0,0,'+(a*q).toFixed(3)+')';g.beginPath();g.ellipse(x,b+2,w*q,4*q,0,0,TAU);g.fill()}
 /* ---------- the way out ---------- */
 /* a signpost: a crooked post, one board cut to a point, the words burnt into it; the arrow over it bobs */
-function izSign(x,y){const W1={sh:'#5a3418',body:'#a06a34',lit:'#e2b070'},r=jnR(5),ik='#1a0e08',B=e=>{g.beginPath();g.moveTo(x-33-e,y-79-e);g.lineTo(x+22,y-80.5-e);g.lineTo(x+39+e*1.4,y-67);g.lineTo(x+22,y-54.5+e);g.lineTo(x-32-e,y-55.5+e);g.lineTo(x-29-e*.6,y-67);g.closePath()};
+function izSign(x,y,ai){if(!ai&&wtY()!==null&&!oqIn()&&y>wtLv){aiSignPost(x,y);g.save();g.beginPath();g.rect(x-80,y-200,160,200-AISG-8.5);g.clip();izSign(x,y-AISG,1);g.restore();return}const W1={sh:'#5a3418',body:'#a06a34',lit:'#e2b070'},r=jnR(5),ik='#1a0e08',B=e=>{g.beginPath();g.moveTo(x-33-e,y-79-e);g.lineTo(x+22,y-80.5-e);g.lineTo(x+39+e*1.4,y-67);g.lineTo(x+22,y-54.5+e);g.lineTo(x-32-e,y-55.5+e);g.lineTo(x-29-e*.6,y-67);g.closePath()};
  g.strokeStyle=ik;g.lineWidth=9.6;g.lineCap='butt';g.beginPath();g.moveTo(x-1,y+1);g.lineTo(x+1,y-86);g.stroke();izBeam(x-1,y+1,x+1,y-85,7,W1,r);g.fillStyle=ik;g.beginPath();g.moveTo(x-10,y+2);g.lineTo(x-6,y-6);g.lineTo(x,y-8);g.lineTo(x+7,y-5);g.lineTo(x+11,y+2);g.fill();g.fillStyle='#8a8478';g.beginPath();g.moveTo(x-8,y+1);g.lineTo(x-5,y-4.6);g.lineTo(x,y-6.4);g.lineTo(x+6,y-4);g.lineTo(x+9,y+1);g.fill();
  B(1.6);g.fillStyle=ik;g.fill();B(0);g.fillStyle=lg(0,y-80,0,y-54,W1.lit,W1.body,mix(W1.body,W1.sh,.6));g.fill();g.save();B(0);g.clip();g.strokeStyle='rgba(74,38,14,.45)';g.lineWidth=.9;g.beginPath();for(let i=0;i<9;i++){const a=x-32+r()*50,b=y-78+r()*22;g.moveTo(a,b);g.quadraticCurveTo(a+8,b+(r()-.5)*2,a+12+r()*12,b+(r()-.5)*1.4)}g.moveTo(x-34,y-67.4);g.lineTo(x+40,y-67);g.stroke();g.restore();
  g.fillStyle='#4a4a54';for(const [a,b] of [[-26,-74],[-26,-60],[19,-74.5],[19,-60]]){circ(x+a,y+b,1.5);g.fill()}g.font='bold 9.8px '+FB;g.textAlign='center';g.fillStyle='rgba(255,226,170,.55)';g.fillText('NEXT ISLAND',x+1,y-62.5,66);g.fillStyle='#2a1408';g.fillText('NEXT ISLAND',x+1,y-63.3,66);
@@ -11277,7 +11361,7 @@ function izCart(M,x,y,r){const ik='#1a0e10',W1={sh:'#4a2a18',body:'#8f5c30',lit:
 /* the place of the campfire: a ring of stones, charred logs, a log to sit on */
 function izHearth(M,x,y,r){const sn=M.T.cv==='snow';izLog(M,x-46,y-1,44,7.4,r);if(sn)izCap(M,r,x-45,y-15,38);for(let i=0;i<5;i++)izSt(x-19+i*8,y-6.4+(i%2),7.4,5.4,r,M.ST,.3,M.K.ik,{iw:.9});const C={sh:'#1c1212',body:'#4a2e22',lit:'#9a5c34'};for(const [a,b,c,d] of [[x-12,y-1,x+7,y-11],[x+12,y-1,x-6,y-12],[x-3,y,x+2,y-13]]){g.strokeStyle='#140a0a';g.lineWidth=6.2;g.lineCap='round';g.beginPath();g.moveTo(a,b);g.lineTo(c,d);g.stroke();izBeam(a,b,c,d,4.2,C,r)}g.lineCap='butt';for(let i=0;i<5;i++)izSt(x-22+i*9.4,y-3.6+(i%2)*1.4,9,7,r,M.ST,.62,M.K.ik,{iw:1})}
 /* ---------- the beacon on a summit: an iron basket on the pile of stones, a clear fire, a soft pillar of light over it ---------- */
-function izBeacon(x,y){const f=.9+.1*Math.sin(T*9);pillar(x,y-46,92,330,'#ffd078',.3*f);pillar(x,y-46,38,300,'#fff0c0',.26*f);halo(x,y-58,66,'#ffb84a',.7*f);const I={sh:'#1c1c24',body:'#3a3c48',lit:'#8a94a6'};g.lineCap='round';g.fillStyle='#120c12';g.beginPath();g.moveTo(x-16,y-52);g.lineTo(x+16,y-52);g.lineTo(x+9.6,y-34);g.lineTo(x-9.6,y-34);g.fill();g.fillStyle='#8a2e10';g.beginPath();g.moveTo(x-13,y-50);g.lineTo(x+13,y-50);g.lineTo(x+7.6,y-36);g.lineTo(x-7.6,y-36);g.fill();
+function izBeacon(x,y){const f=.9+.1*Math.sin(T*9);aiBeam(x,y-46,92,330,'#ffd078',.42*f);aiBeam(x,y-46,38,300,'#fff0c0',.4*f);halo(x,y-58,66,'#ffb84a',.7*f);const I={sh:'#1c1c24',body:'#3a3c48',lit:'#8a94a6'};g.lineCap='round';g.fillStyle='#120c12';g.beginPath();g.moveTo(x-16,y-52);g.lineTo(x+16,y-52);g.lineTo(x+9.6,y-34);g.lineTo(x-9.6,y-34);g.fill();g.fillStyle='#8a2e10';g.beginPath();g.moveTo(x-13,y-50);g.lineTo(x+13,y-50);g.lineTo(x+7.6,y-36);g.lineTo(x-7.6,y-36);g.fill();
  izFire(x,y-49,29,47,'#ffa42a',2);for(let i=-2;i<=2;i++){g.strokeStyle=mix(I.sh,I.lit,.34+.16*i);g.lineWidth=2.4;g.beginPath();g.moveTo(x+i*3.4,y-35);g.quadraticCurveTo(x+i*7,y-40,x+i*7.4,y-53-(i%2?2:0));g.stroke()}g.fillStyle=lg(x-15,0,x+15,0,I.sh,I.body,I.lit);g.fillRect(x-15,y-49.4,30,3.6);g.fillRect(x-8.6,y-37,17.2,3.2);g.lineCap='butt'}
 /* the carpet of the castle: seen a little from above, gold along its edges, diamonds woven into it, fringes at both ends */
 function izCarpet(x0,x1,y0,y1,r){const ik='#1a0610',h=y1-y0,P=e=>{g.beginPath();g.moveTo(x0+5-e,y0-e*.7);g.lineTo(x1-5+e,y0-e*.7);g.lineTo(x1+4+e,y1+e);g.lineTo(x0-4-e,y1+e);g.closePath()};
@@ -11325,6 +11409,53 @@ const IZCR=[izCr0,izCr1,izCr2,izCr3,izCr4,izCr5],IZCC=['#f0607a','#e8a04a','#7ab
 function izReef(M,x,y,h,r,bg,hz){const k=Math.floor(r()*6),c=IZCC[Math.floor(r()*IZCC.length)];IZCR[k](x,y,h*[1,.92,.62,.95,1.04,.62][k],izLiv(c,bg,hz),r,hz?0:M.K.ik)}
 function drawBg(){if(th.castle)jxoLive();else izDrawBg()}
 /* ---------- world props ---------- */
+/* ================= ai: the islands under the magnifying glass (the owner: "make it less sloppy", "find bugs and fix them") =================
+   Painters only, and one placement without dice. Nothing here throws rnd(): the recorded fights stay the same. */
+const aiC={};
+/* a soft glow of any width and height (the round halo stretched): never a rectangle of light */
+function aiGlow(x,y,rx,ry,c,a){g.save();g.translate(x,y);g.scale(rx/20,ry/20);halo(0,0,20,c,a);g.restore()}
+/* the chase: the red of the breaking edge was a band with a hard side from the sky to the lower edge of the screen. Now it glows out of the tear itself */
+function aiChase(){const x=GX0-cam,y=G-camY;aiGlow(x+14,y-30,120,330,'#ff3020',.5);aiGlow(x+6,y+6,70,150,'#ff5a28',.42)}
+/* the lightning's warning: its shaft of light was a hard-edged rectangle. A beam with soft sides; the ring on the floor still shows exactly where it hits */
+function aiShaft(z,c1,p){const a=(.12+.2*p).toFixed(3),r=z.r,q=g.createLinearGradient(z.x-r,0,z.x+r,0),c0='rgba('+c1+',0)',ca='rgba('+c1+','+a+')';
+ /* full strength over the width that hits, less 5 units of soft side each: the beam does not read narrower than the blow */
+ q.addColorStop(0,c0);q.addColorStop(.057,'rgba('+c1+','+(a*.5).toFixed(3)+')');q.addColorStop(.114,ca);q.addColorStop(.886,ca);q.addColorStop(.943,'rgba('+c1+','+(a*.5).toFixed(3)+')');q.addColorStop(1,c0);g.fillStyle=q;g.fillRect(z.x-r,-900,r*2,G+900);
+ g.fillStyle=lg(z.x-r*.22,0,z.x+r*.22,0,'rgba('+c1+',0)','rgba(255,255,255,'+(.08+.26*p).toFixed(3)+')','rgba('+c1+',0)');g.fillRect(z.x-r*.22,-900,r*.44,G+900)}
+/* a ledge about to break (the timed event, a shattering blow): it was a red slab flashing five times a second. Now the stone itself tells it: cracks open and glow,
+   chips trickle, a red glow swells under the ledge (it breathes less than twice a second) */
+function aiWarn(p){const u=clamp(1-p.warn/1.5,0,1),b=.82+.18*Math.sin(T*9),m=p.x+p.w/2;
+ aiGlow(m,p.y+8,p.w*.62+14,26+10*u,'#ff3524',(.5+.4*u)*b);
+ g.save();g.translate(p.x-p.x0,0);izCrack({x:p.x0,y:p.y,w:p.w,ct:1});g.restore();   /* from its resting place: the cracks of a moving ledge keep their shape (their dice hang on x) */
+ g.strokeStyle='rgba(255,84,56,'+((.55+.4*u)*b).toFixed(2)+')';g.lineWidth=1.4+1.2*u;g.lineCap='round';g.beginPath();g.moveTo(p.x+4,p.y-.6);g.lineTo(p.x+p.w-4,p.y-.6);g.stroke();g.lineCap='butt'}
+/* the summit's beacon: its pillar of light ended in a straight cut at the basket. This one swells out of the fire and has no foot */
+function aiBeamCv(c){let v=aiC[c];if(!v){const k=rgbOf(c).join(',');v=document.createElement('canvas');v.width=32;v.height=96;const x=v.getContext('2d');let q=x.createLinearGradient(0,0,0,96);
+  q.addColorStop(0,'rgba('+k+',0)');q.addColorStop(.5,'rgba('+k+',.35)');q.addColorStop(.77,'rgba('+k+',.95)');q.addColorStop(.81,'rgba('+k+',.62)');q.addColorStop(.85,'rgba('+k+',.13)');q.addColorStop(.89,'rgba('+k+',0)');x.fillStyle=q;x.fillRect(0,0,32,96);
+  x.globalCompositeOperation='destination-in';q=x.createLinearGradient(0,0,32,0);q.addColorStop(0,'rgba(0,0,0,0)');q.addColorStop(.28,'rgba(0,0,0,.7)');q.addColorStop(.5,'rgba(0,0,0,1)');q.addColorStop(.72,'rgba(0,0,0,.7)');q.addColorStop(1,'rgba(0,0,0,0)');x.fillStyle=q;x.fillRect(0,0,32,96);aiC[c]=v}return v}
+function aiBeam(x,y,w,h,c,a){const al=g.globalAlpha;g.globalAlpha=al*a;g.drawImage(aiBeamCv(c),x-w/2,y-h,w,h*1.22);g.globalAlpha=al}   /* laid over, not added: on a light sky added light was a white hole; its foot ends at the basket, the stones keep their ink */
+/* wind: eighteen equal white lines became long pointed streaks of the sky's own light, each of its own length, thickness and speed, with a slight bend */
+function aiWind(d){const c=mix(th.sky[2]||'#ffffff','#ffffff',.45),k=rgbOf(c).join(',');g.fillStyle='rgba('+k+',.8)';g.beginPath();
+ for(let i=0;i<15;i++){const L=40+hsh(i,5)*110,w=1.5+hsh(i,8)*2.3,y=28+hsh(i,3)*330,sp=520+hsh(i,2)*300,x=((hsh(i,7)*(W+160)+T*d*sp)%(W+160)+W+160)%(W+160)-80,b=(hsh(i,11)-.5)*7;
+  g.moveTo(x-d*L*.5,y);g.quadraticCurveTo(x,y+b-w,x+d*L*.5,y);g.quadraticCurveTo(x,y+b+w,x-d*L*.5,y)}g.fill()}
+/* the exit sign on a flooded island: its board stood under the surface and the words were washed out. The post is longer there, the board stands dry */
+const AISG=38;
+function aiSignPost(x,y){const W1={sh:'#5a3418',body:'#a06a34',lit:'#e2b070'},ik='#1a0e08';g.strokeStyle=ik;g.lineWidth=9.6;g.lineCap='butt';g.beginPath();g.moveTo(x-1,y+1);g.lineTo(x-.75,y-AISG-12);g.stroke();izBeam(x-1,y+1,x-.75,y-AISG-12,7,W1,jnR(5));
+ g.fillStyle=ik;g.beginPath();g.moveTo(x-10,y+2);g.lineTo(x-6,y-6);g.lineTo(x,y-8);g.lineTo(x+7,y-5);g.lineTo(x+11,y+2);g.fill();g.fillStyle='#8a8478';g.beginPath();g.moveTo(x-8,y+1);g.lineTo(x-5,y-4.6);g.lineTo(x,y-6.4);g.lineTo(x+6,y-4);g.lineTo(x+9,y+1);g.fill()}
+/* the "E forge" sign was painted before the hero, so the weapon on his back covered its first letter. It is painted with the other signs now, over him */
+function aiForgeP(){if(CUR.forge&&gs.fx!==undefined&&!FG&&cleared&&Math.abs(P.x-gs.fx)<56&&hnAtF())prompt(gs.fx,hnFy()-82,'E  forge')}
+/* a chest of a flooded island could stand inside the smithy (the smithy's ledge takes a low ledge over, the chest's too). It moves to the nearest quiet ledge beside it; no dice */
+function aiChestOff(x0){for(const c of chests){if(Math.abs(c.y-gs.hnFy)>3||c.x<x0-24||c.x>x0+HNLW+24)continue;
+  const q=PL.filter(p=>!p.hnF&&!p.mvx&&!p.cr&&!p.bo&&!p.dead&&p.w>=60&&(p.x+p.w/2<x0-30||p.x+p.w/2>x0+HNLW+30)&&!(Math.abs(p.y-gs.hnFy)<3&&p.x<x0+HNLW&&p.x+p.w>x0)).sort((a,b)=>Math.abs(a.x+a.w/2-c.x)-Math.abs(b.x+b.w/2-c.x))[0];
+  if(q){c.x=q.x+q.w/2;c.y=q.y}}}
+/* a shaken or knocked picture left a black bar at the screen's edge (up to 14 units wide). The strip beside the gap (three times as wide) is stretched over it: nothing is doubled, nothing smeared */
+function aiBars(){let dx=(shake>.5?shx:0)+(DR.kx?Math.round(DR.kx*S)/S:0),dy=(shake>.5?shy:0)+(DR.ky?Math.round(DR.ky*S)/S:0);if(!dx&&!dy)return;
+ let z=1,qx=W/2,qy=H/2;if(SCN){const s=SCN;z=1+(s.zs-1)*clamp((s.d-s.t)/.4,0,1);if(!(z>1.002))z=1;else{qx=clamp(s.fxs-cam,W/2/z,W-W/2/z);qy=clamp(s.fys-camY,H/2/z,H-H/2/z)}}
+ const L=Math.ceil((W/2-qx*z+dx)*S),R=Math.floor((W/2+(W-qx)*z+dx)*S),Tp=Math.ceil((H/2-qy*z+dy)*S),Bt=Math.floor((H/2+(H-qy)*z+dy)*S),cw=cv.width,ch=cv.height;
+ g.save();g.setTransform(1,0,0,1,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over';
+ if(L>0&&L<cw/5)g.drawImage(cv,L,0,3*L,ch,0,0,4*L,ch);if(R<cw&&R>cw*4/5){const n=cw-R;g.drawImage(cv,R-3*n,0,3*n,ch,R-3*n,0,4*n,ch)}
+ if(Tp>0&&Tp<ch/5)g.drawImage(cv,0,Tp,cw,3*Tp,0,0,cw,4*Tp);if(Bt<ch&&Bt>ch*4/5){const n=ch-Bt;g.drawImage(cv,0,Bt-3*n,cw,3*n,0,Bt-3*n,cw,4*n)}
+ g.restore()}
+/* the beacon's basket hung a hand's breadth over its pile of stones: an iron stem and a foot carry it now */
+function aiStem(x,y){const I={sh:'#1c1c24',body:'#3a3c48',lit:'#8a94a6'};g.fillStyle='#120c12';g.fillRect(x-3.3,y-34.4,6.6,7.4);g.fillRect(x-7.6,y-29.6,15.2,3.6);g.fillStyle=lg(x-6,0,x+6,0,I.sh,I.body,I.lit);g.fillRect(x-2,y-34.4,4,6);g.fillRect(x-6.4,y-28.6,12.8,1.6)}
 function drawPlat(p){
  if(p.dead>1.5||p.x+p.w<cam-40||p.x>cam+W+40)return;
  if(!p.cv)p.cv=izPlat(p);
@@ -11332,8 +11463,7 @@ function drawPlat(p){
  g.globalAlpha=p.dead>0?clamp(1-p.dead/1.5,0,1):1;
  const pc=p.cv;blit(pc,p.x-pc.ox+(p.ct>0?(rnd()-.5)*3:0),p.y-pc.oy);
  if(ckIsle())ckLedgeWx(p);
- if(p.warn>0){g.globalAlpha=.35+.3*Math.sin(T*30);g.fillStyle='#ff2a2a';rr(p.x-6,p.y-4,p.w+12,16,6);g.fill()}
- g.globalAlpha=1;izMarks(p)}
+ g.globalAlpha=1;izMarks(p);if(p.warn>0&&!p.dead)aiWarn(p)}
 function prompt(x,y,t){t=sgTx(t);const m=/^(\S{1,9}) {2}(.+)$/.exec(t),f='700 16px '+PNF;let kw=0;if(m){g.font='700 '+(16*.72)+'px '+PNF;kw=Math.max(16,Math.ceil(g.measureText(m[1]).width+9.6))+6}g.font=f;const s=m?m[2]:t,w=g.measureText(s).width+kw+18,Q=hbCut(x-w/2,y-19,w,23.5,Math.round(w)%37,.8);
  g.save();hbDrop(Q,.6,2,.42);const tip=[[x-7,y+3.4],[x+7,y+3.4],[x+.4,y+11]],pp=()=>{pnPath(Q);g.fillStyle=lg(0,y-19,0,y+5,'#fffaea','#f4e4bc','#e0c690');g.fill()};g.lineJoin='round';g.strokeStyle='#1e0e0a';g.lineWidth=2.6;pnPath(tip);g.stroke();pnPath(Q);g.stroke();pnPath(tip);g.fillStyle='#e0c690';g.fill();pp();g.restore();
  let a=x-w/2+9;if(m)a=uiKey(m[1],a,y-7.4,16)+6;g.font=f;g.textAlign='left';g.fillStyle=HBI;g.fillText(s,a,y-2);g.textAlign='center'}
@@ -12324,8 +12454,8 @@ const STFAR={x:-1,y:-26.6,a:2.86,s:.62,sh:1,hip:1};
 const stowFar=(by,n)=>stowPic(4,by,n<0?-1:n>1?1:0,0,STFAR);
 function qvPic(x,y,a,k){g.save();g.translate(x,y);g.rotate(a);g.scale(k||1,k||1);g.lineJoin='round';g.lineCap='round';
  /* the arrows: feathers in a loose bundle, some longer, some shorter */
- for(const [dx,h,r,c] of [[2.5,-6.6,.2,'#efe6d4'],[-2.6,-7.2,-.2,'#c93a3a'],[.9,-9,.07,'#e8574a'],[-.9,-8,-.06,'#f8f2e4']]){g.save();g.translate(dx,0);g.rotate(r);g.strokeStyle=OL;g.lineWidth=2.1;g.beginPath();g.moveTo(0,1);g.lineTo(0,h-2.2);g.stroke();g.strokeStyle='#d8b070';g.lineWidth=.9;g.stroke();
-  g.fillStyle=c;g.strokeStyle=OL;g.lineWidth=.8;g.beginPath();g.moveTo(0,h+5.2);g.quadraticCurveTo(-2.3,h+3.2,-2,h-1.2);g.lineTo(0,h+.4);g.lineTo(2,h-1.2);g.quadraticCurveTo(2.3,h+3.2,0,h+5.2);g.closePath();g.fill();g.stroke();g.restore()}
+ for(const [dx,h,r,c] of [[2.5,-6.6,.2,'#dfe8f4'],[-2.6,-7.2,-.2,'#c93a3a'],[.9,-9,.07,'#e8574a'],[-.9,-8,-.06,'#eef3fa']]){g.save();g.translate(dx,0);g.rotate(r);g.strokeStyle=OL;g.lineWidth=2.1;g.beginPath();g.moveTo(0,1);g.lineTo(0,h-2.2);g.stroke();g.strokeStyle='#d8b070';g.lineWidth=.9;g.stroke();
+  g.fillStyle=c;g.strokeStyle=OL;g.lineWidth=.8;g.beginPath();g.moveTo(0,h+5.4);g.lineTo(-2.1,h+3);g.lineTo(-2.1,h-2);g.lineTo(0,h+.6);g.lineTo(2.1,h-2);g.lineTo(2.1,h+3);g.closePath();g.fill();g.stroke();g.lineWidth=.55;g.beginPath();g.moveTo(0,h+5.4);g.lineTo(0,h+.6);g.moveTo(-2.1,h+1.2);g.lineTo(0,h+3.2);g.lineTo(2.1,h+1.2);g.stroke();g.restore()}   /* ah: straight vanes with a quill and a notch: the round pale ones beside the head read as a waving hand */
  g.strokeStyle='#1c0f06';g.lineWidth=1.3;g.fillStyle=lg(-3.8,0,3.8,0,'#b0733e','#7c4a24','#40220e');g.beginPath();g.moveTo(-3.9,-.6);g.lineTo(3.9,-.6);g.lineTo(3,16.4);g.quadraticCurveTo(0,19,-3,16.4);g.closePath();g.fill();g.stroke();
  g.strokeStyle='rgba(255,214,160,.55)';g.lineWidth=.8;g.setLineDash([1.6,1.3]);g.beginPath();g.moveTo(-1.9,3);g.lineTo(-1.6,14.4);g.stroke();g.setLineDash([]);
  g.strokeStyle='#4a3208';g.lineWidth=.9;g.fillStyle=lg(-4,0,4,0,'#ffe9a0','#d9a43a','#946812');g.beginPath();g.rect(-4.3,-1.5,8.6,2.9);g.fill();g.stroke();g.beginPath();g.rect(-3.6,11.6,7.1,2);g.fill();g.stroke();
@@ -12877,16 +13007,41 @@ function rvVHelmF(st){const H=AXHM[st];g.save();g.lineCap='butt';const b=()=>{g.
 /* a wolf's ear plates from the front, over the ears (vtHead) */
 function rvEarsF(st){const H=AXHM[st],q=[0,.46,.58,.74,1][st];g.save();g.lineJoin='round';for(const s of [-1,1]){const ax=s*1.7,ay=-7.9,bx=s*8.2,by=-5.2,tx=s*7.1,ty=-17.9-(q>=1?.6+st*.5:0);g.beginPath();g.moveTo(ax,ay);g.lineTo(lerp(ax,tx,q),lerp(ay,ty,q));if(q<1)g.lineTo(lerp(bx,tx,q)-s*.2,lerp(by,ty,q)+1.2);g.lineTo(bx,by);g.closePath();g.fillStyle=lg(ax,0,bx,0,s>0?H[5]:H[4],s>0?H[4]:H[5]);g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
   g.strokeStyle=H[3];g.lineWidth=.7;g.beginPath();g.moveTo(lerp(ax,bx,.24),lerp(ay,by,.24)-.9);g.lineTo(lerp(lerp(ax,bx,.5),tx,q*.8),lerp(lerp(ay,by,.5),ty,q*.8));g.stroke()}g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+/* ---------- ah: the hero under the magnifying glass (the owner: "make it less sloppy", "also try to find bugs and fix them"). Only drawing. */
+/* does the hero blink now? Only when he was struck. P.hurt is also the cover of a skill, of a vampire's or phantom's dash, of the trident's
+   burst and of Shadow Step, and its last fifth of a second made him vanish twice after every skill although nothing had touched him.
+   v: the world's hero (PSMD), who keeps the marks: struck = his health went down or P.lh began again since the last picture (a blow, a fall,
+   the water, the rock), or a goblin ducked. Never read by a rule; named gx... as all the painter's own marks on P are (the recorder of the 77 fights leaves those out) */
+function ahBlink(v){if(!v)return P.hurt>0;
+ if(P.hp<(P.gxAhp===undefined?P.hp:P.gxAhp)-1e-9||P.lh<(P.gxAlh||0)-1e-9||P.dk>0){P.gxAst=1;if(!(P.dk>0))P.gxAt=T}else if(!(P.hurt>0))P.gxAst=0;
+ P.gxAhp=P.hp;P.gxAlh=P.lh;return P.hurt>0&&!!P.gxAst}
+/* Earthshaker (the axe's held skill) begins each further slam at P.e=.08: the picture leapt from the axe in the floor to the axe over the
+   head and the body 10 up, in one picture. e0: where this slam's clock began; the wind-up now starts from the end of the last blow */
+function ahSlam(){const e0=P.hk&&P.hn>0?.08:0,u=clamp((P.e-e0)/(.25-e0),0,1),s=ease(clamp((P.e-.25)/.095,0,1));
+ return{ang:P.e<.25?lerp(e0?1.3:-.3,-3,e0?ease(u):eOut(u)):lerp(-3,1.3,s),dy:P.e<.35?-16*Math.sin(clamp((P.e-e0)/(.35-e0),0,1)*PI):0,lean:e0&&P.e<.25?lerp(.2,-.1,ease(u)):lerp(-.1,.2,s)}}
 function drawP(){if(cboDrawP())return;
  {const c=gs&&gs.ck;if(c&&PSMD&&!PZ&&!cut&&!SCN){const z=ckPose(),n=!!z&&!!z.nw;if(!n&&c.gxnw&&!z&&!P.act&&!P.sk0){P.gxWo=undefined;P.wsw=.3}c.gxnw=n}}   /* off the rock: the weapon is drawn from his back */
  const o=P.gxWo,q=P.wsw,w=P.w;P.gxWp=0;
  if(!(q>0)||o===undefined||o===w||P.act||P.sk0||PZ||FG||cut||SCN)return drawPq();
  if(q>WSA){P.w=o;P.gxWp=1;P.wsw=.3*clamp(1-(q-WSA)/(.3-WSA),.001,1)}else if(q>WSB){P.gxWp=2;P.gxWu=1-(q-WSB)/(WSA-WSB);P.wsw=.3}else{P.gxWp=3;P.wsw=.3*q/WSB}
  try{drawPq()}finally{P.w=w;P.wsw=q;P.gxWp=0}}
+/* ---------- psb: a struck hero flashes, he never disappears. For the first tenth of a second he is red (that was the blow), then he flickers pale as long as
+   nothing can strike him again. Until 2.3.0 he was simply not painted in every other twentieth of a second: in the middle of a crowd or in front of a boss
+   the player lost sight of him just when it mattered. He is painted aside (PSBK, one picture), washed with the colour, and laid where he stands ---------- */
+let PSBK=null,psbOn=0;
+const PSBX=-210,PSBY=-230,PSBW=420,PSBH=330;
+function psBlink(red){
+ if(!PSBK||PSBK.s!==S){if(PSBK)kbFree(PSBK.c);const p=mkCv(PSBW,PSBH);PSBK={s:S,c:p[0],x:p[1]}}
+ const m=g.getTransform(),dx=m.a*(P.x+PSBX)+m.e,dy=m.d*(P.y+PSBY)+m.f,ox=m.a?(Math.round(dx)-dx)/m.a:0,oy=m.d?(Math.round(dy)-dy)/m.d:0,x0=P.x+PSBX+ox,y0=P.y+PSBY+oy,x=PSBK.x;   /* on whole dots, so he stays sharp */
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-over';x.clearRect(0,0,PSBK.c.width,PSBK.c.height);x.setTransform(S,0,0,S,-x0*S,-y0*S);
+ psbOn=1;try{onto(x,drawPq)}finally{psbOn=0;x.restore()}
+ x.save();x.setTransform(1,0,0,1,0,0);x.globalAlpha=1;x.globalCompositeOperation='source-atop';x.fillStyle=red?'rgba(214,22,38,.55)':'rgba(255,238,206,.42)';x.fillRect(0,0,PSBK.c.width,PSBK.c.height);x.restore();
+ g.drawImage(PSBK.c,x0,y0,PSBK.c.width/S,PSBK.c.height/S)}
 function drawPq(){rvUse();
  /* while camp is being made the hero drops whatever they were doing: no blink, no skill pose, no swing */
- const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&P.scKO)||dzPose()||cboPose()||hnPose()||ckPose()||null;   /* a scene's pose (PZ) */
- if(P.hurt>0&&Math.floor(T*20)%2&&!P.sk0&&P.dash<=0&&!cut&&!camp&&!(pz&&pz.nb))return;
+ const camp=!FG&&!!CAMPA&&CAMPA.t<CAMPD,pz=PZ||(mode==='lose'&&(P.scKO||falPose()))||dzPose()||cboPose()||hnPose()||ckPose()||null;   /* a scene's pose (PZ), or his fall (fal) */
+ if(!psbOn&&pz&&pz.red&&!FG)return psBlink(1);
+ if(!psbOn&&ahBlink(PSMD&&!pz&&!camp&&!FG)&&mode!=='lose'&&!cut&&!camp&&!(pz&&pz.nb)){const rd=T-(P.gxAt===undefined?-9:P.gxAt)<.13;if(rd||Math.floor(T*20)%2&&!P.sk0&&P.dash<=0)return psBlink(rd)}
  const wn=FG?0:mvW(),w=pz&&pz.w!==undefined&&!FG?pz.w:wn,sx=!FG&&P.w===7&&wn===4,air=pz?!!pz.air:!P.on,mv=!pz&&P.mv&&P.on&&!oqpOn(),sk=shK(),vp=P.vamp,ph=P.wt,k0=camp||pz?'':P.sk0,wp=P.gxWp|0,jk=JXJ?'~':!PSMD||PZ||camp||FG||mode==='lose'?null:psjKey(pz,k0,air,mv,w,sx),jd=JXJ?.13:pz?.07:P.act||k0?.045:.09,jw=!!P.act&&!pz,vy=psj('vy',jk,[clamp(P.vy/420,-1,1)],.3,.1)[0];   /* jk, jd: psj; jw: a swing starts by itself from where the last one ended and is fast, only a real jump melts then */
  /* bat form: a vampire's dash, and the Bat Swarm of Carmine's rapier */
  if(!camp&&!pz&&((vp&&P.dash>0)||k0==='swarm')){const sw=k0==='swarm',n=sw?9:4,d=sw?P.f:P.dd;for(let i=0;i<n;i++){g.save();g.translate(P.x-d*i*(sw?10:13)+Math.sin(T*30+i)*5,P.y-30-(sw?(i%4)*10-14:0)+Math.cos(T*26+i*2)*9);g.scale(d*1.15,1.15);gxBat({a:T*40+i*2,hf:0,v:1});g.restore()}return}
@@ -12898,7 +13053,7 @@ function drawPq(){rvUse();
  if(thfPose()&&!pz&&!camp&&w===0){const u=THF.c;if(u<THFB){const e=eOut(clamp(u/.1,0,1));ang=lerp(ang,-2.62,e);off=-5*e;lean-=.09*e;st=e}else{const e=ease(clamp((u-THFB-.08)/.25,0,1));ang=lerp(.42,ang,e);off=9*(1-e);lean+=.17*(1-e);st=1-e}}
  if(k0==='whirl'){ang=thcHand(ang);lean=lerp(.03,.1,P.gxHr||0)+(air?vy*.05:0)}   /* a calm walk; the blade is still, or flows up and down while it cuts */
  else if(k0==='lunge'){ang=-.05;off=30;lean+=.22;st=1}
- else if(k0==='slam'){const s=ease(clamp((P.e-.25)/.095,0,1));ang=P.e<.25?lerp(-.3,-3,eOut(P.e/.25)):lerp(-3,1.3,s);dy=P.e<.35?-16*Math.sin(P.e/.35*PI):0;lean+=lerp(-.1,.2,s);st=1}   /* the axe is down at .35 s, when it hits */
+ else if(k0==='slam'){const q=ahSlam();ang=q.ang;dy=q.dy;lean+=q.lean;st=1}   /* the axe is down at .35 s, when it hits */
  else if(k0==='rain'){ang=-1.15;off=P.e<.25?14*(P.e/.25):0;lean-=.08}
  else if(k0==='blades'){const u=clamp(P.e/.3,0,1);ang=lerp(-2.3,.8,ease(u));lean+=.14*u;st=1}
  else if(k0==='smash'){ang=1.25;off=8;lean+=.28;st=1}
@@ -12989,7 +13144,6 @@ function drawPq(){rvUse();
   g.translate(q[0]-x0,q[1]-y0);if(rq){g.translate(0,-30);g.rotate(rq);g.translate(0,30)}g.rotate(q[2]/30);
   if(!air&&!oqpOn()&&!(P.flip>0)&&!(cut&&pz)&&Math.abs(rq)<.05&&!(pz&&(Math.abs(pz.rot||0)>.05||(pz.sx||pz.sy)&&!(SCN&&pz===PZ)||pz.sit))){const r=sp&&sp.rl&&!pz?sp.rl:0;grd={L:q[2]/30+r,y:SCN&&pz===PZ?dy:r?Math.sin(r)*q[0]+Math.cos(r)*(q[1]+30)-30:q[1],s:sy,b:Math.abs(bsx)/sy,st:!mv}}}   /* hxFeet; r: the body rolls with the blow */
  g.save();g.scale(bsx/sy,sy);
- if(!pz&&(P.dash>0||k0==='lunge'))g.globalAlpha=.85;
  g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;
  const by=bob+hipY,wd=P.gxWd||0,cs=lerp(psj('cs',jk,[oqpCs(P.dash>0?16:(mv?10:(air?6:3)))],1,.18)[0],15+1.8*Math.sin(T*11),wd),wq=air&&!camp&&wtSw(),cw=wq?Math.sin(T*2.2)*5:Math.sin(T*8)*2.5+(mv?Math.sin(ph*2)*1.5:0),lift=lerp(psj('li',jk,[oqpOn()?oqpLift():wq?-6+Math.sin(T*1.6)*3:air?clamp(P.vy*.02,-10,12):0],1.2,.14)[0],17+3.6*Math.sin(T*15+1),wd);   /* wd: the wind of a journey, 0..1 */
  if(wq&&!sp&&!k0){const q=T*5.5;tf=-.3+Math.sin(q)*.45;kf=.45+.35*Math.max(0,Math.cos(q));tb=-.3-Math.sin(q)*.45;kb=.45+.35*Math.max(0,-Math.cos(q))}   /* water: swimming off the ground, the cape drifts and the legs flutter-kick */
@@ -13183,7 +13337,7 @@ function drawPq(){rvUse();
  else if(k0==='smash'){g.globalAlpha=.75;g.fillStyle=lg(0,-150,0,-20,'rgba(255,45,85,0)','rgba(255,45,85,.8)');g.beginPath();g.moveTo(-10,-150);g.lineTo(10,-150);g.lineTo(7,-24);g.lineTo(-7,-24);g.closePath();g.fill()}
  else if(k0==='plunge'&&!P.did&&P.e>=plHang()){const c=w===4&&P.fst?'#ffd9a0':WP[w].hc;const C=akCol(c),u=clamp((P.e-plHang())/.09,0,1);g.globalAlpha=.92;for(const k of [0,1]){g.beginPath();for(const [x,l,r] of [[-3,1,3.2],[-13,.62,2],[8,.76,2.3],[-19,.4,1.4],[18,.5,1.5]]){const y=-72+Math.max(0,Math.abs(x)-9)*2.3;akLens(x,y-k*5,x*.62,y-(k?96:128)*l*lerp(.42,1,u),(k?r*.45:r)*lerp(.28,1,u))};if(!k){g.lineJoin='round';g.strokeStyle=C[0];g.lineWidth=1.7;g.stroke()}g.fillStyle=C[k?4:2];g.fill()}}
  if(flT)wfOff();g.globalAlpha=1;g.globalCompositeOperation='source-over';
- if(P.stun>0&&!pz){g.fillStyle='#ffd24a';for(let i=0;i<3;i++){circ(Math.cos(T*8+i*2.1)*14,-71+Math.sin(T*8+i*2.1)*4,3);g.fill()}}
+ if(P.stun>0&&!pz)dzDaze(0,-77,.88);
  g.restore()}
 /* ---------- scenes: helpers, the finishing moves (FIN) and the executions (EXE). The engine and how to add a scene: see "scripted scenes (SCN)" ---------- */
 /* the boss's picture at the moment it fell, in its own units: {cv,ox,oy,w,h}. A mini boss: a copy of its sprite; the Count: drawn once off screen */
@@ -17562,10 +17716,10 @@ function zgWave(x,y,R,C,w,sd,d,f){if(R<6||w<.7)return;const cl=f&&(x-R<f[0]-8||x
  g.lineJoin='miter';g.miterLimit=3;g.strokeStyle=C[0];g.lineWidth=1.8;g.stroke();g.fillStyle=C[d<0?2:3];g.fill();if(cl)g.restore()}
 /* dust: a low torn wall that rolls away from the blow, both ways (AKG, kind 'roll') */
 function zgRoll(q,u){const R=q.r,e=akOut(Math.min(1,u*1.1)),Z=zgTone(),al=g.globalAlpha,gr=Math.min(1,.3+u*6),f=q.gxf||(q.gxf=zgOn(q.x,q.y)||[-1e4,1e4]);
- for(const s of [-1,1])for(const y of [0,1]){const n=y?7:9,x1=q.x+s*R*((y?.2:.34)+(y?.62:.8)*e),L=R*(y?.42:.6)*(.6+.6*e),h=(7+R*(y?.09:.14))*gr*(1-.7*u);if(h<2)continue;const xe=clamp(x1,f[0]-4,f[1]+4),xi=clamp(x1-s*L,f[0]-4,f[1]+4);if((xe-xi)*s<12)continue;
+ for(const s of [-1,1])for(const y of [0,1]){const n=y?7:9,x1=q.x+s*R*((y?.2:.34)+(y?.62:.8)*e),L=R*(y?.42:.6)*(.6+.6*e),h=(7+R*(y?.09:.14))*gr*(1-.3*u)*(1-ease(clamp((u-.28-.1*y)/(.7-.1*y),0,1)));if(h<1.2)continue;const xe=clamp(x1,f[0]-4,f[1]+4),xi=clamp(x1-s*L,f[0]-4,f[1]+4);if((xe-xi)*s<12)continue;
   /* tongues that lean forward and curl over, higher towards the front, each on its own height; the last one breaks */
   g.beginPath();g.moveTo(xi,q.y+3);let px=xi,py=q.y+1;for(let j=0;j<n;j++){const v=(j+.55+.5*(hsh(j,q.sd+y*9+s)-.5))/n,H=h*(.22+.95*Math.pow(v,1.3))*(.5+.8*hsh(j,q.sd+y*9+(s>0?3:0))),w=(xe-xi)/n,tx=lerp(xi,xe,v)+s*h*(.3+.5*hsh(j,q.sd+y*7+2)),ty=q.y-H,nx=lerp(xi,xe,(j+1)/n),ny=q.y-(j===n-1?-3:H*(.18+.22*hsh(j,q.sd+5)));g.bezierCurveTo(px+w*.1,py-H*.55,tx-s*h*.5,ty-h*.1,tx,ty);g.bezierCurveTo(tx-s*h*.3,ty+H*.12,nx-s*h*.28,lerp(ty,ny,.6),nx,ny);px=nx;py=ny}
-  g.lineTo(xi,q.y+3);g.closePath();g.globalAlpha=al*clamp((1-u)*1.7,0,1)*(y?.9:.8);g.fillStyle=lg(0,q.y-h*1.05,0,q.y+3,y?Z.dustL:Z.dust,y?Z.dust:Z.dustD);g.fill()}
+  g.lineTo(xi,q.y+3);g.closePath();g.globalAlpha=al*(y?.96:.9);g.fillStyle=lg(0,q.y-h*1.05,0,q.y+3,y?Z.dustL:Z.dust,y?Z.dust:Z.dustD);g.fill()}
  g.globalAlpha=al}
 /* a heavy blow on the floor at x,y that reaches r px: crack, dust, stones. C: its colours, o: {l seconds the crack stays, z lightning runs in it, n stones, up how high they fly} */
 function zgSmash(x,y,r,C,o){o=o||{};if(!zgOn(x,y))return;cracks.push({x,y,l:o.l||3,r,c:C,z:o.z?1:0});if(AKG.length<40)AKG.push({k:'roll',x,y,f:1,t:T,m:.62+r*.0012,r,sd:Math.abs(x|0)%97});zgStones(x,y,r,o.n===undefined?Math.round(4+r*.06):o.n,o.up)}
@@ -17736,6 +17890,34 @@ function eSwing2(o){
      'roll'   a four-legged one: it is thrown over and lies on its back, legs in the air
    c two or three colours of its own (cs: a list of such, by its own number); d how long, in seconds; lie [on its face, on its back]: how high its hips (a flyer's middle) lie then. The picture
    is the one of an unhurt body */
+/* ---------- erm: how a fallen enemy ends (2026-12-25, "make it less sloppy"). Before: a row of five equal see-through discs for dust, the body faded see-through while round dots rose, and
+   knight, skeleton, gargoyle, false chest and ward broke into rectangles. Now: a few flat pointed wisps of dust along the floor that shrink away; the body sinks into the floor; some slivers in
+   its colours jump up and shrink; the pieces are broken along jagged lines with ink on the break. Pictures only: no dice, no rules. */
+function ermDust(x,y,v,s,n){if(!(v>0&&v<1))return;const e=eOut(v),k=1-v*v;g.lineWidth=.7;g.strokeStyle='rgba(22,16,32,.5)';
+ for(let i=0;i<4;i++){const d=i%2?1:-1,h1=hsh(i,n+11),h2=hsh(i,n+12),x0=x+d*(3+(5+9*h1)*e)*s,L=(9+13*h2)*s*(.35+.65*e),yy=y-1-(i>1?2.6+3*e:0)*s,w=(2.1+1.5*h1)*s*k;
+  g.beginPath();akLens(x0,yy,x0+d*L,yy-(1.5+2*h2)*e*s,w);g.fillStyle=i>1?'#efe6d2':'#cdbf9f';g.fill();g.stroke()}}
+/* slivers instead of dots: m asked for, half as many come; each a small pointed flake that rises, turns and shrinks */
+function ermSliv(x,y,rw,rh,v,m,c,n,t,sd,sc){if(!(v>0&&v<1))return;m=Math.ceil(m*.5);const z=Math.min(1.5,sc);
+ for(let i=0;i<m;i++){const p=clamp(v*1.5-hsh(i,n+5)*.5,0,1);if(p<=0||p>=1)continue;const px=x+(hsh(i,n)-.5)*rw+sd*9*p+(hsh(i,n+6)-.5)*14*p,py=y-hsh(i,n+1)*rh-eOut(p)*(14+20*hsh(i,n+3)),a=-1.2+hsh(i,n+7)*2.4+p*2.2*(i%2?1:-1),L=(2.6+3.2*hsh(i,n+2))*z*(1-p*p),w=L*.36;
+  g.beginPath();akLens(px-Math.cos(a)*L,py-Math.sin(a)*L,px+Math.cos(a)*L,py+Math.sin(a)*L,w);g.fillStyle=c[i%c.length];g.fill()}}
+/* the body goes into the floor: nothing of it is painted below the floor's line. k 0..1 how far, d how deep at the end */
+function ermSink(x,fy,k,d){if(Math.abs(scFloor(x,fy-3)-fy)>2){if(k>0){const z=Math.max(.001,1-ease(k)),y=fy-d*.22;g.translate(x,y);g.scale(z,z);g.translate(-x,-y)}return}   /* it lies past a ledge's end, nothing under it: it shrinks away */
+ g.beginPath();g.rect(x-500,fy-700,1000,701.5);g.clip();if(k>0)g.translate(0,ease(k)*d)}
+/* how much higher the '!' and the star stand: over an elite's name, over the dagger and the word of a thief */
+const ermUp=o=>(o.loot>0?52:0)+(o.els?16+(o.gxNy||0):0);
+/* the pieces of one that breaks apart: each on a small picture of its own, cut out along a jagged line, the break inked */
+function ermCut(e,cut,n){const q=e.q,P=[],m=2.5;
+ for(let i=0;i<cut.length;i++){const b=cut[i],x0=Math.min(b[0],b[2]),x1=Math.max(b[0],b[2]),y0=Math.min(b[1],b[3]),y1=Math.max(b[1],b[3]),w=x1-x0,h=y1-y0,a=Math.min(3,Math.min(w,h)*.2),c=document.createElement('canvas');
+  c.width=Math.max(1,Math.ceil((w+2*m)*q));c.height=Math.max(1,Math.ceil((h+2*m)*q));const x=c.getContext('2d');x.setTransform(q,0,0,q,(m-x0)*q,(m-y0)*q);
+  const path=()=>{let k=0;x.beginPath();x.moveTo(x0,y0);for(const [ax,ay,bx,by] of [[x0,y0,x1,y0],[x1,y0,x1,y1],[x1,y1,x0,y1],[x0,y1,x0,y0]]){const L=Math.hypot(bx-ax,by-ay)||1,N=Math.max(1,Math.round(L/(6+4*hsh(i,n+k)))),nx=-(by-ay)/L,ny=(bx-ax)/L;
+    for(let j=1;j<=N;j++){const u=j<N?(j+(hsh(i*7+k,n+j+20)-.5)*.5)/N:1,d=j<N?(hsh(i*7+k,n+j)-.5)*2*a:0;x.lineTo(ax+(bx-ax)*u+nx*d,ay+(by-ay)*u+ny*d)}k++}x.closePath()};
+  path();x.save();x.clip();x.drawImage(e.cv,0,0,e.cv.width,e.cv.height,-EX,-EY,EW,EH);x.restore();
+  x.globalCompositeOperation='source-atop';path();x.strokeStyle=OL;x.lineWidth=1.5;x.lineJoin='round';x.stroke();
+  P.push({c,x:x0-m,y:y0-m,w:w+2*m,h:h+2*m})}
+ return P}
+function ermPiece(e,i,b,cut,x,y,rot,sx,sy,k,cx,cy0){const P=e.pc||(e.pc=ermCut(e,cut,e.n)),p=P[i];g.save();ermSink(x,e.fy,k,(Math.abs(b[2]-b[0])+Math.abs(b[3]-b[1]))*.75*Math.abs(sy)+6);g.translate(x,y);g.rotate(rot);g.scale(sx,sy);g.drawImage(p.c,p.x-cx,p.y-cy0,p.w,p.h);g.restore()}
+/* the warning ring fits the kind: as high as the enemy stands (it stood in the air over a salamander or a slime) */
+function ermRing(o,sc){const h=!o.mini&&!FLY[o.t]&&GXHI[o.t];if(!h){g.ellipse(o.x,cy(o)-4,25*sc,31*sc,0,0,TAU);return}const ry=Math.max(19,h*.5+5)*sc;g.ellipse(o.x,o.y+8*sc-ry,Math.max(25,Math.min(31,ry*1.1))*sc,ry,0,0,TAU)}
 function gxDie(o){
  const D=GXD[o.t==='turtle'&&o.nfl?'turtleB':o.t==='bat'&&o.boss?'batC':o.t];if(!D||o.mini||!GXF[o.t]||ghosts.length>40)return false;
  const h=[o.s,o.hf,o.af,o.f,o.sv];let cv=null;
@@ -17748,36 +17930,35 @@ function gxHop(t,h,v,b){const g0=1300,t1=(v+Math.sqrt(v*v+2*g0*Math.max(0,h)))/g
 function gxDead(o){
  const e=o.gxd,D=e.D,t=e.d-o.dl,u=t/e.d,k=D.k,sc=o.sc,n=e.n,c=D.cs?D.cs[n%D.cs.length]:D.c||['#ffffff','#888888'],al=g.globalAlpha,H=Math.max(0,e.fy-o.y),w=EW,hh=EH;
  if(o.x<cam-160||o.x>cam+W+160)return;
- const dust=(x,y,t0,s)=>{const v=(t-t0)/.45;if(!(v>0&&v<1))return;g.fillStyle='rgba(214,200,178,'+(.5*(1-v)).toFixed(3)+')';for(let i=0;i<5;i++){g.beginPath();g.arc(x+(i-2)*(7+13*v)*s,y-2-5*v*(1+i%2),(3+5*v)*s*(1-.35*v),0,TAU);g.fill()}},
-  motes=(x,y,rw,rh,t0,m)=>{const v=(t-t0)/(e.d-t0);if(!(v>0&&v<1))return;for(let i=0;i<m;i++){const p=clamp(v*1.5-hsh(i,n+5)*.5,0,1);if(p<=0||p>=1)continue;g.globalAlpha=al*(1-p)*.95;g.fillStyle=c[i%c.length];const r=(1.1+1.7*hsh(i,n+2))*(1-.6*p)*Math.min(1.5,sc);g.beginPath();g.arc(x+(hsh(i,n)-.5)*rw+Math.sin(t*5+i)*3*p+e.sd*9*p,y-hsh(i,n+1)*rh-p*(16+22*hsh(i,n+3)),r,0,TAU);g.fill()}g.globalAlpha=al};
+ const dust=(x,y,t0,s)=>ermDust(x,y,(t-t0)/.45,s,n),
+  motes=(x,y,rw,rh,t0,m)=>ermSliv(x,y,rw,rh,(t-t0)/(e.d-t0),m,c,n,t,e.sd,sc);
  g.save();
  if(k==='apart'){
   const cut=D.cut||[[-14,-60,16,-34],[-16,-34,18,-16],[-16,-16,18,6]],m=cut.length;
   for(let i=0;i<m;i++){const b=cut[i],cx=(b[0]+b[2])/2,cy0=(b[1]+b[3])/2,h=H-cy0*sc,p=gxHop(t,h-3*sc,110+125*hsh(i,n)+(m-i)*9,.3),mv=Math.min(t,.62),vx=e.sd*(45+95*hsh(i,n+4))+(i-(m-1)/2)*20,sp=(hsh(i,n+7)-.5)*17+e.sd*3,fa=1-clamp((u-.72)/.28,0,1),
     x=o.x+o.f*cx*sc+vx*mv*(1-.35*mv),y=e.fy-Math.max(0,p[0])-3*sc;
-   g.save();g.globalAlpha=al*fa;g.translate(x,y);g.rotate(sp*Math.min(t,.55+.2*hsh(i,n+8)));g.scale(o.f*sc,sc);
-   const q=e.q;g.drawImage(e.cv,(b[0]+EX)*q,(b[1]+EY)*q,(b[2]-b[0])*q,(b[3]-b[1])*q,b[0]-cx,b[1]-cy0,b[2]-b[0],b[3]-b[1]);g.restore();
+   ermPiece(e,i,b,cut,x,y,sp*Math.min(t,.55+.2*hsh(i,n+8)),o.f*sc,sc,1-fa,cx,cy0);
    if(p[1])dust(x,e.fy,t-p[2],.5)}
   motes(o.x+e.sd*30,e.fy,60*sc,8,e.d*.62,12)}
  else if(k==='splash'){
   const p=clamp(t/.16,0,1),q=clamp((t-.05)/.8,0,1);
-  if(p<1){g.save();g.globalAlpha=al*(1-p*p);g.translate(o.x,o.y);g.scale(o.f*sc*(1+.9*p),sc*(1-.62*p));g.drawImage(e.cv,-EX,-EY,w,hh);g.restore()}
-  g.globalAlpha=al*(1-ease(clamp((u-.55)/.45,0,1)));g.fillStyle=c[1];g.beginPath();g.ellipse(o.x,e.fy+1,(9+19*eOut(q))*sc,(2+2.4*eOut(q))*sc,0,0,TAU);g.fill();g.fillStyle=c[0];g.beginPath();g.ellipse(o.x-2,e.fy+.2,(6+15*eOut(q))*sc,(1.2+1.5*eOut(q))*sc,0,0,TAU);g.fill();
+  if(p<1){g.save();g.translate(o.x,o.y);g.scale(o.f*sc*(1+.9*p),sc*Math.max(.02,1-.97*p*p));g.drawImage(e.cv,-EX,-EY,w,hh);g.restore()}
+  {const z=1-ease(clamp((u-.55)/.45,0,1));g.fillStyle=c[1];g.beginPath();g.ellipse(o.x,e.fy+1,(9+19*eOut(q))*sc*z,(2+2.4*eOut(q))*sc*z,0,0,TAU);g.fill();g.fillStyle=c[0];g.beginPath();g.ellipse(o.x-2*z,e.fy+.2,(6+15*eOut(q))*sc*z,(1.2+1.5*eOut(q))*sc*z,0,0,TAU);g.fill()}
   for(let i=0;i<13;i++){const a=-PI*(.1+.8*hsh(i,n)),v=120+190*hsh(i,n+1),vy=-Math.sin(a)*v,hp=gxHop(t,H+12*sc,vy,0),x=o.x+Math.cos(a)*v*Math.min(t,.6)+e.sd*30*Math.min(t,.6),r=(1.5+2.9*hsh(i,n+2))*sc;if(hp[1]&&hp[2]>.35)continue;
-   g.globalAlpha=al*(hp[1]?1-hp[2]/.35:1);g.fillStyle=c[i%c.length];g.beginPath();if(hp[1])g.ellipse(x,e.fy+1,r*2,r*.5,0,0,TAU);else g.ellipse(x,e.fy-hp[0],r,r*(1+Math.min(.7,Math.abs(vy-1300*t)/500)),0,0,TAU);g.fill();if(!hp[1]){g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(x-r*.3,e.fy-hp[0]-r*.35,r*.28,0,TAU);g.fill()}}}
+   g.fillStyle=c[i%c.length];g.beginPath();if(hp[1]){const z=1-hp[2]/.35;g.ellipse(x,e.fy+1,r*2*z,r*.5*z,0,0,TAU)}else g.ellipse(x,e.fy-hp[0],r,r*(1+Math.min(.7,Math.abs(vy-1300*t)/500)),0,0,TAU);g.fill();if(!hp[1]){g.fillStyle='rgba(255,255,255,.7)';g.beginPath();g.arc(x-r*.3,e.fy-hp[0]-r*.35,r*.28,0,TAU);g.fill()}}}
  else if(k==='wisp'){
   const p=ease(clamp(u*1.2,0,1)),N=30,q=e.q,bh=hh/N,vi=i=>clamp(p*1.9-(1-i/N)*.75-.08,0,1),yi=i=>(-EY+i*bh)*sc-46*vi(i)-10*p,xi=i=>(Math.sin(t*9+i*.36+n)*9+Math.sin(t*5-i*.2)*6)*p*(1+vi(i))+e.sd*24*vi(i);
-  for(let i=0;i<N;i++){const v=vi(i+.5);if(v>=1)continue;const y0=yi(i),y1=yi(i+1);if(y1-y0<.2)continue;g.save();g.globalAlpha=al*(1-v)*(1-.25*p);g.translate(o.x+xi(i+.5),o.y+y0);g.scale(o.f*sc,1);g.drawImage(e.cv,0,i*bh*q,w*q,bh*q,-EX,0,w,y1-y0);g.restore()}
+  for(let i=0;i<N;i++){const v=vi(i+.5);if(v>=1)continue;const y0=yi(i),y1=yi(i+1);if(y1-y0<.2)continue;g.save();g.translate(o.x+xi(i+.5),o.y+y0);g.scale(o.f*sc*(1-v*v),1);g.drawImage(e.cv,0,i*bh*q,w*q,bh*q,-EX,0,w,y1-y0);g.restore()}
   motes(o.x,o.y+14*sc,34*sc,44*sc,.12,16)}
  else if(k==='spin'){
   const L=(D.lie||[8])[0],p=gxHop(t,H+(FLY[o.t]?0:14),70,.2),x=o.x+e.sd*70*Math.min(t,.7),y=e.fy-Math.max(0,p[0]),fa=1-clamp((u-.6)/.4,0,1);
-  g.save();g.globalAlpha=al*fa;g.translate(x,y-(p[1]?L*sc:0));g.rotate(p[1]?o.f*2.6:e.sd*t*11);g.scale(o.f*sc,sc*(p[1]?.8:1));g.drawImage(e.cv,-EX,-EY,w,hh);g.restore();
-  for(let i=0;i<9;i++){const v=t-.02*i;if(v<0)continue;const lx=o.x+(hsh(i,n)-.5)*46*sc+e.sd*26*Math.min(1,v*2)+Math.sin(v*5+i)*8,ly=Math.min(e.fy-1,o.y-10-20*hsh(i,n+1)*Math.min(1,v*4)+44*v*v+16*v);g.globalAlpha=al*Math.max(0,1-v/(e.d*.95));g.fillStyle=c[i%c.length];g.save();g.translate(lx,ly);g.rotate(Math.sin(v*6+i)*1.1);g.beginPath();g.ellipse(0,0,4.2*sc,1.4*sc,0,0,TAU);g.fill();g.restore()}
+  g.save();ermSink(x,e.fy,1-fa,(L*2+30)*sc);g.translate(x,y-(p[1]?L*sc:0));g.rotate(p[1]?o.f*2.6:e.sd*t*11);g.scale(o.f*sc,sc*(p[1]?.8:1));g.drawImage(e.cv,-EX,-EY,w,hh);g.restore();
+  for(let i=0;i<9;i++){const v=t-.02*i;if(v<0)continue;const lx=o.x+(hsh(i,n)-.5)*46*sc+e.sd*26*Math.min(1,v*2)+Math.sin(v*5+i)*8,ly=Math.min(e.fy-1,o.y-10-20*hsh(i,n+1)*Math.min(1,v*4)+44*v*v+16*v);{const z=Math.min(1,2.4*Math.max(0,1-v/(e.d*.95)));g.fillStyle=c[i%c.length];g.save();g.translate(lx,ly);g.rotate(Math.sin(v*6+i)*1.1);g.beginPath();akLens(-4.6*sc*z,0,4.6*sc*z,0,1.5*sc*z);g.fill();g.restore()}}
   if(p[1])dust(x,e.fy,t-p[2],.7)}
  else{
   const L=(D.lie||[17,12])[e.sd===o.f?0:1],roll=k==='roll',ph=roll?17:20,v0=e.big?170:230,p=gxHop(t,H,v0,.26),tl=(v0+Math.sqrt(v0*v0+2600*H))/1300,mv=Math.min(t,tl*1.15),x=o.x+e.sd*(e.big?85:125)*mv,y=e.fy-Math.max(0,p[0]),fa=1-ease(clamp((u-.55)/.45,0,1)),lie=ease(clamp(t/(tl*.95),0,1));
   /* it turns about its hips and comes to lie on the floor */
-  g.save();g.globalAlpha=al*fa;g.translate(x,y-(ph-(ph-L)*lie)*sc);g.rotate(e.sd*(D.tn!==undefined?D.tn:roll?PI*.94:PI/2)*lie);g.scale(o.f*sc,sc);g.translate(0,ph);g.drawImage(e.cv,-EX,-EY,w,hh);g.restore();
+  g.save();ermSink(x,e.fy,1-fa,(L*2+44)*sc);g.translate(x,y-(ph-(ph-L)*lie)*sc);g.rotate(e.sd*(D.tn!==undefined?D.tn:roll?PI*.94:PI/2)*lie);g.scale(o.f*sc,sc);g.translate(0,ph);g.drawImage(e.cv,-EX,-EY,w,hh);g.restore();
   dust(x,e.fy,tl,e.big?1.4:1);motes(x-e.sd*4,e.fy-2,52*sc,12*sc,Math.max(tl,e.d*.42),e.big?26:18)}
  g.restore();g.globalAlpha=al}
 /* ===== the goblin: a wiry little thug. Hunched, a big head with long ears that twitch, a long nose, two buck teeth, big round eyes, bare clawed feet, a patched leather
@@ -20621,9 +20802,9 @@ function drawE(o){if(o.oq)return;
  g.textAlign='center';g.font='bold 24px '+FD;g.lineWidth=4;g.strokeStyle='#000000';
  const ws=o.s==='wind'||o.s==='crouch'||o.s==='throw'||o.s==='hwind'||o.s==='shell';
  if(ws){const tl=o.mini?o.tel:'w',t=tl==='r'?'!!':tl==='s'?'✦':'!';
-  if(wsg){const pu=.6+.4*Math.sin(T*20);g.strokeStyle='rgba(8,6,20,.55)';g.lineWidth=5;g.beginPath();g.ellipse(o.x,cy(o)-4,25*sc,31*sc,0,0,TAU);g.stroke();g.globalAlpha=ga*pu;g.strokeStyle=gcol;g.lineWidth=3;g.stroke();g.globalAlpha=ga;g.lineWidth=4;g.strokeStyle='#000000';halo(o.x,top-12,20,gcol,.8)}
-  g.fillStyle=tl==='r'?'#ff3b3b':tl==='s'?'#c58bff':'#ffffff';g.strokeText(t,o.x,top-4);g.fillText(t,o.x,top-4)}
- else if(o.s==='stagger'){g.fillStyle='#ffd24a';g.strokeText('✦',o.x,top-4);g.fillText('✦',o.x,top-4)}
+  if(wsg){const pu=.6+.4*Math.sin(T*20);g.strokeStyle='rgba(8,6,20,.55)';g.lineWidth=5;g.beginPath();ermRing(o,sc);g.stroke();g.globalAlpha=ga*pu;g.strokeStyle=gcol;g.lineWidth=3;g.stroke();g.globalAlpha=ga;g.lineWidth=4;g.strokeStyle='#000000';halo(o.x,top-12-ermUp(o),20,gcol,.8)}
+  if(tl==='s')dzSpark(o.x,top-14-ermUp(o),sc>1.3?1.15:1);else{g.fillStyle=tl==='r'?'#ff3b3b':'#ffffff';g.strokeText(t,o.x,top-4-ermUp(o));g.fillText(t,o.x,top-4-ermUp(o));rnSign(o,o.x,top-4-ermUp(o))}}
+ else if(o.s==='stagger')dzDaze(o.x,top-13-ermUp(o),sc>1.3?1.25:1);
  runEnemyFx(o,top)}
 
 /* ---------- the smarter Count's warnings (1.5.0), drawn behind him ----------
@@ -20632,7 +20813,7 @@ function drawE(o){if(o.oq)return;
 function caTall(x,r,a){tbHill(x,r,CAH,a,BRED,a)}
 function caDrawB(s){
  if(s==='cah1'||s==='cah2'){const x=B.cahx,w=br(40),p=s==='cah1'?clamp(1-B.t/(B.cahm||.75),0,1):1,pu=.5+.5*Math.sin(T*24),top=CATOP-24;
-  g.fillStyle=hexA(TELC.w,.08+.1*p);g.fillRect(x-w,top,w*2,G-top);g.fillStyle=hexA(TELC.w,.12+.2*p);g.fillRect(x-w,G-(G-top)*p,w*2,(G-top)*p);
+  g.fillStyle=hexA(TELC.w,.08+.1*p);g.fillRect(x-w,top,w*2,G-top);abRise(x-w,x+w,G-(G-top)*p,G,TELC.w,.12+.2*p,0,3);
   g.strokeStyle=hexA(TELC.w,.45+.45*pu);g.lineWidth=2.4;g.setLineDash([9,7]);g.lineDashOffset=T*40;g.beginPath();g.moveTo(x-w,G);g.lineTo(x-w,top);g.moveTo(x+w,G);g.lineTo(x+w,top);g.stroke();g.setLineDash([]);g.lineDashOffset=0;
   g.fillStyle=hexA(TELC.w,.5+.4*pu);for(const dy of [0,1,2]){const ay=G-60-dy*90-((T*90)%90);if(ay<top+10)continue;g.beginPath();g.moveTo(x,ay-9);g.lineTo(x+8,ay+3);g.lineTo(x-8,ay+3);g.closePath();g.fill()}   /* arrows up the column */
   }
@@ -20690,7 +20871,7 @@ function drawB(){
  if(!drawB.gh)caDrawB(s);
  /* Circle of Blood: dashed red lines where the walls will rise, then two walls of blood up the whole hall */
  if(B.cg&&s!=='dying'&&!drawB.gh)for(const x of [B.cg.l,B.cg.r]){if(x<0||x>WW)continue;const c=B.cg,pu=.5+.5*Math.sin(T*20);
-  if(c.w>0){const p=1-c.w/c.wm;g.strokeStyle=hexA(TELC.r,.45+.45*pu);g.lineWidth=3;g.setLineDash([10,8]);g.lineDashOffset=-T*40;g.beginPath();g.moveTo(x,G);g.lineTo(x,0);g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.fillStyle=hexA(TELC.r,.12+.2*p);g.fillRect(x-15,G-(G+20)*p,30,(G+20)*p)}
+  if(c.w>0){const p=1-c.w/c.wm;g.strokeStyle=hexA(TELC.r,.45+.45*pu);g.lineWidth=3;g.setLineDash([10,8]);g.lineDashOffset=-T*40;g.beginPath();g.moveTo(x,G);g.lineTo(x,0);g.stroke();g.setLineDash([]);g.lineDashOffset=0;abRise(x-15,x+15,G-(G+20)*p,G,TELC.r,.12+.2*p,0,7)}
   else tbWallB(x,Math.min(1,.3+(T-(c.up||0))/.12)*clamp(c.t/.25,0,1))}
  if(!drawB.gh&&(s==='strike'||s==='grab2'||s==='dive3'||s==='sm2'||s==='fl2')){drawB.gh=1;drawB.nw=1;const x0=B.x,y0=B.y,dv=s==='dive3';
   for(let n=2;n>=1;n--){if(s==='sm2'){B.x=x0-(B.svx||0)*.03*n;B.y=y0-(B.svy||0)*.03*n}else{B.x=x0-(dv?0:B.f*n*30);B.y=y0-(dv?n*46:0)}g.globalAlpha=.3/n;drawB()}B.x=x0;B.y=y0;g.globalAlpha=1;drawB.gh=0;drawB.nw=0}
@@ -20783,7 +20964,7 @@ function drawB(){
  if(s==='fl1'){const hold=B.t<=.45,ux=B.ax-B.x,uy=B.ay-B.y,L=Math.hypot(ux,uy)||1,ex=B.x+ux/L*(L+220),ey=B.y-18+uy/L*(L+220);
   g.strokeStyle=hexA(TELC.w,hold?.75+.25*Math.sin(T*30):.35+.2*Math.sin(T*20));g.lineWidth=hold?4:2;if(!hold)g.setLineDash([10,9]);g.beginPath();g.moveTo(B.x,B.y-18);g.lineTo(ex,ey);g.stroke();g.setLineDash([]);if(hold)halo(ex,ey,18,TELC.w,.8)}
  /* Mirror Duel: the lanes his phantoms will run are marked on the floor */
- if(s==='mirror'){const a=.25+.2*Math.sin(T*22),n=B.ph>2?3:2,nx=clamp(Math.floor((.7+n*.42-B.t-.6)/.42)+1,0,n-1),d=nx%2?-1:1;g.fillStyle='rgba(255,45,85,'+a.toFixed(2)+')';g.fillRect(cam,G-78,W,74);g.fillStyle='rgba(255,255,255,'+(a*.9).toFixed(2)+')';   /* the lane is as high as they are, its arrows run the way the next one comes */
+ if(s==='mirror'){const a=.3+.06*Math.sin(T*8),n=B.ph>2?3:2,nx=clamp(Math.floor((.7+n*.42-B.t-.6)/.42)+1,0,n-1),d=nx%2?-1:1;abRise(cam-30,cam+W+30,G-84,G-4,'#ff2d55',a,d,11);g.fillStyle='rgba(255,208,208,'+(a*1.6).toFixed(2)+')';   /* the lane is as high as they are, its arrows run the way the next one comes */
   for(let i=0;i<8;i++){const u=((i*110+T*520)%(W+60))-30,x=d>0?cam+u:cam+W-u;g.beginPath();g.moveTo(x,G-50);g.lineTo(x+16*d,G-41);g.lineTo(x,G-32);g.closePath();g.fill()}}
  g.textAlign='center';g.font='bold 30px '+FD;g.lineWidth=4;g.strokeStyle='#000000';
  const rd=s==='cast'||s==='stars'||s==='cheq'||s==='rise'||s==='floor'||s==='wave'||s==='dive2'||s==='geyser'||s==='tide'||s==='sm1'||s==='lance'||s==='mirror'||s==='duel'||nova;
@@ -20793,7 +20974,7 @@ function drawB(){
   halo(B.x,B.y-10,76,gc,.6*pu);
   g.globalAlpha=.5+.4*Math.sin(T*20);g.strokeStyle=gc;g.lineWidth=2.6;g.beginPath();g.ellipse(B.x,B.y-8,30,46,0,0,TAU);g.stroke();g.globalAlpha=1;g.lineWidth=4;g.strokeStyle='#000000';
   g.fillStyle=pm?'#c58bff':(fin&&w?'#ffd24a':(rd||sw1?'#ff3b3b':'#ffffff'));const t=(fin&&w)||s==='floor'||s==='tide'||s==='sm1'||s==='duel'||nova?'!!':'!';g.strokeText(t,B.x,B.y-72);g.fillText(t,B.x,B.y-72)}
- if(s==='stagger'){g.fillStyle='#ffd24a';g.strokeText('✦ ✦ ✦',B.x,B.y-62);g.fillText('✦ ✦ ✦',B.x,B.y-62)}}
+ if(s==='stagger')dzDaze(B.x,B.y-80,1.4)}
 /* ================= run structure: routes, goals, hazards, boons, elites, platforms, tiers ================= */
 const SPK=.35;
 const GOALS={clear:'Beat all enemies',survive:'Survive for 45 seconds',totems:'Break the totems, then beat all enemies',chase:'Run! The island is falling apart',goblin:'Catch the treasure goblin',climb:'Climb to the top',rest:'Rest: full heal and a merchant',mini:'Mini boss',boss:'Fight Count Carmine'};
@@ -21088,7 +21269,7 @@ function ckUp(dt){
 function ckGoal(dt){
  const c=gs.ck;if(!c)return!!gs.top&&P.on&&Math.abs(P.y-gs.top.y)<3&&(poofAll(),true);
  if(c.dead>0){c.dead-=dt;if(c.dead<=0)ckReset();c.hp=P.hp;return false}
- if(!c.tip&&!qfSafeOn()){c.tip=1;say('Hold '+sgKey('w')+' to climb the rock. Hanging on costs stamina: rest on the ledges',4.6)}
+ if(!c.tip&&!qfSafeOn()){c.tip=1;tipSay('climb','Hold '+sgKey('w')+' to climb the rock. Hanging on costs stamina: rest on the ledges',4.6)}
  const lv=c.lv,up=c.go&&P.y<G-60;   /* rocks and weather only come once the hero has taken hold of the rock and is off the ground */
  /* archers stay on their ledge and only draw when the hero is near their height */
  if(enemies.some(o=>o.ckP&&!o.dead&&o.s==='wind'))c.gxaw=CKAW;else if(c.gxaw>0)c.gxaw-=dt;const dr=c.face&&c.gxaw>0;   /* one draws, then all of them wait a moment */
@@ -21776,7 +21957,7 @@ function oqGoal(dt){
  if(!b)return;
  if(b.won){oqWin(b.key);return}
  if(b.dead)return;
- if(!b.t&&!hint.oqh){hint.oqh=1;after(4.4,()=>{if(oqIn()&&!cleared)say(oqHK()+' beside a pillar hides you from red attacks',4)})}
+ if(!b.t&&!hint.oqh){hint.oqh=1;after(4.4,()=>{if(oqIn()&&!cleared)tipSay('pillar',oqHK()+' beside a pillar hides you from red attacks',4)})}
  if(gs.oqT!==Infinity){const t0=gs.oqT;gs.oqT=Math.max(0,t0-dt);
   for(const m of [60,30,10])if(t0>m&&gs.oqT<=m){say(m+' seconds of air left!',2.2);sfx('oq_clock_warn')}
   if(gs.oqT>0&&gs.oqT<10&&Math.ceil(gs.oqT)<Math.ceil(t0))sfx('oq_clock_tick',{p:1+.04*(10-Math.ceil(gs.oqT))});
@@ -22138,7 +22319,7 @@ function oqcFx(b){const st=b.st,C=OQC;
    for(let i=0;i<st.cols.length;i++)for(let j=0;j<7;j++){const y=G-((st.an*(150+110*v)+j*h/7+i*37)%h),x=st.cols[i]+Math.sin(st.an*4+j*2.4+i)*13,l=(24+13*((i+j)%3))*(.7+.5*v)*z;jxLf(x,y+l*.5,-PI/2+Math.sin(st.an*4+j*2.4+i)*.16,l,4.6*z)}g.fill()}}
  if(st.k==='spin'&&st.s==='act'){g.lineJoin='round';for(let i=0;i<5;i++){const a=st.u*26+i*1.9,y=st.y-62+i*21,r=[62,76,86,88,78][i];g.beginPath();beArc(st.x,y,r,15,a+2.9,a,13,6,8);g.strokeStyle=HYC.ink;g.lineWidth=2.4;g.stroke();g.fillStyle=HYC.wat[i%2?1:2];g.fill();g.beginPath();beArc(st.x,y,r-1,14.4,a+2.7,a+1.1,4,2,3);g.fillStyle='#d9f1f8';g.fill()}}
  if(st.k==='chg'&&st.s==='act')hyDash(st.ax,st.y-6,st.x,st.y-6,.8,HYC.wat[1],5)
- if(st.s==='rest'&&st.stg>0){g.fillStyle='#ffd24a';for(let i=0;i<3;i++){const a=st.an*5+i*2.094;star4(st.x+Math.cos(a)*38,st.y-128+Math.sin(a)*9,8,st.an*2+i)}}}
+ if(st.s==='rest'&&st.stg>0)dzDaze(st.x,st.y-134,1.9)}
 /* ---------- what the blows of the crab and the serpent leave (be) ----------
    DRAWING ONLY, as the Hydra's (hy): worked out from the fight's clock b.t and hsh, never rnd(). Each warning (gs.oqW) that has run out leaves one picture, whose solid
    part is as large as the shape that hurt. The mark beT on a warning says that it has its picture; no rule reads it. */
@@ -22402,7 +22583,7 @@ function oqsBeast(b,L){const st=b.st,o=b.oqsHd,p2=st.ph===2,hit=o.hf>0&&!b.dead,
  else if(!hit){const c=mad?['#fff0c8','#ff7a3a','#c41c14']:['#fffbd0','#ffd23c','#d87a14'];if(!ti)halo(12,-15,mad?22:15,c[1],mad?.85:.5);g.beginPath();g.moveTo(1,-13.6);if(ti)g.lineTo(22,-14.4);else g.quadraticCurveTo(10,-21.5,22,-14.8);g.quadraticCurveTo(11,-8.4,1,-13.6);g.closePath();g.fillStyle=radg(12,-15,.5,11,c[0],c[1],c[2]);g.fill();
   if(!ti){g.fillStyle='#10040a';g.beginPath();g.ellipse(13,-14.9,1.5,4.2,.12,0,TAU);g.fill()}}
  g.restore();
- if(ti){g.fillStyle='#ffe27a';for(let j=0;j<3;j++){const a=b.t*5+j*TAU/3;star4(hx+Math.cos(a)*34,Math.max(26,hy-82)+Math.sin(a)*8,9,b.t*2+j)}}   /* winded: stars turn over its head */
+ if(ti)dzDaze(hx,Math.max(30,hy-84),1.8);   /* winded: the dizzy coil over its head */
  /* the attacks' own pictures, on top of the frame's warning shapes */
  if(st.s==='at'&&st.atk==='ro'&&st.w&&!st.w.done){const w=st.w,u=1-w.t/w.m;   /* roar: the water is drawn in, then it comes out in rings of blades */
   hySuck(hx+Math.cos(st.a)*30,hy+Math.sin(st.a)*30,170,clamp(u*1.2,0,1),'#bfe8f3',14,b.t,st.a-1.1,st.a+1.1);
@@ -23251,7 +23432,7 @@ function oqhDraw(b,k){const st=b.st,hd=st.hd,dy=b.oqhSink||0;if(!hd)return;
  oqhFxDraw(b,1);hbFallFx(b);
  for(const h of hd){const C=OQH.C,z=OQH.HS;
   if(!h.m&&!b.dead){const u=(b.t*.5+h.ph)%1,x=h.x-(26+u*8)*z,y=h.y-(18+u*30)*z,r=(2.4+u*2.6)*z;g.globalAlpha=.85*(1-u);g.strokeStyle='#e8fbff';g.lineWidth=1.8;g.lineJoin='round';g.lineCap='round';g.beginPath();g.moveTo(x-r,y-r);g.lineTo(x+r,y-r);g.lineTo(x-r,y+r);g.lineTo(x+r,y+r);g.stroke();g.globalAlpha=1}   /* asleep: a Z */
-  if(h.daze>0){g.fillStyle='#ffd24a';g.strokeStyle=C.ol;g.lineWidth=1.5;for(let i=0;i<3;i++){const q=b.t*5+i*2.09;circ(h.x+Math.cos(q)*22*z,h.y-(40-Math.sin(q)*6)*z,3.5*z);g.fill();g.stroke()}}}
+  if(h.daze>0)dzDaze(h.x,h.y-46*z,1.25*z)}
  for(const d of gs.oqDr||[])trjLie(d,d.y+Math.sin(d.a*3)*3)}   /* the parts of the trident: the real one's pieces */
 oqBoss('hydra',{nm:'The Hydra',W:OQH.W,pil:OQH.PIL,get xr(){return OQH.XR},lead:oqhLead,setup:oqhSetup,ai:oqhAi,draw:oqhDraw,bar:oqhBar,down:oqhDown});
 /* the defeat scene (3.6 s; the frame makes it skippable and never plays it with scenes off): the heads still on their necks rear up and scream, then
@@ -24354,7 +24535,7 @@ const gearName=id=>id.startsWith('sh:')?SH[id.slice(3)].n:(PK[id]||RL[id]).n,gea
 function runEnemyFx(o,top){
  if(o.dl||o.dead)return;
  if(warded(o)){g.strokeStyle='rgba(197,139,255,'+(.5+.25*Math.sin(T*6+o.a)).toFixed(2)+')';g.lineWidth=2;g.setLineDash([5,4]);circ(o.x,cy(o),25*(o.sc||1));g.stroke();g.setLineDash([])}
- if(o.t==='tgob'){g.font='700 13px '+PNF;g.textAlign='center';g.fillStyle='#ffd24a';g.strokeStyle='#000000';g.lineWidth=2.5;const t='escapes in '+Math.max(0,Math.ceil(o.esc))+'s';g.strokeText(t,o.x,top-4);g.fillText(t,o.x,top-4)}
+ if(o.t==='tgob'){g.font='700 13px '+PNF;g.textAlign='center';g.fillStyle='#ffd24a';g.strokeStyle='#000000';g.lineWidth=2.5;const t='escapes in '+Math.max(0,Math.ceil(o.esc))+'s',x=rnX(o.x,t);g.strokeText(t,x,top-4);g.fillText(t,x,top-4)}
  if(o.loot>0){const y=top-10+Math.sin(T*6+o.a)*2;g.save();g.translate(o.x,y);g.scale(1.5,1.5);g.rotate(-.45+Math.sin(T*4)*.15);g.strokeStyle='#1a1024';g.lineWidth=1.2;   /* the stolen dagger, held up */
   g.rotate(-PI/2);g.scale(.62,.62);gxDagr();g.restore();
   g.font='700 13px '+PNF;g.textAlign='center';g.fillStyle='#ff8a8a';g.strokeStyle='#000000';g.lineWidth=2.5;g.strokeText('thief!',o.x,top-38);g.fillText('thief!',o.x,top-38)}
@@ -24365,7 +24546,7 @@ function runEnemyFx(o,top){
  if(has(o,'heal')){g.fillStyle='rgba(125,255,155,.07)';circ(o.x,cy(o),150);g.fill();for(let i=0;i<3;i++){const u=(T*.8+o.a+i/3)%1;g.strokeStyle='rgba(125,255,155,'+(.6*(1-u)).toFixed(2)+')';g.lineWidth=2;circ(o.x,cy(o),150*u);g.stroke()}}
  if(has(o,'boom'))halo(o.x,cy(o),26,'#ff8a3a',.5+.3*Math.sin(T*9));
  if(has(o,'swift')&&Math.abs(o.x-(o.px===undefined?o.x:o.px))>.4*DTS*60){g.strokeStyle='rgba(255,228,94,.6)';g.lineWidth=1.5;g.beginPath();for(let i=0;i<3;i++){g.moveTo(o.x-o.f*14,cy(o)-8+i*8);g.lineTo(o.x-o.f*30,cy(o)-8+i*8)}g.stroke()}
- g.font='700 11.5px '+PNF;g.textAlign='center';g.fillStyle=c;g.strokeStyle='#000000';g.lineWidth=2.5;const t=o.els.map(k=>ELT[k].n).join(' + ');g.strokeText(t,o.x,top-3);g.fillText(t,o.x,top-3)}
+ g.font='700 11.5px '+PNF;g.textAlign='center';g.fillStyle=c;g.strokeStyle='#000000';g.lineWidth=2.5;const t=o.els.map(k=>ELT[k].n).join(' + ');rnName(o,t,top-3-(o.loot>0?52:0))}
 /* ---------- the merchant of the rest islands (2026-12-23): a stout trader in a violet hood and cloak, on the back a pack full of rolled blueprints, over the head a lantern on a
    bent stick, a blueprint in the hand. mcFig draws from the feet (0,0), looking to the right. o: t the time; pack 0 = without pack and lantern (the ferryman); k the piece on the
    sheet in the far hand, '' none; wv 0..1 the near arm raised to greet; h, b the near and the far hand by hand ---------- */
@@ -24428,7 +24609,7 @@ function mcFig(o){const t=o.t||0,br=Math.sin(t*1.9)*.45,wv=o.wv||0,sw=Math.sin(t
  if(CUR.goal==='rest'){const x=WW/2,pl=(CUR.shop||[]).find(q=>q.k==='armor'&&!q.sold);if(Math.abs(P.x-x+36)>8)gs.mcf=P.x<x-36?-1:1;   /* he looks at the hero and holds up the blueprint he sells */
   g.save();g.translate(x-36,G);g.scale(gs.mcf||1,1);g.fillStyle='rgba(10,0,20,.3)';g.beginPath();g.ellipse(-6,1,25,3.6,0,0,TAU);g.fill();mcFig({t:T,k:pl?pl.id:''});g.restore();
   if(mode==='play'&&!cut&&Math.abs(P.x-x)<50&&P.y>=G-5)prompt(x-36,G-102,'E  trade')}
-  if(gs.top){izBeacon(gs.top.x+40,gs.top.y);
+  if(gs.top){izBeacon(gs.top.x+40,gs.top.y);aiStem(gs.top.x+40,gs.top.y);
   ckFlag()}}
 /* ---------- drawing the water: a deep layer behind the foes and the hero (wtBack), a light one in front of them (wtFront) ----------
    What never changes is drawn once per island and scale (wtC): both depth gradients, the light shafts, the caustic net, the lit band under the surface.
@@ -24507,7 +24688,7 @@ function wtFront(){if(oqIn())return oqFront();
 function drawBoltZone(z){
  if(z.done){return}
  const p=1-Math.max(0,z.t)/(z.m||1),rod=srRod(),c1=rod?'120,196,255':'255,236,120',c2=rod?'90,170,255':'255,230,90';   /* blue: it will come to the axe */
- g.fillStyle='rgba('+c1+','+(.1+.16*p).toFixed(2)+')';g.fillRect(z.x-z.r,-900,z.r*2,G+900);
+ aiShaft(z,c1,p);
  g.fillStyle='rgba('+c2+','+(.2+.35*p).toFixed(2)+')';g.beginPath();g.ellipse(z.x,G+1,z.r,10,0,0,TAU);g.fill();g.strokeStyle='rgba(255,255,255,'+(.5+.5*Math.sin(T*24)).toFixed(2)+')';g.lineWidth=2.5;g.stroke();g.lineWidth=1.4;g.setLineDash([5,6]);g.lineDashOffset=-T*30;g.beginPath();g.ellipse(z.x,G+1,z.r*.62,6.2,0,0,TAU);g.stroke();g.setLineDash([]);g.lineDashOffset=0;g.strokeStyle='rgba('+c1+',.9)';g.lineWidth=2;g.beginPath();for(let i=0;i<10;i++){const an=i*PI/5+T*1.4,x=z.x+Math.cos(an)*z.r,y=G+1+Math.sin(an)*10;g.moveTo(x,y);g.lineTo(x,y-5-9*p)}g.stroke();
  g.fillStyle='rgba(255,255,255,'+(.5*p).toFixed(2)+')';g.beginPath();g.ellipse(z.x,G+1,z.r*p,10*p,0,0,TAU);g.fill()}
 /* the darkness hazard: a cached soft-edged hole around you, and plain dark rectangles for the rest of the screen */
@@ -24519,18 +24700,18 @@ function darkHole(x,y){
  const xa=Math.max(0,x-300),xb=Math.min(W,x+300);if(y>300)g.fillRect(xa,0,xb-xa,y-300);if(y+300<H)g.fillRect(xa,y+300,xb-xa,H-y-300)}
 function runFront(){
  if(mode!=='play')return;
- if(CUR.haz==='dark')darkHole(P.x-cam,P.y-28-camY);
+ if(CUR.haz==='dark'){if(cleared)gs.dkL=Math.min(1,(gs.dkL||0)+DT/1.6);g.globalAlpha=1-.8*ease(gs.dkL||0);darkHole(P.x-cam,P.y-28-camY);g.globalAlpha=1}   /* cleared: the night lifts */
  if(CUR.haz==='wind'&&hz.g>0&&!cleared){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.beginPath();
-  for(let i=0;i<18;i++){const y=28+hsh(i,3)*330,x=((hsh(i,7)*W+T*hz.dir*640)%W+W)%W;g.moveTo(x,y);g.lineTo(x+hz.dir*48,y)}g.stroke();
-  g.font='700 17px '+PNF;g.textAlign='center';g.fillStyle='#ffffff';g.strokeStyle='#000000';g.lineWidth=3;const t=hz.dir>0?'GUST  > > >':'< < <  GUST';g.strokeText(t,W/2,112);g.fillText(t,W/2,112)}
+  aiWind(hz.dir);
+  g.font='700 17px '+PNF;g.textAlign='center';g.fillStyle='#ffffff';g.strokeStyle='#000000';g.lineWidth=3;const t=hz.dir>0?'GUST  > > >':'< < <  GUST';g.strokeText(t,W/2,98);g.fillText(t,W/2,98)}
  /* the gust event: an amber warning first, then the wind hazard's streaks */
  {const ge=gs.ev&&gs.ev.k==='gust'&&!cleared?gs.ev:null;
   if(ge&&(ge.ph===1||ge.on>0)){const d=ge.dir,on=ge.on>0;
-   if(on){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.beginPath();for(let i=0;i<18;i++){const y=28+hsh(i,3)*330,x=((hsh(i,7)*W+T*d*640)%W+W)%W;g.moveTo(x,y);g.lineTo(x+d*48,y)}g.stroke()}
-   g.font='700 17px '+PNF;g.textAlign='center';g.fillStyle=on?'#ffffff':'#ffd24a';g.strokeStyle='#000000';g.lineWidth=3;const t=on?(d>0?'GUST  > > >':'< < <  GUST'):(d>0?'GUST COMING  > > >':'< < <  GUST COMING');g.strokeText(t,W/2,112);g.fillText(t,W/2,112)}}
- if(CUR.goal==='chase'&&!cleared&&GX0-cam>-60){const x=Math.max(0,GX0-cam);g.fillStyle=lg(x,0,x+80,0,'rgba(255,40,40,.4)','rgba(255,40,40,0)');g.fillRect(x,0,80,H)}
+   if(on){g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=1.6;g.beginPath();aiWind(d)}
+   g.font='700 17px '+PNF;g.textAlign='center';g.fillStyle=on?'#ffffff':'#ffd24a';g.strokeStyle='#000000';g.lineWidth=3;const t=on?(d>0?'GUST  > > >':'< < <  GUST'):(d>0?'GUST COMING  > > >':'< < <  GUST COMING');g.strokeText(t,W/2,98);g.fillText(t,W/2,98)}}
+ if(CUR.goal==='chase'&&!cleared&&GX0-cam>-130)aiChase();
  /* survive: red arrows at both edges just before a wave (kept on screen when an edge is out of view) */
- if(CUR.goal==='survive'&&!cleared&&gs.wave<1.3&&gs.t>3&&enemies.filter(e=>!e.dead).length<7){const a=(.5+.45*Math.sin(T*14)).toFixed(2),y=G-camY-64;
+ if(CUR.goal==='survive'&&!cleared&&gs.wave<1.3&&gs.t>3&&enemies.filter(e=>!e.dead).length<7){const a=(.5+.45*Math.sin(T*11)).toFixed(2),y=G-camY-64;
   g.font='700 31px '+PNF;g.textAlign='center';g.lineWidth=4;g.strokeStyle='rgba(0,0,0,'+a+')';g.fillStyle='rgba(255,72,72,'+a+')';
   for(const [x,s] of [[clamp(40-cam,24,W-24),'>>'],[clamp(WW-40-cam,24,W-24),'<<']]){g.strokeText(s,x,y);g.fillText(s,x,y)}}}
 function goalLine(){
@@ -25059,7 +25240,7 @@ function hnLedge(){
  /* a low ledge it overlaps becomes a plain one at rest, and the forge's ledge takes its height so the two read as one */
  for(const p of low){p.mvx=0;p.cr=0;p.bo=0;p.x=p.x0}
  gs.fx=x;gs.hnFy=low.length?low[0].y:wtLv-14;
- PL.push({x:x0,y:gs.hnFy,w:HNLW,dead:0,warn:0,x0,hnF:1})}
+ PL.push({x:x0,y:gs.hnFy,w:HNLW,dead:0,warn:0,x0,hnF:1});aiChestOff(x0)}
 /* ---------- 2 and 3. the forge: poses with human arms, and smooth motion ----------
    The hero's pose at the forge is one object in the form a scene uses (see PZ): drawP takes it through hnPose(). A hand that works on a prop is given in
    world coordinates, turned into body coordinates through the lean and the bend of the knees, and then held within HNR of its shoulder (an arm is 16.6 long):
@@ -27310,6 +27491,8 @@ $('ad-pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault()
 const HDC={hp:['#ff7a90','#d1103a'],st:['#ffe98a','#f0b400'],stLow:['#ffb36b','#ff7a2a'],sk:'#a97dff',da:'#3fd2bd',air:'#ff8a45',th:'#f2b632',sh:'#5c9cff'};   /* as in the menus (ICH): violet a skill, teal speed, orange a blow, blue a shield; gold what you throw */
 const hdOn=()=>sgGet('hud','simple')!=='full';
 SGROWS.push({label:'Screen',kind:'choice',note:'Simple: health, stamina, the icons of your moves and the goal. Full detail: every name, key and number.',opts:[['simple','Simple'],['full','Full detail']],get:()=>hdOn()?'simple':'full',set:v=>{sgSet('hud',v==='full'?'full':'simple');hudT=-1;if(menuOpen)render()}});
+SGROWS.push({label:'Tips in a fight',kind:'choice',opts:[['few','At first'],['all','Always'],['off','Never']],get:()=>sgGet('tips','few'),set:v=>{if(v==='few'){TIPS={};tipStore()}sgSet('tips',v)},
+ note:'You see each tip on three islands, then no more.'});
 /* the ocean has no air attack: neither mode shows it there */
 const hdNoAir=()=>oqIn()?1:0;
 /* the Iron and Wood box: always in full detail; in simple only while a forge can be used here */
@@ -30739,7 +30922,7 @@ function cboWarm(cw){if(cw.length<2||P.sk0||P.act||SCN||cut||TUT||(ST.time>=cboW
 function cboKey(cw){cboWarm(cw);if(CBO.on&&!cboOn())cboEnd();   /* left over where upP does not reach its step: over, he is free */
  if(!P.sk0||P.sk0==='cbo'||TUT||cw.length<2||SCN||cut){cboWant=0;return}if(!K.g){cboWant=0;if(!P.hk)return}const i=cw[0]===P.w?1:0,b=cw[i],k=''+(i+1);if(b===undefined||b===P.w)return;
  const ok=!!K.g&&!fists()&&!(P.w===6&&trGone())&&!(b===4&&P.dg<1)&&!(b===7&&srOut())&&!(b===6&&trGone());
- if(!cboTip&&ok&&P.hk&&P.cds[b]<=0){cboTip=1;say(sgNow()-SG.tt<6000?'Tip: while you hold Skill, tap Swap. Both weapons strike as one':'Tip: while you hold G, press '+sgNum(i+1)+'. Both weapons strike as one',3.6)}
+ if(!cboTip&&ok&&P.hk&&P.cds[b]<=0){cboTip=1;tipSay('combo',sgNow()-SG.tt<6000?'Tip: while you hold Skill, tap Swap. Both weapons strike as one':'Tip: while you hold G, press '+sgNum(i+1)+'. Both weapons strike as one',3.6)}
  if(!(D[k]>0)&&!cboWant)return;if(D[k]>0){tap(k);if(!ok)return}else if(!ok){cboWant=0;return}
  if(P.cds[b]>0){if(ST.time-cboSayT>1.5||ST.time<cboSayT){cboSayT=ST.time;sfx('ui_deny',{v:.5});say(WP[b].n+': its skill is not ready yet',1.6)}cboWant=0;return}
  if(!P.hk){cboWant=1;return}   /* too early: remembered until the skill counts as held, or G is let go */
@@ -30772,7 +30955,7 @@ function cboStep(dt){const c=CBO;if(!c.on||c.gs!==gs||ST.time-c.st>.3||ST.time<c
  if(!c.fd&&c.t>=c.tf){c.fd=1;for(const o of c.L)if(foes(1).includes(o)){THQ=1;try{hurtFoe(o,c.tot/3,'A')}finally{THQ=0}}sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08)}
  CBOM[c.a](c);if(c.t>=c.D)cboEnd()}
 /* the hero of the world, drawn where the attack has him */
-function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if(c.hide)return true;const x=P.x,y=P.y,f=P.f;P.x+=c.hx;P.y+=c.hy;P.f=c.hf||f;try{drawPq()}finally{P.x=x;P.y=y;P.f=f}return true}
+function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if(c.hide)return true;const x=P.x,y=P.y,f=P.f;P.x+=c.hx;P.y+=c.hy;P.f=c.hf||f;const ram=P.on&&c.hy>-1&&c.pz&&c.pz.ang>1.1;if(ram){g.save();g.beginPath();g.rect(cam-60,camY-60,W+120,y+2.5-camY+60);g.clip()}try{drawPq()}finally{if(ram)g.restore();P.x=x;P.y=y;P.f=f}return true}
 function cboPose(){return cboOn()&&PSMD&&!SCN&&!cut&&!FG?CBO.pz:null}
 /* the world steps back while two weapons strike as one: dark behind everybody, darkest in the great moment */
 function cboDim(){const c=CBO;if(!cboOn()||SCN||cut||FG)return;const t=c.t,u=Math.abs(t-c.tf+.03),e=Math.min(1,t/.2)*(1-ease(clamp((t-(c.D-.34))/.32,0,1))),d=(.42+.24*Math.max(0,1-u/.2))*e;if(d<.01)return;const al=g.globalAlpha;g.globalAlpha=al*d;g.fillStyle='#070b18';g.fillRect(cam-40,camY-40,W+80,H+80);g.globalAlpha=al}
@@ -30986,6 +31169,70 @@ function hqX(o,k){if(P.sb||P.fst)return false;const w=mvW(),bk=P.air?SWGA[w]:SWG
  const L=HQX[w+(P.air?'a':'g')+k+(P.shc&&k==='L'&&P.sv>2?2:P.sv)%vs.length];if(!L)return false;   /* the swing's place in its book, counted as swingPose counts it: the one heavy of the air is the same blow every time */
  const s=o.sc||1,ex=s>1?12*(s-1):0,ey=s>1?20:0,X=(o.x-P.x)*P.f/(1+.15*bm('reach')),Y=cy(o)-P.y;
  for(const b of L)if(X>b[0]-ex&&X<b[1]+ex&&Y>b[2]-ey&&Y<b[3]+ey)return true;return false}
+/* ===== aj: small repairs between the fights (2.3.0, "make it less sloppy") =====
+   ajRim: the lit edge of a rock floor, drawn by hand: short strokes of unequal length with gaps, a little up and down. It replaces a ruler line
+   (a 1.6 px bar over 880 and 540 units in the cave, which also ran on over the wall beside the way out, where no floor is). Fixed dice (hsh): the same every time */
+function ajRim(x0,x1,col,a){g.save();g.strokeStyle=hexA(col,a);g.lineCap='round';g.lineWidth=1.5;g.beginPath();let i=0;for(let x=x0;x<x1-4;i++){const l=10+hsh(i,3)*34,e=Math.min(x+l,x1);g.moveTo(x,hsh(i,5)*1.4-.5);g.quadraticCurveTo((x+e)/2,hsh(i,9)*1.8-.9,e,hsh(i+1,5)*1.4-.5);x=e+(hsh(i,7)<.3?5+hsh(i,11)*12:0)}g.stroke();g.restore()}
+/* ================= the signs over a head, drawn (dz, 2026-12-25) =================
+   They were letters of a font: one plain four-pointed star over a dazed enemy, three in a row over the Count, one in violet for a special attack.
+   dzDaze: a loose coil turns over the head and three glints go round it in a flat ring, near ones large, far ones small and behind the coil.
+   dzSpark: the violet sign, one inked spark with long and short points that sways a little. k: size. Drawing only, no dice */
+const DZC=['#2c1a06','#8a5a10','#d99a1e','#ffbe34','#ffd95e'],DZV=['#1a0a2e','#4a2080','#8a4ae0','#c58bff','#e6ccff'];
+function dzDaze(x,y,k){const R=[0,1,2].map(i=>{const a=T*3.3+i*TAU/3;return[Math.cos(a)*18,Math.sin(a)*5.6,Math.sin(a)]}).sort((p,q)=>p[2]-q[2]),st=p=>fwGlint(p[0],p[1],6.6+2.2*p[2],T*1.6+p[0]*.02,DZC);
+ const coil=()=>{g.beginPath();for(let i=0;i<=30;i++){const u=i/30,a=T*4.4+u*TAU*2.1,r=1.6+8.6*u;g[i?'lineTo':'moveTo'](Math.cos(a)*r,Math.sin(a)*r*.44-1)}};
+ g.save();g.translate(x,y);g.scale(k,k);g.lineCap=g.lineJoin='round';st(R[0]);coil();g.strokeStyle=DZC[0];g.lineWidth=4.4;g.stroke();coil();g.strokeStyle=DZC[3];g.lineWidth=2;g.stroke();st(R[1]);st(R[2]);g.restore()}
+function dzSpark(x,y,k){g.save();g.translate(x,y);g.rotate(Math.sin(T*4)*.12);g.scale(k,k);const p=(q,w)=>{for(let i=0;i<8;i++){const a=-PI/2+i*PI/4,l=(i%2?5.2:i%4?10.5:14)*q,b=a+PI/8;if(!i)g.moveTo(Math.cos(a)*l,Math.sin(a)*l);else g.lineTo(Math.cos(a)*l,Math.sin(a)*l);g.lineTo(Math.cos(b)*w*q,Math.sin(b)*w*q)}g.closePath()};
+ g.lineJoin='round';g.beginPath();p(1.08,5);g.strokeStyle=DZV[0];g.lineWidth=3.6;g.stroke();g.fillStyle=DZV[3];g.fill();g.beginPath();p(.66,4.6);g.fillStyle='#f4e8ff';g.fill();g.restore()}
+/* ---------- rn: what is written over the fight keeps apart ("less sloppy": found by a robot that plays random islands and photographs random moments) ----------
+   Each of these was right alone and wrong together: the names of elites in a crowd ("Shielded", "Explosive + Swift") were printed through each other and through
+   a neighbour's "!"; a name at the screen's edge was cut; a floating word ("Touched", "Guard broken!", a skill's name) was born on a damage number, on a larger word,
+   on a name, on the row of air drops over a diver's head, under the tip ribbon or under the bars in the corner.
+   rnName gives every name a row of its own (the first free of eight, 13 apart; it rises early, 10 units before two names meet, quickly, and comes down slowly, so it
+   never hops), and keeps it inside the screen; the "!" over it rises with it (ermUp) and has its room kept too.
+   The names are painted after all enemies (rnFlush), no longer each with its owner: a neighbour's body lay over them.
+   rnPops gives a floating text, ONCE, in the moment it is born, the nearest free place (so nothing ever jumps); it looks along the whole way the text will rise.
+   The same word born again beside itself while the first is fresh is not painted (gxH). Numbers leave each other alone as before. Pictures only: no dice, no rule; the fields begin with gx (they are no part of a recorded fight). */
+const RN={b:[],s:[],s0:[],q:[],w:0,so:null,T:-1};
+function rnNew(){if(RN.T!==T){RN.T=T;RN.so=null;RN.q.length=0;if(RN.s.length||RN.b.length){RN.s0=RN.s;RN.s=[];RN.b=[]}}}
+function rnHit(x0,y0,x1,y1,L,o){for(let i=0;i<L.length;i++){const q=L[i];if(x0<q[2]&&q[0]<x1&&y0<q[3]&&q[1]<y1&&(!o||q[4]!==o))return 1}return 0}
+/* a label over somebody at the screen's edge stays whole: its middle is moved in (only while its owner is in the picture) */
+function rnX(x,t){const w=g.measureText(t).width/2+4;return x>cam-14&&x<cam+W+14&&w*2<W?clamp(x,cam+w,cam+W-w):x}
+function rnSign(o,x,y){rnNew();RN.so=o;if(!RN.s.some(q=>q[4]===o))RN.s.push([x-6,y-17,x+6,y+2,o])}
+function rnName(o,t,y){rnNew();
+ if(o.gxNt!==t||o.gxNg!==qfFG){o.gxNt=t;o.gxNg=qfFG;o.gxNw=g.measureText(t).width/2}
+ const w=o.gxNw+3,sg=RN.so===o;let x=o.x;if(o.x>cam-14&&o.x<cam+W+14&&w*2<W-8)x=clamp(x,cam+4+w,cam+W-4-w);RN.so=null;
+ const free=(r,m)=>{const a=y-11-r*13,b=y+1-r*13;if(rnHit(x-w-m,a,x+w+m,b,RN.b,o)||rnHit(x-w-m,a,x+w+m,b,RN.s,o)||rnHit(x-w-m,a,x+w+m,b,RN.s0,o))return 0;
+  return!(sg&&(rnHit(o.x-6-m,a-23,o.x+6+m,a-2,RN.b,o)||rnHit(o.x-6-m,a-23,o.x+6+m,a-2,RN.s,o)))};
+ let r=0;while(r<7&&!free(r,10))r++;
+ const r0=o.gxNr;if(r0!==undefined&&r<r0&&!free(r,16)&&free(r0,3))r=r0;o.gxNr=r;
+ const tg=r*13,q=o.gxNy;o.gxNy=q===undefined?tg:Math.abs(tg-q)<.4?tg:q+(tg-q)*Math.min(1,DTS*(tg>q?14:8));
+ y-=o.gxNy;if(!RN.b.some(q=>q[4]===o))RN.b.push([x-w,y-11,x+w,y+1,o]);
+ /* inside the world's picture the names wait until every enemy is painted: the next enemy's body covered the name before */
+ if(RN.w)RN.q.push([t,x,y,g.fillStyle]);else{g.strokeText(t,x,y);g.fillText(t,x,y)}}
+function rnFlush(){RN.w=0;const L=RN.q;if(!L.length)return;g.globalAlpha=1;g.font='700 11.5px '+PNF;g.textAlign='center';g.strokeStyle='#000000';g.lineWidth=2.5;
+ for(const q of L){g.fillStyle=q[3];g.strokeText(q[0],q[1],q[2]);g.fillText(q[0],q[1],q[2])}L.length=0}
+function rnPops(){const n=pops.length;rnNew();rnFlush();if(n){const Q=RN.b.concat(RN.s),yt=camY+30;let fix=0;
+ const bx=(p,d,up,dt)=>{const h=p.big?25:18.5,u=clamp(1-(p.l-(dt||0))/(p.big?1:.8),0,1),y=p.y-u*34-d;return[p.x-p.qfW-2,y-h*.78-(up?(1-u)*34:0),p.x+p.qfW+2,y+h*.16]};
+ for(let i=0;i<n;i++){const p=pops[i];if(p.gxD!==undefined)continue;
+  if(!fix&&mode==='play'){fix=1;
+   /* the tip ribbon lies over the fight: a text born under it (or rising into it) would be hidden */
+   if(msg.l>.3&&msg.t&&qfBanOn()){const L=qfBanLay(),Y=hdOn()?112:152;Q.push([cam+W/2-L.w/2-8,camY+Y-4,cam+W/2+L.w/2+8,camY+Y+(L.a.length>1?54:32)+4])}
+   /* so do the bars and the island's sign in the corners (Simple, Full detail; a guardian's bar is wider) */
+   if(hdOn())Q.push([cam,camY,cam+150,camY+92],[cam+(B0()?300:548),camY,cam+W,camY+60]);else Q.push([cam,camY,cam+264,camY+172],[cam+(B0()?300:516),camY,cam+W,camY+78]);
+   /* the air drops over a diver's head */
+   if(wtY()!==null&&P.wtAir!==undefined&&isFinite(wtAirMax())&&(wetP()||P.wtAir<wtAirMax()-1e-6))Q.push([P.x-31,P.y-91,P.x+33,P.y-77])}
+  /* the same word again at the same place while the first is still fresh ("Warded" eight times over a crowd that is struck by one sweep): once is enough */
+  if(p.qfS&&!p.big){let dup=0;for(let j=0;j<i&&!dup;j++){const q=pops[j];if(q.t===p.t&&!q.gxH&&q.gxD!==undefined&&q.l>.45*(q.big?1:.8)&&Math.abs(q.x-p.x)<46&&Math.abs(q.y-p.y)<60)dup=1}if(dup){p.gxH=1;p.gxD=0;continue}}
+  /* the others, now and at seven moments to come: each text waits and rises by its own clock (a long one stands still at first, a small one rises faster) */
+  const O=[];for(let j=0;j<n;j++){const q=pops[j];if(j!==i&&q.gxD!==undefined&&!q.gxH&&(p.qfS||q.qfS)&&q.l>.12)O.push(q)}
+  const meet=c=>{for(const q of O)for(let dt=0;dt<Math.min(p.l,q.l)&&dt<1.3;dt+=.16){const a=bx(p,c,0,dt),b=bx(q,q.gxD,0,dt);if(a[0]<b[2]&&b[0]<a[2]&&a[1]<b[3]+2&&b[1]<a[3]+2)return 1}return 0};
+  let d=0;for(const c of [0,8,16,24,32,40,48,56,64,-10,-20,-30,-40,-50,-60,-70,-80,-90]){const s=bx(p,c,1);if(s[1]<yt-12&&c>0)continue;if(!meet(c)&&!rnHit(s[0],s[1],s[2],s[3],Q)){d=c;break}}
+  p.gxD=d}
+  /* a ribbon that unrolls over a text already there: the text slides out under it (a slide, no jump) */
+  if(mode==='play'&&msg.l>.3&&msg.t&&qfBanOn()){const L=qfBanLay(),Y=hdOn()?112:152,r=[cam+W/2-L.w/2-8,camY+Y-4,cam+W/2+L.w/2+8,camY+Y+(L.a.length>1?54:32)+4];
+   for(let i=0;i<n;i++){const p=pops[i],b=bx(p,p.gxD);if(b[0]<r[2]&&r[0]<b[2]&&b[1]<r[3]&&r[1]<b[3]){const need=r[3]-b[1]+1;p.gxD-=Math.min(need,Math.max(1.5,need*.22))}}}}
+ RN.s0=RN.s;RN.s=[];RN.b=[];RN.so=null;
+ function B0(){return!!B||enemies.some(e=>e.mini&&!e.dead)||!!gs.oqB}}
 function drawWin(){
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
  const sv=B;B=null;jxoLive();B=sv;
@@ -31008,13 +31255,13 @@ function drawWin(){
  if(TRO){g.font='400 13.5px '+PNF;g.textAlign='center';uiTx('Click a trophy to read its plate',(TROX[0]+TROX[3])/2,TROY+20,'#f1e4c8',2.8)}troPlate()}
 
 /* ================= frame ================= */
-function drawWorld(){
+function drawWorld(){RN.w=1;
  const crumb=GX0>0;if(crumb){g.save();g.beginPath();izTear(1);g.clip()}
  ckWall();
  if(groundCv)blit(groundCv,-24,G-(groundCv.oy||14));izLive();if(wtY()!==null)wtBack();
  if(crumb){g.restore();izEdge()}
  nfThreads();PL.forEach(drawPlat);zgCracks();zhStains();
- if(exit){const tl=CUR.tall&&gs.top;izSign(tl?gs.top.x1-40:WW-64,tl?gs.top.y:G)}
+ if(exit){const tl=CUR.tall&&gs.top;izSign(tl?gs.top.x1-18:WW-64,tl?gs.top.y:G)}
  runProps();jxoForge();
  chests.forEach(jxoChest);drawMats();
  drops.forEach(d=>{const f=d.on!==false;halo(d.x,d.y-(f?14:6),22,'#c58bff',.6+.3*Math.sin(T*6));g.save();if(f){g.beginPath();g.rect(d.x-40,d.y-60,80,61.5);g.clip()}gxDagAt(d.x-7,d.y-(f?19:10),1.27,.8);g.restore();
@@ -31030,7 +31277,7 @@ function drawWorld(){
  if(B&&!B.scGone)drawB();else if(B&&B.rm)rmDraw(B.rm);
  drMid();jxoCamp(0);if(SCN)scDraw('bk');
  if(SCN&&PZ){g.fillStyle='rgba(0,0,0,.25)';g.beginPath();g.ellipse(P.x+(PZ.x||0),scFloor(P.x+(PZ.x||0),Math.min(G,P.y+(PZ.y||0))-6)+2,15,4,0,0,TAU);g.fill()}else izShade(P.x+(P.gxgl||0),P.y,15,.25);
- thcDraw(0);cboDraw(0);PSMD=1;{const x0=P.x;if(!SCN&&!cut&&!FG)P.x+=P.gxgl||0;try{drawP()}finally{PSMD=0;P.x=x0}}qfShim();thcDraw(1);cboDraw(1);   /* psm: only this hero blends; gxgl: where a shove left the picture of him */
+ thcDraw(0);cboDraw(0);falDust();PSMD=1;{const x0=P.x;if(!SCN&&!cut&&!FG)P.x+=P.gxgl||0;try{drawP()}finally{PSMD=0;P.x=x0}}falDrop();qfShim();thcDraw(1);cboDraw(1);   /* psm: only this hero blends; gxgl: where a shove left the picture of him */
  jxoFront();jxoCamp(1);if(SCN)scDraw('fr');
  if(P.hk&&P.sk0){const bw=46,bx=P.x-bw/2,by=P.y-98;uiThin(bx,by,bw,5,P.hf,WP[P.w].lc)}
  enemies.forEach(o=>{if(FLY[o.t]&&!o.dead)drawE(o)});
@@ -31050,28 +31297,37 @@ function drawWorld(){
  drawBursts();zhDraw();btDraw();drawStreaks();
  drawBlasts();if(wtY()!==null){wtFront();pwTideFront();trZFront()}
  zbDraw();
- qfPops();pops.forEach(p=>{const m=p.big?1:.8,u=clamp(1-p.l/m,0,1);g.globalAlpha=Math.min(1,p.l*2.5);g.fillStyle=p.c;g.strokeStyle='#000000';g.lineWidth=3;g.font='700 '+(p.big?25:18.5)+'px '+PNF;g.textAlign='center';g.strokeText(p.t,p.x,p.y-u*34);g.fillText(p.t,p.x,p.y-u*34)});
+ qfPops();rnPops();pops.forEach(p=>{const m=p.big?1:.8,u=clamp(1-p.l/m,0,1);g.globalAlpha=Math.min(1,p.l*2.5);g.fillStyle=p.c;g.strokeStyle='#000000';g.lineWidth=3;g.font='700 '+(p.big?25:18.5)+'px '+PNF;g.textAlign='center';if(!p.gxH){const y=p.y-u*34-(p.gxD||0);g.strokeText(p.t,p.x,y);g.fillText(p.t,p.x,y)}});
  g.globalAlpha=1;
- if(mode==='play'&&!cut){
+ if(mode==='play'&&!cut){aiForgeP();
   const ch=chests.find(c=>!c.open&&Math.abs(P.x-c.x)<46&&Math.abs(P.y-c.y)<52);
   if(P.hnCh){}else if(ch)prompt(ch.x,ch.y-34,'E  open');
   else if(P.dg<2){const t=allFoes().find(o=>o.stuck>0&&Math.abs(o.x-P.x)<64&&Math.abs(cy(o)-(P.y-26))<80);if(t)prompt(t.x,cy(t)-60*(t.sc||1),'E  pull dagger')}}}
 let VIG=null;
 /* edge darkening and the red low-health warning are painted once and copied each frame */
+/* struck: red strokes shoot in from both sides of the screen and pull back at once; the middle of the picture stays free (before: a soft red glow over two thirds of the screen).
+   One picture a side, painted once (VIG.sl, VIG.sr); k 1..0 how far they are in. Low health: only the light at the very edge breathes */
+function redSide(d){const z=Math.min(S,1.5),c=document.createElement('canvas');c.width=Math.ceil(176*z);c.height=Math.ceil(H*z);const x=c.getContext('2d');x.scale(z,z);if(d<0){x.translate(176,0);x.scale(-1,1)}
+ onto(x,()=>{const L=[],K=d>0?[[.05,1,6],[.46,.62,4],[.9,1.15,7]]:[[.02,.85,5],[.6,.7,4],[.94,1.05,7]];   /* three bursts a side, none like another: [height, size, strokes]; each opens like a fan */
+  K.forEach(([yc,sz,n],c)=>{for(let i=0;i<n;i++){const v=(i+.5+(hsh(i,c*7+d+40)-.5)*.7)/n*2-1,h=hsh(i,c*5+d+60),y=(yc+v*.13*sz)*H;L.push([-20-8*h,y,v*.42+(.5-yc)*.35,(40+92*(1-Math.abs(v))*(.35+.65*h)+18*h)*sz,(6+8*hsh(i,c*3+d+80))*(.7+.3*sz)])}});
+  L.sort((p,q)=>q[3]-p[3]);g.lineJoin='round';
+  for(const [b,k] of [[1,1.12],[0,1]])for(const p of L){if(b){g.beginPath();akSh(p[0],p[1],p[2],p[3]*k,p[4]*1.25);g.strokeStyle='#22030c';g.lineWidth=5;g.stroke()}else{g.beginPath();akSh(...p);g.fillStyle='#a11029';g.fill();g.beginPath();akSl(...p);g.fillStyle='#dc3148';g.fill()}}});return c}
+function redEdge(hurt,low){const k=clamp(hurt/.6,0,1),a=Math.max(k*.6,low*1.25);if(a>0){g.globalAlpha=Math.min(1,a);blit(VIG.red,0,0);g.globalAlpha=1}
+ if(k<=0||SCN)return;if(!VIG.sl){VIG.sl=redSide(1);VIG.sr=redSide(-1)}const o=(1-Math.sin(PI/2*Math.min(1,k*1.25)))*150;g.drawImage(VIG.sl,-o,0,176,H);g.drawImage(VIG.sr,W-176+o,0,176,H)}
 function vignette(){
  if(!VIG||VIG.s!==S){const mk=d=>{const p=mkCv(168,H);onto(p[1],()=>{g.fillStyle=lg(d>0?0:168,0,d>0?168:0,0,'rgba(0,0,0,.4)','rgba(0,0,0,.17)','rgba(0,0,0,.05)','rgba(0,0,0,0)');g.fillRect(0,0,168,H)});return p[0]};
-  const pr=mkCv(W,H);onto(pr[1],()=>{g.fillStyle=radg(W/2,H/2,H*.35,H*.95,'rgba(255,0,30,0)','rgba(255,0,30,.6)');g.fillRect(0,0,W,H)});VIG={s:S,l:mk(1),r:mk(-1),red:pr[0]}}
+  const pr=mkCv(W,H);onto(pr[1],()=>{g.fillStyle=radg(W/2,H/2,H*.66,H*1.04,'rgba(226,16,40,0)','rgba(226,16,40,.62)');g.fillRect(0,0,W,H)});VIG={s:S,l:mk(1),r:mk(-1),red:pr[0]}}
  blit(VIG.l,0,0);blit(VIG.r,W-168,0)}
 function drawFront(){
  if(th.amb==='rain'&&Math.sin(T*.7)>.985){g.fillStyle='rgba(255,255,255,.35)';g.fillRect(0,0,W,H)}
  drawAmb();runFront();
  vignette();
- const low=P&&mode==='play'&&P.hp<P.mh*.3&&!SCN?.25+.15*Math.sin(T*6):0,hv=Math.max(hurtV*2,low);
- if(hv>0){g.globalAlpha=Math.min(.6,hv)/.6;blit(VIG.red,0,0);g.globalAlpha=1}
+ const low=P&&mode==='play'&&P.hp<P.mh*.3&&!SCN?.25+.15*Math.sin(T*6):0,hv=hurtV*2;
+ if(hv>0||low>0)redEdge(hv,low);
  if(flash>0){g.fillStyle='rgba(255,255,255,'+Math.min(.8,flash).toFixed(2)+')';g.fillRect(0,0,W,H)}
  if(fade>0){g.fillStyle='rgba(10,5,25,'+Math.min(1,fade).toFixed(2)+')';g.fillRect(0,0,W,H)}}
 /* the HUD is redrawn 30 times a second into six small pictures (status, island or boss bar, weapons, frame rate, message, save notice); a frame only copies them */
-const HUDP=[[0,0,268,172],[316,0,484,76],[316,396,252,54],[0,428,96,24],[40,148,720,62],[676,420,124,32]];
+const HUDP=[[0,0,268,172],[316,0,484,76],[316,396,252,54],[0,428,96,24],[40,108,720,102],[676,420,124,32]];
 let hudC=[],hudOn=[],hudT=-1,hudS=0,HDT=0,shx=0,shy=0,shT=0;
 function hudLayer(){
  if(hudS!==S){hudC=HUDP.map(r=>mkCv(r[2],r[3]));hudS=S;hudT=-1}
@@ -31089,14 +31345,14 @@ function draw(){sgCur();
  g.save();
  if(shake>.5){if(T-shT>=1/60||T<shT){shT=T;shx=Math.round((rnd()-.5)*shake*S)/S;shy=Math.round((rnd()-.5)*shake*S)/S}g.translate(shx,shy)}
  if(DR.kx||DR.ky)g.translate(Math.round(DR.kx*S)/S,Math.round(DR.ky*S)/S);   /* the knock of a boss's blow (dr) */
- if(SCN)scCam();drawBg();if(mode==='title')titleSky();
+ if(SCN)scCam();else if(falK&&mode==='lose')falCam();drawBg();if(mode==='title')titleSky();
  g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();if(mode==='title')titleCount();g.restore();
- g.restore();
+ g.restore();aiBars();
  drawFront();drFront();
  if(SCN)g.globalAlpha=1-SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();oqkWave();sgDraw();
- if(cut){g.textAlign='center';g.font='400 14.5px '+PNF;g.fillStyle='rgba(255,255,255,.7)';g.fillText(sgSkip(),W/2,H-52)}
+ if(cut){uiRib(W/2-75,W/2+75,H-64.2,16.4,'lr',.5,44);g.textAlign='center';g.font='400 14.5px '+PNF;g.fillStyle='rgba(255,246,230,.9)';g.fillText(sgSkip(),W/2,H-52)}   /* the same strip as on a journey */
  if(mode==='title')drawTitle();
- if(mode==='lose')panel('Defeated',B?'The Count bows and laughs.':'The islands were too strong this time.',[wv>NS+1?['Endless island',''+depth()]:['Island',wv+' of '+(NS+1)],['Kills',''+ST.kills],['Time',fmt(ST.time)]],['You keep your gear and its levels. Skills and boons start again.',...(newSR?["Storm's Rage is yours forever: equip it in the camp (Inventory)."]:[])],[[sgKey('enter'),'or tap the screen: try again'],[sgKey('m'),'main menu']]);
+ if(falWait()){falTick();falDark()}else if(mode==='lose'){g.save();panel('Defeated',B?'The Count bows and laughs.':'The islands were too strong this time.',[wv>NS+1?['Endless island',''+depth()]:['Island',wv+' of '+(NS+1)],['Kills',''+ST.kills],['Time',fmt(ST.time)]],['You keep your gear and its levels. Skills and boons start again.',...(newSR?["Storm's Rage is yours forever: equip it in the camp (Inventory)."]:[])],[[sgKey('enter'),'or tap the screen: try again'],[sgKey('m'),'main menu']]);g.restore()}
  camP=cam}
 
 /* ================= simulation step and loop ================= */
@@ -31213,8 +31469,8 @@ function frame(ts){
   hdKey();tmKeys();if(menuOpen&&mtab==='next'&&BOFF&&!BOFF.done&&!BOFF.rr&&tap('r')){rollAgain();render()}if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=4;i++)if(tap(''+i)){if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else if(routeOpts(wv)[i-1])pickRoute(i-1);break}   /* up to four cards: the land's two and the ocean quest's two; the key of a card that is not there does nothing */
   if(!menuOpen){if(hst>0){hst-=dt;PSH=1}else step(dt);qfBanT(dt)}}
  else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
-  if(mode==='win'&&troKeys()){}else if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){if(T-(frame.wt||0)>=.8){sfx('ui_start');startEndless()}}   /* not in the Victory screen's first 0.8 s: E is the attack key too, and a player still swinging while the Count crumbled was sent on to the endless isles before the screen could be read (it was up for 2 to 7 frames) */else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
- if(mode!==lastMode){if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);
+  if(falWait()&&(tap('enter')||tap('m')||tap('tab')))falK.t0=T-FALT;else if(mode==='win'&&troKeys()){}else if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){if(T-(frame.wt||0)>=.8){sfx('ui_start');startEndless()}}   /* not in the Victory screen's first 0.8 s: E is the attack key too, and a player still swinging while the Count crumbled was sent on to the endless isles before the screen could be read (it was up for 2 to 7 frames) */else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
+ if(mode!==lastMode){falGo();if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);
   /* a key pressed during the fight must not act on the victory or defeat screen that just came up */
   if(mode==='lose'||mode==='win')for(const k in D)D[k]=0;if(mode==='win')frame.wt=T;lastMode=mode}
  if(svT>0)svT-=dt;autoStep(dt);

@@ -16,6 +16,16 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Under the magnifying glass.** Islands, enemies, bosses, journeys and scenes were photographed large, moment by moment, to find what is not right yet. More than forty small flaws are gone: enemies break along jagged lines now instead of into neat boxes, and after a finishing move there is silence instead of a second bang.
+- **You never lose sight of your knight.** When something hits you, red ink shoots in from the sides of the screen, and he flashes. He used to blink away completely.
+- **Even the beaten knight gets his moment:** down on one knee, the weapon slips out of his hand, it grows dark, and only then does the sheet with the bad news come down.
+- **Crowds you can read:** the names and warnings of strong enemies stand in rows of their own, and numbers and words keep apart.
+- **Tips step back.** The game explains a thing the first few times, then it trusts you. (Settings, Game: "Tips in a fight".)
+- **At the gate of a mini boss** a strip of cloth in his color unrolls with his name on it. Gorrak also throws you his axe, as a greeting.
+
+  ![Gorrak waits in the dark of his gate, his axe in the ground before the knight](docs/pictures/gate.jpg)
+
+- **When a dark island is cleared, the night lifts.**
 - **The dives of the ocean quest are little stories now.** A leap from a jetty across the moon, and something rings a bell far below. A blue body behind the kelp that goes on and on. A drowned city, and then the light goes out.
 
   ![Three pairs of eyes open in the dark: the heads of the Hydra, and the diving knight before them](docs/pictures/heads.jpg)
@@ -36,10 +46,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![The Skills page of the travel book](docs/pictures/book.jpg)
 
-- **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis have brand new scenes for the moment they beat you. And the three beasts of the ocean quest have one each now, their first.
-
 ## Also in the game
 
+- **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis each have a scene of their own for the moment they beat you, and so do the three beasts of the ocean quest.
 - **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another.
 - **Every race wears armor of its own:** bat plates for the vampire, hide and bronze for the wolfkin, scrap for the goblin, leaves for the sylph, shells and coral for the fish.
 - **The sword's held skill** is a show now: ghosts of the knight dash through everybody in the mist, and it ends in one huge cross cut.
