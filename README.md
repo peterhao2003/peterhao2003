@@ -16,7 +16,23 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
-- **Under the magnifying glass.** Islands, enemies, bosses, journeys and scenes were photographed large, moment by moment, to find what is not right yet. More than forty small flaws are gone: enemies break along jagged lines now instead of into neat boxes, and after a finishing move there is silence instead of a second bang.
+- **Count Carmine, drawn anew.** He is a person now: a tall gentleman in a black coat with a red cravat, his hair combed back, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet. In the second part he rises from the floor and thorns of blood circle him (a heavy blow or a parry breaks them), and the gentleman wears off more and more.
+
+  ![Count Carmine lounges in his throne, his boots on the armrest, a goblet in his hand](docs/pictures/throne.jpg)
+
+- **Weapon combos that pay off.** They hit much harder now, and the last great blow strikes everybody on the screen. Twelve pairs of weapons have a show all of their own. Sword and spear: giant spears shoot out of the ground, he runs up their points like stairs, and one cut fells the whole forest.
+
+  ![One cut as wide as the screen fells a forest of giant spears](docs/pictures/lances.jpg)
+
+- Spear and bow: he builds a ballista, winds it up with all his weight, and shoots a hole through a castle tower. (Somebody up there hangs out a white flag.)
+
+  ![The ballista has shot a round hole through a castle tower, a white flag hangs out of its window](docs/pictures/ballista.jpg)
+
+- **A new pair of weapons starts ready.** The first combo you try works at once. If a skill still has to recharge, the game tells you which one, and how long.
+- **Strong enemies show what they can do.** Plates of steel circle a shielded one, as many as he has strength left. The healer sends leaves to the one he heals. The explosive one carries a keg on his back, and the fuse is burning.
+- **Warnings with teeth.** Where something is about to strike, a wreath of thorns grows, exactly as wide as the blow that follows.
+- **Who was it?** The sheet after a defeat tells you who beat you, in the knight's own words, and pins up a "Wanted" poster.
+- **Every journey between the islands** was gone through picture by picture, the great wave first. In one picture the same water, the same rock and the same smoke are drawn by the same hand now, near and far.
 - **You never lose sight of your knight.** When something hits you, red ink shoots in from the sides of the screen, and he flashes. He used to blink away completely.
 - **Even the beaten knight gets his moment:** down on one knee, the weapon slips out of his hand, it grows dark, and only then does the sheet with the bad news come down.
 - **Crowds you can read:** the names and warnings of strong enemies stand in rows of their own, and numbers and words keep apart.
@@ -25,31 +41,28 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![Gorrak waits in the dark of his gate, his axe in the ground before the knight](docs/pictures/gate.jpg)
 
-- **When a dark island is cleared, the night lifts.**
-- **The dives of the ocean quest are little stories now.** A leap from a jetty across the moon, and something rings a bell far below. A blue body behind the kelp that goes on and on. A drowned city, and then the light goes out.
+## Also in the game
 
-  ![Three pairs of eyes open in the dark: the heads of the Hydra, and the diving knight before them](docs/pictures/heads.jpg)
-
-- **What you see is what hits.** Every blow of yours was measured at dozens of places around the knight, and now it reaches as far as it is painted.
-- **Sharper and quicker:** the game starts faster, and when the computer was busy for a moment, the picture gets its full sharpness back by itself.
-- **Weapon combos.** Hold **G** and press the key of your other weapon: both strike as one. Every pair has an attack of its own, more than forty in all. A bow with an axe on your back rains axes. An axe with a bow on your back does something else entirely.
+- **Weapon combos.** Hold **G** and press the key of your other weapon: both strike as one. There are more than forty. A bow with an axe on your back rains axes. An axe with a bow on your back does something else entirely.
 
   ![Axes fall out of the storm clouds, the last one as tall as a house](docs/pictures/combo.jpg)
+
+- **The menus are the knight's own travel book.** He drew it, he wrote it, and he has something to say about everything he owns. Every page is drawn for the way things are right now: your armor, your weapons, the way you have come.
+
+  ![The Skills page of the travel book](docs/pictures/book.jpg)
 
 - **Finishing moves worth the wait:** all nine are drawn anew, on land and under the sea. The sword cuts the clouds open and the sun rises behind the fallen.
 
   ![The knight and the beaten Warlord, black against the rising sun](docs/pictures/sunrise.jpg)
 
+- **The dives of the ocean quest are little stories now.** A leap from a jetty across the moon, and something rings a bell far below. A blue body behind the kelp that goes on and on. A drowned city, and then the light goes out.
+
+  ![Three pairs of eyes open in the dark: the heads of the Hydra, and the diving knight before them](docs/pictures/heads.jpg)
+
+- **What you see is what hits.** Every blow of yours was measured at dozens of places around the knight, and now it reaches as far as it is painted.
 - **The fight screen** is made of the same paper, cloth and ink as the book: bars painted with a brush, ribbons with a seam, his own handwriting.
-- **Five journeys look new:** the snow pass, the graveyard, the merchant's camp, the gates of the mini bosses, and the road to the castle, where somebody's shadow waits behind the door.
-- **The menus are the knight's own travel book.** He drew it, he wrote it, and he has something to say about everything he owns. Every page is drawn for the way things are right now: your armor, your weapons, the way you have come.
-
-  ![The Skills page of the travel book](docs/pictures/book.jpg)
-
-## Also in the game
-
 - **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis each have a scene of their own for the moment they beat you, and so do the three beasts of the ocean quest.
-- **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another.
+- **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another, and the fire burns in their eyes.
 - **Every race wears armor of its own:** bat plates for the vampire, hide and bronze for the wolfkin, scrap for the goblin, leaves for the sylph, shells and coral for the fish.
 - **The sword's held skill** is a show now: ghosts of the knight dash through everybody in the mist, and it ends in one huge cross cut.
 
@@ -65,8 +78,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 | | |
 | --- | --- |
+| ![He rides an axe as big as a mill wheel over his enemies](docs/pictures/wheel.jpg) | ![The picture itself is cut to pieces, and he stands in every one of them](docs/pictures/mirror.jpg) |
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
-| ![Count Carmine in his castle](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
+| ![Count Carmine behind his thorns of blood, stars are about to burst](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
 | ![The map in the travel book](docs/pictures/map.jpg) | ![The merchant, drawn by the knight](docs/pictures/merchant.jpg) |
 | ![The Sea Serpent opens one yellow eye, as tall as the knight](docs/pictures/serpent.jpg) | ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg) |
 | ![Mortis tears the knight's soul out like a puppet on threads](docs/pictures/mortis.jpg) | ![The Quarry Golem closes a hand of stone around the knight](docs/pictures/golem.jpg) |
