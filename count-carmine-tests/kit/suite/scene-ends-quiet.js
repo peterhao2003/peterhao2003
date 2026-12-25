@@ -77,7 +77,8 @@ rec('the four scenes play to the defeat',Object.values(N).every(q=>q.played),N);
 rec('no picture of the dark is turned into its bright negative (never brighter than .45; the base reaches .5 to .59, the page .32 to .35)',Object.values(N).every(q=>q.max<.45),N);
 /* 4: the strip under the hero, below the floor, in the combo's last picture against the picture after it */
 const strip=()=>{const k=cv.width/W,x=Math.round((P.x-cam-14)*k),y=Math.round((G-camY+7)*k);return g.getImageData(x,y,Math.round(44*k),Math.round(30*k)).data},R={};
-for(const [a,b] of [[1,0],[2,0]]){scenes(0);fresh({d:1,w:[a,b]});heldTip=1;cboTip=1;empty();S=2;cv.width=1600;cv.height=900;dirty=true;SAVE.wl=[a,b];P.w=a;stats();P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);P.x=500;frames(.1);
+for(const [a,b] of [[1,2],[2,0]]){   /* spear and sword have a combo of their own since 2.4.0 (the carousel) */
+ scenes(0);fresh({d:1,w:[a,b]});heldTip=1;cboTip=1;empty();S=2;cv.width=1600;cv.height=900;dirty=true;SAVE.wl=[a,b];P.w=a;stats();P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);P.x=500;frames(.1);
  down('g');let n=0;noDraw(1);while(!P.hk&&n++<240)frames(1/60);noDraw(0);frames(.05);hit('2');n=0;while(P.sk0!=='cbo'&&n++<12)frames(1/60);let last=null,ang=0;
  while(P.sk0==='cbo'&&n++<500){frames(1/60);if(P.sk0==='cbo'&&CBO.pz&&CBO.pz.ang>1.1&&CBO.hy>-1&&CBO.t>CBO.D-.06){pops.length=0;msg.l=0;fx.length=0;draw();last=strip();ang=CBO.pz.ang}}up('g');
  keysUp();P.sk0='';P.hk=0;P.act='';frames(.4);pops.length=0;msg.l=0;fx.length=0;draw();const z=strip();let d=0;if(last)for(let i=0;i<z.length;i+=4)if(Math.abs(z[i]-last[i])+Math.abs(z[i+1]-last[i+1])+Math.abs(z[i+2]-last[i+2])>90)d++;R[a+'>'+b]={seen:!!last,ang:r2(ang),px:d,of:z.length/4}}

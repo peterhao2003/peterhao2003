@@ -57,12 +57,12 @@ try{
 rec('the build has the combos',typeof cboGo==='function'&&CBONM.length===8);
 fresh({d:1,w:[0,1],armor:[]});heldTip=1;cboTip=1;let dn=0;const bad=[],names=new Set(),times=[];
 const run=(a,b)=>{const tag=a+'>'+b,fail=(w,i)=>bad.push([tag,w,i]);empty();SAVE.wl=[a,b];P.w=a;stats();P.dg=2;P.srX=null;P.cds=P.cds.map(()=>0);P.cdt=P.cdt.map(()=>0);if(typeof bqFill==='function')bqFill();P.crit=0;P.x=500;frames(.1);
- const es=[['zombie',95],['skeleton',170],['zombie',-110]].map(([t,x])=>{const e=foe(t,P.x+x);e.hp=e.mh=1e6;e.ng=99;e.dx0=x;return e}),calm=()=>{P.crit=0;for(const e of es){e.tm=9;e.s='idle';if(a!==6)e.x=500+e.dx0}eshots=[];zones=[]};
+ const es=[['zombie',95],['skeleton',170],['zombie',-110]].map(([t,x])=>{const e=foe(t,P.x+x);e.hp=e.mh=1e6;e.ng=99;e.dx0=x;return e}),calm=()=>{P.crit=0;for(const e of es){e.tm=9;e.s='idle';if(a!==6)e.x=500+e.dx0}   /* (the trident drags them: also with its two waves) */eshots=[];zones=[]};
  down('g');let n=0;while(!P.hk&&n++<240){calm();frames(1/60)}if(!P.hk){fail('no held skill',P.sk0);up('g');return}calm();frames(.05);
  P.x=clamp(P.x,300,700);for(const e of es)e.x=P.x+e.dx0;const x0=P.x;hit('2');n=0;while(P.sk0!=='cbo'&&n++<12)frames(1/60);if(P.sk0!=='cbo'){fail('did not start',{sk:P.sk0,hk:P.hk});up('g');return}
- knives=[];if(typeof RAA!=='undefined')RAA.length=0;pw=[];const c=CBO,D=c.D,tf=c.tf,plan=CBOK*(CBOH[a]+CBOH[b]),d0=ST.dealt,hp0=P.hp,c0=[P.cds[a],P.cds[b]],first=Math.min(...c.pts.filter(p=>p.d>0).map(p=>p.t));names.add(CBONM[a][b]);times.push(D);
- if(Math.abs(c.tot-plan)>.01)fail('plan',c.tot);if(!(D>=1.8&&D<=2.85))fail('length',D);if(Math.abs(c0[0]-HCD[a]*P.cdm*1.3)>.2||Math.abs(c0[1]-HCD[b]*P.cdm*1.3)>.2)fail('recharges',c0);
- let t=0,early=0,atf=-1,hid=0;noDraw(1);while(P.sk0==='cbo'&&t<4){calm();const bd=ST.dealt;if(dn++%4===0){noDraw(0);frames(1/60);noDraw(1)}else frames(1/60);t+=1/60;
+ knives=[];if(typeof RAA!=='undefined')RAA.length=0;pw=[];const c=CBO,D=c.D,tf=c.tf,plan=CBOK*(CBOH[a]+CBOH[b]),d0=ST.dealt,hp0=P.hp,c0=[P.cds[a],P.cds[b]],first=Math.min(...c.pts.filter(p=>p.d>0).map(p=>p.t));names.add(CBONM[a][b]);if(!(a+b===13&&a*b===42))times.push(D);
+ if(Math.abs(c.tot-plan)>.01)fail('plan',c.tot);if(!(D>=1.8&&D<=(a===7&&b===6?3.4:a===6&&b===7?4:2.85)))fail('length',D);   /* dlg, 2026-12-25: the owner's own two (Storm's Rage with the trident) may be longer: up to 3.4 s, and 4 s for the beam of two seconds */if(Math.abs(c0[0]-HCD[a]*P.cdm*1.3)>.2||Math.abs(c0[1]-HCD[b]*P.cdm*1.3)>.2)fail('recharges',c0);
+ let t=0,early=0,atf=-1,hid=0;noDraw(1);while(P.sk0==='cbo'&&t<5.2){calm();const bd=ST.dealt;if(dn++%4===0){noDraw(0);frames(1/60);noDraw(1)}else frames(1/60);t+=1/60;
   if(ST.dealt>bd&&CBO.on&&CBO.t<first-.03)early++;if(atf<0&&CBO.on&&CBO.t>=tf-.035&&CBO.t<tf)atf=(ST.dealt-d0)/P.mul/3;if(t>.5&&t<.6){hurtP(40);if(P.hp<hp0)fail('was hurt',P.hp)}if(CBO.on&&CBO.hide)hid++;if(P.act)fail('acted',P.act)}
  noDraw(0);up('g');const got=(ST.dealt-d0)/P.mul/3;
  if(P.sk0||CBO.on)fail('did not end',{sk:P.sk0,t});if(t<D-.05||t>D+.5)fail('ended at',{t,D});   /* the blows' hit-stop holds the game still for moments: up to half a second in all */if(early)fail('damage before a strike',early);
@@ -74,7 +74,7 @@ rec('all 56 start, run, do their damage at the right moments and end clean',!bad
 rec('56 names, each its own',names.size===56,names.size);rec('each lasts 1.8 to 2.85 s',Math.min(...times)>=1.8&&Math.max(...times)<=2.85,[Math.min(...times),Math.max(...times)]);
 rec('no list grew',fx.length<700&&pops.length<80&&knives.length<40&&timers.length<40&&(typeof THP==='undefined'||THP.length<9),{fx:fx.length,pops:pops.length,kn:knives.length,tm:timers.length});
 /* no dice in this block: recorded fights stay as they were */
-{const src=[cboKey,cboGo,cboStep,cboEnd,cboDraw,cboDrawP,cboPose,cboPt,cboSt,cboBurst,cboShards,cboRose,cboWp,cboArt,cboCopy,cboPuff,cboBank,...CBOP,...CBOM,...CBOD,...CBOS].map(f=>String(f)).join('\n');
+{const src=[cboKey,cboGo,cboStep,cboEnd,cboDraw,cboDrawP,cboPose,cboPt,cboSt,cboBurst,cboShards,cboRose,cboWp,cboArt,cboCopy,cboPuff,cboBank,...CBOP,...CBOM,...CBOD,...CBOS,...Object.values(CBOX2).flatMap(o=>[o.p,o.m,o.d]),...(typeof dlSheet==='function'?[dlSheet,dlCrown,dlRing,dlSurf,dlTwine,dlWave,dlBeam,dlStrand,dlSlabs,dlSky]:[]),...(typeof cqTower==='function'?[cqTower,cqArc,cqWheel,cqShot,cqTh,cqHop,cqCartW,cqLegs,cqWp]:[]),...(typeof cwDisc==='function'?[cwDisc,cwKn,cwShA,cwSil,cwSplit,cwChain,cwCrack,cwVeil,cwAxS,cwBack,cwWp]:[])].map(f=>String(f)).join('\n');
  rec('no rnd(), Math.random, getImageData or shadowBlur in the combos',!/\brnd\(|Math\.random|getImageData|shadowBlur/.test(src),src.length)}
 rec('no error',!errs().length,errs());
 

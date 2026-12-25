@@ -81,7 +81,7 @@ for(let a=0;a<8;a++){const b=(a+1)%8,tag='sea '+a+'>'+b;sea(1);prep(a,b);frames(
  const y0=P.y,x0=P.x;let dy=0;play(tag,()=>{P.hp=P.mh;dy=Math.max(dy,Math.abs(P.y-y0)+Math.abs(P.x-x0))});if(dy>4)fail(tag,'did not hang',dy)}
 rec('air, ledge, flooded island and deep sea: every pattern starts, holds him, ends clean',!bad.length,bad.slice(0,8));bad.length=0;
 /* the rule */
-{empty();prep(0,3);foe('zombie',P.x+90).hp=1e6;P.cds[3]=5;hold();const ok=!press();rec('the other skill not ready: no combo, the held skill goes on, one banner says so',ok&&P.sk0==='whirl'&&P.hk===1&&/not ready/.test(msg.t||''),{sk:P.sk0,m:msg.t});up('g');frames(3.5)}
+{empty();prep(0,3);foe('zombie',P.x+90).hp=1e6;P.cds[3]=5;hold();const ok=!press();rec('the other skill not ready: no combo, the held skill goes on, one banner names it with its seconds',ok&&P.sk0==='whirl'&&P.hk===1&&/^Bow is ready in \d+ s\. A combo needs both skills$/.test(msg.t||''),{sk:P.sk0,m:msg.t});up('g');frames(3.5)}
 {empty();prep(0,3);hold();up('g');frames(1/60);const s=P.sk0;hit('2');frames(.1);rec('G let go: the key changes nothing but the weapon, later',P.sk0!=='cbo',{s,now:P.sk0});frames(3.5)}
 {empty();prep(0,4);hold();P.dg=0;const ok=!press();rec('no dagger in hand: no combo',ok,P.sk0);up('g');P.dg=2;frames(3.5)}
 {empty();prep(0,1);down('g');frames(.1);hit('2');frames(.1);rec('a tapped skill (not held yet): no combo',P.sk0!=='cbo',P.sk0);up('g');frames(1)}
