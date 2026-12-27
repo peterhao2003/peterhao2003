@@ -44,6 +44,9 @@ try{
   const cl=Object.values(TLM).every(d=>d.x-R>150);rec('the menu ends left of the stage: every giant stands at least 150 units right of it',R>0&&R<345&&cl,out.data.menu)}
  /* the island behind is still there for whatever needs it */
  rec('the island behind the title is still set up',!!gs&&typeof CUR==='object'&&mode==='title',{});
+ /* on a sharp screen the visitors are painted as sharp as the castle round them (they had 2 dots to a unit where the screen has 2.5, so the Count's face looked soft) */
+ {const k=[S,cv.width,cv.height],put=(s,w,h)=>{S=s;cv.width=w;cv.height=h;dirty=true;tlBuild()};let q=0,m=0;try{put(2.5,2000,1125);q=TLS.L.c.width/TLW;m=TLS.M.c.width/TLW}finally{put(...k)}
+  rec('on a sharp screen the visitors are painted as sharp as the castle round them',q>=2.5&&m>=2.5,{q,m})}
  /* time for one picture, against the old title page (the same window) */
  {const ms=(t0,n)=>{const a=[];for(let i=0;i<n;i++){if(t0!==null){TLS.t=t0+i/60;TLS.T0=-1}ts+=1000/60;T+=1/60;const q=performance.now();draw();a.push(performance.now()-q)}a.sort((x,y)=>x-y);return Math.round(a[Math.floor(n/2)]*100)/100};
   TLS.on=0;ms(null,20);const old=ms(null,90);TLS.on=1;ms(4,20);const mini=ms(4,90),hyd=ms(52.5,90),cnt=ms(60,90),gap=ms(.1,60);
