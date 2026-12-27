@@ -29,7 +29,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![The brute holds a goblin over his head and aims](docs/pictures/brute.jpg)
 
-- **Count Carmine, drawn anew.** He is a person now: a tall gentleman in a black coat with a red cravat, his hair combed back, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet. In the second part he rises from the floor and thorns of blood circle him (a heavy blow or a parry breaks them), and the gentleman wears off more and more.
+- **Count Carmine, drawn anew.** He is a person now: a tall gentleman in a black coat with a red cravat, sharp cheekbones, his hair combed back to a point, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet. In the second part he rises from the floor and thorns of blood circle him (a heavy blow or a parry breaks them), and the gentleman wears off more and more.
 
   ![Count Carmine lounges in his throne, his boots on the armrest, a goblet in his hand](docs/pictures/throne.jpg)
 

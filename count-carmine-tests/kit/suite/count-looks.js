@@ -61,6 +61,11 @@ rec('and they burn hotter in every phase',lum[1]>lum[0]+20&&lum[2]>lum[1]+20,lum
   for(const k of ['top','sole','toe','h'])if(Math.abs(a[k]-b[k])>3)bad.push('ph'+ph+' '+s+' '+k+': '+a[k]+' was '+b[k]);
   if(!a.tip||!b.tip||Math.hypot(a.tip[0]-b.tip[0],a.tip[1]-b.tip[1])>4)bad.push('ph'+ph+' '+s+' tip: '+a.tip+' was '+b.tip)}
  rec('the top of his head, his front boot and his height are within 3 px of what he was released with, the tip of his rapier within 4, in 8 poses of each phase',bad.length===0,bad.slice(0,20));
+ /* 2b. (2.5.1, "make his face slightly sharper") the line round his face is as strong on the shaded side as on the light one; the shadow used to lie over its inner half, which left a notch under his chin.
+    His head alone, 24 px to a unit, one row between the corner of the jaw and the chin: the near jaw runs flatter there, so an even line is the wider one on its side */
+ {const q=24,c=document.createElement('canvas');c.width=30*q;c.height=44*q;const x=c.getContext('2d'),g0=g;g=x;try{x.setTransform(q,0,0,q,12*q,72*q);cnHead({C:v=>v,m:0,t:1,fl:1,ex:0,dz:0},0,false)}finally{g=g0}
+  const y=Math.round((72-32+CNHD[2]+(-34.6+32)*CNHD[1])*q),d=x.getImageData(0,y,c.width,1).data,ink=i=>i>=0&&i<c.width&&d[i*4+3]>200&&d[i*4]+d[i*4+1]+d[i*4+2]<70,run=(i,s)=>{while(i>=0&&i<c.width&&!ink(i))i+=s;let n=0;while(ink(i)){n++;i+=s}return+(n/q).toFixed(2)},near=run(0,1),far=run(c.width-1,-1);
+  out.data.jawLine={near,far};rec('the line round his face is as strong on the shaded side as on the light one',near>=far&&far>1.2,{near,far})}
  /* 3. no random numbers in the drawing */
  {const src=[drawB,caDrawB].concat(['mcWing','mcClaw','mcMist','cnCloak','cnCollar','cnLeg','cnArm','cnHand','cnGrip','cnRose','cnCoat','cnRuby','cnHead','cnBloom','cnRing','cnPull','cnEye','cnGait','cnLegH','bsRing','orPl','orOne','orOff'].filter(n=>typeof window[n]==='function').map(n=>window[n])).map(f=>String(f)).join('\n');
   const same=[1,2,3].every(ph=>differ(pic('idle',ph,2.345),pic('idle',ph,2.345))===0),moves=differ(pic('idle',3,2.345),pic('idle',3,2.9))>0;

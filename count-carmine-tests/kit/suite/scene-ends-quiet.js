@@ -84,7 +84,8 @@ for(const [a,b] of [[1,2],[2,0]]){   /* spear and sword have a combo of their ow
  keysUp();P.sk0='';P.hk=0;P.act='';frames(.4);pops.length=0;msg.l=0;fx.length=0;draw();const z=strip();let d=0;if(last)for(let i=0;i<z.length;i+=4)if(Math.abs(z[i]-last[i])+Math.abs(z[i+1]-last[i+1])+Math.abs(z[i+2]-last[i+2])>90)d++;R[a+'>'+b]={seen:!!last,ang:r2(ang),px:d,of:z.length/4}}
 note('weapon below the floor (dots of the strip that differ)',R);
 rec('spear and axe are rammed into the ground at the end of their combos',Object.values(R).every(q=>q.seen),R);
-rec('nothing of the weapon is painted below the floor (under 2% of the strip)',Object.values(R).every(q=>q.seen&&q.px<q.of*.02),R);
+/* 5%: the flaw painted 8.7% (axe) and 48% (sword) of the strip every time; a speck that drifts through the meadow makes up to 2.5% now and then, on any build */
+rec('nothing of the weapon is painted below the floor (under 5% of the strip)',Object.values(R).every(q=>q.seen&&q.px<q.of*.05),R);
 rec('no error',!errs().length,errs());
 
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
