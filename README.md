@@ -16,6 +16,10 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Count Carmine is dressed from his chin to his toes.** A long black coat with gold buttons falls over his knees, he wears gloves, and his cloak lies on both his shoulders. While he waits it is closed round him. When it flies open, he is about to strike.
+
+  ![Count Carmine stands before his throne, closed in his long cloak, and points his rapier at the knight](docs/pictures/cloak.jpg)
+
 - **Blows throw real things now.** No more splinters flying about. Steel strikes sparks, the bow loses leaves and feathers, the rapier petals, and the trident makes a real splash. Whoever strikes the floor throws up that very floor: earth and grass in the forest, snow in the snow, stones in the castle.
 
   ![A trident as tall as a house comes down on an autumn island, and the water splashes up all around it](docs/pictures/splash.jpg)
