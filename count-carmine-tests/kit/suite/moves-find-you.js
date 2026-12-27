@@ -4,7 +4,8 @@
    The hero here is untouched by luck: rnd stands at .5 wherever a number is compared */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
-try{window.__noCamp=1;const DT=1/120,near=(a,b,e)=>Math.abs(a-b)<=(e||.01),r1=x=>Math.round(x*10)/10;
+try{const MK0=mk;mk=(...a)=>{const o=MK0(...a);o.omc=1e9;return o};   /* only the plain blows are counted here: their own tricks (block om) have tests of their own */
+window.__noCamp=1;const DT=1/120,near=(a,b,e)=>Math.abs(a-b)<=(e||.01),r1=x=>Math.round(x*10)/10;
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const fresh=d=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=d;DIFF=d;save();startPlay();cut=null;keys()};
  const hero=x=>{P.bo={};stats();P.mh=P.hp=9000;P.st=P.ms=9000;P.stun=0;P.hurt=0;P.dash=0;P.x=x;P.y=G;P.on=true;P.vy=0;P.ivx=0;P.f=1;P.act=null;KLV=0;KLJ=0};

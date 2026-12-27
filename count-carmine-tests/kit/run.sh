@@ -14,7 +14,9 @@ g=open(sys.argv[1],encoding='utf-8').read();t=open(sys.argv[2],encoding='utf-8')
 g=re.sub(r'<link[^>]*fonts\.(googleapis|gstatic)\.com[^>]*>','',g)
 pre="<script>window.__errs=[];addEventListener('error',e=>window.__errs.push(String(e.message)+' @'+e.lineno));addEventListener('unhandledrejection',e=>window.__errs.push('rej '+String(e.reason)))</script>"
 g=g.replace('<script>',pre+'<script>',1)
-open(sys.argv[3],'w',encoding='utf-8').write(g.replace('</body>','<script>'+t+'</script></body>',1))
+# a test that has written its result is done: the game's own loop goes to sleep. It would go on playing until the browser's virtual clock (VTB) runs out
+done='<script>if(document.getElementById("__t")&&typeof SLEEP!=="undefined")SLEEP=true</script>'
+open(sys.argv[3],'w',encoding='utf-8').write(g.replace('</body>','<script>'+t+'</script>'+done+'</body>',1))
 PY
 . "$B/slots.sh"
 kit_run nice -n 15 "/Applications/Google Chrome.app/Contents/MacOS/Google Chrome" --headless=new --no-first-run --disable-gpu --user-data-dir="$PROF" \

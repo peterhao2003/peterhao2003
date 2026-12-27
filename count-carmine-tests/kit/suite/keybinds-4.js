@@ -92,7 +92,7 @@ try{
  st(0);mode_(0);const zf=foe('zombie',P.x+300);pt(P.x-200,P.y-30);P.f=1;run(.05);const fk=P.f;openMenu();$('tb-sound').click();const cb=document.querySelector('[data-sgw="c0:1"]');cb&&cb.click();closeMenu();keys();pt(P.x-200,P.y-30);run(.05);
  rec('switching in the middle of a fight (foe alive, Settings reachable) works at once',fk===1&&!!cb&&SG.aim===true&&P.f===-1&&enemies.includes(zf)&&!cleared,{fk,f:P.f});enemies=[];
  /* nothing stuck */
- st(0);pt(P.x-200,P.y-30);run(.05);md(cv,0);rec('button held',K.e===1&&P.f===-1,{});leave();run(.3);rec('pointer leaves: button released, facing kept',!K.e&&P.f===-1&&SG.pin===false,{f:P.f});mu(window,0);
+ st(0);pt(P.x-200,P.y-30);run(.05);md(cv,0);rec('button held',K.e===1&&P.f===-1,{});leave();run(.3);rec('pointer leaves with the button held: he goes on, facing kept (since 2.5.0, ky)',K.e===1&&P.f===-1&&SG.pin===false,{f:P.f});mu(window,0);rec('the button is let go wherever that happens',!K.e,{});
  sgCur();rec('cursor back when the pointer is away',cv.style.cursor!=='none',{});
  pt(P.x+100,P.y-30);sgCur();rec('cursor hidden over the game in play',cv.style.cursor==='none',{});
  openMenu('sound');sgCur();rec('cursor back while the camp is open; a click on the camp does not attack',cv.style.cursor!=='none'&&(md($('menu'),0),!K.e),{});mu(window,0);closeMenu();keys();

@@ -34,10 +34,10 @@ try{
   rec('the bow\'s info text follows the keys too',/Tap <kbd>E<\/kbd>: up to 3/.test(sgTx(WP[3].info))&&/<kbd>Q<\/kbd> shoots up to 2/.test(sgTx(WP[3].info)),{t:sgTx(WP[3].info)});localStorage.clear();sgLoad();sgApply()}
  /* R goes first when both wait and the foe in front is guarding */
  {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=1;press('e');press('r');const dbg={g:o.guard,ah:bqGuardAhead(),he:bqHoldE(),f:P.f,dx:o.x-P.x,cy:cy(o),py:P.y,st:P.st,fo:foes().length};run(.03,()=>{o.s='idle';o.tm=1e9});rec('E and R both waiting, a guard in front: the heavy attack starts',P.act==='H',{act:P.act,dbg});}
- {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=0;press('e');press('r');run(.03,()=>{o.s='idle';o.tm=1e9;o.guard=0});rec('no guard: E goes first as before',P.act==='L',{act:P.act});}
- {stage([2],0);press('e');press('r');run(.03);rec('no foe: E goes first as before',P.act==='L',{act:P.act});}
+ {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=0;press('e');press('r');run(.03,()=>{o.s='idle';o.tm=1e9;o.guard=0});rec('no guard: R goes first, whoever hammers on E means it (since 2.5.0, ky)',P.act==='H',{act:P.act});}
+ {stage([2],0);press('e');press('r');run(.03);rec('no foe: R goes first too',P.act==='H',{act:P.act});}
  {stage([2],0);const o=mk('knight',P.x+60,G,{tm:1e9});enemies.push(o);o.guard=1;press('e');run(.03,()=>{o.s='idle';o.tm=1e9});rec('only E waiting, a guard in front: the light attack still swings',P.act==='L',{act:P.act});}
- {stage([2],0);const o=mk('knight',P.x-60,G,{tm:1e9});enemies.push(o);o.guard=1;P.f=1;K.d=1;press('e');press('r');run(.03,()=>{o.s='idle';o.tm=1e9});rec('a guard behind the hero does not change the order',P.act==='L',{act:P.act});}
+ {stage([2],0);const o=mk('knight',P.x-60,G,{tm:1e9});enemies.push(o);o.guard=1;P.f=1;K.d=1;press('e');press('r');run(.03,()=>{o.s='idle';o.tm=1e9});rec('a guard behind the hero does not change the order',P.act==='H',{act:P.act});}
  }
 }catch(e){rec('threw',false,String(e&&e.stack||e))}
 finish()})();

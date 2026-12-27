@@ -14,11 +14,12 @@ let mx=0,mxB=0,moved=0,acted=0,tGive=-1,tEnd=-1,t=0;const x0=P.x;
 run(1.2,tt=>{K.d=1;D.w=.1;D.r=.1;D.c=.1;D.q=.1;K.f=1;if(tGive<0&&chests[0].open)tGive=tt;if(tEnd<0&&!P.hnCh)tEnd=tt;
  if(P.hnCh){const z=hnPose();if(z){mx=Math.max(mx,dist(z.hand,SF));mxB=Math.max(mxB,dist(z.back,SB))}if(P.act||P.blk||P.dash>0||!P.on||knives.length)acted=1;moved=Math.max(moved,Math.abs(P.x-x0))}});
 for(const k in K)K[k]=0;
-rec('gives at 0.34 s, ends at 0.9 s',Math.abs(tGive-.34)<.03&&Math.abs(tEnd-.9)<.03,{tGive,tEnd});
-rec('the hero cannot move away, jump, attack, block, dash or throw meanwhile',!acted&&moved<12,{acted,moved});
+rec('gives at 0.34 s; whoever presses a key then is free at once and does not wait for the lid (since 2.5.0, ky)',Math.abs(tGive-.34)<.03&&tEnd>=tGive&&tEnd<tGive+.03,{tGive,tEnd});
+rec('the hero cannot move away, jump, attack, block, dash or throw before he has it',!acted&&moved<12,{acted,moved});
 rec('same reward as before: the perk, once',ST.chests===c1+1&&SAVE.perks.filter(k=>k===pk).length===1);
 rec('arms keep their length ('+mx.toFixed(1)+', '+mxB.toFixed(1)+')',mx<=16.6&&mxB<=16.6&&mx>5);
 rec('free again afterwards',!P.hnCh&&P.x>x0+30,{x:P.x,x0});
+{go(0,'');D.e=.1;let e1=-1;run(1.2,tt=>{if(e1<0&&tt>.05&&!P.hnCh)e1=tt});rec('nobody presses anything: it ends at 0.9 s',Math.abs(e1-.9)<.03,{e1})}
 /* a blow before the lid is up: shut again, nothing given, can be opened again */
 go(1,'');const c2=ST.chests,sp0=P.sp;D.e=.1;run(.15);rec('opening started',!!P.hnCh);P.hurt=0;qfSafeOn&&0;hurtP(5);run(.05);
 rec('a blow ends it: chest shut, nothing given, lid down',!P.hnCh&&!chests[0].open&&ST.chests===c2&&hnLid(chests[0])===0,{h:P.hnCh,o:chests[0].open,hp:P.hp,mh:P.mh});
