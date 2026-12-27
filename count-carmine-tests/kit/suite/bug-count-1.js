@@ -10,9 +10,9 @@ try{
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
  const castle=d=>{fresh(d);keys();setupStage(NS,routeOpts(NS)[0]);cut=null;return B};
  const BLUE='#46cdff',RED='#ff3830',GOLD='#ffd24a';
- /* one drawB(): the colour of the warning glow around him (the halo of radius 76 at B.x, B.y-10) and the mark above his head with its colour */
+ /* one drawB(): the colour of the warning glow around him (the halo of radius 64 at B.x, B.y-2; 76 at B.y-10 while he was tall) and the mark above his head with its colour */
  const look=()=>{const h0=halo,f0=g.fillText;let glow=null,mark=null;
-  window.halo=function(x,y,r,c,a){if(r===76&&x===B.x&&y===B.y-10)glow=c;return h0.apply(this,arguments)};
+  window.halo=function(x,y,r,c,a){if(r===64&&x===B.x&&y===B.y-2)glow=c;return h0.apply(this,arguments)};
   g.fillText=function(t){if(t==='!'||t==='!!')mark={t,c:String(g.fillStyle).toLowerCase()};return f0.apply(this,arguments)};
   try{drawB()}finally{window.halo=h0;g.fillText=f0}return{glow,mark}};
  /* the Count in his last phase (the Eclipse), idle on the ground, not flashing from a hit */

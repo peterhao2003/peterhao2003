@@ -16,6 +16,12 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Blows throw real things now.** No more splinters flying about. Steel strikes sparks, the bow loses leaves and feathers, the rapier petals, and the trident makes a real splash. Whoever strikes the floor throws up that very floor: earth and grass in the forest, snow in the snow, stones in the castle.
+
+  ![A trident as tall as a house comes down on an autumn island, and the water splashes up all around it](docs/pictures/splash.jpg)
+
+- **Count Carmine is small again**, hardly taller than you, and no less dangerous. He kept his new face. His three stages look the way they used to: the high collar from the start, the round red shield in the second (a heavy blow or a parry breaks it), both wings and a red glow in the third.
+- **You see what is coming.** Where a boss is about to strike, small flames, drops of blood, stones or wisps stand round the spot, exactly as wide as the blow that follows. In the air a little whirlwind winds up until it bursts.
 - **The knight obeys at once.** Key presses no longer get lost in the middle of a swing. Dash and block cut your own attack short instead of waiting for its end. The heavy attack you asked for in the middle of a swing comes right after it, and so does your other weapon. The picture keeps step with your screen now, so everything moves more smoothly, and your computer has much less to do.
 - **Seventeen old enemies learned a trick each.** The goblin rolls through your legs and hits you from behind. The zombie screws itself into the ground, and only its hat comes running. Every trick shows you first what is coming, and every one has an answer that is fun to find.
 
@@ -29,7 +35,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![The brute holds a goblin over his head and aims](docs/pictures/brute.jpg)
 
-- **Count Carmine, drawn anew.** He is a person now: a tall gentleman in a black coat with a red cravat, sharp cheekbones, his hair combed back to a point, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet. In the second part he rises from the floor and thorns of blood circle him (a heavy blow or a parry breaks them), and the gentleman wears off more and more.
+- **Count Carmine, drawn anew.** He is a person now: a gentleman in a black coat with a red cravat, sharp cheekbones, his hair combed back to a point, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet, and from the second part on he floats.
 
   ![Count Carmine lounges in his throne, his boots on the armrest, a goblet in his hand](docs/pictures/throne.jpg)
 
@@ -43,13 +49,12 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 - **A new pair of weapons starts ready.** The first combo you try works at once. If a skill still has to recharge, the game tells you which one, and how long.
 - **Strong enemies show what they can do.** Plates of steel circle a shielded one, as many as he has strength left. The healer sends leaves to the one he heals. The explosive one carries a keg on his back, and the fuse is burning.
-- **Warnings with teeth.** Where something is about to strike, a wreath of thorns grows, exactly as wide as the blow that follows.
 - **Who was it?** The sheet after a defeat tells you who beat you, in the knight's own words, and pins up a "Wanted" poster.
 - **Every journey between the islands** was gone through picture by picture, the great wave first. In one picture the same water, the same rock and the same smoke are drawn by the same hand now, near and far.
 
 ## Also in the game
 
-- **You never lose sight of your knight.** When something hits you, red ink shoots in from the sides of the screen, and he flashes. He used to blink away completely.
+- **You never lose sight of your knight.** When something hits you, it splashes red from the sides of the screen, and he flashes. He used to blink away completely.
 - **Even the beaten knight gets his moment:** down on one knee, the weapon slips out of his hand, it grows dark, and only then does the sheet with the bad news come down.
 - **Tips step back.** The game explains a thing the first few times, then it trusts you. (Settings, Game: "Tips in a fight".)
 - **At the gate of a mini boss** a strip of cloth in his color unrolls with his name on it. Gorrak also throws you his axe, as a greeting.
@@ -94,7 +99,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | ![The toad has shot out its tongue, and it sticks to the shield of the knight](docs/pictures/toad.jpg) | ![Three wraiths round the knight, and only the one with the red eyes is real](docs/pictures/wraith.jpg) |
 | ![He rides an axe as big as a mill wheel over his enemies](docs/pictures/wheel.jpg) | ![The picture itself is cut to pieces, and he stands in every one of them](docs/pictures/mirror.jpg) |
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
-| ![Count Carmine behind his thorns of blood, stars are about to burst](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
+| ![Count Carmine behind his round red shield, two whirlwinds are about to burst](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
 | ![The map in the travel book](docs/pictures/map.jpg) | ![The merchant, drawn by the knight](docs/pictures/merchant.jpg) |
 | ![The Sea Serpent opens one yellow eye, as tall as the knight](docs/pictures/serpent.jpg) | ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg) |
 | ![Mortis tears the knight's soul out like a puppet on threads](docs/pictures/mortis.jpg) | ![The Quarry Golem closes a hand of stone around the knight](docs/pictures/golem.jpg) |
