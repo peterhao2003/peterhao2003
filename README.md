@@ -16,6 +16,19 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **The knight obeys at once.** Key presses no longer get lost in the middle of a swing. Dash and block cut your own attack short instead of waiting for its end. The heavy attack you asked for in the middle of a swing comes right after it, and so does your other weapon. The picture keeps step with your screen now, so everything moves more smoothly, and your computer has much less to do.
+- **Seventeen old enemies learned a trick each.** The goblin rolls through your legs and hits you from behind. The zombie screws itself into the ground, and only its hat comes running. Every trick shows you first what is coming, and every one has an answer that is fun to find.
+
+  ![The zombie bursts out of the ground under the knight, its hat flies off](docs/pictures/zombie.jpg)
+
+- The skeleton takes off its head and goes bowling. Jump over the skull, or hit it back and make a strike.
+
+  ![The skull of a skeleton rolls at the knight, the body gropes about without it](docs/pictures/skull.jpg)
+
+- The brute throws whatever is near. Mostly that is a goblin.
+
+  ![The brute holds a goblin over his head and aims](docs/pictures/brute.jpg)
+
 - **Count Carmine, drawn anew.** He is a person now: a tall gentleman in a black coat with a red cravat, his hair combed back, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet. In the second part he rises from the floor and thorns of blood circle him (a heavy blow or a parry breaks them), and the gentleman wears off more and more.
 
   ![Count Carmine lounges in his throne, his boots on the armrest, a goblet in his hand](docs/pictures/throne.jpg)
@@ -33,15 +46,15 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Warnings with teeth.** Where something is about to strike, a wreath of thorns grows, exactly as wide as the blow that follows.
 - **Who was it?** The sheet after a defeat tells you who beat you, in the knight's own words, and pins up a "Wanted" poster.
 - **Every journey between the islands** was gone through picture by picture, the great wave first. In one picture the same water, the same rock and the same smoke are drawn by the same hand now, near and far.
+
+## Also in the game
+
 - **You never lose sight of your knight.** When something hits you, red ink shoots in from the sides of the screen, and he flashes. He used to blink away completely.
 - **Even the beaten knight gets his moment:** down on one knee, the weapon slips out of his hand, it grows dark, and only then does the sheet with the bad news come down.
-- **Crowds you can read:** the names and warnings of strong enemies stand in rows of their own, and numbers and words keep apart.
 - **Tips step back.** The game explains a thing the first few times, then it trusts you. (Settings, Game: "Tips in a fight".)
 - **At the gate of a mini boss** a strip of cloth in his color unrolls with his name on it. Gorrak also throws you his axe, as a greeting.
 
   ![Gorrak waits in the dark of his gate, his axe in the ground before the knight](docs/pictures/gate.jpg)
-
-## Also in the game
 
 - **Weapon combos.** Hold **G** and press the key of your other weapon: both strike as one. There are more than forty. A bow with an axe on your back rains axes. An axe with a bow on your back does something else entirely.
 
@@ -78,6 +91,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 | | |
 | --- | --- |
+| ![The toad has shot out its tongue, and it sticks to the shield of the knight](docs/pictures/toad.jpg) | ![Three wraiths round the knight, and only the one with the red eyes is real](docs/pictures/wraith.jpg) |
 | ![He rides an axe as big as a mill wheel over his enemies](docs/pictures/wheel.jpg) | ![The picture itself is cut to pieces, and he stands in every one of them](docs/pictures/mirror.jpg) |
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
 | ![Count Carmine behind his thorns of blood, stars are about to burst](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
@@ -93,10 +107,10 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | **A** / **D** | Move |
 | **W** | Jump (press again in the air to double jump) |
 | **S** | Drop through platforms |
-| **C** | Dash |
+| **C** | Dash, also out of your own attack |
 | **E** | Attack, open chests, pull daggers out |
 | **R** | Heavy attack (in the air: an Air Smash, or a Sky Shot with the bow) |
-| **F** | Block. Tap it just as a hit lands to parry |
+| **F** | Block, also in the middle of your own attack. Tap it just as a hit lands to parry |
 | **Q** | Throw knives (daggers, the trident, or blood orbs with the rapier as a vampire) |
 | **X** | Throw the Throwing Shield |
 | **G** | Weapon skill. Hold it for a longer, stronger version |

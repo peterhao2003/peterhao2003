@@ -32,7 +32,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
   rec("the summit: the sign's board (33 left of its post) stands clear of the beacon's basket (16 wide each side)",sg&&bc&&sg[0]-35>bc[0]+17&&sg[0]<gs.top.x1-8,{sg,bc,x1:gs.top.x1})}
  {let bad=0,n=0,low=0;for(let i=0;i<70;i++){go('lagoon',{haz:'flood',chest:true,forge:true,s:5+i%18});if(gs.fx===undefined)continue;n++;const x0=gs.fx-HNLX;for(const c of chests)if(Math.abs(c.y-gs.hnFy)<3&&c.x>x0-10&&c.x<x0+HNLW+10)bad++;
    if(i<3){fr(.5,calm);exit=true;cleared=true;sg=null;draw();if(!sg||sg[1]-54.5>wtLv-2)low++}}
-  rec('flooded islands: no chest stands inside the smithy ('+n+' islands)',n>40&&bad===0,{bad,n});rec("flooded islands: the exit sign's board stands above the water",low===0,{low,sg,wtLv})}
+  /* 1 island in 1,100 has no quiet ledge left for the chest: many more islands, without a picture */
+  for(let i=0;i<6000;i++){setupStage(5+i%18,{s:5+i%18,kind:'normal',goal:'clear',th:'lagoon',name:'Test',haz:'flood',chest:true,forge:true});if(gs.fx===undefined)continue;n++;const x0=gs.fx-HNLX;for(const c of chests)if(Math.abs(c.y-gs.hnFy)<3&&c.x>x0-10&&c.x<x0+HNLW+10||c.y<G-4&&!PL.some(p=>!p.mvx&&!p.cr&&!p.bo&&Math.abs(p.y-c.y)<3&&c.x>p.x+14&&c.x<p.x+p.w-14))bad++}
+  rec('flooded islands: no chest stands inside the smithy, or on a ledge that moves or breaks ('+n+' islands)',n>4000&&bad===0,{bad,n});rec("flooded islands: the exit sign's board stands above the water",low===0,{low,sg,wtLv})}
  go('meadow',{forge:true});fr(1.5,calm);cleared=true;exit=true;P.x=gs.fx+20;P.y=G;P.on=true;fr(.8,calm);seq.length=0;draw();
  {const a=seq.lastIndexOf('HERO'),b=seq.findIndex(t=>/forge/i.test(String(t)));rec('the "E forge" sign is painted after the hero, so what he carries cannot cover it',a>=0&&b>a,{seq})}
  izSign=s0;izBeacon=b0;prompt=p0;drawP=d0;hudLayer=hud0;
