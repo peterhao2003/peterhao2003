@@ -12,7 +12,7 @@ try{window.requestAnimationFrame=()=>0;window.__noFast=1;window.__noCamp=1;
  let dur=0,hurt=0,moved=0,bad='';const seat=[],place=[];
  /* how much of him there is in a box: the picture with him against the picture without */
  const n0=drawB;const diff=(x,y,w,h)=>{const q=cv.width/W,rd=()=>g.getImageData(Math.round((x-cam)*q),Math.round(y*q),Math.round(w*q),Math.round(h*q)).data;draw();const a=rd();drawB=()=>{};try{draw()}finally{drawB=n0}const b=rd();let n=0;for(let i=0;i<a.length;i+=16)if(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2])>60)n++;return n/(a.length/16)};
- let k=0;try{frames(CIT+.4,()=>{if(B.s!=='intro')return true;P.hp=P.mh;const h=B.hp;hurtFoe(B,50,'H');if(B.hp!==h)hurt++;if(B.x!==x0||Math.abs(B.y-y0)>8)moved++;dur+=1/60;if(k++%6===0){const u=ciU();seat.push([+u.toFixed(2),+diff(372,G-120,62,70).toFixed(3)]);place.push([+u.toFixed(2),+diff(x0-26,G-94,52,84).toFixed(3)])}})}catch(e){bad=String(e&&e.stack||e)}finally{sfx=s0}
+ let k=0;try{frames(CIT+.4,()=>{if(B.s!=='intro')return true;P.hp=P.mh;const h=B.hp;hurtFoe(B,50,'H');if(B.hp!==h)hurt++;if(B.x!==x0||Math.abs(B.y-y0)>8)moved++;dur+=1/60;if(k++%6===0){const u=ciU();seat.push([+u.toFixed(2),+diff(372,G-120,62,70).toFixed(3)]);place.push([+u.toFixed(2),+diff(x0-20,G-71,40,62).toFixed(3)])}})}catch(e){bad=String(e&&e.stack||e)}finally{sfx=s0}
  out.data.seat=seat.filter((q,i)=>i%2===0);out.data.place=place.filter((q,i)=>i%2===0);out.data.heard=[...new Set(heard)];
  rec('it lasts that long, and nothing throws',Math.abs(dur-CIT)<.06&&!bad,{dur,bad});
  rec('nobody can hurt him in it, and he is never really anywhere else',!hurt&&!moved,{hurt,moved});

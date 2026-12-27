@@ -56,7 +56,7 @@ try{
  const R={},LY={1:1,7:1,fists:1};
  /* every weapon played, the hero left of him; the spear, Storm's Rage and the fists, which lay him flat, also with the hero right of him, near either
     wall, and with him pinned to either wall (there he may lean on it) */
- const N=w=>LY[w]?1500:2500;   /* the opaque pixels a whole body has at least: lying flat he shows less of himself */
+ const N=w=>LY[w]?800:1350;   /* the opaque pixels a whole body has at least: lying flat he shows less of himself (1500 and 2500 while he was a third taller) */
  const PL=WS.map(w=>[w,{}]);for(const w of [1,7,'fists'])PL.push([w,{hx:700}],[w,{wall:1}],[w,{wall:-1}],[w,{pin:1}],[w,{pin:-1}]);
  for(const [w,o] of PL){const sd=(o.wall||o.pin)>0?'right':'left';
   const nm=WN[w]+(o.hx?' (hero right)':o.wall?' (near the '+sd+' wall)':o.pin?' (pinned to the '+sd+' wall)':''),r=kill(w,o);R[nm]=r;

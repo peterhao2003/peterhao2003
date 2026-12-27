@@ -124,9 +124,9 @@ try{
    if(st>=s.rest+.05&&!r.atRest){const p=bodyPaint(s),b=opq(p.cv),sg=segs(p.cv).map(([a,e])=>[a+p.x0,e+p.x0]);
     r.atRest={n:b.n,top:p.y0+b.y0,bot:p.y0+b.y1,segs:sg}}}
   r.err=scErr;r.dur=r2(t);window.__noCamp=1;return r};
- /* at rest: on the floor, nothing standing up, and two pieces: the body (60 px or more) and, away from the hero past a gap of 3 px or more, the head */
+ /* at rest: on the floor, nothing standing up, and two pieces: the body (44 px or more; 60 while he was tall) and, away from the hero past a gap of 3 px or more, the head */
  const apart=r=>{const a=r.atRest;if(!a||a.segs.length<2)return false;const sg=r.hs<0?a.segs:a.segs.slice().reverse(),hd=sg[sg.length-1],bd=sg[sg.length-2],
-  gap=r.hs<0?hd[0]-bd[1]-1:bd[0]-hd[1]-1,hw=hd[1]-hd[0]+1,bw=Math.abs(bd[1]-bd[0])+1;return gap>=3&&hw>=15&&hw<=50&&bw>=60};
+  gap=r.hs<0?hd[0]-bd[1]-1:bd[0]-hd[1]-1,hw=hd[1]-hd[0]+1,bw=Math.abs(bd[1]-bd[0])+1;return gap>=3&&hw>=15&&hw<=50&&bw>=44};
  for(const [nm,hx,bx] of [['the hero on his left',330,520],['the hero on his right',700,520]])own('8 '+nm,()=>{const r=hall(hx,bx);out.data['count '+nm]=r;const a=r.atRest;
   rec('8. the Count, '+nm+': killed with it he gets its own finisher (his head comes off), played to its end (4 s) with no error, handing his body over',
    r.fin&&r.k==='7'&&Math.abs(r.d-4.89)<.01&&r.dur>=r.d-.03&&r.dur<7.2&&r.body&&r.err==='',r);
@@ -134,7 +134,7 @@ try{
   rec('8. the Count, '+nm+': no blood (no red drops at all), and bats burst from his neck instead (5 or more)',r.drops===0&&r.bats>=5,{drops:r.drops,bats:r.bats});
   rec('8. the Count, '+nm+': at rest his body lies on its back on the floor with nothing standing up out of it (at most 40 px high: his rapier is gone from his hand), and his head lies apart from it, away from the hero',
    !!a&&a.n>800&&Math.abs(a.bot-G)<=3&&a.top>=G-40&&apart(r),{atRest:a,hs:r.hs})});
- own('8 nob',()=>{const c={cnt:1,o:B},strip=p=>{const k=p.cv.width/p.w,d=p.cv.getContext('2d').getImageData(Math.round((19-p.ox)*k),Math.round((-24-p.oy)*k),Math.round(44*k),Math.round(12*k)).data;
+ own('8 nob',()=>{const c={cnt:1,o:B},strip=p=>{const k=p.cv.width/p.w,d=p.cv.getContext('2d').getImageData(Math.round((26-p.ox)*k),Math.round((-11-p.oy)*k),Math.round(40*k),Math.round(16*k)).data;
    let n=0;for(let i=3;i<d.length;i+=4)if(d[i]>48)n++;return n},na=strip(faCnt(c,'scx',0)),nb=strip(faCnt(c,'scx',1));
   rec('8. his picture without his blade (faCnt nob, also the axe finisher\'s once his rapier flies) has none of it, where the picture with it has it',na>100&&nb===0,{na,nb})});
  /* 13: the killing blow with the fists, by the real keys, the axe lying on the floor or stuck in the foe itself; drawn at 60 frames a second, which
