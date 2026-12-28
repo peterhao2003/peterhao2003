@@ -32498,7 +32498,7 @@ CBW[7]=q=>{const C=q.C,s10=Math.floor(CBO.t*10),th=2.3*q.o+.5,M=[],Yl=[],F=[];
  g.beginPath();for(const P1 of M)zbRib(P1,th,.4,q.sd+2,1);g.strokeStyle=C[0];g.lineWidth=2.6;g.stroke();g.fillStyle=C[2];g.fill();
  g.beginPath();for(const P1 of M)zbRib(P1,th*.5,.2,q.sd+4,1);g.fillStyle=C[3];g.fill();g.lineJoin='round'};
 /* whoever is struck high above the shape is reached by one tongue of it */
-function cbwUp(c,q){if(q.v<-.03||q.o<.12)return;const C=q.C,L=cboAll().filter(o=>cy(o)<c.gy-38.5&&o.x>q.xa+6&&o.x<q.xb-6);if(!L.length)return;
+function cbwUp(c,q){if(q.v<-.03||q.o<.12)return;const C=q.C,L=foes().filter(o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&cy(o)<c.gy-38.5&&o.x>q.xa+6&&o.x<q.xb-6);if(!L.length)return;   /* as cboAll(), but a great beast is one enemy here too: only her awake head, none of her other places (the Hydra would get a fan of twenty spikes), and no call of oqhAll while drawing */
  if(c.sb===7){const s10=Math.floor(c.t*10);g.lineJoin='miter';g.miterLimit=3;g.beginPath();L.forEach((o,i)=>zbRib(zbLine(o.x+(o.x<q.x0?16:-16),q.y-2,o.x,cy(o),.16,8,(q.sd+s10*31+i*17)%900),2.4*q.o+.4,.3,q.sd+i,1));g.strokeStyle=C[0];g.lineWidth=2.2;g.stroke();g.fillStyle=C[3];g.fill();g.lineJoin='round';return}
  wfInk(C[0],1.6,C[c.sb===4?3:2],()=>{for(const o of L)akLens(o.x+(o.x<q.x0?16:-16),q.y,o.x,cy(o)-5,(3.2+Math.min(3,(q.y-cy(o))*.02))*q.o)})}
 function cbwDraw(c){const v=c.t-c.tf;if(v<-.1||v>.44)return;const k=eOut(clamp((v+.1)/.085,0,1)),o=1-ease(clamp((v-.2)/.24,0,1)),b=c.sb,x0=clamp(c.cx,cam+70,cam+W-70),m=b===1?-4:26,fl=wtY()===null&&!oqIn()&&c.gy>=G-1;if(o<.03||!CBW[b])return;

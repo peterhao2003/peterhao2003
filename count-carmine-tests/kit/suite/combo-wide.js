@@ -95,6 +95,13 @@ if(part===undefined||part===0){
  rec('and their code is as it was (plan, way and picture of all twelve)',hs===/*HS*/3695830902/*HS*/,hs);
  const src=[typeof cbwDraw==='function'?cbwDraw:'',typeof cbwUp==='function'?cbwUp:'',typeof cbwBand==='function'?cbwBand:''].concat(typeof CBW==='undefined'?[]:CBW).map(String).join('\n');
  rec('the new painters throw no dice and read no pixels',!/rnd\(|Math\.random|getImageData|shadowBlur/.test(src),'');}
+/* a great beast is ONE enemy for the shape too: against the Hydra (some twenty places a blow can land on) at most one tongue rises from it, not a fan of spikes; and drawing does not touch her books (b.hx) */
+{const up0=cbwUp,l0=akLens,z0=zbLine;let IN=0,N=0,MX=0;const bad=[];
+ cbwUp=function(c,q){IN=1;N=0;try{return up0(c,q)}finally{IN=0;MX=Math.max(MX,N)}};akLens=function(){if(IN)N++;return l0.apply(this,arguments)};zbLine=function(){if(IN)N++;return z0.apply(this,arguments)};
+ try{for(const[a,b]of[[2,0],[2,1],[1,2],[0,3],[1,4],[7,5],[0,6],[0,7]]){fresh({d:2,w:[a,b]});const B0=sea(3);P.x=1000;frames(.2);B0.st.in=1;B0.st.cd=1e7;P.x=1280;P.y=G-60;frames(.3,()=>{gs.oqT=1e6});for(const o of B0.tg)o.hp=o.mh=1e7;
+   MX=0;let hx=1;P.f=1;cboGo(a,b);frames(6,()=>{P.hp=P.mh;gs.oqT=1e6;if(CBO.t>=CBO.tf-.05&&CBO.t<=CBO.tf+.3){const mark={m:1};B0.hx=mark;cboDraw(0);cboDraw(1);if(B0.hx!==mark)hx=0;B0.hx=null}return P.sk0!=='cbo'});
+   if(MX>1||!hx)bad.push([WP[a].n+' + '+WP[b].n,MX,hx])}}finally{cbwUp=up0;akLens=l0;zbLine=z0}
+ rec('against the Hydra at most one tongue rises from the shape, with each of the eight striking weapons, and drawing leaves her books alone',!bad.length,bad)}
 rec('no error',!errs().length,errs());
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 {const out={steps:BH.steps,data:BH.data,errors:errs()};window.__noCamp=1;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
