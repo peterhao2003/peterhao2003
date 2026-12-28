@@ -9,22 +9,10 @@ try{
  const stage=(s,goal,d,t)=>{fresh(d);keys();setupStage(s,def(s,goal,t));cut=null;gs.ev=null;enemies=[];zones=[];eshots=[];chests=[];P.x=400;P.y=G;P.on=true;P.vy=0;P.hp=P.mh;P.st=P.ms};
  const foe=(t,x,ex)=>{const e=mk(t,x,FLY[t]?G-40:G,ex||{});enemies.push(e);return e};
  const run=(sec,each)=>{let t=0;while(t<sec){if(each&&each(t)===true)break;step(DT);t+=DT}return t};
- /* ---- the Contributors strip ---- */
- const cb=$('contrib'),vw=$('view'),stg=$('stage');
- rec('the Contributors strip is outside the game frame (#view) and inside #stage',!!cb&&!vw.contains(cb)&&cb.parentNode===stg&&vw.nextElementSibling===cb,{parent:cb&&cb.parentNode.id});
- rec('there is one strip, with its label and its pictures',document.querySelectorAll('#contrib').length===1&&!!$('cl-t')&&$('cl').children.length===CONTRIB.length,{n:$('cl').children.length});
- const cr=$('c').getBoundingClientRect(),vr=vw.getBoundingClientRect(),br=cb.getBoundingClientRect();
- out.data.rects={w:innerWidth,canvasBottom:cr.bottom,viewBottom:vr.bottom,contribTop:br.top,contribRight:br.right,viewRight:vr.right};
- rec('the game frame is exactly as tall as the canvas (the strip no longer stretches it)',Math.abs(vr.bottom-cr.bottom)<1.5,out.data.rects);
- rec('the strip sits under the frame, at its right end',br.top>=vr.bottom-.5&&Math.abs(br.right-vr.right)<1.5,out.data.rects);
- const rule=Array.from(document.styleSheets).flatMap(s=>{try{return Array.from(s.cssRules)}catch(e){return[]}}).map(r=>r.cssText).join('\n');
- rec('it stays hidden in full screen, and is in the page flow on narrow screens',/#stage:fullscreen #contrib\s*\{\s*display:\s*none/.test(rule)&&/max-width:\s*640px[^}]*\{\s*#contrib\s*\{\s*position:\s*static/.test(rule),{});
- /* a link clicked with the mouse gives up the keyboard focus; one opened with the keyboard keeps it */
- const a=$('cl').querySelector('a'),lab=$('cl-t');
- const click=(el,detail)=>{el.focus();const e=new MouseEvent('click',{bubbles:true,cancelable:true,detail});el.addEventListener('click',x=>x.preventDefault(),{once:true});el.dispatchEvent(e);return document.activeElement===el};
- rec('a picture link clicked with the mouse loses the focus',click(a,1)===false,{});
- rec('the "Contributors:" link too',click(lab,1)===false,{});
- rec('a link opened with the keyboard (Enter: detail 0) keeps the focus',click(a,0)===true,{});a.blur();
+ /* ---- the row of contributors: on GitHub only since 2.7.0 (the owner, 2026-12-28, with a picture of it: "put this only on github") ---- */
+ rec('the game\'s page has no row of contributors, fetches nothing from GitHub and links nowhere there',!$('contrib')&&!$('cl')&&!document.querySelectorAll('img[src*="github"],a[href*="github"]').length&&!/Contributors/.test(document.body.innerText||''),{});
+ const cr=$('c').getBoundingClientRect(),vr=$('view').getBoundingClientRect();out.data.rects={w:innerWidth,canvasBottom:cr.bottom,viewBottom:vr.bottom};
+ rec('the game frame is exactly as tall as the canvas',Math.abs(vr.bottom-cr.bottom)<1.5,out.data.rects);
  /* ---- the Save tab on a plain web page ---- */
  fresh();openMenu('save');
  const tx=$('sv-cl').textContent,hd=$('sv-h').textContent;out.data.saveText=tx;out.data.saveHead=hd;

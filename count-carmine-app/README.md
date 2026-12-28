@@ -54,7 +54,7 @@ One time setup: in the repository's Settings, Secrets, add `TAURI_SIGNING_PRIVAT
 
 ## Links
 
-The game opens the project's GitHub page in a new tab (the Contributors strip). A webview has no tabs, so `src-tauri/src/lib.rs` catches that (`on_new_window`) and opens the link in the default browser. Only `http` and `https` links open.
+The game has no links at the moment (until 2.6.1 the row of contributors under it led to the project's GitHub page). Should it open one in a new tab again: a webview has no tabs, so `src-tauri/src/lib.rs` catches that (`on_new_window`) and opens the link in the default browser. Only `http` and `https` links open.
 
 ## Saves
 

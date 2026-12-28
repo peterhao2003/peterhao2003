@@ -7,7 +7,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ![Version](docs/pictures/version.svg) (the play link below may be a version behind)
 
-![Count Carmine spreads his wings behind his castle, the knight waits on the broken bridge](docs/pictures/title.jpg)
+![A black shadow with glowing red eyes spreads its wings behind the castle, the knight waits on the broken bridge](docs/pictures/title.jpg)
 
 ## Play
 
@@ -16,15 +16,17 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
-- **Count Carmine is dressed from his chin to his toes.** A long black coat with gold buttons falls over his knees, he wears gloves, and his cloak lies on both his shoulders. While he waits it is closed round him. When it flies open, he is about to strike.
+- **Nobody can tell you what Count Carmine looks like.** On the title page and on this page he is a shadow with two burning red eyes. Even in his own castle you fight a shadow first. Take a third of his life away, and he steps out of it.
 
-  ![Count Carmine stands before his throne, closed in his long cloak, and points his rapier at the knight](docs/pictures/cloak.jpg)
+  ![A shadow with glowing red eyes stands before the throne and points a rapier at the knight](docs/pictures/cloak.jpg)
 
+- **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
+- On some computers the buttons of the start menu had lost their words. They have found them again.
 - **Blows throw real things now.** No more splinters flying about. Steel strikes sparks, the bow loses leaves and feathers, the rapier petals, and the trident makes a real splash. Whoever strikes the floor throws up that very floor: earth and grass in the forest, snow in the snow, stones in the castle.
 
   ![A trident as tall as a house comes down on an autumn island, and the water splashes up all around it](docs/pictures/splash.jpg)
 
-- **Count Carmine is small again**, hardly taller than you, and no less dangerous. He kept his new face. His three stages look the way they used to: the high collar from the start, the round red shield in the second (a heavy blow or a parry breaks it), both wings and a red glow in the third.
+- **Count Carmine is small again**, hardly taller than you, and no less dangerous. The duel with him has three parts. This page only shows you the first.
 - **You see what is coming.** Where a boss is about to strike, small flames, drops of blood, stones or wisps stand round the spot, exactly as wide as the blow that follows. In the air a little whirlwind winds up until it bursts.
 - **The knight obeys at once.** Key presses no longer get lost in the middle of a swing. Dash and block cut your own attack short instead of waiting for its end. The heavy attack you asked for in the middle of a swing comes right after it, and so does your other weapon. The picture keeps step with your screen now, so everything moves more smoothly, and your computer has much less to do.
 - **Seventeen old enemies learned a trick each.** The goblin rolls through your legs and hits you from behind. The zombie screws itself into the ground, and only its hat comes running. Every trick shows you first what is coming, and every one has an answer that is fun to find.
@@ -39,9 +41,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![The brute holds a goblin over his head and aims](docs/pictures/brute.jpg)
 
-- **Count Carmine, drawn anew.** He is a person now: a gentleman in a black coat with a red cravat, sharp cheekbones, his hair combed back to a point, two small fangs in a crooked smile, and eyes that burn. He waits for you on his throne, raises his goblet, and comes across the hall as a storm of bats. He begins the duel on his own two feet, and from the second part on he floats.
+- **He is waiting for you.** He lounges in his throne, raises his goblet to you, and comes across the hall as a storm of bats. Then the duel begins.
 
-  ![Count Carmine lounges in his throne, his boots on the armrest, a goblet in his hand](docs/pictures/throne.jpg)
+  ![A shadow lounges in the throne, a golden goblet in its hand, its red eyes on the knight](docs/pictures/throne.jpg)
 
 - **Weapon combos that pay off.** They hit much harder now, and the last great blow strikes everybody on the screen. Twelve pairs of weapons have a show all of their own. Sword and spear: giant spears shoot out of the ground, he runs up their points like stairs, and one cut fells the whole forest.
 
@@ -84,7 +86,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **What you see is what hits.** Every blow of yours was measured at dozens of places around the knight, and now it reaches as far as it is painted.
 - **The fight screen** is made of the same paper, cloth and ink as the book: bars painted with a brush, ribbons with a seam, his own handwriting.
 - **Lose in style:** Gorrak, Velisca, the Quarry Golem and Mortis each have a scene of their own for the moment they beat you, and so do the three beasts of the ocean quest.
-- **The title page is alive:** the mini bosses, the Hydra and the Count himself rise out of the sea, one after another, and the fire burns in their eyes.
+- **The title page is alive:** the mini bosses, the Hydra and at last a great shadow rise out of the sea, one after another, and the fire burns in their eyes.
 - **Every race wears armor of its own:** bat plates for the vampire, hide and bronze for the wolfkin, scrap for the goblin, leaves for the sylph, shells and coral for the fish.
 - **The sword's held skill** is a show now: ghosts of the knight dash through everybody in the mist, and it ends in one huge cross cut.
 
@@ -103,7 +105,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | ![The toad has shot out its tongue, and it sticks to the shield of the knight](docs/pictures/toad.jpg) | ![Three wraiths round the knight, and only the one with the red eyes is real](docs/pictures/wraith.jpg) |
 | ![He rides an axe as big as a mill wheel over his enemies](docs/pictures/wheel.jpg) | ![The picture itself is cut to pieces, and he stands in every one of them](docs/pictures/mirror.jpg) |
 | ![Ghost knights in a storm of steel](docs/pictures/storm.jpg) | ![The Hydra in her sunken hall](docs/pictures/hydra.jpg) |
-| ![Count Carmine behind his round red shield, two whirlwinds are about to burst](docs/pictures/count.jpg) | ![The Victory screen with four trophies](docs/pictures/win.jpg) |
+| ![The doors of the castle stand open, and in the giant shadow on the wall of the hall two red eyes open](docs/pictures/castle.jpg) | ![The Victory screen: three trophies are won, the fourth is still under its cloth](docs/pictures/win.jpg) |
 | ![The map in the travel book](docs/pictures/map.jpg) | ![The merchant, drawn by the knight](docs/pictures/merchant.jpg) |
 | ![The Sea Serpent opens one yellow eye, as tall as the knight](docs/pictures/serpent.jpg) | ![The Bell Crab lifts his bell over the kneeling knight](docs/pictures/crab.jpg) |
 | ![Mortis tears the knight's soul out like a puppet on threads](docs/pictures/mortis.jpg) | ![The Quarry Golem closes a hand of stone around the knight](docs/pictures/golem.jpg) |
@@ -156,7 +158,15 @@ The game keeps four separate saves, and each can have a password. It saves by it
 
 ## Contributors
 
-peterhao2003, YuYu9372 and Claude, shown under the game. Big thanks to brody and louis for playing the game and bug testing. Thank You YuYu9372 for improving the game in various ways.
+<table>
+  <tr>
+    <td align="center"><a href="https://github.com/YuYu9372"><img src="https://github.com/YuYu9372.png?size=160" width="80" height="80" alt=""><br>YuYu9372</a></td>
+    <td align="center"><a href="https://github.com/peterhao2003"><img src="https://github.com/peterhao2003.png?size=160" width="80" height="80" alt=""><br>peterhao2003</a></td>
+    <td align="center"><img src="docs/pictures/claude.svg" width="80" height="80" alt=""><br>Claude</td>
+  </tr>
+</table>
+
+Big thanks to brody and louis for playing the game and bug testing. Thank You YuYu9372 for improving the game in various ways.
 Most sounds are built from recordings that rubberduck, artisticdude and Kenney give away for free (public domain). See `docs/sound-credits.md`.
 Want to help build it? See `CLAUDE.md`: the rules, the folders and how versions work.
 

@@ -5,6 +5,7 @@
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.requestAnimationFrame=()=>0;const DT=1/120,Q=3,OX=-70,OY=-60,BW2=140,BH=110;
+ if(typeof CNSH==='object')CNSH.on=0;   /* since 2.7.0 he is a shadow in the first phase: this is about the man in it (count-shadow.js is about the shadow) */
  localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=0;DIFF=0;save();startPlay();cut=null;setupStage(NS,routeOpts(NS)[0]);cut=null;enemies=[];zones=[];eshots=[];
  for(let i=0;i<20;i++){B.s='idle';B.t=99;step(DT)}
  const POSE={idle:{t:99},recover:{t:.2},wind:{},strike:{t:.1},cast:{t:.3},blades:{t:.03},grab1:{t:.3},stagger:{t:1},sm1:{},sm2:{svy:420,svx:60},fl2:{t:.1},cah2:{cahx:0},scx:{}};
