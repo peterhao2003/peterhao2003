@@ -286,7 +286,7 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 .tme{display:block;height:0}
 /* ---- the open book (from 760 px of width on): see the block tm in the script ---- */
 @container (min-width:760px){
- #menu.wd{background:none;padding:0;overflow:hidden;overflow:clip}
+ #menu.wd{background:linear-gradient(90deg,#d8bf8c 49.4%,#b99a66 50%,#d8bf8c 50.6%) 3.47cqw 3.96cqw/93.06cqw 50.97cqw no-repeat,linear-gradient(#4c1219,#4c1219) 2.22cqw 3.33cqw/95.56cqw 52.08cqw no-repeat;padding:0;overflow:hidden;overflow:clip}   /* a plain book under the painted one (leather, two sheets): seen only if the painted one is missing */
  .wd #tmt,.wd #tms{display:block;position:absolute;left:0;top:0;width:100%;height:100%;pointer-events:none}
  .wd #tms{z-index:2}
  #menu.wd+#tmh{display:block;position:absolute;z-index:-1;left:1.9cqw;top:3cqw;width:96.2cqw;height:52.8cqw;border-radius:1cqw;box-shadow:0 .9cqw 2.6cqw .3cqw #000000c0}
@@ -5207,13 +5207,15 @@ const TMF={next:['Next island','Take one thing along,<br>then choose the way.',6
  skills:['Skills','Paid with <s>gold</s> skill points,<br>only for this run.'],race:['Race','Yours forever. Change it<br>when no enemies are left.'],run:['Run','22 islands, then the castle.<br><s>Easy.</s>'],save:['Save','So that nothing gets lost<br><s>again</s>.'],
  sound:['Settings','Sound, keys and picture,<br>just the way I like them.'],admin:['Debug','Here be <s>dragons</s> bugs.']};
 const TMP={};   /* which double page every part is open at */
-let tmCv=0,tmZ=0,tmJb=null,tmUrl='',tmWh=0,tmWt=0;
+let tmCv=0,tmZ=0,tmJb=null,tmUrl='',tmWh=0,tmWt=0,tmPd=0,tmPx=null,tmWa=0,tmNo=0;   /* tmPd: the zoom the paper that lies on the two pictures was painted for (0: none); tmNo: a painting failed, not again before this time */
 const tmW=()=>{const m=$('menu');return m&&m.clientWidth||0},tmVW=()=>tmW()||($('view')&&$('view').clientWidth)||0,tmWide=()=>tmW()>=760,tmPan=()=>$('tab-'+mtab);
 /* everything of the book that is not in the page's own text: covers and sheets, titles, the turned corners */
 function tmInit(){const m=$('menu');if(!m||!m.insertAdjacentHTML||!m.querySelector||tmCv)return;tmCv=1;
  m.insertAdjacentHTML('afterbegin','<canvas id="tmt" aria-hidden="true"></canvas><canvas id="tms" aria-hidden="true"></canvas>');
  m.insertAdjacentHTML('beforeend','<button id="tmb" type="button" aria-label="Turn a page back"></button><button id="tmn" type="button" aria-label="Turn the page"></button><span id="tmp" role="status"></span>');
  m.insertAdjacentHTML('afterend','<div id="tmh" aria-hidden="true"></div>');
+ for(const id of ['tmt','tms']){const c=$(id);if(c&&c.addEventListener){c.addEventListener('contextlost',tmLost);c.addEventListener('contextrestored',tmLost)}}
+ if(typeof document.addEventListener==='function')document.addEventListener('visibilitychange',()=>{if(!document.hidden&&!m.hidden&&tmWide()&&tmPd&&!tmHas())tmLost()});
  const cv=k=>'<canvas class="fd'+(TMD[k].end?' fe':'')+'" id="fd-'+k+'" aria-hidden="true"'+(TMD[k].end?'':' style="left:calc(var(--q)*'+(TMD[k].x-98)+');top:calc(var(--q)*'+(TMD[k].y-84)+');width:calc(var(--q)*'+TMD[k].w+');height:calc(var(--q)*'+TMD[k].h+')"')+'></canvas>';
  for(const k in TMF){const p=$('tab-'+k);if(p){p.insertAdjacentHTML('beforeend','<i class="tme"></i>'+(TMD[k+2]?cv(k+2):''));p.insertAdjacentHTML('afterbegin','<div class="fp" aria-hidden="true">'+(TMD[k]?cv(k):'')+'<div class="ttl"'+(TMF[k][2]?' style="--ts:'+TMF[k][2]+'"':'')+'><b>'+TMF[k][0][0]+'</b>'+TMF[k][0].slice(1)+'</div><p class="tsub">'+TMF[k][1]+'</p></div>')}const b=$('tb-'+k);if(b&&b.style&&b.style.setProperty)b.style.setProperty('--t','var(--u-t'+k+')')}
  m.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('#tmb,#tmn');if(b){e.stopPropagation();tmTurn(b.id==='tmn'?1:-1);if(e.detail>0)b.blur();return}},true);
@@ -5227,12 +5229,27 @@ function tmInit(){const m=$('menu');if(!m||!m.insertAdjacentHTML||!m.querySelect
  if(typeof ResizeObserver!=='undefined')new ResizeObserver(()=>{if(!m.hidden){tmPaint();tmFit()}}).observe(m);
  tmFont.then(()=>{tmPaint(1);if(tmVW()>=760)for(const k in TMD)tmDraw(k)})}
 /* the keys that walk turn the pages */
-function tmKeys(){if(!menuOpen||FG||!tmCv||campBusy())return;if(tap('d'))tmTurn(1);else if(tap('a'))tmTurn(-1)}
+function tmKeys(){if(!menuOpen||FG||!tmCv||campBusy())return;tmWatch();if(tap('d'))tmTurn(1);else if(tap('a'))tmTurn(-1)}
 /* paint cover and sheets for the size the book has now: beforehand (idle), or at once when somebody opens it */
-function tmPaint(idle){const a=$('tmt'),b=$('tms');if(!a||!a.getContext)return;const w=tmVW()||1200,z=clamp(Math.round(w*(window.devicePixelRatio||1)/TMU*8)/8,.75,2.5);if(Math.abs(z-tmZ)<.12)return;tmZ=z;if(tmJb)tmJb.stop=1;
- const me={stop:0};tmJb=me;const run=function*(){yield*tmFrame(a,b,z,me)};const j=tmJob(run(),1);if(!idle)tmRush(j)}
+/* The book is never shown without its paper (the owner, 2026-12-28, with a picture of the Inventory tab on the bare table: "fix this bug"). Two ways led there:
+   whoever began to play within a second or two of the page's start had the paper still waiting for a quiet moment, and opening the book did not hurry it (it came
+   up to three seconds late); and a browser that lost its graphics memory (after sleep, or when it runs short) leaves the two pictures empty, and nothing painted
+   them again because the zoom had not changed. So: tmPd says what really lies there, tmHas looks whether it still does, and opening the book paints at once what is missing.
+   tmHas: one dot of each picture, where leather and paper are solid, is copied into a picture of one dot and read there */
+function tmHas(){try{if(!tmPx)tmPx=mkCvN(1,1).getContext('2d',{willReadFrequently:true});
+  for(const[id,ux,uy]of[['tmt',720,60],['tms',380,400]]){const c=$(id),x=c&&c.getContext&&c.getContext('2d');if(!x||c.width<8||(x.isContextLost&&x.isContextLost()))return false;
+   tmPx.clearRect(0,0,1,1);tmPx.drawImage(c,Math.round(ux/TMU*c.width),Math.round(uy/TMV*c.height),1,1,0,0,1,1);if(tmPx.getImageData(0,0,1,1).data[3]<200)return false}return true}catch(e){return true}}
+/* the pictures are gone (the browser says so, or tmWatch saw it): paper and drawings are made again */
+function tmLost(){tmPd=0;tmNo=0;for(const k in TMD)TMD[k].k='';const m=$('menu');if(m&&!m.hidden){tmPaint();tmFit()}}
+/* once a second while the book lies open */
+function tmWatch(){if(T>=tmWa&&T-tmWa<1)return;tmWa=T;const m=$('menu');if(m&&!m.hidden&&tmWide()&&tmPd&&Date.now()>=tmNo&&!tmHas())tmLost()}
+function tmPaint(idle){const a=$('tmt'),b=$('tms');if(!a||!a.getContext)return;const w=tmVW()||1200,z=clamp(Math.round(w*(window.devicePixelRatio||1)/TMU*8)/8,.75,2.5);
+ if(Math.abs(z-tmZ)<.12){if(idle||Date.now()<tmNo)return;if(tmPd===tmZ){if(tmHas())return;for(const k in TMD)TMD[k].k=''}   /* it lies there; or the browser dropped it, and the drawings with it */
+  if(tmJb&&tmJb.j&&TMJ.indexOf(tmJb.j)>=0){tmRush(tmJb.j);if(tmPd===tmZ&&tmHas())return}}   /* it was still waiting for a quiet moment: now */
+ tmZ=z;if(tmJb)tmJb.stop=1;
+ const me={stop:0};tmJb=me;const run=function*(){yield*tmFrame(a,b,z,me)};const j=me.j=tmJob(run(),1);if(!idle){tmRush(j);if(!(tmPd===z&&tmHas()))tmNo=Date.now()+2500}}
 function*tmFrame(a,b,z,me){const c=mkCvN(Math.ceil(TMU*z),Math.ceil(TMV*z)),x=c.getContext('2d');onto(x,()=>{g.save();g.setTransform(z,0,0,z,0,0);tmCover();g.restore()});yield 0;if(me.stop)return;const c2=mkCvN(c.width,c.height),it=tmSheets(c2,z);for(;;){const r=it.next();if(me.stop)return;if(r.done)break;yield 1}
- for(const[t,s]of[[a,c],[b,c2]]){t.width=s.width;t.height=s.height;t.getContext('2d').drawImage(s,0,0);yield 2}kbFreeN(c);
+ for(const[t,s]of[[a,c],[b,c2]]){if(me.stop){kbFreeN(c);kbFreeN(c2);return}t.width=s.width;t.height=s.height;t.getContext('2d').drawImage(s,0,0);yield 2}if(!me.stop)tmPd=z;kbFreeN(c);   /* a newer painting has begun: this one must not lay its old sheets over it */
  /* the same sheets as a picture for the leaf that is being turned */
  if(c2.toBlob)c2.toBlob(q=>{kbFreeN(c2);if(!q||me.stop)return;try{const u=URL.createObjectURL(q);if(tmUrl)URL.revokeObjectURL(tmUrl);tmUrl=u;$('menu').style.setProperty('--sheet','url('+u+')')}catch(e){}});else kbFreeN(c2)}
 /* where the text of the open part ends: [which page, counted from the left, how far down it], in units; and how many double pages that makes */
@@ -23028,7 +23045,7 @@ function wtStep(dt){
    and then a test switches it on with window.__oqOn=1 */
 var OQ_ON=1;function oqLive(){return !!(OQ_ON||window.__oqOn)}   /* ON since the quest was finished (the three bosses, the sea's look, the swim drawing, the help text). A test of the off state sets OQ_ON=0 (it is a var for that) and leaves window.__oqOn unset */
 /* ---------- the ocean side quest (oq): three sea levels that end with the Trident. This block is the skeleton: rules, way in and out, clock, pillars ----------
-   Offered once in a run, on Hard and God only, as one more card at the route choice after isle OQ_AT (the owner: "make trident quest ilse 16": the choice after the Necromancer's isle, which the game shows as isle 16; the sea levels are titled isle 16). Taking it plays three ocean levels in a row
+   Offered once in a run, on Hard and God only, as one more card at the route choice after isle OQ_AT (the owner, 2026-12-28: "change it so that hydra is at level 11": the choice after island 11, and the sea levels are titled island 11; from 2026-12-22 until then it was 16, "make trident quest ilse 16"). Taking it plays three ocean levels in a row
    (the crab 4:00, the sea serpent 4:30, the Hydra 5:30) and then returns to the same route choice: the isle count does not advance (the levels carry s:OQ_AT-1).
    Rules that hold ONLY in the ocean (oqIn()); flooded lagoons keep every number they had:
      the whole level is under water (wtY() gives a surface far above the screen), so the jump key swims up, there is no double jump and no air to run out of;
@@ -23040,7 +23057,7 @@ var OQ_ON=1;function oqLive(){return !!(OQ_ON||window.__oqOn)}   /* ON since the
    When the clock runs out (OQ_OUT 'ashore') the hero is washed ashore with OQ_ASHORE of max health, the quest is closed for this run and the run goes on.
    Bosses register with oqBoss(key,{...}); the three in this block are plain placeholders. The full list of hooks is in HOOKS.md of the kit folder work/oq.
    Saved: SAVE.oq bit flags (1 crab beaten once, 2 serpent, 4 Hydra). Run checkpoint: r.oq (quest tried in this run), cur.oq (level), cur.oqOut (washed ashore). */
-const OQ_AT=16,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
+const OQ_AT=11,OQ_DIFF=2,OQ_KEYS=['crab','serp','hydra'],OQ_LIM=[240,270,330],   /* the card is in routeOpts(OQ_AT); from difficulty OQ_DIFF up; seconds per level */
  OQ_SPD=.6,OQ_SWING=.85,OQ_WEAK=.6,OQ_DASH=.45,OQ_DASHF=.65,OQ_DASHT=1.4,   /* swim speed, swing speed, bow and thrown shield, dash speed (sea race: OQ_DASHF), dash time */
  OQ_GOD=1.25,   /* health of every target on God, times the Hard number */
  OQ_PW={hp:[5,6],d:[3.5,4.5]},   /* how strong the sea bosses are on top of all that, [every difficulty, God]: their health and the damage of their attacks. The owner, 2026-12-22: "Also they are so weak, make them have 5x health and 3.5x damage and for god 6xhelath and 4.5x damage" (oqPw; used in oqTgt and oqResolve, nowhere else) */
@@ -24022,9 +24039,10 @@ function oqmRear(l,t,T){const E=u=>u*u*(3-2*u),A=.4,B=1.1,F=T-.2,R=OQM.REAR;
  const u=clamp((t-F)/(T-F),0,1);return[l.x0-l.D*(.5+.5*u*u),7*u*u,lerp(R,-.045,u*u)]}
 /* one step of time: her body, her feet, what she breaks and what she pushes along */
 function oqmStep(b,dt){const M=OQM,st=b.st,m=st.wa,h=st.hd.find(q=>q.m===1),a=h&&h.a,w=a&&a.f==='stomp'&&!a.ws[0].done?a.ws[0]:null;let x=M.x,y=M.y,r=M.a;
- if(w&&m.lu){const q=oqmRear(m.lu,w.m-w.t,w.m);m.v=(q[0]-x)/dt;x=q[0];y=q[1];r=q[2];m.vy=m.va=0;if(r>.04)for(let i=0;i<2;i++){const f=m.ft[i];f.air=1;f.s=f.l=0;f.x=x}}
+ if(m.v!==m.v)m.v=0;   /* never "not a number": it would spread into every place of hers */
+ if(w&&m.lu){const q=oqmRear(m.lu,w.m-w.t,w.m);if(dt>0)m.v=(q[0]-x)/dt;x=q[0];y=q[1];r=q[2];m.vy=m.va=0;if(r>.04)for(let i=0;i<2;i++){const f=m.ft[i];f.air=1;f.s=f.l=0;f.x=x}}
  else{m.lu=null;
-  if(m.rc){const c=m.rc;c.t+=dt;const u=clamp(c.t/c.T,0,1),n=lerp(c.x0,c.x1,1-Math.pow(1-u,2.2));m.v=(n-x)/dt;x=n;if(u>=1){m.rc=null;m.v=0}}
+  if(m.rc){const c=m.rc;c.t+=dt;const u=clamp(c.t/c.T,0,1),n=lerp(c.x0,c.x1,1-Math.pow(1-u,2.2));if(dt>0)m.v=(n-x)/dt;x=n;if(u>=1){m.rc=null;m.v=0}}
   else{let n=oqmWant(b,h),d=n===null?0:n-x;if(n===null)m.on=0;else if(Math.abs(d)>26)m.on=1;else if(Math.abs(d)<3)m.on=0;if(!m.on)d=0;
    const v=M.V[st.stg-1]*(DIFF>=3?1.15:1)*(d>0?.6:1)*(1+.6*clamp((Math.abs(d)-150)/250,0,1)),g0=d?sgn(d)*Math.min(v,12+Math.abs(d)*2):0,k=(d?190:280)*dt;
    m.v+=clamp(g0-m.v,-k,k);const n1=clamp(x+m.v*dt,Math.min(x,M.LIM[st.stg-1]),0);if(n1===x)m.v=0;x=n1}
@@ -24085,6 +24103,8 @@ const oqHas=(X,o)=>X.includes(o)||(!!o.oq&&!!o.oq.pz&&X.some(q=>q&&q.oq===o.oq))
 function oqhPay(o,a,k){const b=o.oq,ky=sw2PJ&&sw2PJ[1]===o&&sw2PJ[2]===ST.time?sw2PJ[0]:k;if(!b.hz||b.hz.t!==ST.time)b.hz={t:ST.time,l:[]};
  let r=b.hz.l.find(q=>q.k===ky);if(!r)b.hz.l.push(r={k:ky,z:new Map(),p:0,h:null});if(!o.oqPt&&r.h!==o){if(r.h){r.z.clear();r.p=0}r.h=o}   /* another head is struck itself: that is another blow */
  const s=(r.z.get(o)||0)+a*(o.oqPt?OQH.PART:b.hx?1-OQH.PART:1),d=s-r.p;r.z.set(o,s);if(d<=0)return 0;r.p=s;return d}
+/* a blow that counts in full wherever on her it lands (a weapon combo, which shares one enemy's damage out over its strikes itself: cboHurt). The number, the sound and the blood appear where it landed */
+function oqhWhole(o,a,k){const h=o.oq.st.hd.find(h=>h.m===1&&!h.o.dead);if(!h)return false;const q=h.o,x=q.x,y=q.y,f=q.hf,l=q.gxlz;q.x=o.x;q.y=o.y;OQHP=1;try{return hurtFoe(q,a,k)}finally{OQHP=0;q.x=x;q.y=y;q.hf=f;q.gxlz=l}}
 function oqhZone(o,a,k){const h=o.oq.st.hd.find(h=>h.m===1&&!h.o.dead);if(!h)return false;const q=h.o,x=q.x,y=q.y,f=q.hf,l=q.gxlz;q.x=o.x;q.y=o.y;OQHP=1;if(sw2PJ&&sw2PJ[1]===o)sw2PJ[1]=q;
  try{const ok=hurtFoe(q,a,k);if(ok&&SRQ)o.gxlz=T;return ok}finally{OQHP=0;q.x=x;q.y=y;q.hf=f;q.gxlz=l}}
 /* m: 0 asleep, 1 awake (the one that can be hurt), 2 dropped off (oqhFall). Where a head with nothing to do hangs; rr: it rears up and roars */
@@ -24188,7 +24208,8 @@ function oqhAi(b,dt){const st=b.st;
  oqmStep(b,dt);
  for(const h of st.hd){if(h.m===2){oqhFall(b,h,dt);continue}if(h.daze>0)h.daze-=dt;if(h.wk>0)h.wk-=dt;if(h.rr>0)h.rr-=dt;
   if(h.a)oqhAct(b,h,dt);else oqhRest(b,h);
-  const e=Math.min(1,dt*h.k);h.x+=(h.tx-h.x)*e;h.y+=(h.ty-h.y)*e;h.jaw+=(h.jt-h.jaw)*Math.min(1,dt*12);
+  if(h.x!==h.x||h.y!==h.y||h.ang!==h.ang||h.jaw!==h.jaw){h.x=h.tx;h.y=h.ty;h.ang=h.m?PI:2.3;h.jaw=0}   /* a head that is nowhere ("not a number") is put back: it could be neither seen nor struck, and the fight could not be won */
+   const e=Math.min(1,dt*h.k);h.x+=(h.tx-h.x)*e;h.y+=(h.ty-h.y)*e;h.jaw+=(h.jt-h.jaw)*Math.min(1,dt*12);
   const a=h.a,want=!h.m?2.3:!a&&h.rr>0?PI+.42:a&&(a.f==='beam'||a.f==='sweep')?PI:a&&a.f==='geyser'?PI-.35:a&&a.f==='stomp'&&!a.ws[0].done?PI+.34:a&&a.f==='hide'?(a.ws[0].done?PI-.05:PI+.3):a&&a.f==='bash'&&!a.ws[0].done?1.9:Math.atan2(P.y-26-h.y,P.x-h.x),wt=Math.cos(want)>-.14?(Math.sin(want)>0?PI/2+.14:PI*1.5-.14):want,da=((wt-h.ang+PI*3)%TAU+TAU)%TAU-PI;h.ang+=da*Math.min(1,dt*7);   /* it never looks over its own neck: a hero behind it is looked at straight down */
   if(!h.o.dead){h.o.oqx=h.x;h.o.oqy=h.y}}
  oqhPlace(b);st.cd-=dt;if(st.cd<=0)oqhNext(b)}
@@ -32342,6 +32363,12 @@ const cboFoes=()=>foes(1).filter(o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wrait
 /* a strike of b: at t it lands at x,y (o: on that enemy, and it goes with him), a the way it flies, z its size (1; the great one 2.4), k its dice.
    ex: nd no damage of its own, pre how long it is seen before, far from how far */
 function cboPt(c,t,o,x,y,a,z,k,ex){const p=Object.assign({t,o,x,y,a,z:z||1,k:k|0,d:0,done:0,pre:CBOPRE[c.sb],dx:o?x-o.x:0,dy:o?y-cy(o):0},ex||{});c.pts.push(p);return p}
+/* A great beast is ONE enemy (the owner, 2026-12-28: "some duo atks will do a heck ton of damage against large enies ... no mater the hitbox they have a set damage of one enmie").
+   The Hydra is some twenty places a blow can land on (necks, sleeping heads, body: b.pz), and a combo took its six nearest for six enemies: it got more than three times
+   what one enemy gets. cboWho: whose place this is; the strikes still land all over the beast, but together they carry what one enemy gets, and the great moment
+   counts once. cboHurt: on such a beast every strike counts in full wherever it lands (oqhWhole), so the sum is the same against anything */
+const cboWho=o=>o&&o.oq||o;
+function cboHurt(o,d){THQ=1;try{if(o.oq&&o.oq.pz)oqhWhole(o,d,'A');else hurtFoe(o,d,'A')}finally{THQ=0}}
 function cboGo(a,b){const s=P.sk0,c=CBO;
  /* the held skill is broken off. The sword's last cross, the bats' burst and Thunderfall's smash do not come; arrows already in the air still land;
     a water tornado that holds enemies ends its own way (trBoom throws them out), or they would hang in the air */
@@ -32353,17 +32380,17 @@ function cboGo(a,b){const s=P.sk0,c=CBO;
  if(n){for(const o of L){cx+=o.x/n;cy0+=cy(o)/n;gy=Math.max(gy,fy(o))}gy=Math.min(gy,G)}else{cx=clamp(P.x+P.f*130,40,WW-40);cy0=P.y-28;gy=P.y}
  Object.assign(c,{on:1,gs,a,b,sb:b,t:0,st:ST.time,y:P.y,air:!P.on,f:n?(cx<P.x?-1:1):P.f,L,cx,cy:cy0,gy,pts:[],cp:[],hx:0,hy:0,dt:0,hf:P.f,hide:0,pz:null,D:2.4,tf:1.8,fd:0,sd:cboN=(cboN+7)%89,tot:CBOK*(CBOH[a]+CBOH[b])*cboPw(a,b)});
  P.f=c.f;(cboX(c)&&cboX(c).p||CBOP[a])(c);
- for(const o of L){const m=c.pts.filter(p=>p.o===o&&!p.nd);for(const p of m)p.d=c.tot*2/3/m.length}
+ for(const w of new Set(L.map(cboWho))){const m=c.pts.filter(p=>p.o&&cboWho(p.o)===w&&!p.nd);for(const p of m)p.d=c.tot*2/3/m.length}   /* two thirds over the strikes on one enemy, whether it is one place or many */
  (cboX(c)&&cboX(c).m||CBOM[a])(c);pops.push({x:P.x,y:P.y-88,t:CBONM[a][b]+'!',l:1.5,c:WP[b].lc,big:1});sfx(CBOSA[a],{x:P.x})}
 function cboEnd(){const c=CBO;c.on=0;c.pts=[];c.cp=[];c.L=[];c.pz=null;c.hide=0;if(P.sk0==='cbo'){P.sk0='';P.hk=0}}
 /* a scene, a walk or the forge held the game still for a while (ST.time went on, this step did not): it is over */
 function cboStep(dt){const c=CBO;if(!c.on||c.gs!==gs||ST.time-c.st>.3||ST.time<c.st){cboEnd();return}c.st=ST.time;
  P.hurt=Math.max(P.hurt,.12);P.blk=0;if(c.air){P.y=c.y;P.vy=0}
  c.t+=dt;c.dt=dt;for(const p of c.pts){const o=p.o;if(o&&!p.done&&o.hp>0&&!o.dead){p.x=o.x+p.dx;p.y=cy(o)+p.dy}
-  if(!p.done&&c.t>=p.t){p.done=1;if(o&&p.d>0&&foes(1).includes(o)){THQ=1;try{hurtFoe(o,p.d,'A')}finally{THQ=0}}
+  if(!p.done&&c.t>=p.t){p.done=1;if(o&&p.d>0&&foes(1).includes(o))cboHurt(o,p.d);
    if(!p.q)sw6one(CBOSS[c.sb],{x:p.x,v:p.z>1.5?.8:.5},.07)}}
- if(!c.fd&&c.t>=c.tf){c.fd=1;for(const o of c.L)if(foes(1).includes(o)){THQ=1;try{hurtFoe(o,c.tot/3,'A')}finally{THQ=0}}
-  for(const o of cboAll())if(!c.L.includes(o)){THQ=1;try{hurtFoe(o,c.tot/2,'A')}finally{THQ=0}}   /* and whoever else is on the screen */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08)}
+ if(!c.fd&&c.t>=c.tf){c.fd=1;const sn=new Set();for(const o of c.L)if(foes(1).includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/3)}   /* one third to every enemy, once */
+  for(const o of cboAll())if(!c.L.includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/2)}   /* and whoever else is on the screen */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08)}
  (cboX(c)&&cboX(c).m||CBOM[c.a])(c);if(c.t>=c.D)cboEnd()}
 /* the hero of the world, drawn where the attack has him */
 function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if(c.hide)return true;const x=P.x,y=P.y,f=P.f;P.x+=c.hx;P.y+=c.hy;P.f=c.hf||f;const ram=P.on&&c.hy>-1&&c.pz&&c.pz.ang>1.1;if(ram){g.save();g.beginPath();g.rect(cam-60,camY-60,W+120,y+2.5-camY+60);g.clip()}try{drawPq()}finally{if(ram)g.restore();P.x=x;P.y=y;P.f=f}return true}
@@ -33587,7 +33614,7 @@ function frame(ts,pt){   /* pt 0: the rules only, no picture (the loop between t
  else if(mode==='play'){
   if(TUT)D.i=0;else if(!cut&&!FG&&!SCN){if(tap('tab'))toggleMenu();else if(tap('i'))toggleMenu('inv')}
   hdKey();tmKeys();if(menuOpen&&mtab==='next'&&BOFF&&!BOFF.done&&!BOFF.rr&&tap('r')){rollAgain();render()}if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=4;i++)if(tap(''+i)){if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else if(routeOpts(wv)[i-1])pickRoute(i-1);break}   /* up to four cards: the land's two and the ocean quest's two; the key of a card that is not there does nothing */
-  if(!menuOpen){if(hst>0&&!kyNow()){hst-=dt;PSH=1}else{if(hst>0)hst=0;step(dt)}qfBanT(dt)}}
+  if(!menuOpen){if(hst>0&&!kyNow()){hst-=dt;PSH=1}else{if(hst>0)hst=0;if(dt>0)step(dt)}qfBanT(dt)}}   /* no step of length 0 (two frames in the same moment of the clock): nothing happens in no time, and a rule that divides by the step would break, as the Hydra's walk did */
  else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
   if(falWait()&&(tap('enter')||tap('m')||tap('tab')))falK.t0=T-FALT;else if(mode==='win'&&troKeys()){}else if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){if(T-(frame.wt||0)>=.8){sfx('ui_start');startEndless()}}   /* not in the Victory screen's first 0.8 s: E is the attack key too, and a player still swinging while the Count crumbled was sent on to the endless isles before the screen could be read (it was up for 2 to 7 frames) */else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
  if(mode!==lastMode){falGo();if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);

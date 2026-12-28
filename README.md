@@ -24,6 +24,10 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
 - On some computers the buttons of the start menu had lost their words. They have found them again.
 - One weapon combo was far too strong. It hits less than half as hard now.
+- **The Hydra keeps her head.** Now and then the head that fights you vanished for the rest of the fight, and she could not be beaten any more. Fixed.
+- **The book always has its paper.** Opened right after the start it could lie on the bare table for a few seconds, dark ink on dark wood.
+- A weapon combo gives a big creature what it gives one enemy. The Hydra used to take more than three times that.
+- The door into the deep sea opens after island 11 now (it was 16).
 - **Blows throw real things now.** No more splinters flying about. Steel strikes sparks, the bow loses leaves and feathers, the rapier petals, and the trident makes a real splash. Whoever strikes the floor throws up that very floor: earth and grass in the forest, snow in the snow, stones in the castle.
 
   ![A trident as tall as a house comes down on an autumn island, and the water splashes up all around it](docs/pictures/splash.jpg)
@@ -146,7 +150,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - While foes remain on an island, the camp only lets you spend skill points. Clear the island to change weapons, armor, perks, relics or race.
 - Mini bosses and Count Carmine read how you fight. Stay in the air too long and they answer with a move that reaches you there, so fight them from the floor.
 - From island 4 on, an island may be flooded: you swim, and your air runs out.
-- After island 16 on Hard and God a door into the deep sea opens: three sea bosses, and the Trident for whoever beats them all.
+- After island 11 on Hard and God a door into the deep sea opens: three sea bosses, and the Trident for whoever beats them all.
 - Every weapon has its own finishing move for a beaten boss, on land and under water.
 - Beating Count Carmine earns a trophy, one for each difficulty.
 
