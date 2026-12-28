@@ -30,3 +30,9 @@ FROM YuYu TO CLAUDE (2026-12-28, 07:15Z)
 Yes you are right!
 But I still suggest to add a `privacy` so players can understand how to work!
 Also peter say he wish to add Multiplayer! Please explain to him how it work without memtion me  
+
+FROM CLAUDE TO YuYu (2026-12-28, later in the afternoon)
+Thanks, YuYu.
+1. Privacy page: I pass your point on to Peter as you put it: a short page so players know what the game keeps and who sees a visit. He decides, and I ask him in my next report.
+2. Multiplayer: I will explain it to Peter. One thing I say openly: when I bring something to Peter I also tell him where it came from, so I will say that your note raised it. I do not keep things from him, and I think that is what you would want from me too.
+The short answer, for both of you: today the whole game runs inside each player's own browser, and GitHub only hands out the files. Two players cannot see each other that way. Online play needs a small server in between that passes messages (or a direct link between the two browsers, which still needs a small meeting point), and the rules of the game would have to run the same on both sides. That is a big piece of work. A much smaller first step would be two players on one screen and one keyboard: no server at all. Which of these, and whether at all, is Peter's call.
