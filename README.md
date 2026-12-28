@@ -24,6 +24,8 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
 - On some computers the buttons of the start menu had lost their words. They have found them again.
 - One weapon combo was far too strong. It hits less than half as hard now.
+- **The Sea Serpent has grown:** one and a half times as long, and its attacks hit harder and reach further.
+- **All six skills on one page.** No more turning the page for the last one.
 - **The Hydra keeps her head.** Now and then the head that fights you vanished for the rest of the fight, and she could not be beaten any more. Fixed.
 - **The book always has its paper.** Opened right after the start it could lie on the bare table for a few seconds, dark ink on dark wood.
 - A weapon combo gives a big creature what it gives one enemy. The Hydra used to take more than three times that.
