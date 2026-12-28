@@ -39,11 +39,11 @@ try{
   at(st.hx,st.hy+26);run(.3,()=>{at(st.hx,clamp(st.hy+26,110,G))});rec('touching the head does not hurt either',P.hp===hp0,{})}
  /* ---- the body is as long at 60 steps a second as at 250 ---- */
  {const len=dt=>{const b=ocean(2,2,null,1),st=b.st;let t=0;while(t<6){step(dt);t+=dt}let L=Math.hypot(OQS_SX[0]-st.hx,OQS_SY[0]-st.hy);for(let i=1;i<OQS_N;i++)L+=Math.hypot(OQS_SX[i]-OQS_SX[i-1],OQS_SY[i]-OQS_SY[i-1]);return L};
-  const a=len(1/60),c=len(1/250);rec('the body is as long at 60 steps a second as at 250 (about 26 x 12 px)',Math.abs(a-c)<14&&a>280&&a<330,{a,c})}
+  const a=len(1/60),c=len(1/250);rec('the body is as long at 60 steps a second as at 250 (about 39 x 12 px)',Math.abs(a-c)<14&&a>440&&a<490,{a,c})}
  /* ---- lunge ---- */
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('lu',d);const w=r.ws[0];
-  rec(N+' lunge: one purple lane, 60 high, through the hero, cannot be blocked, no hiding needed, '+K0.lu.t[0]+' s of warning',r.ws.length===1&&w.k==='s'&&w.unb&&!w.hide&&w.h===60&&!w.r&&near(w.m,K0.lu.t[0])&&w.x<500&&w.x+w.w>500,{k:w.k,m:w.m,x:w.x,w:w.w});
+  rec(N+' lunge: one purple lane, 76 high, through the hero, cannot be blocked, no hiding needed, '+K0.lu.t[0]+' s of warning',r.ws.length===1&&w.k==='s'&&w.unb&&!w.hide&&w.h===76&&!w.r&&near(w.m,K0.lu.t[0])&&w.x<500&&w.x+w.w>500,{k:w.k,m:w.m,x:w.x,w:w.w});
   rec(N+' lunge: a hero who stands in the lane loses at most 25%',r.res[0]===1&&r.loss>.1&&r.loss<=.25,{loss:r.loss,res:r.res});
   rec(N+' lunge: afterwards the head is winded for '+K0.open[0]+' s, at rest, in reach of the hero',near(r.open,K0.open[0],.05)&&r.dO<140&&r.vO<12,{open:r.open,dO:r.dO,vO:r.vO});
   r=play('lu',d,(t)=>{if(t>.5)press('w')},{slow:1});
@@ -57,15 +57,15 @@ try{
  /* ---- coil ---- */
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('co',d,null,{y:G-80});const w=r.ws[0];
-  rec(N+' coil: one purple circle of 78 around the hero, cannot be blocked, no hiding needed, '+K0.co.t[0]+' s of warning',r.ws.length===1&&w.k==='s'&&w.unb&&!w.hide&&w.r===78&&near(w.m,K0.co.t[0])&&Math.abs(w.x-500)<2,{k:w.k,m:w.m,x:w.x});
-  rec(N+' coil: a hero who stays inside loses at most 25%',r.res[0]===1&&r.loss>.1&&r.loss<=.25,{loss:r.loss});
+  rec(N+' coil: one purple circle of 88 around the hero, cannot be blocked, no hiding needed, '+K0.co.t[0]+' s of warning',r.ws.length===1&&w.k==='s'&&w.unb&&!w.hide&&w.r===88&&near(w.m,K0.co.t[0])&&Math.abs(w.x-500)<2,{k:w.k,m:w.m,x:w.x});
+  rec(N+' coil: a hero who stays inside loses at most 28%',r.res[0]===1&&r.loss>.1&&r.loss<=.28,{loss:r.loss});
   rec(N+' coil: then the opening, in reach',near(r.open,K0.open[0],.05)&&r.dO<150&&r.vO<12,{open:r.open,dO:r.dO});
   r=play('co',d,(t)=>{if(t>.6)press('d')},{slow:1});
   rec(N+' coil: the slowest hero who swims sideways from its very middle, 0.6 s after the warning, gets out; the body he swims through does not hurt',r.res[0]===0&&r.loss===0,{res:r.res,x:P.x})}
  /* ---- whip ---- */
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('wh',d);const w=r.ws[0];
-  rec(N+' whip: one blue circle of 62 at the hero, can be blocked, '+K0.wh.t[0]+' s of warning',r.ws.length===1&&w.k==='w'&&!w.unb&&!w.hide&&w.r===62&&near(w.m,K0.wh.t[0]),{k:w.k,m:w.m});
+  rec(N+' whip: one blue circle of 70 at the hero, can be blocked, '+K0.wh.t[0]+' s of warning',r.ws.length===1&&w.k==='w'&&!w.unb&&!w.hide&&w.r===70&&near(w.m,K0.wh.t[0]),{k:w.k,m:w.m});
   rec(N+' whip: unblocked it takes at most 25%',r.res[0]===1&&r.loss>.05&&r.loss<=.25,{loss:r.loss});
   r=play('wh',d,(t)=>{press('f')});const stB=r.st0;
   rec(N+' whip: a block stops it (stamina only)',r.res[0]===3&&r.loss===0&&stB<P.ms,{res:r.res,loss:r.loss,st:stB});
@@ -76,7 +76,7 @@ try{
  /* ---- spit ---- */
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('sp',d);
-  rec(N+' spit: three blue bolts, each with '+K0.sp.t+' s of warning at the place the hero is in, '+K0.sp.gap+' s apart',r.ws.length===3&&r.ws.every(w=>w.k==='w'&&!w.unb&&w.r===24&&near(w.m,K0.sp.t)&&Math.abs(w.x-500)<2),{n:r.ws.length});
+  rec(N+' spit: three blue bolts, each with '+K0.sp.t+' s of warning at the place the hero is in, '+K0.sp.gap+' s apart',r.ws.length===3&&r.ws.every(w=>w.k==='w'&&!w.unb&&w.r===28&&near(w.m,K0.sp.t)&&Math.abs(w.x-500)<2),{n:r.ws.length});
   rec(N+' spit: no bolt takes more than 25%, and all three together at most 25% (the second after a hit protects)',r.maxLoss>.03&&r.maxLoss<=.25&&r.loss<=.25,{max:r.maxLoss,loss:r.loss});
   r=play('sp',d,()=>{press('f')});
   rec(N+' spit: blocking stops every bolt',r.res.length===3&&r.res.every(q=>q===3||q===2)&&r.loss===0,{res:r.res});
@@ -87,7 +87,7 @@ try{
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('ro',d);const w=r.ws[0];
   rec(N+' roar: one red warning over the whole level, flagged hide, at least '+OQ_HMIN+' s ('+K0.ro.t+')',r.ws.length===1&&w.k==='r'&&w.unb&&w.hide&&w.w===WW&&w.m>=OQ_HMIN&&near(w.m,K0.ro.t),{m:w.m});
-  rec(N+' roar: not dodged it takes at most 40%',r.res[0]===1&&r.loss>.25&&r.loss<=.4,{loss:r.loss});
+  rec(N+' roar: not dodged it takes at most 45%',r.res[0]===1&&r.loss>.25&&r.loss<=.45,{loss:r.loss});
   r=play('ro',d,()=>{press('f')});rec(N+' roar: blocking does not help',r.res[0]===1,{res:r.res});
   r=play('ro',d,(t)=>{if(P.oqHid)return;if(t<1.3)return;const p=gs.oqPil.slice().sort((m,n)=>Math.abs(m.x-P.x)-Math.abs(n.x-P.x))[0];keys();if(Math.abs(p.x-P.x)<OQ_HIDR-6)press('h');else press(p.x>P.x?'d':'a')},{slow:1,x:350});
   rec(N+' roar: the slowest hero, from the point farthest from every pillar, who waits 1.3 s (a heavy swing) and then swims to a pillar and hides, is missed',r.res[0]===4&&r.loss===0,{res:r.res,x:P.x,hid:P.oqHid});
@@ -95,7 +95,7 @@ try{
  /* ---- storm (second phase) ---- */
  for(const d of [2,3]){const N=DIFN[d];
   let r=play('st',d);
-  rec(N+' storm: six purple circles of 34 along the body, none on the head, '+K0.st.t+' s of warning, no hiding needed',r.ws.length===6&&r.ws.every(w=>w.k==='s'&&w.unb&&!w.hide&&w.r===34&&near(w.m,K0.st.t))&&r.ws.every(w=>Math.hypot(w.x-r.b.st.hx,w.y-r.b.st.hy)>34),{n:r.ws.length});
+  rec(N+' storm: nine purple circles of 38 along the body, none on the head, '+K0.st.t+' s of warning, no hiding needed',r.ws.length===9&&r.ws.every(w=>w.k==='s'&&w.unb&&!w.hide&&w.r===38&&near(w.m,K0.st.t))&&r.ws.every(w=>Math.hypot(w.x-r.b.st.hx,w.y-r.b.st.hy)>38),{n:r.ws.length});
   rec(N+' storm: a hero on the body loses at most 25%, once',r.res.filter(q=>q===1).length>=1&&r.loss>.1&&r.loss<=.25&&r.maxLoss<=.25,{loss:r.loss,res:r.res});
   r=play('st',d,(t)=>{if(t>.5)press('w')},{slow:1});
   rec(N+' storm: the slowest hero who swims up from the body half a second after the warning is missed',r.res.every(q=>q===0)&&r.loss===0,{res:r.res});

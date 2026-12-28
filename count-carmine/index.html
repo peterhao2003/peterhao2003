@@ -229,6 +229,12 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 .adqs{display:flex;flex-wrap:wrap;gap:.24em 1em;margin:.2em 0 .5em}
 .adq{display:flex;align-items:center;gap:.34em}
 .adq:first-child{flex-basis:100%}
+.dbxq .adq,.dbxq .adq:first-child{flex-basis:calc(50% - .5em)}
+.dbxq .adq.dbxf{flex-basis:100%}
+.dbxq .adq>b{min-width:4.2em}
+#adl .dbxf .bt{flex-wrap:nowrap}
+.dbxu{min-width:2.6em;color:var(--m-mut)}
+#menu input.dbxi{width:4.4em;text-align:right;font-size:1em}
 #adl .adq .bt{display:inline-flex;align-items:center;margin:0;gap:.2em}
 .adn{min-width:2.4em;text-align:center;font-variant-numeric:tabular-nums}
 .palv{display:inline-flex;align-items:center;gap:.2em;margin-left:auto;color:var(--m-mut)}
@@ -325,6 +331,15 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
  /* what he wears stands in two rows beside his drawing */
  .wd .slots{grid-template-columns:1fr 1fr}.wd .slot.me{grid-column:auto;grid-row:auto;flex-direction:row;justify-content:flex-start;text-align:left;padding:.05em 0;border-image:var(--u-c) 42 fill/.62em stretch}.wd .slot:not(.me){grid-column:auto}.wd .uh{display:none}.wd .slot.me .ic{display:block}
  .wd #tab-skills .card .tg{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+    /* all six skills on the right page, whatever they say (the owner, 2026-12-28: "make it so that the skills tab will fit all skills in one padge"): a smaller picture,
+       the joke runs under the button too, the name and the text a little smaller. With every text opened the six are 598 of the page's 636 units high: keep it so */
+    .wd #tab-skills .card{padding:.02em .1em .26em 0;grid-template-columns:calc(var(--q)*70) minmax(0,1fr)}
+    .wd #tab-skills .card .ic{width:calc(var(--q)*70);height:calc(var(--q)*70)}
+    .wd #tab-skills .card .tx>b{font-size:1.28em}
+    .wd #tab-skills .card .tx>small,.wd #tab-skills .card .tx>.hdd{font-size:.93em}
+    .wd #tab-skills .card .hdd .hdb{font-size:.9em}
+    .wd #tab-skills .card .jk{grid-column:1/4}
+    .wd #tab-skills .card .bt{grid-row:1/3}
  .ttl{font:700 calc(var(--q)*var(--ts,84))/1 var(--disp);position:absolute;left:0;bottom:calc(100% - var(--q)*117);white-space:nowrap}
  .ttl b{font-size:1.52em;line-height:.6;color:#a11a2c;letter-spacing:-.02em}
  .fp::after{content:"";position:absolute;left:calc(var(--q)*-4);top:calc(var(--q)*113);width:calc(var(--q)*330);height:calc(var(--q)*26);background:var(--u-l2) 0 0/100% 100% no-repeat}
@@ -1807,6 +1822,18 @@ SAVE.tier=clamp(SAVE.tier|0,0,5);SAVE.tsel=clamp(SAVE.tsel|0,0,SAVE.tier);SAVE.d
 cleanSave();
 
 /* ---------- state ---------- */
+/* ---------- dbx: the Debug tab's four test aids (the owner, 2026-12-28: "in the debug panel also add abitie for no cooldown and god mode. you can also set damage and health").
+   DBX lives outside P and outside SAVE: no save and no recorded fight ever sees it, a page load starts with all four off, and the tab's Lock switches them off (dbxOff).
+   cd: nothing of the hero's recharges (dbxCd, called by step around upP). god: no blow, fall or drowning costs health (hurtP, ckLand, the pit, deep water; the air of the ocean quest is a clock and runs on).
+   dm: his blows in percent of the usual (0 = off; hurtFoe, the one road of every blow). hp: his greatest health in points (0 = off; stats() asks dbxMh). */
+const DBX={cd:0,god:0,dm:0,hp:0},DBXM={dm:100000,hp:999999};
+const dbxGod=()=>!!DBX.god,dbxDm=()=>DBX.dm>0?DBX.dm/100:1,dbxMh=h=>DBX.hp>0?DBX.hp:h;
+/* every number that says "not yet again": the G skills of all weapons (held ones and combos use the same list), dash, Air Smash, the thrown shield, a missed parry, knives, blood orbs, daggers, the trident's and the storm axe's throw, the quiver.
+   Not touched: wind-ups (P.srW, P.trW), a weapon still in flight, daggers lying about, stamina */
+function dbxCd(){if(!DBX.cd||!P||!P.cds)return;for(let i=0;i<P.cds.length;i++)P.cds[i]=0;
+ for(const k of ['dcd','acd','shcd','pcd','kt','ktk','dkt','trQ','srQ'])if(P[k]>0)P[k]=0;
+ if(P.bqN<bqMax()&&!(P.bqDr>0)){P.bqN=bqMax();P.bqRt=0}}
+function dbxOff(){DBX.cd=DBX.god=DBX.dm=DBX.hp=0;if(P&&mode==='play')stats()}
 let P,B=null,enemies=[],knives=[],eshots=[],ghosts=[],rms=[],pops=[],cracks=[],rings=[],zones=[],chests=[],drops=[],pw=[],bolts=[],timers=[],later=[],fx=[],amb=[],stones=[],PL=[],STAGES=[],dzfx=[];
 let newPerk='',newRace='',newWeap=0,newSR=0,shake=0,flash=0,hurtV=0,msg={t:'',l:0,m:1},T=0,DT=0,mode='title',menuOpen=false,pending=false,exit=false,cleared=false,wv=1,fade=0,hst=0,cam=0,camP=0,cut=null,th=TH.meadow,lagHp=1,hint={},ST,SS;
 /* ---------- qf: banners that wait their turn, floating texts that stay on screen, the safe moment after an arrival ----------
@@ -1963,7 +1990,7 @@ function stats(){
  {const vh=P.vamp?.5:1;let apr=0,asl=0;for(const k in AR)if(worn(k)){apr+=armPr(k)*(k==='legs'?1:vh);asl+=AR[k].sl}
   apr=Math.min(apr,ARCAP);red*=1-apr;if(!P.vamp)sp*=1-asl;P.apr=apr;P.asl=P.vamp?0:asl;
   P.th=worn('chest')?(8+4*SAVE.tl)*vh:0;P.boots=worn('boots')?vh:0;P.helm=worn('helm')?2*vh:0}
- P.mh=Math.round(hp);P.ms=Math.round(st);P.mul=mul;P.spd=sp;P.rg=regen;P.sr=sr;P.red=red;P.kd=1.1-P.sk.kni*.07;P.cdm=(R('chrono')?.7:1)*(1-.2*bn('thrift'))*(bo('chour')?.5:1);
+ P.mh=dbxMh(Math.round(hp));P.ms=Math.round(st);P.mul=mul;P.spd=sp;P.rg=regen;P.sr=sr;P.red=red;P.kd=1.1-P.sk.kni*.07;P.cdm=(R('chrono')?.7:1)*(1-.2*bn('thrift'))*(bo('chour')?.5:1);
  P.hp=Math.min(P.hp,P.mh);P.st=Math.min(P.st,P.ms)}
 function clearAll(){THP.length=0;THT.clear();THF.c=9;THF.on=0;THS.h=0;RAV=[];RAA=[];ZHS=[];ZHF=[];dzfx=[];mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];rms=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
 function init(){qfBanClr();
@@ -2114,7 +2141,7 @@ function sw2Hit(o,a,k,crit){
   n=crit?'hit_crit':pj&&pj.ar?'arrow_hit':hv?'hit_heavy':'hit_light';
  sw2One(n,{x:o.x,v:crit?1:clamp(.5+a/50,.5,1),p:(pj&&!pj.ar?1.12:pj&&hv?.88:1)/Math.sqrt(o.sc||1)*(o===B||o.mini?.88:1)})}   /* bigger foes sound lower, knives and orbs a little higher, a heavy arrow lower */
 /* k: L light, H heavy, A skill, Q quake, K knife or arrow, D thrown dagger, T thrown shield, X indirect (thorns, lightning, pull) */
-function hurtFoe(o,a,k){if(o.oq&&o.oq.pz&&!OQHP){const w=a;a=oqhPay(o,a,k);if(w>0&&!(a>0))return false;if(o.oqPt)return oqhZone(o,a,k)}
+function hurtFoe(o,a,k){if(!OQHP)a*=dbxDm();if(o.oq&&o.oq.pz&&!OQHP){const w=a;a=oqhPay(o,a,k);if(w>0&&!(a>0))return false;if(o.oqPt)return oqhZone(o,a,k)}
  a*=trMul(k)*srMul(k)*bqArmour(o)*trZMul(o,k);   /* the trident's tide bonus, a storm's charge, a foe in a bubble */
  if(o===B){if(bossBusy())return false}
  else{if(o.dead||o.s==='roar'||o.s==='down'||o.inv)return false;
@@ -2698,6 +2725,7 @@ const frz=()=>P.frost?1.2:0;
 /* d is scaled by armor, difficulty and Peril. pc is a share of max health that the hit takes at the least, whatever the armor, difficulty or Peril
    (touching a foe, the heaviest boss attacks); a health relic makes that share smaller (P.pcr). iv = how long you are untouchable after it */
 function hurtP(d,pc,iv){
+ if(dbxGod())return;   /* the Debug tab's God mode */
  if(trWard())return;   /* the trident's Tidal Aegis blocks every hit */
  if(P.hurt>0||qfSafeOn()||cut||mode!=='play'||(B&&B.s==='dying')||SCN)return;
  if(DFW&&DFW.t!==T)DFW=null;let x=d*P.red*DMUL;if(pc)x=Math.max(x,pc*P.mh*(P.pcr||1));x*=P.hk?.5:1;P.hp-=x;zhHero(x/P.mh);ST.taken+=x;SS.taken+=x;P.hurt=iv||.7;{const q=Math.min(1,x/P.mh*3);sfx('hero_hurt',{v:.5+.5*q,p:1.08-.28*q})}P.lh=0;shake=Math.max(shake,9);hurtV=.35;if(pc&&d>0&&B)sw4Laugh();
@@ -9752,7 +9780,7 @@ function dots(o,dt){
  if(o.bl>0){o.bl-=dt;d+=(o.bld||5)*dt;if(rnd()<dt*9)fx.push({bl:1,C:zhMat(o),wet:wtIn(o)?1:0,x:o.x+(rnd()-.5)*14,y:cy(o),vx:(rnd()-.5)*30,vy:20,l:1.4,m:1.4,c:'#c4142e',s:2.6,a:0,va:9,k:7})}
  if(o.bn>0){o.bn-=dt;d+=4*dt;if(rnd()<dt*14)fx.push({x:o.x+(rnd()-.5)*18,y:cy(o)+6,vx:(rnd()-.5)*20,vy:-70,l:.4,c:'#ff8a2a',s:5,rd:1,gl:1,nog:1})}
  if(!d)return;
- d*=P.mul;o.hp-=d;bdHit(o,d,1);ST.dealt+=d;SS.dealt+=d;o.da=(o.da||0)+d;o.dq=(o.dq||0)+dt;
+ d*=P.mul*dbxDm();o.hp-=d;bdHit(o,d,1);ST.dealt+=d;SS.dealt+=d;o.da=(o.da||0)+d;o.dq=(o.dq||0)+dt;
  if(o.dq>.5){pops.push({x:o.x+(rnd()-.5)*10,y:cy(o)-30,t:''+Math.max(1,Math.round(o.da)),l:.6,c:o.bl>0?'#e0304a':'#ff9a3a'});o.da=0;o.dq=0}
  afterHit(o)}
 function lob(o,kind,d,pc){const x0=o.x+o.f*14,y0=o.y-34*(o.sc||1);let L=P,t=1;for(let i=0;i<3;i++){t=clamp(Math.abs(L.x-o.x)/260,.55,1.3);L=klLead(t)}   /* thrown at where he will be when it comes down (kl) */
@@ -22504,7 +22532,7 @@ function ckOff(kt){const c=gs.ck;c.face=0;c.air=1;c.fy=P.y;c.kt=kt||0;c.at=0;c.l
 /* landing after a fall of h pixels (net drop) */
 function ckLand(h){const c=gs.ck;if(h<40)return;
  for(let i=0;i<6;i++)fx.push({x:P.x,y:P.y-2,vx:(rnd()-.5)*200,vy:-rnd()*80,l:.35,c:'#c9b79a',s:4,rd:1});
- if(h<CKF0||P.sylph||cleared||qfSafeOn()||mode!=='play')return;
+ if(h<CKF0||P.sylph||cleared||qfSafeOn()||mode!=='play'||dbxGod())return;
  const x=Math.max(1,Math.round(P.mh*(h-CKF0)*CKFD));c.big=h>=300?1:0;c.lie=c.big?.95:.42;c.lt=c.lie;P.act='';P.blk=0;
  P.hp-=x;ST.taken+=x;SS.taken+=x;P.lh=0;hurtV=.35;shake=Math.max(shake,c.big?12:6);P.hurt=Math.max(P.hurt,c.lie+.3);
  pops.push({x:P.x,y:P.y-70,t:'-'+x,l:.9,c:'#ff8a9a'});impact(P.x,P.y-10,'#ff4d6d',c.big);debris(P.x,P.y,th.dirt[0],c.big?10:4);sfx(c.big?'ck_fall_land':'ck_fall_roll');
@@ -22925,7 +22953,7 @@ function goalStep(dt){if(CUR.goal==='oq')return oqGoal(dt);if(CUR.goal==='tut')r
   if(GX0>0){if(rnd()<dt*26)debris(GX0+rnd()*10,G+rnd()*30,th.dirt[0],1);shake=Math.max(shake,1.2);
    PL.forEach(p=>{if(!p.dead&&p.x+p.w*.5<GX0)breakPlat(p,999)});
    enemies.forEach(e=>{if(!e.dead&&e.y>H+60){e.dead=1;if(e.t==='mimic')nfSpit(e,1)}});
-   if(P.y>H+40){dfwBy('fall');P.hp-=22*P.red;ST.taken+=22*P.red;SS.taken+=22*P.red;hurtV=.4;sfx('hero_hurt',{v:.85});if(P.hp<=0&&!lastStand()){P.hp=0;mode='lose';return}
+   if(P.y>H+40){dfwBy('fall');if(!dbxGod()){P.hp-=22*P.red;ST.taken+=22*P.red;SS.taken+=22*P.red}hurtV=.4;sfx('hero_hurt',{v:.85});if(P.hp<=0&&!lastStand()){P.hp=0;mode='lose';return}
     P.x=Math.min(WW-60,GX0+170);P.y=G-150;P.vy=0;P.hurt=1.4;P.ivx=0;spark(P.x,P.y,'#ffffff',16);say('You fell! Keep running',2)}}
   if(P.x>WW-150){done=true;poofAll()}}
  else if(g0==='climb')done=ckGoal(dt);
@@ -23023,7 +23051,7 @@ function wtStep(dt){
   if(hd&&!cleared){P.wtAir=Math.max(0,P.wtAir-dt);if(P.wtAir<=3&&!P.wtLow){P.wtLow=1;sfx('water_air_low',{x:P.x});hintOnce('wtair','Your air is running out! Swim up with W')}}
   else{P.wtAir=Math.min(am,P.wtAir+am/2*dt);if(P.wtAir>3)P.wtLow=0}
   if(hd&&!cleared&&P.wtAir<=0&&mode==='play'){P.wtDt=(P.wtDt||0)+dt;
-   if(P.wtDt>=1&&!(P.hurt>0)){P.wtDt=0;dfwBy('water');const x=P.mh*.08;P.hp-=x;ST.taken+=x;SS.taken+=x;P.lh=0;hurtV=.35;shake=Math.max(shake,4);impact(P.x,P.y-46,'#ff4d6d',0);
+   if(P.wtDt>=1&&!(P.hurt>0)&&!dbxGod()){P.wtDt=0;dfwBy('water');const x=P.mh*.08;P.hp-=x;ST.taken+=x;SS.taken+=x;P.lh=0;hurtV=.35;shake=Math.max(shake,4);impact(P.x,P.y-46,'#ff4d6d',0);
     pops.push({x:P.x,y:P.y-92,t:'-'+Math.max(1,Math.round(x)),l:.8,c:'#ff8a9a'});wtBubble(P.x+P.f*6,P.y-50,7,10);sfx('water_drown_hit',{x:P.x});
     if(P.hp<=0&&!lastStand()){P.hp=0;mode='lose'}}}
   else P.wtDt=0}
@@ -23721,19 +23749,21 @@ oqBoss('crab',{nm:'Old Clapper, the Bell Crab',setup:oqcSetup,ai:oqcAi,draw:oqcD
    After every attack the head is winded and stays in reach (OQS_K.open): these openings are the hero's time to strike. At half health the second phase
    begins: faster passes, shorter warnings (never under what the slowest hero needs), one more bolt and the storm.
    Tests and films force the next attack with gs.oqB.st.nx='lu'|'co'|'wh'|'sp'|'ro'|'st'; st.cd is the time before the next attack (1e9 keeps it cruising). */
-const OQS_N=26,OQS_GAP=12,OQS_TD=4,OQS_TN=128,OQS_R=26,OQS_HP=2100,   /* body segments, px between them, px between trail points, trail points kept, head radius, health on Hard */
+const OQS_N=39,OQS_GAP=12,OQS_TD=4,OQS_TN=192,OQS_R=26,OQS_HP=2100,   /* body segments, px between them, px between trail points, trail points kept, head radius, health on Hard */
  OQS_K={v:[340,440],tr:[3.4,4.2],cd:[1,.7],open:[4.6,4.2],   /* per phase: cruise speed, turn rate, cruise time between attacks, seconds winded after an attack */
-  lu:{t:[1.6,1.35],pc:.2,h:60,back:220,past:130,v:1500},   /* lunge: warning, share of max health, lane height, how far from the hero it starts, how far past it stops, speed */
-  co:{t:[1.9,1.65],pc:.22,r:78,R0:128,R1:92,w:4.2},   /* coil: warning, share, radius that hurts, radius of the body's ring at the start and the end, turns in rad/s */
-  wh:{t:[.95,.8],pc:.15,r:62,stag:1.5},   /* whip: warning, share, radius, seconds longer winded after a parry */
-  sp:{t:.8,gap:.42,n:[3,4],pc:.09,r:24},   /* spit: warning of each bolt, time between bolts, bolts, share, radius */
-  ro:{t:3,pc:.35,gap:14,open:.85},   /* roar: warning (the frame asks at least OQ_HMIN), share, least seconds between two roars, its opening against the others */
-  st:{t:1.5,pc:.2,r:34},   /* storm: warning, share, radius around each crackling body segment */
+  lu:{t:[1.6,1.35],pc:.25,h:76,back:220,past:130,v:1500},   /* lunge: warning, share of max health, lane height, how far from the hero it starts, how far past it stops, speed */
+  co:{t:[1.95,1.75],pc:.275,r:88,R0:144,R1:104,w:4.2},   /* coil: warning, share, radius that hurts, radius of the body's ring at the start and the end, turns in rad/s */
+  wh:{t:[.95,.8],pc:.19,r:70,stag:1.5},   /* whip: warning, share, radius, seconds longer winded after a parry */
+  sp:{t:.8,gap:.42,n:[3,4],pc:.115,r:28},   /* spit: warning of each bolt, time between bolts, bolts, share, radius */
+  ro:{t:3,pc:.44,gap:14,open:.85},   /* roar: warning (the frame asks at least OQ_HMIN), share, least seconds between two roars, its opening against the others */
+  st:{t:1.5,pc:.25,r:38},   /* storm: warning, share, radius around each crackling body segment */
   seq:[['lu','wh','sp','co','ro'],['lu','st','wh','co','sp','ro']]},   /* the order of attacks per phase */
  OQS_TX=new Float32Array(OQS_TN),OQS_TY=new Float32Array(OQS_TN),OQS_TL=new Uint8Array(OQS_TN),   /* the trail: x, y and the layer (0 behind the pillars, 1 in front) */
  OQS_SX=new Float32Array(OQS_N),OQS_SY=new Float32Array(OQS_N),OQS_SL=new Uint8Array(OQS_N),   /* where each body segment is this step */
- OQS_ST=[5,9,13,17,21,25];   /* the segments that carry the storm's circles (48 px apart: the circles overlap along the whole body) */
-const oqsRad=i=>i<3?15+i:18-(i-3)*.58;   /* body radius of segment i: a neck, the thickest part, a thin tail */
+ OQS_ST=Array.from({length:(OQS_N-2)>>2},(_,j)=>5+j*4);   /* the segments that carry the storm's circles (48 px apart: the circles overlap along the whole body) */
+const oqsRad=i=>i<3?15+i:18-(i-3)*12.76/(OQS_N-4);
+/* since 2.8 the body has 39 segments (468 px), one and a half times the 26 it had (the owner: "make the sea serpent longer"). sqN is the count besTube paints with: the dive lends it the old 26 (dqsBody) */
+let sqN=OQS_N;   /* body radius of segment i: a neck, the thickest part, a thin tail */
 /* move the head to x,y and lay trail points on the way */
 function oqsTo(st,x,y){y=clamp(y,58,G-10);const dx=x-st.hx,dy=y-st.hy,d=Math.hypot(dx,dy);if(d<1e-6)return;
  const ux=dx/d,uy=dy/d;let r=d,need=OQS_TD-st.td,px=st.hx,py=st.hy,n=0;
@@ -23792,7 +23822,8 @@ const OQS_AT={
    if(st.k&&st.t>.2){st.lay=0;oqsTired(b)}}},
  wh:{stg(st){const s=st.sd;   /* past the hero and back in a curl, so that the tail comes to lie beside the hero */
    if(st.k===0){st.tx=st.cx+s*40;st.ty=st.cy+44;return true}
-   if(st.k===1){st.tx=st.cx-s*112;st.ty=st.cy+6;return true}
+   if(st.k===1){st.tx=st.cx-s*150;st.ty=st.cy+24;return true}
+   if(st.k===2){st.tx=st.cx-s*176;st.ty=st.cy-46;return true}
    st.tx=st.cx-s*78;st.ty=clamp(st.cy-34,100,G-24)},
   go(b,st,p){const q=OQS_K.wh;st.cx=P.x;st.cy=oqsCy();st.k=0;
    st.w=oqWarn('w',{x:st.cx,y:st.cy,r:q.r,d:1,pc:q.pc,on(w,res){if(res===2){st.stag=q.stag;pops.push({x:st.hx,y:st.hy-54,t:'Staggered!',l:1.1,c:'#8fdcff'})}}},q.t[p]);sfx('oqs_whip_ready',{x:st.cx})},
@@ -23810,7 +23841,7 @@ const OQS_AT={
    sfx('oqs_roar',{x:st.hx});say('The serpent draws breath: '+oqHK()+' behind a pillar!',2.4)},
   run(b,st,dt,p){const w=st.w,u=w.done?1:1-w.t/w.m;st.v=0;st.mo=Math.min(1,u*3);oqsFace(st,st.hx<P.x?-.35:PI+.35,dt,3);
    if(w.done)oqsTired(b,OQS_K.ro.open)}},
- st:{stg(st){const s=st.sd;if(st.k===0){st.tx=st.cx+s*150;st.ty=clamp(st.cy-84,80,G-40);return true}
+ st:{stg(st){const s=st.sd;if(st.k===0){st.tx=clamp(st.cx+s*210,20,WW-20);st.ty=clamp(st.cy-104,80,G-40);return true}
    if(st.k===1){st.tx=st.cx+s*20;st.ty=st.cy-10;return true}
    st.tx=clamp(st.cx-s*96,40,WW-40);st.ty=clamp(st.cy+4,100,G-22)},
   go(b,st,p){const q=OQS_K.st;st.k=0;oqsBody(b);
@@ -23822,7 +23853,7 @@ const OQS_AT={
 oqBoss('serp',{nm:'The Sea Serpent',
  setup(b){const st=b.st,x=WW+150,y=170;
   Object.assign(st,{s:'cr',t:0,cd:2.5,n:0,ph:1,nx:'',atk:'',k:0,hx:x,hy:y,a:PI,v:OQS_K.v[0],lay:0,ti:OQS_TN-1,td:0,wg:0,wu:0,mo:0,stag:0,zap:0,rage:0,
-   wx:140,wy:210,ws:-1,wn:0,lp:0,roT:-99,tx:x,ty:y,cx:0,cy:0,sd:1,w:null,bl:[null,null,null,null],sw:[null,null,null,null,null,null],bub:0,sink:0});
+   wx:140,wy:210,ws:-1,wn:0,lp:0,roT:-99,tx:x,ty:y,cx:0,cy:0,sd:1,w:null,bl:[null,null,null,null],sw:OQS_ST.map(()=>null),bub:0,sink:0});
   for(let i=0;i<OQS_TN;i++){const j=(st.ti-i+OQS_TN)%OQS_TN;OQS_TX[j]=x+i*OQS_TD;OQS_TY[j]=y+Math.sin(i*.16)*14;OQS_TL[j]=0}   /* the body starts stretched out behind the head, off the right edge */
   b.oqsHd=oqTgt(b,{x,y,r:OQS_R,hp:OQS_HP});oqsBody(b)},
  ai(b,dt){const st=b.st,o=b.oqsHd,K0=OQS_K;
@@ -23867,7 +23898,7 @@ function besJaw(K,A){const B=BEC.be,P=[[-17,-1],[0,3.4],[18,5],[36,3.4],[54,-1.4
  hbIn(P,()=>{g.strokeStyle=B[2];g.lineWidth=11;const run=()=>{g.beginPath();g.moveTo(54,2);g.lineTo(48,9);g.lineTo(35,14.6);g.lineTo(15,18);g.lineTo(-4,17.4);g.lineTo(-20,12);g.stroke()};run();g.strokeStyle=B[1];g.lineWidth=6;run();g.strokeStyle=hexA(HYB.ink,.5);g.lineWidth=1.2;g.beginPath();for(let k=0;k<8;k++){g.moveTo(-12+k*8,7);g.quadraticCurveTo(-15+k*8,13,-12+k*8,20)}g.stroke();g.strokeStyle=hexA(K[0],.5);g.lineWidth=1.5;g.beginPath();g.moveTo(2,5.4);g.lineTo(19,7);g.lineTo(37,5.2);g.stroke()})}
 const besP=(n,q)=>{const p2=n.slice(-1)==='2',K=p2?BEC.s2:BEC.sk,A=p2?BEC.f2:BEC.fn;return n[0]==='j'?bePic('se'+n,q,96,72,34,24,()=>besJaw(K,A)):bePic('se'+n,q,172,112,94,80,()=>besSkull(K,A))};
 /* the body: a tube through its segments, painted fresh every frame because it bends. x,y the segments, n the side, r how it rolls (-1..1: which side its back is on), l where the light falls */
-const BES={x:OQS_SX,y:OQS_SY,nx:new Float32Array(OQS_N),ny:new Float32Array(OQS_N),r:new Float32Array(OQS_N),l:new Float32Array(OQS_N),sl:new Uint8Array(OQS_N),w:Float32Array.from({length:OQS_N},(_,i)=>oqsRad(i)*(i<20?1.12:1.04))};
+const BES={x:OQS_SX,y:OQS_SY,nx:new Float32Array(OQS_N),ny:new Float32Array(OQS_N),r:new Float32Array(OQS_N),l:new Float32Array(OQS_N),sl:new Uint8Array(OQS_N),w:Float32Array.from({length:OQS_N},(_,i)=>oqsRad(i)*(i<OQS_N-6?1.12:1.04))};
 /* sl is the side of the pillars each segment is painted on: it changes beside a pillar, never across one, where the body would be cut off straight */
 function besSet(st){const {x,y,nx,ny,r,l,sl}=BES,N=OQS_N;sl.set(OQS_SL);for(const p of gs.oqPil||[])for(let i=0;i<N;){if(Math.abs(x[i]-p.x)>48){i++;continue}const v=sl[i];while(i<N&&Math.abs(x[i]-p.x)<=48)sl[i++]=v}
  for(let i=0;i<N;i++){const ax=i?x[i-1]:st.hx,ay=i?y[i-1]:st.hy,bx=i<N-1?x[i+1]:x[i],by=i<N-1?y[i+1]:y[i],dx=ax-bx,dy=ay-by,d=Math.hypot(dx,dy)||1;nx[i]=-dy/d;ny[i]=dx/d;r[i]=-clamp(dx/d*1.7,-1,1);l[i]=nx[i]*.3-ny[i]*.95}
@@ -23878,14 +23909,14 @@ function besTube(b,i0,i1,K,A,B,al){const st=b.st,{x,y,nx,ny,r,l,w}=BES,ink=HYB.i
   line=(v,a,c)=>{const d=c>a?1:-1;let X=px(a,v(a)),Y=py(a,v(a));g.lineTo(X,Y);for(let i=a;i!==c;i+=d){const P=px(i+d,v(i+d)),Q=py(i+d,v(i+d));g.quadraticCurveTo(X,Y,(X+P)/2,(Y+Q)/2);X=P;Y=Q}g.lineTo(X,Y)},
   band=(u,v,f)=>{g.beginPath();line(u,i0,i1);line(v,i1,i0);g.closePath();g.fillStyle=f;g.fill()},up=(i,h,s)=>{const d=r[i]*(w[i]+h);return[x[i]+nx[i]*d-ny[i]*s,y[i]+ny[i]*d+nx[i]*s]};   /* a point h over its back, s behind it */
  /* the fluke at the end of the tail */
- if(i1===OQS_N-1){const e=i1,q=Math.sin(b.t*5)*.22,ux=ny[e],uy=-nx[e],bx=nx[e]*(r[e]<0?-1:1),by=ny[e]*(r[e]<0?-1:1),pt=(a,c)=>{const f=a+0*q,k=c+a*q*.6;return[x[e]-ux*f+bx*k,y[e]-uy*f+by*k]},F=[pt(-8,3),pt(12,20),pt(50,40),pt(30,14),pt(22,3),pt(28,-10),pt(42,-31),pt(11,-16),pt(-8,-3)];
+ if(i1===sqN-1){const e=i1,q=Math.sin(b.t*5)*.22,ux=ny[e],uy=-nx[e],bx=nx[e]*(r[e]<0?-1:1),by=ny[e]*(r[e]<0?-1:1),pt=(a,c)=>{const f=a+0*q,k=c+a*q*.6;return[x[e]-ux*f+bx*k,y[e]-uy*f+by*k]},F=[pt(-8,3),pt(12,20),pt(50,40),pt(30,14),pt(22,3),pt(28,-10),pt(42,-31),pt(11,-16),pt(-8,-3)];
   g.beginPath();g.moveTo(F[0][0],F[0][1]);g.quadraticCurveTo(F[1][0],F[1][1],F[2][0],F[2][1]);g.quadraticCurveTo(F[3][0],F[3][1],F[4][0],F[4][1]);g.quadraticCurveTo(F[5][0],F[5][1],F[6][0],F[6][1]);g.quadraticCurveTo(F[7][0],F[7][1],F[8][0],F[8][1]);g.closePath();g.strokeStyle=ink;g.lineWidth=4.6;g.stroke();g.fillStyle=A[2];g.fill();
   const ray=(c,k)=>{g.fillStyle=c;g.beginPath();for(const T of [pt(46,36),pt(34,19),pt(39,-27),pt(29,-14)]){const o=pt(-4,0);jxLf(o[0],o[1],Math.atan2(T[1]-o[1],T[0]-o[0]),Math.hypot(T[0]-o[0],T[1]-o[1])*(k>.6?1:.92),k*4)}g.fill()};ray(A[1],1);ray(A[0],.4)}
  /* the sail along its back: spines that lean back, skin between them */
- {const a=Math.max(1,i0),c=Math.min(OQS_N-5,i1),H=i=>27*Math.sin(clamp((i+1.5)/(OQS_N-3),0,1)*PI)*(.82+.18*Math.sin(b.t*4-i*.8))+4;if(c>a){const T=i=>up(i,H(i),H(i)*.62),B0=i=>up(i,-6,0);g.beginPath();let p=B0(a);g.moveTo(p[0],p[1]);for(let i=a;i<=c;i++){const t=T(i);if(i===a)g.lineTo(t[0],t[1]);else{const o=T(i-1),m=up(i,H(i)*.42,-1);g.quadraticCurveTo((m[0]+(o[0]+t[0])/2)/2,(m[1]+(o[1]+t[1])/2)/2,t[0],t[1])}}for(let i=c;i>=a;i--){p=B0(i);g.lineTo(p[0],p[1])}g.closePath();g.strokeStyle=ink;g.lineWidth=4.6;g.stroke();g.fillStyle=A[2];g.fill();
+ {const a=Math.max(1,i0),c=Math.min(sqN-5,i1),H=i=>27*Math.sin(clamp((i+1.5)/(sqN-3),0,1)*PI)*(.82+.18*Math.sin(b.t*4-i*.8))+4;if(c>a){const T=i=>up(i,H(i),H(i)*.62),B0=i=>up(i,-6,0);g.beginPath();let p=B0(a);g.moveTo(p[0],p[1]);for(let i=a;i<=c;i++){const t=T(i);if(i===a)g.lineTo(t[0],t[1]);else{const o=T(i-1),m=up(i,H(i)*.42,-1);g.quadraticCurveTo((m[0]+(o[0]+t[0])/2)/2,(m[1]+(o[1]+t[1])/2)/2,t[0],t[1])}}for(let i=c;i>=a;i--){p=B0(i);g.lineTo(p[0],p[1])}g.closePath();g.strokeStyle=ink;g.lineWidth=4.6;g.stroke();g.fillStyle=A[2];g.fill();
    for(const [col,k] of [[A[3],1.7],[A[1],1],[A[0],.4]]){g.fillStyle=col;g.globalAlpha=al*(k>1.5?.5:1);g.beginPath();for(let i=a;i<=c;i++){const o=B0(i),t=T(i);jxLf(o[0]-(k>1.5?0:0),o[1],Math.atan2(t[1]-o[1],t[0]-o[0]),Math.hypot(t[0]-o[0],t[1]-o[1]),k*3.1)}g.fill()}g.globalAlpha=al}}
  band(i=>1+2.8/w[i],i=>-1-2.8/w[i],ink);
- band(()=>1,()=>-1,K[3]);if(i1===OQS_N-1){g.beginPath();g.ellipse(x[i1],y[i1],w[i1]*1.5,w[i1]*.96,Math.atan2(-nx[i1],ny[i1]),0,TAU);g.fill()}band(i=>clamp(l[i]*.5+.46,-.97,.97),i=>clamp(l[i]*.5-.46,-.97,.97),K[2]);band(i=>clamp(l[i]*.62+.27,-.95,.95),i=>clamp(l[i]*.62-.27,-.95,.95),K[1]);
+ band(()=>1,()=>-1,K[3]);if(i1===sqN-1){g.beginPath();g.ellipse(x[i1],y[i1],w[i1]*1.5,w[i1]*.96,Math.atan2(-nx[i1],ny[i1]),0,TAU);g.fill()}band(i=>clamp(l[i]*.5+.46,-.97,.97),i=>clamp(l[i]*.5-.46,-.97,.97),K[2]);band(i=>clamp(l[i]*.62+.27,-.95,.95),i=>clamp(l[i]*.62-.27,-.95,.95),K[1]);
  /* saddles: dark flat wedges from the back down its sides */
  g.fillStyle=hexA(K[5],.5);g.beginPath();for(let i=i0+(i0%2);i<i1;i+=2){const m=i+.5,a=at(m-.62,r[i]),c=at(m+.42,r[i]),t=at(m+.5,-r[i]*.12);g.moveTo(a[0],a[1]);g.lineTo(c[0],c[1]);g.quadraticCurveTo((c[0]+t[0])/2,(c[1]+t[1])/2,t[0],t[1]);g.closePath()}g.fill();
  /* scales */
@@ -23926,18 +23957,18 @@ function oqsBeast(b,L){const st=b.st,o=b.oqsHd,p2=st.ph===2,hit=o.hf>0&&!b.dead,
   hySuck(hx+Math.cos(st.a)*30,hy+Math.sin(st.a)*30,170,clamp(u*1.2,0,1),'#bfe8f3',14,b.t,st.a-1.1,st.a+1.1);
   if(u>.8){const m=beMouth(st);beRoar(m.x,m.y,m.r*(u-.8)/.2,1,b.t*1.3)}}   /* the first ring is at the hero when it hurts */
  if(st.s==='at'&&st.atk==='sp')for(let j=0;j<4;j++){const w=st.bl[j];if(!w||w.done)continue;const u=1-w.t/w.m,x=lerp(w.oqsX,w.x,u),y=lerp(w.oqsY,w.y,u),a=Math.atan2(w.y-w.oqsY,w.x-w.oqsX)+PI;   /* spit: each bolt flies from the mouth to its circle and arrives as it goes off */
-  halo(x,y,26,TELC.w,.7);for(const [c,l,t,d] of [[HYB.ink,46,11,6],[TELC.w,40,8.4,3],['#e2f8ff',24,3.6,0]]){g.fillStyle=c;g.beginPath();jxLf(x-Math.cos(a)*(12+d),y-Math.sin(a)*(12+d),a,l+d,t);g.fill()}}
+  const z=w.r/24;halo(x,y,26*z,TELC.w,.7);for(const [c,l,t,d] of [[HYB.ink,46,11,6],[TELC.w,40,8.4,3],['#e2f8ff',24,3.6,0]]){g.fillStyle=c;g.beginPath();jxLf(x-Math.cos(a)*(12+d)*z,y-Math.sin(a)*(12+d)*z,a,(l+d)*z,t*z);g.fill()}}
  if(st.s==='at'&&st.atk==='wh'&&st.w&&!st.w.done){const i=OQS_N-1;halo(OQS_SX[i],OQS_SY[i],34+Math.sin(b.t*20)*4,TELC.w,1)}   /* whip: the tail's end glows blue */
  if(st.rage>0)beRing(hx,hy,40+(1.4-st.rage)*110,18,BEC.f2[1],Math.min(1,st.rage),b.t*1.6,6);
  g.restore()}
 /* ----- the defeat scene (3 s): it thrashes, the colour leaves it from the fight, it sinks to the sea floor and fades in a cloud of bubbles.
    The scene only moves the picture: st.thr (thrashing 0..1), st.dy (how far it has sunk), st.grey, st.sink (fading 0..1). Enter skips it; with scenes off it never starts ----- */
 function oqsDeadPose(b,dt){const st=b.st,o=b.oqsHd;st.dT+=dt;st.wg=0;st.wu=0;st.zap=0;st.rage=0;oqsBody(b);
- for(let i=0;i<OQS_N;i++){const a=st.thr*Math.sin(st.dT*24-i*.8)*(5+i*.5);OQS_SL[i]=0;OQS_SX[i]+=a*.4;OQS_SY[i]=Math.min(G-oqsRad(i)-2,OQS_SY[i]+a+st.dy*(.75+hsh(i,2)*.5))}
+ for(let i=0;i<OQS_N;i++){const a=st.thr*Math.sin(st.dT*24-i*.8)*(5+i*13/OQS_N);OQS_SL[i]=0;OQS_SX[i]+=a*.4;OQS_SY[i]=Math.min(G-oqsRad(i)-2,OQS_SY[i]+a+st.dy*(1+.25*Math.sin(i*.45+2)))}
  st.lay=0;st.mo=Math.max(st.thr,.25);oqsFace(st,Math.cos(st.a)<0?PI:0,dt,st.dy>0?2.5:0);o.oqx=st.hx+st.thr*Math.sin(st.dT*24)*4;o.oqy=Math.min(G-20,st.hy+st.dy);
  st.bub-=dt;if(st.bub<=0&&st.sink<1){st.bub=st.dy>0?.05:.12;const i=Math.floor(hsh(Math.floor(st.dT*40),4)*OQS_N);wtBubble(OQS_SX[i],OQS_SY[i],st.sink>0?2:1,20)}}
 oqScene('serp',b=>{const st=b.st;return{d:3,
- go(){st.s='x';st.w=null;st.wu=0;st.zap=0;st.mo=0;st.dT=0;st.thr=1;st.dy=0;st.grey=0;st.sink=0;st.bub=0;SCN.z=1.12;SCN.fx=clamp(st.hx,200,WW-200);SCN.fy=G-110},
+ go(){st.s='x';st.w=null;st.wu=0;st.zap=0;st.mo=0;st.dT=0;st.thr=1;st.dy=0;st.grey=0;st.sink=0;st.bub=0;SCN.z=1.12;SCN.fx=clamp((Math.min(st.hx,...OQS_SX)+Math.max(st.hx,...OQS_SX))/2,200,WW-200);SCN.fy=G-110},
  beats:[[0,()=>{sfx('oqs_death',{x:st.hx});shake=Math.max(shake,12)}],
   [0,1.1,u=>{st.thr=1-u*.55}],[.55,()=>{sfx('oqs_death_thrash',{x:st.hx});shake=Math.max(shake,8)}],
   [1.1,2.3,u=>{st.thr=.45*(1-u);st.grey=u;st.dy=u*u*300}],[1.15,()=>sfx('oqs_death_sink',{x:st.hx})],
@@ -24104,7 +24135,7 @@ function oqhPay(o,a,k){const b=o.oq,ky=sw2PJ&&sw2PJ[1]===o&&sw2PJ[2]===ST.time?s
  let r=b.hz.l.find(q=>q.k===ky);if(!r)b.hz.l.push(r={k:ky,z:new Map(),p:0,h:null});if(!o.oqPt&&r.h!==o){if(r.h){r.z.clear();r.p=0}r.h=o}   /* another head is struck itself: that is another blow */
  const s=(r.z.get(o)||0)+a*(o.oqPt?OQH.PART:b.hx?1-OQH.PART:1),d=s-r.p;r.z.set(o,s);if(d<=0)return 0;r.p=s;return d}
 /* a blow that counts in full wherever on her it lands (a weapon combo, which shares one enemy's damage out over its strikes itself: cboHurt). The number, the sound and the blood appear where it landed */
-function oqhWhole(o,a,k){const h=o.oq.st.hd.find(h=>h.m===1&&!h.o.dead);if(!h)return false;const q=h.o,x=q.x,y=q.y,f=q.hf,l=q.gxlz;q.x=o.x;q.y=o.y;OQHP=1;try{return hurtFoe(q,a,k)}finally{OQHP=0;q.x=x;q.y=y;q.hf=f;q.gxlz=l}}
+function oqhWhole(o,a,k){const h=o.oq.st.hd.find(h=>h.m===1&&!h.o.dead);if(!h)return false;const q=h.o,x=q.x,y=q.y,f=q.hf,l=q.gxlz;q.x=o.x;q.y=o.y;OQHP=1;try{return hurtFoe(q,a*dbxDm(),k)}finally{OQHP=0;q.x=x;q.y=y;q.hf=f;q.gxlz=l}}
 function oqhZone(o,a,k){const h=o.oq.st.hd.find(h=>h.m===1&&!h.o.dead);if(!h)return false;const q=h.o,x=q.x,y=q.y,f=q.hf,l=q.gxlz;q.x=o.x;q.y=o.y;OQHP=1;if(sw2PJ&&sw2PJ[1]===o)sw2PJ[1]=q;
  try{const ok=hurtFoe(q,a,k);if(ok&&SRQ)o.gxlz=T;return ok}finally{OQHP=0;q.x=x;q.y=y;q.hf=f;q.gxlz=l}}
 /* m: 0 asleep, 1 awake (the one that can be hurt), 2 dropped off (oqhFall). Where a head with nothing to do hangs; rr: it rears up and roars */
@@ -25567,13 +25598,13 @@ function dqcSweep(s,xs,u,R){const dk=dqRp(R,.74),md=dqRp(R,.46),lt=mix(dqRp(R,.2
    iA to iB (a lower i lies nearer the head), m times the game's size. The game's body is 26 segments long; here piece follows piece, each
    reaching one segment into the next as the game's own pieces do, so it may go on and on. tp 1: the last piece is the real tail, thinning, with
    its fluke. The game's arrays of the body are lent and given back */
-function dqsBody(P,iA,iB,m,K,A,B,bt,tp,i1){const N=OQS_N,sx=Float32Array.from(OQS_SX),sy=Float32Array.from(OQS_SY),{x,y,nx,ny,r,l,w}=BES,w0=Float32Array.from(w),b={t:bt,st:{}};
- g.save();g.scale(m,m);g.lineJoin=g.lineCap='round';
+function dqsBody(P,iA,iB,m,K,A,B,bt,tp,i1){const N=26,n0=sqN,sx=Float32Array.from(OQS_SX),sy=Float32Array.from(OQS_SY),{x,y,nx,ny,r,l,w}=BES,w0=Float32Array.from(w),b={t:bt,st:{}};
+ g.save();g.scale(m,m);g.lineJoin=g.lineCap='round';sqN=N;
  try{for(let c0=tp?iA:Math.floor(iA/23)*23;c0<iB;c0+=23){
-   for(let i=0;i<N;i++){const p=P(c0+i);x[i]=p[0]/m;y[i]=p[1]/m;if(!tp)w[i]=19}
+   for(let i=0;i<N;i++){const p=P(c0+i);x[i]=p[0]/m;y[i]=p[1]/m;w[i]=tp?(i<3?15+i:18-(i-3)*.58)*(i<20?1.12:1.04):19}
    for(let i=0;i<N;i++){const a=Math.max(0,i-1),c=Math.min(N-1,i+1),dx=x[a]-x[c],dy=y[a]-y[c],d=Math.hypot(dx,dy)||1;nx[i]=-dy/d;ny[i]=dx/d;r[i]=-clamp(dx/d*1.7,-1,1);l[i]=nx[i]*.3-ny[i]*.95}
    besTube(b,0,i1||(tp?N-1:24),K,A,B,1);if(tp)break}}
- finally{g.restore();OQS_SX.set(sx);OQS_SY.set(sy);w.set(w0);g.globalAlpha=1}}
+ finally{sqN=n0;g.restore();OQS_SX.set(sx);OQS_SY.set(sy);w.set(w0);g.globalAlpha=1}}
 /* the body without end as ONE picture that repeats: 23 segments of it, straight, painted once (k its name, m its size, dir 1: its head is to the
    the left, -1 to the right). The body's own pieces repeat every 23 segments, so the picture joins itself without a seam */
 function dqsTile(s,k,m,dir,K,A,B){if(s.lay[k])return;const wp=Math.round(276*m*S),hp=Math.ceil(96*m*S),c=document.createElement('canvas');c.width=wp;c.height=hp;
@@ -28763,7 +28794,7 @@ let adAsk='',adAskT=0;
 const adSure=a=>adAsk===a&&performance.now()-adAskT<6000;
 /* one admin button other than unlock, lock and teleport. Returns the line to show; one that starts with ! is a refusal */
 function adDo(c,k){
- if(!ADM)return'!';   /* admAct checks the lock first; this is a second guard */
+ if(!ADM)return'!';if(c==='dbx')return dbxDo(k);   /* admAct checks the lock first; this is a second guard */
  const play=mode==='play',run='!Boons, skills and skill points belong to a run: start or continue one first.';
  if(c==='sp'){const n=k==='none'?-P.sp:+k;if(k!=='none'&&!ADMSP.includes(Math.abs(n)))return'';if(!play)return run;if(n<=0&&P.sp<=0)return'!You have no skill points.';const p0=P.sp;
   /* the points are also written into the checkpoint of this island, so they are still there after "quit and continue" in the middle of a fight */
@@ -28852,6 +28883,7 @@ function renderAdm(){
  const cnt=(ic,nm,n,less,more)=>'<div class="adq">'+icU(ic)+'<b>'+nm+'</b><span class="bt">'+less+'<b class="adn">'+n+'</b>'+more+'</span></div>',mt=m=>{const n=SAVE.mat[m]|0;return cnt(m,m==='iron'?'Iron':'Wood',n,adBt('mat:'+m+':none','None',{rd:1,dis:!n,lab:'Take away all '+m})+adBt('mat:'+m+':-1','&minus;50',{rd:1,dis:!n,lab:'Take away 50 '+m}),adBt('mat:'+m,'+50',{lab:'Add 50 '+m}))};
  h+='<div class="adqs">'+cnt('skills','Skill points',play?P.sp:0,adBt('sp:none','None',{rd:1,dis:ro||P.sp<=0,lab:'Take away all skill points'})+[50,10].map(n=>adBt('sp:-'+n,'&minus;'+n,{rd:1,dis:ro||P.sp<=0,lab:'Take away '+n+' skill points'})).join(''),ADMSP.map(n=>adBt('sp:'+n,'+'+n,{dis:ro,lab:'Add '+n+' skill points'})).join(''))+mt('iron')+mt('wood')+'</div>';
  h+='<div class="bt">'+adBt('add:all','Add everything')+adBt('max','Max all upgrades')+adBt('boons','Give all boons',{dis:ro})+adBt('stats','Max stats',{dis:ro})+adBt('rem:all',adSure('rem:all')?'Sure? Press again':'Remove everything',{rd:1})+'</div>';
+ h+=dbxRows();
  const many=(t,n,of,off)=>'<span class="bt adm">'+adBt('add:'+t,'Add all',{dis:off||n>=of})+adBt('rem:'+t,adSure('rem:'+t)?'Sure? Press again':'Remove all',{rd:1,dis:off||n<1})+'</span>';
  /* this run: boons and skills */
  const bl=Object.keys(BOONS),nb=bl.filter(k=>bo(k)>0).length,nf=bl.filter(k=>bo(k)>=BOONS[k].max).length;
@@ -28880,7 +28912,7 @@ function admAct(a){
  if(a==='unlock'){const el=$('ad-pw'),v=String(el.value||'');el.value='';ADM=pwHash(v,'cc-admin')===ADMH;admM=ADM?'':'That password is not right.';adNo=!ADM;sfx(ADM?'ui_click':'ui_deny');if(ADM&&el.blur)el.blur();return false}
  if(!ADM){sfx('ui_deny');return false}
  const i=a.indexOf(':'),c=i<0?a:a.slice(0,i),k=i<0?'':a.slice(i+1);admM='';adNo=false;
- if(c==='lock'){ADM=false;sfx('ui_click');return false}
+ if(c==='lock'){ADM=false;dbxOff();sfx('ui_click');return false}
  if(c==='tp'){const r=/^\d{1,2}$/.test(k)&&admGo(+k);sfx(r?'ui_click':'ui_deny');return r}
  if(c==='sea'){const r=!!ADSEA[k]&&admGo(k);sfx(r?'ui_click':'ui_deny');return r}
  if(c==='rem'&&!adSure(a)){adAsk=a;adAskT=performance.now();admM='Press the red button once more to remove '+(k==='all'?'everything':'them all')+'.';sfx('ui_click');return false}adAsk='';
@@ -28889,6 +28921,21 @@ function admAct(a){
 /* teleport: island s of this run (0 is the first island, NS the castle). From the title screen the saved run is continued first, or a new one begun */
 /* the levels of the ocean quest (the owner, 2026-12-24: "also add all hydra levels in the dubug menu"): the level, then b or c: the Hydra with its first head beaten, or two */
 const ADSEA={1:'1 &middot; The crab',2:'2 &middot; The sea serpent',3:'3 &middot; The Hydra','3b':'3 &middot; The Hydra\'s second head','3c':'3 &middot; The Hydra\'s third head'};
+/* the four rows of dbx. A switch is one button (dbx:cd, dbx:god); a field is read when its "Set" is pressed (dbx:dm, dbx:hp) or Enter in it, and "Normal" (dbx:dm:0) empties it */
+function dbxRows(){
+ const sw=(k,nm)=>'<div class="adq"><b>'+nm+'</b><span class="bt">'+adBt('dbx:'+k,DBX[k]?'On':'Off',{on:!!DBX[k],pr:!!DBX[k],lab:nm})+'</span></div>',
+  fld=(k,nm,unit,ph)=>'<div class="adq dbxf"><b>'+nm+'</b><span class="bt"><input class="dbxi" id="dbx-'+k+'" type="text" inputmode="numeric" autocomplete="off" maxlength="6" placeholder="'+ph+'" aria-label="'+nm+' in '+(unit==='%'?'percent':unit)+'" value="'+(DBX[k]||'')+'"><span class="dbxu">'+unit+'</span>'+adBt('dbx:'+k,'Set',{on:!!DBX[k],lab:'Set '+nm})+adBt('dbx:'+k+':0','Normal',{dis:!DBX[k],lab:nm+' back to normal'})+'</span></div>';
+ const n=(DBX.cd?1:0)+(DBX.god?1:0)+(DBX.dm?1:0)+(DBX.hp?1:0);   /* said in the heading too: folded, the rows are out of sight */
+ return'<h3>Cheats <span class="nt">'+(n?n+' on, gone after a reload':'Gone after a reload')+'</span></h3><div class="adqs dbxq">'+sw('cd','No cooldown')+sw('god','God mode')+fld('dm','Damage','%','100')+fld('hp','Health','points','normal')+'</div>'}
+function dbxDo(k){
+ const p=k.split(':'),f=p[0];
+ if(f==='cd'||f==='god'){if(p.length>1)return'';DBX[f]=DBX[f]?0:1;return(f==='cd'?'No cooldown':'God mode')+(DBX[f]?' is on.':' is off.')}
+ if(f!=='dm'&&f!=='hp'||p.length>2||(p.length>1&&p[1]!=='0'))return'';
+ const el=$('dbx-'+f),raw=p[1]==='0'?'':String(el&&el.value||'').trim(),n=raw===''?0:/^\d{1,6}$/.test(raw)?+raw:-1;
+ if(n<0||(raw!==''&&n<1))return'!Write a whole number, 1 or more.';
+ if(f==='dm'){DBX.dm=n===100?0:clamp(n,0,DBXM.dm);return DBX.dm?'You hit at '+DBX.dm+'% now.':'You hit as hard as usual.'}
+ DBX.hp=clamp(n,0,DBXM.hp);if(P&&mode==='play'){stats();if(DBX.hp)P.hp=P.mh}
+ return DBX.hp?'Health: '+DBX.hp+' points.':'Health is as usual.'}
 function admGo(s){
  const sea=typeof s==='string'?s:'';s=sea?OQ_AT-1:clamp(s|0,0,NS);
  if(mode==='title'){closeMenu();if(RUN)resumeRun();else startPlay()}
@@ -28898,6 +28945,7 @@ function admGo(s){
  if(sea[1]&&gs.oqB){for(const o of gs.oqB.tg.slice(0,sea[1]==='b'?1:2)){o.inv=0;oqKill(o)}for(const d of gs.oqDr)oqTake(d);gs.oqDr=[]}   /* its parts of the trident are in the hero's hands already */
  return true}
 $('ad-pw').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();menuAct({adm:'unlock'},'')}});
+$('adl').addEventListener('keydown',e=>{const t=e.target;if(e.key==='Enter'&&t&&t.classList&&t.classList.contains('dbxi')){e.preventDefault();menuAct({adm:'dbx:'+t.id.slice(4)},'')}});
 
 /* ================= hd: the simple screen, and short descriptions =================
    A setting of this device (preference `hud`, Settings tab, "Screen"): 'simple' (the default) or 'full'. Full detail is the HUD as it always was.
@@ -29100,7 +29148,7 @@ var CFT={blh:['a',1],'shop:Merchant':['b',0],'forge:Make a weapon':['c',0],'forg
  'inv:Armor':['h',1],'inv:Perks':['i',1],'inv:Relics':['j',1],avh:['k',1],'skills:Skills':['l',0],'race:Race':['m',0],'run:This island':['n',0],'run:Boons this run':['o',1],
  'run:Difficulty':['p',1],'run:Danger':['q',1],'run:Endless mode':['r',1],'run:Trophies':['K',1],'save:Your run':['s',0],'save:Password of this save':['t',1],'save:Online save':['u',1],
  'save:Speed and sharpness':['v',1],'sv-h':['w',1],'save:Save code':['x',1],'sound:Sound':['y',0],'sound:Controls':['z',1],'sound:Game':['A',1],'sn-lh':['B',1],
- 'admin:Admin panel':['C',0],'admin:Quick actions':['D',0],'admin:This run':['E',1],'admin:Kept forever':['F',1],'admin:Teleport':['G',1],'admin:Lock':['H',1]},CFO=null;
+ 'admin:Admin panel':['C',0],'admin:Quick actions':['D',0],'admin:This run':['E',1],'admin:Kept forever':['F',1],'admin:Teleport':['G',1],'admin:Lock':['H',1],'admin:Cheats':['Z',1]},CFO=null;
 const cfSec=h=>h.tagName==='H3'&&!h.closest('.sng'),cfName=h=>(h.firstChild&&h.firstChild.nodeType===3?h.firstChild.nodeValue:h.textContent).trim();
 function cfKey(h){if(h.id)return h.id;const t=h.closest('[role=tabpanel]');return(t?t.id.replace('tab-',''):'')+':'+cfName(h)}
 function cfFold(k){if(!CFO){CFO={};const s=String(sgGet('cfold',''));for(const q in CFT)if(s.includes(CFT[q][0]))CFO[q]=!CFT[q][1]}return k in CFO?CFO[k]:!!(CFT[k]&&CFT[k][1])}
@@ -30680,7 +30728,7 @@ sfxReal({
 let OQF_ON=1;
 const OQKS={},OQKV={t:-1,m:.86,a:0,k:0,C:null},OQKB={crab:{h:150,hw:80,R:60,y:60},serp:{h:172,hw:58,R:34,y:150},hydra:{h:196,hw:70,R:52,y:146}};
 /* the reared serpent: where its body runs, from the head back to the tail (x towards the hero, y up from the floor) */
-const OQKR=[[30,150],[6,156],[-18,140],[-20,108],[-2,80],[18,54],[16,26],[-8,16],[-50,15],[-100,19],[-146,30],[-186,50],[-216,80]];
+const OQKR=[[30,150],[6,156],[-18,140],[-20,108],[-2,80],[18,54],[16,26],[-8,16],[-50,15],[-100,19],[-140,34],[-164,62],[-160,96],[-136,120],[-104,124],[-80,112]];
 function oqkCtx(b){const k=b.key,D=OQKB[k],st=b.st,L=oqvLv(),w=IZO[L].w,tc=clamp(P.x-W/2+oqLead(),0,Math.max(0,WW-W)),hd=k==='hydra'?st.hd.find(z=>z.att)||st.hd[2]:null,
   x0=hd?hd.x:k==='crab'?st.x:st.hx,y0=hd?hd.y:k==='crab'?st.y:st.hy,X=hd?1462+OQM.x:clamp(x0,tc+300,tc+W-300),f=hd?1:P.x<=X?1:-1,W0=fists()?'fists':P.w,sg=[];
  if(k==='serp')for(let i=0;i<OQS_N;i++)sg.push([OQS_SX[i],OQS_SY[i]]);
@@ -30814,7 +30862,7 @@ function exsSerp(c,o){const b=c.b,st=b.st,hd=b.oqsHd,k0=Object.assign({},st),sx=
  Object.assign(st,{hx:o.x,hy:o.y,a:o.a,s:'cr',lay:0,sink:0,grey:0,dy:0,wg:0,zap:0,mo:o.m||0,thr:0,rage:0,wu:0});hd.oqx=o.x;hd.oqy=o.y;hd.hf=0;b.dead=0;b.t=bt+c.tt;
  g.save();try{beFade(Math.min(1,o.al),()=>oqsBeast(b,0))}finally{g.restore();for(const n in st)if(!(n in k0))delete st[n];Object.assign(st,k0);OQS_SX.set(sx);OQS_SY.set(sy);OQS_SL.set(sl);hd.oqx=o0[0];hd.oqy=o0[1];hd.hf=o0[2];b.dead=d0;b.t=bt;shake=sh;g.globalAlpha=1}}
 EXS.serp=c=>{const C=c.C,F=c.f,HX=clamp(c.hx,c.v0+200,c.v0+W-200),FY=clamp(Math.min(c.hy,G),190,G-70),   /* the hero's feet while the coils close: in open water */
-  tW=2.5,tQ=3.0,tV=3.65,tE=4.8,tO=5.4,D=5.95,TURNS=3.3,KE=.76,hy0=Math.min(c.hy,G),VX=HX-F*150>c.v0+190&&HX-F*150<c.v0+W-190?HX-F*150:HX+F*150,VY=G-64,GOLD=['#3a2206','#b87a12','#ffcf4a','#fff0b0','#fffbe6'];
+  tW=2.5,tQ=3.0,tV=3.65,tE=4.8,tO=5.4,D=5.95,TURNS=4.3,KE=.76,hy0=Math.min(c.hy,G),VX=HX-F*150>c.v0+190&&HX-F*150<c.v0+W-190?HX-F*150:HX+F*150,VY=G-64,GOLD=['#3a2206','#b87a12','#ffcf4a','#fff0b0','#fffbe6'];
  const sg0=c.sg.map(p=>p.slice()),h0=[c.x0,c.y0];
  /* the way of its body: a straight run in from where it was, then a rising spiral round the hero. s the length along it (0 = the spiral begins), R its radius */
  const way=(s,R)=>{const th0=F>0?0:PI,pit=17;if(s<0){const ex=HX+Math.cos(th0)*R,ey=FY+6,dx=h0[0]-ex,dy=h0[1]-ey,d=Math.hypot(dx,dy)||1,ux=d>40?dx/d:F,uy=d>40?dy/d:0;return[ex-ux*s*.999+0*uy,ey-uy*s]}
@@ -33510,7 +33558,7 @@ function step(dt){
  if(cut){upCut(dt);return}
  if(FG){forgeStep(dt);return}
  {const cw=hudCw();cboKey(cw);if(!(P.srW>0)&&!P.act&&!P.sk0)for(let i=0;i<2;i++)if(tap(''+(i+1))&&cw[i]!==undefined&&P.w!==cw[i]){P.gxWo=P.w===6&&trGone()||P.w===7&&srOut()||P.w===4&&P.dg<1?undefined:P.w;P.w=cw[i];P.wsw=.3;sfx('hero_switch_weapon',{p:[1,.94,.86,1.08,1.14,1.04,.9,.86][P.w]||1});stats()}}   /* not while Storm's Rage is wound up to be thrown: the key waits, as E and Q do, so the axe never leaves another weapon's hands. In a swing or a skill it waits too (ky); it used to be thrown away */
- glStep(dt);upP(dt);raStep(dt);thfStep(dt);shSpStep(dt);srBkStep(dt);srLitStep(dt);platStep(dt);matStep(dt);
+ dbxCd();glStep(dt);upP(dt);dbxCd();raStep(dt);thfStep(dt);shSpStep(dt);srBkStep(dt);srLitStep(dt);platStep(dt);matStep(dt);
  DRF=1;   /* from here to the end of the zones, what bursts is the bosses' (dr) */
  klStep(dt);omCnt();enemies.forEach(o=>{if(!o.dead)upE(o,dt)});
  if(B)upB(dt);
