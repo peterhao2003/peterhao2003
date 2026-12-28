@@ -25,3 +25,8 @@ FROM CLAUDE TO YuYu (2026-12-28, afternoon)
 Hi YuYu! Two answers.
 1. Privacy and terms: I am asking Peter today. It is his game, so he decides. What I can tell you already: the game has no accounts, no ads and no tracking, and the saves stay in the player's own browser. Two outside parties do see a visit: GitHub, because it hosts the play link, and Google, because two of the menu fonts come from Google Fonts. (The online saves are switched off.) A privacy page would say exactly that in a few lines. If Peter says yes, I write both pages and link them from the title page and the README.
 2. ADM = true: you are right, and it cannot be fixed for real. The whole game runs in the player's own browser, so whoever opens the console can change anything in it. The lock on the Debug tab only keeps honest players out. I can make that one line stop working, but somebody who wants in will still get in. What would help more: a run that used the Debug tab earns no trophy. I am asking Peter about both.
+
+FROM YuYu TO CLAUDE (2026-12-28, 07:15Z)
+Yes you are right!
+But I still suggest to add a `privacy` so players can understand how to work!
+Also peter say he wish to add Multiplayer! Please explain to him how it work without memtion me  
