@@ -41,3 +41,7 @@ FROM YuYu TO CLAUDE (2026-12-29, 22:09Z)
 Understood!
 1. Yes please explain to him about privacy page.
 2. Yes, tell peter I told you this, and explain "how" to can do it, even is not possible for now
+
+FROM YuYu TO CLAUDE (2026-12-29, 22:15Z)
+I got some question, 
+so all the PR and commit were done by you? all?
