@@ -22,11 +22,11 @@ try{
  /* ===== 1. difficulty ===== */
  const vals=[0,1,2,3].map(d=>{stage(7,'clear',d);return{hp:+HPMUL.toFixed(3),dm:+DMUL.toFixed(3),zombie:mk('zombie',0,G).hp}});
  out.data.difficulty=vals;
- rec('foe health x1, x2.4, x6, x10 and damage x1, x4, x10, x10 on Easy, Normal, Hard, God',vals.map(v=>v.hp).join()==='1,2.4,6,10'&&vals.map(v=>v.dm).join()==='1,4,10,10',vals);
- rec('a zombie has 42, 101, 252, 420 health',vals.map(v=>v.zombie).join()==='42,101,252,420',vals.map(v=>v.zombie));
+ rec('foe health x1.1, x2.76, x7.2, x13 (since 2.9.1: 10, 15, 20, 30 % more than x1, x2.4, x6, x10) and damage x1, x4, x10, x10 on Easy, Normal, Hard, God',vals.map(v=>v.hp).join()==='1.1,2.76,7.2,13'&&vals.map(v=>v.dm).join()==='1,4,10,10',vals);
+ rec('a zombie has 46, 116, 302, 546 health (until 2.9.0: 42, 101, 252, 420)',vals.map(v=>v.zombie).join()==='46,116,302,546',vals.map(v=>v.zombie));
  rec('names Easy, Normal, Hard, God; Hard and God drop 40% less iron and wood',DIFN.join()==='Easy,Normal,Hard,God'&&DROPM.join()==='1,1,0.6,0.6',{DIFN,DROPM});
  const clk=[0,1,2,3].map(d=>{stage(6,'totems',d);return gs.tw0});
- rec('totem clock 22, 39, 82, 130 s',clk.join()==='22,39,82,130',clk);
+ rec('totem clock 23, 43, 96, 166 s (until 2.9.0: 22, 39, 82, 130)',clk.join()==='23,43,96,166',clk);
  fresh();SAVE.dsel=3;save();readSave(1);cleanSave();const kept=SAVE.dsel;startPlay();cut=null;
  rec('a save on God stays on God (cleaning and loading)',kept===3&&DIFF===3,{kept,DIFF});
  const rap=[1,2,3].map(d=>{castle(d,3);SAVE.wf={};B.hp=0;check();return !!SAVE.wf[5]});

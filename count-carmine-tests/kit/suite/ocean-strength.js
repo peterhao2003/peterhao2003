@@ -2,7 +2,9 @@
    damage" (OQ_PW, oqPw: in oqTgt and in oqResolve, the one place where a sea attack meets the hero). Checked: the health of every target of all three
    on Hard and on God against the numbers before; what one hit of every share of max health takes, before and after; a hit whose share is over the whole
    health ends a hero at full health; hiding behind a pillar, a block and a parry still save them whole; the clocks are as they were; every boss can still
-   be beaten: with its health gone the way goes on */
+   be beaten: with its health gone the way goes on.
+   Since 2.9.1 every enemy has more health by difficulty (DIFU; the owner, 2026-12-28: "give all enimies on easy 10% more hp give all on normal 15% on hard 20% on god 30%"):
+   on Hard 20 % and on God 30 % come on top of the 5 and 6 times. The damage and the clocks are as they were */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;window.__oqOn=1;const DT=1/120,D1=out.data;
@@ -11,8 +13,8 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;windo
  const ocean=(L,d)=>{fresh(d);keys();setupStage(OQ_AT-1,oqDef(L));cut=null;P.x=400;P.y=G;P.on=true;P.vy=0;P.hp=P.mh;P.st=P.ms;if(gs.oqB)gs.oqB.st.cd=1e9;return gs.oqB};
  const run=(sec,f)=>{for(let t=0;t<sec;t+=DT){if(f)f();step(DT);if(mode!=='play')return}};
  const BASE=[[1800],[2100],[800,900,1000]],NM=['the Bell Crab','the Sea Serpent','the Hydra'],LIM=[240,270,330];
- for(const d of [2,3])for(let L=1;L<=3;L++){const b=ocean(L,d),hp=b.tg.map(o=>o.mh),want=BASE[L-1].map(v=>Math.round(v*(d===3?1.25*6:5)));D1[NM[L-1]+(d===3?' God':' Hard')]=hp;
-  rec(NM[L-1]+' on '+(d===3?'God: 6':'Hard: 5')+' times the health it had, and the clock as it was ('+LIM[L-1]+' s)',hp.join()===want.join()&&b.tg.every(o=>o.hp===o.mh)&&(gs.oqT0===LIM[L-1]),{hp,want,t:gs.oqT0})}
+ for(const d of [2,3])for(let L=1;L<=3;L++){const b=ocean(L,d),hp=b.tg.map(o=>o.mh),want=BASE[L-1].map(v=>Math.round(v*(d===3?1.25*6*1.3:5*1.2)));D1[NM[L-1]+(d===3?' God':' Hard')]=hp;
+  rec(NM[L-1]+' on '+(d===3?'God: 6 times the health it had and 30':'Hard: 5 times the health it had and 20')+' % more on top (2.9.1), and the clock as it was ('+LIM[L-1]+' s)',hp.join()===want.join()&&b.tg.every(o=>o.hp===o.mh)&&(gs.oqT0===LIM[L-1]),{hp,want,t:gs.oqT0})}
  /* one hit of a share pc of max health, the hero free of perks and relics */
  const hit=(d,pc,f)=>{ocean(1,d);run(.9);P.hurt=0;P.hp=P.mh;keys();if(f)f();const w=oqWarn(f&&f.blue?'w':'r',{x:0,y:0,w:WW,h:G+10,pc,d:0,unb:f&&f.blue?false:true,hide:!!(f&&f.pillar)},.1);let t=0;while(!w.done&&t<6){if(f&&f.each)f.each(w);step(DT);t+=DT;if(mode!=='play')break}return{lost:(P.mh-P.hp)/P.mh,res:w.res,mode}};
  for(const [d,k] of [[2,3.5],[3,4.5]]){const n=d===3?'God':'Hard';for(const pc of [.09,.16,.2]){const r=D1['hit '+n+' '+pc]=hit(d,pc);rec(n+': an attack worth '+Math.round(pc*100)+'% of max health now takes '+k+' times that',r.res===1&&Math.abs(r.lost-pc*k)<.012&&r.mode==='play',r)}
