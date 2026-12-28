@@ -108,3 +108,7 @@ python3 scripts/version.py check              # do they all agree? (every pull r
 
 ## Game notes
 @docs/game-notes.md
+
+
+!! Read toclaude.txt everytimg
+!! git pull everytime 
