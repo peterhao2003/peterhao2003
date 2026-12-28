@@ -20,6 +20,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
   ![A shadow with glowing red eyes stands before the throne and points a rapier at the knight](docs/pictures/cloak.jpg)
 
+- **He has been training.** Broad shoulders, a broad chest, strong legs. You can tell even from his shadow.
 - **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
 - On some computers the buttons of the start menu had lost their words. They have found them again.
 - **Blows throw real things now.** No more splinters flying about. Steel strikes sparks, the bow loses leaves and feathers, the rapier petals, and the trident makes a real splash. Whoever strikes the floor throws up that very floor: earth and grass in the forest, snow in the snow, stones in the castle.

@@ -67,7 +67,7 @@ try{
   rec(nm+': the Victory screen comes 3.6 s after the scene, and the remains are gone then',r.mode==='win'&&Math.abs(r.t-3.6)<.03&&!r.rmAfter,{t:r.t,mode:r.mode});
   if(LY[w]){const b=r.box;
    rec(nm+': he rests on the floor (his lowest pixel at it), clear of the hero, '+(o.pin?'on screen (he may lean on the wall)':'inside the hall, flat (much wider than tall)'),
-    b&&b.b>=G-4&&b.b<=G+2&&(r.px<b.l-10||r.px>b.r+10)&&(o.pin?b.l>=0&&b.r<=r.ww:b.l>=8&&b.r<=r.ww-8&&b.r-b.l>1.8*(b.b-b.t)),{box:b,px:r.px,G,ww:r.ww});
+    b&&b.b>=G-4&&b.b<=G+2&&(r.px<b.l-10||r.px>b.r+10)&&(o.pin?b.l>=0&&b.r<=r.ww:b.l>=8&&b.r<=r.ww-8&&b.r-b.l>1.65*(b.b-b.t))   /* 1.8 while he was slim (2.7.1: a broad chest lies higher) */,{box:b,px:r.px,G,ww:r.ww});
    if(w==='fists')rec(nm+': '+(o.pin?'tipped onto the wall he lands with a thud: no crash ring or cracks in the floor':'lying flat he crashes down: the floor cracks'),
     o.pin?r.crk===0:r.crk>=1,{crk:r.crk})}}
  out.data.played=R;
