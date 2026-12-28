@@ -1,18 +1,19 @@
 # Count Carmine: The Velvet Duel
+[![Version](https://img.shields.io/badge/Version-v2.9.1-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
+[![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
+![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
 
->
-> Heavy vibe coded
+> (the play link below may be a version behind)
 
 A sword action game that runs in your browser. You cross twenty-two sky islands, then storm the castle to face Count Carmine, a vampire who fights back harder in every phase.
 
-![Version](docs/pictures/version.svg) (the play link below may be a version behind)
 
 ![A black shadow with glowing red eyes spreads its wings behind the castle, the knight waits on the broken bridge](docs/pictures/title.jpg)
 
 ## Play
 
 **In your browser:** ----> [CLICK ME](https://peterhao2003.github.io/count-carmine-game/) <---- Click it to play (✿◠‿◠) 
-
 
 ## New in the last updates
 
