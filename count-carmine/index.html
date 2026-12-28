@@ -32445,8 +32445,66 @@ function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if
 function cboPose(){return cboOn()&&PSMD&&!SCN&&!cut&&!FG?CBO.pz:null}
 /* the world steps back while two weapons strike as one: dark behind everybody, darkest in the great moment */
 function cboDim(){const c=CBO;if(!cboOn()||SCN||cut||FG)return;const t=c.t,u=Math.abs(t-c.tf+.03),e=Math.min(1,t/.2)*(1-ease(clamp((t-(c.D-.34))/.32,0,1))),d=(.42+.24*Math.max(0,1-u/.2))*e;if(d<.01)return;const al=g.globalAlpha;g.globalAlpha=al*d;g.fillStyle='#070b18';g.fillRect(cam-40,camY-40,W+80,H+80);g.globalAlpha=al}
+/* cbw: the great moment is ONE shape as wide as the screen. The owner, 2026-12-28: "make duo atks who have small aoe have bigger aoe", "for example sotmr's rage + rapier".
+   By the rules that moment (c.tf) always struck everybody on the screen, but its picture was one great strike in the middle. Now one long shape of the striking weapon (c.sb) grows out of the middle along
+   the floor to both edges of the screen in the tenth of a second before c.tf, is whole when the damage falls, and thins away with the great strike: sword, one flat cut; spear, one line of light with a head
+   at each end; axe, a crack in the floor with its lips thrown up; bow, one streaked band of arrows; daggers, one dark slit with a bright edge; rapier, one thrust line and a few petals; trident, a low sheet
+   of water; Storm's Rage, one thin rough bolt. Without ground under it (q.fl 0: a ledge, the air, a flood, the sea) the crack and the water are one flat streak at the enemies' height. Whoever is struck high above the floor (a flier, somebody on a ledge) is reached by one tongue of it (cbwUp). A first try put many copies of the strike in a
+   row: a hedge of props. So: one shape, never copies. Pictures only: no rule, no dice (hsh and the combo's clock), nothing for the twelve pairs with an attack of their own (CBOX2). */
+const CBW=[],CBWY=[22,26,-1,24,22,28,-3,6];   /* how far above the floor each weapon's shape runs */
+/* a band from q.xa to q.xb, thickest at q.x0 and pointed at both ends: its upper and its lower edge. hw half its thickness, p how soon it thins, ro how rough, bw how far its middle is bent up */
+function cbwBand(q,hw,p,ro,sd,bw){const n=40,A=[],B=[];for(let i=0;i<=n;i++){const x=lerp(q.xa,q.xb,i/n),e=clamp(x<q.x0?(q.x0-x)/Math.max(1,q.x0-q.xa):(x-q.x0)/Math.max(1,q.xb-q.x0),0,1),t=hw*Math.pow(1-e,p),y=q.y-(bw||0)*(1-e*e);
+  A.push([x,y-t*(1+ro*(hsh(i,sd)-.5))]);B.push([x,y+t*(1+ro*(hsh(i,sd+7)-.5))])}return[A,B]}
+/* where there is no ground under the shape (enemies on a ledge, he alone in the air, a flood, the sea) the axe and the trident have no floor to break or to wet: one flat streak in their colours instead */
+function cbwFlat(q,C,a,b){const [A,B]=cbwBand(q,8*q.o,.8,.3,q.sd,3);wfInk(C[0],1.7,C[a],()=>wfPoly(A,B));g.beginPath();wfPoly(A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.14)]),A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.5)]));g.fillStyle=C[b];g.fill()}
+/* a place on the shape: e from -1 (its left end) through 0 (the middle) to 1 */
+const cbwAt=(q,e)=>e<0?q.x0+e*(q.x0-q.xa):q.x0+e*(q.xb-q.x0);
+/* sword: one flat cut with its lit edge, a few long streaks beside it */
+CBW[0]=q=>{const C=THPC,sd=q.sd,[A,B]=cbwBand(q,13*q.o,.8,.12,sd,5),S=[];for(let i=0;i<6;i++){const s=i&1?-1:1,h=hsh(i,sd+3);S.push([cbwAt(q,s*Math.min(.96,.22+.6*h+q.u*.5)),q.y+(i%3-1)*14+(hsh(i,sd+4)-.5)*6-3,s>0?PI:0,(70+90*hsh(i,sd+5))*q.k,2.3*q.o])}
+ cboSt(S,C,1.3);wfInk(C[0],1.7,C[2],()=>wfPoly(A,B));g.beginPath();wfPoly(A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.12)]),A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.46)]));g.fillStyle=C[3];g.fill()};
+/* spear: one thin line of light through everybody, a pointed head at each end */
+CBW[1]=q=>{const C=q.C,sd=q.sd,[A,B]=cbwBand(q,4.2*q.o,.22,0,sd),S=[],hw=9*q.o+1;for(let i=0;i<4;i++){const s=i&1?-1:1;S.push([cbwAt(q,s*Math.min(.9,.3+.5*hsh(i,sd+3)+q.u*.4)),q.y+(i<2?-9:9)+(hsh(i,sd+4)-.5)*4,s>0?PI:0,(60+60*hsh(i,sd+5))*q.k,1.5*q.o])}
+ cboSt(S,C,1.2);wfInk(C[0],1.6,C[2],()=>wfPoly(A,B));g.beginPath();wfPoly(A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.22)]),A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.6)]));g.fillStyle=C[3];g.fill();
+ if(q.o>.12)for(const s of [-1,1]){const x=s<0?q.xa:q.xb,y=q.y,hd=()=>{g.moveTo(x,y);g.lineTo(x-s*30,y-hw);g.lineTo(x-s*48,y-2.4*q.o);g.lineTo(x-s*48,y+2.4*q.o);g.lineTo(x-s*30,y+hw);g.closePath()};wfInk(C[0],1.7,C[3],hd);g.beginPath();g.moveTo(x,y);g.lineTo(x-s*48,y);g.lineTo(x-s*48,y+2.4*q.o);g.lineTo(x-s*30,y+hw);g.closePath();g.fillStyle=C[2];g.fill()}};
+/* axe: a rough crack along the floor, its lips tipped up, tallest in the middle, and earth thrown up there */
+CBW[2]=q=>{if(!q.fl)return cbwFlat(q,q.C,2,3);const C=q.C,sd=q.sd,Z=naTone(),E=Z.hard||Z.soft?Z.stone:Z.earth,n=15,ri=eOut(clamp((q.v+.05)/.09,0,1))*q.o;
+ for(let i=0;i<n;i++){const h=hsh(i,sd+1),e=(i+.5+(h-.5)*.7)/n*2-1,ae=Math.abs(e),s=e<0?-1:1,x=cbwAt(q,e),w=10+15*hsh(i,sd+2),H=(30*Math.pow(1-ae,1.3)+5)*(.6+.8*hsh(i,sd+3))*ri;if(H<1.5)continue;
+  g.save();g.translate(x,q.y+1);g.rotate(s*(.2+.55*hsh(i,sd+4))*(.5+.5*ri));g.beginPath();g.moveTo(-w,2);g.lineTo(-w*.7,-H);g.lineTo(w*.5,-H*1.25);g.lineTo(w,2);g.closePath();gxFill(E[1],.8,E[0]);g.beginPath();g.moveTo(-w*.7,-H);g.lineTo(w*.5,-H*1.25);g.lineTo(w*.3,-H*.7);g.lineTo(-w*.6,-H*.55);g.closePath();g.fillStyle=E[2];g.fill();g.restore()}
+ const [A,B]=cbwBand(q,9*q.o+(q.o>.1?1:0),.7,1.2,sd),[A2,B2]=cbwBand(q,4.6*q.o,1.3,.9,sd+3);g.beginPath();wfPoly(A,B);g.fillStyle=C[0];g.fill();g.beginPath();wfPoly(A2,B2);g.fillStyle=C[2];g.fill();
+ if(q.v>0)for(let i=0;i<9;i++){const h=hsh(i,sd+11),an=-PI/2+(hsh(i,sd+12)-.5)*1.9,V=130+210*hsh(i,sd+13),u=q.v;naLump(q.x0+(hsh(i,sd+14)-.5)*150+Math.cos(an)*V*u,q.y+Math.sin(an)*V*u+560*u*u,u*(4+8*h)*(i&1?1:-1),(2.4+4*h)*Math.min(1,q.o*2),sd+i,E)}};
+/* bow: one dense low sheaf, a single streaked band; a few leaves fall out of it */
+CBW[3]=q=>{const C=q.C,sd=q.sd,f=q.f,[A,B]=cbwBand(q,14*q.o,.75,.5,sd),n=24,Q=[],Hd=[],Lw=q.xb-q.xa;wfInk(C[0],1.6,mix(C[0],C[1],.45),()=>wfPoly(A,B));if(Lw<40)return;
+ for(let i=0;i<n;i++){const h=hsh(i,sd+2),x=q.xa+(((i+.5+(h-.5)*.8)/n*Lw+f*(q.v+.1)*(260+240*hsh(i,sd+3)))%Lw+Lw)%Lw,e=x<q.x0?(q.x0-x)/Math.max(1,q.x0-q.xa):(x-q.x0)/Math.max(1,q.xb-q.x0),t=Math.pow(1-clamp(e,0,1),.75),y=q.y+(hsh(i,sd+4)-.5)*21*q.o*t,w=(1.25+.9*hsh(i,sd+5))*Math.min(1,q.o*1.5)*(.45+.55*t);
+  Q.push([x,y,f>0?PI:0,(64+90*h)*(.4+.6*t),w]);if(i%3===0&&w>.9)Hd.push([x,y,w])}
+ cboSt(Q,C,1,2);if(Hd.length)wfInk(C[0],1,C[4],()=>{for(const [x,y,w] of Hd){g.moveTo(x+f*9,y);g.lineTo(x-f*2,y-w*1.5);g.lineTo(x-f*2,y+w*1.5);g.closePath()}});
+ if(q.v>0)for(let i=0;i<6;i++){const h=hsh(i,sd+21),u=q.v;naBlade(cbwAt(q,(i+.5)/6*1.5-.75+(h-.5)*.2)+Math.sin(u*13+i)*4,q.y+6+70*u+40*u*u*(.5+h),i+u*(5+7*h)*(i&1?1:-1),(8+6*h)*Math.min(1,q.o*1.6),.2+.1*h,[C[i%3?1:2],C[i%3?2:3]])}};
+/* daggers: one wide dark slit that opens and shuts, a thin bright edge along it */
+CBW[4]=q=>{const C=q.C,[A,B]=cbwBand(q,11*q.o,.62,.2,q.sd,4);wfInk(C[0],1.8,C[3],()=>wfPoly(A,B));g.beginPath();wfPoly(A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.17)]),B.map((p,i)=>[p[0],lerp(p[1],A[i][1],.07)]));g.fillStyle=mix(C[0],'#05030a',.5);g.fill()};
+/* rapier: one thrust line from edge to edge, and a few petals fall from it */
+CBW[5]=q=>{const C=q.C,sd=q.sd,[A,B]=cbwBand(q,3.4*q.o,.3,0,sd),[A1,B1]=cbwBand(q,11.5*q.o,1.1,0,sd);wfInk(C[0],1.6,C[2],()=>{wfPoly(A1,B1);wfPoly(A,B)});g.beginPath();wfPoly(A,B);g.fillStyle=C[2];g.fill();g.beginPath();wfPoly(A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.2)]),A.map((p,i)=>[p[0],lerp(p[1],B[i][1],.55)]));g.fillStyle=C[3];g.fill();
+ for(let i=0;i<9;i++){const h=hsh(i,sd+2),e=(hsh(i,sd+6)*2-1)*.9,u=q.v+.03;if(u<=0)continue;akPetal(cbwAt(q,e)+Math.sin(u*9+i)*7,q.y+9+15*hsh(i,sd+8)+62*u+70*u*u*(.4+h),(8.5+5*h)*Math.min(1,q.o*1.7)*Math.min(1,u*14),i+u*(4+6*h)*(i&1?1:-1),C,i%3===0)}};
+/* trident: a low sheet of water thrown along the floor to both sides: pointed tongues that lean outward, in the water's colour */
+CBW[6]=q=>{if(!q.fl)return cbwFlat(q,q.C,1,2);const C=q.C,sd=q.sd,n=13,ri=eOut(clamp((q.v+.07)/.11,0,1))*q.o,T=[],Y=q.y;if(ri<.05||q.xb-q.xa<40)return;
+ for(let i=0;i<n;i++){const h=hsh(i,sd+1),e=(i+.5+(h-.5)*.5)/n*2-1,ae=Math.abs(e),s=e<0?-1:1,H=(46*Math.pow(1-ae,.9)+8)*(.35+1.3*hsh(i,sd+2))*ri;T.push([cbwAt(q,e),H,s*H*(.6+.8*hsh(i,sd+3))+s*q.u*60,(q.xb-q.xa)/n*(.5+.42*hsh(i,sd+4))])}
+ const sheet=z=>{g.beginPath();g.moveTo(q.xa,Y+4);g.lineTo(q.xa,Y);for(const [x,H,l,w] of T){g.lineTo(x-w,Y-H*z*.2);g.quadraticCurveTo(x-w*.1+l*.35,Y-H*z*.5,x+l,Y-H*z);g.quadraticCurveTo(x+w*.45+l*.3,Y-H*z*.42,x+w,Y-H*z*.2)}g.lineTo(q.xb,Y);g.lineTo(q.xb,Y+4);g.closePath()};
+ sheet(1);g.strokeStyle=C[0];g.lineWidth=2;g.stroke();g.fillStyle=C[1];g.fill();sheet(.6);g.fillStyle=C[2];g.fill();
+ g.beginPath();T.forEach(([x,H,l,w],i)=>{if(i%2===0&&H>12)akLens(x+l*.2,Y-H*.2,x+l*.85,Y-H*.82,Math.min(2,H*.05))});g.fillStyle=C[3];g.fill()};
+/* Storm's Rage: one thin rough bolt along the floor from the middle to both edges; another shape ten times a second, never another brightness, no light on the air */
+CBW[7]=q=>{const C=q.C,s10=Math.floor(CBO.t*10),th=2.3*q.o+.5,M=[],Yl=[],F=[];
+ for(const s of [-1,1]){const xe=s<0?q.xa:q.xb,L=Math.abs(xe-q.x0);if(L<24)continue;const sd=(q.sd*5+s10*37+(s>0?53:0))%900,P1=zbLine(q.x0,q.y-8,xe,q.y+2,.085,9,sd,sd+3);M.push(P1);for(const a of zbArms(P1,5,L*.5,th,.2,6,sd+11,sd+13))F.push(a);Yl.push(zbLine(q.x0,q.y-13,xe,q.y-1,.11,11,sd+21,sd+23))}
+ if(!M.length)return;g.lineJoin='miter';g.miterLimit=3;
+ g.beginPath();for(const P1 of Yl)zbRib(P1,th*.45,.3,q.sd+12,1);g.strokeStyle=mix(AKY[0],AKY[1],.35);g.lineWidth=1.3;g.stroke();g.fillStyle=AKY[2];g.fill();
+ g.beginPath();F.forEach((a,i)=>zbRib(a[0],a[1],.25,q.sd+i*3,1));g.strokeStyle=C[1];g.lineWidth=1.8;g.stroke();g.fillStyle=C[3];g.fill();
+ g.beginPath();for(const P1 of M)zbRib(P1,th,.4,q.sd+2,1);g.strokeStyle=C[0];g.lineWidth=2.6;g.stroke();g.fillStyle=C[2];g.fill();
+ g.beginPath();for(const P1 of M)zbRib(P1,th*.5,.2,q.sd+4,1);g.fillStyle=C[3];g.fill();g.lineJoin='round'};
+/* whoever is struck high above the shape is reached by one tongue of it */
+function cbwUp(c,q){if(q.v<-.03||q.o<.12)return;const C=q.C,L=foes().filter(o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&cy(o)<c.gy-38.5&&o.x>q.xa+6&&o.x<q.xb-6);if(!L.length)return;   /* as cboAll(), but a great beast is one enemy here too: only her awake head, none of her other places (the Hydra would get a fan of twenty spikes), and no call of oqhAll while drawing */
+ if(c.sb===7){const s10=Math.floor(c.t*10);g.lineJoin='miter';g.miterLimit=3;g.beginPath();L.forEach((o,i)=>zbRib(zbLine(o.x+(o.x<q.x0?16:-16),q.y-2,o.x,cy(o),.16,8,(q.sd+s10*31+i*17)%900),2.4*q.o+.4,.3,q.sd+i,1));g.strokeStyle=C[0];g.lineWidth=2.2;g.stroke();g.fillStyle=C[3];g.fill();g.lineJoin='round';return}
+ wfInk(C[0],1.6,C[c.sb===4?3:2],()=>{for(const o of L)akLens(o.x+(o.x<q.x0?16:-16),q.y,o.x,cy(o)-5,(3.2+Math.min(3,(q.y-cy(o))*.02))*q.o)})}
+function cbwDraw(c){const v=c.t-c.tf;if(v<-.1||v>.44)return;const k=eOut(clamp((v+.1)/.085,0,1)),o=1-ease(clamp((v-.2)/.24,0,1)),b=c.sb,x0=clamp(c.cx,cam+70,cam+W-70),m=b===1?-4:26,fl=wtY()===null&&!oqIn()&&c.gy>=G-1;if(o<.03||!CBW[b])return;
+ const q={x0,xa:lerp(x0,cam-m,k),xb:lerp(x0,cam+W+m,k),y:c.gy-(fl||CBWY[b]>8?CBWY[b]:22),fl,k,o,v,u:Math.max(0,v),sd:c.sd,f:c.f,C:AKW[b][0]};g.save();g.lineJoin='round';CBW[b](q);cbwUp(c,q);g.restore()}
 function cboDraw(p){const c=CBO;if(!cboOn()||SCN||cut||FG)return;const al=g.globalAlpha;g.save();g.lineJoin='round';
- try{const X=cboX(c);(X&&X.d||CBOD[c.a])(c,p);if(p&&!(X&&X.k)){const C=AKW[c.sb][0];for(const q of c.pts){const u=c.t-q.t;if(u<-q.pre||u>.6)continue;g.save();CBOS[c.sb](q,u,C);g.restore()}}}finally{g.restore();g.globalAlpha=al}}
+ try{const X=cboX(c);(X&&X.d||CBOD[c.a])(c,p);if(!p&&!X)cbwDraw(c);if(p&&!(X&&X.k)){const C=AKW[c.sb][0];for(const q of c.pts){const u=c.t-q.t;if(u<-q.pre||u>.6)continue;g.save();CBOS[c.sb](q,u,C);g.restore()}}}finally{g.restore();g.globalAlpha=al}}
 /* ---------- small painters ---------- */
 /* streaks [x,y,a,l,w] that trail behind something, inked, with their lit side: a round head at x,y, a tail that runs out along a */
 function cboSt(Q,C,lw,fi){if(!Q.length)return;const go=(m,q,o)=>{for(const k of Q)if(k[3]>2&&k[4]>.2)zhTear(k[0]+Math.cos(k[2])*k[4]*.5,k[1]+Math.sin(k[2])*k[4]*.5-k[4]*o,k[2]+PI,k[3]*m,k[4]*q)};wfInk(C[0],lw||1.7,C[fi||2],()=>go(1,.82,0));g.beginPath();go(.66,.42,.22);g.fillStyle=C[(fi||2)+1];g.fill()}

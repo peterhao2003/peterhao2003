@@ -24,6 +24,10 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
 - On some computers the buttons of the start menu had lost their words. They have found them again.
 - One weapon combo was far too strong. It hits less than half as hard now.
+- **A weapon combo's big hit fills the screen.** It always struck everyone you could see, but it looked like one hit in the middle. Now one shape runs from edge to edge: a cut, a line of light, a crack in the earth, a sheet of water.
+
+  ![A blue cut runs across the whole screen through every enemy, and a sword as tall as the trees stands in the middle](docs/pictures/wide.jpg)
+
 - **The Sea Serpent has grown:** one and a half times as long, and its attacks hit harder and reach further.
 - **All six skills on one page.** No more turning the page for the last one.
 - **The Hydra keeps her head.** Now and then the head that fights you vanished for the rest of the fight, and she could not be beaten any more. Fixed.

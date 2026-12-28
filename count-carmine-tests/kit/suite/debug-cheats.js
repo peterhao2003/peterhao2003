@@ -137,7 +137,7 @@ press('dbx:dm','250');rec('"Normal" switches it off',press('dbx:dm:0')!==false&&
 fresh({d:1,w:[0,2]});isle(5);const mh0=P.mh;P.hp=40;
 rec('the field "Health" takes 500: 500 points, the bar is full',press('dbx:hp','500')!==false&&P.mh===500&&P.hp===500,[P.mh,P.hp]);
 hit('2',.03);frames(.6);const w1=P.w;hit('1',.03);frames(.6);stats();
-rec('it stays after switching the weapon',w1===2&&P.w===0&&P.mh===500&&P.hp===500,[w1,P.w,P.mh,P.hp]);
+rec('it stays after switching the weapon',w1===2&&P.w===0&&P.mh===500&&P.hp>400,[w1,P.w,P.mh,P.hp]);   /* the greatest health is what must stay; an enemy of this island may land a blow in these 1.2 s (seen once in some hundred runs: 472 of 500) */
 {const M=measure();note('health 500',M);rec('health 500 holds on a new run too',M.mh===500,M.mh);
  const d=same(M0,M,['blow','sword','kL','kH','kA','kQ','kK','kX','kT','gCd','g2','dashCd','dash2','heldCd','cboCd','cbo2','shCd','knifeCd']);rec('health changes nothing else',!d.length,d.map(k=>[k,M0[k],M[k]]))}
 /* the save: a run saved with 500 health is an ordinary hero when it is loaded without the cheat */
