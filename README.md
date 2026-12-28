@@ -11,7 +11,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## Play
 
-**In your browser:** <https://peterhao2003.github.io/count-carmine-game/> <- Click it to play (✿◠‿◠) 
+**In your browser:** <https://peterhao2003.github.io/count-carmine-game/> <---- Click it to play (✿◠‿◠) 
 
 
 ## New in the last updates
