@@ -16,7 +16,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
-- **Nobody can tell you what Count Carmine looks like.** On the title page and on this page he is a shadow with two burning red eyes. Even in his own castle you fight a shadow first. Take a third of his life away, and he steps out of it.
+- **Nobody can tell you what Count Carmine looks like.** On the title page and on this page he is a shadow with two burning red eyes. Even in his own castle you fight a shadow first. Take a quarter of his life away, and he steps out of it.
 
   ![A shadow with glowing red eyes stands before the throne and points a rapier at the knight](docs/pictures/cloak.jpg)
 
@@ -24,6 +24,8 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 - **Watch his cloak.** While he waits it is closed round him, down to the floor. When it flies open, he is about to strike.
 - On some computers the buttons of the start menu had lost their words. They have found them again.
 - One weapon combo was far too strong. It hits less than half as hard now.
+- **Enemies are tougher.** Everything you fight has more health: 10% more on Easy, 15% on Normal, 20% on Hard, 30% on God. They hit as hard as before.
+- **Bosses reach their last phase sooner.** A mini boss changes when 60% of his health is left. The Crimson Champion and Count Carmine change at 75% and at 50%, so the last phase is half the fight. The marks on the boss's health bar show where.
 - **A weapon combo's big hit fills the screen.** It always struck everyone you could see, but it looked like one hit in the middle. Now one shape runs from edge to edge: a cut, a line of light, a crack in the earth, a sheet of water.
 
   ![A blue cut runs across the whole screen through every enemy, and a sword as tall as the trees stands in the middle](docs/pictures/wide.jpg)
