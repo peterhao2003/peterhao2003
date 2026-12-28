@@ -26,7 +26,7 @@ try{
  {const bad=[];TLN.forEach((k,i)=>{const pic=()=>{TLS.t=i*TLD+4.4;TLS.T0=-1;TLS.vT=-9;draw();return cv.toDataURL()},T0=T,a=pic();T=T0;const b=pic();T=T0;if(a!==b||a.length<5000)bad.push(k)});
   rec('every visitor: the same moment painted twice gives the same picture',!bad.length,{bad})}
  /* no dice */
- {const fs=[tlWho,tlBuild,tlSkyPic,tlCloudPic,tlCastlePic,tlSeaPic,tlNearPic,tlBridgePic,tlFlame,tlKnight,tlFoe,tlBolt,tlHydra,tlRings,tlCount,tlBats,tlVis,tlScene,tlDraw,tlRock,tlFree],bad=fs.filter(f=>/rnd\(|Math\.random|getImageData|shadowBlur/.test(String(f))).map(f=>f.name);
+ {const fs=[tlWho,tlBuild,tlSkyPic,tlCloudPic,tlCastlePic,tlSeaPic,tlNearPic,tlBridgePic,tlFlame,tlKnight,tlFoe,tlBolt,tlHydra,tlRings,tlCount,tlCoM,tlCoGl,tlCoSk,tlCoSe,tlBats,tlBat,eyeSlit,tlVis,tlScene,tlDraw,tlRock,tlFree],bad=fs.filter(f=>/rnd\(|Math\.random|getImageData|shadowBlur/.test(String(f))).map(f=>f.name);
   rec('the scene rolls no dice and reads no pixels',!bad.length,{bad})}
  /* lightning: seldom */
  {let last=-99,min=99,c=0;for(let t=0;t<400;t+=.02){const n=Math.floor(t/9),v=t-n*9-(2+hsh(n,5)*5);if(v>=0&&v<.5){if(t-last>1){if(last>-90)min=Math.min(min,t-last);c++}last=t}}

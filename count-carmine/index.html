@@ -24,17 +24,6 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 /* while the book lies open the game's picture is put away */
 #view:has(>#menu:not([hidden]))>#c{visibility:hidden}
 #stage{position:relative}
-#contrib{position:absolute;right:0;top:100%;margin-top:10px;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:12px;line-height:1.2;letter-spacing:.02em;color:var(--fg);opacity:.9}
-#contrib div{display:flex;gap:5px}
-#contrib a{color:inherit;text-decoration:none;display:block;border-radius:50%}
-#contrib>a{border-radius:3px}
-#contrib a:hover{opacity:.75}
-#contrib>a:hover{text-decoration:underline}
-#contrib a:focus-visible{outline:2px solid #ffcf86;outline-offset:2px}
-#contrib img,#contrib i{width:20px;height:20px;border-radius:50%;border:1px solid var(--bd);box-sizing:border-box;object-fit:cover;background:var(--btn)}
-#contrib i{display:grid;place-items:center;font:700 12px var(--body);font-style:normal;color:#fff}
-#stage:fullscreen #contrib{display:none}
-@media (max-width:640px){#contrib{position:static;margin:10px 2px 0}}
 #bar{display:flex;gap:10px;align-items:flex-start;justify-content:center;flex-wrap:wrap;width:100%;max-width:1000px;font-size:16px}
 /* ===== the look (tm): everything is made of paper, ink, water colour, cloth, leather and wax. uiArt() in the script paints each piece once and hands it over as --u-...; border-image cuts a scrap of paper into
    nine parts, so its torn ends stay torn at every size. The numbers after a picture count its own dots (a scrap is 144 of them wide). Every button of the page is such a scrap: --u-b, under the pointer --u-bh;
@@ -262,6 +251,7 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 .r small{color:var(--m-mut);font-size:.9em}
 .r .bt{display:flex;gap:.26em;flex-wrap:wrap;justify-content:flex-end;flex:none;max-width:62%}
 .lk .ic,.lk .tx{opacity:.62}
+.lk.dusk .ic{opacity:.95}
 .card.lk .tg{color:var(--m-fg)}
 /* weapon 7 before it is yours: a blot of ink over the whole line, its words a plain grey (7.5:1 on the black). Never its name
    here: this sheet is part of the page, where storms-rage-plumb.js checks that the name shows nowhere */
@@ -373,6 +363,7 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 #tmain{position:absolute;left:5%;top:31%;width:35%;max-height:62%;display:flex;flex-direction:column;gap:.34em}
 #tmain .trow{display:flex;gap:.5em}#tmain .trow>button{flex:1 1 0;min-width:0}   /* Tutorial and How to play share a row, so the menu keeps its height */
 #title button{font:700 1.16em/1.05 var(--disp);padding:.08em .5em .16em;text-align:left;filter:drop-shadow(0 .15em .25em #0008)}
+#tmain>button{will-change:transform}   /* tilted and with a soft shadow, a button loses its words on some graphics chips; not on a layer of its own */
 #tmain>button:nth-child(odd){transform:rotate(-.5deg)}#tmain>button:nth-child(even){transform:rotate(.45deg)}
 #title button.pri{font-size:1.42em;border-image-source:var(--u-bgn);color:#1d5a38}
 #title button.pri:hover:not(:disabled),#title button.pri:focus-visible{border-image-source:var(--u-bgnh)}
@@ -437,7 +428,7 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
 <h3>Save code <span class="nt">A copy you keep yourself</span></h3><p class="info">Make a code here, paste it into this box on another device and load it. Loading a code only adds things. It never takes anything away.</p>
 <textarea id="sv-code" rows="3" spellcheck="false" autocomplete="off" aria-label="Save code"></textarea>
 <div class="bt"><button id="sv-make">Make a code</button><button id="sv-copy">Copy</button><button id="sv-load">Load this code</button></div><p class="info" id="sv-msg" role="status"></p></div>
-<div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div><div id="contrib"><span id="cl-t">Contributors:</span><div id="cl"></div></div></div>
+<div id="end"><button id="go"></button><button id="stay">Stay on this island</button><span id="note"></span></div></div></div></div>
 <div id="bar"><button id="fs" type="button" hidden>Full screen</button><button id="snb" type="button" aria-pressed="true" title="Sound on or off (O)">Sound: on</button><details id="help"><summary>Controls and how to play</summary><div id="helptx" class="hwr"><div class="hw"><h4>Keys</h4><ul class="keys"><li><span class="k"><kbd>A</kbd><kbd>D</kbd></span><span>walk</span></li><li><span class="k"><kbd>W</kbd></span><span>jump, and once more in the air</span></li><li><span class="k"><kbd>S</kbd></span><span>drop through a platform</span></li><li><span class="k"><kbd>C</kbd></span><span>dash</span></li><li><span class="k"><kbd>E</kbd></span><span>attack, open a chest, pull a dagger out</span></li><li><span class="k"><kbd>R</kbd></span><span>heavy attack. In the air: a smash (with the bow a shot), every 4 s</span></li><li><span class="k"><kbd>F</kbd></span><span>block. Tap it just as a blow lands to parry</span></li><li><span class="k"><kbd>Q</kbd></span><span>throw: knives, a dagger or the trident</span></li><li><span class="k"><kbd>X</kbd></span><span>throw the Throwing Shield</span></li><li><span class="k"><kbd>G</kbd></span><span>skill. Hold it for a longer, stronger one</span></li><li data-oq0="k"><span class="k"><kbd>V</kbd></span><span>change the bow's target in the air</span></li><li><span class="k"><kbd>1</kbd><kbd>2</kbd></span><span>change weapon</span></li><li><span class="k"><kbd>I</kbd></span><span>inventory</span></li><li><span class="k"><kbd>Tab</kbd></span><span>camp</span></li><li><span class="k"><kbd>Enter</kbd></span><span>skip a journey or a scene</span></li><li><span class="k"><kbd>O</kbd></span><span>sound on or off</span></li></ul><ul><li>Weapon combos: while you hold the skill of the weapon in your hand, press the key of your other weapon. Both strike as one. Both skills must be ready, and both then take longer to come back.</li><li>You can change every key in the camp, under Settings. There you can also choose to aim with the mouse.</li></ul></div><div class="hw"><h4>What the colors mean</h4><ul class="lgs"><li style="--h:var(--i-hp)"><i class="lg"></i><em>Red</em> health</li><li style="--h:var(--i-st)"><i class="lg"></i><em>Yellow</em> stamina</li><li style="--h:var(--i-atk)"><i class="lg"></i><em>Orange</em> damage</li><li style="--h:var(--i-def)"><i class="lg"></i><em>Blue</em> blocking and armor</li><li style="--h:var(--i-spd)"><i class="lg"></i><em>Teal</em> speed and jumps</li><li style="--h:var(--i-mag)"><i class="lg"></i><em>Violet</em> skills and magic</li><li style="--h:var(--i-luck)"><i class="lg"></i><em>Green</em> boons and rest</li><li style="--h:var(--i-gold)"><i class="lg"></i><em>Gold</em> skill points</li></ul><ul><li>Warnings in a fight: <span class="w-def">blue</span> can be blocked or parried. <span class="w-hp">Red</span> and <span class="w-mag">purple</span> cannot: get out of the way.</li><li>Your moves light up when they are ready: <span class="w-mag">skill</span>, <span class="w-spd">dash</span>, <span class="w-atk">smash</span>, <span class="w-gold">throw</span> and <span class="w-def">shield</span>.</li><li>Buttons: <span class="w-luck">green</span> takes or equips something, <span class="w-gold">gold</span> costs something, <span class="w-sea">blue</span> brings you to the next island, <span class="w-bad">red</span> means you lose something.</li><li>Shapes: a square icon is a weapon, a shield or armor, a diamond is a perk, a circle is a relic, six sides are a boon.</li></ul></div><div class="hw"><h4>Fighting</h4><ul><li>Dash (<b>C</b>) and block (<b>F</b>) work in the middle of your own attack too. They end a light attack at once, a heavy one as soon as it has hit.</li><li>Blocking costs stamina. A parry stuns the enemy. If you miss a parry, you cannot parry again for 1 s, but you can still block.</li><li>An enemy with its guard up blocks light attacks. Break the guard with a heavy attack (<b>R</b>), a skill (<b>G</b>), a shield bash or a parry (<b>F</b>).</li><li>Touching an enemy costs 5 to 15% of your health, a mini boss 15%, Count Carmine 20 to 30%.</li><li>The biggest attacks always take a share of your health: 25% from a mini boss, 30 to 40% from Count Carmine.</li><li>When you arrive on an island, nothing can hurt you for 0.7 s.</li></ul></div><div class="hw"><h4>Weapons and armor</h4><ul><li data-oq0="f">You start with the sword. Make the others at a forge from iron (knights drop it) and wood (goblins drop it). They are yours forever.</li><li>Every forge can also make one weapon 10% stronger for the rest of the run.</li><li>Armor: the merchant on rest islands sells blueprints. With a blueprint you make the piece at a forge from iron, and it is yours forever. Skill points make it stronger there, up to stage 4.</li><li data-oq0="t">The trident needs 14 iron and 8 wood. <b>Q</b> throws it through every enemy in line, guards too (not a boss), and it comes back.</li><li>Every weapon has its own smash in the air: jump, then <b>R</b>.</li><li>In the air the bow and the Throwing Shield find flying enemies first, then the highest one. Their shots bounce off ledges.</li><li>The Quarry Golem, the Warlord and the Crimson Champion take 30% less damage from arrows.</li><li>A dagger on the ground has a small arrow over it. Walk over it to pick it up.</li></ul></div><div class="hw"><h4>Islands and the camp</h4><ul><li>After each island you pick one of three boons and your next island.</li><li>While enemies are left, the camp only lets you spend skill points. Beat them all to change your gear or your race.</li><li>Opening a chest takes about a second. If you are hit, you have to start again.</li><li>The game saves by itself, every minute and on every island. You have four saves, and each can have a password.</li><li>On the web page your progress is kept in this browser. If you clear the browser's data, it is gone. The save code in the camp (Save) makes a copy.</li><li>Settings, Screen: Simple shows only what matters, Full detail shows every name, key and number.</li><li>Press Details on a card to read the full text, or press <b>E</b> in the camp to open or close all of them.</li></ul></div><div class="hw"><h4>Difficulty</h4><ul><li><b>Easy</b>: enemies as they are</li><li><b>Normal</b>: 4 times the damage, 2.4 times the health</li><li><b>Hard</b>: 10 times the damage, 6 times the health, 40% less iron and wood</li><li><b>God</b>: like Hard, but 10 times the health</li><li>You can change it for a saved run: main menu, Camp, Run.</li><li>Count Carmine drops his rapier only on Hard and God.</li></ul></div><div class="hw"><h4>Bosses</h4><ul><li>In a boss fight a platform breaks when you land on it.</li><li>A glowing circle on the ground: jump, or step out of it. A glowing circle in the air: stay on the ground, or step out of it.</li><li>A purple mark follows you, stops, and then bursts up to the ceiling. Step out of it: jumping does not help.</li><li>If you stay in the air or on the ledges too long, a boss answers with a move that reaches you there and hurts 25% more.</li><li>If you use the same heavy blow or skill three times in a row, a mini boss dodges it.</li><li>Count Carmine has three phases. In each one he hits harder.</li></ul></div><div class="hw" data-oq0="s"><h4>Water</h4><ul><li>From island 4 on, an island can be under water. You swim 25% slower (15% slower still in any armor), and your dash is 25% shorter.</li><li>Tap <b>W</b> for one stroke, hold <b>W</b> to swim up, hold <b>S</b> to dive.</li><li>The bubbles over your head are your air: 12 s. It is full again 2 s after your head comes out. Without air you lose 8% of your health every second.</li><li>A forge under water stands on a dry ledge that never breaks.</li></ul></div><div class="hw"><h4>Climbing</h4><ul><li>Hold <b>W</b> to climb. <b>A</b> and <b>D</b> move along the rock, <b>S</b> goes down. Hold nothing to hang on.</li><li>Hanging on costs 5% of your stamina every second. At zero you fall. Rest on the ledges.</li><li>The farther you fall, the more it hurts. A Sylph is never hurt by a fall.</li><li>A red lane and dust show where a rock will fall, and loose rocks shake first. Move away, or wait on a ledge.</li><li><b>E</b> strikes from the rock with one hand, at 60% of a light attack. It also knocks rocks and arrows away.</li><li>Knocked off? Hold <b>W</b> in the air to grab the rock again, for 15% of your stamina. Every hit while you hang costs 20%.</li><li>Dying on a climb never ends the run. You start the climb again, healed.</li></ul></div><div class="hw"><h4>Races</h4><ul><li>A vampire's hits fill a blood bar. When it is full, or your health is below 20%, the blood heals you.</li><li>Clear 3 flooded islands to unlock the Osteichthyes, a fish folk.</li><li>The Race tab in the camp shows how to unlock the others.</li></ul></div></div></details></div>
 <div id="pad"><button data-k="a">Left</button><button data-k="d">Right</button><button data-k="w">Jump</button><button data-k="s">Drop</button><button data-k="c">Dash</button><button data-k="e">Attack</button><button data-k="r">Heavy</button><button data-k="f">Guard</button><button data-k="q">Throw</button><button data-k="x">Shield</button><button data-k="g">Skill</button><button data-k="swap">Swap</button><button data-k="v">Lock</button><button data-k="h">Hide</button><button data-k="i">Bag</button><button data-k="tab">Camp</button></div>
 <script>
@@ -2557,14 +2548,14 @@ function zap(o){sfx('sw2_zap',{x:o.x});const L=P.stm,x=o.x,y=cy(o);bolts.push({x
 function clearEnemies(){enemies.forEach(o=>{if(!o.dead&&o.stuck>0){for(let i=0;i<o.stuck;i++)dropDagger(o.x,cy(o));o.stuck=0}if(!o.dead&&o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0}});enemies=[]}
 function check(){
  if(!B||B.s==='dying')return;
- if(B.hp<=0){if(!SAVE.races.includes('vampire')){SAVE.races.push('vampire');newRace='vampire';sfx('race_unlock',{v:.75});save()}
+ if(B.hp<=0){B.re=1;if(!SAVE.races.includes('vampire')){SAVE.races.push('vampire');newRace='vampire';sfx('race_unlock',{v:.75});save()}
   /* the Vampiric perk drops only from the Count */
   if(!SAVE.perks.includes('vamp')){SAVE.perks.push('vamp');SAVE.pl.vamp=SAVE.pl.vamp||1;newPerk='vamp';sfx('perk_unlock',{v:.75});save()}
   /* and so does his rapier, but only on Hard or God */
   if(DIFF>=2&&!SAVE.wf[5]){SAVE.wf[5]=1;newWeap=5;sfx('weapon_unlock',{v:.75});save()}
   if(TIER>=(SAVE.tier|0)&&(SAVE.tier|0)<5){SAVE.tier=(SAVE.tier|0)+1;newTier=SAVE.tier;save()}B.hp=0;B.s='dying';B.t=2.4;B.guard=0;clearEnemies();eshots=[];zones=[];timers=[];shake=20;flash=.5;hst=.2;sfx('c_death',{x:B.x});say('Count Carmine falls!',2.4);scFin(B);return}
  if(B.ph===1&&B.hp<=B.mh*2/3)phase(2);else if(B.ph===2&&B.hp<=B.mh/3)phase(3)}
-function phase(n){B.ph=n;B.s='trans';B.t=1.8;B.combo=0;B.guard=n===2?1:0;B.base=G-34;clearEnemies();eshots=[];zones=[];timers=[];shake=14;flash=.4;
+function phase(n){B.ph=n;B.re=1;B.s='trans';B.t=1.8;B.combo=0;B.guard=n===2?1:0;B.base=G-34;clearEnemies();eshots=[];zones=[];timers=[];shake=14;flash=.4;
  ring(B.x,B.y,200,'#ff3b5c');sfx(n===2?'c_shield_up':'c_eclipse',{x:B.x});
  say(n===2?'Blood Shield: break it with a heavy attack or a skill. His attacks are stronger now':'Eclipse: block the quick blows, parry the golden one. His attacks are the strongest now',4.2)}
 
@@ -3103,7 +3094,7 @@ function tbLance(a){const C=TBM.count[1],hold=a.dl>0,an=hold?a.aim||0:Math.atan2
  wfInk(C[0],3,C[2],()=>{const A=[],B=[];for(let i=0;i<=12;i++){const u=i/12,w=(.7+2.3*u)*(1+.34*Math.sin(i*1.9+1));A.push([-32+u*42,-w]);B.push([-32+u*42,w])}wfPoly(A,B);g.moveTo(28,0);g.lineTo(9,-6.4);g.lineTo(3,-8.4);g.lineTo(9,-1);g.lineTo(9,1);g.lineTo(3,8.4);g.lineTo(9,6.4);g.closePath()});
  g.fillStyle=C[3];g.beginPath();g.moveTo(27,-.4);g.lineTo(9,-5.4);g.lineTo(11.6,-.6);g.closePath();akLens(-26,-.7,10,-.9,.8);g.fill();g.fillStyle=C[4];g.beginPath();akLens(12,-1.1,24,-.8,.7);g.fill();g.restore()}
 /* a phantom of the Count's own shape, out of his blood, his blade before him */
-function tbClone(a){const d=sgn(a.vx)||1,C=TBM.count[1],Y=G-34,fig=()=>{const k=[B.x,B.y,B.f,B.s,B.cg,B.hf,B.ph,B.kind],q=[drawB.gh,drawB.nw,CBG,FRD];Object.assign(B,{x:a.x,y:Y,f:d,s:'strike',cg:null,hf:0,ph:1,kind:''});drawB.gh=1;drawB.nw=1;FRD=0;try{drawB()}finally{[B.x,B.y,B.f,B.s,B.cg,B.hf,B.ph,B.kind]=k;[drawB.gh,drawB.nw,CBG,FRD]=q}};
+function tbClone(a){const d=sgn(a.vx)||1,C=TBM.count[1],Y=G-34,fig=()=>{const k=[B.x,B.y,B.f,B.s,B.cg,B.hf,B.ph,B.kind],q=[drawB.gh,drawB.nw,CBG,FRD];Object.assign(B,{x:a.x,y:Y,f:d,s:'strike',cg:null,hf:0,ph:1,kind:''});drawB.gh=1;drawB.nw=1;drawB.rw=1;FRD=0;try{drawB()}finally{[B.x,B.y,B.f,B.s,B.cg,B.hf,B.ph,B.kind]=k;[drawB.gh,drawB.nw,CBG,FRD]=q;drawB.rw=0}};
  if(!B)return;const bx=[a.x-86,Y-70,172,108],q=Math.floor(T*20);g.save();
   /* his mantle is torn off behind him and blows away in shreds: only what is whole can hurt */
   g.beginPath();g.moveTo(a.x+d*100,Y-80);for(let i=0;i<=9;i++)g.lineTo(a.x-d*(i&1?33+6*hsh(i,q%7):20+5*hsh(i,q%5)),Y-80+i*13.4);g.lineTo(a.x+d*100,Y+41);g.closePath();g.save();g.clip();
@@ -7399,7 +7390,7 @@ jnDef('castle',{castle:1,pick:()=>1,dur:9.5,out:'16,5,10',
    g.save();g.translate(X.DX-70,-178);g.scale(3.6,.3);halo(0,0,90,'#ffd27a',.85*da);g.restore()}
   /* the Count at his window: he comes to look, his eyes burn, he turns away as the doors open */
   const ca=jxKey(t,[[5.5,0],[6.2,1],[7.3,1],[8,0]]);if(ca>0){const x=X.CW[0]+lerp(16,0,jnE((t-5.5)/.7))+lerp(0,-14,jnE((t-7.3)/.7)),y=X.CW[1];g.globalAlpha=ca;g.fillStyle='#0a0408';g.beginPath();g.moveTo(x-17,y-17);g.quadraticCurveTo(x-18,y-44,x-10,y-50);g.lineTo(x-15,y-66);g.lineTo(x-6,y-58);g.lineTo(x+6,y-58);g.lineTo(x+15,y-66);g.lineTo(x+10,y-50);g.quadraticCurveTo(x+18,y-44,x+17,y-17);g.closePath();g.fill();g.beginPath();g.ellipse(x,y-62,6.4,7.6,0,0,TAU);g.fill();
-   if(t<7.3){const q=clamp((t-6.2)/.2,0,1);halo(x-3,y-63,9,'#ff2038',q);g.fillStyle='#ff5a6a';g.globalAlpha=q;g.fillRect(x-5.4,y-64,2,1.6);g.fillRect(x-1.4,y-64,2,1.6)}g.globalAlpha=1}
+   if(t<7.3){const q=clamp((t-6.2)/.2,0,1);for(const d of [-1,1])eyeFire(x-1.6+d*2.9,y-62.4,-d*2,-d*.34,'#ff1f38',q,.7,1)}g.globalAlpha=1}
   /* the beasts' eyes follow the hero, and flare when the lightning falls */
   for(const q of X.GAR){const ex=q[0]+q[2]*14*q[3],ey=q[1]-18.6*q[3],a=Math.atan2(hy-30-ey,s.hx-ex),n=.6+.4*Math.sin(t*3+q[0])+F2*2;halo(ex,ey,(9+5*n)*q[3],'#ff2038',.55+.3*Math.min(1,n));g.fillStyle='#ffd0c0';g.fillRect(ex-1+Math.cos(a)*1.5*q[3],ey-1+Math.sin(a)*1.2*q[3],2.2,2.2)}
   for(const [x,y,w,l,p] of [[X.DX-98,-420,22,150,0],[X.DX+98,-420,22,150,1.3],[892,-478,20,112,2.1],[1290,-584,24,130,.7]])jnBanner(s,x,y,w,l,p);
@@ -7548,9 +7539,6 @@ function jehHero(t){const T=JEH.T,M=JEH.M,arc=(a,b,p,q,h)=>{const u=(t-a)/(b-a);
  if(t<T[7]){const p=arc(T[6],T[7],at(2,T[6]),[JEH.LX,JEH.NY],430);if(p[2]<.3)p[1]=Math.min(p[1],top(2)[1]);const u=p[2],k=jnE(u/.08),e=jnE((u-.84)/.16);return{x:p[0],y:p[1],how:'air',fly:u,pz:Object.assign(jcMix(jcMix(press,{air:1,nw:1,legs:[.12,.12,-.1,.2],lean:0,hand:[7,-68],back:[-5,-67]},k*(1-jnE((u-.22)/.1))+0),jcMix(star,{air:1,nw:1,legs:[-1.05,.4,-.7,.5],lean:-.12,hand:[13,-50],back:[-13,-50]},e),jnE((u-.2)/.12)),{rot:TAU*2*jnE((u-.22)/.6),piv:28})}}
  if(t<T[9])return{x:JEH.LX,y:JEH.NY,how:'stand',lt:Math.max(0,.1-(t-T[7])*.4)};
  return{x:JEH.LX+112*(t-T[9]),y:JEH.NY,how:'walk'}}
-/* spores that a cap breathes out when it is struck: soft clouds in the colour of its glow that roll away over its rim, a few long streaks among them. u 0..1, k how strong */
-function jehPuff(x,y,R,u,k,C){const al=g.globalAlpha,e=1-Math.pow(1-u,3),f=Math.pow(1-u,1.3),P=[jxPuff(mix(JEH.gl,'#ffffff',.35)),jxPuff(mix(C.sp,C.lit,.35))];for(let i=0;i<16;i++){const s=i%2?1:-1,a=-(.02+.75*hsh(i,71)*k),d=R*(.8+.12*hsh(i,72)+k*(.2+.7*hsh(i,73))*e),q=R*(.16+.3*hsh(i,74))*(.5+.9*e)*(.7+.3*k),X=x+s*d*Math.cos(a),Y=y+Math.sin(a)*d*.8-R*.05*u;g.globalAlpha=al*f*.8;g.drawImage(P[i%3?0:1],X-q,Y-q*.8,q*2,q*1.6)}
- for(let i=0;i<8;i++){const s=i%2?1:-1,a=-(.12+.62*hsh(i,75)),d=R*(.95+k*(.3+.9*hsh(i,76))*e),l=R*k*(.3+.4*hsh(i,77))*f;if(l<4)continue;g.save();g.translate(x+s*d*Math.cos(a),y+Math.sin(a)*d*.9+R*.25*u*u);g.rotate(Math.atan2(Math.sin(a)+u*.7,s*Math.cos(a)));g.globalAlpha=al*Math.min(1,f*1.7);g.fillStyle=i%3?mix(JEH.gl,'#ffffff',.4):C.sp;g.beginPath();jxLf(-l*.5,0,0,l,1.1+R*.007);g.fill();g.restore()}g.globalAlpha=al}
 /* ===== jmh: what a struck cap breathes out (2026-12-25, the owner on the journeys: "make them fully match"): the soft clouds of glow were the one blurred thing among inked mushrooms.
    Now a few flat streaks that come out from under the rim on both sides, curl upward, grow thin and are gone: the cap's own colours, a thin dark line. u 0..1, k how strong ===== */
 function jmhPuff(x,y,R,u,k,C){const e=1-Math.pow(1-u,3),f=Math.pow(1-u,1.2),ik=hexA(C.ik,.8),T=[mix(JEH.gl,'#ffffff',.45),C.sp,mix(C.sp,C.lit,.5),JEH.gl];g.lineJoin='round';
@@ -7779,12 +7767,6 @@ function jevWave(x,y,k,q,t,C,o){if(k<.03)return;o=o||{};const S=jevS(x,y,k,q),al
   for(const e of [1,0])for(const [p,r,b,z,w,i] of A){g.fillStyle=e?C.ink:[C.dk,C.sf,C.md,C.lt,C.dk,C.hi,C.sf,C.md][i];g.beginPath();jevL(u=>jevC([p,r,b,z],u),0,1,w+(e?3:0),12);g.fill()}
   /* what it throws ahead */for(let i=0;i<15;i++){const u=(t*(1.1+.5*hsh(i,11))+hsh(i,12))%1,p=jevP(S,1,hsh(i,13)),h=u*.62,vX=(90+190*hsh(i,14))*k,vY=(-150*hsh(i,15)+30)*k,X=p[0]+vX*h,Y=p[1]+vY*h+330*k*h*h*2;if(Y>y+2)continue;const a=Math.atan2(vY+1320*k*h,vX),l=(9+17*hsh(i,16))*k*(1-.4*u);g.fillStyle=[C.hi,C.lt,C.sf][i%3];g.beginPath();jxLf(X-Math.cos(a)*l,Y-Math.sin(a)*l,a,l,l*.27);g.fill()}}
  g.globalAlpha=al;return S}
-/* where the wave comes down: threads of water, each on its own arc, thick in front and thin behind, that break into drops on the way; soft mist hides where they begin. Around x, w wide, h high; u seconds since it struck.
-   d -1 those behind the hero, 1 the lower ones before them */
-function jevCrash(x,y,w,h,u,sd,C,d){if(u<=0||u>1.5)return;const al=g.globalAlpha,p=jxPuff(mix(C.lt,'#ffffff',.5)),n=d<0?22:11,G0=1050;
- for(let i=0;i<(d<0?9:4);i++){const v=(u-.03*i)/.95;if(v<=0||v>=1)continue;const z=(26+46*hsh(sd+i,21))*(.5+1.1*Math.sqrt(v))*h/200,X=x+(hsh(sd+i,22)-.5)*w*(1+.5*v)+24*v,Y=y-z*.35-h*.42*hsh(sd+i,23)*Math.sin(PI*Math.min(1,v*1.1));g.globalAlpha=al*(d<0?.62:.4)*Math.pow(1-v,1.2)*Math.min(1,v*9);g.drawImage(p,X-z*1.2,Y-z,z*2.4,z*2)}
- g.globalAlpha=al;for(const e of [1,0])for(let i=0;i<n;i++){const q1=u-.26*hsh(sd+i,1),H=h*(d<0?.3+.7*hsh(sd+i,2):.12+.3*hsh(sd+i,2)),vy=-Math.sqrt(2*G0*H),fl=-2*vy/G0;if(q1<=0||q1>fl+.02)continue;const x0=x+(hsh(sd+i,3)-.5)*w*.7,vx=(x0-x)*1.9+(hsh(sd+i,4)-.4)*430,at=q=>[x0+vx*q,Math.min(y+3,y+vy*q+G0*.5*q*q)],L=.1+.13*hsh(sd+i,5),q0=Math.max(0,q1-L),wd=(4+6.5*hsh(sd+i,6))*(d<0?1:.8)*Math.min(1,(fl-q1)*7+.2),br=clamp((q1-.16)/.3,0,1);
-  g.fillStyle=e?hexA(C.ink,.6):[C.hi,C.lt,C.sf,C.md][i%4];g.beginPath();jevL(at,lerp(q0,q1,.42*br),q1,wd+(e?1.8:0),10,1);if(br>.1&&i%3)jevL(at,Math.max(0,q0-.03*br),lerp(q0,q1,.42*br-.12-.1*hsh(sd+i,7)),wd*.5+(e?1.6:0),7,1);g.fill()}g.globalAlpha=al}
 /* the flooded isle's own water, seen from the side: d -1 behind the hero (clear water over the sand, rays of light, the fall at its edge), 1 before them (a thin veil, the line of its surface, short lights). It reaches from the edge to x9 */
 function jevLag(s,v,wl,x9,d,fall){const N=JEV,t=s.t,w=s.th.wt||TH.lagoon.wt,NX=N.NX,NY=N.NY,xw=x=>wl+1.8*Math.sin(x*.035+t*2.1)+1.2*Math.sin(x*.083-t*2.9),e=Math.min(x9,v[2]);if(wl>NY-8)return;
  if(d<0){const a=Math.max(NX-5,v[0]);if(e<=a)return;if(a<NX+20&&fall>0)jxFall(NX-6,wl+13,wl+390,19,t,fall,mix(w[0],'#ffffff',.55));g.fillStyle=lg(0,wl,0,NY+4,hexA(w[0],.34),hexA(w[1],.5),hexA(w[2],.68));g.beginPath();if(a>NX+24){g.moveTo(a,NY+4);g.lineTo(a,wl+2)}else{g.moveTo(NX-4,NY+4);g.lineTo(NX-6,wl+20);g.quadraticCurveTo(NX-4,wl+4,NX+22,wl+2)}g.lineTo(e,wl+2);g.lineTo(e,NY+4);g.closePath();g.fill();
@@ -13578,7 +13560,7 @@ function scSnap(c){
  if(c.pic)return c.pic;const o=c.o;
  if(c.cnt){const ox=-86,oy=-70,w=172,h=102,q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.round(w*q);cv.height=Math.round(h*q);
   const x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh];
-  g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s='scx';B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;drawB.gh=1;drawB()}
+  g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s='scx';B.hf=0;B.re=B.re||k[2]>1;B.ph=1;B.guard=0;B.x=0;B.y=0;drawB.gh=1;drawB()}
   finally{g=o0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh]=k}
   c.pic={cv,ox,oy,w,h}}
  else{o.hf=0;o.af=0;if(o.sv)o.sv.t=-9;const sp=eSprite(o),cv=document.createElement('canvas');cv.width=sp.c.width;cv.height=sp.c.height;cv.getContext('2d').drawImage(sp.c,0,0);
@@ -14155,7 +14137,7 @@ function scPcsStep(c,pcs,dt){const gv=pcs.hold?0:900/c.ps,fl=(c.y-c.py)/c.ps-.6;
 function fcSnap(c,st){
  const o=c.o,q=Math.max(1,S),cv=document.createElement('canvas');
  if(c.cnt){const ox=-64,oy=-96,w=128,h=132,x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,drawB.gh];cv.width=Math.round(w*q);cv.height=Math.round(h*q);
-  g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=st||'scx';B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;B.f=1;drawB.gh=1;drawB()}
+  g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=st||'scx';B.hf=0;B.re=B.re||k[2]>1;B.ph=1;B.guard=0;B.x=0;B.y=0;B.f=1;drawB.gh=1;drawB()}
   finally{g=o0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,drawB.gh]=k}
   return{cv,ox,oy,w,h}}
  const k=[o.s,o.hf,o.af,o.guard,o.roll];
@@ -14467,10 +14449,6 @@ function fwFiSlabs(x,y,up,sd){if(!(up>.02))return;const C=AKW.fists[1];g.save();
   g.beginPath();if(s>0){g.moveTo(-w/2,8);g.lineTo(-w/2,-hh*.8);g.lineTo(-w*.1,-hh);g.lineTo(-w*.1,8)}else{g.moveTo(w/2,8);g.lineTo(w/2,-hh*.66);g.lineTo(-w*.1,-hh);g.lineTo(-w*.1,8)}g.closePath();g.fillStyle=i%3?'#7a2a12':'#9a3c18';g.fill();g.restore()}
  g.restore()}
 /* ---------- Storm's Rage, on land */
-/* the path of a jagged bolt as one flat form: from x0,y0 (w0 wide) to a point at x1,y1, n kinks to alternate sides by up to amp, sd its shape */
-function fwZig(x0,y0,x1,y1,w0,sd,n,amp){const dx=x1-x0,dy=y1-y0,l=Math.hypot(dx,dy)||1,nx=-dy/l,ny=dx/l,A=[],B=[];
- for(let i=0;i<n;i++){const t=(i+(i?(hsh(i,sd+3)-.5)*.5:0))/n,o=i?(i%2?1:-1)*amp*(.45+.55*hsh(i,sd)):0,w=w0*(1-t*.8)/2,px=x0+dx*t+nx*o,py=y0+dy*t+ny*o;A.push([px+nx*w,py+ny*w]);B.push([px-nx*w,py-ny*w])}
- g.moveTo(A[0][0],A[0][1]);for(let i=1;i<n;i++)g.lineTo(A[i][0],A[i][1]);g.lineTo(x1,y1);for(let i=n-1;i>=0;i--)g.lineTo(B[i][0],B[i][1]);g.closePath()}
 /* one drawn bolt: ink, body, core */
 function fwBolt(x0,y0,x1,y1,w,sd,n,amp,C,D,lw){if(!(w>.6))return;const z=clamp(w*.05,.4,2.3),q=Math.abs(sd|0)*17+3+31*(Math.floor(T*9)%3),yl=C===AKY;
  /* the rough bolts of the fight (zb), not smooth bars: a great one is three thin strands that wind round each other, and it crackles (another shape nine times a second, never another brightness) */
@@ -14798,7 +14776,7 @@ function faPic(c,q){
 function faCnt(c,st,nob,f){
  const ox=-86,oy=-70,w=172,h=102,q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.round(w*q);cv.height=Math.round(h*q);
  const x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,B.stuck,drawB.gh];
- g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=st;B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;B.f=f||1;B.stuck=0;drawB.gh=1;drawB.nb=nob;drawB()}
+ g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=st;B.hf=0;B.re=B.re||k[2]>1;B.ph=1;B.guard=0;B.x=0;B.y=0;B.f=f||1;B.stuck=0;drawB.gh=1;drawB.nb=nob;drawB()}
  finally{g=o0;drawB.nb=0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,B.f,B.stuck,drawB.gh]=k}
  return{cv,ox,oy,w,h}}
 /* the weapon of pose pz in the world: x,y where its grip sits, a its angle in the body's frame, dx,dy its direction on screen (drawP's arm and hip maths) */
@@ -15308,7 +15286,7 @@ function fbPic(c,tr){
 function fbSnapB(c,s){
  const id='fbB_'+s;if(c[id])return c[id];const ox=-62,oy=-70,w=124,h=102,q=Math.max(1,S),cv=document.createElement('canvas');cv.width=Math.round(w*q);cv.height=Math.round(h*q);
  const x=cv.getContext('2d'),o0=g,k=[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh,B.stuck];
- g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=s;B.hf=0;B.ph=1;B.guard=0;B.x=0;B.y=0;drawB.gh=1;B.stuck=0;drawB()}
+ g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.s=s;B.hf=0;B.re=B.re||k[2]>1;B.ph=1;B.guard=0;B.x=0;B.y=0;drawB.gh=1;B.stuck=0;drawB()}
  finally{g=o0;[B.s,B.hf,B.ph,B.guard,B.x,B.y,drawB.gh,B.stuck]=k}
  return c[id]={cv,ox,oy,w,h}}
 /* the hero's feet now (the pose a scene gave) */
@@ -18527,7 +18505,6 @@ function akHit(b,u,R){const C=akPal(b.c);naFlash(R*(b.big?1.1:.85),u,C);akStar(R
 /* ---------- what a blow leaves where it lands. The picture lies along the way of the blow; R its size, u 0..1 its age */
 /* the colours of a mark: always the weapon's own, whatever colour the number has (skills and thrown things count in gold) */
 const wfC=b=>{const p=AKW[b.w];return p?p[b.big||b.c===WP[b.w==='fists'?4:b.w].hc?1:0]:akPal(b.c)};
-const wfDkL=(x0,y0,x1,y1,w,C)=>{if(w<.4)return;wfInk(C[2],2.6,mix(C[0],C[1],.34),()=>akLens(x0,y0,x1,y1,w));g.beginPath();akLens(lerp(x0,x1,.2),lerp(y0,y1,.2)-w*.4,lerp(x0,x1,.94),lerp(y0,y1,.94)-w*.12,w*.3);g.fillStyle=C[3];g.fill()};
 /* sword: one clean bowed cut, a heavy blow leaves two; the sparks are naHit's */
 GXH[0]=(b,u,R)=>{const C=wfC(b);naFlash(R*(b.big?.85:.66),u,C);naCut(R*(b.big?1.65:1.3),R*(b.big?.1:.085),.2,u,C);if(b.big)naCut(R*1.05,R*.055,.2,clamp(u*1.15-.1,0,1),C,R*.34)};
 /* spear: the point goes through and throws the air open in front of it */
@@ -21967,11 +21944,6 @@ function mcWings(){
  g.globalAlpha*=.86;g.lineJoin='round';g.lineCap='round';
  if(mR>1){g.save();g.translate(4,cnBy(-30,34));g.scale(-.74,.74);g.rotate(fp*.8+.1);mcWing(1,1,C,ol,fl);g.restore()}
  g.translate(-4,cnBy(-30,34));g.rotate(fp);mcWing(mR>1?.92:.62,mR>1,C,ol,fl);g.restore()}
-/* his off hand: a pale palm and three long claws, pointing along a */
-function mcClaw(x,y,a,C,ol){
- g.save();g.translate(x,y);g.rotate(a);g.fillStyle=C('#e6dce4');g.strokeStyle=ol;g.lineWidth=.9;
- for(const q of [-.6,0,.6]){const c=Math.cos(q),n=Math.sin(q);g.beginPath();g.moveTo(1.2*c+1.2*n,1.2*n-1.2*c);g.lineTo(8.4*c,8.4*n);g.lineTo(1.2*c-1.2*n,1.2*n+1.2*c);g.closePath();g.fill();g.stroke()}
- g.lineWidth=1.1;circ(0,0,2.8);g.fill();g.stroke();g.restore()}
 /* a thin red mist on the floor under him, thicker with each phase; in the Eclipse wisps of it rise */
 function mcMist(x,y,r){   /* flat wisps of blood creep out from under him; they were see-through red ellipses */
  const n=4+r*2,L=[];for(let i=0;i<n;i++){const d=i%2?1:-1,u=(T*(.3+.06*hsh(i,2))+hsh(i,9))%1,e=Math.sin(PI*Math.min(1,u*1.12)),l=(17+10*hsh(i,4)+4*r)*e,x0=x+d*(3+31*u+5*hsh(i,6)),y0=y-1-(i%3)*2.7-2*u;L.push([x0-d*l*.45,y0+1.4,x0+d*l*.55,y0-1.6-1.4*u,(1.5+.9*hsh(i,5))*e+.2])}
@@ -21996,7 +21968,7 @@ let TLE=null;const tlE=(x,y,w,r)=>{if(TLE){const m=g.getTransform();TLE.push({m:
 const CNI='#14060d',CNV=['#150a18','#2b1a32','#46304f','#7a6086'],CNK=['#0a0308','#1a0a16','#34192e','#6d4a66'],CNL=['#45081a','#96142d','#cf2c48'],CNG=['#6e400c','#d29c34','#ffe7a0'],CNS=['#83546a','#cfa9ab','#f4e4de','#ffffff'],CNW2=['#1c1226','#46365a','#6f5c84','#b8a4ce'],CNH=['#0a050d','#1b0d20','#3a2345','#84629a'];
 /* his build (the owner, 2026-12-26: "make his head proportion realistic though to his body"): about six heads tall. The painters of cloak, coat and legs draw in a measure of their own (shoulders at -32, hip at 1, sole at 34);
    cnB draws them CNB[0] wider and CNB[1] taller, from the floor up (sitting: from the hip, p), cnBy: where one of their heights comes to lie; s: he has sunk that much, the hem stays on the floor all the same. CNHQ: how large collar and head sit on those shoulders */
-const CNB=[.8,.76],CNHQ=[.64,.62],CNAZ=.78,CNBG=[1.1,1.22],cnBy=(y,p,Q)=>p-(p-y)*(Q||CNB)[1],cnB=(p,f,s,Q)=>{s=s||0;Q=Q||CNB;const k=CNQ;CNQ=Q===CNB?1.35:1;g.save();g.translate(0,p-s);g.scale(Q[0],Q[1]-s/66);g.translate(0,-p);try{f()}finally{CNQ=k}g.restore()};let CNQ=1;
+const CNB=[.8,.76],CNHQ=[.64,.62],CNAZ=.78,cnBy=(y,p)=>p-(p-y)*CNB[1],cnB=(p,f,s)=>{s=s||0;const k=CNQ;CNQ=1.35;g.save();g.translate(0,p-s);g.scale(CNB[0],CNB[1]-s/66);g.translate(0,-p);try{f()}finally{CNQ=k}g.restore()};let CNQ=1;
 const cnP=(C,ink,w)=>{g.fillStyle=C;g.fill();if(ink!==0){g.strokeStyle=ink||CNI;g.lineWidth=(w||1.4)*CNQ;g.stroke()}};
 /* the finishing scenes name points of his body as they were measured on the build of 2.4.0 (body 1.1 wide, 1.22 high, head .53): cnNow says where such a point lies on him today, cnNh how high above the floor.
    So whoever changes CNB or CNHQ moves the scenes along */
@@ -22038,12 +22010,8 @@ function cnDrape(p,q){const {C}=p,{cw,cw2}=q,w=q.wr||0,X=(a,b)=>a+(b-a)*w,tr=(q.
  cnRose(p,-7.6,-25.8,2.6)}
 /* and a fold of it on his far shoulder, over the arm with the rapier */
 function cnFlap(p,w){if(w<.05)return;const {C}=p;g.save();g.translate(7,-31.4);g.scale(w,w);g.translate(-7,31.4);g.beginPath();g.moveTo(4.8,-31.8);g.quadraticCurveTo(9.6,-34,12.8,-30.2);g.quadraticCurveTo(15.4,-26.4,15.6,-20.6);g.quadraticCurveTo(13.6,-22.6,11.6,-20.8);g.quadraticCurveTo(10.4,-24.4,8.4,-26);g.quadraticCurveTo(6.4,-28,4.8,-31.8);g.closePath();cnP(lg(5,-30,15,-22,C(CNK[2]),C(CNK[1])),CNI,1.6);g.strokeStyle=C(CNG[1]);g.lineWidth=.8;g.beginPath();g.moveTo(5.8,-30.8);g.quadraticCurveTo(7.4,-27.6,9.2,-26.2);g.quadraticCurveTo(10.8,-24.8,11.6,-22.8);g.stroke();g.restore()}
-/* the collar of the cloak. In the Duel broad and black, folded outwards, its points beside the chin; from the Blood Shield on it stands up like two wings, wider with every phase */
+/* the collar of the cloak: it stands up like two wings, wider with every phase */
 function cnCollar(p){const {C,m}=p,o=m*1.6;
- if(p.lo){for(const [s,x,y,nx] of [[1,17.4,-36.6,6.6],[-1,-15.4,-37.2,-4.8]]){
-  g.beginPath();g.moveTo(nx-s*2,-30);g.lineTo(nx,-41.4);g.quadraticCurveTo(nx+s*4,-41.8,x,y);g.quadraticCurveTo(x-s*1.6,y+4.6,x-s*6.6,y+9);g.lineTo(nx-s*2,-27);g.closePath();cnP(lg(nx,-42,x,-30,C(CNK[1]),C(CNK[2]),C(CNK[1])),CNI,1.6);
-  g.beginPath();g.moveTo(nx-s*1.6,-31);g.lineTo(nx+s*.2,-40.6);g.quadraticCurveTo(nx+s*2.4,-36,nx+s*1.6,-29);g.closePath();g.fillStyle=C(CNL[1]);g.fill();
-  g.strokeStyle=C(CNG[1]);g.lineWidth=.85;g.lineCap='round';g.beginPath();g.moveTo(nx+s*1.2,-41);g.quadraticCurveTo(nx+s*4.6,-40.8,x-s*1.1,y+.4);g.quadraticCurveTo(x-s*2.4,y+4.2,x-s*7,y+8.2);g.stroke()}return}
  for(const [s,x,y,b] of [[1,18+o,-59-m,-32],[-1,-19.5-o,-61-m,-32]]){
  g.beginPath();g.moveTo(s*3,b-2);g.quadraticCurveTo(s*7,b-14,x-s*1.5,y+6);g.quadraticCurveTo(x+s*1.4,y+2,x+s*3,y-2.4);g.bezierCurveTo(x+s*2.4,y+9,s*17,b-10,s*10.6,b+2);g.closePath();cnP(lg(0,y,0,b,C(CNK[2]),C(CNK[1])),CNI,1.8);
  g.beginPath();g.moveTo(s*3.4,b-2.6);g.quadraticCurveTo(s*7.4,b-13,x-s*1,y+7.4);g.quadraticCurveTo(x+s*.2,y+13,s*8.2,b-1.4);g.closePath();g.fillStyle=lg(0,y,0,b,C(CNL[2]),C(CNL[1]),C(CNL[0]));g.fill();
@@ -22076,12 +22044,11 @@ function cnKn(a,L,hy,ln,fl){const c=Math.cos(ln),s=-Math.sin(ln),R=(x,y)=>[x*c-(
  /* the corners of the skirts: fo fy in front, bo by behind, ni and bi beside the slit, kx ky over the knee that is in front */
  const at=(q,y)=>lerp(q[0][0],q[1][0],clamp((y-q[0][1])/Math.max(2,q[1][1]-q[0][1]),0,1)),fy=fl-11.4,by=fl-8.8,hi=Math.max(n[0][0],f[0][0]),lo=Math.min(n[0][0],f[0][0]),u=clamp((n[0][0]-f[0][0])/6+.5,0,1);
  const kx=Math.max(hi+4,9.4),ky=lerp(f[0][1],n[0][1],u)-1.4,fo=Math.max(at(n,fy)+3.9,at(f,fy)+3.9,hi+2.4,10.4),bo=Math.min(at(n,by)-4.4,at(f,by)-4.4,lo-3.8,-11.6),ni=clamp(hi*.5-2.4,-2,fo-7),bi=Math.min(clamp(lo*.5+1.6,bo+6,9),ni-1);return{fo,fy,bo,by,ni,bi,kx,ky:Math.min(ky,fy-4)}}
-const CNK0=cnKn([-.1,.06,.17,.05],1.2,1,0,34);
 /* the inside of the long coat, seen between his legs: drawn before them */
 function cnLin(p,H,cw,cw2){const {C}=p;g.beginPath();g.moveTo(-6.4,-8);g.bezierCurveTo(-9,-2,H.bo*.7,6,H.bo+1.6,H.by-1.6+cw*.2);g.quadraticCurveTo((H.bo+H.fo)*.5,H.fy-1.6,H.fo-1.4,H.fy-.8);g.bezierCurveTo(H.kx-1,H.ky,8,-2,6.4,-8);g.closePath();cnP(lg(0,-6,0,22,C('#1a050c'),C('#4a0c1e')),CNI,1.4)}
 /* the coat: black velvet, closed over the chest with two rows of gold buttons, lapels of black satin, a crimson sash, and long skirts that fall over his knees, edged in gold, with a slit in front for his steps. b his breath, cw cw2 the ripples, H the corners of the skirts (cnKn), 0: he sits */
 function cnCoat(p,b,cw,cw2,H){const {C}=p;g.lineJoin='round';
- if(H!==0){const {fo,fy,bo,by,ni,bi,kx,ky}=H||CNK0,r1=cw*.22,r2=cw2*.22;
+ if(H!==0){const {fo,fy,bo,by,ni,bi,kx,ky}=H,r1=cw*.22,r2=cw2*.22;
   /* the skirt behind */
   const K=()=>{g.moveTo(2,-11);g.lineTo(-6.9,-10.6);g.bezierCurveTo(-9.6,-3,bo*.74-1,7,bo+r1,by);g.quadraticCurveTo(lerp(bo,bi,.28),by-2.6,lerp(bo,bi,.52)+r2*.5,by+1);g.quadraticCurveTo(lerp(bo,bi,.78),by-2.8,bi+r2*.4,by-.6);g.quadraticCurveTo(bi*.6-1,6,0,-8);g.closePath()};
   g.beginPath();K();cnP(lg(bo*.8,0,bi+2,0,C(CNV[2]),C(CNV[1]),C(CNV[0])),CNI,1.5);
@@ -22117,10 +22084,10 @@ function cnRuby(p,cf){const {C}=p;g.lineJoin='round';
  for(const [a,b,c,d] of [[-6.2,-36.6,-.6,-1],[8.8,-36.2,4.2,1]]){g.beginPath();g.moveTo(a,b);g.quadraticCurveTo((a+c)/2,b+3.4,c,-31.8);g.lineTo(c+d*1.6,-27.6);g.lineTo(a-(-d)*.8,-31.4);g.closePath();cnP(lg(0,-37,0,-27,C('#ffffff'),C('#d3c8d8')),CNI,1.2)}}
 /* his head is a little smaller than it is drawn (CNHD: wide, high) and sits up on the neck (the third). CNE: where his eyes are in it (x, y, half their width); his face, the title page and the entrance read them here */
 const CNHD=[.97,.93,-1.5],CNE=[[-1.3,-45.4,3.4],[7.7,-45.6,2.7]],cnEyP=i=>[.4+CNHQ[1]*CNHD[0]*(CNE[i][0]-1.5),cnBy(-32.6,34)-.4+CNHQ[1]*(CNHD[2]+(CNE[i][1]+32)*CNHD[1])];   /* cnEyP: where that is on his body */
-/* an eye that glows under a heavy lid: long and flat, pointed at both corners, the inner one low; s 1 the near one, -1 the far one; op how far it is open. p.tl: the title page lays a fire over it (eyeFire), so there it is one red almond without a slit */
+/* an eye that glows under a heavy lid: long and flat, pointed at both corners, the inner one low; s 1 the near one, -1 the far one; op how far it is open. */
 function cnEye(p,i,s,op,hot){const {C}=p,[x,y,w]=CNE[i],X=u=>u*w*s;g.save();g.translate(x,y);g.scale(1,1.12);
  const al=()=>{g.moveTo(X(-1.06),-1*op);g.quadraticCurveTo(X(-.35),-2.5*op,X(.35),-1.3*op);g.quadraticCurveTo(X(.75),-.6*op,X(1.12),.85*op+.1);g.quadraticCurveTo(X(.2),1.7*op,X(-.5),.7*op);g.quadraticCurveTo(X(-.86),.1*op,X(-1.06),-1*op);g.closePath()};
- g.beginPath();al();g.strokeStyle=CNI;g.lineWidth=.85;g.stroke();g.fillStyle=C(p.tl?'#8e0d22':'#4a0818');g.fill();if(!p.tl){g.save();g.clip();g.fillStyle=hot;g.beginPath();g.ellipse(X(.06),-.35,w*.44,1.7,0,0,TAU);g.fill();g.fillStyle='#fff4ea';g.beginPath();akLens(X(.1),-1.75,X(.06),1.05,w*.15);g.fill();g.restore()}
+ g.beginPath();al();g.strokeStyle=CNI;g.lineWidth=.85;g.stroke();g.fillStyle=C('#4a0818');g.fill();{g.save();g.clip();g.fillStyle=hot;g.beginPath();g.ellipse(X(.06),-.35,w*.44,1.7,0,0,TAU);g.fill();g.fillStyle='#fff4ea';g.beginPath();akLens(X(.1),-1.75,X(.06),1.05,w*.15);g.fill();g.restore()}
  g.fillStyle=CNI;g.beginPath();g.moveTo(X(-1.27),-1.75*op-.1);g.quadraticCurveTo(X(-.45),-2.9*op-1.15,X(.4),-1.6*op-.95);g.quadraticCurveTo(X(.86),-.85*op-.5,X(1.17),.95*op+.15);g.quadraticCurveTo(X(.7),-.5*op,X(.3),-1.25*op);g.quadraticCurveTo(X(-.4),-2.3*op,X(-1.06),-.9*op);g.closePath();g.fill();g.restore()}
 /* the head, turned half to us (the owner, 2026-12-26: "make him a bit more humane", "not the eyes but the face structure", "too realistic"; he was a white ball; 2026-12-27: "make
    his face slightly sharper"): a grown man drawn as a cartoon. High cheekbones, a jaw with a corner, straight down to a narrow chin; thick brows that end in points, a nose like a wedge, one shadow down the side with a corner at the
@@ -22136,8 +22103,8 @@ function cnHead(p,ex,bl){const {C,m,t}=p,dz=p.dz?1:0,hot=m>1?'#ffcf86':m?'#ff7a6
  g.beginPath();f();g.strokeStyle=CNI;g.lineWidth=1.6;g.stroke();   /* the ink last, or the shadow eats half of it */
  /* the eyes */
  {const op=dz?.35:bl?.12:ex?1:.84;cnEye(p,0,1,op,hot);cnEye(p,1,-1,op,hot);tlE(CNE[0][0],CNE[0][1],CNE[0][2]+.2,.12);tlE(CNE[1][0],CNE[1][1],-CNE[1][2]-.2,-.12);if(p.fl!==1){halo(CNE[0][0]+.3,CNE[0][1],5+1.6*m,'#ff2a4a',.3+.17*m);halo(CNE[1][0],CNE[1][1],4.2+1.2*m,'#ff2a4a',.26+.17*m)}}
- /* the brows: thick, arched, pointed; drawn together in a move, lifted when he is dazed. e: on the title page their tails come down on the lashes when he laughs, for the skin between them read as a white arrow beside each burning eye */
- {const l=dz?-2:ex||m?1.7:0,u=ex||m?-.5:0,e=p.tl&&ex?1:0;g.fillStyle=C(CNH[0]);g.beginPath();for(const [x0,x1] of [[-6.1,2.4],[11.8,4.9]]){const d=x1>x0?1:-1;g.moveTo(x0-d*.3,-50.4+u+.9*e);g.quadraticCurveTo(x0+d*2.6,-52.7+u*.6+l*.3,x1+d*.5,-50.1+l);g.lineTo(x1-d*.9,-48.3+l);g.quadraticCurveTo(x0+d*3.4,-50.2+l*.5+1.4*e,x0-d*.3,-50.4+u+3*e);g.closePath()}g.fill()}
+ /* the brows: thick, arched, pointed; drawn together in a move, lifted when he is dazed. */
+ {const l=dz?-2:ex||m?1.7:0,u=ex||m?-.5:0;g.fillStyle=C(CNH[0]);g.beginPath();for(const [x0,x1] of [[-6.1,2.4],[11.8,4.9]]){const d=x1>x0?1:-1;g.moveTo(x0-d*.3,-50.4+u);g.quadraticCurveTo(x0+d*2.6,-52.7+u*.6+l*.3,x1+d*.5,-50.1+l);g.lineTo(x1-d*.9,-48.3+l);g.quadraticCurveTo(x0+d*3.4,-50.2+l*.5,x0-d*.3,-50.4+u);g.closePath()}g.fill()}
  /* the mouth: a crooked line over two small fangs; bared teeth in a move; dazed a wavy line */
  if(dz){g.strokeStyle=CNI;g.lineWidth=1.15;g.beginPath();g.moveTo(1,-36);g.quadraticCurveTo(2.6,-37.8,4,-36.4);g.quadraticCurveTo(5.6,-35,7.4,-36.9);g.stroke()}
  else if(ex||m>1){const mo=()=>{g.moveTo(-.6,-38.8);g.quadraticCurveTo(3.6,-37.3,7.7,-38.6);g.quadraticCurveTo(7.2,-34.2,4,-33.6);g.quadraticCurveTo(.5,-34.1,-.6,-38.8);g.closePath()};g.beginPath();mo();g.fillStyle=C('#4a0a16');g.fill();g.save();g.clip();g.fillStyle='#ffffff';g.beginPath();g.moveTo(-1,-40);g.lineTo(10,-40);g.lineTo(9.6,-36.5);g.lineTo(7,-36.3);g.lineTo(6.3,-34.2);g.lineTo(5.3,-36.2);g.lineTo(2.7,-36.2);g.lineTo(1.8,-34.1);g.lineTo(.9,-36.3);g.lineTo(-1,-36.5);g.closePath();g.fill();g.restore();g.beginPath();mo();g.strokeStyle=CNI;g.lineWidth=1.15;g.lineJoin='miter';g.stroke();g.lineJoin='round'}
@@ -22182,10 +22149,10 @@ function ciPose(){const u=ciU();if(drawB.ci===1){const k=ease(ciK(u,.3,.56));ret
  const k=ease(ciK(u,CIS0,CIS0+.2)),q=ease(ciK(u,CIS0+.26,CIT));return{a:lerp(lerp(-1.52,.62,k),.04,q),hx:lerp(lerp(6,13,k),11,q),hy:lerp(lerp(-19,-7,k),-4,q),ox:lerp(lerp(-13,-20,k),-13,q),oy:lerp(lerp(-8,-22,k),-6,q),hd:lerp(lerp(-.06,.16,k),0,q),wr:q}}
 /* him as he is now, one flat colour, on a canvas of its own (kept, freed when the duel begins) */
 function ciSil(c){const q=Math.max(1,S),ox=-86,oy=-116,w=172,h=158;if(!CIC||CIC.q!==q){CIC={q,cv:document.createElement('canvas')};CIC.cv.width=Math.round(w*q);CIC.cv.height=Math.round(h*q)}const x=CIC.cv.getContext('2d'),o0=g,k=[B.x,B.y,drawB.gh];
- x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,CIC.cv.width,CIC.cv.height);g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.x=B.y=0;drawB.gh=1;drawB()}finally{g=o0;[B.x,B.y,drawB.gh]=k}
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,CIC.cv.width,CIC.cv.height);g=x;try{x.setTransform(q,0,0,q,-ox*q,-oy*q);B.x=B.y=0;drawB.gh=1;drawB.rw=1;drawB()}finally{g=o0;[B.x,B.y,drawB.gh]=k;drawB.rw=0}
  x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-in';x.fillStyle=c;x.fillRect(0,0,CIC.cv.width,CIC.cv.height);return[CIC.cv,ox,oy,w,h]}
 /* his eyes alone, burning in the black; where the painter of his face puts them */
-function ciEyes(k){for(const i of [0,1]){const [ex,ey]=cnEyP(i),l=CNE[i][2]*CNHQ[1]*1.3,d=i?-1:1;g.beginPath();akLens(B.f*(ex-d*l),ey-1,B.f*(ex+d*l),ey+.7,1.2*k);g.fillStyle='#ff2c48';g.fill();g.beginPath();akLens(B.f*(ex-d*l*.55),ey-.6,B.f*(ex+d*l*.6),ey+.4,.6*k);g.fillStyle='#ffe3da';g.fill()}}
+function ciEyes(k){for(const i of [0,1]){const [x,y]=cnEyP(i),s=i?1:-1;g.save();g.scale(B.f,1);g.translate(x,y);g.scale(CNHQ[1]*CNHD[0],CNHQ[1]*CNHD[1]);eyeFire(s*1.15,-.2,-s*3.9,-s*.36,'#ff1f38',k,.85,1);g.restore()}}
 /* the black shape at x,y, sx wide and sy high of what it will be, with his eyes */
 function ciShape(x,y,sx,sy,gl){const P=ciSil('#0c0410');g.save();g.translate(x,y+34);g.scale(sx,sy);g.translate(0,-34);g.drawImage(P[0],P[1],P[2],P[3],P[4]);if(gl>0)ciEyes(gl);g.restore()}
 /* red streaks that whirl where the bats come together; bk 1 the half behind him */
@@ -22213,13 +22180,34 @@ function ciDraw(){const u=ciU();if(u>=CIB)return 0;const x=B.x,y=B.y;
  {const v=ciK(u,CIA-.06,CIB-.02);if(v>0&&v<1){const e=v*v*(3-2*v),q=1-e,x0=CIX-50,y0=G-82,x1=x+B.f*6,y1=y-19;ciRap(q*q*x0+2*q*e*lerp(x0,x1,.45)+e*e*x1,q*q*y0+2*q*e*(G-300)+e*e*y1,lerp(PI/2+.15,-PI/2-TAU*2,e))}}
  ciWhirl(x,y,w,0);return 1}
 /* over him once he stands: the black runs off him from the head down, then the light runs along the raised blade */
-function ciOver(){const u=ciU(),k=ciK(u,CIB+.06,CIB+.34);if(k<1){const P=ciSil('#0c0410'),y0=B.y+P[2]+P[4]*(.24+.72*k),n=9;g.save();g.beginPath();g.moveTo(B.x-90,B.y+60);g.lineTo(B.x-90,y0);for(let i=0;i<=n;i++){const X=B.x-60+120*i/n;g.quadraticCurveTo(X-6.6,y0+(i%2?15:-3)+7*hsh(i,5),X,y0+(i%2?-4:6))}g.lineTo(B.x+90,y0);g.lineTo(B.x+90,B.y+60);g.closePath();g.clip();g.drawImage(P[0],B.x+P[1],B.y+P[2],P[3],P[4]);g.translate(B.x,B.y);ciEyes(1);g.restore();ciWhirl(B.x,B.y,1-k,0)}
+function ciOver(){const u=ciU(),k=ciK(u,CIB+.06,CIB+.34);if(k<1&&cnDk())ciWhirl(B.x,B.y,1-k,0);else if(k<1){const P=ciSil('#0c0410'),y0=B.y+P[2]+P[4]*(.24+.72*k),n=9;g.save();g.beginPath();g.moveTo(B.x-90,B.y+60);g.lineTo(B.x-90,y0);for(let i=0;i<=n;i++){const X=B.x-60+120*i/n;g.quadraticCurveTo(X-6.6,y0+(i%2?15:-3)+7*hsh(i,5),X,y0+(i%2?-4:6))}g.lineTo(B.x+90,y0);g.lineTo(B.x+90,B.y+60);g.closePath();g.clip();g.drawImage(P[0],B.x+P[1],B.y+P[2],P[3],P[4]);g.translate(B.x,B.y);ciEyes(1);g.restore();ciWhirl(B.x,B.y,1-k,0)}
  const v=ciK(u,CIS0-.24,CIS0-.02);if(v>0&&v<1&&B.gxtp){const q=ciPose(),Y=lerp(q.hy,q.hy-66,v);akGlint(B.x+B.f*(q.hx+2),B.y+Y,4+9*Math.sin(PI*v),T*3,'#ff8a9a')}}
 /* its sounds, once each; from the rules' step */
 function ciSnd(t0){const u=ciU(),w=CIT-clamp(t0,0,CIT),at=a=>w<a&&u>=a;if(at(CIA-.05))sfx('fin_count_bats',{x:400,v:.8});if(at(CIA+.33))sfx('fin_rap_glint',{x:400,v:.5,p:.7});if(at(CIB-.05)){sfx('c_bats',{x:B.x,v:.7});shake=Math.max(shake,5)}if(at(CIS0-.24))sfx('fin_rap_glint',{x:B.x});if(at(CIS0))sfx('fin_rap_salute',{x:B.x});if(u>=CIT-.02)CIC=null}
 /* the Velvet Embrace: a whirl of flat streaks that turns faster towards him and drags everything in. bk 1: the half behind him, 0: the half before him */
 function cnPull(bk){const x=B.x,y=B.y+9,C=['#1a0a26','#5c2a8a','#9a48dc','#d09aff'],L=[[],[],[]];for(let i=0;i<26;i++){const u=(T*.8+hsh(i,61))%1,r=lerp(186,28,Math.pow(u,.8)),a=hsh(i,62)*TAU+T*2.7+u*u*4.6,da=(.5+.55*hsh(i,63))*(1+.7*u),w=(3.6+7.4*hsh(i,64))*Math.sin(PI*Math.min(1,u*1.02+.05));if((Math.sin(a+da*.5)<0?1:0)!==bk||w<.6)continue;L[Math.min(2,Math.floor(u*3))].push([r,a,a+da,w])}
  g.save();g.lineJoin='round';L.forEach((Q,j)=>{if(!Q.length)return;g.beginPath();for(const [r,a,b,w] of Q)akBl(x,y,r,a,b,.37,w,.7,-.15);g.strokeStyle=C[0];g.lineWidth=2;g.stroke();g.fillStyle=C[j+1];g.fill()});g.restore()}
+/* ---------- the shadow (2.7.0). The owner, 2026-12-28: outside the game he shall be nothing but "a shodow with glowing red eyes", then: "only make a shadow on phase one". So in the first phase of the fight,
+   his throne included, he is one too, and when the second begins the black runs off him from the head down: that is the moment one sees who has been fighting there.
+   Drawing only: his body, his blows and their warnings are the same. Nothing is drawn anew either: his own painters lay him on a small canvas (body(1) in drawB), there he becomes one dark shape; a thin red
+   edge goes round it, or he would drown in the dark hall, and his eyes burn where the painter of his face puts them (tlE, eyeSlit). Over it, in their own colours, what one has to see: the rapier with the hand
+   that holds it, the goblet, light, and daggers that stick in him (body(2)). B.re: he has been seen (set when he steps out, and when he dies: every finishing move shows the man). CNSH.on=0: never a shadow */
+const CNSH={on:1,a:null,ar:0,c:'#0a0413',rc:'#a3183a',bx:[-52,-60,40,46]};   /* bx: the room he needs without his blade, measured over every pose, and ten units more */
+/* how much of him is still a shadow: 1 in the first phase, between 1 and 0 while it runs off, 0 from then on */
+const cnDk=()=>!B||drawB.rw||!CNSH.on?0:B.ph===2&&B.s==='trans'&&!drawB.gh?1-ciK(1.8-B.t,.12,.92):B.ph===1&&!B.re?1:0;
+function cnShade(f,ec,z0){const m=g.getTransform(),z=Math.hypot(m.a,m.b),[a,b,c,d]=CNSH.bx,X=[],Y=[];for(const [x,y] of [[a,b],[c,b],[a,d],[c,d]]){X.push(m.a*x+m.c*y+m.e);Y.push(m.b*x+m.d*y+m.f)}
+ const x0=Math.floor(Math.min(...X)),y0=Math.floor(Math.min(...Y)),w=Math.ceil(Math.max(...X))-x0,h=Math.ceil(Math.max(...Y))-y0;if(!(w>0&&h>0&&w<6000&&h<6000))return;
+ let A=CNSH.a;if(!A)A=CNSH.a=document.createElement('canvas');if(A.width<w||A.height<h){A.width=Math.max(w,A.width);A.height=Math.max(h,A.height)}
+ const x=A.getContext('2d'),te=TLE,fill=k=>{x.globalCompositeOperation='source-in';x.fillStyle=akTint(B,k);x.fillRect(0,0,w,h)},put=(dx,dy)=>g.drawImage(A,0,0,w,h,x0+dx,y0+dy,w,h);let E=[];
+ x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-over';x.globalAlpha=1;x.clearRect(0,0,w,h);x.save();x.setTransform(m.a,m.b,m.c,m.d,m.e-x0,m.f-y0);TLE=[];try{onto(x,f)}finally{E=TLE||[];TLE=te}x.restore();
+ const al=g.globalAlpha,r=.7*z;g.save();g.setTransform(1,0,0,1,0,0);
+ fill(CNSH.rc);for(const [dx,dy,q] of ec){g.globalAlpha=al*q;put(dx*z0,dy*z0)}   /* his afterimages in a lunge: red shapes */
+ g.globalAlpha=al;for(const [dx,dy] of [[-r,-r],[r,-r],[-r,r],[r,r]])put(dx,dy);   /* the red edge: the same shape four times, a little aside */
+ fill(CNSH.c);put(0,0);
+ const o=B.s==='stagger'?.45+.2*Math.sin(T*9):!drawB.gh&&((T*.27)%1)<.04?.08:1,q=B.s==='idle'||B.s==='recover'||B.s==='intro'?1:1.18;
+ for(const e of E){const s=e.w<0?1:-1,M=e.m;g.save();g.setTransform(M[0],M[1],M[2],M[3],M[4]+x0,M[5]+y0);eyeFire(e.x+s*1.15,e.y-.2,-s*3.9*q,-s*.36,'#ff1f38',o,.85,1);g.restore()}g.restore()}
+/* the edge above which it has run off him already: long drops hang from it. k: how much is left */
+function cnRun(k){const Y=lerp(40,-66,k),n=11;g.beginPath();g.moveTo(-110,70);g.lineTo(-110,Y);for(let i=0;i<=n;i++){const X=-66+132*i/n;g.quadraticCurveTo(X-6,Y+(i%2?17:-4)+8*hsh(i,5),X,Y+(i%2?-5:7))}g.lineTo(110,Y);g.lineTo(110,70);g.closePath();g.clip()}
 function drawB(){
  {const wd=drawB.wd;drawB.wd=0;if(!wd&&!drawB.nw)mcWings()}
  const s=B.s,ci=s==='intro'?ciPose():null,sit=ci&&drawB.ci===1;if(ci&&!drawB.gh&&!drawB.ci&&ciDraw())return;
@@ -22228,8 +22216,9 @@ function drawB(){
  if(B.cg&&s!=='dying'&&!drawB.gh)for(const x of [B.cg.l,B.cg.r]){if(x<0||x>WW)continue;const c=B.cg,pu=.5+.5*Math.sin(T*20);
   if(c.w>0){const p=1-c.w/c.wm;zoWay([[x,G],[x,0]],TELC.r,2.6,46,.5+.5*pu);abRise(x-15,x+15,G-(G+20)*p,G,TELC.r,.12+.2*p,0,7)}
   else tbWallB(x,Math.min(1,.3+(T-(c.up||0))/.12)*clamp(c.t/.25,0,1))}
- if(!drawB.gh&&(s==='strike'||s==='grab2'||s==='dive3'||s==='sm2'||s==='fl2')){drawB.gh=1;drawB.nw=1;const x0=B.x,y0=B.y,dv=s==='dive3';
-  for(let n=2;n>=1;n--){if(s==='sm2'){B.x=x0-(B.svx||0)*.03*n;B.y=y0-(B.svy||0)*.03*n}else{B.x=x0-(dv?0:B.f*n*30);B.y=y0-(dv?n*46:0)}g.globalAlpha=.3/n;drawB()}B.x=x0;B.y=y0;g.globalAlpha=1;drawB.gh=0;drawB.nw=0}
+ const dk=cnDk(),ec=[],z0=dk?Math.hypot(g.getTransform().a,g.getTransform().b):1;
+ if(!drawB.gh&&(s==='strike'||s==='grab2'||s==='dive3'||s==='sm2'||s==='fl2')){const x0=B.x,y0=B.y,dv=s==='dive3';if(!dk){drawB.gh=1;drawB.nw=1}
+  for(let n=2;n>=1;n--){if(s==='sm2'){B.x=x0-(B.svx||0)*.03*n;B.y=y0-(B.svy||0)*.03*n}else{B.x=x0-(dv?0:B.f*n*30);B.y=y0-(dv?n*46:0)}if(dk)ec.push([B.x-x0,B.y-y0,.4/n]);else{g.globalAlpha=.3/n;drawB()}}B.x=x0;B.y=y0;if(!dk){g.globalAlpha=1;drawB.gh=0;drawB.nw=0}}
  if(s==='tp'){for(let i=0;i<6;i++){g.save();g.translate(B.x+Math.cos(T*9+i*1.05)*30,B.y-3+Math.sin(T*11+i*1.3)*23);g.scale((i%2?1:-1)*1.1,1.1);gxBat({a:T*40+i*2,hf:0});g.restore()}}
  if(s==='swarm2'){g.fillStyle='rgba(255,59,92,.4)';g.beginPath();g.ellipse(B.x-B.sd*30,G+1,62,6,0,0,TAU);g.fill();
   for(let i=0;i<10;i++){g.save();const z=1-i*.035;g.translate(B.x-B.sd*(i*9-4)+Math.sin(T*30+i)*4,G-13-(i*3%4)*7.6*(1-i*.085)+Math.cos(T*26+i*2)*3);g.scale(B.sd*1.12*z,1.12*z);gxBat({a:T*40+i*2,hf:0});g.restore()}return}
@@ -22253,26 +22242,33 @@ function drawB(){
  if(s==='tp')g.globalAlpha=.2+Math.abs(Math.sin(T*30))*.3;else if(s==='dying')g.globalAlpha=clamp(B.t/2.4,0,1);
  g.lineWidth=1.5;g.strokeStyle=ol;g.lineJoin='round';g.lineCap='round';
  const mr=mR?1.25:1,cw=Math.sin(T*5)*4,cw2=Math.sin(T*5+1.4)*4,lift=cb[7],cp={C,m:mR,t:T,fl:fl?1:0,ex:mA?1:0,dz:s==='stagger'?1:0,dr:1,wr};
- const cq={cw:cw*mr,cw2:cw2*mr,lift,wr,tr:cnTrail()};cnB(py,()=>cnCloak(cp,cq),sd);
+ const cq={cw:cw*mr,cw2:cw2*mr,lift,wr,tr:cnTrail()};
+ /* all of him. z 0: as he is; 1: only what makes his shape; 2: only what is seen of a shadow besides: light, steel, gold (cnShade) */
+ const body=(z,cp)=>{const sh=z<2,li=z!==1;g.lineWidth=1.5;g.strokeStyle=ol;g.lineJoin='round';g.lineCap='round';
+ if(sh)cnB(py,()=>cnCloak(cp,cq),sd);
  /* the legs: he hovers, the far one bent, both sway; they trail in a lunge and tuck for the smash. The long coat lies over them (cnKn) */
  const ls=Math.sin(T*2.2)*.09+cb[8],ha=hu?hu.a:[-.06+ls-1.1*ck1,.16+Math.abs(ls)*.4+1.5*ck1,-.1+ls*.6-.7*ck1,.62+ls*.4+1*ck1],kn=sit?0:cnKn(ha,hu?CNLK:1,hu?1:1+3*ck1,hu?cb[9]:0,hu?34-hu.d:34+lift*.2);
- cnB(py,()=>{if(sit){cnLeg(cp,-1,1,-1.28,.16,-.5,1);cnLeg(cp,2,-1,-1.6,.42+.06*Math.sin(T*2.1),-.35,0);return}cnLin(cp,kn,cw,cw2);if(hu){g.save();g.translate(0,1);g.rotate(-cb[9]);g.translate(0,-1);cnLegH(cp,-3.2,1,ha[2],ha[3],hu.lf,1);cnLegH(cp,3,1,ha[0],ha[1],hu.ln,0);g.restore()}else{if(wr<.8)cnLeg(cp,-3,1+3*ck1,ha[2],ha[3],.7,1);cnLeg(cp,3,1+3*ck1,ha[0],ha[1],.42,0)}});
+ if(sh)cnB(py,()=>{if(sit){cnLeg(cp,-1,1,-1.28,.16,-.5,1);cnLeg(cp,2,-1,-1.6,.42+.06*Math.sin(T*2.1),-.35,0);return}cnLin(cp,kn,cw,cw2);if(hu){g.save();g.translate(0,1);g.rotate(-cb[9]);g.translate(0,-1);cnLegH(cp,-3.2,1,ha[2],ha[3],hu.lf,1);cnLegH(cp,3,1,ha[0],ha[1],hu.ln,0);g.restore()}else{if(wr<.8)cnLeg(cp,-3,1+3*ck1,ha[2],ha[3],.7,1);cnLeg(cp,3,1+3*ck1,ha[0],ha[1],.42,0)}});
  /* the off hand: at his side, lifted to cast */
- const oh=sit?[cb[3],cb[4]]:[cb[3]*CNB[0],cnBy(cb[4],34)];   /* at his side, beside his head to cast */{const a=cnArm(cp,-8.8*CNB[0],cnBy(-28.6,py),oh[0],oh[1],9.6,0,1);if(sit)ciCupHand(oh,a);cnHand(cp,oh[0],oh[1],a,sit?0:up?1:s==='grab1'||s==='grab2'?.8:.2)}
- if(up)halo(oh[0],oh[1]-3,16+4*Math.sin(T*18),gb?'#c58bff':'#ff3b5c',.9);
- cnB(py,()=>cnCoat(cp,mB,cw,cw2,kn));cnB(py,()=>cnDrape(cp,cq),sd);
+ const oh=sit?[cb[3],cb[4]]:[cb[3]*CNB[0],cnBy(cb[4],34)];   /* at his side, beside his head to cast */{const a=sh?cnArm(cp,-8.8*CNB[0],cnBy(-28.6,py),oh[0],oh[1],9.6,0,1):CNSH.ar;if(z===1)CNSH.ar=a;if(sit&&li)ciCupHand(oh,a);if(sh)cnHand(cp,oh[0],oh[1],a,sit?0:up?1:s==='grab1'||s==='grab2'?.8:.2)}
+ if(up&&li)halo(oh[0],oh[1]-3,16+4*Math.sin(T*18),gb?'#c58bff':'#ff3b5c',.9);
+ if(sh){cnB(py,()=>cnCoat(cp,mB,cw,cw2,kn));cnB(py,()=>cnDrape(cp,cq),sd);
  g.save();g.translate(0,cnBy(-32.6,py));g.rotate(cb[5]-cb[9]*.6);g.translate(0,Math.sin(T*3-.8)*.6);g.save();g.scale(CNHQ[0],CNHQ[0]);g.translate(0,32);cnCollar(cp);cnRuby(cp,Math.sin(T*6)*.5);g.restore();
- g.translate(.4,-.4);g.scale(CNHQ[1],CNHQ[1]);g.translate(-1.5,32);cnHead(cp,cp.ex,((T*.27)%1)<.04);
- g.restore();g.lineWidth=1.5;g.strokeStyle=ol;
- for(let i=0;i<(B.stuck||0);i++){g.save();g.translate(-4+i*8,cnBy(-14,34));g.rotate(-.9+i*.5);gxDagIn();g.restore()}
+ g.translate(.4,-.4);g.scale(CNHQ[1],CNHQ[1]);g.translate(-1.5,32);cnHead(cp,cp.ex,!drawB.gh&&((T*.27)%1)<.04);   /* no blink in a picture that is cut of him: his eyes were shut for a whole finishing move, one time in twenty-five */
+ g.restore()}g.lineWidth=1.5;g.strokeStyle=ol;
+ if(li)for(let i=0;i<(B.stuck||0);i++){g.save();g.translate(-4+i*8,cnBy(-14,34));g.rotate(-.9+i*.5);gxDagIn();g.restore()}
  /* rapier arm */
  {const ra=cb[0]-cb[9],hx=cb[1],hy2=cb[2]-sk;if(!drawB.gh)B.gxtp=[hx+Math.cos(ra)*68,cb[2]+Math.sin(ra)*68];
-  cnArm(cp,8.6*CNB[0],cnBy(-28.6,py),hx,hy2,8.8,cb[11]||0,0);   /* the elbow hangs (cb[11] 0); it is lifted (1) to draw back and to cast */
-  if(!drawB.nb){g.save();g.translate(hx,hy2);g.rotate(ra);const rc=w?(fin?'#ffd24a':'#ffffff'):'#ff6680';
+  if(sh)cnArm(cp,8.6*CNB[0],cnBy(-28.6,py),hx,hy2,8.8,cb[11]||0,0);   /* the elbow hangs (cb[11] 0); it is lifted (1) to draw back and to cast */
+  if(!drawB.nb&&li){g.save();g.translate(hx,hy2);g.rotate(ra);const rc=w?(fin?'#ffd24a':'#ffffff'):'#ff6680';
    cntRap(rc,w||st?1.5:.8,st?88:0,fl);if(w||air)akGlint(69,0,7.5+2*Math.sin(T*26),T*2.6,akPal(rc));g.restore()}
-  cnGrip(cp,hx,hy2,ra);if(wr)cnB(py,()=>cnFlap(cp,wr));g.strokeStyle=ol}
- if(s==='cast'){halo(24,-16,22,'#ff3b5c',.6);cnBloom(cp,24,-16,7+2*clamp(1-B.t,0,1),T)}
+  cnGrip(cp,hx,hy2,ra);if(wr&&sh)cnB(py,()=>cnFlap(cp,wr));g.strokeStyle=ol}
+ if(s==='cast'&&li){halo(24,-16,22,'#ff3b5c',.6);cnBloom(z?cp0:cp,24,-16,7+2*clamp(1-B.t,0,1),T)}};
+ const cp0=cp,cpS=C=>Object.assign({},cp,{C,fl:1});
+ if(dk<1)body(0,cp);
+ if(dk>0){g.save();if(dk<1)cnRun(dk);cnShade(()=>body(1,cpS(c=>c)),ec,z0);g.restore();if(dk===1)body(2,cpS(()=>akTint(B,CNSH.c)))}
  g.restore();
+ if(dk>0&&dk<1)ciWhirl(B.x,B.y,Math.sin(PI*dk),0);
  if(drawB.gh)return;
  if(ci&&!sit)ciOver();
  bsRing(0);
@@ -28292,6 +28288,7 @@ const ICS={
  /* races: heads, looking right */
  'race:human':['rock',()=>{ik('M-3.6-12C-7-17.4-15-14.6-15.6-6.4C-13.4-8.4-11.4-8.4-9-7C-13.4-3.4-13.4 3-9.6 7Z','#ff7a32',[['M-16-6C-12-8-10-6-8-4L-10 6L-16 6Z','rgba(255,216,74,.8)']]);ik('M-9 6.4C-12-4-7-13.8 2-13.8C10-13.8 13.6-8.6 13.4-2L12.4 9.6C9 14.2-1 14.6-7 12Z','#dfe7f2',[['M-14 7L16 4L16 18L-14 18Z',ICSHD]]);ik('M.6-3.4L14-4.4L13.6-.4L2-.2Z',ICINK,0,1.4);ikl('M5.4-2.2L10-2.4','#6fe0ff',1.5,.1);ikl('M5 4.4L5 9.4M9 4L9 9',ICINK,1.3,.3);ik('M-8.4-6.4C-3-9.4 6-10 13.4-7.6L14-3.8C7-5.8-1-5.4-8-2.2Z','#ffd268')}],
  'race:vampire':['bad',()=>{ik('M-13.6 15C-16.4 6-15.4-2-11.4-6.6L-6 6L6 6L11.4-6.6C15.4-2 16.4 6 13.6 15Z','#c8243f');ik('M0-13.6C7.6-13.6 10.4-8 9.8-1.4C9.2 5 5 11.6 0 11.6C-5 11.6-9.2 5-9.8-1.4C-10.4-8-7.6-13.6 0-13.6Z','#f4ecf4',[['M4-14L14-14L14 14L2 12Z',ICSHD]]);ik('M-10.4-2.6C-11.6-13-6-16.4 0-16.4C6-16.4 11.6-13 10.4-2.6C8.6-6 6.4-8.4 3.4-9L0-4.4L-3.4-9C-6.4-8.4-8.6-6-10.4-2.6Z','#3a2440');for(const s of [-1,1]){g.save();g.scale(s,1);ik('M1.8-.4L7-2.4C7 .8 5 2 3.4 1.8Z','#ff3a4a',0,1);g.restore()}ikl('M-4.4 5.6C-2 6.8 2 6.8 4.4 5.6',ICINK,.8,.5);ik('M-3.6 6L-1.4 6.4L-2.4 9.8Z','#ffffff',0,1);ik('M3.6 6L1.4 6.4L2.4 9.8Z','#ffffff',0,1)}],
+ 'race:dusk':['bad',()=>{ik('M-13 15C-16.6 7-17-2-15.4-12.6C-13-4-10.4 2-6 7L0 9.4L6 7C10.4 2 13-4 15.4-12.6C17-2 16.6 7 13 15C6 16.4-6 16.4-13 15Z','#1d1020',0,.8);ik('M-3.6 12L-3.8 5.4C-5.2 3.4-6 .8-6.4-2L-8.2-3.6L-7.8-7C-8.6-13.6-5.2-16.8 0-16.8C5.2-16.8 8.6-13.6 7.8-7L8.2-3.6L6.4-2C6 .8 5.2 3.4 3.8 5.4L3.6 12Z','#1d1020',0,.8);for(const s of [-1,1]){g.save();g.scale(s,1);ik('M.9-1.8L7-6.6C6.8-2.4 5-1 3.4-1.2Z','#ff1c30',0,.1);g.restore()}}],
  'race:wolfkin':['rock',()=>{ik('M-9.4-3L-11.6-15.4L-2.6-9.6L4.4-15L6-6.4C11.6-3.6 15.6 .6 15.8 4.6C15 8 10 8.8 6.4 8.8C4.4 12.6-1 14.6-7.6 14.6C-12.4 9.6-13 2.4-9.4-3Z','#97a5ba',[['M-14 4C-6 6 2 8 6 9L2 18L-16 18Z','#e6edf7']]);ik('M12.6 1.6L16 3.6L13.6 6.2L10.6 4.2Z',ICINK,0,1);g.fillStyle='#ffd650';g.beginPath();g.moveTo(1.6,-2.6);g.lineTo(7,-1);g.lineTo(2.6,.6);g.closePath();g.fill();ik('M7.4 8.4L9 12L10.6 8.2Z','#ffffff',0,1.2);ikl('M6 7.6C9 8 11.6 7.6 13.6 6.4',ICINK,.7,.5)}],
  'race:goblin':['luck',()=>{for(const s of [-1,1]){g.save();g.scale(s,1);ik('M7.4-3.6C10.8-7 14-8.4 17.6-8.2C16.4-3 13 2.4 8 4Z','#7fce58');g.restore()}ik('M0-12.6C7.4-12.6 10.4-7.6 10-1.6C9.6 5.6 5.4 13 0 13C-5.4 13-9.6 5.6-10-1.6C-10.4-7.6-7.4-12.6 0-12.6Z','#8fe068',[['M4-14L14-14L14 14L2 13Z',ICSHD]]);for(const s of [-1,1]){g.save();g.scale(s,1);ik('M1.6-1.2C3.4-4.6 7.4-4.4 8-2.2C7 .8 3 1.4 1.6-1.2Z','#ffe14a',0,1.4);g.fillStyle=ICINK;circ(4.4,-1.6,1.1);g.fill();g.restore()}ik('M0 0L2 4.6L-2 4.6Z','#6fbf4a',0,1.2);ikl('M-5 7.4C-2 9.6 2 9.6 5 7.4',ICINK,.8,.6);ik('M-3.6 8L-1.6 8.8L-2.8 5.4Z','#fff',0,1)}],
  'race:sylph':['spd',()=>{ik('M-12.6 12.6C-15.6 2-10-8 1-12.6C6-14.6 11-15.6 15.4-15.4C14.6-11 12-8.6 8.6-7.4C10.6-7 12-6.4 13-5C10.6-1.6 7-.6 3.4-.6C5.4 .4 6.6 1.6 7 3.4C3.6 6.6-1.6 6.6-5 5.4C-8.4 7-11 9.4-12.6 12.6Z','#eafcff',[['M-14 14C-10 2-2-3 14-6L10 0L6 5L-6 7L-12 16Z',ICSHD]]);ikl('M-7.4 2.6C-3.4-2.6 2-5.6 8.4-7.2M-4.6 5C-1.6 2-.0 .2 3.4-.6',ICINK,.6,.6)}],
@@ -28351,6 +28348,8 @@ const ICLV={skill:[1,10],shield:[2,5],perk:[2,5],armor:[1,3],boon:[2,3],weapon:[
 for(const v of [1,2])try{document.documentElement.style.setProperty('--u-z'+v,uiPic(300,164,2,(w,h)=>uiZap(w,h,6,6.5,v,1)))}catch(e){}   /* the lightning round Storm's Rage's card: two pictures that take turns */
    ICH.none=['#a596b2','#2c2136','#241a2d'];UIW.forEach((c,i)=>{ICH['w'+i]=c});
 const ICWP={};   /* the pictures of the weapons: which weapon */
+/* the picture of a race. The vampire is a shadow with two red eyes until he is won: who has not beaten the Count has not seen such a face (the owner, 2026-12-28) */
+const rcIc=k=>icon('race',k==='vampire'&&!SAVE.races.includes(k)?'dusk':k);
 function icon(kind,id,lv){
  const el=kind==='isle'&&String(id).endsWith('!'),q=ICS[kind+':'+(el?id.slice(0,-1):id)],V=ICLV[kind],r=V&&lv>=V[0]?(lv>=V[1]?2:1):0,key=kind+':'+id+':'+(kind==='armor'?rvIk()+clamp(lv|0,0,3):r);if(!UINB&&key in ICN)return ICN[key];
  let url='';
@@ -28579,7 +28578,7 @@ function render(){spxArt();
  else if(mtab==='skills')$('sl').innerHTML=SK.map(s=>{const l=P.sk[s.k];return card(icon('skill',s.k,l),'Level '+l+' of 10',s.n,hdD('sk',s.k,s.d),'<button data-s="'+s.k+'"'+(P.sp<scost(l)||l>=10?' disabled':'')+'>'+(l>=10?'Highest level':'Upgrade'+uiSP(scost(l)))+'</button>')}).join('');
  else if(mtab==='admin')renderAdm();
  else $('rcl').innerHTML=Object.keys(RC).map(k=>{const own=k==='human'||SAVE.races.includes(k),on=SAVE.race===k;
-  return card(icon('race',k),own?(on?'Your race now':'Yours'):'Locked',RC[k].n,hdD('rc',k,RC[k].d+(own?'':'<br><b>To unlock it, '+RC[k].lock+(k==='fish'?' ('+Math.min(3,SAVE.fiN|0)+' so far).':k==='goblin'?' ('+Math.min(50,SAVE.gk|0)+' so far).':'.')+'</b>')),own?'<button data-race="'+k+'" class="'+(on?'on':'')+'">'+(on?'Chosen':'Choose')+'</button>':'',on?'eq':(own?'':'lk'))}).join('');
+  return card(rcIc(k),own?(on?'Your race now':'Yours'):'Locked',RC[k].n,hdD('rc',k,RC[k].d+(own?'':'<br><b>To unlock it, '+RC[k].lock+(k==='fish'?' ('+Math.min(3,SAVE.fiN|0)+' so far).':k==='goblin'?' ('+Math.min(50,SAVE.gk|0)+' so far).':'.')+'</b>')),own?'<button data-race="'+k+'" class="'+(on?'on':'')+'">'+(on?'Chosen':'Choose')+'</button>':'',on?'eq':(own?'':k==='vampire'?'lk dusk':'lk'))}).join('');
  /* while the island still has foes on it the camp is only good for spending skill points */
  const full=campFull();$('lockn').hidden=full;
  if(!full){$('lockn').textContent='Enemies are still here. You can spend skill points now (Skills tab). Beat them all to change your gear and your race.';
@@ -28673,7 +28672,7 @@ const ADT={
  bp:{d:k=>'With it a forge can make the '+AR[k].n+'.',h:'Blueprints',ids:()=>Object.keys(AR),n:k=>AR[k].n,ic:k=>icon('bp',k),tag:k=>AR[k].slot,own:k=>!!(SAVE.bp&&SAVE.bp[k]),use:()=>false,cap:()=>0,u:null,uh:''},   /* u: null: it has no second button */
  pk:{d:k=>PK[k].d,h:'Perks',ids:()=>Object.keys(PK),n:k=>PK[k].n,ic:k=>icon('perk',k),tag:()=>'',own:k=>SAVE.perks.includes(k),use:k=>P.pk.includes(k),cap:()=>2,u:['Use','In use'],uh:'in use',lv:[1,5],gl:k=>clamp(SAVE.pl[k]|0,1,5),sl:(k,n)=>{SAVE.pl[k]=n}},
  rl:{d:k=>RL[k].d,h:'Relics',ids:()=>Object.keys(RL),n:k=>RL[k].n,ic:k=>icon('relic',k),tag:()=>'',own:k=>SAVE.relics.includes(k),use:k=>P.eq.includes(k),cap:()=>relCap(),u:['Use','In use'],uh:'in use'},
- rc:{d:k=>RC[k].d,h:'Races',ids:()=>Object.keys(RC),n:k=>RC[k].n,ic:k=>icon('race',k),tag:()=>'',own:k=>k==='human'||SAVE.races.includes(k),keep:k=>k==='human',use:k=>SAVE.race===k,cap:()=>1,u:['Choose','Current'],uh:''}};
+ rc:{d:k=>RC[k].d,h:'Races',ids:()=>Object.keys(RC),n:k=>RC[k].n,ic:k=>rcIc(k),tag:()=>'',own:k=>k==='human'||SAVE.races.includes(k),keep:k=>k==='human',use:k=>SAVE.race===k,cap:()=>1,u:['Choose','Current'],uh:''}};
 /* buttons: o.on green (in use), o.rd red (takes something away), o.pr a toggle that is pressed, o.dis greyed out, o.lab what a screen reader says */
 const adBt=(a,t,o)=>{o=o||{};return'<button data-adm="'+a+'"'+(o.on?' class="on"':o.rd?' class="rd"':'')+(o.pr!==undefined?' aria-pressed="'+(o.pr?'true':'false')+'"':'')+(o.lab?' aria-label="'+o.lab+'"':'')+(o.dis?' disabled':'')+'>'+t+'</button>'},
  adEsc=t=>String(t||'').replace(/&/g,'&amp;').replace(/"/g,'&quot;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),
@@ -29144,7 +29143,7 @@ function hud(k){
   uiRib(W/2-tw/2-60,W/2+tw/2+60,152,32,'lr',.88,96);g.fillStyle='#ffffff';g.fillText(msg.t,W/2,Math.round(168+fs*.35),tw-24);g.globalAlpha=1}
  else if(k===5){g.globalAlpha=Math.min(1,svT);g.font='700 14.5px '+PNF;g.textAlign='right';g.strokeStyle='#000000';g.lineWidth=3;g.fillStyle='#7dff9b';g.strokeText('Game saved',W-12,H-12);g.fillText('Game saved',W-12,H-12);g.globalAlpha=1}}
 /* ---------- the title scene: the hero faces the Count under a blood moon, and the game's name is written across the sky ---------- */
-let TB=null,TLC=null;
+let TLC=null;
 function titleSky(){
  {const b=BGC&&BGC.far;halo(UIMO.x-(b?clamp(cam*b.par-b.x0,0,b.w-W):0),UIMO.y,UIMO.r*3,'#ff5a74',.1+.05*Math.sin(T*1.1))}   /* the moon's glow breathes */
  for(let i=0;i<6;i++){const sp=34+i*9,x=((T*sp+i*173)%(W+140))-70,y=150+(i*37)%120+Math.sin(T*1.3+i*2)*12,s=.55+.09*(i%3);g.save();g.translate(x,y);g.scale(s,s);gxBat({a:T*34+i*2,hf:0});g.restore()}}
@@ -29157,7 +29156,7 @@ function titleSky(){
    No rnd() anywhere here: hsh() only. The island behind (preview()) stays as it is for everything else; it is just not painted. */
 const TLS={on:1,wd:0,t:0,T0:-1,still:0,k:'',sky:null,ca:null,sea:null,nr:null,br:null,cl:[],L:null,M:null,sn:null,snK:'',vT:-9,vK:'',m:{},bz:null,err:''},
  TLN=['warlord','archmage','golem','necro','duelist','champion','hydra','count'],TLD=8,TLCY=TLN.length*TLD,TLST=7*TLD+4.3,   /* TLST: the moment shown when nothing may move */
- TLX=270,TLY=60,TLW=530,TLH=390,TLMO={x:628,y:236,r:118},TLCO={x:536,y:233,z:7.4},TLHZ=352,   /* the visitors' own layer (clear of the menu, which ends at x 325), the moon, the horizon */
+ TLX=270,TLY=60,TLW=530,TLH=390,TLMO={x:628,y:236,r:118},TLCO={x:592,y:230,z:1.42},TLHZ=352,   /* the visitors' own layer (clear of the menu, which ends at x 325), the moon, the horizon */
  /* z: how large, x and y: where the feet stand (far below the horizon), h: how far it sinks, e: its eyes in the body's own measure, c: their fire, w: the breath of its weapon */
  TLM={warlord:{z:5.2,x:562,y:440,h:400,e:[[3.2,-45.2],[7.6,-45]],c:'#ff8a3a'},archmage:{z:5.6,x:562,y:447,h:400,e:[[2.6,-43.6],[6.8,-43.4]],c:'#c79bff'},
   golem:{z:4.8,x:562,y:446,h:400,e:[[1.5,-44.3],[8.5,-44.3]],c:'#5ae8e0'},necro:{z:5.6,x:562,y:447,h:400,e:[[2.8,-43.8],[7,-43.6]],c:'#8dff8a'},
@@ -29284,12 +29283,17 @@ function tlKnight(x,y,t,tn,lf,wd){const ST=['#a9c4ee','#5f7fb8','#35487a','#1c27
  g.restore()}
 /* the stand-in for a mini boss: all a painter reads, made by hand (mk() would roll the dice) */
 /* an eye that burns, in the measure of the body it belongs to (it looks along +x): the almond, its white heart, and one flat tongue of fire, drawn out of the almond in one line, that streams back from its outer corner;
-   w below 0: that corner lies on the other side (a face seen from the front); hl: how far its light falls on the face */
-function eyeFire(x,y,w,r,c,q,f,hl){if(!(q>0))return;g.save();g.translate(x,y);g.rotate(r);if(w<0){g.scale(-1,1);w=-w}const h=w*q;halo(0,-.1*h,h*(hl||3.2),c,.55*f);g.lineJoin='round';
+   w below 0: that corner lies on the other side (a face seen from the front); n: the long narrow eye of a shadow (eyeSlit) */
+function eyeFire(x,y,w,r,c,q,f,n){if(!(q>0))return;g.save();g.translate(x,y);g.rotate(r);if(w<0){g.scale(-1,1);w=-w}if(n){eyeSlit(w*2,c,q,f);g.restore();return}const h=w*q;halo(0,-.1*h,h*3.2,c,.55*f);g.lineJoin='round';
  {const l=h*(2.35+.85*f);g.beginPath();g.moveTo(-h*.05,-h*.475);g.quadraticCurveTo(-h*.95,-h*.5,-l,-l*.4);g.quadraticCurveTo(-h*1.25,-h*.05,-h*.295,h*.182);g.closePath();g.fillStyle=c;g.fill()}
  g.beginPath();g.moveTo(-h,-.12*h);g.quadraticCurveTo(-.1*h,-.78*h,h,-.22*h);g.quadraticCurveTo(.25*h,.62*h,-h,-.12*h);g.closePath();g.fillStyle=c;g.fill();
  g.beginPath();g.moveTo(-h*.5,-.12*h);g.quadraticCurveTo(0,-.46*h,h*.62,-.18*h);g.quadraticCurveTo(.1*h,.3*h,-h*.5,-.12*h);g.closePath();g.fillStyle='#fff6e0';g.fill();g.restore()}
 /* where the eyes of this enemy are right now, in its own measure (painted once on a tiny canvas; only the reports of tlE are used) */
+/* an eye in a shadow's face (eyeFire's n): a slit W long, cut straight by the brow, its middle white-hot, a thread of fire off its outer corner; q how far it is open */
+function eyeSlit(W,c,q,f){const H=W*.27*q,l=W*(.07+.08*f),sh=(k,z)=>{g.beginPath();g.moveTo(.44*W*k,.017*W*k);
+  if(z){g.quadraticCurveTo(.08*W,-.6*H,-.46*W,-.3*H);g.quadraticCurveTo(-.62*W,-.32*H-l*.1,-.56*W-l,-.4*H-l*.6);g.quadraticCurveTo(-.66*W,-.02*H-l*.12,-.48*W,.16*H)}else g.quadraticCurveTo(.1*W*k,-.62*H*k,-.56*W*k,-.16*H*k);
+  g.quadraticCurveTo(-.2*W*k,.86*H*k,.12*W*k,.62*H*k);g.quadraticCurveTo(.34*W*k,.44*H*k,.44*W*k,.017*W*k);g.closePath()};
+ halo(0,0,W*1.5,c,.6*f*q);halo(0,0,W*.8,c,.45*f*q);sh(1,1);g.fillStyle=c;g.fill();sh(.72);g.fillStyle='#ff5a4e';g.fill();sh(.46);g.fillStyle='#ffe9d2';g.fill()}
 function foeEyes(o){const d=document.createElement('canvas');d.width=d.height=4;const L=TLE=[];try{onto(d.getContext('2d'),()=>eBody(o))}finally{TLE=null}return L.map(e=>[e.m[0]*e.x+e.m[2]*e.y+e.m[4],e.m[1]*e.x+e.m[3]*e.y+e.m[5],e.w,e.r])}
 function tlFoe(k){let o=TLS.m[k];if(!o)o=TLS.m[k]={t:k,x:900,y:G,vy:0,hp:1,mh:1,f:-1,s:'idle',tm:1,guard:0,a:1.7,cd:0,on:true,d:0,sc:SC[k]||1,mini:1,ph:1,phz:0,stuck:0,reach:80,ng:.6,hf:0,af:0,tel:'',sv:null,px:900,inv:0};return o}
 /* far lightning, right of the menu and left of the moon: one thin bolt every nine seconds or so, never a white screen */
@@ -29313,21 +29317,47 @@ function tlHydra(w,t){const K=.44,u=w.u,al=g.globalAlpha;
 /* where the Hydra's necks leave the water: a ring of thin lines round each, lying flat */
 function tlRings(w,t){const u=w.u;for(const [x,d] of [[540,.5],[640,1.7],[728,2.9]]){const up=clamp((u-d)/.6,0,1)*(1-clamp((u-6.9)/.5,0,1));if(up<=0)continue;
   for(let k=0;k<2;k++){const f=((t*.45+k*.5+x*.01)%1),r=18+f*30;g.strokeStyle=hexA('#c98aa8',.5*up*(1-f));g.lineWidth=1.4;g.beginPath();g.ellipse(x,406,r,r*.16,0,0,TAU);g.stroke()}}}
-/* the Count behind his castle, as large as the moon: his mask in its light, the high collar, and wings he spreads across it (the shapes of his own bats, gxV…). 0,0 the middle of the mask */
-const tlCoAt=(w,t)=>[TLCO.x+(1-w.p)*14,TLCO.y+(1-w.p)*330+Math.sin(t*1.1)*3];
-function tlCount(w,t){const Z=TLCO.z,[X,Y]=tlCoAt(w,t),op=ease(clamp((w.u-1.5)/2,0,1))*(1-ease(clamp((w.u-5.3)/1.6,0,1))),f=lerp(-.42,.33,op)+.05*Math.sin(t*1.5),C=c=>c,z=5.1;g.save();g.translate(X,Y);
- /* the wings, the seams of the skin, the arm along the front */
- for(const s of [1,-1]){g.save();g.translate(s*14,34);g.scale(Z,Z);const V=gxVWing(s,f,1.32),A=V[1];g.beginPath();gxVHem(V);gxFill(radg(A[0],A[1],2,27,'#a5142e','#7a1026','#42081a'),.5);g.fillStyle='rgba(24,2,12,.75)';g.beginPath();gxVFold(V);g.fill();g.fillStyle='#14060d';g.beginPath();gxVArm(V,1.5);g.fill();g.restore()}
- /* his cloak falls into the sea, lined with crimson, a gold edge */
- g.beginPath();g.moveTo(-26,44);g.bezierCurveTo(-64,52,-84,92,-96,150);g.quadraticCurveTo(-106,206,-130,266);g.lineTo(130,266);g.quadraticCurveTo(104,206,92,150);g.bezierCurveTo(80,92,58,52,22,44);g.closePath();gxFill(lg(-90,40,90,220,'#34192e','#1a0a16','#0a0308'),3);
- for(const s of [-1,1]){g.beginPath();g.moveTo(s*20,60);g.bezierCurveTo(s*46,86,s*56,150,s*66,266);g.lineTo(s*24,266);g.quadraticCurveTo(s*22,140,s*10,80);g.closePath();g.fillStyle=lg(0,60,0,240,'#96142d','#45081a');g.fill();g.strokeStyle='#d29c34';g.lineWidth=3;g.beginPath();g.moveTo(s*20,60);g.bezierCurveTo(s*46,86,s*56,150,s*66,266);g.stroke()}
- /* he himself, the same head, collar and coat as in the hall, turned to the menu */
- const p={C,m:0,t,fl:1,tl:1,lo:1},ex=w.u>3.4&&w.u<5.4?1:0;g.scale(-z/.66,z/.66);g.translate(-2.4*.66,-cnBy(-32.6,34,CNBG)+9.2);cnB(34,()=>cnCoat(p,Math.sin(t*1.6)*.6,0,0),0,CNBG);g.save();g.translate(0,cnBy(-32.6,34,CNBG));g.rotate(.03*Math.sin(t*.9)-.05);g.save();g.scale(.72,.72);g.translate(0,32);cnCollar(p);cnRuby(p,0);g.restore();g.translate(.4,-.4);g.scale(.66,.66);g.translate(-1.5,32);cnHead(p,ex,((t*.21)%1)<.03);g.restore();   /* a giant's shoulders, his head larger than it would be, so that it reads from the menu */
- g.restore()}
+/* the Count behind his castle. The owner, 2026-12-28: "make it so that all apearences of count in outside the game, like the outside game padge on github and the menu only have a shodow with
+   glowing red eyes": who has not stood before him does not know his face. So he is one black shape here, made to be read as a shape: combed hair between the two tall points of a collar, a cloak,
+   wide wings; and two eyes that open when he is up (eyeSlit). None of the painters of his real look (cn) is asked. He does not climb out of the sea like the others: a stain between the rocks
+   grows up into the sky, as a shadow does when the light sinks (tlCoM). 0,0 is the bridge of his nose */
+const TLSH='#0a0413',
+ tlCoEy=u=>ease(clamp((u-2.7)/.2,0,1))*(1-ease(clamp((u-6.1)/.25,0,1)))*(1-.96*Math.max(0,1-Math.abs(u-4.9)*8)),   /* how far his eyes are open, u seconds into his turn: he comes up in the dark, then they open; one slow blink */
+ tlCoM=(w,t)=>{const p=w.p;g.translate(TLCO.x,TLHZ);g.scale(lerp(.42,1,p),lerp(.02,1,p)*(1+.006*Math.sin(t*1.1)));g.translate(0,TLCO.y-TLHZ)},
+ tlCoHd=t=>{g.scale(TLCO.z,TLCO.z);g.rotate(-.04+.02*Math.sin(t*.9))};   /* the measure of his head: 54 units wide */
+function tlCount(w,t){const op=ease(clamp((w.u-1.4)/2,0,1))*(1-ease(clamp((w.u-5.4)/1.6,0,1))),br=Math.sin(t*1.1),L=q=>[lerp(q[0][0],q[1][0],op),lerp(q[0][1],q[1][1],op)],Q=(c,p)=>g.quadraticCurveTo(c[0],c[1],p[0],p[1]);
+ g.save();tlCoM(w,t);g.fillStyle=TLSH;
+ /* the wings: [folded, open] for shoulder, wrist, tip and the three points of the skin; the right one stands steeper, behind the towers */
+ for(const [s,V] of [[-1,[[[34,66],[34,66]],[[88,36],[150,-58]],[[132,132],[288,-84]],[[118,170],[262,24]],[[98,190],[212,84]],[[72,200],[150,120]]]],[1,[[[34,66],[34,66]],[[88,36],[112,-74]],[[120,120],[204,-118]],[[112,160],[214,-20]],[[96,186],[176,46]],[[72,200],[128,110]]]]]){
+  const [Sh,A,T,a,b,c]=V.map(L),fl=br*3*op,dip=(p,q,v)=>[lerp((p[0]+q[0])/2,A[0],v),lerp((p[1]+q[1])/2,A[1],v)];A[1]+=fl;T[1]+=fl*2.2;a[1]+=fl*1.4;for(const q of [Sh,A,T,a,b,c])q[0]*=s;
+  g.beginPath();g.moveTo(...Sh);Q([lerp(Sh[0],A[0],.5),lerp(Sh[1],A[1],.18)],A);Q([lerp(A[0],T[0],.42),lerp(A[1],T[1],.42)-26*op],T);Q(dip(T,a,.34),a);Q(dip(a,b,.42),b);Q(dip(b,c,.4),c);Q([s*70,150],[s*54,190]);g.closePath();g.fill();
+  /* the claw at the wrist grows out of the edge */
+  g.beginPath();g.moveTo(A[0]-s*9,A[1]+14);Q([A[0]-s,A[1]-8],[A[0]+s*5,A[1]-27]);Q([A[0]+s*5,A[1]-10],[A[0]+s*13,A[1]-3]);g.lineTo(A[0]+s*6,A[1]+16);g.closePath();g.fill()}
+ /* the cloak from the shoulders into the sea */
+ g.beginPath();g.moveTo(-16,50);g.quadraticCurveTo(-46,66,-86,76);g.quadraticCurveTo(-106,92,-112,134);g.lineTo(-120,190);g.lineTo(120,190);g.lineTo(112,134);g.quadraticCurveTo(106,92,86,76);g.quadraticCurveTo(46,66,16,50);g.closePath();g.fill();
+ /* the collar: two tall points; the light behind him comes through between them and the head */
+ g.save();g.scale(TLCO.z,TLCO.z);g.beginPath();g.moveTo(-16.6,20);g.bezierCurveTo(-32,2,-51,-34,-59,-66);g.bezierCurveTo(-57,-36,-63,16,-84,60);g.lineTo(84,60);g.bezierCurveTo(63,16,58,-38,61,-68);g.bezierCurveTo(53,-35,33,2,17.4,20);g.closePath();g.fill();g.restore();
+ /* the head: short hair combed back in three waves, under it the jaw, down into the collar */
+ g.save();tlCoHd(t);g.beginPath();g.moveTo(-12,34);g.quadraticCurveTo(-16.6,21,-20.4,9);g.quadraticCurveTo(-22.8,1,-23.4,-5.4);g.quadraticCurveTo(-26.2,-8.6,-26.2,-16);g.quadraticCurveTo(-26,-27,-19.6,-35);g.quadraticCurveTo(-13.4,-41.4,-5.2,-42.4);g.quadraticCurveTo(1.4,-47.4,10,-46);g.quadraticCurveTo(15.6,-45.4,18.2,-41.8);
+ g.quadraticCurveTo(25.8,-37.4,27.8,-26);g.quadraticCurveTo(29.2,-14.6,27.2,-8.6);g.quadraticCurveTo(25.6,-6,25,-4.6);g.quadraticCurveTo(24.2,2,22,9.6);g.quadraticCurveTo(18,21.6,13,34);g.closePath();g.fill();
+ tlE(-11.4,-4.6,9.6,.37);tlE(10.8,-4.6,-10.2,-.37);g.restore();
+ g.restore();
+ /* a haze behind the towers of his castle, or they would drown in him */
+ g.save();g.globalCompositeOperation='source-atop';g.fillStyle=radg(748,306,30,190,'#3e184e','#2a0f35','rgba(10,4,19,0)');g.fillRect(TLX,TLY,TLW,TLH);g.restore()}
+/* the light of his eyes on his brow: it ends at the peak of his hair. All one ever sees of a face */
+function tlCoGl(w,t){const o=tlCoEy(w.u);if(o<=.02)return;g.save();g.translate(-TLX,-TLY);tlCoM(w,t);tlCoHd(t);g.beginPath();g.moveTo(-13,20);g.quadraticCurveTo(-19.4,6,-19.4,-9);g.quadraticCurveTo(-20.6,-20,-13.8,-25);g.quadraticCurveTo(-6.6,-24.6,-1.2,-14.6);g.quadraticCurveTo(5.6,-25,14.2,-25.6);g.quadraticCurveTo(21.6,-20.6,20.8,-9);g.quadraticCurveTo(20.6,6,14,20);g.closePath();
+ g.globalAlpha=o;g.fillStyle=radg(-1,-8,3,27,'rgba(150,10,34,.5)','rgba(110,7,28,.34)','rgba(60,4,20,0)');g.fill();g.restore()}
+/* behind him: it grows dark round the moon, and the sky burns when his eyes open */
+function tlCoSk(w){const p=w.p;if(p<=0)return;g.fillStyle=radg(TLMO.x,TLMO.y,TLMO.r*.9,TLMO.r*3.4,'rgba(6,2,14,0)','rgba(6,2,14,'+(.3*p).toFixed(3)+')','rgba(6,2,14,'+(.46*p).toFixed(3)+')');g.fillRect(0,0,W,TLHZ);halo(TLCO.x+6,TLCO.y-30,190,'#ff3048',p*(.12+.3*tlCoEy(w.u)))}
+/* on the water: his shadow, and his two eyes */
+function tlCoSe(w,t){const p=w.p,o=tlCoEy(w.u);if(p<=0)return;const X=TLCO.x-24;g.fillStyle='rgba(9,3,17,.6)';g.beginPath();for(let i=0;i<9;i++){const y=TLHZ+3+i*i*.95+i*2.4,v=(118-i*11)*(.86+.14*Math.sin(t*.9+i*1.7))*p,x=X+Math.sin(t*.5+i)*5;akLens(x-v,y,x+v,y,1.6+i*.34)}g.fill();
+ if(o>.02)for(const s of [-1,1])for(let i=0;i<4;i++){const x=TLCO.x+s*17+Math.sin(t*1.3+i*2+s)*2.2,v=(12-2.2*i)*(.7+.3*Math.sin(t*2.1+i*1.7+s)),y=361+i*8.5+i*i*.8;g.fillStyle=hexA('#ff2a44',(.72-.15*i)*o);g.beginPath();akLens(x-v,y,x+v,y,1.35);g.fill()}}
+/* a bat of his, a shadow too: a black shape, two red sparks */
+function tlBat(a){const f=Math.sin(a);g.save();g.translate(0,Math.cos(a)*1.2);g.fillStyle=TLSH;for(const s of [1,-1]){g.beginPath();gxVHem(gxVWing(s,f,1));g.fill()}g.beginPath();gxVBody(0);g.fill();g.fillStyle='#ff2440';g.beginPath();gxVEyes(.9);g.fill();g.restore()}
 /* his bats: out of the castle one after another, a swing out over the moon and away past the right edge (never through the lettering) */
 function tlBats(w,t){if(w.k!=='count')return;for(let i=0;i<13;i++){const v=(w.u-2-i*.21)/3.1;if(v<=0||v>=1)continue;
-  const a=hsh(i,81),b=hsh(i,82),x=708-Math.sin(v*PI)*(50+70*a)+v*v*(150+30*b)+Math.sin(v*5+i)*8,y=206-v*(50+50*b)-Math.sin(v*PI)*(14+22*a),s=lerp(.22,.6+.34*a,v);
-  g.save();g.translate(x,y);g.rotate(-.25+.2*Math.sin(v*4+i));g.scale(s,s);gxBat({a:t*(13+3*a)+i*2,hf:0});g.restore()}}
+  const a=hsh(i,60),b=hsh(i,61),x=708-Math.sin(v*PI)*(50+70*a)+v*v*(150+30*b)+Math.sin(v*5+i)*8,y=206-v*(50+50*b)-Math.sin(v*PI)*(14+22*a),s=lerp(.22,.6+.34*a,v);
+  g.save();g.translate(x,y);g.rotate(-.25+.2*Math.sin(v*4+i));g.scale(s,s);tlBat(t*(13+3*a)+i*2);g.restore()}}
 /* the visitor on its own layer, repainted thirty times a second (it is slow and heavy), then darkened to a shape with edges of moonlight and burning eyes */
 function tlVis(w,t,force){const k=w.k,L=TLS.L,M=TLS.M;
  if(w.p<=0&&k!=='hydra'){TLS.vK='';return 0}
@@ -29342,30 +29372,31 @@ function tlVis(w,t,force){const k=w.k,L=TLS.L,M=TLS.M;
    const px=d.x+Math.sin(t*.5)*3,py=d.y+(1-w.p)*d.h+wi*12;
    g.translate(px,py);g.rotate(-.035*wi+Math.sin(t*.7)*.008);g.scale(-d.z,d.z);try{eBody(o)}catch(e){TLS.err=String(e)}}
   g.restore()});
- /* darken: a shape first, lighter where the moon reaches it */
- const dk=k==='hydra'?[.3,.62]:k==='count'?[0,.52]:[.52,.9],rim=k==='hydra'?'#d8ffc8':'#ff9aa6',a=1.1*L.q,b=(k==='hydra'?3.2:4.6)*L.q,m=M.x;
+ /* darken: a shape first, lighter where the moon reaches it. The Count is a shadow already: no light on him */
+ if(k!=='count'){const dk=k==='hydra'?[.3,.62]:[.52,.9],rim=k==='hydra'?'#d8ffc8':'#ff9aa6',a=1.1*L.q,b=(k==='hydra'?3.2:4.6)*L.q,m=M.x;
  m.save();m.setTransform(1,0,0,1,0,0);m.globalAlpha=1;m.globalCompositeOperation='copy';m.drawImage(L.c,a*.7,a);m.globalCompositeOperation='destination-out';m.drawImage(L.c,b*.7,b);m.globalCompositeOperation='source-in';m.fillStyle=rim;m.fillRect(0,0,cw,ch);m.restore();
  x.save();x.setTransform(1,0,0,1,0,0);x.globalCompositeOperation='source-atop';const q=x.createLinearGradient(0,0,cw*.25,ch);q.addColorStop(0,'rgba(14,6,32,'+dk[0]+')');q.addColorStop(.75,'rgba(12,5,28,'+dk[1]+')');x.fillStyle=q;x.fillRect(0,0,cw,ch);
- x.globalAlpha=k==='hydra'?.5:.85;x.drawImage(M.c,0,0);x.restore();
+ x.globalAlpha=k==='hydra'?.5:.85;x.drawImage(M.c,0,0);x.restore();}
  /* the eyes burn, exactly where this picture has them (tlE) */
  const EY=TLE||[];TLE=null;
- onto(x,()=>{const f=.8+.2*Math.sin(t*(k==='count'?3.1:5.2)),c=k==='count'?'#ff2440':(TLM[k]||{}).c;if(c)for(const e of EY){g.save();g.setTransform(...e.m);eyeFire(e.x,e.y,e.w*(k==='count'?1.02:1.25),e.r,c,1,f,k==='count'?2.6:0);g.restore()}});
+ onto(x,()=>{const cn=k==='count';if(cn)tlCoGl(w,t);const f=.8+.2*Math.sin(t*(cn?3.1:5.2)),c=cn?'#ff1f38':(TLM[k]||{}).c;if(c)for(const e of EY){g.save();g.setTransform(...e.m);eyeFire(e.x,e.y,e.w*(cn?1:1.25),e.r,c,cn?tlCoEy(w.u):1,f,cn);g.restore()}});
  return 1}
 /* the whole picture at clock t */
 function tlScene(t,force){const w=tlWho(t),k=w.k,p=w.p,mn=!!TLM[k],lay=()=>{g.drawImage(TLS.L.c,TLX,TLY,TLW,TLH)};
  blit(TLS.sky,0,0);halo(TLMO.x,TLMO.y,TLMO.r*2.6,'#ff5a74',.1+.05*Math.sin(t*1.1));
  tlBolt(t);
- {const x=-((t*3.2)%W);blit(TLS.cl[0],x,116);blit(TLS.cl[0],x+W,116)}
- {const x=-((t*6.5)%W);blit(TLS.cl[1],x,214);blit(TLS.cl[1],x+W,214)}
+ {const x=-Math.round((t*3.2)%W*S)/S;blit(TLS.cl[0],x,116);blit(TLS.cl[0],x+W,116)}
+ {const x=-Math.round((t*6.5)%W*S)/S;   /* on whole dots: else a thin line stood in the sky where the picture of the clouds begins anew */blit(TLS.cl[1],x,214);blit(TLS.cl[1],x+W,214)}
  const on=tlVis(w,t,force);
- if(on&&k==='count')lay();
+ if(on&&k==='count'){tlCoSk(w);lay()}
  blit(TLS.ca,550,110);
  {const f=Math.sin(t*3.1),f2=Math.sin(t*3.1-1.2);g.beginPath();g.moveTo(709,107);g.quadraticCurveTo(701,104+f*2,692+f2,108+f*2.4);g.quadraticCurveTo(701,110+f2*2,709,114);g.closePath();gxFill('#c41c36',1.1)}   /* the pennant on the keep */
  tlFlame(637,276,7,t,1);tlFlame(659,276,7,t,4);
  if(on&&mn)lay();
  blit(TLS.sea,0,326);
  /* the moon on the water: a few flat lines that breathe */
- for(let i=0;i<9;i++){const y=TLHZ+4+i*i*1.05+i*2,wv=(26-i*1.2)*(.55+.45*Math.sin(t*1.1+i*1.9))+6,x=TLMO.x-8+Math.sin(t*.6+i*1.3)*(4+i);g.fillStyle=hexA('#ff9a96',.5-.035*i);g.beginPath();akLens(x-wv,y,x+wv,y,1+i*.16);g.fill()}
+ for(let i=0;i<9;i++){const y=TLHZ+4+i*i*1.05+i*2,wv=(26-i*1.2)*(.55+.45*Math.sin(t*1.1+i*1.9))+6,x=TLMO.x-8+Math.sin(t*.6+i*1.3)*(4+i);g.fillStyle=hexA('#ff9a96',(.5-.035*i)*(k==='count'?1-.7*p:1));g.beginPath();akLens(x-wv,y,x+wv,y,1+i*.16);g.fill()}   /* he stands before the moon: less of it */
+ if(on&&k==='count')tlCoSe(w,t);
  if(on&&k==='hydra')lay();
  blit(TLS.nr,0,390);if(k==='hydra')tlRings(w,t);
  blit(TLS.br,0,320);tlFlame(441,337,9,t,7);
@@ -29379,24 +29410,7 @@ function tlDraw(){const pa=menuOpen||SLEEP||TS.view!=='menu',st=!!TLS.still||cal
  if(pa||st){const k=TLS.k+'/'+t;if(TLS.snK!==k||!TLS.sn){if(!TLS.sn)TLS.sn=mkCv(W,H,1)[0];const x=TLS.sn.getContext('2d');onto(x,()=>tlScene(t,1));TLS.snK=k}blit(TLS.sn,0,0)}   /* covered, or no motion wanted: one picture, kept */
  else tlScene(t);
  vignette();if(fade>0){g.fillStyle='rgba(10,5,25,'+Math.min(1,fade).toFixed(2)+')';g.fillRect(0,0,W,H)}}   /* as drawFront does for the island: dark edges, and the fade between screens */
-function titleCount(){
- if(!TB)TB={x:690,y:G-58,base:G-34,hp:1,mh:1,ph:1,s:'idle',t:1,f:-1,guard:0,sb:0,combo:0,kind:'',stuck:0,sc:1,last:'',hf:0};
- TB.y=G-60+Math.sin(T*1.7)*5;
- const sv=B;B=TB;g.save();g.translate(TB.x,G);g.scale(1.22,1.22);g.translate(-TB.x,-G);try{drawB()}finally{B=sv}g.restore()}
 function spaced(t,x,y,sp){const ch=Array.from(t),ws=ch.map(c=>g.measureText(c).width),w=ws.reduce((p,c)=>p+c,0)+sp*(ch.length-1),al=g.textAlign;let cx=x-w/2;g.textAlign='left';ch.forEach((c,i)=>{g.fillText(c,cx,y);cx+=ws[i]+sp});g.textAlign=al;return w}
-/* the Contributors strip: under the game, bottom right (#contrib in the page).
-   gh: the GitHub account whose current profile picture is shown (https://github.com/NAME.png always serves the latest one; the browser fetches it when the page loads).
-   No picture (offline, or no GitHub account: gh:null): a coloured circle with the initial. To add a person, add a line here */
-const CONTRIB=[{n:'YuYu9372',gh:'YuYu9372',c:'#7a5cd6'},{n:'peterhao2003',gh:'peterhao2003',c:'#3f8f6a'},{n:'Claude',gh:null,c:'#d97757'}],CONTRIB_HOME='https://github.com/peterhao2003/peterhao2003';
-/* every picture and the "Contributors:" text open the project's GitHub repository (CONTRIB_HOME) in a new tab; the name of each person is the tooltip */
-(()=>{const box=$('cl'),lab=$('cl-t');if(!box)return;
- const link=t=>{const a=document.createElement('a');a.href=CONTRIB_HOME;a.target='_blank';a.rel='noopener noreferrer';a.title=t;a.addEventListener('click',qfBlur);return a};
- const dot=p=>{const i=document.createElement('i');i.textContent=p.n[0].toUpperCase();i.style.background=p.c;return i};
- if(lab){const a=link('Count Carmine on GitHub');a.textContent=lab.textContent;lab.replaceWith(a);a.id='cl-t'}
- for(const p of CONTRIB){
-  const a=link(p.n);a.setAttribute('aria-label',p.n+' (opens the project on GitHub)');box.appendChild(a);
-  if(!p.gh){a.appendChild(dot(p));continue}
-  const im=new Image();im.alt=p.n;im.referrerPolicy='no-referrer';im.onerror=()=>{if(im.parentNode)im.replaceWith(dot(p))};im.src='https://github.com/'+encodeURIComponent(p.gh)+'.png?size=48';a.appendChild(im)}})();
 function drawTitle(){
  g.fillStyle=lg(0,0,0,176,'rgba(10,4,22,.88)','rgba(10,4,22,.55)','rgba(10,4,22,0)');g.fillRect(0,0,W,176);
  g.fillStyle=lg(0,0,430,0,'rgba(10,4,22,.8)','rgba(10,4,22,.5)','rgba(10,4,22,0)');g.fillRect(0,0,430,H);
@@ -32033,7 +32047,7 @@ function fyDaX(x,y,ca,u){if(u<0||u>=1)return;const C=fyC(4),F=820;g.lineJoin='ro
    into a layer (jnLayer), the first time it is asked for after 0.2 s; nothing here throws a dice of the game (hsh, jnR and the scene's clock only).
    jovBend      one flat streak, pointed at both ends and bent: the shape gusts, mist, roots and firelight are made of
    jovGust      the gust of the snow pass as drawn bundles of streaks in the blues of the snow (it was a white-out)
-   jovDrift, jovFir, jovBank   drifts of different size over the snowfield; near firs and a near bank in ink
+   jovDrift, jovFir   drifts of different size over the snowfield; near firs in ink
    jovGraveA/B/C, jovMist      crooked stones, roots and a broken railing close to the eye; mist in flat streaks
    jovRest, jovRestFire, jovRestA/B   tufts, stones and a trodden path on the camp's slope, the fire's light on the grass, a lantern and flowers close to the eye
    jovGateInk, jovArena, jovWay, jovBan, jovGateA/B   the gate's ink, an arena wall with piers and walled-up arches, flagstones, painted banners, stakes close to the eye
@@ -32070,13 +32084,6 @@ function jovDrift(SH,BL,ik){const r=jnR(91);g.save();g.translate(0,26);g.lineJoi
 /* close to the eye: a great fir and a young one at the left edge, dark against the snow, their boughs laden */
 function jovFirC(s){const c=s.th,LF=c.leaf||['#2a5a4a','#3f7a64','#f4f8ff'],dk=mix(s.ink,s.BL,.2);return[{sh:mix(LF[0],dk,.78),body:mix(LF[0],dk,.56),lit:mix(LF[1],dk,.4),top:mix(LF[1],'#ffffff',.1)},{sh:mix('#241a14',dk,.5),body:mix('#4a3426',dk,.4),lit:mix('#6e523a',dk,.3)}]}
 function jovFir(s){return jnLayer(s,'jovF',430,400,()=>{const [PC,WC]=jovFirC(s),o={snow:'#f4f8ff',ss:mix(s.sh1,s.BL,.3),W:WC,ik:s.ink,iw:2.1,bt:.3};jxPine(128,580,660,jnR(57),PC,o);jxPine(318,452,236,jnR(9),PC,Object.assign({},o,{iw:1.5,bt:.24}))})}
-function jovBank(s){return jnLayer(s,'jovB',540,330,()=>{const [PC,WC]=jovFirC(s),SH=s.sh1,BL=s.BL,ik=s.ink,top=x=>330-150*Math.pow(Math.sin(PI*clamp((x+30)/600,0,1)),.8)-10*Math.sin(x*.021),o={snow:'#f4f8ff',ss:mix(SH,BL,.3),W:WC,ik,iw:1.7,bt:.22};
- jxPine(262,top(262)+16,176,jnR(4),PC,o);jxPine(346,top(346)+12,104,jnR(15),PC,Object.assign({},o,{iw:1.3}));
- const P=()=>{g.beginPath();g.moveTo(0,332);for(let x=0;x<=540;x+=12)g.lineTo(x,top(x));g.lineTo(540,332);g.closePath()};P();g.lineJoin='round';g.strokeStyle=ik;g.lineWidth=5;g.stroke();g.fillStyle=lg(0,180,0,330,'#ffffff',mix('#ffffff',SH,.45),mix(SH,BL,.4));g.fill();
- g.save();P();g.clip();g.fillStyle=mix(SH,BL,.42);g.beginPath();g.moveTo(0,332);g.lineTo(0,top(0)-4);g.quadraticCurveTo(110,top(110)+16,150,332);g.fill();
- for(const [x,l,w] of [[150,170,7],[250,220,9],[90,120,5]]){g.beginPath();jovBend(x,top(x)+34+w*3,x+l,top(x+l)+30+w*2,w,-8);g.fillStyle=mix(SH,'#ffffff',.1);g.fill()}g.restore();
- /* dry stalks through the snow, bent by the wind */
- g.lineCap='round';for(const [x,h,b] of [[136,54,-20],[152,38,-12],[126,30,-16],[430,26,-9]]){const y=top(x)+3;for(const [cc,lw] of [[ik,3.4],['#b89a58',1.5]]){g.strokeStyle=cc;g.lineWidth=lw;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x,y-h*.6,x+b,y-h);g.stroke()}}})}
 /* ---------- the graveyard ---------- */
 function jovGrC(s){const c=s.th,L=jxL(s),N=mix(c.sky[0],'#05081a',.5),b=mix(mix(c.mt[1],N,.4),L.c,.1);/* 2026-12-25: was nearly black */
  return{N,ik:JOVK,sh:mix(b,'#000000',.42),body:b,lit:mix(b,L.c,.46),rim:mix(L.c,'#ffffff',.25),ir:mix(mix(c.dirt[1],N,.5),'#000000',.3),K:{ik:JOVK,dp:mix(c.gr[0],'#020406',.74),sh:mix(c.gr[0],'#020406',.56),body:mix(c.gr[0],N,.5),lit:mix(c.gr[1],N,.4),top:mix(mix(c.gr[2],L.c,.3),N,.3)},
@@ -32136,10 +32143,6 @@ function jovRestFire(t){const F=JXR.FIRE,al=g.globalAlpha,f=.8+.2*Math.sin(t*11)
   g.globalAlpha=al*(.62-.3*u)*(i%3?f:1);g.fillStyle=i%3?'#ffa040':'#ffcc70';g.beginPath();jovBend(x-d*l*.3,y,x+d*l*.7,y+(hsh(i,95)-.5)*4,w,0);g.fill()}g.globalAlpha=al}
 /* close to the eye, left: a lantern on a crooked stick with tall grass and flowers; right: stones and flowers */
 function jovRestC(s){const c2=s.c2,L=s.jl,gr=c2.gr,ik=JOVK,dk='#07050c';return{ik,K:{ik,dp:mix(gr[0],dk,.9),sh:mix(gr[0],dk,.78),body:mix(gr[0],dk,.62),lit:mix(gr[1],dk,.48),top:mix(mix(gr[2],'#ffb060',.3),dk,.3)},R:{sh:mix(c2.mt[1],dk,.8),body:mix(c2.mt[1],dk,.6),lit:mix(mix(c2.mt[0],'#ffb060',.3),dk,.35)},fl:s.th.fl||c2.fl}}
-function jovFlower(x,y,h,b,q,col,C){g.lineCap='round';for(const [cc,lw] of [[C.ik,3.6],[C.K.lit,1.6]]){g.strokeStyle=cc;g.lineWidth=lw;g.beginPath();g.moveTo(x,y);g.quadraticCurveTo(x,y-h*.6,x+b,y-h);g.stroke()}
- g.beginPath();jovBend(x+b*.2,y-h*.42,x+b*.2+q*2.2,y-h*.56,q*.42,-2);g.strokeStyle=C.ik;g.lineWidth=2;g.stroke();g.fillStyle=C.K.lit;g.fill();
- const X=x+b,Y=y-h;g.beginPath();for(let i=0;i<5;i++){const a=i*TAU/5-.3;g.ellipse(X+Math.cos(a)*q*.72,Y+Math.sin(a)*q*.72,q*.62,q*.42,a,0,TAU)}g.strokeStyle=C.ik;g.lineWidth=2.6;g.stroke();g.fillStyle=mix(col,'#0a0610',.3);g.fill();
- g.beginPath();for(let i=0;i<5;i++){const a=i*TAU/5-.3;g.ellipse(X+Math.cos(a)*q*.66+q*.1,Y+Math.sin(a)*q*.66-q*.12,q*.4,q*.26,a,0,TAU)}g.fillStyle=mix(col,'#ffd8a0',.25);g.fill();g.fillStyle=C.ik;circ(X,Y,q*.36);g.fill();g.fillStyle='#ffc84a';circ(X,Y,q*.22);g.fill()}
 const JOVF=['#ffffff','#ffe14a','#ff8ab0','#b08aff'];
 function jovRestA(s){return jnLayer(s,'jovA',400,250,()=>{const C=jovRestC(s),r=jnR(5),top=jovSwell(400,250,34,jovRsw(C),r);g.lineJoin=g.lineCap='round';
  /* the stick: crooked, a fork at its top, the lantern hangs from the fork on a ring */
@@ -32279,6 +32282,8 @@ function jovCount(s,t,X){const u=jnE((t-8.02)/.62);if(u<=0)return;const D=X.DX,q
  for(const [k,cc] of [[1.08,'#93321c'],[1,'#2a060e']]){g.save();g.scale(q*k,q*k);g.transform(1,0,ln,1,0,0);g.fillStyle=cc;g.beginPath();
   /* the cape, the shoulders, the tall pointed collar, the head between its points */
   g.moveTo(-66,30);g.lineTo(-62,6);g.quadraticCurveTo(-58,-84,-33,-120);g.lineTo(-37,-171);g.lineTo(-17,-139);g.quadraticCurveTo(-15,-164,0,-166);g.quadraticCurveTo(15,-164,17,-139);g.lineTo(37,-171);g.lineTo(33,-120);g.quadraticCurveTo(58,-84,62,6);g.lineTo(66,30);g.closePath();g.fill();g.restore()}
+ /* and then, in the shadow on the wall, two eyes open */
+ {const o=ease(clamp((t-8.62)/.2,0,1));if(o>0){g.scale(q,q);g.transform(1,0,ln,1,0,0);for(const d of [-1,1])eyeFire(d*8,-146,-d*5.2,-d*.36,'#ff1f38',o,.6+.3*Math.sin(t*9),1)}}
  g.restore()}
 /* ================= weapon combos (cbo) =================
    The owner, 2026-12-25: "when you hold G, it will do its normal held G, However while holding G press the 2 weapon slot or 1 depending on which
@@ -33453,7 +33458,7 @@ function draw(){sgCur();
  if(shake>.5){if(T-shT>=1/60||T<shT){shT=T;shx=Math.round((rnd()-.5)*shake*S)/S;shy=Math.round((rnd()-.5)*shake*S)/S}g.translate(shx,shy)}
  if(DR.kx||DR.ky)g.translate(Math.round(DR.kx*S)/S,Math.round(DR.ky*S)/S);   /* the knock of a boss's blow (dr) */
  if(SCN)scCam();else if(falK&&mode==='lose')falCam();drawBg();if(mode==='title')titleSky();
- g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();if(mode==='title')titleCount();g.restore();
+ g.save();g.translate(-Math.round(cam*S)/S,-Math.round(camY*S)/S);drawWorld();g.restore();
  g.restore();aiBars();
  drawFront();drFront();
  if(SCN)g.globalAlpha=1-SCN.bar;if(mode!=='title')hudLayer();g.globalAlpha=1;if(TUT)tutDraw();if(SCN)scBars();oqkWave();sgDraw();

@@ -96,7 +96,7 @@ pub fn run() {
         .plugin(tauri_plugin_updater::Builder::new().build())
         .setup(|app| {
             // The window is made here (config has create:false) so that links the game opens
-            // in a new tab, like the contributors strip, go to the browser instead of nowhere.
+            // in a new tab go to the browser instead of nowhere.
             let cfg = app.config().app.windows[0].clone();
             WebviewWindowBuilder::from_config(app.handle(), &cfg)?
                 .initialization_script(mirror_script(app.handle()))

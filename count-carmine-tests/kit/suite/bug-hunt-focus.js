@@ -50,9 +50,9 @@ const size=(cw,cols)=>{BH.cw=cw;if(cols)BH.cols=cols};
 const errs=()=>(window.__errs||[]).concat(scErr?['scene: '+scErr]:[],oqErr?['sea: '+oqErr]:[]);
 
 try{
-/* M4: a button under the game that was clicked with the mouse must give the keyboard back to the game, as the Sound button and the
-   contributor links do: a focused button or fold is pressed again by Enter, the key that skips journeys and scenes.
-   The harness cannot send a trusted Enter, so (like fix-page.js for the links) it checks who holds the keyboard after the click.
+/* M4: a button under the game that was clicked with the mouse must give the keyboard back to the game, as the Sound button
+   does: a focused button or fold is pressed again by Enter, the key that skips journeys and scenes.
+   The harness cannot send a trusted Enter, so it checks who holds the keyboard after the click.
    A mouse click focuses first (focus()), then clicks with detail 1; a keyboard press of the button has detail 0 and keeps the focus. */
 fresh({d:0});
 const st=$('stage');st.requestFullscreen=()=>Promise.resolve();fsNo=false;fsBtn();   /* headless Chrome refuses full screen and would hide the button */
