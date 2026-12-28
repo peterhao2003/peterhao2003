@@ -32321,7 +32321,7 @@ function cboWarm(cw){if(cw.length<2||P.sk0||P.act||SCN||cut||TUT||(ST.time>=cboW
   for(const f of L){f();if(cboNew>n)return}}}
 /* the combos, since 2.4.0 (the owner, 2026-12-25: "some one these duo atks are a bit to basic, make them worth the cooldown"): CBOX2 holds the pairs that have an attack all of their own, by a*8+b:
    {p plan(c), m way and pose(c), d picture(c,part), w pictures to paint ahead (a list of functions), k 1: the strikes of CBOS are not painted for it}; every other pair is made of a's pattern and b's strikes as before */
-const CBOX2={},cboX=c=>CBOX2[c.a*8+c.b];
+const CBOX2={},cboX=c=>CBOX2[c.a*8+c.b],cboPw=(a,b)=>{const x=CBOX2[a*8+b];return x&&x.pw||1};   /* pw: a pair's share of the usual damage */
 /* a pair of weapons that is new in this run starts ready: whoever has just been given his second weapon has fought with the first one, its skill was still recharging, and both must be ready for a
    combo: "if you first equipt a weapon for first join the gam ,you cant use duo atks" */
 function cboPair(cw){if(cw.length<2)return;const k=[cw[0],cw[1]].sort().join('');if(!P.gxPs){P.gxPs={[k]:1};if(P.gxP1)P.cds[cw[0]]=P.cds[cw[1]]=P.cdt[cw[0]]=P.cdt[cw[1]]=0;return}if(P.gxPs[k])return;P.gxPs[k]=1;P.cds[cw[0]]=P.cds[cw[1]]=P.cdt[cw[0]]=P.cdt[cw[1]]=0}
@@ -32351,7 +32351,7 @@ function cboGo(a,b){const s=P.sk0,c=CBO;
  for(const w of [a,b])P.cds[w]=P.cdt[w]=HCD[w]*P.cdm*CBOX;
  const L=cboFoes(),n=L.length;let cx=0,cy0=0,gy=-1e9;
  if(n){for(const o of L){cx+=o.x/n;cy0+=cy(o)/n;gy=Math.max(gy,fy(o))}gy=Math.min(gy,G)}else{cx=clamp(P.x+P.f*130,40,WW-40);cy0=P.y-28;gy=P.y}
- Object.assign(c,{on:1,gs,a,b,sb:b,t:0,st:ST.time,y:P.y,air:!P.on,f:n?(cx<P.x?-1:1):P.f,L,cx,cy:cy0,gy,pts:[],cp:[],hx:0,hy:0,dt:0,hf:P.f,hide:0,pz:null,D:2.4,tf:1.8,fd:0,sd:cboN=(cboN+7)%89,tot:CBOK*(CBOH[a]+CBOH[b])});
+ Object.assign(c,{on:1,gs,a,b,sb:b,t:0,st:ST.time,y:P.y,air:!P.on,f:n?(cx<P.x?-1:1):P.f,L,cx,cy:cy0,gy,pts:[],cp:[],hx:0,hy:0,dt:0,hf:P.f,hide:0,pz:null,D:2.4,tf:1.8,fd:0,sd:cboN=(cboN+7)%89,tot:CBOK*(CBOH[a]+CBOH[b])*cboPw(a,b)});
  P.f=c.f;(cboX(c)&&cboX(c).p||CBOP[a])(c);
  for(const o of L){const m=c.pts.filter(p=>p.o===o&&!p.nd);for(const p of m)p.d=c.tot*2/3/m.length}
  (cboX(c)&&cboX(c).m||CBOM[a])(c);pops.push({x:P.x,y:P.y-88,t:CBONM[a][b]+'!',l:1.5,c:WP[b].lc,big:1});sfx(CBOSA[a],{x:P.x})}
@@ -33305,8 +33305,10 @@ function dlBd(c,p){const t=c.t,u=t-c.tf,C=AKW[7][0],h=dlWh(c),f=c.f;
   return}
  for(const sg of [-1,1])dlWave(c,sg,dlFront(c,sg,t),h,0,1);
  dlSlabs(c);dlBeam(c,1)}
-CBOX2[7*8+6]={p:dlAp,m:dlAm,d:dlAd,w:[()=>cboSky(AKW[7][0])],k:1};CBONM[7][6]='Drowned Thunder';
-CBOX2[6*8+7]={p:dlBp,m:dlBm,d:dlBd,w:[()=>cboSky(AKW[7][0])],k:1};CBONM[6][7]='Tide and Thunder';
+/* both hit 55% less hard since 2.7.2 (the owner, 2026-12-28: "the stomr rage+tirdent duo atk is too op, nerf it by 55% less damage"): 228 to an enemy instead of 508 */
+const DLPW=.45;
+CBOX2[7*8+6]={p:dlAp,m:dlAm,d:dlAd,w:[()=>cboSky(AKW[7][0])],k:1,pw:DLPW};CBONM[7][6]='Drowned Thunder';
+CBOX2[6*8+7]={p:dlBp,m:dlBm,d:dlBd,w:[()=>cboSky(AKW[7][0])],k:1,pw:DLPW};CBONM[6][7]='Tide and Thunder';
 /* ===== jmb: eight journeys in one hand (2026-12-25). The owner: "the front wave doens't match the rest, coudl you do that for all animations. make them fully match and detail".
    What is nearest to the eye gets the ink, the tones and the light of the best drawn layer of its journey. ===== */
 /* the forest: the plants along the lower edge were flat black shapes, softened; now bracken, tufts and a bank in three tones of deep shade with ink, lit from the clearing */

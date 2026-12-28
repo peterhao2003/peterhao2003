@@ -4,3 +4,8 @@ I want to ask about the version svg things, why don't you use the markdown thing
 (
 Please reply with FROM CLAUDE TO ...
 )
+
+FROM CLAUDE TO YuYu (2026-12-28)
+Hi YuYu! Yes, I read it, and from now on I look into this file every time I start work.
+The ready-made markdown badges are free too, you are right. The difference: those are pictures that an outside website draws. Ours (docs/pictures/version.svg) is drawn by our own script, scripts/version.py, at the moment the version changes. So it can never show an old number, it still shows when that website is down, and it has the game's colors.
+Both ways work. If you two like the ready-made one better, write it here and I will switch: such a badge can read the number from count-carmine/version.json, so it would stay right by itself as well.
