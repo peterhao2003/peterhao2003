@@ -1,5 +1,5 @@
-/* the ocean quest's fixes before it is switched on: the card stands at the route choice in front of isle OQ_AT+1 (the owner: "make trident quest
-   ilse 16": the Necromancer's isle) and the journey goes on from there; no banner lies over the quest's scenes and the sea has its own words; the
+/* the ocean quest's fixes before it is switched on: the card stands at the route choice in front of isle OQ_AT+1 (the owner, 2026-12-28: "change it so that hydra is
+   at level 11"; before that "make trident quest ilse 16": the Necromancer's isle) and the journey goes on from there; no banner lies over the quest's scenes and the sea has its own words; the
    Hydra's HUD box does not flash up between its two scenes; the dives use a diving pose; the card has its own picture and says that a death in
    the sea ends the run; two help sentences say what was measured. Nothing here holds the isle as a number: it is read from OQ_AT.
    THE ONE NUMBER to change if the owner moves the quest again is WANT below. */
@@ -8,7 +8,7 @@ const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{
  if(typeof OQF_ON!=='undefined')OQF_ON=0;   /* the beast's own death, without the hero's finishing move that comes before it since 2026-12-22 (ocean-finishers.js) */
- window.__noCamp=1;window.__oqOn=1;const DT=1/120,WANT=16;
+ window.__noCamp=1;window.__oqOn=1;const DT=1/120,WANT=11;
  const NB=MINI[OQ_AT]?1:2;   /* route cards without the quest: one in front of a mini boss, two elsewhere */
  const fresh=(d,pre)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);SAVE.dsel=d||0;DIFF=d||0;if(pre)pre();cleanSave();save();startPlay();cut=null};
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};
@@ -22,7 +22,7 @@ try{
  const live=()=>msg.l>0&&msg.t?msg.t:'';
 
  /* ---------- A. where the card stands ---------- */
- rec('the owner\'s "isle 16": OQ_AT is '+WANT+', the isle the game shows as 16 (the Necromancer\'s, just beaten)',OQ_AT===WANT&&MINI[OQ_AT-1]==='necro',{OQ_AT,m:MINI[OQ_AT-1]});
+ rec('the owner\'s "hydra is at level 11": OQ_AT is '+WANT+', the island the game shows as 11 (from 2026-12-22 to 2026-12-28 it was 16, the Necromancer\'s)',OQ_AT===WANT&&!MINI[OQ_AT-1],{OQ_AT,m:MINI[OQ_AT-1]});
  stage(OQ_AT-1,'clear',2);run(.2);
  {const ro=routeOpts(wv),land=ro.slice(0,NB);
   rec('Hard: the route choice after isle OQ_AT shows the land\'s cards and then the quest\'s',cleared&&wv===OQ_AT&&ro.length===NB+1&&ro[NB].oq===1&&land.every(q=>!q.oq&&q.s===OQ_AT),{n:ro.length,wv});
