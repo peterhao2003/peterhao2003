@@ -354,7 +354,8 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
  /* the foot of the right page: on with it. The corners turn the page */
  .wd>#end{position:absolute;z-index:4;right:calc(var(--q)*136);top:calc(var(--q)*731);height:calc(var(--q)*50);margin:0;flex-wrap:nowrap;justify-content:flex-end;gap:.7em;font-size:calc(var(--q)*22)}
  .wd #note{order:-1;max-width:9.3em;text-align:right;line-height:1;font-size:.9em}
- .wd>#lockn{position:absolute;z-index:5;left:calc(var(--q)*90);top:calc(var(--q)*739);width:calc(var(--q)*588);box-sizing:border-box;margin:0;font-size:max(12px,calc(var(--q)*19));transform:rotate(-.5deg)}
+ .wd>#lockn{position:absolute;z-index:5;left:calc(var(--q)*90);bottom:calc(var(--q)*1);box-sizing:border-box;margin:0;padding:0 .3em;border-width:.3em;line-height:1;white-space:nowrap;font-size:max(11.5px,calc(var(--q)*19));transform:rotate(-.3deg)}
+ .wd:not(.p0)>#lockn{left:calc(var(--q)*136)}
  .wd:not(.p0)>#lockn~#sp{visibility:hidden}
  #menu.wd #tmb,#menu.wd #tmn{display:block;position:absolute;z-index:4;top:calc(var(--q)*712);width:calc(var(--q)*82);height:calc(var(--q)*82);padding:0;border:0;border-image:none;background:var(--u-er) 100% 100%/100% 100% no-repeat}
  #menu.wd #tmb{left:calc(var(--q)*48);background-image:var(--u-el)}#menu.wd #tmn{left:calc(var(--q)*1310)}
@@ -28833,7 +28834,7 @@ function render(){spxArt();
   return card(rcIc(k),own?(on?'Your race now':'Yours'):'Locked',RC[k].n,hdD('rc',k,RC[k].d+(own?'':'<br><b>To unlock it, '+RC[k].lock+(k==='fish'?' ('+Math.min(3,SAVE.fiN|0)+' so far).':k==='goblin'?' ('+Math.min(50,SAVE.gk|0)+' so far).':'.')+'</b>')),own?'<button data-race="'+k+'" class="'+(on?'on':'')+'">'+(on?'Chosen':'Choose')+'</button>':'',on?'eq':(own?'':k==='vampire'?'lk dusk':'lk'))}).join('');
  /* while the island still has foes on it the camp is only good for spending skill points */
  const full=campFull();$('lockn').hidden=full;
- if(!full){$('lockn').textContent='Enemies are still here. You can spend skill points now (Skills tab). Beat them all to change your gear and your race.';
+ if(!full){$('lockn').textContent='Enemies are still here. '+(mtab==='skills'?'You can spend skill points now.':mtab==='inv'?'Beat them to change your gear.':mtab==='race'?'Beat them to change your race.':'Only skill points can be spent.');   /* one short line: it must not lie over the foot of a page */
   const m=$('menu');if(m.querySelectorAll)m.querySelectorAll('#tab-inv button:not(.cfb),#tab-race button:not(.cfb)').forEach(b=>{b.disabled=true})}
  $('go').hidden=pending;$('go').textContent=mode==='title'?'Close':'Resume';
  $('stay').hidden=!pending;$('note').textContent=pending&&chests.some(c=>!c.open)?'There is still a closed chest here.':'';cfPass()}
@@ -29358,7 +29359,9 @@ function cfPass(){uiDfCss();const m=$('menu');if(!m||!CFT||!m.querySelectorAll)r
    b.dataset.cf=k;b.setAttribute('aria-expanded',f?'false':'true');b.setAttribute('aria-label',(f?'Show more: ':'Show less: ')+cfName(h))}
   body.forEach(e=>e.classList.toggle('cfz',f))}
  tmFit()}
-function cfFlip(k){const f=!cfFold(k);CFO[k]=f;let s='';for(const q in CFT)if(q in CFO&&CFO[q]!==!!CFT[q][1])s+=CFT[q][0];sgSet('cfold',s);cfPass();sfx(f?'hd_less':'hd_details')}
+function cfFlip(k){const f=!cfFold(k);CFO[k]=f;let s='';for(const q in CFT)if(q in CFO&&CFO[q]!==!!CFT[q][1])s+=CFT[q][0];sgSet('cfold',s);cfPass();cfSeek(k);sfx(f?'hd_less':'hd_details')}
+/* the heading that was opened or folded stays in sight: the book turns to the page it now lies on */
+function cfSeek(k){const m=$('menu'),b=m&&m.querySelectorAll&&[...m.querySelectorAll('.cfb')].find(b=>b.dataset.cf===k),h=b&&b.closest&&b.closest('h3');if(h)tmSeek(h)}
 /* caught on the way down and stopped there: the camp does not draw its tab again under the pointer, so the arrow keeps the keyboard focus */
 {const m=$('menu');if(m)m.addEventListener('click',e=>{const b=e.target&&e.target.closest&&e.target.closest('.cfb');if(!b||!b.dataset.cf)return;e.stopPropagation();cfFlip(b.dataset.cf)},true)}
 /* ================= HUD ================= */
