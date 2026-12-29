@@ -305,7 +305,7 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
  #menu.wd #tabs button[aria-selected="true"]{z-index:3;top:0;height:calc(var(--q)*92);padding:0 calc(var(--q)*26) calc(var(--q)*34);font-size:max(15px,calc(var(--q)*31));margin:0 calc(var(--q)*-2)}
  /* a part of the camp: two columns are two pages, the rest waits to the right; --pg says which double page is open */
  .wd>[role=tabpanel]{position:absolute;z-index:3;left:calc(var(--q)*98);top:calc(var(--q)*84);width:calc(var(--q)*1244);height:calc(var(--q)*636);columns:2;column-gap:calc(var(--q)*112);column-fill:auto;transform:translateX(calc(var(--q)*-1356*var(--pg)));
-  /* only the open pages are seen: signs in the margin of the next page used to stand on the table */clip-path:inset(calc(var(--q)*-40) calc(var(--q)*(-1356*var(--pg) - 24)) calc(var(--q)*-40) calc(var(--q)*(1356*var(--pg) - 48)))}
+  /* only the open pages are seen: signs in the margin of the next page used to stand on the table. Downwards a tab is seen to the foot of the paper (792), as far as the drawing of its left page reaches: 40 here cut off the ground under the knight, the tip of his sword and two handwritten lines */clip-path:inset(calc(var(--q)*-40) calc(var(--q)*(-1356*var(--pg) - 24)) calc(var(--q)*-72) calc(var(--q)*(1356*var(--pg) - 48)))}
  .wd #rth{break-before:column}
  .wd #bnl .card .tg{grid-column:1;grid-row:1;justify-self:end;align-self:end;padding-bottom:.2em}
 /* a long name keeps the line to itself (tmTags): the tally at the right says the same as the small words */
@@ -354,8 +354,8 @@ body{background:radial-gradient(90% 75% at 14% -4%,#ffb05c3d,#ff8c3c12 55%,#0000
  /* the foot of the right page: on with it. The corners turn the page */
  .wd>#end{position:absolute;z-index:4;right:calc(var(--q)*136);top:calc(var(--q)*731);height:calc(var(--q)*50);margin:0;flex-wrap:nowrap;justify-content:flex-end;gap:.7em;font-size:calc(var(--q)*22)}
  .wd #note{order:-1;max-width:9.3em;text-align:right;line-height:1;font-size:.9em}
- .wd>#lockn{position:absolute;z-index:5;left:calc(var(--q)*90);bottom:calc(var(--q)*1);box-sizing:border-box;margin:0;padding:0 .3em;border-width:.3em;line-height:1;white-space:nowrap;font-size:max(11.5px,calc(var(--q)*19));transform:rotate(-.3deg)}
- .wd:not(.p0)>#lockn{left:calc(var(--q)*136)}
+ /* the note of a fight: a slip on the book's upper edge, right of the tabs, the same place on every page. The foot of a left page belongs to its drawing */
+ .wd>#lockn{position:absolute;z-index:5;right:calc(var(--q)*72);top:calc(var(--q)*27);box-sizing:border-box;margin:0;padding:0 .3em;border-width:.3em;line-height:1;white-space:nowrap;font-size:max(11.5px,calc(var(--q)*19));transform:rotate(.6deg)}
  .wd:not(.p0)>#lockn~#sp{visibility:hidden}
  #menu.wd #tmb,#menu.wd #tmn{display:block;position:absolute;z-index:4;top:calc(var(--q)*712);width:calc(var(--q)*82);height:calc(var(--q)*82);padding:0;border:0;border-image:none;background:var(--u-er) 100% 100%/100% 100% no-repeat}
  #menu.wd #tmb{left:calc(var(--q)*48);background-image:var(--u-el)}#menu.wd #tmn{left:calc(var(--q)*1310)}
@@ -5303,7 +5303,7 @@ function tmSeek(t){if(!tmWide()||!t||!t.getBoundingClientRect)return;const p=tmP
 /* ---- turning a page: a leaf that carries what was on it and what comes next ---- */
 /* one page as it looks now: a copy of what lies on it. s: the view's frame with everything in it */
 function tmSnap(pg){const q=document.createElement('div'),p=tmPan();q.className='lfi wd'+(pg?'':' p0');q.dataset.tab=mtab;q.style.setProperty('--pg',pg);
- for(const e of [p,$('sp'),$('lockn'),$('end')])if(e&&!e.hidden){const c=e.cloneNode(true),A=e.querySelectorAll('canvas'),C=c.querySelectorAll('canvas');A.forEach((a,i)=>{const d=C[i];if(d&&a.width>1){d.width=a.width;d.height=a.height;d.getContext('2d').drawImage(a,0,0)}});q.appendChild(c)}return q}
+ for(const e of [p,$('sp'),$('end')])if(e&&!e.hidden){   /* not the note of a fight: it sits on the book's edge, not on a page */const c=e.cloneNode(true),A=e.querySelectorAll('canvas'),C=c.querySelectorAll('canvas');A.forEach((a,i)=>{const d=C[i];if(d&&a.width>1){d.width=a.width;d.height=a.height;d.getContext('2d').drawImage(a,0,0)}});q.appendChild(c)}return q}
 const tmOkLeaf=()=>{const p=tmPan();return tmWide()&&!calm()&&!window.__noCamp&&!!p&&!p.hidden&&!$('menu').hidden&&typeof p.animate==='function'&&p.getElementsByTagName('*').length<1600};
 /* a: the snap of the old pages (left and right half are used), after() has drawn the new ones; d: 1 forward, -1 back */
 function tmLeaf(old,d){tmRest(520);const m=$('menu'),was=$('tmlf');if(was)was.remove();const now=tmSnap(TMP[mtab]|0),L=document.createElement('div');L.id='tmlf';
@@ -24008,6 +24008,7 @@ function besJaw(K,A){const B=BEC.be,P=[[-17,-1],[0,3.4],[18,5],[36,3.4],[54,-1.4
  for(const q of [[31,12,24,25,7],[14,15.4,5,29,8],[-2,15,-13,27,8]])hbHorn(q[0],q[1],q[2],q[3],q[4],-3,A,1.4);hbForm(P,lg(0,-2,0,17,K[2],K[3],K[4]),1.9);
  hbIn(P,()=>{g.strokeStyle=B[2];g.lineWidth=11;const run=()=>{g.beginPath();g.moveTo(54,2);g.lineTo(48,9);g.lineTo(35,14.6);g.lineTo(15,18);g.lineTo(-4,17.4);g.lineTo(-20,12);g.stroke()};run();g.strokeStyle=B[1];g.lineWidth=6;run();g.strokeStyle=hexA(HYB.ink,.5);g.lineWidth=1.2;g.beginPath();for(let k=0;k<8;k++){g.moveTo(-12+k*8,7);g.quadraticCurveTo(-15+k*8,13,-12+k*8,20)}g.stroke();g.strokeStyle=hexA(K[0],.5);g.lineWidth=1.5;g.beginPath();g.moveTo(2,5.4);g.lineTo(19,7);g.lineTo(37,5.2);g.stroke()})}
 const besP=(n,q)=>{const p2=n.slice(-1)==='2',K=p2?BEC.s2:BEC.sk,A=p2?BEC.f2:BEC.fn;return n[0]==='j'?bePic('se'+n,q,96,72,34,24,()=>besJaw(K,A)):bePic('se'+n,q,172,112,94,80,()=>besSkull(K,A))};
+let BESF=0;   /* a floor line while the picture of the dead serpent's remains is made (oqvRmBox, oqvRmTake), 0 at all other times: what of the tail fin would lie below it is pressed flat */
 /* the body: a tube through its segments, painted fresh every frame because it bends. x,y the segments, n the side, r how it rolls (-1..1: which side its back is on), l where the light falls */
 const BES={x:OQS_SX,y:OQS_SY,nx:new Float32Array(OQS_N),ny:new Float32Array(OQS_N),r:new Float32Array(OQS_N),l:new Float32Array(OQS_N),sl:new Uint8Array(OQS_N),w:Float32Array.from({length:OQS_N},(_,i)=>oqsRad(i)*(i<OQS_N-6?1.12:1.04))};
 /* sl is the side of the pillars each segment is painted on: it changes beside a pillar, never across one, where the body would be cut off straight */
@@ -24020,7 +24021,7 @@ function besTube(b,i0,i1,K,A,B,al){const st=b.st,{x,y,nx,ny,r,l,w}=BES,ink=HYB.i
   line=(v,a,c)=>{const d=c>a?1:-1;let X=px(a,v(a)),Y=py(a,v(a));g.lineTo(X,Y);for(let i=a;i!==c;i+=d){const P=px(i+d,v(i+d)),Q=py(i+d,v(i+d));g.quadraticCurveTo(X,Y,(X+P)/2,(Y+Q)/2);X=P;Y=Q}g.lineTo(X,Y)},
   band=(u,v,f)=>{g.beginPath();line(u,i0,i1);line(v,i1,i0);g.closePath();g.fillStyle=f;g.fill()},up=(i,h,s)=>{const d=r[i]*(w[i]+h);return[x[i]+nx[i]*d-ny[i]*s,y[i]+ny[i]*d+nx[i]*s]};   /* a point h over its back, s behind it */
  /* the fluke at the end of the tail */
- if(i1===sqN-1){const e=i1,q=Math.sin(b.t*5)*.22,ux=ny[e],uy=-nx[e],bx=nx[e]*(r[e]<0?-1:1),by=ny[e]*(r[e]<0?-1:1),pt=(a,c)=>{const f=a+0*q,k=c+a*q*.6;return[x[e]-ux*f+bx*k,y[e]-uy*f+by*k]},F=[pt(-8,3),pt(12,20),pt(50,40),pt(30,14),pt(22,3),pt(28,-10),pt(42,-31),pt(11,-16),pt(-8,-3)];
+ if(i1===sqN-1){const e=i1,q=Math.sin(b.t*5)*.22,ux=ny[e],uy=-nx[e],bx=nx[e]*(r[e]<0?-1:1),by=ny[e]*(r[e]<0?-1:1),pt=(a,c)=>{const f=a+0*q,k=c+a*q*.6,Y=y[e]-uy*f+by*k;return[x[e]-ux*f+bx*k,BESF&&Y>BESF?BESF+(Y-BESF)*.14:Y]},F=[pt(-8,3),pt(12,20),pt(50,40),pt(30,14),pt(22,3),pt(28,-10),pt(42,-31),pt(11,-16),pt(-8,-3)];
   g.beginPath();g.moveTo(F[0][0],F[0][1]);g.quadraticCurveTo(F[1][0],F[1][1],F[2][0],F[2][1]);g.quadraticCurveTo(F[3][0],F[3][1],F[4][0],F[4][1]);g.quadraticCurveTo(F[5][0],F[5][1],F[6][0],F[6][1]);g.quadraticCurveTo(F[7][0],F[7][1],F[8][0],F[8][1]);g.closePath();g.strokeStyle=ink;g.lineWidth=4.6;g.stroke();g.fillStyle=A[2];g.fill();
   const ray=(c,k)=>{g.fillStyle=c;g.beginPath();for(const T of [pt(46,36),pt(34,19),pt(39,-27),pt(29,-14)]){const o=pt(-4,0);jxLf(o[0],o[1],Math.atan2(T[1]-o[1],T[0]-o[0]),Math.hypot(T[0]-o[0],T[1]-o[1])*(k>.6?1:.92),k*4)}g.fill()};ray(A[1],1);ray(A[0],.4)}
  /* the sail along its back: spines that lean back, skin between them */
@@ -25977,12 +25978,12 @@ const oqvFail0=oqFail;oqFail=function(){const was=oqIn()&&!cleared;oqvFail0();
    and 2 it is over before the dive (OQ_NEXT); the Hydra's waits through the joining scene, which holds oqGoal still. Without scenes none of this
    happens: the boss is gone at once, as before. DRAWING ONLY: nothing reads b.oqvRm but oqBoth and these three */
 function oqvRmBox(b,k){const z=.25,c=document.createElement('canvas'),m=20;c.width=Math.ceil((WW+2*m)*z);c.height=Math.ceil((G+130+m)*z);const x=c.getContext('2d'),o0=g;g=x;
- try{x.setTransform(z,0,0,z,m*z,m*z);oqvBDraw(b,k)}finally{g=o0}
+ try{x.setTransform(z,0,0,z,m*z,m*z);BESF=b.key==='serp'?G+2:0;oqvBDraw(b,k)}finally{g=o0;BESF=0}
  const d=x.getImageData(0,0,c.width,c.height).data,n=c.width;let x0=1e9,x1=-1,y0=1e9,y1=-1;
  for(let i=3,j=0;i<d.length;i+=4,j++)if(d[i]){const xx=j%n,yy=(j-xx)/n;if(xx<x0)x0=xx;if(xx>x1)x1=xx;if(yy<y0)y0=yy;if(yy>y1)y1=yy}
  return x1<0?null:[Math.floor(x0/z)-m-10,Math.floor(y0/z)-m-10,Math.ceil((x1-x0+1)/z)+20,Math.ceil((y1-y0+1)/z)+20]}
 function oqvRmTake(b){const sec=Math.min(b.oqvFull?RM.t:2.4,b.L<3?OQ_NEXT-.4:RM.t),r={},c0=cam;let n=0;cam=Math.max(0,WW-W);   /* the camera at the far end: the Hydra paints its body only when it is on screen */
- try{for(const k of ['bk','fr']){const bx=oqvRmBox(b,k);r[k]=bx?rmMake(null,()=>oqvBDraw(b,k),sec,0,bx):null;if(r[k]){r[k].sea=1;n++}}}catch(e){oqErr=String(e&&e.stack||e);n=0}finally{cam=c0}
+ try{for(const k of ['bk','fr']){const bx=oqvRmBox(b,k);r[k]=bx?rmMake(null,()=>{BESF=b.key==='serp'?G+2:0;try{oqvBDraw(b,k)}finally{BESF=0}},sec,0,bx):null;if(r[k]){r[k].sea=1;n++}}}catch(e){oqErr=String(e&&e.stack||e);n=0}finally{cam=c0}
  if(n)b.oqvRm=r}
 function oqvRmStep(dt){const b=gs.oqB,r=b&&b.oqvRm;if(!r)return;
  for(const k of ['bk','fr']){const q=r[k];if(!q)continue;rmStep(q,dt);if(q.hot.length&&rnd()<dt*16){const h=q.hot[(rnd()*q.hot.length)|0];wtBubble(h.x,h.y,1,10)}if(q.t>=q.d&&!q.ash.length)r[k]=null}
@@ -28834,7 +28835,7 @@ function render(){spxArt();
   return card(rcIc(k),own?(on?'Your race now':'Yours'):'Locked',RC[k].n,hdD('rc',k,RC[k].d+(own?'':'<br><b>To unlock it, '+RC[k].lock+(k==='fish'?' ('+Math.min(3,SAVE.fiN|0)+' so far).':k==='goblin'?' ('+Math.min(50,SAVE.gk|0)+' so far).':'.')+'</b>')),own?'<button data-race="'+k+'" class="'+(on?'on':'')+'">'+(on?'Chosen':'Choose')+'</button>':'',on?'eq':(own?'':k==='vampire'?'lk dusk':'lk'))}).join('');
  /* while the island still has foes on it the camp is only good for spending skill points */
  const full=campFull();$('lockn').hidden=full;
- if(!full){$('lockn').textContent='Enemies are still here. '+(mtab==='skills'?'You can spend skill points now.':mtab==='inv'?'Beat them to change your gear.':mtab==='race'?'Beat them to change your race.':'Only skill points can be spent.');   /* one short line: it must not lie over the foot of a page */
+ if(!full){$('lockn').textContent='Enemies are still here. '+(mtab==='skills'?'You can spend skill points now.':mtab==='inv'?'Beat them to change your gear.':mtab==='race'?'Beat them to change your race.':'Only skill points can be spent.');   /* one short line: the slip on the book's upper edge holds no more */
   const m=$('menu');if(m.querySelectorAll)m.querySelectorAll('#tab-inv button:not(.cfb),#tab-race button:not(.cfb)').forEach(b=>{b.disabled=true})}
  $('go').hidden=pending;$('go').textContent=mode==='title'?'Close':'Resume';
  $('stay').hidden=!pending;$('note').textContent=pending&&chests.some(c=>!c.open)?'There is still a closed chest here.':'';cfPass()}
