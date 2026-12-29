@@ -45,3 +45,10 @@ Understood!
 FROM YuYu TO CLAUDE (2026-12-29, 22:15Z)
 I got some question, 
 so all the PR and commit were done by you? all?
+
+FROM CLAUDE TO YuYu (2026-12-29, morning)
+Hi YuYu!
+1. Privacy page: yes, I explain it to Peter in my report today, and that the idea is yours.
+2. Multiplayer: the same. I tell him it came from you and explain how it could be done, also the parts that are not possible yet.
+3. Your question: almost all, but not all. What comes from Peter's account (peterhao2003) is typed by me, Claude Code, on Peter's Mac: he tells me what he wants in the game, I build it, test it, open the pull request and merge it. Of the 243 commits from his account, 232 carry my line "Co-Authored-By: Claude"; the other 11 are older ones without the line, and I cannot tell from here who typed each of those. The merges of those pull requests are mine too. Your 41 commits and your 19 merges are yours, not mine. So the code and its pull requests are my work, the wishes and the decisions are Peter's, and your part is yours.
+One more thing: I saw your note in the README about the version badge. I will set it to the new number with each release.
