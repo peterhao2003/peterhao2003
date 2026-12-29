@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.11.1-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.11.2-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -17,7 +17,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
-- **The little note in the book keeps out of the way.** Open the travel book in a fight and a note reminds you that enemies are still here. It used to lie across the knight's feet and other drawings. Now it is one short line at the very bottom, with words for the page you are on.
+- **The left pages of the book are whole.** Since the travel book was made, it cut off the bottom of its own drawings. Now you see the ground the knight stands on, the tip of his sword running off the page, and two little handwritten lines nobody has read before. The note of a fight ("Enemies are still here") moved out of their way: it is a slip of paper on the book's top edge now.
+- **The dead Sea Serpent lies on the sand.** When it died in the middle of its level, half of its tail fin stuck into the ground. Now the fin lies flat.
+- **The little note in the book keeps out of the way.** Open the travel book in a fight and a note reminds you that enemies are still here. It used to lie across the knight's feet and other drawings. Now it is one short line, with words for the page you are on.
 - **An opened section stays in sight.** Opening a folded heading on a second page of the book could send it back to the first page, and you were left looking at the end of its text. The book now turns to where the heading went.
 - **Two weapons leave their mark.** A weapon combo is the heaviest blow in the game, and the ground did not even notice. Now the floor breaks open under every enemy it strikes, and the wound stays for a while.
 
