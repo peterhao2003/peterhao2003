@@ -72,36 +72,44 @@ const run=(a,b,pic,more)=>{const L=scene(a,b,more),h0=L.map(o=>o.hp);P.f=1;cboGo
  frames(7,()=>{hold(L)();return P.sk0!=='cbo'});noDraw(0);r.dmg=L.map((o,i)=>Math.round(h0[i]-o.hp));r.end=P.sk0!=='cbo';return r};
 const ORD=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(a!==b)ORD.push([a,b]);
 const GEN=ORD.filter(([a,b])=>!CBOX2[a*8+b]),OWN=ORD.filter(([a,b])=>CBOX2[a*8+b]);
-rec('44 orders without an attack of their own, 12 with one',GEN.length===44&&OWN.length===12,[GEN.length,OWN.length]);
+/* since 2.11.0 all fourteen orders with the hidden weapon are attacks of their own: 32 orders are left with ready-made strikes, of seven striking weapons */
+rec('32 orders without an attack of their own, 24 with one',GEN.length===32&&OWN.length===24,[GEN.length,OWN.length]);
+rec('no order with ready-made strikes holds or strikes with the hidden weapon',GEN.every(([a,b])=>a!==7&&b!==7),GEN.filter(([a,b])=>a===7||b===7));
 /* damage of every order to seven enemies (six of the combo and one more): as measured on the build before (ax/fin159.html) */
 const DMG=/*DMG*/{"1":[308,308,308,308,308,308,154],"2":[527,527,527,527,527,527,264],"3":[356,356,356,356,356,356,178],"4":[416,416,416,416,416,416,208],"5":[488,488,488,488,488,488,244],"6":[367,367,367,367,367,367,184],"7":[612,612,612,612,612,612,306],"8":[308,308,308,308,308,308,154],"10":[364,364,364,364,364,364,182],"11":[193,193,193,193,193,193,96],"12":[252,252,252,252,252,252,126],"13":[324,324,324,324,324,324,162],"14":[203,203,203,203,203,203,102],"15":[448,448,448,448,448,448,224],"16":[527,527,527,527,527,527,264],"17":[364,364,364,364,364,364,182],"19":[412,412,412,412,412,412,206],"20":[472,472,472,472,472,472,236],"21":[544,544,544,544,544,544,272],"22":[423,423,423,423,423,423,212],"23":[668,668,668,668,668,668,334],"24":[356,356,356,356,356,356,178],"25":[193,193,193,193,193,193,96],"26":[412,412,412,412,412,412,206],"28":[301,301,301,301,301,301,150],"29":[373,373,373,373,373,373,186],"30":[252,252,252,252,252,252,126],"31":[497,497,497,497,497,497,248],"32":[416,416,416,416,416,416,208],"33":[252,252,252,252,252,252,126],"34":[472,472,472,472,472,472,236],"35":[301,301,301,301,301,301,150],"37":[432,432,432,432,432,432,216],"38":[311,311,311,311,311,311,156],"39":[556,556,556,556,556,556,278],"40":[488,488,488,488,488,488,244],"41":[324,324,324,324,324,324,162],"42":[544,544,544,544,544,544,272],"43":[373,373,373,373,373,373,186],"44":[432,432,432,432,432,432,216],"46":[383,383,383,383,383,383,192],"47":[628,628,628,628,628,628,314],"48":[367,367,367,367,367,367,184],"49":[203,203,203,203,203,203,102],"50":[423,423,423,423,423,423,212],"51":[252,252,252,252,252,252,126],"52":[311,311,311,311,311,311,156],"53":[383,383,383,383,383,383,192],"55":[228,228,228,228,228,228,114],"56":[612,612,612,612,612,612,306],"57":[448,448,448,448,448,448,224],"58":[668,668,668,668,668,668,334],"59":[497,497,497,497,497,497,248],"60":[556,556,556,556,556,556,278],"61":[628,628,628,628,628,628,314],"62":[228,228,228,228,228,228,114]}/*DMG*/;
 const mine=part===undefined?ORD:ORD.filter((o,i)=>i%2===part),thin=[];let least=1;const far=[],dm={},bad=[],stuck=[];
 for(const [a,b] of mine){const own=!!CBOX2[a*8+b],r=run(a,b,!own);dm[a*8+b]=r.dmg;if(!r.end||!r.fd)stuck.push(r.k);if(DMG&&String(DMG[a*8+b])!==String(r.dmg))bad.push([r.k,r.dmg,DMG[a*8+b]]);
  if(!own){least=Math.min(least,r.wide);if(!(r.wide>=.7))thin.push([r.k,r2(r.wide)]);if(r.miss.length)far.push([r.k,r.miss])}}
 if(!DMG)for(let a=0;a<8;a++){const o={};for(const k in dm)if(k>>3===a)o[k]=dm[k];note('dmg'+a,o)}
-note('the narrowest of the 44, share of the screen\'s width',r2(least));rec('every combo comes to its great moment and ends',!stuck.length,stuck);
+note('the narrowest of the orders with ready-made strikes, share of the screen\'s width',r2(least));rec('every combo comes to its great moment and ends',!stuck.length,stuck);
 rec('in the great moment the strikes cover at least 70% of the screen\'s width at the enemies\' height, in each of the '+mine.filter(([a,b])=>!CBOX2[a*8+b]).length+' orders',!thin.length,[thin.length,thin.slice(0,12)]);
 rec('and reach every one of the seven enemies that are struck then',!far.length,[far.length,far.slice(0,8)]);
 rec('damage to each of the seven enemies as before, in all '+mine.length+' orders',!!DMG&&!bad.length,DMG?[bad.length,bad.slice(0,4)]:'no table');
 if(part===undefined||part===0){
  /* somebody in the air and somebody on a ledge are reached too: one order per striking weapon */
- const hi=[];for(const [a,b] of [[2,0],[2,1],[1,2],[0,3],[1,4],[7,5],[0,6],[0,7]]){const r=run(a,b,1,1);if(r.miss.length||!(r.wide>=.7))hi.push([r.k,r.miss,r2(r.wide)])}
- rec('a flier and an enemy 96 units above the floor are reached as well, with each of the eight striking weapons',!hi.length,hi);
- /* the twelve attacks of their own: the new painter is never called in them (half a second from the great moment on, painted), and their code is as it was.
+ const hi=[];for(const [a,b] of [[2,0],[2,1],[1,2],[0,3],[1,4],[0,5],[0,6]]){const r=run(a,b,1,1);if(r.miss.length||!(r.wide>=.7))hi.push([r.k,r.miss,r2(r.wide)])}
+ rec('a flier and an enemy 96 units above the floor are reached as well, with each of the seven striking weapons that have a ready-made strike',!hi.length,hi);
+ /* the twelve attacks of the hidden weapon (2.11.0) have pictures of their own: in the great moment, when everybody on the screen is struck, each picture touches
+    every one of the nine (measured as above: half of his width painted at his height, a quarter for the two high up). Needle and Thread missed five of them at first:
+    its loops were still open in that instant; the pull leaves a stitch on everybody now */
+ const NEW=[[7,0],[0,7],[7,1],[1,7],[7,2],[2,7],[7,3],[3,7],[4,7],[7,4],[7,5],[5,7]],nm=[];for(const [a,b] of NEW)for(const k of [11,44,88]){cboN=k;const r=run(a,b,1,1);if(!r.own||!r.fd||!r.end||r.miss.length)nm.push([CBONM[a][b],k,r.own,r.fd,r.end,r.miss])}   /* cboN: three of the shapes its lightning takes (a long fork to the one high up strayed past him in some: it goes THROUGH him now) */
+ rec('the twelve attacks of the hidden weapon touch every enemy in their great moment, the flier and the one 96 units up as well, in three shapes of their lightning',!nm.length,nm);
+ /* the attacks of their own: the painter of the ready-made strikes is never called in them (half a second from the great moment on, painted), and the code of the
+    twelve older ones is as it was (OLD: the twelve of before 2.11.0; the twelve new blocks stand beside them and override none).
     Two pictures of one moment cannot be compared there: several of them change from picture to picture */
- const diff=[];let hs=0;for(const [a,b] of OWN){const X=CBOX2[a*8+b];for(const ch of String(X.p)+String(X.m)+String(X.d))hs=(hs*31+ch.charCodeAt(0))>>>0;
+ const diff=[],OLD=[1,2,4,8,11,19,20,24,32,34,55,62];let hs=0;for(const [a,b] of OWN){const X=CBOX2[a*8+b];if(OLD.includes(a*8+b))for(const ch of String(X.p)+String(X.m)+String(X.d))hs=(hs*31+ch.charCodeAt(0))>>>0;
   const L=scene(a,b);P.f=1;cboGo(a,b);frames(7,()=>{hold(L)();return CBO.fd===1||P.sk0!=='cbo'});let n=0;if(typeof cbwDraw==='function'){const f0=cbwDraw;cbwDraw=function(){n++;return f0.apply(this,arguments)};try{noDraw(0);frames(.5,hold(L))}finally{cbwDraw=f0}}if(n)diff.push([WP[a].n+' + '+WP[b].n,n]);frames(7,()=>{hold(L)();return P.sk0!=='cbo'});noDraw(0)}
- rec('nothing new is painted in the twelve attacks of their own',!diff.length,diff);
- rec('and their code is as it was (plan, way and picture of all twelve)',hs===/*HS*/3695830902/*HS*/,hs);
+ rec('the painter of the ready-made strikes is never called in the '+OWN.length+' attacks of their own',!diff.length,diff);
+ rec('and the code of the twelve older ones is as it was (plan, way and picture)',hs===/*HS*/3695830902/*HS*/,hs);
  const src=[typeof cbwDraw==='function'?cbwDraw:'',typeof cbwUp==='function'?cbwUp:'',typeof cbwBand==='function'?cbwBand:''].concat(typeof CBW==='undefined'?[]:CBW).map(String).join('\n');
  rec('the new painters throw no dice and read no pixels',!/rnd\(|Math\.random|getImageData|shadowBlur/.test(src),'');}
 /* a great beast is ONE enemy for the shape too: against the Hydra (some twenty places a blow can land on) at most one tongue rises from it, not a fan of spikes; and drawing does not touch her books (b.hx) */
 {const up0=cbwUp,l0=akLens,z0=zbLine;let IN=0,N=0,MX=0;const bad=[];
  cbwUp=function(c,q){IN=1;N=0;try{return up0(c,q)}finally{IN=0;MX=Math.max(MX,N)}};akLens=function(){if(IN)N++;return l0.apply(this,arguments)};zbLine=function(){if(IN)N++;return z0.apply(this,arguments)};
- try{for(const[a,b]of[[2,0],[2,1],[1,2],[0,3],[1,4],[7,5],[0,6],[0,7]]){fresh({d:2,w:[a,b]});const B0=sea(3);P.x=1000;frames(.2);B0.st.in=1;B0.st.cd=1e7;P.x=1280;P.y=G-60;frames(.3,()=>{gs.oqT=1e6});for(const o of B0.tg)o.hp=o.mh=1e7;
+ try{for(const[a,b]of[[2,0],[2,1],[1,2],[0,3],[1,4],[0,5],[0,6]]){fresh({d:2,w:[a,b]});const B0=sea(3);P.x=1000;frames(.2);B0.st.in=1;B0.st.cd=1e7;P.x=1280;P.y=G-60;frames(.3,()=>{gs.oqT=1e6});for(const o of B0.tg)o.hp=o.mh=1e7;
    MX=0;let hx=1;P.f=1;cboGo(a,b);frames(6,()=>{P.hp=P.mh;gs.oqT=1e6;if(CBO.t>=CBO.tf-.05&&CBO.t<=CBO.tf+.3){const mark={m:1};B0.hx=mark;cboDraw(0);cboDraw(1);if(B0.hx!==mark)hx=0;B0.hx=null}return P.sk0!=='cbo'});
    if(MX>1||!hx)bad.push([WP[a].n+' + '+WP[b].n,MX,hx])}}finally{cbwUp=up0;akLens=l0;zbLine=z0}
- rec('against the Hydra at most one tongue rises from the shape, with each of the eight striking weapons, and drawing leaves her books alone',!bad.length,bad)}
+ rec('against the Hydra at most one tongue rises from the shape, with each of the seven striking weapons, and drawing leaves her books alone',!bad.length,bad)}
 rec('no error',!errs().length,errs());
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 {const out={steps:BH.steps,data:BH.data,errors:errs()};window.__noCamp=1;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
