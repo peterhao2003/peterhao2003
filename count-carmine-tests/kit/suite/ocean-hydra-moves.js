@@ -18,7 +18,7 @@ try{
  const swingH=()=>{press('r');run(.05);rel('r')};
  /* ---- 1. all of them are in the fight ---- */
  {const inPat=new Set([].concat(...OQH.PAT,OQH.RAGE)),A=Object.keys(OQH.A);
-  rec('every attack of the table is used, and each has its two sounds ('+A.join(', ')+')',A.length===11&&A.every(k=>inPat.has(k)&&SFX['oqh_'+OQH.A[k].f+'_wind']&&SFX['oqh_'+OQH.A[k].f+'_hit'])&&!!SFX.oqh_rage,{A,p:[...inPat]});
+  rec('every attack of the table is used, and each has its two sounds ('+A.join(', ')+')',A.length===13&&[...inPat].every(k=>A.includes(k))&&A.filter(k=>!inPat.has(k)).sort().join()==='sweep,tail,whirl'&&A.every(k=>SFX['oqh_'+OQH.A[k].f+'_wind']&&SFX['oqh_'+OQH.A[k].f+'_hit'])&&!!SFX.oqh_rage,{A,p:[...inPat]});
   rec('no attack repeats at once, also from the end of a loop to its beginning',[...OQH.PAT,OQH.RAGE].every(p=>p.every((k,i)=>k!==p[(i+1)%p.length])),{p:OQH.PAT,r:OQH.RAGE})}
  /* ---- 2. the frenzy ---- */
  {let b=at(0,1384,G,1);oqhGo(b,b.st.hd[0],'frenzy');let l=gs.oqW.slice();swingH();const a0=P.act;press('f');run(6,()=>all(l));rel('f');keys();

@@ -17,12 +17,12 @@ try{
  const MID={sk:{mig:3,end:2,vit:2},bo:{might:1},en:1};
  const hero=(w,d,quiet)=>{const b=ocean(1,d===undefined?2:d,()=>{SAVE.wf={1:1,2:1,3:1,4:1,5:1,6:1};SAVE.wl=[w]},quiet===undefined?1:quiet);P.w=w;Object.assign(P.sk,MID.sk);P.bo=Object.assign({},MID.bo);P.en={[w]:1};stats();P.crit=0;P.hp=P.mh;P.st=P.ms;return b};
  const slow=()=>{P.spd=97.1/wtSpd()};   /* the slowest hero of the frame's own fairness test: 97 px a second */
- const TC={snap:'w',slam:'w'};
+ const TC={snap:'w',slam:'w',nip:'w'};
  /* start attack k now, from where the crab stands (the pounce: from the top of the nearest pillar) */
  const force=(b,k,p2)=>{const st=b.st;if(p2&&st.ph<2){b.oqcO.hp=b.oqcO.mh*.5;st.ph=2;st.crk=0}st.cd=1e9;st.k=st.last=k;st.tc=TC[k]||(k==='toll'?'r':'s');st.f=P.x<st.x?-1:1;st.v2=0;st.stg=0;
   if(k==='pnc'){const p=gs.oqPil.slice().sort((m,n)=>Math.abs(m.x-st.x)-Math.abs(n.x-st.x))[0];st.x=p.x;st.y=G-OQC.pnc.up}
   oqcWind(b);return st.w};
- const KINDS=['snap','chg','bub','slam','spin','toll','pnc'];
+ const KINDS=['snap','chg','bub','slam','spin','toll','pnc','nip'];const PICKED=['nip','chg','bub','slam','toll'],GONE=['snap','spin','pnc'];   /* 2.10.0: snap, spin and pounce are never picked any more, nip is the blue attack */
  /* ---- the crab's attacks: all there, all warned, how hard they hit, the quiet rule, the phases ---- */
  let b=hero(0,2,1);
  rec('registered over the placeholder: name, one target at 1,800 on Hard, limit 4:00, default pillars',b.nm==='Old Clapper, the Bell Crab'&&b.tg.length===1&&b.oqcO.mh===1800&&gs.oqT0===240&&gs.oqPil.map(p=>p.x).join()==='200,500,800',{nm:b.nm,mh:b.oqcO.mh});
@@ -44,7 +44,7 @@ try{
  {const r=live(2,1,150);out.data.live2=r;
   /* the seven kinds are counted over two fights: in one 150 s fight each kind comes about 5 times, and one of them stayed away in about 1 fight in 100 */
   const rb=live(2,1,150),seen2={};for(const k of KINDS)seen2[k]=(r.seen[k]||0)+(rb.seen[k]||0);
-  rec('phase 2: the pounce joins the set (seven attacks, over two fights)',KINDS.every(k=>seen2[k]>0)&&r.ph===2&&rb.ph===2,seen2);
+  rec('phase 2: the same five attacks come (nip, charge, bubbles, slam, toll; over two fights), never snap, spin or pounce',PICKED.every(k=>seen2[k]>0)&&GONE.every(k=>!seen2[k])&&r.ph===2&&rb.ph===2,seen2);
   /* attacks in 150 s: phase 1 34 or 35, phase 2 33 to 39 (36 on average: the pounce takes long), so phase 2 had one fewer in 7 fights in 100;
      at most 2 fewer fails 6 in 10,000. The smaller share of pauses is the steady part (47% against 58%) */
   rec('phase 2 is faster: it pauses for a smaller share of the time, and attacks about as often or more (at most 2 fewer in a 150 s fight)',r.idle<out.data.live1.idle-5&&r.n>=out.data.live1.n-2,{i1:out.data.live1.idle,i2:r.idle,n1:out.data.live1.n,n2:r.n});
@@ -53,10 +53,10 @@ try{
   /* phase 1's six kinds are counted over two fights, as phase 2's are: the Hard one (34 attacks) and this one (God, phase 1 too, about 31). In one fight
      a kind came only once in about 1 fight in 44 (simulated with oqcPick's own rule; it happened: the charge once); over both, about 6 in 100,000 */
   const s1=out.data.live1.seen,seen1={};for(const k of KINDS)seen1[k]=(s1[k]||0)+(r.seen[k]||0);
-  rec('phase 1: six different attacks come (snap, charge, bubbles, slam, spin, toll), each at least twice over two fights (Hard, then God), never the pounce',['snap','chg','bub','slam','spin','toll'].every(k=>seen1[k]>1)&&!seen1.pnc,seen1)}
+  rec('phase 1: five different attacks come (nip, charge, bubbles, slam, toll), each at least twice over two fights (Hard, then God), never snap, spin or pounce',PICKED.every(k=>seen1[k]>1)&&GONE.every(k=>!seen1[k]),seen1)}
  /* the upper water is a place to rest: above OQC.bub.top only the toll (phase 1) reaches */
- {const r=live(2,0,120,OQC.bub.top-2);out.data.high1=r.hits;rec('phase 1, hero resting in the upper water: nothing but the toll hits',KINDS.every(k=>k==='toll'||r.hits[k]===0)&&r.hits.toll>0,r.hits)}
- {const r=live(2,1,120,OQC.bub.top-2);out.data.high2=r.hits;rec('phase 2, upper water: only the toll and the pounce reach',KINDS.every(k=>k==='toll'||k==='pnc'||r.hits[k]===0),r.hits)}
+ {const r=live(2,0,120,OQC.bub.top-2);out.data.high1=r.hits;rec('phase 1, hero resting in the upper water: only the toll and the leap-snap reach (2.10.0: the upper water is no longer a place to rest)',KINDS.every(k=>k==='toll'||k==='nip'||r.hits[k]===0)&&r.hits.toll>0&&r.hits.nip>0,r.hits)}
+ {const r=live(2,1,120,OQC.bub.top-2);out.data.high2=r.hits;rec('phase 2, upper water: only the toll and the leap-snap reach',KINDS.every(k=>k==='toll'||k==='nip'||r.hits[k]===0)&&r.hits.nip>0,r.hits)}
  /* how hard each one hits a mid-journey hero who does nothing */
  for(const d of [2,3]){const loss={};let ok=true;
   for(const k of KINDS){const b=hero(0,d,1),st=b.st;P.x=st.x-50;P.y=G;const w=force(b,k,k==='pnc');if(k==='chg'||k==='spin')P.x=st.x-40;if(k==='bub')P.x=b.st.cols[Math.min(2,b.st.cols.length-1)];
@@ -64,10 +64,10 @@ try{
    loss[k]=Math.round((P.mh-P.hp)/P.mh*1000)/10;if(loss[k]>(k==='toll'?40:25)||loss[k]<10)ok=false}
   out.data['loss '+DIFN[d]]=loss;rec(DIFN[d]+': an ordinary attack takes at most 25% of a mid-journey hero\'s health, the toll at most 40%',ok,loss)}
  /* blue attacks: block and parry; a parried snap staggers it */
- for(const k of ['snap','slam']){let b=hero(0,2,1),st=b.st;P.x=st.x-50;P.y=G;run(.3);let w=force(b,k);K.f=1;run(w.m+.05);const r1=w.res,hp1=P.hp;keys();
+ for(const k of ['snap','slam','nip']){let b=hero(0,2,1),st=b.st;P.x=st.x-50;P.y=G;run(.3);let w=force(b,k);K.f=1;run(w.m+.05);const r1=w.res,hp1=P.hp;keys();
   b=hero(0,2,1);st=b.st;P.x=st.x-50;P.y=G;run(.3);w=force(b,k);run(w.m-.06);K.f=1;run(.12);const r2=w.res;keys();
   rec(k+' is blue: a block stops it (stamina only), a parry in time too',r1===3&&hp1===P.mh&&r2===2&&P.hp===P.mh,{r1,r2});
-  if(k==='snap'){rec('a parried snap staggers the crab: a longer opening',st.s!=='wind'&&st.stg>1,{s:st.s,stg:st.stg});let t=0;run(6,()=>{t+=DT;return st.s==='idle'});rec('the opening after a parried snap lasts longer than the plain one',t>OQC.rest[0]+1,{t})}}
+  if(k==='snap'||k==='nip'){rec('a parried '+k+': a parried snap staggers the crab: a longer opening',st.s!=='wind'&&st.stg>1,{s:st.s,stg:st.stg});let t=0;run(6,()=>{t+=DT;return st.s==='idle'});rec(k+': the opening after a parried snap lasts longer than the plain one',t>OQC.rest[0]+1,{t})}}
  /* red and purple ones cannot be blocked; the toll is the only one a pillar helps against */
  {const un={};for(const k of ['chg','bub','spin','toll','pnc']){const b=hero(0,2,1),st=b.st;P.x=st.x-45;P.y=G;run(.3);const w=force(b,k,k==='pnc');if(k==='bub')P.x=st.cols[Math.min(2,st.cols.length-1)];K.f=1;run(w.m+.05,()=>{if(k==='pnc')P.y=G});keys();un[k]=[P.hp<P.mh?1:0,w.hide?1:0,w.k]}
   rec('charge, bubbles, spin, toll and pounce cannot be blocked; only the toll is flagged hide',Object.keys(un).every(k=>un[k][0]===1&&un[k][1]===(k==='toll'?1:0)),un);

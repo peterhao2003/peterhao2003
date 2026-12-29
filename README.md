@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.9.1-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.10.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -17,6 +17,19 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Gold means parry.** A new kind of warning: when two crossed golden blades stand over an enemy, a raised shield does not stop the blow. Press block just before it lands to parry it. Every mini boss has one golden move now.
+
+  ![The Warlord glows gold, two crossed golden blades stand over his raised axe, and a banner says: Crossed golden blades mean parry only: press block just before the blow lands](docs/pictures/gold.jpg)
+
+- **A jump will not save you from gold.** A golden blow comes after you into the air: the Warlord, the Golem and the Champion leap to cut you down, Sable's lunge flies, the mages' lance turns, and the Count rises with you. The parry works in the air too, and a dash still gets you out of the three heavy cuts.
+
+  ![The Warlord has leapt off the ground with his axe raised and crossed golden blades over his head, right under the knight who jumped](docs/pictures/leap.jpg)
+
+- **A parry is never wasted.** Press block at the right moment and a golden blow is parried, even in the instant after you were hit. And being hit by gold no longer locks your next parry.
+- **Count Carmine's blade is gold.** Every thrust and cut of his rapier must be parried: hiding behind the shield no longer works against him, and neither does jumping over his blade. His quickest thrusts give you a moment longer to answer. His spells are still red: get out of the way.
+- **The Bell Crab fights smarter.** Its claw now leaps after you, even up in the water (block or parry it!), and its weak moves are gone. Its charge is taller: it ducks and comes claw first, so swim up at once or it catches you.
+- **The Hydra no longer stands still.** She backs off, charges and shoots a head out at you, and her weak attacks are gone. Her charge follows you up and down: swim out of the purple lane the moment it stops moving.
+- The three heads that wait in the dark of the Hydra's hall were heads and nothing else. Now each has its neck.
 - **Nobody can tell you what Count Carmine looks like.** On the title page and on this page he is a shadow with two burning red eyes. Even in his own castle you fight a shadow first. Take a quarter of his life away, and he steps out of it.
 
   ![A shadow with glowing red eyes stands before the throne and points a rapier at the knight](docs/pictures/cloak.jpg)
@@ -96,7 +109,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 - **The dives of the ocean quest are little stories now.** A leap from a jetty across the moon, and something rings a bell far below. A blue body behind the kelp that goes on and on. A drowned city, and then the light goes out.
 
-  ![Three pairs of eyes open in the dark: the heads of the Hydra, and the diving knight before them](docs/pictures/heads.jpg)
+  ![Three pairs of eyes open in the dark: the heads of the Hydra on their long necks, and the diving knight before them](docs/pictures/heads.jpg)
 
 - **What you see is what hits.** Every blow of yours was measured at dozens of places around the knight, and now it reaches as far as it is painted.
 - **The fight screen** is made of the same paper, cloth and ink as the book: bars painted with a brush, ribbons with a seam, his own handwriting.

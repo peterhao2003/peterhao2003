@@ -3,7 +3,8 @@
    numbers of the build before it (BASE, recorded on that build with this same file: units are the body's own, 1 = 1 px at size 1).
    It must fail on the build before: darker, a shadowed face with lit eyes, more shape at the head and shoulders, a second phase that looks
    different. Every other human() figure must be pixel for pixel what it was (KEEP: a number made of every pixel of its picture, taken without the sky's light of
-   gxLight): the Warlord, the Champion and the merchant's kind; the ordinary foes left human() on 2026-12-22 (new-looks.js). */
+   gxLight): the Warlord, the Champion and the merchant's kind; the ordinary foes left human() on 2026-12-22 (new-looks.js).
+   2.10.0: each of them has one golden move more (gLance, gLance, gCoup) and the Necromancer's wraiths are gone; a golden blow or cast is painted like the first move's (within 4). */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -73,9 +74,9 @@ try{
   rec(nm+': the second phase looks different from the first (at least 3% of the pixels)',N.ph2>=.03,{ph2:N.ph2,base:B.ph2});
   const tl=t==='duelist'?4.5:3.5;   /* the Duelist: a peaked hood since 2026-12-22, his flat hat before (the owner wants nothing from a later age) */
   rec(nm+': standing, walking and staggered the picture is as tall as before (the top within '+tl+', the feet within 1)',['idle','walk','stag'].every(k=>Math.abs(N[k].top-B[k].top)<=tl&&Math.abs(N[k].bot-B[k].bot)<=1),{now:[N.idle.top,N.idle.bot,N.walk.top,N.walk.bot,N.stag.top,N.stag.bot],base:[B.idle.top,B.idle.bot,B.walk.top,B.walk.bot,B.stag.top,B.stag.bot]});
-  const bad=[];let worst=0,wx=0,ww=0;for(const id in B.mv){const a=N.mv[id],b=B.mv[id];if(!a){bad.push(id+' missing');continue}for(const k of ['w','dn','up']){const dx=Math.abs(a[k][0]-b[k][0]),dy=Math.max(Math.abs(a[k][1]-b[k][1]),Math.abs(a[k][2]-b[k][2]));if(k!=='w'&&dx>wx)wx=dx;if(k==='w'&&dx>ww)ww=dx;if(dy>worst)worst=dy;if(k!=='w'&&dx>2||dy>Math.max(4,tl))bad.push(id+' '+k+' '+a[k]+' was '+b[k])}}
+  const bad=[];let worst=0,wx=0,ww=0;for(const id in B.mv){const a=N.mv[id],b=B.mv[id];if(!a){if(!(t==='necro'&&id==='wraiths'))bad.push(id+' missing');continue}for(const k of ['w','dn','up']){const dx=Math.abs(a[k][0]-b[k][0]),dy=Math.max(Math.abs(a[k][1]-b[k][1]),Math.abs(a[k][2]-b[k][2]));if(k!=='w'&&dx>wx)wx=dx;if(k==='w'&&dx>ww)ww=dx;if(dy>worst)worst=dy;if(k!=='w'&&dx>2||dy>Math.max(4,tl))bad.push(id+' '+k+' '+a[k]+' was '+b[k])}}
   out.data['reach_'+t]={front:r1(wx),upDown:r1(worst),windFront:r1(ww)};
-  rec(nm+': in every move\'s blow or cast (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within '+Math.max(4,tl)+'; a wind-up\'s front is the body, not the weapon, and is not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length,{bad:bad.slice(0,6),front:r1(wx),upDown:r1(worst)});
+  rec(nm+': in every move\'s blow or cast (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within '+Math.max(4,tl)+'; a wind-up\'s front is the body, not the weapon, and is not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length+(t==='necro'?0:1)&&!N.mv.wraiths&&(q=>!!q&&['dn','up'].every(k=>[0,1,2].every(j=>Math.abs(q[k][j]-N.mv[MB[t].mv[0][0]][k][j])<=4)))(N.mv[{archmage:'gLance',necro:'gLance',duelist:'gCoup'}[t]]),{bad:bad.slice(0,6),n:Object.keys(N.mv),front:r1(wx),upDown:r1(worst)});
   rec(nm+': struck, the picture is washed pale (60 brighter or more, and 165 of 255 or more), and 6 tones or more are left of its drawing',N.flash[1]>=N.flash[0]+60&&N.flash[1]>=165&&N.flash[2]>=6,{now:N.flash});
   rec(nm+': standing still, something moves (a third of a second later at least 2% of the pixels differ)',N.life>=.02,{now:N.life,base:B.life});
   rec(nm+': no pose reaches the edge of the picture (nothing is cut off)',N.edge===0,{edge:N.edge})}
