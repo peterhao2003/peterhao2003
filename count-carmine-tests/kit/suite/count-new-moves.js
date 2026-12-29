@@ -1,3 +1,5 @@
+/* 2.10.0: his blade is gold (parry only): the two checks that a held guard stops the Flèche and the duel now expect the opposite; that a parry stops them is checked in gold-parry-only.
+   Gold also follows a jump: the three checks that a jump clears the Flèche now expect that it is caught (gold-follows-jump has the rest). */
 (function(){
 /* Count Carmine: his damage (+60%), the heavy share (30/35/40%, touching stays 20/25/30%), and the three new moves:
    a hero who ignores the warning takes exactly the stated hit, a hero who does what the hint says takes nothing, and everything draws */
@@ -67,9 +69,12 @@ try{
  const fj={hits:log.length,jp,log};
  castle(0,3,1000);B.x=500;log=[];bossStart('fleche',P.x-B.x);run(6,()=>{P.f=B.x>P.x?1:-1;K.f=1},()=>B.s==='recover');K.f=0;
  const fb={hits:log.length,hp:P.hp};out.data.flecheDodge={fj,fb};
- rec('Flèche: jumping over him as he comes, or blocking both lunges in the Eclipse, you take nothing',fj.hits===0&&fj.jp&&fb.hits===0,{fj,fb});
- castle(0,2,1000);P.x=300;B.x=500;bossStart('fleche',P.x-B.x);P.y=G-160;P.on=false;P.vy=0;let ay=0;run(.4,()=>{P.y=G-160;P.vy=0;P.on=false});ay=B.ay;
- rec('Flèche: the line follows a hero up in the air too',near(ay,G-194,1),{ay});
+ rec('Flèche: jumping over him as he comes no longer saves you (2.10.0: gold follows a jump; until then you took nothing); a guard only held up through both lunges in the Eclipse does not stop him either',fj.hits===1&&fj.jp&&fb.hits>=1,{fj,fb});
+ /* 2.10.0: the line goes where the hero WILL be when the Count arrives (caAim asks caPred, which lets him fall). Until then this check held him still in mid-air and expected the line up there. */
+ castle(0,2,1000);P.x=300;B.x=500;bossStart('fleche',P.x-B.x);P.y=G-160;P.on=false;P.vy=0;let ay=0;run(.05,()=>{});ay=B.ay;
+ castle(0,2,1000);P.x=300;B.x=500;bossStart('fleche',P.x-B.x);let st2=0,ln=0;   /* two real jumps, the first 0.75 s before he goes, the second at its top: he will still be up when the Count arrives */
+ run(1.6,()=>{if(st2===0&&B.s==='fl1'&&B.t<=.75){press('w');st2=1}else if(st2===1&&!P.on&&P.vy>=-80){rel('w');press('w');st2=2}if(B.s==='fl1')ln=G-34-B.ay},()=>B.s!=='fl1'&&st2>0);rel('w');
+ rec('Flèche: the line goes where the hero will be when he arrives: to the floor under one who is falling, up into the air to one who jumps twice just before he goes',near(ay,G-34,1)&&st2===2&&ln>100,{ay,st2,ln});
  castle(0,2,1000);P.x=300;B.x=500;bossStart('fleche',P.x-B.x);run(1,null,()=>B.s==='fl2');log=[];run(2,null,()=>B.s==='recover');run(.6);const tch=log.filter(h=>h.d===0).length;
  rec('Flèche: passing through you he hits once and never touches you on top',log.length<=1&&tch===0,{log,tch});
 
@@ -86,7 +91,7 @@ try{
  castle(0,3,1000);P.x=400;log=[];bossStart('duel',P.x-B.x);let saw={};
  run(6,()=>{P.f=B.x>P.x?1:-1;K.f=1;saw[B.s]=1;if(B.kind==='final')saw.final=1},()=>!B.cg);K.f=0;
  const dd={hits:log.length,saw:Object.keys(saw),bx:Math.round(B.x)};out.data.duelBlock=dd;
- rec('Circle of Blood: he steps in and duels you with a flurry and the golden finisher; staying inside and blocking you take nothing',dd.hits===0&&saw.wind&&saw.strike&&saw.final,dd);
+ rec('Circle of Blood: he steps in and duels you with a flurry and the golden finisher; his blade is gold since 2.10.0: staying inside and only holding the guard up you are hit',dd.hits>=1&&saw.wind&&saw.strike&&saw.final,dd);
  castle(0,3,1000);P.x=60;bossStart('duel',P.x-B.x);const edge={l:B.cg.l,r:B.cg.r};
  rec('Circle of Blood: no wall at the edge of the hall',edge.l===-99&&edge.r===240,edge);
 
@@ -102,13 +107,13 @@ try{
   run(5,()=>{P.hp=P.mh;if(B.s==='fl1'&&B.fn===1&&!st)st={x:Math.round(B.x),t:+B.t.toFixed(2),far:Math.abs(B.x-P.x)};freeze()});f3[x]=st}
  out.data.fleche2=f3;
  rec('Flèche, Eclipse: the second salute starts at the far end (60 or 740) and lasts 1 s',XS.every(x=>f3[x]&&(f3[x].x===60||f3[x].x===740)&&f3[x].t===1&&f3[x].far>=300),f3);
- /* jumping over him (as the hint says) clears both lunges in the Eclipse, from everywhere in the hall. His blade reaches 90 px before him, as it is
-    drawn, and he comes 900 px a second: a jump that begins 220 px away or earlier clears it */
+ /* until 2.10.0 jumping over him cleared both lunges in the Eclipse, from everywhere in the hall. Gold follows a jump now (the owner, 2026-12-28:
+    "also make it so that parries atck is hard to dodge by jumping"): the same jump, begun 240 px before him, is caught by every lunge, from both sides */
  const fj3={};for(const ph of [2,3])for(const x of XS){castle(0,ph,1000);P.x=x;B.x=x<400?700:100;log=[];bossStart('fleche',P.x-B.x);let pr=0,jmp=0;
   run(5,()=>{keys();P.hp=P.mh;const app=B.s==='fl2'&&(P.x-B.x)*B.vx>0;if(app&&Math.abs(P.x-B.x)<240&&P.on&&!pr){pr=1;jmp++;press('w')}if(B.s!=='fl2')pr=0;freeze()});
   fj3[ph+'@'+x]=log.length+' hit, '+jmp+' jumps'}
  out.data.flecheJump=fj3;
- rec('Flèche: jumping over him as he comes clears every lunge, phases 2 and 3, 8 places',Object.keys(fj3).every(k=>fj3[k].startsWith('0 hit, '+(k[0]==='3'?2:1))),fj3);
+ rec('Flèche: one jump as he comes is caught by every lunge (it cleared every lunge until 2.10.0), phases 2 and 3, 8 places on both sides of him',Object.keys(fj3).length===16&&Object.keys(fj3).every(k=>fj3[k]===(k[0]==='3'?'2 hit, 2 jumps':'1 hit, 1 jumps')),fj3);
  /* his own bats carry his +60% (7 x 1.6 x 1.2 = 13.44 behind the Blood Shield); other bats keep 7 */
  castle(0,2,1000);bossStart('bats',P.x-B.x);log=[];run(6,()=>{B.hp=B.mh;P.hp=P.mh},()=>log.length);const bb=log[0];
  castle(0,2,1000);B.s='stagger';B.t=99;B.x=700;enemies.push(mk('bat',P.x+60,P.y-26,{d:0}));log=[];run(4,()=>{P.hp=P.mh},()=>log.length);const ob=log[0];

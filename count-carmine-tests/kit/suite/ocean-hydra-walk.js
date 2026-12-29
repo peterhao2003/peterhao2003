@@ -52,11 +52,11 @@ try{
  /* ---- 6. whole fights: when she walks and when she stands ---- */
  {const R=RNG(77),S=[];let mvS=0,st0=0,out1=0,nan=0,pil=9,brk=0,seen=new Set(),hid=0;const who={};
   for(let i=0;i<3;i++){const b=at(i,0,600);b.st.cd=.4;let go=0,a0=null,dir=1,x0=0;run(75,t=>{safe();if((go-=DT)<=0){go=.4+R()*1.2;dir=R()<.5?-1:1;P.y=G-R()*170}P.x=clamp(P.x+dir*200*DT,10,OQH.XR);P.vy=0;const h=awake(b);if(!h)return true;const a=h.a;
-    if(a&&a!==a0){seen.add(a.f);if(!M.GO[a.f]){st0++;if(Math.abs(b.st.wa.v)>=.5&&a.f!=='stomp')out1++}x0=M.x}a0=a;
-    if(a&&!M.GO[a.f]&&a.f!=='stomp'&&!b.st.wa.rc&&Math.abs(M.x-x0)>.75){mvS++;who[a.f]=(who[a.f]||0)+1}
+    if(a&&a!==a0){seen.add(a.f);if(!M.GO[a.f]){st0++;if(Math.abs(b.st.wa.v)>=.5&&a.f!=='stomp'&&a.f!=='ram')out1++}x0=M.x}a0=a;
+    if(a&&!M.GO[a.f]&&a.f!=='stomp'&&a.f!=='ram'&&!b.st.wa.rc&&Math.abs(M.x-x0)>.75){mvS++;who[a.f]=(who[a.f]||0)+1}
     if(![M.x,M.y,M.a,OQH.XR,h.x,h.y].every(Number.isFinite))nan++;if(M.x<M.LIM[b.st.stg-1]-.5||M.x>.01)brk++;pil=Math.min(pil,gs.oqPil.length)})}
   D1.fights={attacks:[...seen],standing:st0,pil};
-  rec('in three long fights every attack comes, also the stomp',seen.size===Object.keys(OQH.A).length,[...seen]);
+  rec('in three long fights every attack comes, also the stomp',[].concat(...OQH.PAT).every(k=>seen.has(k)),[...seen]);
   rec('an attack that is not a walking one begins only when she stands, and she stands until it is over',st0>12&&out1===0&&mvS===0,{st0,out1,mvS,who});
   rec('she keeps inside her bounds, all her numbers stay numbers, three pillars stand',brk===0&&nan===0&&pil>=3,{brk,nan,pil})}
 

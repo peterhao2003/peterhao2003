@@ -1,7 +1,8 @@
 /* the menacing look of the three heavy mini bosses (the Warlord, the Golem, the Champion). The owner: "make mini boss and boss more
    menacing designs". A drawing-only change, so this measures pictures: each boss's own picture (eSprite) at a fixed clock, compared with the
    numbers of the build before it (BASE, recorded on that build with this same file: units are the body's own, 1 = 1 px at size 1).
-   It must fail on the build before: darker, broader at the shoulders, an eye in the boss's colour, and a second phase that looks different. */
+   It must fail on the build before: darker, broader at the shoulders, an eye in the boss's colour, and a second phase that looks different.
+   2.10.0: each of them has one golden move more (gCleave, gFist, gVerdict); its blow is painted like the blow of his first move (within 4). */
 (function(){
 const out={steps:[],data:{}};const rec=(name,ok,info)=>out.steps.push({name,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
@@ -56,7 +57,7 @@ try{
   rec(nm+': standing, walking and staggered he is as tall as before (the top within 3, the feet within 1)',['idle','walk','stag'].every(k=>Math.abs(N[k].top-B[k].top)<=3&&Math.abs(N[k].bot-B[k].bot)<=1),{now:[N.idle.top,N.idle.bot,N.walk.top,N.walk.bot,N.stag.top,N.stag.bot],base:[B.idle.top,B.idle.bot,B.walk.top,B.walk.bot,B.stag.top,B.stag.bot]});
   const bad=[];let worst=0,wx=0;for(const id in B.mv){const a=N.mv[id],b=B.mv[id];if(!a){bad.push(id+' missing');continue}for(const k of ['w','dn','up']){const dx=Math.abs(a[k][0]-b[k][0]),dy=Math.max(Math.abs(a[k][1]-b[k][1]),Math.abs(a[k][2]-b[k][2]));if(k!=='w'&&dx>wx)wx=dx;if(dy>worst)worst=dy;if(k!=='w'&&dx>2||dy>4)bad.push(id+' '+k+' '+a[k]+' was '+b[k])}}
   out.data['reach_'+t]={front:r1(wx),upDown:r1(worst)};
-  rec(nm+': in every move\'s blow (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within 4: the weapon\'s head is broader; a wind-up\'s front is the new shoulder spike, not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length,{bad:bad.slice(0,6),front:r1(wx),upDown:r1(worst)});
+  rec(nm+': in every move\'s blow (cut down and cut up) the picture reaches as far forward as before (within 2), and in its wind-up and blow as high and low (within 4: the weapon\'s head is broader; a wind-up\'s front is the new shoulder spike, not judged)',!bad.length&&Object.keys(N.mv).length===Object.keys(B.mv).length+1&&(q=>!!q&&['dn','up'].every(k=>[0,1,2].every(j=>Math.abs(q[k][j]-N.mv[MB[t].mv[0][0]][k][j])<=4)))(N.mv[{warlord:'gCleave',golem:'gFist',champion:'gVerdict'}[t]]),{bad:bad.slice(0,6),n:Object.keys(N.mv),front:r1(wx),upDown:r1(worst)});
   if(t==='golem')rec(nm+': rolled up he is the same ball (front, top and floor within 1)',[0,1,2].every(i=>Math.abs(N.roll[i]-B.roll[i])<=1),{now:N.roll,base:B.roll});
   rec(nm+': the second phase looks different from the first (at least 3% of his pixels)',N.ph2>=.03,{ph2:N.ph2,base:B.ph2});
   rec(nm+': struck, he is washed pale (the whole picture 60 brighter or more, and 165 of 255 or more), and 6 tones or more are left of his drawing',N.flash[1]>=N.flash[0]+60&&N.flash[1]>=165&&N.flash[2]>=6,{now:N.flash});
