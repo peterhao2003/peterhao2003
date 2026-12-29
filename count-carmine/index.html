@@ -13465,7 +13465,7 @@ function drawPq(){rvUse();
  hxCape(by,cs,cw,lift,vp);
  if(P.wolf)wtail();if(P.fish)fiBack(by,cs,cw);
  /* what you carry shows on your body: the weapon you are not holding hangs on your back or at your belt (blades in their sheaths), a quiver rides behind a bow, and a shield you cannot use with this weapon is slung over the cape */
- const cwl=FG?[]:hudCw(),ow=cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
+ const cwl=FG?[]:hudCw(),ow=pz&&pz.onb!==undefined&&!FG?(pz.onb<0?undefined:pz.onb):cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
  /* owOn: the other weapon is on the body; wnS: the one in hand is put away too (a pose, the camp). A sword, a pair of daggers and a rapier leave their empty sheaths behind */
  const owOn=!!sto&&!(ow===6&&trGone())&&!(ow===7&&srOut()),wnS=!FG&&!sx&&(cp>=0||wp===2||!!pz&&(w!==wn||!!(STOW[wn].hip?pz.fcSt:pz.hnSt))),wnM=!FG&&!sx&&!wnS&&!stEmp(pz),
   stowB=(k,p,mt)=>{if(!p.hip)stowPic(k,by,mt?-1:2,(P.en&&P.en[k])|0,p);else if(k===4)stowFar(by,mt?-1:P.dg)},stowH=(k,p,mt)=>{if(p.hip)stowPic(k,by,mt?-1:k===4?(P.dg>0?1:-1):2,(P.en&&P.en[k])|0,p)};
@@ -26071,14 +26071,14 @@ let sw5F=0,sw5BP=-1,sw5LR=-1,sw5TS=-1;
 function platStep(dt){sw5F++;
  for(const p of PL){
   if(p.bt>0)p.bt-=dt;
-  if(p.mvx&&!p.dead){p.tm=(p.tm||0)+dt;const nx=p.x0+Math.sin(p.tm*p.spd+p.ph)*p.amp,dx=nx-p.x;
+  if(p.mvx&&!p.dead&&!(cboOn()&&P.on&&onPlat(P,p))){p.tm=(p.tm||0)+dt;const nx=p.x0+Math.sin(p.tm*p.spd+p.ph)*p.amp,dx=nx-p.x;   /* (a moving ledge he stands on waits while a duo attack runs: its picture has fixed places, a spear in the ground, and he would ride away from them) */
    if(P.on&&onPlat(P,p))P.x+=dx;
    for(const o of enemies)if(o.on&&onPlat(o,p))o.x+=dx;
    for(const o of chests)if(onPlat(o,p))o.x+=dx;
    p.x=nx}
   /* in the Count's hall and on a mini boss island a platform gives way the moment you land on it and comes back 4 s later, until the island is won */
   if(!cleared&&(CUR.goal==='boss'||CUR.goal==='mini')&&P.on&&onPlat(P,p)){breakPlat(p,4);spark(P.x,P.y,th.dirt[1],6)}
-  if(p.cr&&!p.dead){if(!p.ct&&P.on&&onPlat(P,p)){p.ct=.8;sfx('ledge_warn',{x:p.x+p.w/2,v:.5,p:1.25})}if(p.ct>0){p.ct-=dt;if(p.ct<=0){p.ct=0;breakPlat(p,4.5)}}}}}
+  if(p.cr&&!p.dead){if(!p.ct&&P.on&&onPlat(P,p)){p.ct=.8;sfx('ledge_warn',{x:p.x+p.w/2,v:.5,p:1.25})}if(p.ct>0&&!(cboOn()&&P.on&&onPlat(P,p))){p.ct-=dt;if(p.ct<=0){p.ct=0;breakPlat(p,4.5)}}}}}   /* (and a crumbling ledge does not break under him before the attack is over: its time stands still as well) */
 /* runs right after the player lands each frame: bounce pads, wind, gliding, boon timers */
 function runAfterLand(dt){
  if(P.on){const p=PL.find(q=>q.bo&&onPlat(P,q));if(p){P.vy=-860;P.on=false;P.jc=1;P.jt=0;p.bt=.3;sfx('bounce_pad');ring(P.x,p.y,40,'#7dffd8');for(let i=0;i<8;i++)fx.push({x:P.x,y:p.y,vx:(rnd()-.5)*200,vy:-rnd()*120,l:.3,c:'#7dffd8',s:4,rd:1})}}
@@ -32624,7 +32624,7 @@ function cboGo(a,b){const s=P.sk0,c=CBO;
  for(const w of [a,b])P.cds[w]=P.cdt[w]=HCD[w]*P.cdm*CBOX;
  const L=cboFoes(),n=L.length;let cx=0,cy0=0,gy=-1e9;
  if(n){for(const o of L){cx+=o.x/n;cy0+=cy(o)/n;gy=Math.max(gy,fy(o))}gy=Math.min(gy,G)}else{cx=clamp(P.x+P.f*130,40,WW-40);cy0=P.y-28;gy=P.y}
- Object.assign(c,{on:1,gs,a,b,sb:b,t:0,st:ST.time,y:P.y,air:!P.on,f:n?(cx<P.x?-1:1):P.f,L,cx,cy:cy0,gy,pts:[],cp:[],hx:0,hy:0,dt:0,hf:P.f,hide:0,pz:null,D:2.4,tf:1.8,fd:0,sd:cboN=(cboN+7)%89,tot:CBOK*(CBOH[a]+CBOH[b])*cboPw(a,b)});
+ Object.assign(c,{on:1,gs,a,b,sb:b,t:0,st:ST.time,y:P.y,air:!P.on,f:n?(cx<P.x?-1:1):P.f,L,cx,cy:cy0,gy,pts:[],cp:[],hx:0,hy:0,dt:0,hf:P.f,hide:0,pz:null,D:2.4,tf:1.8,fd:0,zm:0,sd:cboN=(cboN+7)%89,tot:CBOK*(CBOH[a]+CBOH[b])*cboPw(a,b)});
  P.f=c.f;(cboX(c)&&cboX(c).p||CBOP[a])(c);
  for(const w of new Set(L.map(cboWho))){const m=c.pts.filter(p=>p.o&&cboWho(p.o)===w&&!p.nd);for(const p of m)p.d=c.tot*2/3/m.length}   /* two thirds over the strikes on one enemy, whether it is one place or many */
  (cboX(c)&&cboX(c).m||CBOM[a])(c);pops.push({x:P.x,y:P.y-88,t:CBONM[a][b]+'!',l:1.5,c:WP[b].lc,big:1});sfx(CBOSA[a],{x:P.x})}
@@ -32635,8 +32635,8 @@ function cboStep(dt){const c=CBO;if(!c.on||c.gs!==gs||ST.time-c.st>.3||ST.time<c
  c.t+=dt;c.dt=dt;for(const p of c.pts){const o=p.o;if(o&&!p.done&&o.hp>0&&!o.dead){p.x=o.x+p.dx;p.y=cy(o)+p.dy}
   if(!p.done&&c.t>=p.t){p.done=1;if(o&&p.d>0&&foes(1).includes(o))cboHurt(o,p.d);
    if(!p.q)sw6one(CBOSS[c.sb],{x:p.x,v:p.z>1.5?.8:.5},.07)}}
- if(!c.fd&&c.t>=c.tf){c.fd=1;const sn=new Set();for(const o of c.L)if(foes(1).includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/3)}   /* one third to every enemy, once */
-  for(const o of cboAll())if(!c.L.includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/2)}   /* and whoever else is on the screen */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08)}
+ if(!c.fd&&c.t>=c.tf){c.fd=1;const mk=cboMarkAt(c),sn=new Set();for(const o of c.L)if(foes(1).includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/3)}   /* one third to every enemy, once */
+  for(const o of cboAll())if(!c.L.includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/2)}   /* and whoever else is on the screen */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08);cboMark(c,mk)}
  (cboX(c)&&cboX(c).m||CBOM[c.a])(c);if(c.t>=c.D)cboEnd()}
 /* the hero of the world, drawn where the attack has him */
 function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if(c.hide)return true;const x=P.x,y=P.y,f=P.f;P.x+=c.hx;P.y+=c.hy;P.f=c.hf||f;const ram=P.on&&c.hy>-1&&c.pz&&c.pz.ang>1.1;if(ram){g.save();g.beginPath();g.rect(cam-60,camY-60,W+120,y+2.5-camY+60);g.clip()}try{drawPq()}finally{if(ram)g.restore();P.x=x;P.y=y;P.f=f}return true}
@@ -33640,6 +33640,741 @@ function dlBd(c,p){const t=c.t,u=t-c.tf,C=AKW[7][0],h=dlWh(c),f=c.f;
 const DLPW=.45;
 CBOX2[7*8+6]={p:dlAp,m:dlAm,d:dlAd,w:[()=>cboSky(AKW[7][0])],k:1,pw:DLPW};CBONM[7][6]='Drowned Thunder';
 CBOX2[6*8+7]={p:dlBp,m:dlBm,d:dlBd,w:[()=>cboSky(AKW[7][0])],k:1,pw:DLPW};CBONM[6][7]='Tide and Thunder';
+/* ================= marks: what a duo attack leaves on the floor (2.11.0) =================
+   The owner (2026-12-29): "make the atks marks !". Every heavy blow leaves a wound in the floor (zgSmash: cracks that glow in the blow's colours and cool, stones, dust;
+   a bolt of the hidden weapon its burnt trace), only the duo attacks, the heaviest blows of all, left it untouched: all 56 of them.
+   cboMarkAt, cboMark (called by cboStep in the great moment): a wound under everybody the great moment strikes who has a floor or a ledge under him (a walker thrown up: the floor he
+   will fall on, up to 150 below), as wide as a heavy
+   blow's (a plain heavy blow reaches 74 to 78) and it stays twice as long, in the colours of the striking weapon; with the hidden weapon in the pair lightning runs
+   in the cracks, the burnt trace lies there, and for half a second lightning crawls over those it struck (gxlz, as after its own blows).
+   Nothing under a flier, under water or in the deep sea (as with a bolt). At most nine, most stones at the first three ("not everything spamming particles").
+   cboDent: a thing an attack plants (a spear, a wedge, daggers, rods, the pit a boulder leaves) makes a wound where it goes in, once (k: its number, c.zm),
+   and only where a floor really is at that height.
+   Pictures only: cracks, AKG, gxlz and what flies (drR) are no part of a fight. */
+/* the floor under a point: the ledge or the ground it stands on or would fall on, at most d below it; null when there is none, under water and in the deep sea */
+const cboFloorY=(x,y,d)=>{if(oqIn())return null;let Y=x>GX0-6&&x<WW+6?G:null;for(const p of PL)if(!p.dead&&x>=p.x-8&&x<=p.x+p.w+8&&p.y>=y-7&&(Y===null||p.y<Y))Y=p.y;return Y===null||Y-y>d||y-Y>8||wtIn({x,y:Y})?null:Y};
+function cboMarkAt(c){if(oqIn())return[];const F=foes(1),sn=new Set(),M=[];for(const o of c.L.filter(o=>F.includes(o)).concat(cboAll())){   /* exactly those the great moment strikes: see cboStep */
+ const w=cboWho(o);if(sn.has(w))continue;sn.add(w);M.push([o.x,fy(o),o,FLY[o.t]?7:150])}return M}
+function cboMark(c,M){const sr=c.a===7||c.b===7,C=AKW[sr?7:c.b][0],r=sr?72:76;let n=0;for(const [x,y,o,d] of M){if(sr&&o&&!o.dead)o.gxlz=T;if(n>=9)continue;const Y=cboFloorY(x,y,d);if(Y===null)continue;n++;
+  if(n<=3)zgSmash(x,Y,r,C,{l:7,z:sr?1:0,n:5,up:.9});else{cracks.push({x,y:Y,l:7,r,c:C,z:sr?1:0});if(AKG.length<40)AKG.push({k:'roll',x,y:Y,f:1,t:T,m:.62+r*.0012,r,sd:Math.abs(x|0)%97})}   /* from the fourth on the wound and its dust only: nothing flies */
+  cboTag(x,Y,1);if(sr&&AKG.length<40)AKG.push({k:'burn',x,y:Y,f:1,t:T,m:3.4,r:60,sd:(c.sd*7+n*13)%97})}}
+function cboDent(c,k,x,y,r,C,o){const b=1<<k;if(c.zm&b)return;c.zm|=b;const Y=cboFloorY(x,y,7);if(Y!==null){zgSmash(x,Y,r,C,o);cboTag(x,Y,2)}}
+/* which wounds are a duo attack's (cb: 1 the great moment's, 2 a planted thing's): a test can tell them from those of an arrow that was still in the air */
+const cboTag=(x,y,k)=>{const q=cracks[cracks.length-1];if(q&&q.x===x&&q.y===y&&!q.cb)q.cb=k};
+
+/* ================= ea: Storm's Rage with the sword and with the spear, four attacks of METAL AND LIGHTNING (CBOX2, 2.11.0) =================
+   The owner (2026-12-28): "instead of having a bunch of aoe atks that have a lighting shockwave with stomr's rage, you should instead try to lean towards elemental
+   abilities. like water with lighting, metal with lighting, lighting dashs". Metal conducts, glows and draws the bolt; each of the four is ONE such idea:
+   Lightning Rods (7,0): great swords stand beside the enemies, one bolt into the axe jumps from blade to blade through everybody, the blades glow, all discharge at once.
+   Storm Blade (0,7): the bolt stays in the sword, a blade of lightning as long as the picture; forward, turned behind him, one flat sweep through the whole screen.
+   Ground Current (7,1): the spear in the ground, he on its butt with the axe high: the bolt goes through axe, man and spear into the earth and comes up as roots under everybody.
+   Bolt Ride (1,7): the bolt takes him and the spear; he IS one rough line through every enemy to the far edge and back to the other; it hangs there and discharges up and down.
+   All last 2.8 s, the great moment at 2.3. The frame does rules, damage and the end; c.q is the attack's own state. No dice (hsh and the combo's clock); he is only drawn
+   elsewhere; enemies are never moved. Lightning is zbPaint with a fixed look (dlD, dlSd: another shape ten times a second, never another brightness). */
+/* one place per enemy (a great beast is one enemy: never one rod or root per part of her) */
+const eaT=c=>{const s=new Set(),R=[];for(const o of c.L){const w=cboWho(o);if(!s.has(w)){s.add(w);R.push(o)}}return R},
+ /* everybody the great moment strikes: the targets (also one who has fallen by then: the picture goes to his last place, see eaXY), and whoever else is on the screen (foes(): a great beast once, as in cbwUp) */
+ eaEv=(c,T)=>{const s=new Set(T.map(cboWho)),R=T.slice();for(const o of foes())if(Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&!s.has(cboWho(o))){s.add(cboWho(o));R.push(o)}return R},
+ /* lightning that does not dim: k its own number in this attack (its shape), d its stage (dlD) */
+ eaZ=(c,k,x0,y0,x1,y1,w,d,o)=>zbPaint(x0,y0,x1,y1,Object.assign({w,sd:dlSd(c,k),d,n:2,am:.2},o)),
+ /* strikes on a few common moments: the first of a moment makes its sound, the others are silent (each blow holds the game still for a breath) */
+ eaPt=(c,M,t,o,x,y,a,k)=>{const q=M[t]?1:0;M[t]=1;return cboPt(c,t,o,x,y,a,1,k,{q})},
+ eaLg=(A,B,e)=>A.map((v,i)=>lerp(v,B[i],e)),
+ /* still there (never foes(1) while drawing: with the Hydra it goes through oqhAll, which writes her books) */
+ eaLv=o=>!!o&&o.hp>0&&!o.dead,
+ /* where an enemy is; one who has fallen keeps his last place (Q.at), so that no rod, root or line loses its end when he dies of the first strike */
+ eaXY=(Q,o)=>{let q=Q.at.get(o);if(eaLv(o)||!q){q=[o.x,cy(o)];Q.at.set(o,q)}return q};
+/* the great sword of the rods, painted once: cold (h 0) and glowing (h 1: the blade yellow-hot with a thin pale core; hilt and guard stay as they are). Its grip at 26,20 of a box of 96 x 40 */
+function eaRod(h){const key='eaR'+h+clamp(S,1,2);if(cwIm[key])return cwIm[key];const q=clamp(S,1,2)*3,a=cwCv(96*q,40*q),x=a.getContext('2d');x.scale(q,q);
+ onto(x,()=>{weapon2(26,20,0,0,0,1,0);if(h){g.globalCompositeOperation='source-atop';g.fillStyle=lg(37,0,86,0,'rgba(226,96,22,0)','rgba(232,110,24,.56)','rgba(240,128,26,.7)','rgba(246,150,34,.74)');g.fillRect(37,0,60,40);g.fillStyle='rgba(255,206,70,.8)';g.beginPath();akLens(41,20,86,20,3.4);g.fill();g.fillStyle='rgba(255,244,196,.92)';g.beginPath();akLens(46,20,85,20,1.3);g.fill();g.globalCompositeOperation='source-over'}});return cwPut(key,a)}
+/* one rod: its grip at x,y, point down, sc its size, h how hot */
+function eaRodAt(x,y,sc,h){const al=g.globalAlpha;g.save();g.translate(x,y);g.rotate(PI/2);g.scale(sc,sc);g.drawImage(eaRod(0),-26,-20,96,40);if(h>.02){g.globalAlpha=al*Math.min(1,h);g.drawImage(eaRod(1),-26,-20,96,40)}g.restore();g.globalAlpha=al}
+/* he lifts Storm's Rage with both hands (as in the beam of Tide and Thunder): its head is then at P.x+f*7, P.y-107 */
+const EAUP={nb:1,w:7,ang:-1.57,hand:[7,-45],back:[6.6,-57],lean:-.08,legs:DLBR},eaAx=(c,dy)=>[P.x+c.hx+c.f*7,P.y+c.hy-107+(dy||0)];
+
+/* ---------- Storm's Rage + sword, LIGHTNING RODS ---------- */
+const EAA=[1.2,1.26,2.3];   /* the bolt into the axe, the first jump, the discharge */
+CBOX2[7*8+0]={k:1,w:[()=>cboSky(AKW[7][0]),()=>eaRod(0),()=>eaRod(1)],
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),by=cqBase(c),fl=by===G,R=[],M={};c.D=2.8;c.tf=EAA[2];c.yc=camY+60;c.s1=c.s2=0;
+  (T.length?T:[0,1,2]).forEach((o,i)=>{const e=typeof o==='object'?o:null,sg=e?(e.x<P.x?-1:1):f,x=e?clamp(e.x+sg*(27+9*hsh(i,sd))*(e.sc>1?e.sc:1),cam+12,cam+W-12):P.x+f*(74+80*i),
+    sc=fl?2.25+.75*hsh(i,sd+1):clamp((by-(e?cy(e):P.y)+70)/57.5,2.4,7),tl=i&1?.625:.5;R.push({o:e,x,cx:x,cy:by-40*sc,sc,tl,gy:by+(fl?11*sc:0)-57.5*sc,at:(14+16*hsh(i,sd+2))*sc,k:0});
+   for(const t of [tl,1.375,1.875])eaPt(c,M,t,e,e?e.x:x,e?cy(e):by-24,PI/2,sd+i*3)});
+  /* the charge's way: from the axe outward on both sides, blade to blade */
+  for(const s of [-1,1]){const g1=R.filter(r=>(r.x-P.x)*s>0||(s>0&&r.x===P.x)).sort((a,b)=>(a.x-b.x)*s);g1.forEach((r,k)=>{r.k=k;r.pv=k?g1[k-1]:null})}
+  c.q={R,T,by,fl,at:new Map()}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f;c.hx=c.hy=0;c.hf=f;c.hide=0;
+  c.q.R.forEach((r,i)=>{if(t>=r.tl)cboDent(c,i,r.x,c.q.by,22+5*r.sc,AKW[0][0],{l:8,n:2,up:.7})});   /* every rod leaves a wound where it goes in */
+  if(t>=EAA[0]-.25&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=EAA[0]&&!c.s2){c.s2=1;sfx('sr_bolt_small',{x:P.x})}
+  if(t<.3){const e=eOut(t/.3);c.pz={nb:1,ang:lerp(SRH.ang,-.5,e),off:6*e,lean:.16*e,legs:eaLg(fcSTAND,fcSTRIDE,e)};return}
+  if(t<.8){c.pz={nb:1,ang:-.5,off:6,lean:.16,legs:fcSTRIDE};return}
+  if(t<EAA[0]-.06){const e=ease(clamp((t-.8)/.3,0,1));c.pz={nb:1,w:7,ang:lerp(-.5,-1.57,e),hand:[lerp(14,7,e),lerp(-34,-45,e)],back:[lerp(9,6.6,e),lerp(-40,-57,e)],lean:lerp(.16,-.08,e),legs:eaLg(fcSTRIDE,DLBR,e)};return}
+  if(u<.28){const sh=t>EAA[0]?Math.sin(t*39)*.012:0;c.pz=Object.assign({},EAUP,{lean:-.08+sh-(u>-.08?.05:0),y:t>EAA[0]?1+Math.sin(t*47)*.5:0});return}
+  const r=ease(clamp((u-.28)/.18,0,1));c.pz={nb:1,ang:lerp(-1.57,SRH.ang,r),lean:-.08*(1-r),legs:eaLg(DLBR,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],f=c.f,by=Q.by,v=t-EAA[0];
+  if(!p){dlSky(c,P.x-28,-92,.5);
+   /* the rods: they fall point first, stand, glow, cool, sink */
+   for(const r of Q.R){const dn=t<r.tl?-1700*(r.tl-t):0;if(dn<-(by-camY)-260)continue;const sk=ease(clamp((u-.3)/.19,0,1)),h=clamp((t-EAA[1]-.05*r.k)/.85,0,1)*(1-ease(clamp((u-.16)/.2,0,1))),w0=t-r.tl,sh=w0>0&&w0<.16?Math.sin(w0*70)*2.4*(1-w0/.16):0;
+    r.cx=r.x+sh;r.cy=r.gy+dn+r.at+sk*(Q.fl?52*r.sc:by-camY+120);g.save();if(Q.fl){g.beginPath();g.rect(cam-40,camY-300,W+80,by-camY+300);g.clip()}eaRodAt(r.x+sh,r.gy+dn+sk*(Q.fl?52*r.sc:by-camY+120),r.sc,h);g.restore();
+    if(Q.fl&&w0>0&&u<.44)cwCrack(r.x,by,(8+5*r.sc)*eOut(Math.min(1,w0/.1))*(1-sk),3.2,['#0a0510','#2a1c14','#5a4030'],c.sd+r.k*7+(r.x|0))}
+   return}
+  /* one bolt from the cloud into the axe; a thin strand of it stays */
+  if(v>=0&&u<.46){const [ax,ay]=eaAx(c),y0=dlSkyY(c,.5)+30,gm=u>=0;
+   if(v<.3||gm)dlTwine(ax+f*12,y0,ax,ay,gm?1.5:1.15,dlSd(c,1),gm?dlD(u,.26):dlD(v,.16),1);else eaZ(c,2,ax+f*12,y0,ax,ay,.62,.15,{n:1,Y:0});
+   /* from the axe to the nearest blade on each side, then from blade to blade, through whoever stands between: thin arcs, thick in the great moment */
+   const d=gm?dlD(u,.26):.15;
+   for(const r of Q.R){const w=t-EAA[1]-.05*r.k;if(w<0)continue;const a=r.pv?[r.pv.cx,r.pv.cy]:[ax,ay+18],o=r.o?eaXY(Q,r.o):null,far=Math.abs(r.cx-a[0]),via=o&&(o[0]-a[0])*(r.cx-o[0])>=0?[o[0],o[1]-4]:[(a[0]+r.cx)/2,Math.min(a[1],r.cy)-18-far*.07];
+    eaZ(c,5+r.k*3+(r.x<P.x?40:0),a[0],a[1],r.cx,r.cy,gm?1.25:w<.1?1:.66,d,{via,n:far>150?2:1,am:.17,Y:r.k&1&&!gm?0:undefined})}
+   /* the discharge: every blade into the enemy beside it, and into whoever else is on the screen from the blade nearest to him */
+   if(gm&&u<.44)eaEv(c,Q.T).forEach((o,i)=>{let b=Q.R.find(r=>r.o===o);if(!b)for(const r of Q.R)if(!b||Math.abs(r.x-o.x)<Math.abs(b.x-o.x))b=r;if(!b)return;
+    const q=eaXY(Q,o);eaZ(c,60+i*5,b.cx,b.cy-8*b.sc,q[0],q[1],1.6,d,{n:3,am:.3,bw:(b.cx<q[0]?-1:1)*10});eaZ(c,61+i*5,b.cx,b.cy+9*b.sc,q[0],q[1]+6,.9,d,{n:1,am:.3,Y:0})})}}};
+CBONM[7][0]='Lightning Rods';
+
+/* ---------- sword + Storm's Rage, STORM BLADE ---------- */
+const EAB=[.38,1.1,1.45,1.6,1.95,2.2];   /* the bolt strikes the sword, the blade is whole, it lies forward, he turns it, it lies behind him, the sweep begins */
+/* the blade at t: [its angle seen from his side (-PI/2 up, 0 level), how much of its length is seen in the turn (1 forward, -1 behind him)] */
+const eaBA=t=>t<EAB[1]?[-PI/2,1]:t<EAB[2]?[-PI/2*(1-Math.pow((t-EAB[1])/(EAB[2]-EAB[1]),2.6)),1]:t<EAB[3]?[0,1]:t<EAB[4]?[0,Math.cos(PI*ease((t-EAB[3])/(EAB[4]-EAB[3])))]:t<EAB[5]?[0,-1]:[0,-Math.cos(PI*clamp((t-EAB[5])/.1,0,1))],
+ /* his sword hand for that angle (body units) */
+ eaBH=a=>{const e=1+a/(PI/2);return[lerp(6,15,e),lerp(-49,-35,e)]},
+ /* a pose that leans turns hand and weapon with the body (about his feet): the pose for a sword that points along a in the picture, and where its hand then is */
+ eaBP=(a,ln,o)=>{const h=eaBH(a),cs=Math.cos(ln),sn=Math.sin(ln);return Object.assign({nb:1,ang:a-ln,hand:h,lean:ln,wh:[h[0]*cs-h[1]*sn,h[0]*sn+h[1]*cs]},o)};
+/* a blade of lightning from x0,y0 along dx,dy (a unit), L long, w its half width at the root: a rough pointed rib with a pale core, one yellow strand beside it, short tongues */
+function eaBlade(x0,y0,dx,dy,L,w,sd,C){if(L<12||w<.9)return;const x1=x0+dx*L,y1=y0+dy*L,M=zbLine(x0,y0,x1,y1,.05,11,sd,sd+3),Yl=zbLine(x0-dy*w*.9,y0+dx*w*.9,x1,y1,.05,17,sd+21,sd+23),F=zbArms(M,clamp(Math.round(L/70),2,7),L*.34,w*.34,.2,7,sd+11,sd+13);
+ g.save();g.lineJoin='miter';g.miterLimit=3;
+ g.beginPath();zbRib(Yl,w*.3,.3,sd+12,1);g.strokeStyle=mix(AKY[0],AKY[1],.35);g.lineWidth=1.3;g.stroke();g.fillStyle=AKY[2];g.fill();
+ g.beginPath();F.forEach((a,i)=>zbRib(a[0],a[1],.25,sd+i*3,1));g.strokeStyle=C[1];g.lineWidth=1.8;g.stroke();g.fillStyle=C[3];g.fill();
+ g.beginPath();zbRib(M,w,w*.22,sd+2,1);g.strokeStyle=C[0];g.lineWidth=2.8;g.stroke();g.fillStyle=C[2];g.fill();
+ g.beginPath();zbRib(M,w*.5,w*.12,sd+4,1);g.fillStyle=C[3];g.fill();
+ g.beginPath();zbRib(M,w*.16,.1,sd+6,1);g.fillStyle=C[4];g.fill();g.restore()}
+/* one stroke of the sweep: a long flat rough streak from xa to xb (pointed at both ends, thickest behind its leading end xb), yo under the cut's line, bw its one-sided sag */
+function eaBRib(xa,xb,y,bw,w,sd){const L=Math.abs(xb-xa),n=clamp(Math.round(L/26),5,30),A=[],B=[];for(let i=0;i<=n;i++){const v=i/n,k=i&&i<n?w*Math.pow(Math.sin(PI*Math.pow(v,1.5)),.7):0,x=lerp(xa,xb,v)+(i&&i<n?(hsh(i,sd+1)-.5)*L/n*.7:0),yy=y+bw*Math.sin(PI*v)+(i&&i<n?(hsh(i,sd+2)-.5)*Math.min(2.4,w*.5):0);A.push([x,yy-k*(.5+.75*hsh(i,sd+3))]);B.push([x,yy+k*(.6+.8*hsh(i,sd+4))])}wfPoly(A,B)}
+/* the sweep seen from the side: the after-image of the long blade, a few long flat streaks along the cut's line from the picture's edge behind him to its edge before him. Their leading end
+   follows the blade's point (eaBA: -1 behind him .. 1 forward), they stand a moment, then their tail runs after the head and they thin to nothing. part 0: the far ones (behind him), 1: the near ones */
+const EABS=[[-1,1,0,5,17,0,0],[-.9,.42,-24,-3,5,0,1],[-.3,.72,21,3,4.4,1,2]];   /* from, to (-1 the edge behind him .. 1 the edge before him), under the line, sag, half width, part, colours */
+function eaBSw(c,u,part){if(u<-.1||u>.44)return;const Q=c.q,C=AKW[7][0],f=c.f,Lb=(f>0?P.x-cam:cam+W-P.x)+30,Lf=(f>0?cam+W-P.x:P.x-cam)+30,L=(Lb+Lf)/2,y=Q.yl,hd=-Math.cos(PI*clamp((u+.1)/.1,0,1)),fd=ease(clamp((u-.12)/.26,0,1)),o=1-fd,tl=lerp(-1,1,fd*fd*.9);
+ EABS.forEach((s,i)=>{if(s[5]!==part)return;const a=Math.max(s[0],tl),b=Math.min(s[1],hd),w=s[4]*o*clamp((b-a)*L/(s[4]*14),0,1);if(b-a<.04||w<.45)return;const xa=P.x+f*a*(a<0?Lb:Lf),xb=P.x+f*b*(b<0?Lb:Lf),sd=c.sd+i*17,k=s[6];
+  if(!k){g.beginPath();eaBRib(xa,xb,y,s[3],w,sd);gxFill(C[2],Math.min(1.3,w*.3),C[0]);g.beginPath();eaBRib(lerp(xa,xb,.1),lerp(xa,xb,.985),y+.6,s[3],w*.5,sd+5);g.fillStyle=C[3];g.fill();g.beginPath();eaBRib(lerp(xa,xb,.3),lerp(xa,xb,.97),y+.4,s[3]*.9,w*.16,sd+9);g.fillStyle=C[4];g.fill()}
+  else{g.beginPath();eaBRib(xa,xb,y+s[2],s[3],w,sd);gxFill(k===2?AKY[2]:k===3?C[2]:C[3],Math.min(1,w*.36),k===2?mix(AKY[0],AKY[1],.35):k===3?C[0]:C[1])}})}
+/* where the blade went through an enemy: one short slanted cut, dark edged, pale inside; it opens at once and closes to a hair */
+function eaBCut(x,y,f,u,sz,sd){if(u<0||u>.32)return;const C=AKW[7][0],l=(27+8*hsh(1,sd))*sz*eOut(clamp(u/.05,0,1)),w=3.4*sz*(1-ease(clamp((u-.08)/.24,0,1))),sl=.42+.16*hsh(2,sd);if(w<.3)return;
+ wfInk(C[0],1.5,C[3],()=>akLens(x-f*l,y+l*sl,x+f*l,y-l*sl,w));g.beginPath();akLens(x-f*l*.7,y+l*sl*.7,x+f*l*.8,y-l*sl*.8,w*.36);g.fillStyle=C[4];g.fill()}
+CBOX2[0*8+7]={k:1,w:[()=>cboSky(AKW[7][0])],
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},yl=P.y-35;c.D=2.8;c.tf=2.3;c.yc=camY+60;c.s1=c.s2=0;
+  c.q={T,yl,at:new Map(),L:Math.min(600,Math.max(P.x-cam,cam+W-P.x)+10),ts:T.map(o=>(o.x-P.x)*f>=0?EAB[2]:EAB[4])};
+  T.forEach((o,i)=>eaPt(c,M,c.q.ts[i],o,o.x,cy(o),c.q.ts[i]===EAB[2]?PI/2:f>0?PI:0,sd+i));
+  if(!T.length){eaPt(c,M,EAB[2],null,P.x+f*150,yl,PI/2,sd);eaPt(c,M,EAB[4],null,P.x-f*150,yl,f>0?PI:0,sd+1)}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,[a,k]=eaBA(t);c.hx=c.hy=0;c.hide=0;c.hf=k<0?-f:f;c.q.yl=P.y-35;   /* a ledge may carry him */
+  if(t>=EAB[0]-.2&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=EAB[0]&&!c.s2){c.s2=1;sfx('sr_bolt_small',{x:P.x})}
+  if(t<EAB[0]-.06){const e=eOut(clamp(t/.26,0,1));c.pz={nb:1,ang:lerp(-.3,-1.57,e),hand:[lerp(12,6,e),lerp(-36,-49,e)],lean:-.06*e,legs:eaLg(fcSTAND,fcSTRIDE,e)};return}
+  const sh=Math.sin(t*41)*.01;
+  if(t<EAB[1]){c.pz=eaBP(-1.57+Math.sin(t*33)*.02,-.06+sh,{legs:fcSTRIDE,y:t>EAB[0]?1+Math.sin(t*47)*.5:0});return}
+  if(t<EAB[3]){const e=clamp((t-EAB[1])/(EAB[2]-EAB[1]),0,1);c.pz=eaBP(a,lerp(-.1,.24,e*e),{legs:eaLg(fcSTRIDE,fcLUNGE,e*e)});return}
+  if(t<EAB[5]){const e=ease(clamp((t-EAB[3])/(EAB[4]-EAB[3]),0,1));c.pz=eaBP(0,lerp(.24,.3,e)+sh,{legs:eaLg(fcLUNGE,fcLOW,e)});return}
+  if(u<.26){c.pz=eaBP(0,.26,{legs:fcLUNGE});return}
+  const r=ease(clamp((u-.26)/.2,0,1));c.pz={nb:1,ang:lerp(-.26,-.3,r),lean:.26*(1-r),legs:eaLg(fcLUNGE,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],f=c.f,[a,k]=eaBA(t),h=c.pz&&c.pz.wh||eaBH(a),hf=k<0?-f:f,cs=Math.cos(a),sn=Math.sin(a),v=t-EAB[0],
+   hx=P.x+hf*h[0],hy=P.y+h[1],gr=eOut(clamp(v/(EAB[1]-EAB[0]),0,1)),th=1-ease(clamp((u-.2)/.22,0,1)),L=lerp(50,Q.L,gr)*Math.abs(k),w=(3.2+3.4*gr)*th*(u>-.1&&u<.2?1.3:1),s10=Math.floor(t*10),sd=(c.sd*5+s10*37)%900,yl=Q.yl;
+  if(!p){dlSky(c,P.x-28,-92,.06);
+   eaBSw(c,u,0);
+   return}
+  /* the bolt that strikes the sword and stays in it */
+  if(v>=0&&v<.34)dlTwine(hx+hf*10,dlSkyY(c,.06)+30,hx+hf*cs*56,hy+sn*56,1.1,dlSd(c,1),dlD(v,.16),1);
+  if(v>=0&&u<.42&&Math.abs(k)>.1){eaBlade(hx+hf*cs*22,hy+sn*22,hf*cs,sn,L,w,sd,C);
+   /* into the cloud: while it stands, thin strands leave its tip into the sky */
+   if(t>EAB[0]+.3&&t<EAB[1]+.1)eaZ(c,3,hx+hf*8,dlSkyY(c,.06)+34,hx,Math.max(camY-10,hy-22-L),.6,.15,{n:2,Y:0})}
+  /* who is not at its height is reached by a fork out of it: when it passes him, and in the great moment */
+  const ev=u>=0&&u<.4?eaEv(c,Q.T):Q.T;ev.forEach((o,i)=>{const w0=u>=0?u:t-(Q.ts[i]||9),[ox,y1]=eaXY(Q,o);if(w0<0||w0>.34||Math.abs(y1-yl)<26)return;zbPaint(ox+(hsh(i,c.sd)-.5)*18,yl,ox,y1+(y1<yl?-10:10),{w:u>=0?1.1:.8,sd:c.sd+i*7,n:2,am:.24,d:clamp(w0/.34,0,1)*.9})});
+  /* the sweep: the near streaks of the blade's after-image; rough thin lightning crawls along the cut, and every enemy it went through carries a cut (who is higher or lower has the fork) */
+  eaBSw(c,u,1);
+  if(u>=0&&u<.3){const d=dlD(u,.16),X=[cam-30,cam+W+30].concat(ev.map(o=>eaXY(Q,o)[0])).sort((a,b)=>a-b);for(let i=1;i<X.length;i++)if(X[i]-X[i-1]>24)eaZ(c,20+i,X[i-1],yl+(i&1?-7:8),X[i],yl+(i&1?8:-7),.5,d,{n:0,am:.1,Y:0})}
+  if(u>=0&&u<.4)ev.forEach((o,i)=>{const q=eaXY(Q,o);if(Math.abs(q[1]-yl)<40)eaBCut(q[0],q[1],f,u,clamp(o.sc||1,1,1.8),c.sd+i*13)});
+  /* the sword smokes */
+  if(u>.26)cboPuff(P.x+f*(h[0]+50),hy-4,u-.26,['#0c0c14','#5a6070','#8a90a2'],c.sd,1)}};
+CBONM[0][7]='Storm Blade';
+
+/* ---------- Storm's Rage + spear, GROUND CURRENT ---------- */
+const EAC=[.26,.56,1,2.3],EACS=2,EACD=44;   /* rammed in, he stands on it, the bolt, the great moment; the spear's size, how deep its point is */
+const eaCmv=c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,dy=Q.ty-P.y;c.hx=c.hy=0;c.hf=f;c.hide=0;
+  if(t>=EAC[2]-.25&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=EAC[2]&&!c.s2){c.s2=1;sfx('sr_fall',{x:P.x,v:.7})}
+  if(t<EAC[0]){const e=clamp(t/.17,0,1);c.pz={nb:1,w:1,ang:lerp(-1.5,1.52,e*e),off:lerp(-6,12,e),lean:.3*e,legs:fcLOW};return}
+  if(t<EAC[1]){const e=clamp((t-EAC[0])/(EAC[1]-EAC[0]),0,1);cqHop(c,0,0,f*22,dy,ease(e),46);c.pz={nb:1,air:1,ang:lerp(-.6,-1,e),lean:.1,legs:e<.85?fcTUCK:fcAIR};return}
+  if(u<.3){c.hx=f*22;c.hy=dy;const e=ease(clamp((t-EAC[1])/.3,0,1)),on=t>EAC[2],sh=on?Math.sin(t*41)*.012:0;
+   c.pz=e<1?{nb:1,w:7,ang:lerp(-1,-1.57,e),hand:[lerp(12,7,e),lerp(-38,-45,e)],back:[lerp(9,6.6,e),lerp(-44,-57,e)],lean:-.08*e,legs:eaLg(fcLOW,DLBR,e)}:Object.assign({},EAUP,{lean:-.08+sh,y:on?1+Math.sin(t*47)*.5:0});return}
+  const e=clamp((u-.3)/.17,0,1);cqHop(c,f*22,dy,0,0,e,18);c.pz=e<1?{nb:1,air:1,ang:lerp(-1.57,SRH.ang,e),lean:0,legs:fcAIR}:{nb:1,ang:SRH.ang,lean:0,legs:fcSTAND}};
+CBOX2[7*8+1]={k:1,w:[()=>cboSky(AKW[7][0])],
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},py=cqFloor(),fl=py===G,sx=P.x+f*22,ty=py+EACD-107*EACS-22,far=Math.max(240,...T.map(o=>Math.abs(o.x-sx))),V=far/.48;c.D=2.8;c.tf=EAC[3];c.yc=camY+60;c.s1=c.s2=0;
+  c.q={T,py,fl,sx,ty,V,at:new Map(),pt:[sx,py+(fl?EACD-10:EACD)],ta:T.map(o=>Math.min(1.5,EAC[2]+Math.ceil(Math.abs(o.x-sx)/V*8-.01)/8))};
+  T.forEach((o,i)=>{for(const t of [c.q.ta[i],1.9])eaPt(c,M,t,o,o.x,cy(o),-PI/2,sd+i*3)});
+  if(!T.length)for(const t of [1.25,1.9])eaPt(c,M,t,null,sx+f*150,py-20,-PI/2,sd)},
+ /* the spear is in his hand and then in the ground, so it is not on his back as well: for his picture only (pose field onb, read by the hero's painter; nothing of
+    the game's state is touched). While he rams it in, the painter stows the axe by itself (a pose with another weapon than his own puts his own away) */
+ m:c=>{eaCmv(c);if(c.pz&&c.t-c.tf<.44)c.pz=Object.assign({},c.pz,{onb:-1});if(c.t>=EAC[0])cboDent(c,0,c.q.sx,c.q.py,58,AKW[1][0],{l:9,n:4,up:1})},   /* (and where the spear goes in it leaves a wound in the floor) */
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],f=c.f,py=Q.py,sx=Q.sx,v=t-EAC[2],[qx,qy]=Q.pt;
+  if(!p){dlSky(c,P.x-28,-92,.5);
+   /* the spear in the ground, twice its size */
+   if(t>=EAC[0]-.04&&u<.46){const k=eOut(clamp((t-EAC[0]+.04)/.1,0,1))*(1-ease(clamp((u-.32)/.13,0,1))),w0=t-EAC[0],sh=w0>0&&w0<.14?Math.sin(w0*60)*2*(1-w0/.14):0,sc=EACS*lerp(.5,1,k);g.save();if(Q.fl){g.beginPath();g.rect(cam-40,camY-300,W+80,py-camY+300);g.clip()}cqWp(1,sx+sh,py+EACD-107*sc+(1-k)*50,PI/2,sc);g.restore();
+    if(Q.fl)cwCrack(sx,py,(26+(v>0?26*eOut(Math.min(1,v/.2)):0))*k,v>0?7:4,['#0a0510','#2a1c14','#5a4030'],c.sd)}
+   return}
+  if(v<0||u>.46)return;const gm=u>=0,d=gm?dlD(u,.26):.15,[ax,ay]=eaAx(c),y0=dlSkyY(c,.5)+30;
+  /* the trunk: from the cloud into the axe, down through the man and the spear into the ground */
+  if(v<.3||gm)dlTwine(ax+f*12,y0,ax,ay,gm?1.6:1.2,dlSd(c,1),gm?d:dlD(v,.18),1);else eaZ(c,2,ax+f*12,y0,ax,ay,.7,.15,{n:1});
+  eaZ(c,3,ax,ay+10,sx,Q.ty+6,gm?.9:.6,d,{n:0,am:.1,Y:0});eaZ(c,4,sx,Q.ty+8,qx,qy,gm?1.1:.7,d,{n:0,am:.07,Y:gm?undefined:0});
+  /* the roots: down into the earth under the spear, and one along under the floor to every enemy, racing; where it arrives it comes up through him */
+  const rch=v*Q.V;
+  if(Q.fl)for(let i=0;i<4;i++){const ex=qx+(i-1.5)*118+(hsh(i,c.sd)-.5)*50,ey=camY+H+16,e=Math.min(1,v/.22);eaZ(c,8+i,qx,qy,lerp(qx,ex,e),lerp(qy,ey,e),gm?.8:.5,d,{n:2,am:.26,Y:i===1?undefined:0})}
+  (gm?eaEv(c,Q.T):Q.T).forEach((o,i)=>{const [ox,oy]=eaXY(Q,o),dx=ox-qx,ad=Math.abs(dx),e=gm?1:Math.min(1,rch/Math.max(40,ad)),ex=ox,ey=Q.fl?py+5:oy,mx=qx+dx*.5,my=Q.fl?py+17+13*hsh(i,c.sd+2):(qy+ey)/2+(18+ad*.06)*(i&1?-1:1);
+   const x1=lerp(qx,ex,e),y1=lerp(qy,ey,e);zbPaint(qx,qy,x1,y1,{w:gm?1.25:.72,sd:dlSd(c,20+i*3),d,n:Q.fl?clamp(Math.round(ad*e/90),1,3):1,am:.16,Y:i&1?0:undefined,via:e>.4?[lerp(qx,mx,e),lerp(qy,my,e)]:undefined});
+   if(e<1||!Q.fl)return;const top=oy,ta=Q.ta[i]===undefined?9:Q.ta[i],w1=gm?u:Math.min(t-ta>=0&&t-ta<.3?t-ta:9,t-1.9>=0&&t-1.9<.3?t-1.9:9);
+   if(gm){eaZ(c,21+i*3,ox+(hsh(i,c.sd+4)-.5)*12,py+5,ox+(hsh(i,c.sd+5)-.5)*16,Math.max(camY+30,top-96),1.5,d,{n:3,am:.26,via:[ox,top]});   /* via: THROUGH him, also when he stands high up */g.save();g.translate(ox,py);cboShards(u,22,C,c.sd+i*3,3);g.restore()}
+   else if(w1<.3)zbPaint(ox+(hsh(i,c.sd+4)-.5)*12,py+5,ox,top-30,{w:.95,sd:c.sd+i*9+(t>1.8?5:0),n:2,am:.26,d:clamp(w1/.3,0,1)*.9});
+   else eaZ(c,22+i*3,ox+(hsh(i,c.sd+4)-.5)*12,py+5,ox,top+4,.42,.15,{n:1,am:.3,Y:0})})}};
+CBONM[7][1]='Ground Current';
+
+/* ---------- spear + Storm's Rage, THE BOLT RIDE ---------- */
+const EAD=[.36,.62,.95,1.3,2.16,2.3];   /* gone, at the far edge, back in from there, out at the other edge, he is there again, the discharge */
+/* a rough straight bolt along the places N (each [x,y]) as far as the head has come (hx: its x; sg the way it runs), in pieces of at most 230 */
+function eaRun(c,N,sg,hx,w,d,k0,gold){let n=0,end=null;for(let i=0;i<N.length-1;i++){const a=N[i],b=N[i+1];if((hx-a[0])*sg<=2)break;const e=clamp((hx-a[0])/((b[0]-a[0])||sg),0,1),ex=lerp(a[0],b[0],e),ey=lerp(a[1],b[1],e),m=Math.max(1,Math.ceil(Math.hypot(ex-a[0],ey-a[1])/230));
+  for(let j=0;j<m;j++){zbPaint(lerp(a[0],ex,j/m),lerp(a[1],ey,j/m),lerp(a[0],ex,(j+1)/m),lerp(a[1],ey,(j+1)/m),{w,sd:dlSd(c,k0+n),d,n:n%3===1?1:0,am:.06,Y:gold&&n%2===0?undefined:0});n++}end=[ex,ey,Math.atan2(b[1]-a[1],b[0]-a[0])]}return end}
+CBOX2[1*8+7]={k:1,
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},yl=P.y-27,xf=f>0?cam+W+50:cam-50,xb=f>0?cam-50:cam+W+50,F=[],Bk=[];c.D=2.8;c.tf=EAD[5];c.s1=c.s2=0;
+  T.forEach((o,i)=>{const fr=(o.x-P.x)*f>=0;(fr?F:Bk).push(o);if(fr)eaPt(c,M,.5,o,o.x,cy(o),f>0?0:PI,sd+i*3);
+   eaPt(c,M,EAD[2]+Math.round(clamp((xf-o.x)/(xf-xb),0,1)*(EAD[3]-EAD[2])*8)/8,o,o.x,cy(o),f>0?PI:0,sd+i*3+1);eaPt(c,M,1.75,o,o.x,cy(o),-PI/2,sd+i*3+2)});
+  if(!T.length)for(const t of [.5,1.125,1.75])eaPt(c,M,t,null,P.x+f*150,yl,0,sd);
+  F.sort((a,b)=>(a.x-b.x)*f);Bk.sort((a,b)=>(b.x-a.x)*f);c.q={T,F,Bk,yl,xf,xb,N1:[],N2:[],at:new Map()}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q;c.hx=c.hy=0;c.hf=f;c.hide=t>=EAD[0]&&t<EAD[4]?1:0;Q.yl=P.y-27;   /* a ledge may carry him */
+  if(t>=EAD[0]-.12&&!c.s1){c.s1=1;sfx('sr_bolt_small',{x:P.x})}if(t>=EAD[2]&&!c.s2){c.s2=1;sfx('sr_bolt_small',{x:P.x})}
+  /* the line's places: through every enemy where he is now; who is gone keeps his place */
+  const at=(o,dy)=>{const q=eaXY(Q,o);return[q[0],q[1]+dy]},A=Q.F.map(o=>at(o,-3)),Bn=Q.Bk.map(o=>at(o,3));
+  Q.N1=[[P.x+f*18,Q.yl]].concat(A,[[Q.xf,A.length?A[A.length-1][1]:Q.yl]]);
+  Q.N2=[[Q.xf,A.length?A[A.length-1][1]+7:Q.yl+7]].concat(A.slice().reverse().map(q=>[q[0],q[1]+7]),[[P.x,Q.yl+5]],Bn,[[Q.xb,Bn.length?Bn[Bn.length-1][1]:Q.yl+5]]);
+  if(t<.28){c.pz={nb:1,ang:-.05,off:-14*t/.28,lean:-.05,legs:fcSTRIDE};return}
+  if(t<EAD[0]){c.hx=f*60*(t-.28)/(EAD[0]-.28);c.pz={nb:1,ang:-.05,off:30,lean:.26,legs:fcLUNGE};return}
+  if(t<EAD[5]){c.pz={nb:1,ang:lerp(-.4,-1.5,eOut(clamp((t-EAD[4])/.1,0,1))),off:0,lean:0,legs:fcSTRIDE};return}
+  const r=ease(clamp((u-.3)/.16,0,1));c.pz=u<.3?{nb:1,ang:-1.5,off:5,lean:-.06+Math.sin(t*41)*.012,legs:fcSTRIDE,y:1+Math.sin(t*47)*.5}:{nb:1,ang:lerp(-1.5,-.05,r),off:5*(1-r),lean:0,legs:eaLg(fcSTRIDE,fcSTAND,r)}},
+ d:(c,p)=>{if(!p)return;const t=c.t,u=t-c.tf,Q=c.q,f=c.f,gm=u>=0,d=gm?dlD(u,.26):.15;if(!Q.N1.length||u>.46)return;
+  /* the bolt that takes him: out of the sky into the point of the levelled spear */
+  if(t>.22&&t<.5)zbPaint(P.x+f*150,camY-30,P.x+c.hx+f*86,Q.yl-2,{w:1.15,sd:c.sd+3,n:3,d:clamp((t-.22)/.28,0,1)*.98});
+  if(t<EAD[0])return;
+  const e1=clamp((t-EAD[0])/(EAD[1]-EAD[0]),0,1),e2=clamp((t-EAD[2])/(EAD[3]-EAD[2]),0,1),sg=t>1.7&&t<1.86?1.5:1,
+   h1=eaRun(c,Q.N1,f,lerp(Q.N1[0][0],Q.xf,e1),(gm?1.9:1.15)*sg,d,10,1),h2=e2>0?eaRun(c,Q.N2,-f,lerp(Q.xf,Q.xb,e2),(gm?1.6:.95)*sg,d,40,0):null;
+  /* its head is the spear itself */
+  for(const [h,e,s] of [[h1,e1,1],[h2,e2,-1]])if(h&&e>0&&e<1){g.save();g.translate(h[0],h[1]);g.rotate(h[2]);g.scale(1.5,1.5);weapon2(-99,0,0,1,0,1,0);g.restore()}
+  /* he is there again: a fork out of the line into the point of his spear */
+  if(t>=EAD[4]&&u<.3)eaZ(c,70,P.x,Q.yl+5,P.x+f*9,P.y-98,gm?1:.7,d,{n:1});
+  /* the discharge: up and down out of the line through everybody it crossed, and to whoever else is on the screen */
+  if(gm&&u<.44)eaEv(c,Q.T).forEach((o,i)=>{const [ox,y]=eaXY(Q,o),j=(hsh(i,c.sd+4)-.5)*26,lo=Math.min(y+96,camY+H+10);eaZ(c,72+i*4,ox,y,ox+j,Math.max(camY+16,y-190),1.5,d,{n:3,am:.24});eaZ(c,73+i*4,ox,y,ox-j,lo,1.2,d,{n:2,am:.24,Y:0});
+   if(!Q.T.includes(o)&&Math.abs(y-Q.yl)>30)eaZ(c,74+i*4,ox-j,Q.yl,ox,y,.9,d,{n:1,am:.2,Y:0})})}};
+CBONM[1][7]='Bolt Ride';
+/* ================= eb: Storm's Rage with the axe and with the bow, four attacks of EARTH AND LIGHTNING and of THE BOW AND LIGHTNING (CBOX2, 2.11.0) =================
+   The owner (2026-12-28): "instead of having a bunch of aoe atks that have a lighting shockwave with stomr's rage, you should instead try to lean towards elemental
+   abilities. like water with lighting, metal with lighting, lighting dashs". Each of the four is ONE idea that fills the picture:
+   Thunder Wedge (7,2): the axe, a giant, stands in the floor as a wedge; he drives it in with Storm's Rage as his hammer. The floor splits from edge to edge and lifts in two plates beside the wedge, lightning runs in the crack, flames stand along it, and the fourth blow throws burning rocks up.
+   Storm Boulder (2,7): the axe pries one great rock with its turf out of the floor; it rises into a storm cloud, three bolts heat it (each knocks stones off onto the enemies), the third breaks it, and its pieces fall on everybody.
+   Storm Bow (7,3): the game's own bow, twelve times as large, lies across the whole picture; the cord is drawn by Storm's Rage as its arrow, lightning runs along the cord, and each time he lets go the cord snaps through the picture.
+   Cloud Catcher (3,7): three arrows with cords are shot into a storm cloud; he hauls the whole storm down on the island in three heaves, bolts run down the cords, and at the end its belly hangs a bolt's length over everybody and one thick bolt goes down into each.
+   All last 2.8 s, the great moment at 2.3. The frame does rules, damage and the end; c.q is the attack's own state. No dice (hsh and the combo's clock); he is only drawn
+   elsewhere; enemies are never moved; the weapon in his hand stays the one he holds (nothing of P or SAVE is changed for a picture). The lists of who is where are made in the
+   way (ebSee), never while painting. Uses ea's small helpers (eaT, eaPt, eaXY, eaLg, eaZ). */
+const ebOn=o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o),
+ /* in the way, every step: where the targets are now (Q.E; who has fallen keeps his last place; with nobody there: the places Q.F in front of him), and from just before the great moment on also everybody else on the screen (Q.A; foes(): a great beast once) */
+ ebSee=(c,Q)=>{Q.E=Q.T.length||!Q.F?Q.T.map(o=>eaXY(Q,o)):Q.F;if(!Q.X&&c.t>=(Q.tx||c.tf-.06)){const s=new Set(Q.T.map(cboWho));Q.X=[];for(const o of foes())if(ebOn(o)&&!s.has(cboWho(o))){s.add(cboWho(o));Q.X.push(o)}}Q.A=Q.X?Q.E.concat(Q.X.map(o=>eaXY(Q,o))):Q.E};
+
+/* ---------- Storm's Rage + axe, THUNDER WEDGE ---------- */
+const EBA=[.5,1,1.5,2.3],EBAS=2.2,EBAZ={nb:1,air:1,ang:1.15,lean:.3,legs:fcTUCK};   /* the four blows; the wedge's size; how he strikes it */
+/* how deep the wedge is in the floor at t */
+const ebAd=(Q,t)=>{let d=Q.D[0];for(let k=0;k<4;k++)if(t>=EBA[k])d=lerp(Q.D[k],Q.D[k+1],eOut(clamp((t-EBA[k])/.07,0,1)));return d};
+/* fire out of the crack: thin pointed tongues (the game's own flame, tbRow 'fire') that lean and flicker with the attack's clock; j 0 the high ones behind, 1 the low ones in front */
+const ebAF=[['#2a0c05','#d8501c','#f07a26','#ffb347','#ffe08a'],['#2a0c05','#e87a2a','#ffa436','#ffd22e','#fff08a']],ebAK=['#16090a','#33262c','#5a4c50','#94847f'];
+function ebLava(c,Q,j){const t=c.t,u=t-c.tf,Z=[],k=u<0?0:eOut(Math.min(1,u/.09))*(1-ease(clamp((u-.22)/.2,0,1))),ht=clamp((t-EBA[2])/.5,0,1);if(u>.44||(u<0&&(!j||ht<=0)))return;
+ for(const z of Q.LV[j]){const fk=Math.sin(t*13+z.k*2.3),h=u<0?(7+12*hsh(z.k,7))*ht*(.7+.3*fk):Math.max(z.h,Q.bo&&Q.bo[z.k]||0)*k*(1.04+.04*fk);if(h>=3)Z.push([z.x,Q.by+3,u<0?8+5*hsh(z.k,8):Math.min(h*.62,clamp(h*.34,j?16:24,54)),h,z.ln*h+Math.sin(t*9+z.k*1.7)*h*.06,z.k])}
+ tbRow('fire',Z,ebAF[j],t,j?1.8:2.2)}
+/* the rocks of the fourth blow: a few big ones (every third place of Q.RK), dark stone with a lit side, a hot edge on the side they come from and a short flame behind; gone by .48 s */
+function ebARocks(c,Q,u){if(u<0||u>.5)return;const q=1-ease(clamp((u-.3)/.18,0,1)),sd=c.sd;
+ Q.RK.forEach((z,i)=>{if(!z[5])return;const s=(9+6*hsh(i,sd+16))*q;if(s<1)return;const vx=z[2],vy=z[3]+2600*u,v=Math.hypot(vx,vy)||1,ro=u*(2.5+4*hsh(i,sd+2))*(i&2?1:-1)+i,x=z[0]+vx*u,y=z[1]+z[3]*u+1300*u*u,bx=-vx/v,by=-vy/v;
+  g.save();g.translate(x+bx*s*.3,y+by*s*.3);g.rotate(Math.atan2(-vx,vy));tbRow('fire',[[0,0,s*1.3,s*(2.9+.5*Math.sin(c.t*17+i)),0,i+3]],ebAF[1],c.t,1.6);g.restore();
+  naLump(x+bx*s*.24,y+by*s*.24,ro,s,sd+i,[ebAK[0],'#f07a26','#ffb347','#ffb347']);naLump(x,y,ro,s,sd+i,ebAK)})}
+/* what the wedge forces apart: two thick plates of the island's own ground, hinged on the floor line away from the crack, their broken ends lifted beside the wedge (k 0..1 how far);
+   the floor's own top on them, earth with a lighter broken face and two crack lines under it, the dark of the opening below; u>=0: crumbs fall from the broken ends at the fourth blow */
+function ebAPlate(wx,by,k,u,sd){const E=naTone(),K=E.hard||E.soft?E.stone:E.earth,tc=E.grow?mix(E.grow[0],K[0],.38):K[3],L=46+24*k,T=9+15*k,a=.1+.36*k,ca=Math.cos(a),sa=Math.sin(a);
+ g.save();g.beginPath();g.rect(cam-40,camY-300,W+80,by+2-camY+300);g.clip();g.lineJoin='round';
+ for(const s of [-1,1]){const j=i=>hsh(i,sd+(s>0?50:60))-.5,e=[[L+2*j(1),0],[L-3+3*j(2),T*.3],[L+2+3*j(3),T*.55],[L-5+4*j(4),T*.8],[L-2+3*j(5),T]],h=Math.min(7,T*.36);
+  g.save();g.translate(wx+s*(11+8*k+L*ca),by+1);g.scale(-s,1);
+  g.beginPath();g.moveTo(2,1);g.lineTo(L*ca+3,1);g.lineTo(L*ca+sa*T,-L*sa+ca*T);g.closePath();g.fillStyle='#0a0510';g.fill();
+  g.rotate(-a);
+  g.beginPath();g.moveTo(0,0);g.lineTo(L*.5,-1.2);for(const p of e)g.lineTo(p[0],p[1]);g.lineTo(L*.62,T*(.86+.2*j(6)));g.lineTo(L*.3,T*.5);g.lineTo(5,2);g.closePath();gxFill(K[1],1,K[0]);
+  g.beginPath();g.moveTo(e[0][0]-1,1);for(let i=1;i<5;i++)g.lineTo(e[i][0]-1,e[i][1]-(i>3?1:0));g.lineTo(L*.8,T*.84);g.lineTo(L*.85,T*.4);g.lineTo(L*.78,1);g.closePath();g.fillStyle=K[2];g.fill();
+  g.beginPath();g.moveTo(L*.5,h);g.lineTo(L*.46,T*.4);g.lineTo(L*.54,T*.72);g.moveTo(L*.26,h*.7);g.lineTo(L*.3,T*.4);g.strokeStyle=K[0];g.lineWidth=1;g.stroke();
+  g.beginPath();g.moveTo(0,0);g.lineTo(L*.5,-1.2);g.lineTo(e[0][0],0);g.lineTo(e[0][0]-1.5,h);for(let i=7;i>0;i--)g.lineTo(L*(i/8+.03*j(i+10)),h*(i&1?.62:1.05)*Math.min(1,i/3));g.closePath();gxFill(tc,.6,K[0]);
+  if(E.grow){g.beginPath();g.moveTo(L*.16,.2);g.lineTo(L*.5,-.8);g.lineTo(L*.94,.3);g.lineTo(L*.5,1.5);g.closePath();g.fillStyle=E.grow[0];g.fill()}
+  g.restore();
+  if(u>=0&&u<.45)for(let i=0;i<3;i++){const q=hsh(i,sd+(s>0?70:80)),y=by+1-L*sa+T*(.3+.5*q)-40*q*u+620*u*u;if(y<by-2)naLump(wx+s*(12+8*k+(2+30*q)*u),y,u*9*(i&1?1:-1)+i,1.8+1.6*hsh(i,sd+90),sd+i,K)}}
+ g.restore()}
+CBOX2[7*8+2]={k:1,
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},py=cqFloor(),fl=py===G,wx=P.x+f*46,by=fl?G:camY+H+14,h=faHand(EBAZ),hd=[h.x-P.x+h.dx*46,h.y-P.y+h.dy*46],LV=[[],[]],RK=[];c.D=2.8;c.tf=EBA[3];c.s1=c.s2=0;
+  T.forEach((o,i)=>{for(let k=0;k<3;k++)eaPt(c,M,EBA[k],o,o.x,cy(o),-PI/2,sd+i*3+k)});if(!T.length)for(let k=0;k<3;k++)eaPt(c,M,EBA[k],null,wx,py-20,-PI/2,sd+k);
+  cboPt(c,.24,null,wx,py,PI/2,1,sd+30,{q:1});
+  for(let j=0;j<2;j++)for(let i=0;i<15;i++){const x=cam-40+(i+.5*j+.15+.7*hsh(i,sd+j*9))*(W+80)/15,e=Math.abs(x-cam-W/2)/(W/2);LV[j].push({x,k:i+j*20,h:(j?40:104)*(.5+.75*hsh(i,sd+3+j))*(1-.3*e),ln:(x<wx?-1:1)*(.06+.2*hsh(i,sd+5+j))})}
+  for(let i=0;i<18;i++){const x=cam+(i+.2+.6*hsh(i,sd+11))*W/18;RK.push([x,by-4,(hsh(i,sd+12)-.5)*300+(x<wx?-90:90),-(520+500*hsh(i,sd+13)),4.5+8.5*hsh(i,sd+14)*hsh(i,sd+15),i%3===1])}
+  c.q={T,py,fl,wx,by,hd,LV,RK,at:new Map(),D:fl?[14,50,86,118,160]:[0,46,92,138,760],r1:Math.max(170,...T.map(o=>Math.abs(o.x-wx)+50)),rm:Math.max(wx-cam,cam+W-wx)+30,
+   bx:wx-P.x-hd[0],yb:k=>py+c.q.D[k]-84*EBAS-P.y-hd[1]}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,bx=Q.bx,top=camY-90-P.y;c.hx=c.hy=0;c.hf=f;c.hide=0;ebSee(c,Q);
+  if(t>=.24)cboDent(c,0,Q.wx,Q.py,66,AKW[2][0],{l:9.5,n:4,up:1});   /* where the wedge goes in */
+  /* the crests that stand under somebody rise as high as he is */
+  if(Q.X&&!Q.bo){Q.bo={};for(const [x,y] of Q.A){let b=null;for(const z of Q.LV[0])if(!b||Math.abs(z.x-x)<Math.abs(b.x-x))b=z;if(b)Q.bo[b.k]=Math.min(Q.by-camY-24,Math.max(Q.bo[b.k]||0,Q.by-y+62))}}
+  if(t>=1.9&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=2.16&&!c.s2){c.s2=1;sfx('sr_fall',{x:P.x,v:.7})}
+  if(t<.14){const e=t/.14;c.pz={nb:1,ang:SRH.ang,lean:.12*e,legs:eaLg(fcSTAND,fcLOW,e)};return}
+  let k=0;while(k<3&&t>=EBA[k])k++;   /* the blow he is on his way to */
+  const t0=k?EBA[k-1]:.14,tb=EBA[k],x0=k?bx:0,y0=k?Q.yb(k-1)+Q.D[k]-Q.D[k-1]:0;
+  if(k&&t<t0+.07){c.hx=bx;c.hy=Q.yb(k-1)+ebAd(Q,t)-Q.D[k-1];c.pz=EBAZ;return}
+  if(k<3){const ts=tb-.1,tr=k?t0+.07:t0;
+   if(t<ts){const e=clamp((t-tr)/(ts-tr),0,1);c.hx=lerp(x0,bx,e);c.hy=lerp(y0,Q.yb(k)-(k?62:50),eOut(e));c.pz={nb:1,air:1,ang:lerp(k?1.15:SRH.ang,-2.6,eOut(e)),lean:lerp(k?.3:.12,-.22,e),legs:fcTUCK};return}
+   const e=clamp((t-ts)/.1,0,1);c.hx=bx;c.hy=lerp(Q.yb(k)-(k?62:50),Q.yb(k),e*e);c.pz={nb:1,air:1,ang:lerp(-2.6,1.15,e),lean:lerp(-.22,.3,e),legs:fcTUCK};return}
+  /* the fourth: up out of the picture, a moment of nothing, and down on it like a bolt */
+  if(t<1.92){const e=clamp((t-t0-.07)/(1.85-t0),0,1);c.hx=bx;c.hy=lerp(y0,top,eOut(e));c.pz={nb:1,air:1,ang:lerp(1.15,-2.2,eOut(e)),lean:-.1,legs:fcAIR};c.hide=P.y+c.hy<camY-56?1:0;return}
+  if(t<2.18){c.hide=1;c.hx=bx;c.hy=top;c.pz=EBAZ;return}
+  if(u<0){const e=(t-2.18)/.12;c.hx=bx;c.hy=lerp(top,Q.yb(3),e*e);c.pz={nb:1,air:1,ang:lerp(-.6,1.15,e),lean:.3,legs:fcTUCK};c.hide=P.y+c.hy<camY-56?1:0;return}
+  const yl=Q.yb(3)+ebAd(Q,t)-Q.D[3];
+  if(u<.2||!Q.fl&&u<.07){c.hx=bx;c.hy=Q.fl?yl:Q.yb(3)+(Q.D[4]-Q.D[3])*.08*Math.min(1,u/.07);c.pz=Object.assign({},EBAZ,{air:Q.fl?0:1,legs:fcLOW});return}
+  const e=clamp((u-(Q.fl?.2:.07))/.22,0,1);cqHop(c,bx,Q.fl?yl:Q.yb(3)+(Q.D[4]-Q.D[3])*.08,0,0,ease(e),24);c.pz=e<1?{nb:1,air:1,ang:lerp(1.15,SRH.ang,e),lean:.3*(1-e),legs:fcAIR}:{nb:1,ang:SRH.ang,lean:0,legs:fcSTAND}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],C2=AKW[2][0],f=c.f,py=Q.py,by=Q.by,wx=Q.wx,dp=ebAd(Q,t),gm=u>=0,d=gm?dlD(u,.26):.15;
+  let kb=-1;for(let k=0;k<4;k++)if(t>=EBA[k])kb=k;const vb=kb<0?9:t-EBA[kb];   /* the last blow, and how long ago */
+  const R=t<EBA[0]?0:t<EBA[1]?Q.r1*eOut(Math.min(1,(t-EBA[0])/.12)):lerp(Q.r1,Q.rm,eOut(Math.min(1,(t-EBA[1])/.15))),shut=1-ease(clamp((u-.3)/.17,0,1)),
+   dk=(t<EBA[1]?3.6:t<EBA[2]?5.4:u<0?lerp(5.4,9,eOut(Math.min(1,(t-EBA[2])/.1))):lerp(9,15,eOut(Math.min(1,u/.06))))*shut,ht=clamp((t-EBA[1])/1,0,1)*(1-ease(clamp((u-.24)/.2,0,1)));
+  if(!p){
+   if(Q.fl&&R>4){cwCrack(wx,by,R,dk,['#0a0510','#2a1c14',mix('#5a4030',C2[2],ht)],c.sd);
+    if(ht>.05){g.beginPath();for(const s of [-1,1])akLens(wx,by+dk*.34,wx+s*R*.96,by+dk*.3,dk*.26*ht);g.fillStyle=mix(C2[2],AKY[2],.55);g.fill()}}
+   ebLava(c,Q,0);
+   /* the wedge: the game's axe, standing on its spike, driven deeper by every blow; what it forces apart tips up beside it */
+   if(t>=.02&&u<.48){const dn=t<.24?-1700*(.24-t):0,w0=t-.24,sh=(w0>0&&w0<.16?Math.sin(w0*70)*2.4*(1-w0/.16):0)+(vb<.14?Math.sin(vb*70)*2.2*(1-vb/.14):0),sk=ease(clamp((u-.32)/.15,0,1)),gy=py+dp-67*EBAS+dn+(Q.fl?sk*40:0);
+    if(Q.fl){const k=clamp((dp-14)/100,0,1)*(1-sk);if(k>.02)ebAPlate(wx,by,k,u,c.sd);
+     g.save();g.beginPath();g.rect(cam-40,camY-300,W+80,py-camY+300);g.clip();cqWp(2,wx+sh,gy,PI/2,EBAS);g.restore()}
+    else if(py+dp-84*EBAS<camY+H+20)cqWp(2,wx+sh,gy,PI/2,EBAS*(1-.4*sk))}
+   /* lightning in the crack, from the wedge to both ends; where it stands under somebody it jumps up through him at every blow */
+   if(t>=EBA[0]&&u<.46){const w=gm?1.5:vb<.2?1.05:.62,ly=by+2;
+    if(Q.fl)for(const s of [-1,1])zbPaint(wx,ly,wx+s*Math.min(R,(s<0?wx-cam:cam+W-wx)+24),ly,{w,sd:dlSd(c,3+s),d,n:gm?4:3,am:.07,Y:s>0||gm?undefined:0});
+    else if(!gm)eaZ(c,3,wx,Math.min(by,py+dp),wx+f*30,by,w,d,{n:1,am:.12,Y:0});
+    (gm?Q.A:Q.E).forEach(([x,y],i)=>{const j=(hsh(i,c.sd+4)-.5)*14;if(gm)eaZ(c,10+i*3,x+j,ly,x-j,Math.max(camY+20,y-74),1.35,d,{n:3,am:.24});else if(vb<.28)zbPaint(x+j,ly,x,y-22,{w:.9,sd:c.sd+i*9+kb*5,n:2,am:.26,d:clamp(vb/.28,0,1)*.9,Y:i&1?0:undefined})})}
+   return}
+  /* in front of him: sparks where the hammer falls, what the floor throws up, the low fire and the stones of the fourth blow */
+  if(kb>=0&&vb<.5&&(kb<3||Q.fl||vb<.1)){g.save();g.translate(wx,py+Q.D[kb]-84*EBAS+(Q.D[kb+1]-Q.D[kb])*Math.min(1,vb/.07));cboBurst(vb,kb===3?70:44,C,c.sd+kb,kb===3?5:3,PI,-PI/2);g.restore();
+   if(Q.fl){g.save();g.translate(wx,by);cboShards(vb,20+6*kb,C2,c.sd+kb*3,4+kb);g.restore()}}
+  ebLava(c,Q,1);if(gm)ebARocks(c,Q,u);
+  if(t>=2.0&&u<.12&&!gm){const h=faHand(c.pz),x=h.x+c.hx+h.dx*46,y=h.y+c.hy+h.dy*46;
+   if(t<2.18)eaZ(c,40,wx+f*8,camY-20,wx-f*6,camY+34+60*(t-2)/.18,.7,.15,{n:2,Y:0});else dlTwine(wx+f*10,camY-30,x,y,1.3,dlSd(c,41),.15,1)}
+  else if(gm&&u<.2)dlTwine(wx+f*10,camY-30,wx,py+Q.D[4]-84*EBAS,1.3,dlSd(c,41),dlD(u,.08),1)}};
+CBONM[7][2]='Thunder Wedge';
+
+/* ---------- axe + Storm's Rage, STORM BOULDER ---------- */
+const EBB=[.3,.95,1.2,1.7,2.16,2.3],EBBW=230,EBBH=210,EBBS=1.22;   /* the chop, the rock hangs, the three bolts, the great moment; the rock's picture */
+/* the rock's outline round its middle (which lies at EBBW/2, EBBH/2+4 of its picture), the corners in the order of their angles */
+const EBBP=(()=>{const n=15,B=[];for(let i=0;i<n;i++){const an=(i+.5*(hsh(i,3)-.5))/n*TAU,s=Math.sin(an),r=(s<0?58:74)*(.86+.3*hsh(i,5))+(s>.5?16*hsh(i,6):0);B.push([Math.cos(an)*92*(.86+.2*hsh(i,7)),s*r])}return B.map(p=>[p[0],p[1],(Math.atan2(p[1],p[0])+TAU)%TAU]).sort((p,q)=>p[2]-q[2])})();
+/* one lump of the burst rock at x,y (s its half width, ro how far it has turned): side faces round a top face; the light stays above while it turns, the cracks turn with it; hot: a thin rough seam of fire */
+function ebBLump(x,y,s,ro,sd,Z,hot){if(s<1.5)return;const n=9+((sd|0)%3),P=[],I=[],C=AKW[2][0],big=s>9,mid=mix(Z[2],Z[3],.45);
+ for(let i=0;i<n;i++){const b=ro+(i+.5*(hsh(i,sd)-.5))*TAU/n,m=s*(.76+.4*hsh(i,sd+1));P.push([x+Math.cos(b)*m,y+Math.sin(b)*m])}
+ P.forEach((p,i)=>{const k=.4+.28*hsh(i,sd+7);I.push([x-s*.14+(p[0]-x)*k,y-s*.2+(p[1]-y)*k])});for(let i=1;i<n-1;i+=3)I[i]=[(I[i-1][0]+I[i+1][0])/2,(I[i-1][1]+I[i+1][1])/2];
+ const all=A=>{g.beginPath();A.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()};
+ g.lineJoin='round';all(P);g.strokeStyle=Z[0];g.lineWidth=big?4.4:2.4;g.stroke();g.fillStyle=Z[2];g.fill();
+ for(let i=0;i<n;i++){const p=P[i],q=P[(i+1)%n],l=-((p[1]+q[1])/2-y)*.85-((p[0]+q[0])/2-x)*.5,c0=l>s*.3?mid:l<-s*.22?Z[1]:Z[2];all([p,q,I[(i+1)%n],I[i]]);g.fillStyle=c0;g.fill();g.strokeStyle=c0;g.lineWidth=.7;g.stroke()}
+ all(I);g.fillStyle=Z[3];g.fill();
+ if(big){const j=1+((sd|0)%(n-1)),k=(j+(n>>1))%n,cx=x-s*.1,cy0=y-s*.17;g.strokeStyle=Z[0];g.lineWidth=1.3;g.beginPath();g.moveTo(P[j][0],P[j][1]);g.lineTo(I[j][0],I[j][1]);g.lineTo(lerp(I[j][0],cx,.55)+s*.1*(hsh(j,sd+4)-.5),lerp(I[j][1],cy0,.55));g.moveTo(I[k][0],I[k][1]);g.lineTo(lerp(P[k][0],I[k][0],.35),lerp(P[k][1],I[k][1],.35));g.stroke();
+  if(hot){const m=(j+2)%n,e0=[lerp(I[(m+4)%n][0],cx,.4),lerp(I[(m+4)%n][1],cy0,.4)],A=zbLine(P[m][0],P[m][1],e0[0],e0[1],.3,s*.22,(sd|0)%97+m);g.lineJoin='miter';g.beginPath();zbRib(A,s*.06,s*.015,sd+3,1);g.strokeStyle=C[0];g.lineWidth=1.2;g.stroke();g.fillStyle=C[2];g.fill();g.beginPath();zbRib(A,s*.024,s*.008,sd+3,1);g.fillStyle=AKY[2];g.fill();g.lineJoin='round'}}
+ all(P);g.strokeStyle=Z[0];g.lineWidth=big?1.9:1.1;g.stroke()}
+/* the rock, painted once per island and heat: a piece of the island with its turf on top, torn earth below; h 1: seams of fire from where the bolt struck, h 2: seams all through it and its belly glowing */
+function ebRock(h){const T=naTone(),S0=T.stone,E=T.earth,key='ebK'+h+S0[2]+E[2]+clamp(S,1,2);if(cwIm[key])return cwIm[key];const q=clamp(S,1,2)*1.5,a=cwCv(EBBW*q,EBBH*q),x=a.getContext('2d'),C=AKW[2][0];x.scale(q,q);
+ onto(x,()=>{const cx=EBBW/2,cy0=EBBH/2+4,B=EBBP.map(p=>[cx+p[0],cy0+p[1]]);
+  const body=()=>{g.beginPath();B.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath()},poly=(P,f)=>{g.beginPath();P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.closePath();g.fillStyle=f;g.fill()};
+  g.lineJoin='round';body();g.strokeStyle=S0[0];g.lineWidth=5;g.stroke();g.fillStyle=S0[2];g.fill();g.save();body();g.clip();
+  /* the shaded side, the torn earth below, two lit faces, the turf */
+  poly([[cx+30,cy0-80],[cx+120,cy0-80],[cx+120,cy0+110],[cx-10,cy0+110],[cx+34,cy0+30],[cx+12,cy0-22]],S0[1]);
+  poly([[cx-120,cy0+34],[cx-70,cy0+22],[cx-44,cy0+40],[cx-8,cy0+26],[cx+26,cy0+44],[cx+60,cy0+28],[cx+120,cy0+42],[cx+120,cy0+120],[cx-120,cy0+120]],E[1]);
+  poly([[cx-120,cy0+60],[cx-60,cy0+52],[cx-30,cy0+70],[cx+4,cy0+58],[cx+24,cy0+120],[cx-120,cy0+120]],E[2]);
+  poly([[cx-84,cy0-40],[cx-30,cy0-46],[cx-8,cy0-18],[cx-40,cy0+8],[cx-80,cy0-4]],S0[3]);poly([[cx+2,cy0-42],[cx+26,cy0-38],[cx+18,cy0-20],[cx+4,cy0-24]],S0[3]);
+  g.strokeStyle=S0[0];g.lineWidth=1.6;g.beginPath();for(const P of [[[cx-8,cy0-18],[cx-2,cy0+6],[cx-20,cy0+22]],[[cx+34,cy0+30],[cx+52,cy0+10],[cx+78,cy0+14]],[[cx-80,cy0-4],[cx-64,cy0+14]],[[cx+12,cy0-22],[cx+30,cy0-34]]])P.forEach((p,i)=>i?g.lineTo(p[0],p[1]):g.moveTo(p[0],p[1]));g.stroke();
+  {const G1=T.grow||[S0[2],S0[3]],top=B.filter(p=>p[1]<cy0-20).sort((p,r)=>p[0]-r[0]),P=[[cx-130,cy0-100]];for(let k=0;k<=22;k++){const X=cx-110+k*10;let Y=cy0-30;for(let i=0;i<top.length-1;i++)if(X>=top[i][0]&&X<=top[i+1][0])Y=lerp(top[i][1],top[i+1][1],(X-top[i][0])/(top[i+1][0]-top[i][0]));P.push([X+(k&&k<22?5*(hsh(k,8)-.5):0),Y+(k&1?13:7)+10*hsh(k,9)*hsh(k,10)])}P.push([cx+130,cy0-100]);
+   poly(P,G1[0]);poly(P.map((p,i)=>i&&i<P.length-1?[p[0],p[1]-7]:p),G1[1])}
+  if(h){/* fire in the rock */
+   const sm=(k,L)=>{const P=[[cx+(hsh(k,11)-.5)*30,cy0-70]],an=PI/2+(k-(h>1?2.5:1))*(h>1?.5:.6)+(hsh(k,12)-.5)*.3;let X=P[0][0],Y=P[0][1];for(let i=1;i<=6;i++){X+=Math.cos(an+(hsh(i+k*7,13)-.5)*1.5)*L/6;Y+=Math.sin(an+(hsh(i+k*7,14)-.5)*1.1)*L/6;P.push([X,Y])}return P},Sm=[];for(let k=0;k<(h>1?6:3);k++)Sm.push(sm(k,h>1?150:96));
+   if(h>1){g.fillStyle=lg(0,cy0+16,0,cy0+96,'rgba(232,110,24,0)','rgba(232,110,24,.34)','rgba(246,150,34,.62)');g.fillRect(0,0,EBBW,EBBH)}
+   const Ar=[];if(h>1)Sm.forEach((P,k)=>{for(const a of zbArms(P,1,150,1.5,.24,8,k+5,k+5))Ar.push(a)});g.lineJoin='miter';g.miterLimit=3;
+   for(const [w,c0,ol] of [[1,C[2],1],[.4,AKY[2],0]]){g.beginPath();Sm.forEach((P,k)=>zbRib(P,(h>1?3.1:2.5)*w,.5*w,k+3,1));for(const a of Ar)zbRib(a[0],a[1]*w,.25*w,7,1);if(ol){g.strokeStyle=C[0];g.lineWidth=1.8;g.stroke()}g.fillStyle=c0;g.fill()}}
+  g.restore();body();g.strokeStyle=S0[0];g.lineWidth=2.4;g.stroke()});return cwPut(key,a)}
+/* a hot stone on its way from x0,y0 to x1,y1 (e 0..1), two crumbs behind it */
+function ebShot(x0,y0,x1,y1,e,s,sd){if(e<=0||e>=1)return;const C=AKW[2][0],k=Math.pow(e,1.25),x=lerp(x0,x1,k),y=lerp(y0,y1,k),L=Math.hypot(x1-x0,y1-y0)||1,ux=(x1-x0)/L,uy=(y1-y0)/L;
+ const Z=naTone().stone;for(const [b,m] of [[.22,.4],[.12,.6]])if(k>b)naLump(x-ux*L*b+(hsh(sd,b*50)-.5)*s,y-uy*L*b,e*5+sd,s*m,sd+3,[Z[0],Z[1],Z[2],Z[3]]);
+ naLump(x,y,e*7+sd,s,sd,[Z[0],Z[1],C[2],C[3]])}
+CBOX2[2*8+7]={k:1,w:[()=>cboSky(AKW[7][0]),()=>ebRock(0),()=>ebRock(1),()=>ebRock(2)],
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},py=cqFloor(),fl=py===G,by=fl?G:camY+H+30,rx0=clamp(P.x+f*82,cam+96,cam+W-96),Rx=clamp(T.length?c.cx:P.x+f*150,cam+170,cam+W-170),Ry=camY+140;c.D=2.8;c.tf=EBB[5];c.yc=camY+60;c.s1=c.s2=0;
+  T.forEach((o,i)=>{for(const t of [1.375,1.875])eaPt(c,M,t,o,o.x,cy(o),PI/2,sd+i*3)});if(!T.length)for(const t of [1.375,1.875])eaPt(c,M,t,null,Rx,by-20,PI/2,sd);
+  c.q={T,py,fl,by,rx0,Rx,Ry,at:new Map(),tx:EBB[4]-.02,F:[0,1,2].map(i=>[clamp(P.x+f*(110+90*i),cam+30,cam+W-30),py-20])}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q;c.hx=c.hy=0;c.hf=f;c.hide=0;ebSee(c,Q);
+  if(t>=EBB[0])cboDent(c,0,Q.rx0,Q.py,104,AKW[2][0],{l:9.5,n:7,up:1.3});   /* the pit the boulder leaves */
+  /* the third bolt breaks it into as many pieces as there are enemies (five at least, nine at most); the left ones fall to the left */
+  if(Q.X&&!Q.PC){const A=Q.A.slice(0,9).map(q=>[q[0],q[1],1]),n=Math.max(5,A.length);for(let i=0;A.length<n;i++)A.push([cam+60+(W-120)*hsh(i,c.sd+21),Q.by-16,0]);A.sort((p,q)=>p[0]-q[0]);
+   const PC=[];let a0=(hsh(1,c.sd)-.5)*.5;for(let k=0;k<n;k++){const a1=k===n-1?PC.length?PC[0].a0+TAU:a0+TAU:a0+TAU/n*(.8+.4*hsh(k,c.sd+22)),am=(a0+a1)/2;PC.push({a0,a1,am,cx:Math.cos(am)*46,cy:Math.sin(am)*38,ro:(hsh(k,c.sd+23)-.5)*3});a0=a1}
+   PC.slice().sort((p,q)=>p.cx-q.cx).forEach((p,i)=>{p.to=A[i]});Q.PC=PC}
+  if(t>=EBB[1]&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=EBB[4]&&!c.s2){c.s2=1;sfx('sr_fall',{x:Q.Rx,v:.7})}
+  const air=c.air?1:0,jk=[EBB[2],EBB[3]].some(b=>t>=b&&t<b+.12)?1:0;
+  if(t<EBB[0]){const e=clamp(t/(EBB[0]-.07),0,1);c.pz=t<EBB[0]-.07?{nb:1,air,ang:lerp(-.6,-2.9,eOut(e)),lean:-.14*e,legs:eaLg(fcSTAND,fcSTRIDE,e)}:{nb:1,air,ang:lerp(-2.9,1.3,(t-EBB[0]+.07)/.07),lean:.25,off:6,legs:fcLOW};return}
+  if(t<.56){c.pz={nb:1,air,ang:1.3,lean:.25,off:6,legs:fcLOW};return}
+  if(t<EBB[4]){const e=ease(clamp((t-.56)/.3,0,1));c.pz={nb:1,air,ang:lerp(1.3,-1.25,e)+(jk?.1:0),lean:lerp(.25,-.14,e)-(jk?.05:0),off:6*(1-e),legs:eaLg(fcLOW,fcSTRIDE,e),y:jk?1.5:0};return}
+  if(u<.24){const e=eOut(clamp((t-EBB[4])/.1,0,1));c.pz={nb:1,air,ang:lerp(-1.25,.5,e),lean:lerp(-.14,.22,e),legs:eaLg(fcSTRIDE,fcLUNGE,e)};return}
+  const r=ease(clamp((u-.24)/.2,0,1));c.pz={nb:1,air,ang:lerp(.5,-.3,r),lean:.22*(1-r),legs:eaLg(fcLUNGE,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],C2=AKW[2][0],f=c.f,by=Q.by,gm=u>=0,d=gm?dlD(u,.14):.15,v=t-EBB[0],
+   e=eOut(clamp((t-EBB[0]-.04)/(EBB[1]-EBB[0]-.04),0,1)),y0=by+86,bob=t>EBB[1]?Math.sin((t-EBB[1])*5)*3:0,rx=lerp(Q.rx0,Q.Rx,ease(clamp((t-EBB[0]-.04)/(EBB[1]-EBB[0]-.04),0,1))),ry=lerp(y0,Q.Ry,e)+bob,
+   kb=t>=EBB[4]?2:t>=EBB[3]?1:t>=EBB[2]?0:-1,vb=kb<0?9:t-EBB[2+kb],sk=dlSkyY(c,.5)+30;
+  if(!p){dlSky(c,Q.Rx-28,-92,.5);
+   /* the hole it leaves */
+   if(Q.fl&&v>0&&u<.48)cwCrack(Q.rx0,by,70*eOut(Math.min(1,v/.12))*(1-ease(clamp((u-.3)/.17,0,1))),11,['#0a0510','#2a1c14','#5a4030'],c.sd);
+   /* the rock: out of the floor, up under the cloud; every bolt leaves more fire in it */
+   if(v>.02&&t<EBB[4]){const sh=vb<.14?Math.sin(vb*70)*3*(1-vb/.14):0,ro=f*(.5*(1-e)-.07)+Math.sin(t*2.3)*.03,h1=kb>=0?Math.min(1,(t-EBB[2])/.12):0,h2=kb>=1?Math.min(1,(t-EBB[3])/.12):0,al=g.globalAlpha;
+    g.save();if(Q.fl&&e<.6){g.beginPath();g.rect(cam-40,camY-300,W+80,by-camY+300);g.clip()}g.translate(rx+sh,ry);g.rotate(ro);g.scale(EBBS,EBBS);g.drawImage(ebRock(0),-EBBW/2,-EBBH/2,EBBW,EBBH);
+    if(h1>0&&h2<1){g.globalAlpha=al*h1;g.drawImage(ebRock(1),-EBBW/2,-EBBH/2,EBBW,EBBH)}if(h2>0){g.globalAlpha=al*h2;g.drawImage(ebRock(2),-EBBW/2,-EBBH/2,EBBW,EBBH)}g.restore();g.globalAlpha=al}
+   /* the bolts into it: each one thick for a moment, then a thin strand that holds it */
+   if(kb>=0&&u<.44){const top=kb<2?ry-70:Q.Ry;if(kb===2?t-EBB[4]<.2:vb<.22)dlTwine(Q.Rx+f*12,sk,rx,top,kb===2?1.5:1.1,dlSd(c,1),kb===2?dlD(t-EBB[4],.03):dlD(vb,.12),1);else if(kb<2)eaZ(c,2,Q.Rx+f*12,sk,rx,top,.6,.15,{n:1,Y:0})}
+   return}
+  /* in front: earth where it tears out, the stones every bolt knocks off it, and at the third all of it */
+  if(Q.fl&&v>0&&v<.6){g.save();g.translate(Q.rx0,by);cboShards(v,34,C2,c.sd,7);g.restore();
+   /* the torn lip of earth it comes out of */
+   {const T=naTone(),z=Math.min(1,v/.07)*(1-ease(clamp((v-.36)/.24,0,1)));for(let i=0;i<11;i++){const h=hsh(i,c.sd+51);naLump(Q.rx0+(i-5)*27+(h-.5)*14,by-2-3*h,i+h*3,(5+5*hsh(i,c.sd+52))*z,c.sd+i+60,i%3===1?T.stone:T.earth)}}}
+  for(let k=0;k<2;k++){const tb=EBB[2+k],w=(t-tb)/.175;if(w<=0)continue;Q.E.forEach(([x,y],i)=>{if(w<1)ebShot(Q.Rx+(hsh(i,c.sd+k)-.5)*90,Q.Ry+34,x,y,w,11,c.sd+i+k*9);else if(t-tb-.175<.5){g.save();g.translate(x,y+6);cboShards(t-tb-.175,15,C2,c.sd+i+k*5,3);g.restore()}})}
+  if(kb===2&&Q.PC&&u<.5){const v2=t-EBB[4],w=clamp(v2/(EBB[5]-EBB[4]),0,1),T=naTone(),Sp=[],sq=(c.sd|0)%11;
+   /* the dust of the burst, behind the lumps */
+   if(v2<.21){const e=eOut(v2/.21),kk=1-ease(v2/.21);for(let i=0;i<5;i++){const h=hsh(i,c.sd+41),a=(i+h)*TAU/5;naPuff(Q.Rx+Math.cos(a)*50*e*(.45+.55*h),Q.Ry+Math.sin(a)*32*e*(.45+.55*h)-8*e,(22+12*h)*kk,i*3+sq,.15,T.dust[0],T.dust[1])}}
+   Q.PC.forEach((q,i)=>{const [tx,ty,on]=q.to,s=(on?32:17)*(.9+.3*hsh(i,c.sd+43)),fy=Q.by-s*.8,ly=Q.fl?Math.min(Math.max(fy,ty),ty+Math.max(0,u)*700):ty+Math.max(0,u)*500,Z=q.cy>8&&!T.hard&&!T.soft?T.earth:T.stone,
+     pos=ww=>{const kk=Math.pow(ww,1.5),a=Math.sin(PI*ww);return[lerp(Q.Rx+q.cx*EBBS,tx,kk)+Math.cos(q.am)*26*a,lerp(Q.Ry+q.cy*EBBS,ty,kk)+Math.sin(q.am)*20*a-30*a]},p0=pos(w),x=p0[0],y=u>0?ly:p0[1],ro=q.ro*2.2*w;
+    /* its short trail: dust and a crumb */
+    if(w<1){for(const b of [.12])if(w>b){const p=pos(w-b);naPuff(p[0],p[1],s*.4,i*5+sq,.1,T.dust[0],T.dust[1])}if(w>.22){const p=pos(w-.22);naLump(p[0]+s*.5*(hsh(i,c.sd+44)-.5),p[1]-s*.4,w*6+i,s*.2,c.sd+i+3,T.stone)}}
+    /* low dust where it comes down */
+    if(u>=0&&u<.4&&Q.fl&&ly>=fy-1){const e=eOut(u/.4),kk=Math.sqrt(1-u/.4)*Math.min(1,u*12);for(const j of [-1,1]){const h=hsh(i*2+j,c.sd+45);naPuff(tx+j*s*(.7+1.3*e),Q.by-5-3*h,s*(.34+.2*h)*kk,i*7+j+sq+2,.5,T.dust[0],T.dust[1])}}
+    if(u<.26){ebBLump(x,y,s,ro,c.sd+i*7,Z,1);
+     if(u<.2){const q0=Math.floor(t*12);for(let j=0;j<2;j++){const a=hsh(i*2+j,c.sd+q0)*TAU;Sp.push([x+Math.cos(a)*s*.55,y+Math.sin(a)*s*.55,a+(hsh(j,c.sd+q0+i)-.5)*.8,s*(.8+.7*hsh(i+j*9,c.sd+q0+1)),.95,j&&i%2?1:0])}}}
+    else{/* it falls apart: three small lumps that roll off and are gone */
+     const r=clamp((u-.26)/.22,0,1),e=eOut(r),z=1-ease(r);for(let j=0;j<3;j++){const ss=s*(.52-.07*j),X=x+(j-1)*s*.5+(j-1)*s*.7*e+(j===1?s*.2*(hsh(i,c.sd+46)-.5):0),Y=Q.fl?lerp(ly-(j===1?s*.35:0),Q.by-ss*.8*z,e)-Math.sin(PI*r)*(j===1?9:4):ly+(j-1)*4*e;ebBLump(X,Y,ss*z,ro+(j-1)*2.4*e+j,c.sd+i*7+j+1,j===2?T.stone:Z,0)}}
+    if(u>=0){g.save();g.translate(tx,Q.fl?Q.by:ty+10);cboShards(u,on?30:20,C2,c.sd+i*5,on?6:3);g.restore();if(on&&u<.3){g.save();g.translate(tx,ly);cboBurst(u,46,C,c.sd+i*3,3,PI,-PI/2);g.restore()}}});
+   if(Sp.length)zbSpray(Sp,(c.sd|0)*3+Math.floor(t*12))}}};
+CBONM[2][7]='Storm Boulder';
+
+/* ---------- Storm's Rage + bow, STORM BOW ---------- */
+const EBC=[.4,.8,1,1.5,2.3],EBCS=12.5,EBCA={nb:1,ang:-.1,hand:[13,-36],back:[25,-37.2],lean:.1,legs:fcSTRIDE};   /* it is there, the string takes fire, the first strike, the pluck, the great moment; the bow's size; the axe laid on the string */
+/* his pose from the axe on the string (e 0) to the axe high over his head (e 1), and where the head of the axe then is */
+const ebCp=(e,sh)=>({nb:1,ang:lerp(EBCA.ang,EAUP.ang,e),hand:[lerp(13,7,e),lerp(-36,-45,e)],back:[lerp(25,6.6,e),lerp(-37.2,-57,e)],lean:lerp(.1,-.08,e)+(sh||0),legs:eaLg(fcSTRIDE,DLBR,e)}),
+ ebCh=c=>{const h=faHand(c.pz);return[h.x+c.hx+h.dx*45,h.y+c.hy+h.dy*45]};
+CBOX2[7*8+3]={k:1,
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={},ys=clamp(P.y-34,camY+150,camY+H-36);c.D=2.8;c.tf=EBC[4];c.s1=c.s2=0;
+  T.forEach((o,i)=>{for(const t of [EBC[2],EBC[3]])eaPt(c,M,t,o,o.x,cy(o),-PI/2,sd+i*3)});if(!T.length)for(const t of [EBC[2],EBC[3]])eaPt(c,M,t,null,P.x+f*150,ys,-PI/2,sd);
+  cboPt(c,EBC[0],null,P.x,ys-120,PI/2,1,sd+30,{});
+  c.q={T,ys,at:new Map(),fy:cqFloor()===G?G:null,hk:null,a1:0,a2:0,x1:P.x,x2:P.x}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,sh=Math.sin(t*41)*.012;c.hx=c.hy=0;c.hf=f;c.hide=0;ebSee(c,Q);Q.hk=null;
+  if(t>=EBC[1]&&!c.s1){c.s1=1;sfx('sr_bolt_small',{x:P.x})}if(t>=1.85&&!c.s2){c.s2=1;sfx('sr_gather',{x:P.x})}
+  if(t<.62){const e=clamp(t/.3,0,1);c.pz={nb:1,ang:SRH.ang,lean:-.1*e,legs:fcSTAND};return}
+  if(t<EBC[1]){const e=ease((t-.62)/(EBC[1]-.62)),a=ebCp(0);c.pz=Object.assign(a,{ang:lerp(-1.3,a.ang,e),hand:[lerp(8,13,e),lerp(-42,-36,e)],back:[lerp(11,25,e),lerp(-53,-37.2,e)],lean:lerp(-.1,.1,e),legs:eaLg(fcSTAND,fcSTRIDE,e)});return}
+  if(t<1.05){c.pz=ebCp(0,sh);Q.hk=ebCh(c);return}
+  if(t<EBC[3]){c.pz=ebCp(ease(clamp((t-1.05)/.37,0,1)),sh);Q.hk=ebCh(c);Q.a1=Q.ys-Q.hk[1];Q.x1=Q.hk[0];return}
+  if(t<1.8){c.pz=ebCp(1-ease(clamp((t-1.6)/.2,0,1)));return}
+  if(u<0){const e=ease(clamp((t-1.8)/.42,0,1));c.hy=-78*ease(clamp((t-1.98)/.26,0,1));c.pz=Object.assign(ebCp(e,sh),e>=1?{y:1+Math.sin(t*47)*.5}:{},c.hy<-2?{air:1,legs:eaLg(DLBR,fcTUCK,clamp(-c.hy/40,0,1))}:{});Q.hk=ebCh(c);Q.a2=Q.ys-Q.hk[1];Q.x2=Q.hk[0];return}
+  const e=clamp(u/.2,0,1);c.hy=-78*(1-e*e);const r=ease(clamp((u-.2)/.2,0,1));c.pz=e<1?Object.assign(ebCp(1),{air:1,legs:fcAIR}):{nb:1,ang:lerp(EAUP.ang,SRH.ang,r),lean:-.08*(1-r),legs:eaLg(fcLOW,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],f=c.f,ys=Q.ys,gm=u>=0,xl=cam-36,xr=cam+W+36,lit=t>=EBC[1],
+   tr=gm?EBC[4]:t>=EBC[3]&&!Q.hk?EBC[3]:-1,v=t-tr,A0=gm?Q.a2:Q.a1,A=tr<0||v>.42?0:Math.max(0,A0)*Math.pow(1-v/.42,1.6),vb=t>=EBC[3]?t-EBC[3]:t>=EBC[2]?t-EBC[2]:9,
+   band=k=>{const n=36;g.beginPath();for(let i=0;i<=n;i++){const w=i/n;g.lineTo(lerp(xl,xr,w),ys-A*k*4*w*(1-w))}for(let i=n;i>=0;i--){const w=i/n;g.lineTo(lerp(xl,xr,w),ys+A*k*4*w*(1-w))}g.closePath()};
+  if(!p){/* the bow: the game's own, as wide as the picture and wider, its tips beyond both edges; it comes down from above and goes back up */
+   const sc=EBCS,q0=gxBowGeo(0),e=clamp((t-.06)/.34,0,1),o=clamp((t-(c.D-.3))/.28,0,1),dn=-640*(1-e*e)-700*o*o,w0=t-EBC[0],shk=w0>0&&w0<.16?Math.sin(w0*60)*4*(1-w0/.16):0;
+   if(t>.06){g.save();g.translate(cam+W/2,ys+q0.tx*sc+dn+shk);g.rotate(-PI/2);g.scale(sc,sc);const s0=SPP;SPP=3;try{weapon2(0,0,0,3,0,0,0)}finally{SPP=s0}g.restore()}   /* (SPP 3: the bow without its string, as the forge shows it; the string here is drawn below) */
+   /* what the string sweeps through when it is let go: a see-through plate between its two farthest places */
+   if(A>3){const al=g.globalAlpha;g.save();if(Q.fy){g.beginPath();g.rect(cam-40,camY-300,W+80,Q.fy+6-camY+300);g.clip()}g.globalAlpha=al*.3;band(1);g.fillStyle=mix(C[0],C[1],.5);g.fill();g.restore();g.globalAlpha=al}
+   return}
+  if(t<EBC[0]-.02||u>.46)return;
+  /* the string: plain cord at first; from the axe the lightning runs out along it to both tips and stays in it */
+  const hk=Q.hk,ax=hk?hk[0]:P.x+f*20,ay=hk?Math.min(ys,hk[1]):ys,ld=t-EBC[1],rch=lit?Math.min(1,ld/.18):0;
+  if(A<=3&&t<c.D-.3){g.lineJoin='round';g.beginPath();g.moveTo(xl,ys);g.lineTo(ax,ay);g.lineTo(xr,ys);g.strokeStyle='#15101f';g.lineWidth=3.2;g.stroke();g.strokeStyle=lit?C[3]:'#f4f1e6';g.lineWidth=1.3;g.stroke()}
+  if(lit&&A<=3&&u<0)for(const s of [-1,1]){const ex=s<0?xl:xr,x1=lerp(ax,ex,rch),y1=lerp(ay,ys,rch);eaZ(c,3+s,ax,ay,x1,y1,vb<.14||ld<.2?1.05:.68,.15,{n:2,am:.045,Y:s>0?undefined:0,pt:rch<1?1:0})}
+  if(A>3){const d=gm?dlD(u,.26):dlD(v,.2),s3=Math.floor(t*30),K=[1,-.82,.42];for(let j=0;j<3;j++)zbPaint(xl,ys,xr,ys,{w:gm?1.5-.3*j:1-.2*j,sd:dlSd(c,10+j),d,n:gm?4:2,am:.035,bw:-A*K[(j+s3)%3],Y:j?0:undefined})}
+  /* who does not stand in the string's way is reached by a fork out of it; who does, shows it */
+  (gm?Q.A:Q.E).forEach(([x,y],i)=>{const w0=gm?u:vb,off=Math.abs(y-ys)>(gm?Math.max(24,A0*4*clamp((x-xl)/(xr-xl),0,1)*(1-clamp((x-xl)/(xr-xl),0,1))*.8):24);if(w0>.34)return;
+   if(off)zbPaint(x+(hsh(i,c.sd)-.5)*18,ys,x,y+(y<ys?-10:10),{w:gm?1.2:.85,sd:c.sd+i*7+(t>1.4?5:0),n:2,am:.24,d:clamp(w0/.34,0,1)*.9});
+   else{g.save();g.translate(x,ys);cboBurst(w0,gm?48:32,C,c.sd+i*3+(t>1.4?7:0),gm?4:2,TAU,0);g.restore()}})}};
+CBONM[7][3]='Storm Bow';
+
+/* ---------- bow + Storm's Rage, CLOUD CATCHER ---------- */
+const EBD=[.95,1.375,1.875,2.3],EBDS=[.3,.42,.54];   /* the four heaves (the last is the great moment); the three shots */
+/* how far the storm has been hauled down at t (its belly ends a bolt's length over the lowest enemy), with a lurch at every heave */
+const ebDy=(Q,t)=>{const u=t-EBD[3],D=Math.max(70,Q.dn-125);let y=0;for(let k=0;k<4;k++){const v=t-EBD[k];if(v>0)y+=D*[.2,.26,.26,.28][k]*(eOut(Math.min(1,v/.12))+(v<.3?.1*Math.sin(v/.3*PI*2)*(1-v/.3):0))}return y*(1-ease(clamp((u-.2)/.22,0,1)))};
+/* the storm as ONE cloud, painted once (h 1: the same, lit from inside). Dark lumps stand up as its back, their feet deep in the cloud; dark lumps hang as its belly; light lumps
+   lie on both. Every lump but the back's dissolves toward the cloud's heart, each at its own height, over what is behind it: no seam, no cut, no line. 1000 x 340, its middle at 500,150 */
+function ebDIm(h){const q=clamp(S,1,2),key='ebD'+h+q;if(cwIm[key])return cwIm[key];const a=cwCv(1000*q,340*q),x=a.getContext('2d'),C=AKW[7][0];x.scale(q,q);
+ if(h){onto(x,()=>{g.drawImage(ebDIm(0),0,0,1000,340);g.globalCompositeOperation='source-atop';g.translate(500,150);g.scale(1,.3);g.fillStyle=radg(0,0,0,460,hexA(C[4],.62),hexA(C[3],.56),hexA(C[3],.24),hexA(C[2],0));g.fillRect(-500,-500,1000,1100)});return cwPut(key,a)}
+ const b=cwCv(1000*q,340*q),bx=b.getContext('2d');bx.scale(q,q);
+ const r=jnR(47),K=[{lit:mix('#4a5478',C[2],.34),body:mix('#232942',C[1],.12),sh:'#0f1324'},{lit:mix('#9aa6cc',C[3],.62),body:mix('#39426a',C[1],.2),sh:'#12172c'}],INK={lit:'#0a0d1a',body:'#0a0d1a',sh:'#0a0d1a'},
+  /* one lump (s 1 it stands, -1 it hangs; its foot at y), gone from y+s*f0 toward its foot and whole from y+s*f1 on */
+  lump=(s,cx,y,w,hh,cl,fr,f0,f1)=>{bx.clearRect(0,0,1000,340);onto(bx,()=>{g.lineJoin='round';const pic=(c2,A,B)=>{g.save();g.translate(cx,y);g.scale(A,s*B);jxCloud(0,0,w,hh,jnR(Math.floor(cx*7+y*3+w)),c2,-1,fr);g.restore()};pic(INK,(w+7)/w,(hh+7)/hh);pic(cl,1,1);
+    if(f1){g.globalCompositeOperation='destination-out';const ya=y-s*f1,yb=y-s*f0;g.fillStyle=lg(0,ya,0,yb,'rgba(0,0,0,0)','rgba(0,0,0,1)');g.fillRect(0,s>0?ya:0,1000,s>0?340:ya);g.globalCompositeOperation='source-over'}});x.drawImage(b,0,0,1000,340)},
+  E=u=>1-.42*Math.pow(clamp(Math.abs(u*2-1),0,1),2);
+ for(let i=0;i<6;i++){const u=i/5;lump(1,500+(u-.5)*730+(r()-.5)*30,178,270*(.9+.25*r()),98*E(u)*(.85+.3*r()),K[0],0)}
+ for(let i=0;i<7;i++){const u=(i-.5)/5;lump(-1,500+(u-.5)*730+(r()-.5)*30,128+10*r(),270*(.9+.25*r()),124*E(u)*(.88+.24*r()),K[0],0,4,38)}
+ for(let i=0;i<6;i++){const u=i/5;lump(1,500+(u-.5)*764+(r()-.5)*36,160+(r()-.5)*26,220*(.9+.25*r()),52*E(u)*(.85+.3*r()),K[1],1,4,46)}
+ for(let i=0;i<5;i++){const u=i/4;lump(-1,500+(u-.5)*757+(r()-.5)*36,138+(r()-.5)*26,230*(.9+.25*r()),74*E(u)*(.85+.3*r()),K[1],1,4,62)}
+ kbFree(b);return cwPut(key,a)}
+/* the cloud with its middle on the picture's middle, y0 as dlSky counts; lt how much it is lit from inside */
+function ebCloud(c,y0,lt){const x=cam+W/2-500,y=y0-6-150,al=g.globalAlpha;g.drawImage(ebDIm(0),x,y,1000,340);if(lt>.02){g.globalAlpha=al*Math.min(1,lt);g.drawImage(ebDIm(1),x,y,1000,340);g.globalAlpha=al}}
+CBOX2[3*8+7]={k:1,w:[()=>ebDIm(0),()=>ebDIm(1)],
+ p:c=>{const sd=c.sd,f=c.f,T=eaT(c),M={};c.D=2.8;c.tf=EBD[3];c.yc=camY+60;c.s1=c.s2=0;
+  T.forEach((o,i)=>{for(const t of [EBD[1],EBD[2]])eaPt(c,M,t,o,o.x,cy(o),PI/2,sd+i*3)});if(!T.length)for(const t of [EBD[1],EBD[2]])eaPt(c,M,t,null,P.x+f*150,P.y-30,PI/2,sd);
+  for(const t of EBDS)cboPt(c,t,null,P.x,P.y-60,-PI/2,1,sd+30,{});
+  const low=Math.max(P.y-30,...T.map(o=>cy(o)));
+  c.q={T,at:new Map(),dn:clamp(low-(camY-42)-118,150,310),AR:[-205,-14,176].map((dx,i)=>({dx,ro:(hsh(i,sd)-.5)*.3})),hd:[P.x,P.y-40],F:[0,1,2].map(i=>[clamp(P.x+f*(110+90*i),cam+30,cam+W-30),P.y-20])}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q;c.hx=c.hy=0;c.hf=f;c.hide=0;ebSee(c,Q);
+  if(t>=EBD[0]-.1&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=EBD[3]-.1&&!c.s2){c.s2=1;sfx('sr_fall',{x:P.x,v:.7})}
+  if(t<.66){let k=0;while(k<2&&t>=EBDS[k]+.04)k++;const v=t-EBDS[k],a=-1.38+(k-1)*.34*f*(f>0?1:-1);c.pz={nb:1,ang:a,off:v<0?14*clamp(1+v/.1,0,1):0,lean:-.12};const h=faHand(c.pz);Q.hd=[h.x,h.y];return}
+  /* he hauls: each heave a jerk backward, his feet slipping (as on the ballista's crank) */
+  let k=0;while(k<3&&t>=EBD[k]+.16)k++;const v=t-EBD[k],jk=v>-.16&&v<.16?Math.sin((v+.16)/.32*PI):0,sl=Math.sin(t*23);
+  if(u<.2){c.pz={nb:1,nw:1,lean:-.16-.2*jk,rot:-.04-.16*jk,hand:[lerp(15,7,jk),lerp(-52,-40,jk)],back:[lerp(11,3,jk),lerp(-44,-33,jk)],legs:cqLegs([-1.0,.35,.5,.9],[.35,.9,-1.0,.3],.5+.5*sl)};const h=faHand(c.pz);Q.hd=[h.x,h.y];return}
+  const r=ease(clamp((u-.2)/.2,0,1));c.pz={nb:1,ang:lerp(-1.2,0,r),off:0,lean:-.12*(1-r),legs:eaLg(fcSTRIDE,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,C=AKW[7][0],B=AKW[3][0],f=c.f,gm=u>=0,y0=dlSkyY(c,0)+ebDy(Q,t),sm=y0-64,bx=cam+W/2,d=gm?dlD(u,.26):.15,
+   vb=t>=EBD[2]?t-EBD[2]:t>=EBD[1]?t-EBD[1]:9,rope=u<.03&&t<c.D,by=sm+58+92;   /* by: where its belly ends */
+  if(!p){/* the arrows in its belly with their cords, the forks that lick down at every heave: all of it under the cloud, which is painted last */
+   Q.AR.forEach((a,i)=>{const v=(t-EBDS[i])/.17;if(v<=0||u>.4)return;const X=bx+a.dx,Y=sm+82,[hx,hy]=Q.hd,e=Math.min(1,v),x=lerp(hx,X,e),y=lerp(hy-14,Y,e);
+    if(rope){g.lineJoin=g.lineCap='round';g.beginPath();g.moveTo(hx,hy);g.quadraticCurveTo((hx+x)/2+f*(1-e)*30,(hy+y)/2+12*(1-e)+(v>1?4:0),x,y+16);g.strokeStyle='#15101f';g.lineWidth=3.2;g.stroke();g.strokeStyle='#d8b878';g.lineWidth=1.4;g.stroke();g.lineCap='butt'}
+    g.save();g.translate(x,y);g.rotate(e<1?Math.atan2(Y-hy,X-hx):-PI/2+a.ro);g.scale(1.7,1.7);gxArw(B);g.restore()});
+   if(!gm&&vb<.3)Q.E.forEach(([x,y],i)=>zbPaint(x+(hsh(i,c.sd)-.5)*40,sm+40,x,y-12,{w:.95,sd:c.sd+i*9+(t>1.8?5:0),n:2,am:.26,d:clamp(vb/.3,0,1)*.9,Y:i&1?0:undefined}));
+   /* the cords carry it down to him */
+   if(rope&&vb<.16)Q.AR.forEach((a,i)=>eaZ(c,30+i,bx+a.dx,sm+90,Q.hd[0],Q.hd[1],.5,.15,{n:0,am:.05,Y:0}));
+   /* the great moment: it empties itself. One thick bolt out of its belly on everybody under it (their tops are in the cloud, which is painted after them and is lit from inside) */
+   if(gm&&u<.44)Q.A.forEach(([x,y],i)=>{if(y>by+30)eaZ(c,12+i*3,x+(hsh(i,c.sd+4)-.5)*44,by-50,x,Math.min(camY+H+10,y+20),2.3,d,{n:1,am:.2,Y:i&1?0:undefined})});
+   ebCloud(c,y0,gm?(u<.26?(Math.floor(u*20)&1?.6:.88):.88*(1-clamp((u-.26)/.14,0,1))):vb<.14?.4:0);return}
+  /* who is as high as the cloud is struck in it */
+  if(gm&&u<.44)Q.A.forEach(([x,y],i)=>{if(y<=by+30)eaZ(c,12+i*3,x+(hsh(i,c.sd+4)-.5)*30,y-44,x,y+8,1.3,d,{n:1,am:.26})})}};
+CBONM[3][7]='Cloud Catcher';
+/* ================= ec: Storm's Rage with the daggers and with the rapier, four attacks of their own (CBOX2, 2.11.0) =================
+   The owner (2026-12-28): "instead of having a bunch of aoe atks that have a lighting shockwave with stomr's rage, you should instead try to lean towards elemental
+   abilities. like water with lighting, metal with lighting, lighting dashs". Each of the four is ONE figure as large as the picture:
+   Lightning Dash (4,7): he IS the bolt: in three leaps it zigzags between the top of the picture and every enemy, out at one edge and in at the other; the zigzag stands and discharges.
+   Thunder Rope (7,4): two daggers stand at the edges, the bolt between them is a skipping rope: it swings over the whole picture and through everybody's feet (he hops), then stands as one arch.
+   Needle and Thread (7,5): the thrown rapier is a needle, the bolt from the axe its thread: it loops the loop across the whole picture, and he pulls the thread tight.
+   Storm Signature (5,7): the rapier's point is the pen: he signs across the whole sky in one stroke of lightning and underlines it through everybody.
+   All last 2.8 s, the great moment at 2.3. The frame does rules, damage and the end; c.q is the attack's own state. No dice (hsh and the combo's clock); he is only drawn
+   elsewhere; enemies are never moved; the weapon in his hand stays in his hand (nothing is swapped for his picture). Every list is made in the plan or in the way
+   (ecStep), the painters only read them. Lightning has a fixed look (dlD, dlSd: another shape ten times a second, never another brightness). */
+/* one place per enemy (a great beast is one enemy) */
+const ecT=c=>{const s=new Set(),R=[];for(const o of c.L){const w=cboWho(o);if(!s.has(w)){s.add(w);R.push(o)}}return R},
+ ecLv=o=>!!o&&o.hp>0&&!o.dead,
+ /* everybody the great moment strikes: the targets, and whoever else is on the screen (a great beast once). Asked ONCE, in the way */
+ ecAll=T=>{const s=new Set(T.map(cboWho)),R=T.slice();for(const o of foes())if(Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&!s.has(cboWho(o))){s.add(cboWho(o));R.push(o)}return R},
+ /* every step: the list of the great moment (once), and where everybody is; one who has fallen keeps his last place */
+ ecStep=c=>{const Q=c.q;if(!Q.E&&c.t>=c.tf)Q.E=ecAll(Q.T);for(const o of Q.E||Q.T)if(ecLv(o)||!Q.at.has(o))Q.at.set(o,[o.x,cy(o)])},
+ ecAt=(Q,o)=>Q.at.get(o)||[o.x,cy(o)],
+ /* lightning that does not dim: k its own number in this attack (its shape), d its stage (dlD) */
+ ecZ=(c,k,x0,y0,x1,y1,w,d,o)=>zbPaint(x0,y0,x1,y1,Object.assign({w,sd:dlSd(c,k),d,n:2,am:.2},o)),
+ /* strikes on a few common moments: the first of a moment makes its sound, the others are silent */
+ ecPt=(c,M,t,o,x,y,a,k)=>{const q=M[t]?1:0;M[t]=1;return cboPt(c,t,o,x,y,a,1,k,{q})},
+ ecLg=(A,B,e)=>A.map((v,i)=>lerp(v,B[i],e)),
+ /* he lifts Storm's Rage with both hands: its head is then at P.x+f*7, P.y-107 */
+ ECUP={nb:1,w:7,ang:-1.57,hand:[7,-45],back:[6.6,-57],lean:-.08,legs:DLBR};
+/* a rough line of lightning along the places N (any curve), w its width as in zbPaint, j how far its places stray; o.pt o.ps: pointed at its end, at its start;
+   o.arms: so many short forks (o.al: their length); o.gold: one yellow strand beside it. Thinner means weaker, never paler */
+function ecInk(N,w,sd,j,o){if(N.length<2||w<.12)return;o=o||{};const C=AKW[7][0],th=1.5*Math.pow(w,.8),n=N.length-1,lw=clamp(.8+w*.55,.95,1.75),
+  M=N.map((p,i)=>i&&i<n?[p[0]+(hsh(i,sd+1)-.5)*j,p[1]+(hsh(i,sd+2)-.5)*j]:p);
+ g.save();g.lineJoin='miter';g.miterLimit=3;
+ if(o.gold){const Y=N.map((p,i)=>{const v=Math.sin(PI*i/n);return[p[0]+(hsh(i>>1,sd+81)-.5)*(j+th*5)*v,p[1]+(hsh(i>>1,sd+83)-.5)*(j+th*5)*v]});g.beginPath();zbRib(Y,th*.5,th*.42,sd+12,1,1);g.strokeStyle=mix(AKY[0],AKY[1],.35);g.lineWidth=lw*1.15;g.stroke();g.fillStyle=AKY[2];g.fill()}
+ if(o.arms){const A=zbArms(M,o.arms,o.al||150,th,.22,7,sd+11,sd+13);if(A.length){g.beginPath();A.forEach((a,i)=>zbRib(a[0],a[1],.25,sd+i*3,1));g.strokeStyle=C[1];g.lineWidth=lw*1.5;g.stroke();g.fillStyle=C[3];g.fill()}}
+ g.beginPath();zbRib(M,th,th*.9,sd+2,o.pt,o.ps);g.strokeStyle=C[0];g.lineWidth=lw*2;g.stroke();g.fillStyle=C[2];g.fill();
+ g.beginPath();zbRib(M,th*.62,th*.56,sd+4,o.pt,o.ps);g.fillStyle=C[3];g.fill();
+ g.beginPath();zbRib(M,th*.3,th*.26,sd+6,1,1);g.fillStyle=C[4];g.fill();g.restore()}
+
+/* what he has thrown is not on his back meanwhile: for his picture only (pose field onb, read by the hero's painter; nothing of the game's state is touched) */
+const ecBk=(c,on)=>{if(on&&c.pz)c.pz=Object.assign({},c.pz,{onb:-1})};
+
+/* ---------- daggers + Storm's Rage, LIGHTNING DASH ---------- */
+const ECA=[.4,.56,.8,.96,1.2,1.36,1.9],ECAT=[.48,.88,1.28],ECAN=120;   /* three leaps (each from, to), the standing zigzag pulses; the moments of the leaps' blows; two low corners nearer than ECAN are joined directly, without a high one between (else the legs stand upright like bolts from the sky) */
+CBOX2[4*8+7]={k:1,
+ p:c=>{const sd=c.sd,f=c.f,T=ecT(c),M={},by=cqFloor(),top=camY+26,xa=cam+30,xb=cam+W-30,Lw=T.map(o=>({o,x:clamp(o.x,xa,xb),y:cy(o)}));c.D=2.8;c.tf=2.3;c.s1=-1;
+  /* the low corners: every enemy, and places on the floor where a stretch of the picture would stay empty */
+  for(let i=0;i<5;i++){const x=xa+50+i*(W-160)/4;if(Math.abs(x-P.x)>70&&!Lw.some(l=>Math.abs(l.x-x)<96))Lw.push({o:null,x,y:by-10})}
+  const hi=(a,b,i)=>({hi:1,x:clamp(lerp(a.x,b.x,.5)+(hsh(i,sd)-.5)*.34*Math.abs(b.x-a.x),xa,xb),y:top+96*hsh(i,sd+3)}),me=k=>({me:k,x:P.x+f*k*9,y:P.y-36}),
+   F=Lw.filter(l=>(l.x-P.x)*f>=0).sort((a,b)=>(a.x-b.x)*f),Bk=Lw.filter(l=>(l.x-P.x)*f<0).sort((a,b)=>(a.x-b.x)*f),N1=[me(1)],N2=[];
+  /* out to the front: up, down through one, up, ... and out of the picture; in again at the other edge and home the same way */
+  F.forEach((l,i)=>{const a=N1[N1.length-1];if(Math.abs(l.x-a.x)>=ECAN)N1.push(hi(a,l,i));N1.push(l)});N1.push({hi:1,out:1,x:(f>0?cam+W:cam)+f*48,y:top+40+70*hsh(7,sd)});
+  N2.push({hi:1,out:1,x:(f>0?cam:cam+W)-f*48,y:top+30+70*hsh(8,sd)});Bk.forEach((l,i)=>{const a=N2[N2.length-1];if(i&&Math.abs(l.x-a.x)>=ECAN)N2.push(hi(a,l,i+9));N2.push(l)});
+  {const e=me(-1),a=N2[N2.length-1];if(Bk.length&&Math.abs(e.x-a.x)>=ECAN)N2.push(hi(a,e,17));N2.push(e)}
+  const Lg=[];let tot=0;for(const N of [N1,N2])for(let i=0;i<N.length-1;i++){const d=Math.hypot(N[i+1].x-N[i].x,N[i+1].y-N[i].y);Lg.push({a:N[i],b:N[i+1],c0:tot,c1:tot+=d})}
+  for(const l of Lg){l.c0/=tot;l.c1/=tot;l.b.c=l.c1}
+  /* he is seen for a moment at two high corners, about a third and two thirds of the way */
+  const Hs=Lg.map(l=>l.b).filter(n=>n.hi&&!n.out),near=(v,lo)=>{let r=null;for(const n of Hs)if(n.c>lo+.1&&n.c<.92&&(!r||Math.abs(n.c-v)<Math.abs(r.c-v)))r=n;return r},h1=near(1/3,0),h2=near(2/3,h1?h1.c:1/3),
+   St=[0,h1?h1.c:1/3,h2?h2.c:2/3,1],tm=n=>ECAT[n.c<=St[1]+.001?0:n.c<=St[2]+.001?1:2];let k=0;
+  for(const l of Lg){const n=l.b;if(n.o)for(const t of [tm(n),ECA[6]])ecPt(c,M,t,n.o,n.o.x,cy(n.o),PI/2,sd+(k++)*3);else if(!T.length&&!n.hi&&!n.me)ecPt(c,M,tm(n),null,n.x,n.y,PI/2,sd+(k++)*3)}
+  c.q={T,by,Lg,St,H:[h1,h2],at:new Map(),E:null,X:[],s:0}},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,St=Q.St;ecStep(c);c.hx=c.hy=0;c.hf=f;c.hide=0;
+  for(const l of Q.Lg)for(const n of [l.a,l.b]){if(n.o){const q=ecAt(Q,n.o);n.x=q[0];n.y=q[1]}else if(n.me){n.x=P.x+f*n.me*9;n.y=P.y-36}}
+  /* whoever else is struck in the great moment hangs on the corner nearest to him */
+  if(Q.E&&!Q.X.done){Q.X.done=1;for(const o of Q.E)if(!Q.T.includes(o)){let b=null,bd=1e9;for(const l of Q.Lg){const d=Math.hypot(l.b.x-o.x,l.b.y-cy(o));if(d<bd&&!l.b.out){bd=d;b=l.b}}if(b)Q.X.push([o,b])}}
+  let s=0,k=-1;for(let i=0;i<3;i++){if(t>=ECA[i*2]){k=i;s=lerp(St[i],St[i+1],clamp((t-ECA[i*2])/(ECA[i*2+1]-ECA[i*2]),0,1))}}Q.s=s;
+  if(k>c.s1){c.s1=k;sfx('sr_bolt_small',{x:P.x})}
+  if(t<ECA[0]){const e=eOut(clamp(t/.24,0,1));c.pz={nb:1,ang:lerp(-.9,-2.2,e),off:-3,lean:.2*e,legs:ecLg(fcSTAND,fcLOW,e)};return}
+  if(t<ECA[5]){const n=t>=ECA[1]&&t<ECA[2]?Q.H[0]:t>=ECA[3]&&t<ECA[4]?Q.H[1]:null;if(!n){c.hide=1;return}
+   c.hx=n.x-P.x;c.hy=n.y+34-P.y;c.hf=n.x<cam+W/2?1:-1;c.pz={nb:1,air:1,ang:.7,off:5,lean:.24,legs:fcTUCK};return}
+  if(u<0){const e=ease(clamp((t-ECA[6]+.14)/.2,0,1));c.pz={nb:1,ang:lerp(.5,-1.5,e),off:2,lean:lerp(.26,-.06,e),legs:ecLg(fcLOW,fcSTRIDE,e)};return}
+  if(u<.3){c.pz={nb:1,ang:lerp(-1.5,.95,eOut(Math.min(1,u/.07))),off:6,lean:.24,legs:fcLOW};return}
+  const r=ease(clamp((u-.3)/.17,0,1));c.pz={nb:1,ang:lerp(.95,-.9,r),off:6*(1-r),lean:.24*(1-r),legs:ecLg(fcLOW,fcSTAND,r)}},
+ d:(c,p)=>{if(!p)return;const t=c.t,u=t-c.tf,Q=c.q,f=c.f,gm=u>=0,d=gm?dlD(u,.26):.15,s=Q.s,pu=t-ECA[6],w0=gm?1.9:pu>=0&&pu<.16?1.4:.82,many=Q.Lg.length>10;if(u>.46)return;
+  /* the bolt that takes him */
+  if(t>.2&&t<ECA[0]+.1)zbPaint(P.x+f*64,camY-30,P.x,P.y-40,{w:1.2,sd:c.sd+3,n:3,d:clamp((t-.2)/.3,0,1)*.98});
+  /* the zigzag as far as he has come: it stands behind him */
+  Q.Lg.forEach((l,i)=>{if(s<=l.c0)return;const e=clamp((s-l.c0)/(l.c1-l.c0),0,1),nw=!gm&&t<ECA[5]+.05&&s-l.c1<.05;
+   zbPaint(l.a.x,l.a.y,lerp(l.a.x,l.b.x,e),lerp(l.a.y,l.b.y,e),{w:w0*(nw?1.5:1),sd:dlSd(c,10+i),d,n:gm?(many?1:2):i&1,am:.1,Y:gm?(i%(many?3:2)?0:undefined):i%3===1?undefined:0})});
+  if(!gm||u>.44)return;
+  /* the discharge: every high corner upward out of the picture, and a fork to whoever does not stand on the zigzag */
+  Q.Lg.forEach((l,i)=>{const n=l.b;if(n.hi&&!n.out&&!(many&&i&1))ecZ(c,40+i,n.x,n.y,n.x+(hsh(i,c.sd+5)-.5)*40,camY-24,1.05,d,{n:1,Y:0})});
+  Q.X.forEach(([o,n],i)=>{const q=ecAt(Q,o);ecZ(c,70+i*3,n.x,n.y,q[0],q[1],1.3,d,{n:2,am:.24})})}};
+CBONM[4][7]='Lightning Dash';
+
+/* ---------- Storm's Rage + daggers, THUNDER ROPE ---------- */
+const ECB=[.2,.44,.9,1.05,1.5,1.9,2.14];   /* the throw, the daggers stand, the bolt into the axe, the smash (the rope lies), it comes round, and again, it stands as an arch */
+/* a dagger of the game, sc times its size, its grip at x,y */
+function ecDag(x,y,a,sc){g.save();g.translate(x,y);g.rotate(a);g.scale(sc,sc);g.drawImage(cwKn(),-12,-8,48,16);g.restore()}
+/* the rope at t: [how high it stands over its resting line, is it on the far side] */
+const ecRh=(t,Hm)=>{if(t<ECB[4]){const v=clamp((t-ECB[3])/(ECB[4]-ECB[3]),0,1);return[Hm*.74*Math.pow(Math.sin(PI*v),.85),v<.5]}if(t<ECB[5]){const v=(t-ECB[4])/(ECB[5]-ECB[4]);return[Hm*.88*Math.pow(Math.sin(PI*v),.85),v<.5]}
+  const v=clamp((t-ECB[5])/(ECB[6]-ECB[5]),0,1);return[Hm*Math.sin(PI/2*v),v<.6]},
+ /* its places: from one end to the other; it rests on the floor (sag) and stands up as one arch */
+ ecRope=(Q,h)=>{const N=[];for(let i=0;i<=40;i++){const v=i/40,z=Math.min(1,v*8,(1-v)*8);N.push([lerp(Q.xl,Q.xr,v),Q.ya+Q.sag*z*z*(3-2*z)-h*Math.pow(Math.sin(PI*v),.62)])}return N},
+ ecRy=(Q,h,x)=>{const v=clamp((x-Q.xl)/(Q.xr-Q.xl),0,1),z=Math.min(1,v*8,(1-v)*8);return Q.ya+Q.sag*z*z*(3-2*z)-h*Math.pow(Math.sin(PI*v),.62)};
+const ecBmv=c=>{const t=c.t,u=t-c.tf,f=c.f;ecStep(c);c.hx=c.hy=0;c.hf=f;c.hide=0;
+  if(t>=ECB[1]&&!c.s1){c.s1=1;if(c.q.fl)sfx('dagger_stick',{x:P.x})}if(t>=ECB[2]-.24&&!c.s2){c.s2=1;sfx('sr_gather',{x:P.x})}if(t>=ECB[2]&&!c.s3){c.s3=1;sfx('sr_bolt_small',{x:P.x})}
+  /* he throws both daggers with his free hand, the axe low in the other */
+  if(t<ECB[0]){const e=eOut(t/ECB[0]);c.pz={nb:1,ang:lerp(SRH.ang,-2.5,e),lean:-.14*e,legs:ecLg(fcSTAND,fcSTRIDE,e)};return}
+  if(t<ECB[1]+.1){const e=eOut(clamp((t-ECB[0])/.1,0,1));c.pz={nb:1,ang:lerp(-2.5,-.4,e),off:4*e,lean:lerp(-.14,.2,e),legs:fcSTRIDE};return}
+  if(t<ECB[2]+.06){const e=ease(clamp((t-ECB[1]-.1)/.26,0,1));c.pz={nb:1,w:7,ang:lerp(-.4,-1.57,e),hand:[lerp(14,7,e),lerp(-34,-45,e)],back:[lerp(9,6.6,e),lerp(-40,-57,e)],lean:lerp(.2,-.08,e),legs:ecLg(fcSTRIDE,DLBR,e),y:t>ECB[2]?1+Math.sin(t*47)*.5:0};return}
+  /* the smash, then he skips the rope twice */
+  if(t<ECB[3]+.2){const e=clamp((t-ECB[2]-.06)/(ECB[3]-ECB[2]-.06),0,1);c.pz={nb:1,w:7,ang:lerp(-1.57,.95,e*e),hand:[lerp(7,17,e),lerp(-45,-27,e)],back:[lerp(6.6,10,e),lerp(-57,-36,e)],lean:lerp(-.08,.3,e*e),legs:ecLg(DLBR,fcLOW,e)};return}
+  for(const t0 of [ECB[4],ECB[5]]){const v=(t-t0)/.17;if(v>-1&&v<1){c.hy=-44*(1-v*v);c.pz={nb:1,air:1,ang:-.7,lean:.04,legs:Math.abs(v)<.6?fcTUCK:fcAIR};return}}
+  if(t<ECB[5]+.17){c.pz={nb:1,ang:-.7,lean:.04,legs:fcSTRIDE};return}
+  if(u<.3){const e=ease(clamp((t-ECB[5]-.17)/.2,0,1)),sh=u>=0?Math.sin(t*41)*.012:0;
+   c.pz=e<1?{nb:1,w:7,ang:lerp(-.7,-1.57,e),hand:[lerp(13,7,e),lerp(-36,-45,e)],back:[lerp(9,6.6,e),lerp(-42,-57,e)],lean:lerp(.04,-.08,e),legs:ecLg(fcSTRIDE,DLBR,e)}:Object.assign({},ECUP,{lean:-.08+sh,y:u>=0?1+Math.sin(t*47)*.5:0});return}
+  const r=ease(clamp((u-.3)/.17,0,1));c.pz={nb:1,ang:lerp(-1.57,SRH.ang,r),lean:-.08*(1-r),legs:ecLg(DLBR,fcSTAND,r)}};
+CBOX2[7*8+4]={k:1,w:[()=>cboSky(AKW[7][0]),()=>cwKn()],
+ p:c=>{const sd=c.sd,f=c.f,T=ecT(c),M={},by=cqBase(c),fl=by===G,top=camY+22;c.D=2.8;c.tf=2.3;c.yc=camY+60;c.s1=c.s2=c.s3=0;
+  /* on the floor the daggers stand at both edges and the rope hangs from their grips; else it comes in from beyond the edges at the height of the lowest enemy */
+  const ya=fl?by-56:clamp(Math.max(P.y-18,...T.map(o=>cy(o)+6)),camY+230,camY+H-24);
+  c.q={T,by,fl,xl:fl?cam+40:cam-34,xr:fl?cam+W-40:cam+W+34,ya,sag:fl?51:0,Hm:ya-top,at:new Map(),E:null};
+  T.forEach((o,i)=>{for(const t of [ECB[3],ECB[4],ECB[5]])ecPt(c,M,t,o,o.x,cy(o),-PI/2,sd+i*3)});
+  if(!T.length)for(const t of [ECB[3],ECB[4],ECB[5]])ecPt(c,M,t,null,P.x+f*150,ya+c.q.sag-14,-PI/2,sd)},
+ m:c=>{ecBmv(c);ecBk(c,c.t>=ECB[0]);if(c.t>=ECB[1])for(const k of [0,1])cboDent(c,k,k?c.q.xr:c.q.xl,c.q.by,32,AKW[4][0],{l:8,n:2,up:.7})},   /* the daggers are away from the throw on; where they stand they leave a wound in the floor */
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,f=c.f,by=Q.by,gm=u>=0,d=gm?dlD(u,.26):.15,[h,far]=t>=ECB[3]?ecRh(t,Q.Hm):[0,0],ax=P.x+c.hx+f*7,ay=P.y+c.hy-107;
+  if(!p){dlSky(c,P.x-28,-92,.5);
+   /* the daggers: they fly turning to both edges and stand in the floor, three times their size (else they leave the picture) */
+   if(t>=ECB[0]&&u<.46)[Q.xl,Q.xr].forEach((x,i)=>{const e=clamp((t-ECB[0])/(ECB[1]-ECB[0]),0,1),s=i?1:-1,sk=ease(clamp((u-.3)/.15,0,1));
+    if(e<1){const x0=P.x+f*14,y0=P.y-44,xe=Q.fl?x:x+s*40,ye=Q.fl?by-56:y0-30;ecDag(lerp(x0,xe,e),lerp(y0,ye,e)-70*4*e*(1-e)*(Q.fl?1:.4),s>0?e*TAU*2+PI/2-.16:PI-e*TAU*2-PI/2+.16+PI,lerp(1,3,e))}
+    else if(Q.fl){const w0=t-ECB[1],sh=w0<.14?Math.sin(w0*60)*2*(1-w0/.14):0;g.save();g.beginPath();g.rect(cam-40,camY-300,W+80,by-camY+300);g.clip();ecDag(x+sh,by-56+sk*120,PI/2-s*.16,3);g.restore();cwCrack(x+s*5,by,15*(1-sk),3,['#0a0510','#2a1c14','#5a4030'],c.sd+i*7)}});
+   /* the rope on its way up, behind him */
+   if(t>=ECB[3]&&far&&h>1)ecInk(ecRope(Q,h),1.05,dlSd(c,3),9,{arms:3,al:110});
+   return}
+  /* one bolt from the cloud into the axe */
+  if(t>=ECB[2]&&t<ECB[2]+.3)dlTwine(ax+f*12,dlSkyY(c,.5)+30,ax,ay,1.1,dlSd(c,1),dlD(t-ECB[2],.14),1);
+  if(t<ECB[3]-.05||u>.46)return;
+  /* the rope: at the smash it runs out along the floor from him to both daggers; then it comes over the top and through under everybody */
+  if(t<ECB[3]+.03){const e=clamp((t-ECB[3]+.05)/.07,0,1),N=ecRope(Q,0).filter(q=>Math.abs(q[0]-P.x)<e*(W+80));if(N.length>2)ecInk(N,1.3,dlSd(c,3),7,{pt:1,ps:1})}
+  else if(!far||h<=1){const th=gm?2.1*(1-ease(clamp((u-.22)/.22,0,1))):t>ECB[6]?1.35:1.2,low=h<Q.Hm*.2;ecInk(ecRope(Q,h),low?1.5:th,dlSd(c,3),low?7:10,{arms:gm?6:low?0:4,al:gm?170:120,gold:1})}
+  /* who does not stand in its way is reached by a fork out of it as it passes */
+  for(const t0 of [ECB[3],ECB[4],ECB[5]]){const w0=t-t0;if(w0<0||w0>.3)continue;Q.T.forEach((o,i)=>{const q=ecAt(Q,o),yr=ecRy(Q,0,q[0]);if(yr-q[1]<34)return;zbPaint(q[0]+(hsh(i,c.sd)-.5)*16,yr,q[0],q[1],{w:.9,sd:c.sd+i*7+(t0*10|0),n:1,am:.24,d:clamp(w0/.3,0,1)*.9})})}
+  if(!gm||u>.44)return;
+  /* the arch discharges: into the axe under it, and down into everybody */
+  ecZ(c,5,P.x+f*20,ecRy(Q,h,P.x+f*20),ax,ay,1.1,d,{n:1});
+  (Q.E||Q.T).forEach((o,i)=>{const q=ecAt(Q,o),x0=clamp(q[0]+(hsh(i,c.sd+4)-.5)*50,Q.xl+20,Q.xr-20);ecZ(c,60+i*3,x0,ecRy(Q,h,x0),q[0],q[1]+8,1.45,d,{n:2,am:.2,Y:i&1?0:undefined})})}};
+CBONM[7][4]='Thunder Rope';
+
+/* ---------- Storm's Rage + rapier, NEEDLE AND THREAD ---------- */
+const ECC=[.3,.5,1,1.5,1.95],ECCT=[.625,.875,1.125,1.375];   /* the rapier leaves him, flies from the axe, is out at the front edge and in at the other, is home; the first tug. The moments of the flight's blows */
+const ecCmv=c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,tg=t-ECC[4];ecStep(c);c.hx=c.hy=0;c.hf=f;c.hide=0;
+  if(t>=ECC[1]-.2&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=ECC[1]&&!c.s2){c.s2=1;sfx('sr_bolt_small',{x:P.x})}if(t>=ECC[4]-.05&&!c.s3){c.s3=1;sfx('sr_bolt_small',{x:P.x})}
+  /* how wide the loops are: all the way; a tug; pulled tight */
+  Q.k=u>=.06?1-ease(clamp((u-.06)/.2,0,1)):tg>-.05&&tg<.17?1-.24*Math.sin(PI*(tg+.05)/.22):1;
+  /* where the needle is (th), null when it is not on its way */
+  Q.hd=t<ECC[1]||t>=ECC[3]?null:t<ECC[2]?lerp(Q.th0,Q.thF,(t-ECC[1])/(ECC[2]-ECC[1])):lerp(Q.thB,Q.th0,(t-ECC[2])/(ECC[3]-ECC[2]));
+  if(t<ECC[0]){const e=eOut(t/ECC[0]);c.pz={nb:1,ang:lerp(SRH.ang,-.5,e),off:6*e,lean:.16*e,legs:ecLg(fcSTAND,fcSTRIDE,e)};return}
+  if(t<ECC[1]){const e=ease(clamp((t-ECC[0])/(ECC[1]-ECC[0]-.04),0,1));c.pz={nb:1,w:7,ang:lerp(-.5,-1.57,e),hand:[lerp(14,7,e),lerp(-34,-45,e)],back:[lerp(9,6.6,e),lerp(-40,-57,e)],lean:lerp(.16,-.08,e),legs:ecLg(fcSTRIDE,DLBR,e)};return}
+  if(u<0){const j=tg>-.05&&tg<.17?Math.sin(PI*(tg+.05)/.22):0;c.pz=Object.assign({},ECUP,{lean:-.08-.16*j+Math.sin(t*41)*.01,hand:[7-4*j,-45+5*j],back:[6.6-4*j,-57+5*j],y:1+Math.sin(t*47)*.5});return}
+  /* he pulls it tight: the axe comes down */
+  if(u<.34){const e=eOut(clamp((u-.04)/.16,0,1));c.pz={nb:1,w:7,ang:lerp(-1.57,.6,e),hand:[lerp(7,15,e),lerp(-45,-30,e)],back:[lerp(6.6,9,e),lerp(-57,-40,e)],lean:lerp(-.08,-.2,e),legs:ecLg(DLBR,fcLOW,e)};return}
+  const r=ease(clamp((u-.34)/.14,0,1));c.pz={nb:1,ang:lerp(.6,SRH.ang,r),lean:-.2*(1-r),legs:ecLg(fcLOW,fcSTAND,r)}};
+CBOX2[7*8+5]={k:1,w:[()=>cboSky(AKW[7][0])],
+ p:c=>{const sd=c.sd,f=c.f,T=ecT(c),M={},by=cqFloor(),yb=by-4,h=clamp(yb-camY-70,150,300),a=clamp(h*.56,118,168)/TAU,q=a*2.7,th0=Math.acos(clamp(1-2*(yb-(P.y-104))/h,-1,1)),x0=P.x+f*7;c.D=2.8;c.tf=2.3;c.yc=camY+60;c.s1=c.s2=c.s3=0;
+  /* the thread is ONE coil through the head of the axe (th0): a place th along it lies at x0+f*(a*(th-th0)-q*(sin th-sin th0)), h*(1-cos th)/2 over the floor */
+  const lim=(Math.max(P.x-cam,cam+W-P.x)+q*2+60)/a;let thF=th0,thB=th0;while((x0+f*(a*(thF-th0)-q*(Math.sin(thF)-Math.sin(th0)))-(f>0?cam+W:cam))*f<50&&thF<th0+lim)thF+=.2;while((x0+f*(a*(thB-th0)-q*(Math.sin(thB)-Math.sin(th0)))-(f>0?cam:cam+W))*f>-50&&thB>th0-lim)thB-=.2;
+  c.q={T,by,yb,h,a,q,th0,x0,thF,thB,at:new Map(),E:null,k:1,hd:null};
+  /* a loop closes round each enemy: the blow falls as the needle passes that loop */
+  T.forEach((o,i)=>{const th=TAU*Math.round(((o.x-x0)*f-q*Math.sin(th0)+a*th0)/(a*TAU)),fr=th>th0,t0=fr?lerp(ECC[1],ECC[2],clamp((th-th0)/(thF-th0),0,1)):lerp(ECC[2],ECC[3],clamp((th-thB)/(th0-thB),0,1));
+   for(const t of [fr?(t0<.75?ECCT[0]:ECCT[1]):(t0<1.25?ECCT[2]:ECCT[3]),ECC[4]])ecPt(c,M,t,o,o.x,cy(o),PI/2,sd+i*3)});
+  if(!T.length)for(const t of [ECCT[0],ECCT[2],ECC[4]])ecPt(c,M,t,null,P.x+f*150,by-24,PI/2,sd)},
+ m:c=>{ecCmv(c);ecBk(c,c.t>=ECC[0]&&c.t<ECC[3])},   /* the rapier is away while it is the needle */
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,f=c.f,gm=u>=0,k=Q.k,ax=P.x+f*7,ay=P.y-107,X=th=>Q.x0+f*(Q.a*(th-Q.th0)-Q.q*k*(Math.sin(th)-Math.sin(Q.th0))),Y=th=>Q.yb-16*(1-k)-k*Q.h*(1-Math.cos(th))/2;
+  if(!p){dlSky(c,P.x-28,-92,.3);return}
+  if(u>.46)return;
+  /* the rapier leaves his back and turns up to the head of the axe; the bolt comes into the axe and runs after the needle */
+  if(t>=ECC[0]&&t<ECC[1]){const e=(t-ECC[0])/(ECC[1]-ECC[0]);cqWp(5,lerp(P.x-f*8,ax,e),lerp(P.y-44,ay,e)-30*4*e*(1-e),(f>0?0:PI)-f*(1.2+e*TAU),lerp(1,2.2,e))}
+  const v=t-ECC[1];if(v<0)return;
+  if(v<.3||(t>ECC[4]-.1&&u<.3))dlTwine(ax+f*12,dlSkyY(c,.3)+30,ax,ay,gm?1.4:1,dlSd(c,1),gm?dlD(u,.26):t>ECC[4]-.1?.15:dlD(v,.16),1);
+  /* the thread: from the axe out to the front edge, and from the other edge home */
+  const st=.21,ln=(a,b)=>{const N=[];for(let th=a;th<b;th+=st)N.push([X(th),Y(th)]);N.push([X(b),Y(b)]);return N},hd=Q.hd,
+   w=gm?(u<.26?2:2*(1-ease((u-.26)/.18))):t>ECC[4]-.05&&t<ECC[4]+.17?1.5:.95,jj=gm?8:6.5;
+  if(t<ECC[2]){if(hd>Q.th0+.1)ecInk(ln(Q.th0,hd),w,dlSd(c,3),jj,{gold:1})}
+  else{ecInk(ln(Q.th0,Q.thF),w,dlSd(c,3),jj,{gold:1,arms:gm?5:3,al:gm?120:70});const e=hd===null?Q.th0:hd;if(e>Q.thB+.1)ecInk(ln(Q.thB,e),w,dlSd(c,4),jj,{gold:1,arms:gm?5:3,al:gm?120:70})}
+  /* the needle: the rapier, a little more than twice its size, point first */
+  if(hd!==null){const x=X(hd),y=Y(hd),an=Math.atan2(Y(hd+.05)-y,X(hd+.05)-x),sc=2.2*Math.min(1,(ECC[3]-t)/.07);g.save();if(Q.by===G&&wtY()===null&&!oqIn()){g.beginPath();g.rect(cam-60,camY-300,W+120,G+1-camY+300);g.clip()}cqWp(5,x,y,an,sc);g.restore()}
+  /* pulled tight it lies as one line through everybody; who is not on it is reached by a fork */
+  if(gm&&u<.44)(Q.E||Q.T).forEach((o,i)=>{const q=ecAt(Q,o),yl=Q.yb-16*(1-k)-k*8;if(Math.abs(q[1]-yl)<30)return;ecZ(c,60+i*3,q[0]+(hsh(i,c.sd+4)-.5)*24,yl,q[0],q[1],1.3,dlD(u,.26),{n:2,am:.24})});
+  /* and the pull leaves a stitch on everybody it strikes: a cross of two short rough strokes, as wide as he is (the great moment strikes everybody on the screen,
+     and the loops are still open in its first instant) */
+  if(gm&&u<.3)(Q.E||Q.T).forEach((o,i)=>{const q=ecAt(Q,o),r=15+4*hsh(i,c.sd+9),d=dlD(u,.24);
+   ecZ(c,80+i*2,q[0]-r,q[1]-r*1.2,q[0]+r,q[1]+r*1.2,1.5,d,{n:0,am:.16,pt:1});ecZ(c,81+i*2,q[0]+r,q[1]-r*1.2,q[0]-r,q[1]+r*1.2,1.5,d,{n:0,am:.16,pt:1})})}};
+CBONM[7][5]='Needle and Thread';
+
+/* ---------- rapier + Storm's Rage, STORM SIGNATURE ---------- */
+const ECD=[.3,.5,1.3,1.45,1.75,2],ECDT=[1.5,1.625,1.75],   /* the bolt into the point, he begins to write, the last letter, the stroke is down at the floor, the underline is drawn, it snaps. The moments of the underline's blows */
+ /* the hand: [along the line, down] in units of the line's length and of a letter's height (0 the top of a tall letter, 1 the line it stands on) */
+ ECDH=(()=>{const R=[[0,.78]],lp=(x,H,w)=>R.push([x+w*.75,1-H*.55],[x+w,1-H*.95],[x+w*.68,1-H*1.02],[x+w*.42,1-H*.75],[x+w*.5,1-H*.25],[x+w*.82,.99]);
+  lp(.015,1.34,.1);lp(.135,.5,.055);lp(.21,1.2,.062);lp(.29,1.12,.062);lp(.37,.5,.055);   /* a great first letter, a small loop, two tall ones, a small one */
+  R.push([.455,.56],[.482,.5],[.492,1],[.515,.56],[.542,.5],[.552,1],[.585,.56],[.612,.52],[.622,1],[.628,1.42],[.6,1.62],[.572,1.4],[.66,.96],[.78,.5],[.9,.3],[.99,.32],[1.035,.7]);return R})();   /* two humps, a loop below the line, and the long last stroke */
+/* a soft line through the places K, n pieces between each two */
+const ecSoft=(K,n)=>{const R=[],m=K.length-1,at=i=>K[clamp(i,0,m)];for(let i=0;i<m;i++){const a=at(i-1),b=at(i),d=at(i+1),e=at(i+2);for(let j=0;j<n;j++){const s=j/n,s2=s*s,s3=s2*s;
+   R.push([.5*(2*b[0]+(d[0]-a[0])*s+(2*a[0]-5*b[0]+4*d[0]-e[0])*s2+(3*b[0]-a[0]-3*d[0]+e[0])*s3),.5*(2*b[1]+(d[1]-a[1])*s+(2*a[1]-5*b[1]+4*d[1]-e[1])*s2+(3*b[1]-a[1]-3*d[1]+e[1])*s3)])}}R.push(K[m]);return R},
+ /* where the point of his rapier is for a pose with this angle */
+ ecTip=(c,a)=>[P.x+c.hf*(13+Math.cos(a)*60),P.y-35+Math.sin(a)*60];
+CBOX2[5*8+7]={k:1,w:[()=>cboSky(AKW[7][0])],
+ p:c=>{const sd=c.sd,f=c.f,T=ecT(c),M={},fl=cqBase(c)===G,xs=cam+98,Wd=W-184,y0=camY+92,hh=136,yl=fl?G-15:clamp(Math.max(P.y-18,...T.map(o=>cy(o)+4)),camY+262,camY+H-22);c.D=2.8;c.tf=2.3;c.yc=camY+44;c.s1=c.s2=c.s3=0;
+  /* always written from left to right, whichever way he looks; then the stroke comes down at the right and runs back as the underline */
+  const K=ECDH.map(q=>[xs+q[0]*Wd,y0+q[1]*hh]),xe=xs+Wd+30,xu=cam+26;K.push([xe+10,lerp(y0+hh,yl,.5)],[xe-8,yl-8]);const nK=K.length-1;
+  for(let x=xe-46;x>xu;x-=42)K.push([x,yl]);K.push([xu,yl],[xu-26,yl-22]);
+  const N=ecSoft(K,7),Lc=[0];for(let i=1;i<N.length;i++)Lc.push(Lc[i-1]+Math.hypot(N[i][0]-N[i-1][0],N[i][1]-N[i-1][1]));
+  c.q={T,fl,N,Lc,ia:(ECDH.length-1)*7,ib:nK*7,yl,xe,xu,y0,hh,at:new Map(),E:null,n:0,pa:-1};
+  T.forEach((o,i)=>{const v=clamp((xe-o.x)/(xe-xu),0,1);for(const t of [ECDT[v<.33?0:v<.67?1:2],ECD[5]])ecPt(c,M,t,o,o.x,cy(o),-PI/2,sd+i*3)});
+  if(!T.length)for(const t of [ECDT[0],ECDT[2],ECD[5]])ecPt(c,M,t,null,P.x+f*150,yl-10,-PI/2,sd)},
+ m:c=>{const t=c.t,u=t-c.tf,f=c.f,Q=c.q,N=Q.N,Lc=Q.Lc;ecStep(c);c.hx=c.hy=0;c.hf=f;c.hide=0;
+  if(t>=ECD[0]-.2&&!c.s1){c.s1=1;sfx('sr_gather',{x:P.x})}if(t>=ECD[0]&&!c.s2){c.s2=1;sfx('sr_bolt_small',{x:P.x})}if(t>=ECD[5]&&!c.s3){c.s3=1;sfx('sr_bolt_small',{x:P.x})}
+  /* how far the stroke is written: so many of its places */
+  const L=t<ECD[1]?0:t<ECD[2]?Lc[Q.ia]*(t-ECD[1])/(ECD[2]-ECD[1]):t<ECD[3]?lerp(Lc[Q.ia],Lc[Q.ib],(t-ECD[2])/(ECD[3]-ECD[2])):lerp(Lc[Q.ib],Lc[N.length-1],clamp((t-ECD[3])/(ECD[4]-ECD[3]),0,1));
+  let n=Q.n;while(n<N.length-1&&Lc[n+1]<=L)n++;Q.n=n;const pen=N[n];
+  /* the salute: the point straight up is the lightning rod */
+  if(t<ECD[1]){const e=eOut(clamp(t/.2,0,1));c.pz={nb:1,ang:lerp(-.3,-1.57,e),off:2,lean:-.05*e,legs:ecLg(fcSTAND,fcSTRIDE,e),y:t>ECD[0]?1+Math.sin(t*47)*.5:0};Q.pa=-1.57;return}
+  /* he writes: the point follows the pen in the sky, small; for the underline it sinks */
+  if(t<ECD[4]+.08){c.hf=pen[0]<P.x?-1:1;const a=clamp(Math.atan2(pen[1]-(P.y-40),Math.abs(pen[0]-P.x)+60),-1.45,.5)+(t<ECD[2]?.16*Math.sin(t*23):0);Q.pa=a;c.pz={nb:1,ang:a,off:4,lean:.08,legs:fcSTRIDE};return}
+  if(u<0){const sn=t>=ECD[5]-.06&&t<ECD[5]+.1;c.hf=f;Q.pa=sn?-.9:.3;c.pz={nb:1,ang:Q.pa,off:sn?8:2,lean:sn?-.05:.1,legs:fcSTRIDE};return}
+  /* the full stop: one lunge */
+  if(u<.3){const e=eOut(Math.min(1,u/.07));Q.pa=0;c.pz={nb:1,ang:lerp(-.9,0,e),off:lerp(-6,24,e),lean:.26,legs:fcLUNGE};return}
+  const r=ease(clamp((u-.3)/.17,0,1));c.pz={nb:1,ang:lerp(0,-.3,r),off:24*(1-r),lean:.26*(1-r),legs:ecLg(fcLUNGE,fcSTAND,r)}},
+ d:(c,p)=>{const t=c.t,u=t-c.tf,Q=c.q,f=c.f,gm=u>=0,N=Q.N,n=Q.n,C5=AKW[5][0];
+  if(!p){dlSky(c,P.x-28,-92,.06);return}
+  if(u>.46)return;
+  /* the bolt into the point; while he writes, a thin strand runs from the point to the pen */
+  if(t>=ECD[0]&&t<ECD[0]+.3){const q=ecTip(c,-1.57);dlTwine(q[0]+f*10,dlSkyY(c,.06)+30,q[0],q[1],1,dlSd(c,1),dlD(t-ECD[0],.16),1)}
+  if(n<1)return;
+  if(t<ECD[4]+.06&&Q.pa>-9){const q=ecTip(c,Q.pa);ecZ(c,2,q[0],q[1],N[n][0],N[n][1],.5,.15,{n:0,am:.1,Y:0})}
+  /* the stroke: the letters, then the underline (it swells as it is drawn, when it snaps, and in the great moment) */
+  const sn=t-ECD[5],th=gm?1-ease(clamp((u-.24)/.2,0,1)):1,wl=(gm?2:1.15)*th,wu=(gm?2.1:sn>=0&&sn<.16?1.6:t<ECD[4]+.05?1.3:.95)*th,ia=Math.min(n,Q.ib);
+  ecInk(N.slice(0,ia+1),wl,dlSd(c,3),gm?6:4.5,{ps:1,pt:n<=Q.ib,gold:1,arms:gm?4:0,al:90});
+  if(n>Q.ib)ecInk(N.slice(Q.ib,n+1),wu,dlSd(c,4),gm?6:4.5,{pt:1,gold:gm,arms:gm?5:0});
+  /* who does not stand on the underline is reached by a fork out of it: when it passes him, when it snaps, in the great moment */
+  (gm?Q.E||Q.T:Q.T).forEach((o,i)=>{const q=ecAt(Q,o),v=clamp((Q.xe-q[0])/(Q.xe-Q.xu),0,1),w0=gm?u:sn>=0?sn:t-ECDT[v<.33?0:v<.67?1:2];if(w0<0||w0>(gm?.44:.3))return;
+   if(gm)ecZ(c,60+i*3,q[0]+(hsh(i,c.sd+4)-.5)*14,Q.yl,q[0]+(hsh(i,c.sd+5)-.5)*18,Math.min(q[1],Q.yl)-74,1.4,dlD(u,.26),{n:2,am:.22,via:q});   /* via: THROUGH him (a long fork to somebody high up strayed past him in some of its shapes) */
+   else if(Q.yl-q[1]>34)zbPaint(q[0]+(hsh(i,c.sd)-.5)*16,Q.yl,q[0],q[1],{w:.9,sd:c.sd+i*7+(sn>=0?5:0),n:1,am:.24,d:clamp(w0/.3,0,1)*.9})});
+  /* petals fall out of the letters */
+  if(gm)for(let i=0;i<9;i++){const h=hsh(i,c.sd+2),q=N[Math.floor((.06+.88*(i+h*.6)/9)*Q.ia)];akPetal(q[0]+Math.sin(u*9+i)*7,q[1]+10+70*u+90*u*u*(.4+h),(7+4.5*h)*Math.min(1,u*14)*th,i+u*(4+6*h)*(i&1?1:-1),C5,i%3===0)}}};
+CBONM[5][7]='Storm Signature';
 /* ===== jmb: eight journeys in one hand (2026-12-25). The owner: "the front wave doens't match the rest, coudl you do that for all animations. make them fully match and detail".
    What is nearest to the eye gets the ink, the tones and the light of the best drawn layer of its journey. ===== */
 /* the forest: the plants along the lower edge were flat black shapes, softened; now bracken, tufts and a bank in three tones of deep shade with ink, lit from the clearing */

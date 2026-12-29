@@ -61,13 +61,15 @@ const one=()=>{isle(6,{goal:'clear',th:'meadow',name:'T'});enemies=[];cleared=fa
  hyd=x=>()=>{const b=sea(3);P.x=1000;frames(.2);b.st.in=1;b.st.cd=1e7;P.x=x;if(x>1100)P.y=G-60;frames(.3,()=>{gs.oqT=1e6})},
  crab=()=>{const b=sea(1);b.st.cd=1e7;P.x=gs.oqB.tg[0].x-140;frames(.3,()=>{gs.oqT=1e6})};
 const near=(a,b)=>Math.abs(a-b)<=Math.max(1.5,b*.012);
-/* every weapon strikes once and moves once, and four of the pairs with an attack of their own */
-const PAIRS=[[7,5],[5,7],[0,1],[3,4],[6,7],[2,3],[4,0],[1,6],[0,2],[2,4]],bad=[],tab={};
+/* every weapon strikes once and moves once; four pairs with ready-made strikes and eight with an attack of their own.
+   ONE: the attacks of the hidden weapon of 2.11.0 draw ONE figure per enemy (one loop of thread, one line of the signature: never one per place of a great beast), so
+   their strikes before the great moment all land on one place of hers; two of them are in this list, and each still strikes her at least twice */
+const PAIRS=[[7,5],[5,7],[0,5],[5,0],[0,1],[3,4],[6,7],[2,3],[4,0],[1,6],[0,2],[2,4]],ONE=[7*8+5,5*8+7],bad=[],tab={};
 for(const[a,b]of PAIRS){const k=WP[a].n+' + '+WP[b].n,o=run(a,b,one),h=run(a,b,hyd(1280)),f=run(a,b,hyd(1000)),c=run(a,b,crab);tab[k]=[Math.round(o.tot),Math.round(o.got),Math.round(h.got),Math.round(f.got),Math.round(c.got),h.parts,h.str];
  if(!near(o.got,o.tot))bad.push([k,'one enemy',o.got,o.tot]);if(!near(h.got,h.tot))bad.push([k,'the Hydra, close',h.got,h.tot]);if(!near(f.got,f.tot))bad.push([k,'the Hydra, from afar',f.got,f.tot]);if(!near(c.got,c.tot))bad.push([k,'the Bell Crab',c.got,c.tot]);
- if(!(h.parts>=3&&h.str>=3))bad.push([k,'the strikes still land all over her',h.parts,h.str])}
+ if(ONE.includes(a*8+b)?!(h.parts>=3&&h.str>=2):!(h.parts>=3&&h.str>=3))bad.push([k,ONE.includes(a*8+b)?'one figure, and it strikes her at least twice':'the strikes still land all over her',h.parts,h.str])}
 note('pair: planned, one enemy, the Hydra close, the Hydra from afar, the crab; places of hers among the six, strikes on her',tab);
-rec('a combo gives the Hydra what it gives one enemy, whichever of her places its strikes land on, in ten pairs',!bad.length,bad);
+rec('a combo gives the Hydra what it gives one enemy, whichever of her places its strikes land on, in twelve pairs',!bad.length,bad);
 /* and every one of the 56 orders, against her close up: none has a way of its own past the rule */
 {const off=[];for(let a=0;a<8;a++)for(let b=0;b<8;b++)if(a!==b){const h=run(a,b,hyd(1280));if(!near(h.got,h.tot))off.push([WP[a].n+' + '+WP[b].n,Math.round(h.got),Math.round(h.tot)])}
  rec('all 56 orders give the Hydra exactly one enemy\'s damage',!off.length,[off.length,off.slice(0,6)])}

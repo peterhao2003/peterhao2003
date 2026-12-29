@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.10.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.11.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -17,6 +17,12 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Two weapons leave their mark.** A weapon combo is the heaviest blow in the game, and the ground did not even notice. Now the floor breaks open under every enemy it strikes, and the wound stays for a while.
+
+  ![The two halves of a giant axe wheel fly off to the sides, and under each of four enemies the forest floor has broken open, stones in the air](docs/pictures/marks.jpg)
+
+- **Twelve more weapon combos have a show all of their own.** That makes twenty-four pairs. In the new ones: great blades that answer each other, a wedge that splits the island until fire comes out, a boulder pried out of the ground, a rope to skip over, a signature across the sky. Which pairs they are is for you to find out.
+- **A ledge waits for you.** While a weapon combo runs, a moving ledge under your feet stands still and a crumbling one holds. Both go on when the combo is over.
 - **Gold means parry.** A new kind of warning: when two crossed golden blades stand over an enemy, a raised shield does not stop the blow. Press block just before it lands to parry it. Every mini boss has one golden move now.
 
   ![The Warlord glows gold, two crossed golden blades stand over his raised axe, and a banner says: Crossed golden blades mean parry only: press block just before the blow lands](docs/pictures/gold.jpg)
