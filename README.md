@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.13.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.14.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -16,6 +16,12 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 **In your browser:** ----> [CLICK ME](https://peterhao2003.github.io/count-carmine-game/) <---- Click it to play (✿◠‿◠) 
 
 ## New in the last updates
+
+- **A weapon combo hits what its picture reaches.** The big finish of a weapon combo hurt every enemy on the screen, also a bat high in the air with nothing near it. Now it hurts whom its picture reaches. Along the floor that is still the whole screen. Upwards it is as high as the weapon's shape goes: daggers and spear highest, the axe lowest. Where the finish is a volley of arrows, arrows also come down on everybody in the air.
+- The six enemies a combo fights never get less. Whoever of them the big picture does not reach is struck by the weapon itself, and you see that strike on him.
+- Smaller than before, on purpose: other enemies far above or far below a shape get nothing from it, and the Ballista hurts nobody behind it.
+
+  ![The same weapon combo before and after: four bats in the air were hurt by nothing, now they are out of reach](docs/pictures/reach.jpg)
 
 - **Bosses resist big hits.** Against a boss, the bonuses your knight has gathered (Strength, the forge, boons, perks) stop counting once one use of a skill takes about 8% of the boss's health, or one weapon combo about 12%. Before, a fully grown knight could take a boss's whole health with a single combo. This holds for Count Carmine, the six mini bosses and the three sea bosses.
 - Nothing is ever weaker than it would be without bonuses. A new knight will not notice the rule; and where a plain combo already takes more than that share (on Easy, and against the first mini bosses), it stays as it is.

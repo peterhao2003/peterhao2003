@@ -32685,7 +32685,35 @@ function cboPt(c,t,o,x,y,a,z,k,ex){const p=Object.assign({t,o,x,y,a,z:z||1,k:k|0
    counts once. cboHurt: on such a beast every strike counts in full wherever it lands (oqhWhole), so the sum is the same against anything */
 const cboWho=o=>o&&o.oq||o;
 function cboHurt(o,d){THQ=1;CAPK=1;try{if(o.oq&&o.oq.pz)oqhWhole(o,d,'A');else hurtFoe(o,d,'A')}finally{THQ=0;CAPK=0}}
-function cboGo(a,b){const s=P.sk0,c=CBO;
+/* ---------- the reach of the great moment (2.14.0) ----------
+   The owner, 2026-12-29: "I love how the aoe for duo atks are large however still make them somewhat logical". Until 2.13 the great moment hurt everybody on
+   the screen wherever he was: a bat at the top of the picture fell to a sword that came down in the middle, with nothing near it. Now the great picture hurts
+   whom it reaches, and along the floor it is as wide as the screen, as before:
+   - an order without an attack of its own (cbwDraw): the striking weapon's shape runs along the strike's floor (c.gy) from edge to edge, and a tongue of it
+     rises to whoever stands or flies not more than CBWR above that floor (his feet, fy; and not more than CBOLOW below it). The usual fliers are within
+     reach of every weapon but the axe, which breaks the ground. Arrows fall from the sky: the bow reaches everybody.
+   - an attack of its own: its whole picture (lightning goes to everybody it strikes, a mirror breaks over the whole screen, knives hang everywhere ...),
+     except the four in CBOR whose picture is plainly smaller: there h is how high his feet are above the island's floor. They are only measured on that floor (cboFlat);
+     begun on a ledge, in a flood or in the air they reach as before.
+   - at sea everything is as it was: a great beast is one enemy, and its many places are not measured one by one.
+   One of the six he fights is never weaker for it: whom the great picture does not reach is struck once more by the weapon itself (cboOwn: a strike of b,
+   drawn on him), for the same third. Whoever else is on the screen and out of reach is not hurt.
+   cboIn is the ONE question: the blows (cboStep), the tongues (cbwUp) and the floor's wounds (cboMarkAt) ask it. The blow is decided in one tick; whom it
+   reached then is kept (c.rs), and from that tick on the tongues go to exactly those, wherever they fly or are thrown afterwards.
+   What is smaller than before, said plainly: in the air the 27 orders with a floor shape of sword, spear, axe, daggers, rapier or trident reached everybody
+   and now reach as high as CBWR (the dial); and the Ballista hurts nobody behind it any more, on the floor either. Known limit: the four of CBOR begun in a
+   jump still hurt the whole screen. */
+const CBWR=[160,180,100,1e9,200,160,160,1e9],CBOLOW=60,
+ cboFlat=c=>c.gy>=G-1&&wtY()===null&&!c.air,
+ CBOR={8:(c,o,h)=>h<=160||Math.abs(o.x-P.x)<=34,   /* the Carousel: a flat disc of steel round the pole, and the cut down the pole */
+  11:(c,o,h)=>(o.x-P.x)*c.f>-24&&h<=115||Math.abs(o.x-c.q.cx)<=95,   /* the Ballista: the bolt flies ahead of him, into the tower that falls */
+  19:(c,o,h)=>h<=50||Math.abs(o.x-c.q.Lx)<=115,   /* the Returning Axe: the split floor, and where the axe comes down */
+  24:(c,o,h)=>h<=40||Math.abs(o.x-c.q.Lx)<=50};   /* the Pendulum: the floor's shock, and the blade */
+function cboIn(c,o){if(oqIn())return true;
+ if(cboX(c)){const r=CBOR[c.a*8+c.b];return !r||!c.q||!cboFlat(c)||!!r(c,o,G-fy(o))}
+ const h=c.gy-fy(o);return CBWR[c.sb]>1e8||h>-CBOLOW&&h<=CBWR[c.sb]}
+function cboOwn(c,o){cboPt(c,c.t,o,o.x,cy(o),Math.atan2(cy(o)-(P.y-30),o.x-P.x),1.25,c.sd+91+c.pts.length,{nd:1,q:1,gx:1,done:1})}
+function cboGo(a,b){const s=P.sk0,c=CBO;c.rs=null;
  /* the held skill is broken off. The sword's last cross, the bats' burst and Thunderfall's smash do not come; arrows already in the air still land;
     a water tornado that holds enemies ends its own way (trBoom throws them out), or they would hang in the air */
  if(s==='whirl')THT.clear();
@@ -32705,8 +32733,8 @@ function cboStep(dt){const c=CBO;if(!c.on||c.gs!==gs||ST.time-c.st>.3||ST.time<c
  c.t+=dt;c.dt=dt;for(const p of c.pts){const o=p.o;if(o&&!p.done&&o.hp>0&&!o.dead){p.x=o.x+p.dx;p.y=cy(o)+p.dy}
   if(!p.done&&c.t>=p.t){p.done=1;if(o&&p.d>0&&foes(1).includes(o))cboHurt(o,p.d);
    if(!p.q)sw6one(CBOSS[c.sb],{x:p.x,v:p.z>1.5?.8:.5},.07)}}
- if(!c.fd&&c.t>=c.tf){c.fd=1;const mk=cboMarkAt(c),sn=new Set();for(const o of c.L)if(foes(1).includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/3)}   /* one third to every enemy, once */
-  for(const o of cboAll())if(!c.L.includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));cboHurt(o,c.tot/2)}   /* and whoever else is on the screen */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08);cboMark(c,mk)}
+ if(!c.fd&&c.t>=c.tf){c.fd=1;c.rs=new Set();const mk=cboMarkAt(c),sn=new Set();   /* c.rs: whom the great picture reaches in this tick */for(const o of c.L)if(foes(1).includes(o)&&!sn.has(cboWho(o))){sn.add(cboWho(o));if(cboIn(c,o))c.rs.add(o);else cboOwn(c,o);cboHurt(o,c.tot/3)}   /* one third to every enemy, once; whom the great picture does not reach, the weapon itself strikes (cboOwn) */
+  for(const o of cboAll())if(!c.L.includes(o)&&!sn.has(cboWho(o))&&cboIn(c,o)){sn.add(cboWho(o));c.rs.add(o);cboHurt(o,c.tot/2)}   /* and whoever else the great picture reaches (cboIn) */sfx(CBOSF[c.b],{x:c.cx});shake=Math.max(shake,15);hst=Math.max(hst,.08);cboMark(c,mk)}
  (cboX(c)&&cboX(c).m||CBOM[c.a])(c);if(c.t>=c.D)cboEnd()}
 /* the hero of the world, drawn where the attack has him */
 function cboDrawP(){const c=CBO;if(!cboOn()||!PSMD||SCN||cut||FG)return false;if(c.hide)return true;const x=P.x,y=P.y,f=P.f;P.x+=c.hx;P.y+=c.hy;P.f=c.hf||f;const ram=P.on&&c.hy>-1&&c.pz&&c.pz.ang>1.1;if(ram){g.save();g.beginPath();g.rect(cam-60,camY-60,W+120,y+2.5-camY+60);g.clip()}try{drawPq()}finally{if(ram)g.restore();P.x=x;P.y=y;P.f=f}return true}
@@ -32766,13 +32794,17 @@ CBW[7]=q=>{const C=q.C,s10=Math.floor(CBO.t*10),th=2.3*q.o+.5,M=[],Yl=[],F=[];
  g.beginPath();for(const P1 of M)zbRib(P1,th,.4,q.sd+2,1);g.strokeStyle=C[0];g.lineWidth=2.6;g.stroke();g.fillStyle=C[2];g.fill();
  g.beginPath();for(const P1 of M)zbRib(P1,th*.5,.2,q.sd+4,1);g.fillStyle=C[3];g.fill();g.lineJoin='round'};
 /* whoever is struck high above the shape is reached by one tongue of it */
-function cbwUp(c,q){if(q.v<-.03||q.o<.12)return;const C=q.C,L=foes().filter(o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&cy(o)<c.gy-38.5&&o.x>q.xa+6&&o.x<q.xb-6);if(!L.length)return;   /* as cboAll(), but a great beast is one enemy here too: only her awake head, none of her other places (the Hydra would get a fan of twenty spikes), and no call of oqhAll while drawing */
- if(c.sb===7){const s10=Math.floor(c.t*10);g.lineJoin='miter';g.miterLimit=3;g.beginPath();L.forEach((o,i)=>zbRib(zbLine(o.x+(o.x<q.x0?16:-16),q.y-2,o.x,cy(o),.16,8,(q.sd+s10*31+i*17)%900),2.4*q.o+.4,.3,q.sd+i,1));g.strokeStyle=C[0];g.lineWidth=2.2;g.stroke();g.fillStyle=C[3];g.fill();g.lineJoin='round';return}
+function cbwUp(c,q){if(q.v<-.03&&c.sb!==3||q.o<.12)return;   /* the bow's arrows are already falling while the floor's shape grows */const C=q.C,L=foes().filter(o=>Math.abs(o.x-cam-W/2)<W/2+20&&!(o.t==='wraith'&&o.phz)&&!warded(o)&&cy(o)<c.gy-38.5&&o.x>q.xa+6&&o.x<q.xb-6&&(c.fd&&c.rs&&!oqIn()?c.rs.has(o):cboIn(c,o)));if(!L.length)return;   /* as cboAll(), but a great beast is one enemy here too: only her awake head, none of her other places (the Hydra would get a fan of twenty spikes), and no call of oqhAll while drawing */
+ if(c.sb===3){   /* arrows do not grow out of the floor: three come down from the sky on everyone in the air, slanted the way the flight runs */
+    const a=Math.atan2(1,.24*q.f),d=150*(1-clamp((q.v+.1)/.095,0,1)),s=1.15*Math.min(1,q.o*2);   /* they are in him when the blow falls */
+    L.forEach((o,j)=>{for(let i=0;i<3;i++){const h=hsh(i,q.sd+j*7+3),ox=(i-1)*9+(h-.5)*5,oy=(i===1?0:-7)+(h-.5)*5;g.save();g.translate(o.x+ox,cy(o)-2+oy);g.rotate(a+(h-.5)*.12);g.translate(-d*(1+.3*i),0);
+      g.beginPath();zhTear(-24*s,0,0,(86+50*h)*s,1.2*s);g.fillStyle=C[3];g.fill();g.scale(s,s);g.translate(-24,0);gxArw(C);g.restore()}});return}
+   if(c.sb===7){const s10=Math.floor(c.t*10);g.lineJoin='miter';g.miterLimit=3;g.beginPath();L.forEach((o,i)=>zbRib(zbLine(o.x+(o.x<q.x0?16:-16),q.y-2,o.x,cy(o),.16,8,(q.sd+s10*31+i*17)%900),2.4*q.o+.4,.3,q.sd+i,1));g.strokeStyle=C[0];g.lineWidth=2.2;g.stroke();g.fillStyle=C[3];g.fill();g.lineJoin='round';return}
  wfInk(C[0],1.6,C[c.sb===4?3:2],()=>{for(const o of L)akLens(o.x+(o.x<q.x0?16:-16),q.y,o.x,cy(o)-5,(3.2+Math.min(3,(q.y-cy(o))*.02))*q.o)})}
 function cbwDraw(c){const v=c.t-c.tf;if(v<-.1||v>.44)return;const k=eOut(clamp((v+.1)/.085,0,1)),o=1-ease(clamp((v-.2)/.24,0,1)),b=c.sb,x0=clamp(c.cx,cam+70,cam+W-70),m=b===1?-4:26,fl=wtY()===null&&!oqIn()&&c.gy>=G-1;if(o<.03||!CBW[b])return;
  const q={x0,xa:lerp(x0,cam-m,k),xb:lerp(x0,cam+W+m,k),y:c.gy-(fl||CBWY[b]>8?CBWY[b]:22),fl,k,o,v,u:Math.max(0,v),sd:c.sd,f:c.f,C:AKW[b][0]};g.save();g.lineJoin='round';CBW[b](q);cbwUp(c,q);g.restore()}
 function cboDraw(p){const c=CBO;if(!cboOn()||SCN||cut||FG)return;const al=g.globalAlpha;g.save();g.lineJoin='round';
- try{const X=cboX(c);(X&&X.d||CBOD[c.a])(c,p);if(!p&&!X)cbwDraw(c);if(p&&!(X&&X.k)){const C=AKW[c.sb][0];for(const q of c.pts){const u=c.t-q.t;if(u<-q.pre||u>.6)continue;g.save();CBOS[c.sb](q,u,C);g.restore()}}}finally{g.restore();g.globalAlpha=al}}
+ try{const X=cboX(c);(X&&X.d||CBOD[c.a])(c,p);if(!p&&!X)cbwDraw(c);if(p){const C=AKW[c.sb][0],own=X&&X.k;for(const q of c.pts){if(own&&!q.gx)continue;const u=c.t-q.t;if(u<-q.pre||u>.6)continue;g.save();CBOS[c.sb](q,u,C);g.restore()}}}finally{g.restore();g.globalAlpha=al}}
 /* ---------- small painters ---------- */
 /* streaks [x,y,a,l,w] that trail behind something, inked, with their lit side: a round head at x,y, a tail that runs out along a */
 function cboSt(Q,C,lw,fi){if(!Q.length)return;const go=(m,q,o)=>{for(const k of Q)if(k[3]>2&&k[4]>.2)zhTear(k[0]+Math.cos(k[2])*k[4]*.5,k[1]+Math.sin(k[2])*k[4]*.5-k[4]*o,k[2]+PI,k[3]*m,k[4]*q)};wfInk(C[0],lw||1.7,C[fi||2],()=>go(1,.82,0));g.beginPath();go(.66,.42,.22);g.fillStyle=C[(fi||2)+1];g.fill()}
@@ -33723,7 +33755,7 @@ CBOX2[6*8+7]={p:dlBp,m:dlBm,d:dlBd,w:[()=>cboSky(AKW[7][0])],k:1,pw:DLPW};CBONM[
    Pictures only: cracks, AKG, gxlz and what flies (drR) are no part of a fight. */
 /* the floor under a point: the ledge or the ground it stands on or would fall on, at most d below it; null when there is none, under water and in the deep sea */
 const cboFloorY=(x,y,d)=>{if(oqIn())return null;let Y=x>GX0-6&&x<WW+6?G:null;for(const p of PL)if(!p.dead&&x>=p.x-8&&x<=p.x+p.w+8&&p.y>=y-7&&(Y===null||p.y<Y))Y=p.y;return Y===null||Y-y>d||y-Y>8||wtIn({x,y:Y})?null:Y};
-function cboMarkAt(c){if(oqIn())return[];const F=foes(1),sn=new Set(),M=[];for(const o of c.L.filter(o=>F.includes(o)).concat(cboAll())){   /* exactly those the great moment strikes: see cboStep */
+function cboMarkAt(c){if(oqIn())return[];const F=foes(1),sn=new Set(),M=[];for(const o of c.L.filter(o=>F.includes(o)).concat(cboAll().filter(o=>c.L.includes(o)||cboIn(c,o)))){   /* exactly those the great moment strikes: see cboStep */
  const w=cboWho(o);if(sn.has(w))continue;sn.add(w);M.push([o.x,fy(o),o,FLY[o.t]?7:150])}return M}
 function cboMark(c,M){const sr=c.a===7||c.b===7,C=AKW[sr?7:c.b][0],r=sr?72:76;let n=0;for(const [x,y,o,d] of M){if(sr&&o&&!o.dead)o.gxlz=T;if(n>=9)continue;const Y=cboFloorY(x,y,d);if(Y===null)continue;n++;
   if(n<=3)zgSmash(x,Y,r,C,{l:7,z:sr?1:0,n:5,up:.9});else{cracks.push({x,y:Y,l:7,r,c:C,z:sr?1:0});if(AKG.length<40)AKG.push({k:'roll',x,y:Y,f:1,t:T,m:.62+r*.0012,r,sd:Math.abs(x|0)%97})}   /* from the fourth on the wound and its dust only: nothing flies */
