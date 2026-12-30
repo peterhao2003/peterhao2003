@@ -21,7 +21,8 @@ try{
  const H0=$('helptx').textContent;
  rec('help keeps its sentences with default keys',H0.includes('25% from a mini boss')&&H0.includes('Tap W for one stroke, hold W to swim up, hold S to dive.')&&H0.includes('under Settings')&&!H0.includes('Sound tab'),{});
  const chips0=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V H 1 2 I Tab Enter O',{chips0});
+ /* 2.12.0: a new line in How to play ("In the camp the number keys open its tabs: 1 the first, 2 the second ...") names the keys of the first two tabs: two chips more, at the end */
+ rec('default chips are today\'s',chips0==='A D W S C E R F Q X G V H 1 2 I Tab Enter O 1 2',{chips0});
  stage(5,'clear');
  const hudTx=()=>{const L=[],f=g.fillText;g.fillText=function(t){L.push(String(t));return f.apply(this,arguments)};try{/* hud builder: this test reads the words of the full HUD */SG.pref.hud='full';hud(0)}finally{g.fillText=f}return L};
  const h0=hudTx();rec('default HUD labels',h0.includes('Knife (Q)')&&h0.includes('Dash (C)')&&h0.includes('Air smash (R)')&&h0.some(t=>/ \(G\)$/.test(t)),{h0});
@@ -40,7 +41,7 @@ try{
  rec('every literal that names a key shows the new key',left.length===0,{left:left.slice(0,12)});
  out.data.sample=lits.slice(0,400).map(s=>sgTx(s).slice(0,90)).filter((s,i)=>i%6===0).slice(0,12);
  const chips=[...$('helptx').querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
- const want=['a','d','w','s','c','e','r','f','q','x','g','v','h','1','2','i','tab','enter','o'].map(a=>sgKey(a)).join(' ');
+ const want=['a','d','w','s','c','e','r','f','q','x','g','v','h','1','2','i','tab','enter','o','1','2'].map(a=>sgKey(a)).join(' ');   /* the last two: the line about the camp's number keys (2.12.0) */
  rec('help chips show the new keys',chips===want,{chips,want});
  const H1=$('helptx').textContent;
  rec('help sentences show the new keys and stay whole',H1.includes('25% from a mini boss')&&H1.includes('Tap '+sgKey('w')+' for one stroke, hold '+sgKey('w')+' to swim up, hold '+sgKey('s')+' to dive.')&&H1.includes('Break the guard with a heavy attack ('+sgKey('r')+'), a skill ('+sgKey('g')+'), a shield bash or a parry ('+sgKey('f')+')')&&H1.includes(sgKey('e')+' strikes from the rock'),{h:H1.slice(H1.indexOf('An enemy with its guard'),H1.indexOf('An enemy with its guard')+420)});

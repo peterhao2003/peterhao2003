@@ -54,15 +54,16 @@ try{
    compared with version 2.9.0 everything that can be fought has 10, 15, 20, 30 % more health on Easy, Normal, Hard, God: every kind of enemy, the mini bosses, the Count,
    the ward totems (and the clock of their race), the sea bosses. The damage of enemies is as it was, and the three texts that tell a difficulty's health tell the new numbers */
 const F=[110,276,720,1300],      /* in hundredths: the factors of 2.9.0 (1, 2.4, 6, 10) times 1.1, 1.15, 1.2, 1.3 */
- want=(base,d)=>Math.round(base*F[d]/100),DN=['Easy','Normal','Hard','God'],keep=()=>{P.hp=P.mh};
+ /* 2.12.0: the six mini bosses have a quarter more on top of that (the owner, 2026-12-29: "and make mini bosses more tanky"); nobody else has */
+ want=(base,d,mini)=>Math.round(base*F[d]/100*(mini?1.25:1)),DN=['Easy','Normal','Hard','God'],keep=()=>{P.hp=P.mh};
 {const bad=[];let n=0;
  for(const d of [0,1,2,3]){fresh({d});isle(5,{goal:'clear'});enemies=[];
-  for(const k of Object.keys(EN)){if(k==='oqt')continue;const o=mk(k,400,G,{});n++;if(o.mh!==want(EN[k].hp,d)||o.hp!==o.mh)bad.push([DN[d],k,o.mh,want(EN[k].hp,d)])}}
- rec('every kind of enemy has 10, 15, 20, 30 % more health than in 2.9.0 on Easy, Normal, Hard, God ('+n+' cases)',!bad.length&&n>=120,bad.slice(0,8));
+  for(const k of Object.keys(EN)){if(k==='oqt')continue;const o=mk(k,400,G,{});n++;if(o.mh!==want(EN[k].hp,d,EN[k].mini)||o.hp!==o.mh)bad.push([DN[d],k,o.mh,want(EN[k].hp,d,EN[k].mini)])}}
+ rec('every kind of enemy has 10, 15, 20, 30 % more health than in 2.9.0 on Easy, Normal, Hard, God ('+n+' cases; the mini bosses a quarter more on top since 2.12.0)',!bad.length&&n>=120&&Object.keys(EN).filter(k=>EN[k].mini).length===6,bad.slice(0,8));
  fresh({d:0});isle(5,{goal:'clear'});const kn=mk('knight',400,G,{}).mh,bt=mk('bat',400,G-40,{}).mh;fresh({d:2});isle(5,{goal:'clear'});
  rec('for example: a knight on Easy 83 (it was 75), a bat on Easy 9 (8), a brute on Hard 792 (660)',kn===83&&bt===9&&mk('brute',400,G,{}).mh===792,[kn,bt,mk('brute',400,G,{}).mh])}
-{const bad=[];for(const d of [0,1,2,3])for(const s in MINI){fresh({d});const o=mini(MINI[s]);if(!o||o.mh!==want(EN[MINI[s]].hp,d))bad.push([DN[d],MINI[s],o&&o.mh,want(EN[MINI[s]].hp,d)])}
- rec('each of the six mini bosses on his own island as well',!bad.length,bad)}
+{const bad=[];for(const d of [0,1,2,3])for(const s in MINI){fresh({d});const o=mini(MINI[s]);if(!o||o.mh!==want(EN[MINI[s]].hp,d,1))bad.push([DN[d],MINI[s],o&&o.mh,want(EN[MINI[s]].hp,d,1)])}
+ rec('each of the six mini bosses on his own island as well (with the quarter more of 2.12.0: Gorrak on Easy 715, it was 572)',!bad.length&&want(520,0,1)===715,bad)}
 {const got=[];for(const d of [0,1,2,3]){fresh({d});castle();got.push(B.mh)}
  rec('Count Carmine: 3,410, 8,556, 22,320 and 40,300 (they were 3,100, 7,440, 18,600 and 31,000)',String(got)==='3410,8556,22320,40300'&&String([0,1,2,3].map(d=>want(3100,d)))===String(got),got)}
 {const bad=[];for(const d of [0,1,2,3]){fresh({d});isle(7,{goal:'totems'});const t=enemies.filter(e=>e.t==='totem'),ck=Math.round(10+12*F[d]/100);
