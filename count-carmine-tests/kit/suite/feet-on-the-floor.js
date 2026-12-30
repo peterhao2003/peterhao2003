@@ -1,7 +1,8 @@
 /* The owner, 2026-12-24: "find bugs specially with anuimation or missedplased assersories".
    The hero's feet, with bare legs and in the strongest armour, with each of the 8 weapons: standing, running, stopping, striking, on guard, landing and dashing no sole
    stands in the floor (it was up to 7 px deep while he ran), and no foot jumps from one place to another in one picture.
-   At a chest: he kneels with his soles on the floor (they were 10 px deep), and each weapon is there once (there were two of the one in his hand for a tenth of a second). */
+   At a chest: he kneels with his soles on the floor (they were 10 px deep), and each weapon is there once (there were two of the one in his hand for a tenth of a second).
+   2.15.0: the legs are drawn HXLK (1.25) times as wide, so a foot travels that much further in the same step: the limit for a jump of a foot in one picture is 8 px times HXLK. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.requestAnimationFrame=()=>0;
@@ -24,7 +25,7 @@ try{window.__noCamp=1;window.__noFast=1;
  const low=l=>Math.max(l[0][1],l[1][1])-(P.on?P.y:G),UN=[],JL=[];let NM='',L=[],n0=0,mx=0;
  draw=()=>{const r=look();if(r.legs.length!==2)return;n0++;const m=Math.max(low(r.legs[0]),low(r.legs[1])),at=NM+' '+(P.act||P.sk0||'-')+' '+(+(P.e||0).toFixed(2));mx=Math.max(mx,m);if(m>2.2)UN.push(at+': '+m.toFixed(1));
   L.push({q:r.legs.flat(),d:r.dir});if(L.length<4)return;const d=(j,k)=>Math.hypot(L[j].q[k][0]-L[j-1].q[k][0],L[j].q[k][1]-L[j-1].q[k][1]);
-  if(L.every(o=>o.d===L[0].d))for(let k=0;k<4;k++){const v=d(2,k),w=Math.max(d(1,k),d(3,k),.6);if(v>8&&v>2.4*w)JL.push(at+' '+['front toe','front heel','back toe','back heel'][k]+': '+v.toFixed(1)+' after '+d(1,k).toFixed(1))}L.shift()};
+  if(L.every(o=>o.d===L[0].d))for(let k=0;k<4;k++){const v=d(2,k),w=Math.max(d(1,k),d(3,k),.6);if(v>8*HXLK&&v>2.4*w)JL.push(at+' '+['front toe','front heel','back toe','back heel'][k]+': '+v.toFixed(1)+' after '+d(1,k).toFixed(1))}L.shift()};
  for(const ar of [0,4])for(let w=0;w<8;w++){fresh(w,(w+1)%8);if(ar)for(const k in AR){SAVE.ar[k]=1;SAVE.aw.push(k);SAVE.al[k]=ar-1}empty();P.w=w;stats();NM='arrive';L=[];frames(.5);
   const run=(l,sec,fn)=>{NM=w+(ar?' in armour ':' ')+l;L=[];P.st=P.ms;P.hp=P.mh;P.x=600;enemies=[];if(fn)fn();frames(sec);keysUp();L=[];frames(.4)};
   run('stand',.4);run('run',.8,()=>down('d'));run('run and stop',.5,()=>{down('d');frames(.4);up('d')});run('light',.5,()=>hit('e'));run('heavy',1.2,()=>hit('r'));run('guard',.5,()=>down('f'));run('jump',1.1,()=>hit('w'));run('dash',.5,()=>hit('c'))}

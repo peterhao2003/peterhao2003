@@ -5677,13 +5677,14 @@ const FALL=[58,100,86,38,30,64,100,86],falAng=w=>w<0?.9:Math.min(1.2,Math.asin(c
 function falPose(){const k=falK;if(!k||mode!=='lose'||P.scKO)return null;const q=falQ(),u=(a,b)=>ease(clamp((q-a)/(b-a),0,1));
  if(k.sea)return{nb:1,red:q<.13,limp:u(.1,.5),shut:q>.55?1:0,lean:-.3*u(0,.2),rot:-1.25*u(.15,1.5),y:46*u(.2,1.9),pal:.3*u(.3,1.4),nw:q>.45?1:0,ang:1.1*u(0,.4)};
  const d=k.td,dy=d?Math.min(k.fl-P.y,750*q*q):0,kn=u(d+.12,d+.42),tp=clamp((q-d-.7)/.4,0,1),t2=tp*tp,ld=q-d-1.1,bo=ld>0&&ld<.2?-3*Math.sin(PI*ld/.2):0;   /* he topples from his knee, slowly at first */
- const L=[-1.7*kn*(1-t2),1.7*kn*(1-t2*t2),.3*kn*(1-t2),1.3*kn*(1-t2*t2)],rt=PI/2*.98*t2;   /* one knee on the floor, the other shin upright (drawPq lowers the hips to it); then his legs slide out behind him */
+ const L=[-1.7*kn*(1-t2),1.7*kn*(1-t2*t2),.3*kn*(1-t2),1.3*kn*(1-t2*t2)],rt=PI/2*.98*t2,flD=kn>0?falOnFl(L,rt)*Math.min(1,kn*3):0;   /* one knee on the floor, the other shin upright (drawPq lowers the hips to it); then his legs slide out behind him */
  return{nb:1,red:q<.13,air:dy>0&&dy<k.fl-P.y?1:0,shut:q>d+.3?1:0,pal:.3*u(d+.3,d+1.2),limp:Math.max(.25*kn,tp),nw:q>d+.3||k.w<0?1:0,
-  lean:-.36*u(0,.09)*(1-kn)+.3*kn*(1-t2),ang:lerp(-.3,falAng(k.w),u(.04,d+.3)),legs:L,piv:12,rot:rt,y:dy+bo+(kn>0?falOnFl(L,rt)*Math.min(1,kn*3):0)}}
+  lean:-.36*u(0,.09)*(1-kn)+.3*kn*(1-t2),ang:lerp(-.3,falAng(k.w),u(.04,d+.3)),legs:L,piv:12,rot:rt,y:dy+bo+flD,lgO:bo+flD,gfl:dy}}   /* lgO: how far the pose itself lowers him on the ground (the legs are enlarged from there), gfl: how far under his place the floor is when he was struck in the air (stFl) */
 /* how far the body must go down (or up) so that its lowest point, a sole, a knee, the chest or the helmet, lies exactly on the floor: turned by r round a point 12 above his feet, his legs as in L
    (thigh 11, shin and boot 14, the hips 23 high less what drawPq takes off for bent legs; standing, his soles are at +2) */
 function falOnFl(L,r){const E=(t,k)=>11*Math.cos(t)+14*Math.cos(t+k),hy=-23+(25-Math.max(E(L[0],L[1]),E(L[2],L[3])))*.9,c=Math.cos(r),s=Math.sin(r);let m=-99;const pt=(x,y)=>{m=Math.max(m,s*x+c*(y+12)-12)};
- for(const [hx,t,k] of [[1.3,L[0],L[1]],[-1.5,L[2],L[3]]]){const kx=hx-11*Math.sin(t),ky=hy+11*Math.cos(t),a=t+k,ca=Math.cos(a),sa=Math.sin(a);pt(kx,ky+2.4);pt(kx+8*ca-14*sa,ky+8*sa+14*ca);pt(kx-3.6*ca-14*sa,ky-3.6*sa+14*ca)}
+ const ZX=HXLK,ZY=1+HXWO/23,zd=1+c*(ZY-1),lgp=(x,y,u)=>{m=Math.max(m,2-(2+u-(s*x*ZX+c*(y*ZY+12)-12))/zd)};   /* 2.15.0: his legs as they are drawn since then, enlarged from the floor under him (drawPq's leg, lgO), which lies as far up as this very answer: hence the division. u: the toes of a man who lies may dig that far in, his chest is what lies on the ground */
+ for(const [hx,t,k] of [[1.3,L[0],L[1]],[-1.5,L[2],L[3]]]){const kx=hx-11*Math.sin(t),ky=hy+11*Math.cos(t),a=t+k,ca=Math.cos(a),sa=Math.sin(a);lgp(kx,ky+2.4,0);lgp(kx+8*ca-14*sa,ky+8*sa+14*ca,2.5*Math.abs(s));lgp(kx-3.6*ca-14*sa,ky-3.6*sa+14*ca,0)}
  for(const [x,y] of [[8,-21],[9,-34],[9.5,-45],[7,-54]])pt(x,y+hy+23);return 2-m}
 /* what his hand lets go: knocked away, it turns once more and lies before him the way such a thing lies: a sword on its guard and its point, an axe on the lower edge of its head and the end of
    its haft, a bow on the tips of its limbs. [how high the hand's place lies over the floor, the angle, how long it is from there to the point] */
@@ -7154,7 +7155,7 @@ function jxrLn(i){if(!i)return[JXR.AX-4,-64];const u=i/6,x0=JXR.AX-4,x1=JXR.PX;r
 function jxrPose(s,t){
  const w=P.w,x=jxrX(s,t),wt=JXR.K*(x-JXR.X0),slope=x<JXR.SL,st=STOW[w];
  /* the weapon over the shoulder (the bow stays at rest, the daggers hang at the belt) */
- const sh=w===3?{}:w===4?{hand:[2,-26],ang:1.3}:{hand:[6,-37],ang:-2.5,off:-6};
+ const sh=w===3?{}:w===4?{hand:[2,-26-HXWO],ang:1.3}:{hand:[6,-37],ang:-2.5,off:-6};
  const sw=Math.sin(wt);let p=Object.assign({legs:jcWalk(wt,t<3.35?.8:1),lean:slope?-.06:-.02,back:[-2+7*sw,-24.5+1.5*Math.abs(sw)]},sh);
  /* the catch: the back hand snaps up to meet the bottle, toasts the camp, tucks it in the pouch, then swings again */
  if(t>=2.6&&t<3.6){const B=jcKey(t,[[2.65,p.back],[2.75,[6,-52]],[2.85,[6,-52]],[2.95,[1,-55]],[3.15,[1,-55]],[3.3,[-2,-26]],[3.38,[-2,-26]],[3.6,p.back]]);p.back=B}
@@ -7692,12 +7693,12 @@ const jedA=x=>Math.atan((jedY(x+7)-jedY(x-7))/14);
 function jedRun(s){const B=[];let x=JED.X0,y=jedY(x),v=250,vx=0,vy=0,a=jedA(x),fly=0,on2=0;for(let t=JED.T1;t<9;t+=1/120){if(!fly){const on=s.dn;if(on){v*=Math.pow(.012,1/120);x+=v/120;y=JED.NY;a=lerp(a,0,.16)}else{const q=jedA(x);v=clamp(v+(980*Math.sin(q)-(on2?40:0))/120,250,650);x+=v*Math.cos(q)/120;y=jedY(x);a=lerp(a,q,.22);if(!on2&&x>=JED.E1){fly=1;s.j1=t}else if(on2&&x>=JED.E2){fly=2;s.j2=t}if(fly){vx=v*Math.cos(q);vy=v*Math.sin(q)-(fly===1?60:30)}}}
   else{x+=vx/120;vy+=900/120;y+=vy/120;a=lerp(a,Math.atan2(vy,vx)*.7,.07);if(fly===1&&x>JED.P2[0][0]&&y>=jedY(x)){fly=0;on2=1;v=vx*Math.cos(jedA(x))+vy*Math.sin(jedA(x));s.l1=t}else if(fly===2&&y>=JED.NY){fly=0;s.dn=t;v=vx}}
   if(!s.sm&&x>=JED.MAN-14)s.sm=t;B.push([x,y,a,fly])}s.run=B;s.up=s.dn+.95}
-function jedHero(s,t){const sit={air:1,nw:1,legs:[-1.42,.62,-1.18,.5],lean:-.3,hand:[13,-34],back:[-13,-32],y:15};
+function jedHero(s,t){const sit={air:1,nw:1,legs:[-1.42,.62,-1.18,.5],lean:-.3,hand:[13,-34],back:[-13,-32],y:15,sfl:-8};   /* sfl: for the sword's sheath at his belt the sled's deck is the floor (stFl), so it lies on the sled behind him instead of going through it; 40 = far below, it hangs free */
  if(t<JED.T0)return{x:-206+188*t,y:0,how:'run'};
- if(t<JED.T1){const u=(t-JED.T0)/(JED.T1-JED.T0),p=[lerp(-18,JED.X0,u),lerp(0,jedY(JED.X0),u)-66*4*u*(1-u)*.62];return{x:p[0],y:p[1],how:'jump',a:lerp(0,jedA(JED.X0),u*u),u,pz:jcMix({air:1,nw:1,legs:[-1.0,.5,.75,.5],lean:.12,hand:[14,-40],back:[-12,-42],y:0},sit,jnE((u-.35)/.6))}}
+ if(t<JED.T1){const u=(t-JED.T0)/(JED.T1-JED.T0),p=[lerp(-18,JED.X0,u),lerp(0,jedY(JED.X0),u)-66*4*u*(1-u)*.62];return{x:p[0],y:p[1],how:'jump',a:lerp(0,jedA(JED.X0),u*u),u,pz:jcMix({air:1,nw:1,legs:[-1.0,.5,.75,.5],lean:.12,hand:[14,-40],back:[-12,-42],y:0,sfl:40},sit,jnE((u-.35)/.6))}}
  const q=s.run[Math.min(s.run.length-1,Math.round((t-JED.T1)*120))];
  if(t<s.up){const up=q[3]?1:0,w=Math.sin(t*31),br=jnE((t-s.dn)/.2),sc=t<s.dn?clamp((t-s.j1+1.2)/.5,0,1):0,pz=jcMix(sit,{air:1,nw:1,legs:[-1.7,.5,-1.5,.35],lean:-.46,hand:[15,-52+w*1.6],back:[-15,-54-w*1.6],y:15},t<s.dn?Math.max(up*.9,.35*sc):0);return{x:q[0],y:q[1],a:q[2],how:'ride',v:q[3],br,pz}}
- const e=t-s.up,st={air:1,nw:1,legs:[.06,.1,-.1,.14],lean:.04,hand:[11,-27],back:[-10,-27],y:0};if(e<.34){return{x:q[0]+10*jnE(e/.3),y:JED.NY,how:'up',pz:jcMix(sit,st,jnE(e/.3)),e}}
+ const e=t-s.up,st={air:1,nw:1,legs:[.06,.1,-.1,.14],lean:.04,hand:[11,-27],back:[-10,-27],y:0,sfl:40};if(e<.34){return{x:q[0]+10*jnE(e/.3),y:JED.NY,how:'up',pz:jcMix(sit,st,jnE(e/.3)),e}}
  if(e<1.02)return{x:q[0]+10,y:JED.NY,how:'shake',e:e-.34,pz:Object.assign({},st,{lean:.04+.13*Math.sin(e*44)*jnE((e-.36)/.12)*(1-jnE((e-.72)/.2)),hand:[11+3*Math.sin(e*44),-29],back:[-10-3*Math.sin(e*44),-29]})};
  return{x:q[0]+10+116*(e-1.02),y:JED.NY,how:'walk'}}
 /* a ridge of rock that floats in the air, from x0 to x1, a blanket of snow on it; T the firs on it [x, height] */
@@ -8211,7 +8212,8 @@ function jefWay(t){const F=JEF,T=F.T,q0=jefPouch(T.rel).p;if(t<T.hop)return{x:-2
  const g0=T.grab-T.fall,P0=[f[0]+90*(1-Math.exp(-3*(T.grab-T.oops))),f[1]+1000*g0*g0],D2=T.land-T.grab;if(t<T.land){const u=(t-T.grab)/D2,p=jeHerm(P0,[70*D2,760*D2],[F.LX,F.NY],[150*D2,190*D2],u),w=Math.sin(PI*u);return{x:p[0]+9*Math.sin(t*9)*w,y:p[1]+8*Math.sin(t*12.5)*w,rot:TAU+.16*Math.sin(t*9+1)*w,how:'hang',u}}
  if(t<T.off)return{x:F.LX,y:F.NY,rot:0,how:'land'};return{x:F.LX+118*(t-T.off),y:F.NY,rot:0,how:'walk'}}
 /* and what he does on it */
-function jefPose(t,w){const T=JEF.T,sit={air:1,nw:1,legs:[-1.5,.3,-1.22,.42],lean:-.42,hand:[10,-27],back:[-12,-56]},st={air:0,nw:1,legs:[.16,.05,-.2,.08],lean:0,hand:[13,-24],back:[-12,-24]},ball={air:1,nw:1,legs:[-1.9,2,-1.6,2],lean:.2,hand:[12,-22],back:[4,-20]},star={air:1,nw:1,legs:[-.8,.12,.8,.12],lean:0,hand:[18,-58],back:[-19,-58]},
+function jefPose(t,w){const T=JEF.T,sit={air:1,nw:1,legs:[-1.5,.3,-1.22,.42],lean:-.42,hand:[10,-27],back:[-12,-56],sfl:Math.min(40,(-w.y-6)/1.06),cfl:Math.min(40,-w.y/1.06)},   /* the ground is y 0 of this scene and he is drawn 1.06 times as large. sfl: the sheath at his belt rests on the pouch's rim, 6 over the ground (stFl); cfl: his cape's hem ends on the ground (stCf); 40 = far below, they hang free */
+  st={air:0,nw:1,legs:[.16,.05,-.2,.08],lean:0,hand:[13,-24],back:[-12,-24]},ball={air:1,nw:1,legs:[-1.9,2,-1.6,2],lean:.2,hand:[12,-22],back:[4,-20]},star={air:1,nw:1,legs:[-.8,.12,.8,.12],lean:0,hand:[18,-58],back:[-19,-58]},
   fp=Math.sin(t*15),wng={air:1,nw:1,legs:[.12-.12*fp,.12,-.1-.12*fp,.12],lean:-.12,hand:[2+20*fp,-47+7*Math.abs(fp)],back:[-4+20*fp,-47+7*Math.abs(fp)]},run={air:1,nw:1,legs:[-.9*Math.sin(t*34),.5+.7*Math.max(0,Math.cos(t*34)),.9*Math.sin(t*34),.5+.7*Math.max(0,-Math.cos(t*34))],lean:.05,hand:[16,-36],back:[-16,-36]},fal={air:1,nw:1,legs:[-.7,.6,.5,.9],lean:0,hand:[11,-60],back:[-9,-60]},
   kick=Math.sin(t*11),hng={air:1,nw:1,legs:[-.3-.5*kick,.7+.3*kick,.25-.5*kick,.8],lean:0,hand:[13,-59],back:[-13,-59]},lo={air:1,nw:1,legs:[-1.25,1.95,-.75,1.85],lean:.28,hand:[14,-20],back:[-13,-26]};
  if(w.how==='hop')return jcMix({air:1,nw:1,legs:[-.9,.8,.5,.7],lean:.1,hand:[14,-44],back:[-12,-40]},sit,jnE((w.u-.35)/.6));
@@ -12769,8 +12771,9 @@ function swingPose(){
  if(v.t==='phal')o.sh={x:p<hp?lerp(-7,17,wd):lerp(19,2,r*r),y:-33,rot:-.06,sc:1.18};
  waPose(o,v,a);if(v.zk&&!oqpOn())wbPose(o,v);   /* wb: the row's own track */
  return o}
-/* where a weapon rides when it is not in your hand. x,y = where its grip sits, a = its angle, s = its size, hip = worn in front at the belt, sh = kept in a sheath */
-const STOW=[{x:-13,y:-46,a:1.8,b:-4.483,s:.66,sh:1},{x:-8,y:-28,a:-1.8,s:.74},{x:-10,y:-31,a:-1.75,s:.7},{x:-11.5,y:-33,a:-2.863,s:.74},{x:3.6,y:-25.4,a:2.62,s:.62,hip:1,sh:1},{x:1.5,y:-25,a:2.5,s:.55,hip:1,sh:1},{x:-11,y:-34,a:-1.72,s:.7}];STOW[7]={x:-10,y:-31,a:-1.74,s:.7};   /* the bow rides with its string on the back and its wood outside; the ends of the long weapons stay behind the back leg. b: the angle the hand brings it there with, if not a: a sword goes over the shoulder into its sheath */
+/* where a weapon rides when it is not in your hand. x,y = where its grip sits, a = its angle, s = its size, hip = worn in front at the belt, sh = kept in a sheath. Since 2.15.0 the sword's sheath hangs at the belt too, at the back of the hip (the owner: "put the sword sheive on the waist or smth") */
+let HXLK=1.25,HXWO=4;   /* 2.15.0 (the owner: "make his leggs bigger"): the hero's legs are drawn HXLK times as wide and 1+HXWO/23 times as long as until then; HXWO is also how much higher the belt, the hip plates and what hangs at the belt sit on the body, so that nothing above the belt moves */
+const STOW=[{x:-1.5,y:-25.6-HXWO,a:2.2,b:-4.083,s:.56,hip:1,sh:1},{x:-8,y:-28,a:-1.8,s:.74},{x:-10,y:-31,a:-1.75,s:.7},{x:-11.5,y:-33,a:-2.863,s:.74},{x:3.6,y:-25.4-HXWO,a:2.62,s:.62,hip:1,sh:1},{x:1.5,y:-25-HXWO,a:2.5,s:.55,hip:1,sh:1},{x:-11,y:-34,a:-1.72,s:.7}];STOW[7]={x:-10,y:-31,a:-1.74,s:.7};   /* the bow rides with its string on the back and its wood outside; the ends of the long weapons stay behind the back leg. b: the angle the hand brings it there with, if not a: a sword goes up, back over the shoulder and down into the sheath at his belt (the short way round its point would pass through the floor) */
 const CKXS=STOW.map(s=>Object.assign({},s,{a:Math.PI-s.a+.2}));   /* the same places, leaning the other way and a little more: ckPose's ckX, in drawP */
 /* ---------- bg: what hangs on the hero's body (the owner, 2026-12-24: "find bugs specially with anuimation or missedplased assersories") ----------
    One painter for all who show it: the world (drawP), the journeys (jaStow, jcStow), the camp, the portrait. Everything here only draws: no rule asks for it, nothing calls rnd().
@@ -12797,7 +12800,14 @@ function stowPic(w,by,n,en,p){p=p||STOW[w];const mt=n<0;if(mt&&!stHas(w))return;
  else{if(w!==4||n>0)weapon2(0,0,0,w,0,w===4?1:2,p.sh?0:en|0);if(stHas(w))stSheath(w)
   if(p.sh&&n&&en){const st=enhSt(en);halo(-4,0,9*(.6+.4*ENG[st]),WP[w].lc,.9*ENK[st])}}   /* a sheathed blade shows its stage at the hilt */
  g.restore();g.strokeStyle=OL;g.lineWidth=1.3;g.lineJoin='round';g.lineCap='round'}
-const STFAR={x:-1,y:-26.6,a:2.86,s:.62,sh:1,hip:1};
+const STFAR={x:-1,y:-26.6-HXWO,a:2.86,s:.62,sh:1,hip:1};
+/* the sword's sheath at the belt never stands in the floor, and on a man who lies it does not stick up into the air. M0 = the canvas at his place on the ground (before the pose and the body's own way), F = how far under that the floor is.
+   Out of the two the body's turn (ph) and the height of the sheath's mouth over the floor are read, so every pose is covered: m = how steeply the sheath may hang before its end is 2 over the floor. Near the floor it follows the body's
+   turn only half a radian and hangs for the rest; high over it (a somersault) it turns with the body */
+const stFl=(p,by,M0,F)=>{const R=M0.inverse().multiply(g.getTransform()),A=Math.hypot(R.b,R.d)||1,ph=Math.atan2(R.b,R.d),m=(F-2-(R.b*p.x+R.d*(p.y+by)+R.f))/(59.4*p.s*A),w=p.a+ph;if(m>=1)return p;
+ const lim=.5+Math.max(0,m-.6)*7.5,v=Math.max(p.a+clamp(ph,-lim,lim),Math.PI-Math.asin(Math.max(m,.05)));return Math.abs(v-w)<.001?p:Object.assign({},p,{a:v-ph})};
+/* the same for the cape's hem: the line it may not hang below, in the frame the cape is drawn in (y = a+b*x, as [a,b]), 2 over a floor F under his place. Nothing while the body is turned far */
+const stCf=(M0,F)=>{const R=M0.inverse().multiply(g.getTransform());return R.d>.5?[(F-2-R.f)/R.d,-R.b/R.d]:undefined};
 const stowFar=(by,n)=>stowPic(4,by,n<0?-1:n>1?1:0,0,STFAR);
 function qvPic(x,y,a,k){g.save();g.translate(x,y);g.rotate(a);g.scale(k||1,k||1);g.lineJoin='round';g.lineCap='round';
  /* the arrows: feathers in a loose bundle, some longer, some shorter */
@@ -12879,8 +12889,8 @@ function fiFan(x,y,a0,a1,L,fl,sp,col,gl){const n=L.length,am=(a0+a1)/2,b=[],t=[]
 function fiBack(by,cs,cw){fiSp=wetP()?1.12:1;
  const s=fiSp,sw=cs*.1+cw*.15,b=[],t=[],L=[7.4,7,6,4.6,3];   /* the dorsal sail: five spines, tallest at the shoulder, so it shows above the cape */
  for(let i=0;i<5;i++){const y=-40+i*2.7+by;b.push(-7.6-i*.12,y);t.push(-7.6-L[i]*.82*s-sw*(.4+i*.15),y-L[i]*.5*s+i*.4)}fiFin(b,t,0,.3);
- const tx=-11.4-cs*.2,ty=-23.4+by+cw*.3;
- g.fillStyle=fiCol.sk;g.lineWidth=1.1;g.beginPath();g.moveTo(-5.6,-26.6+by);g.quadraticCurveTo(-8.6,-25.6+by,tx,ty-1.4);g.lineTo(tx,ty+1.4);g.quadraticCurveTo(-8.6,-21+by,-5.6,-21.4+by);g.closePath();g.fill();g.stroke();
+ const bt=by-HXWO,tx=-11.4-cs*.2,ty=-23.4+bt+cw*.3;
+ g.fillStyle=fiCol.sk;g.lineWidth=1.1;g.beginPath();g.moveTo(-5.6,-26.6+bt);g.quadraticCurveTo(-8.6,-25.6+bt,tx,ty-1.4);g.lineTo(tx,ty+1.4);g.quadraticCurveTo(-8.6,-21+bt,-5.6,-21.4+bt);g.closePath();g.fill();g.stroke();
  fiFan(tx+.5,ty,PI-.8,PI+.8,[9.4,6.4,4.6,6.4,9.4],.05,s,0,1.1)}
 /* the face, instead of the human nose and mouth: a pale throat, three scales on the cheek with a light that slides over them, two gill slits
    behind the jaw and a wide fish mouth (open while attacking) */
@@ -12963,37 +12973,58 @@ const HXE={human:'#6fe0ff',vampire:'#ff2a4a',wolfkin:'#ffc23a',goblin:'#d8ff4a',
 const ARMT=[null,{d:'#363c4e',m:'#7c859b',l:'#dbe2ee',t:'#bd8448',o:'#6c7488'},{d:'#565e72',m:'#a4aec2',l:'#f8fbff',t:'#ffd24a',o:'#8a92a4'},{d:'#525b73',m:'#a6b1c8',l:'#fbfdff',t:'#ffc93e',o:'#8a92a4'},{d:'#6b3a10',m:'#d8922a',l:'#ffe79c',t:'#fff3cf',o:'#b47a26'}],
  ARC={helm:'#8fdcff',chest:'#ff5a2c',legs:'#c79aff',boots:'#ffb648'},arSt=k=>{const v=FG&&FG.av;return v&&k in v?v[k]:worn(k)?1+armLv(k):0};
 const AXPLU={legs:1,boots:1};   /* pieces that are spoken of as more than one */
+const AXPS=.88;   /* 2.15.0: how large the chestplate's shoulders are beside the knight's own (the owner: "the chestplate is slightly too big") */
 let AXN=99;   /* how many parts of a piece are on it already (a helmet: dome, neck and chin, band, ridge, feather by feather, stone; a shoulder: its thorns) */
 let ARO=0;   /* 1 while a piece is painted by itself (on the anvil, in a menu): no plume, no race */
 const hxMt=(on,vp,i)=>on?ARMT[on===3&&i&1?4:on]:vp?{d:'#26060f',m:'#7c1533',l:'#e0486a',t:'#d9a05a',o:'#4a0c1e'}:{d:'#142458',m:'#2f5cd0',l:'#8fbcff',t:'#ffd24a',o:'#1f3a8c'};
 /* a line of light in a seam (stage 4): the piece's colour, a white heart; the path p is traced twice */
-function axSeam(c,p,k,w){const a=.72+.28*Math.sin(T*2.6),o=g.lineCap;g.lineCap='round';g.strokeStyle=hexA(c,k*a);g.lineWidth=(w||1)*1.5;p();g.stroke();g.strokeStyle=hexA(mix(c,'#ffffff',.72),.95*k*a);g.lineWidth=(w||1)*.5;p();g.stroke();g.lineCap=o;g.strokeStyle=OL}
+function axSeam(c,p,k,w){const a=.72+.28*Math.sin(T*2.6),o=g.lineCap;g.lineCap='round';g.strokeStyle=hexA(c,k*a*.7);g.lineWidth=(w||1)*1.15;p();g.stroke();g.strokeStyle=hexA(mix(c,'#ffffff',.72),.8*k*a);g.lineWidth=(w||1)*.4;p();g.stroke();g.lineCap=o;g.strokeStyle=OL}
 /* a thorn of the chestplate's shoulders: from x,y at angle a (0: straight up), l long, w wide at its foot, leaning back by b; tip: the colour that glows in its point */
 function axThorn(x,y,a,l,w,b,c0,c1,tip){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(-w*.5,.6);g.quadraticCurveTo(-w*.42-b*.2,-l*.55,b,-l);g.quadraticCurveTo(w*.62-b*.1,-l*.5,w*.5,.6);g.closePath();g.fillStyle=tip?lg(0,-l,0,0,'#ffeeb0',tip,c0,c1):lg(0,-l,0,0,c0,c1);g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.6;g.beginPath();g.moveTo(w*.14,-.4);g.quadraticCurveTo(w*.3,-l*.45,b*.9,-l*.86);g.stroke();g.restore()}
 /* the shoulder's thorns by stage: [x, y, angle, length, width, lean] */
-const AXTH=[null,[[-4.6,-3.4,-.62,7.6,4.4,-1.2],[.6,-5,-.06,5,3.6,-.6]],[[-4.6,-3.4,-.62,9,4.6,-1.4],[.8,-5,0,6.8,4,-.8]],[[-5.4,-2,-.98,8.6,4.2,-1.2],[-2.6,-4.6,-.34,9.6,4.4,-1.2],[2.6,-4.8,.22,7,3.8,-.6]],[[-6,-.8,-1.3,9.4,4.2,-1.2],[-4.4,-3.6,-.74,11.6,4.6,-1.6],[-.4,-5.2,-.16,11,4.4,-1.2],[3.4,-4.4,.38,8,3.8,-.6]]];
-function hxCape(by,cs,cw,lift,vp){const tx=-18.6-cs*1.6+cw,ty=-7.5+by*.4-lift,w2=Math.sin(T*6.2+1)*1.3,ex=tx+13+cs*.35,ey=ty+3.6+lift*.35;
- const p=()=>{g.beginPath();g.moveTo(-3.2,-41.8+by);g.quadraticCurveTo(-15.6-cs,-34.5+by-lift*.3,tx,ty);g.lineTo(tx+2.8,ty-5+w2*.6);g.lineTo(tx+5.2,ty+2.4+w2);g.lineTo(tx+7.2,ty-3.6);g.lineTo(tx+9.6+cs*.15,ty+3.8-w2+lift*.2);g.lineTo(tx+11+cs*.25,ty-1.4+lift*.25);g.lineTo(ex,ey);g.quadraticCurveTo(-7.8-cs*.2,-21+by,-6.8,-29+by);g.lineTo(-7,-39.4+by);g.closePath()};
+/* 2.15.0 (the owner: "make it less dramatic", "the metal ones", "make the models fit better"): one horn laid back, as the knight's own shoulder has it, and a
+   second small one from stage 3. Until then two to four spikes stood up round each shoulder */
+const AXTH=[null,[[-4.6,-3.4,-.66,6.2,4.2,-1.2]],[[-4.6,-3.4,-.66,7,4.4,-1.3]],[[-4.8,-3.2,-.72,7.4,4.4,-1.3],[.2,-5,-.14,4.4,3.4,-.6]],[[-4.8,-3.2,-.74,8,4.6,-1.4],[.2,-5,-.14,5,3.6,-.7]]];
+function hxCape(by,cs,cw,lift,vp,fl){
+ /* 2.15.0 (the owner: "also make the cape more clear"): wider and longer than it was, so that it shows beside and below whatever hangs on his back; a hem of two
+    soft folds with a band of gold instead of the row of gold teeth, which read as one thing with the sheath's gold tip beside it; two clear folds, a bright edge.
+    fl: the hem hangs no lower than the line y = fl[0]+fl[1]*x (stCf: a pose that sits him low names the floor for his cape, cfl). There the cloth ends on the
+    ground with a flat hem; the line is tilted in his own frame when he leans */
+ const cl=fl?(y,x)=>Math.min(y,fl[0]+fl[1]*x):y=>y,tx=-22.4-cs*1.7+cw,ty=cl(-6.8+by*.4-lift,tx),w2=Math.sin(T*6.2+1)*1.1,mx=tx+8.2+cs*.2,my=cl(ty+1+lift*.15,mx),ex=tx+16.2+cs*.4,ey=cl(ty+2.4+lift*.35,ex);
+ const hem=(d)=>{g.quadraticCurveTo(tx+4.2,cl(ty+3.4+w2,tx+4.2)-d,mx,my-d);g.quadraticCurveTo(tx+12.2+cs*.3,cl(ty+4.6-w2+lift*.3,tx+12.2+cs*.3)-d,ex,ey-d)};
+ const p=()=>{g.beginPath();g.moveTo(-3.2,-41.8+by);g.quadraticCurveTo(-17.4-cs,-34.5+by-lift*.3,tx,ty);hem(0);g.quadraticCurveTo(-7.4-cs*.2,-20+by,-6.8,-29+by);g.lineTo(-7,-39.4+by);g.closePath()};
  g.fillStyle=vp?lg(tx,ty,-4,-41+by,'#a3143c','#4a0a1e','#12040a'):lg(tx,ty,-4,-41+by,'#ff4a55','#b3173a','#4c0a22');p();g.fill();g.stroke();g.save();p();g.clip();
- g.strokeStyle='rgba(20,2,12,.42)';g.lineWidth=2.1;g.beginPath();g.moveTo(-5.4,-38+by);g.quadraticCurveTo(-12-cs*.75,-27+by-lift*.2,tx+6.4,ty+2);g.moveTo(-6.4,-33+by);g.quadraticCurveTo(-9.6-cs*.4,-21+by,tx+10.4+cs*.2,ty+3);g.stroke();
- g.strokeStyle=vp?'rgba(255,110,140,.6)':'rgba(255,190,150,.65)';g.lineWidth=1.3;g.beginPath();g.moveTo(-5.4,-40.4+by);g.quadraticCurveTo(-15-cs,-33.4+by-lift*.3,tx+1.2,ty);g.stroke();
- g.strokeStyle=vp?'#d9a05a':'#ffd24a';g.lineWidth=1.3;g.beginPath();g.moveTo(tx+.6,ty-1.8);g.lineTo(tx+2.8,ty-6.8+w2*.6);g.lineTo(tx+5.2,ty+.4+w2);g.lineTo(tx+7.2,ty-5.6);g.lineTo(tx+9.6+cs*.15,ty+1.8-w2+lift*.2);g.lineTo(tx+11+cs*.25,ty-3.4+lift*.25);g.lineTo(ex,ey-2);g.stroke();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+ /* the folds: two dark, one of light along the outer edge */
+ g.strokeStyle='rgba(20,2,12,.4)';g.lineWidth=2.2;g.beginPath();g.moveTo(-5.4,-38+by);g.quadraticCurveTo(-13-cs*.75,-27+by-lift*.2,mx-.6,my-1);g.moveTo(-6.4,-33+by);g.quadraticCurveTo(-9.8-cs*.4,-21+by,tx+12.6+cs*.3,ty+2.6);g.stroke();
+ g.strokeStyle=vp?'rgba(255,110,140,.6)':'rgba(255,190,150,.65)';g.lineWidth=1.3;g.beginPath();g.moveTo(-5.4,-40.4+by);g.quadraticCurveTo(-16.6-cs,-33.4+by-lift*.3,tx+1.4,ty-.6);g.stroke();
+ /* the band of gold along the hem */
+ g.strokeStyle='rgba(30,6,14,.55)';g.lineWidth=3.6;g.beginPath();g.moveTo(tx,ty-2.6);hem(2.6);g.stroke();
+ g.strokeStyle=vp?'#d9a05a':'#ffd24a';g.lineWidth=2;g.beginPath();g.moveTo(tx,ty-2.6);hem(2.6);g.stroke();
+ g.strokeStyle='rgba(255,246,200,.7)';g.lineWidth=.6;g.beginPath();g.moveTo(tx,ty-3.1);hem(3.1);g.stroke();
+ g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
 /* ---- the plates of the leggings and boots, each in the frame of its own bone (thigh: zero at the hip; the others: zero at the knee). sh darkens the far leg, fr: the near one */
-function axThigh(st,sh,fr){const n=st>1?3:2,p=n>2?3.7:4.7;g.lineJoin='round';
- if(st>2){/* a fin at the hip, laid back */const m=ARMT[4];g.fillStyle=lg(-10,0,-2,0,sh(m.l),sh(m.m));g.beginPath();g.moveTo(-2.6,-1.8);g.lineTo(-9.4,-4.4-(st>3?1.4:0));g.quadraticCurveTo(-7.4,-.6,-8.2,2.4);g.lineTo(-3.4,3.4);g.closePath();g.fill();g.lineWidth=1;g.stroke()}
- for(let i=n-1;i>=0;i--){const m=hxMt(st,0,i),y=i*p,w=1-i*.075,s=()=>{g.beginPath();g.moveTo(-4.1*w,-1.7+y);g.quadraticCurveTo(.6,-3.9+y,5.2*w,-1.5+y);g.quadraticCurveTo(5.9*w,1.6+y,4.8*w,4.3+y);g.quadraticCurveTo(.8,6+y,-3.6*w,3.5+y);g.closePath()};
-  s();g.fillStyle=lg(-4,0,5.4,0,sh(m.d),sh(m.m),sh(m.l),sh(m.m));g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
-  g.strokeStyle=sh(m.t);g.lineWidth=1;g.beginPath();g.moveTo(-3*w,2.5+y);g.quadraticCurveTo(.8,4.8+y,4.3*w,3.2+y);g.stroke();
-  g.strokeStyle='rgba(255,255,255,'+(fr?.6:.16)+')';g.lineWidth=.7;g.beginPath();g.moveTo(3.4*w,-1.2+y);g.quadraticCurveTo(4.5*w,.4+y,4*w,2.2+y);g.stroke();
-  if(st>3&&i<n-1)axSeam(ARC.legs,()=>{g.beginPath();g.moveTo(-3.2*w,4.1+y);g.quadraticCurveTo(.8,6.4+y,4.4*w,4.7+y)},fr?1:.4,.9)}
+/* 2.15.0 (the owner: "make the models fit better"): ONE plate that lies on the thigh and follows it. Until then two or three lames stood out from it like a
+   stack of boxes, with a fin at the hip. A seam across it from stage 2, its lower part of the next metal at stage 3, a line of light in the seam at stage 4 */
+function axThigh(st,sh,fr){const m=hxMt(st,0,0),q=hxMt(st,0,1);g.lineJoin='round';
+ const pl=()=>{g.beginPath();g.moveTo(-3.5,-1.5);g.quadraticCurveTo(.4,-3.4,4.7,-1.3);g.quadraticCurveTo(5.5,4.2,4,9.6);g.quadraticCurveTo(.6,11,-2.7,9.2);g.quadraticCurveTo(-4.2,4,-3.5,-1.5);g.closePath()};
+ pl();g.fillStyle=lg(-4,0,5.4,0,sh(m.d),sh(m.m),sh(m.l),sh(m.m));g.fill();
+ if(st===3){g.save();pl();g.clip();g.fillStyle=lg(-4,0,5.4,0,sh(q.d),sh(q.m),sh(q.l),sh(q.m));g.fillRect(-6,5.4,13,7);g.restore()}
+ pl();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
+ const seam=()=>{g.beginPath();g.moveTo(-3.7,4.6);g.quadraticCurveTo(.6,6.6,4.9,5)};
+ if(st>1){g.strokeStyle=sh(mix(m.d,OL,.4));g.lineWidth=.9;seam();g.stroke()}
+ g.strokeStyle=sh(m.t);g.lineWidth=1;g.beginPath();g.moveTo(-2.4,8.2);g.quadraticCurveTo(.7,9.8,3.7,8.6);g.stroke();
+ g.strokeStyle='rgba(255,255,255,'+(fr?.6:.16)+')';g.lineWidth=.7;g.beginPath();g.moveTo(3.6,-.8);g.quadraticCurveTo(4.6,3.2,3.6,7.4);g.stroke();
+ if(st>3)axSeam(ARC.legs,seam,fr?1:.4,.9);
  g.strokeStyle=OL;g.lineWidth=1.3}
 function axGreave(st,sh,fr){const m=hxMt(st,0,0);g.fillStyle=lg(-2.6,0,5,0,sh(m.d),sh(m.m),sh(m.l),sh(m.m));g.beginPath();g.moveTo(-2.7,1);g.lineTo(4.3,.4);g.quadraticCurveTo(5.7,5,4.7,10.2);g.lineTo(1.2,9.2);g.lineTo(-2.5,7.4);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=1;g.stroke();
  g.strokeStyle=sh(mix(m.d,m.m,.4));g.lineWidth=.8;g.beginPath();g.moveTo(1.4,1.6);g.quadraticCurveTo(2.4,5,1.5,8.6);g.stroke();g.strokeStyle='rgba(255,255,255,'+(fr?.65:.18)+')';g.lineWidth=.8;g.beginPath();g.moveTo(3.5,1.8);g.quadraticCurveTo(4.5,5,3.8,8.8);g.stroke();
  g.strokeStyle=sh(m.t);g.lineWidth=.9;g.beginPath();g.moveTo(-2.2,6.6);g.lineTo(1.3,8.3);g.lineTo(4.6,9.2);g.stroke();if(RV)rvGreave(st,sh,fr);g.strokeStyle=OL;g.lineWidth=1.3}
+/* 2.15.0: the knight's own cop in the metal of the stage. The wing beside it is small and comes with stage 3, the stone in it with stage 4 (every knee had a
+   stone and a wing from stage 2 on) */
 function axKnee(st,sh,fr,gem){const m=hxMt(st,0,1);g.lineJoin='round';g.lineWidth=1.1;
- if(st>1){/* the wing beside the cop */g.fillStyle=lg(-7,0,0,0,sh(m.l),sh(m.d));g.beginPath();g.moveTo(-1,-2.4);g.lineTo(-6.2-(st>3?1.2:0),-3.8);g.lineTo(-4.8,-.6);g.lineTo(-6-(st>3?1:0),2.6);g.lineTo(-1,2.2);g.closePath();g.fill();g.stroke()}
- g.fillStyle=lg(-3,-3,4,3,sh(m.l),sh(m.m),sh(m.d));g.beginPath();g.moveTo(-2.6,-2.8);g.lineTo(2.3,-3.5);g.lineTo(6.2,-.3);g.lineTo(2.3,3.2);g.lineTo(-2.6,2.3);g.closePath();g.fill();g.stroke();g.strokeStyle=sh(m.t);g.lineWidth=.8;g.beginPath();g.moveTo(2.1,-2.3);g.lineTo(4.6,-.3);g.lineTo(2.1,2.1);g.stroke();
- g.strokeStyle=OL;if(gem){if(st>3&&fr)halo(.6,-.2,6,ARC.legs,.8);g.lineWidth=.8;g.fillStyle=st>1?sh(fr?ARC.legs:mix(ARC.legs,'#4a2a7a',.4)):sh(m.t);g.beginPath();g.moveTo(.6,-2);g.lineTo(2.2,-.2);g.lineTo(.6,1.7);g.lineTo(-1,-.2);g.closePath();g.fill();g.stroke();if(st>1){g.fillStyle='rgba(255,255,255,.8)';g.beginPath();g.moveTo(.6,-1.4);g.lineTo(.6,-.2);g.lineTo(-.4,-.2);g.closePath();g.fill()}}g.lineWidth=1.3}
+ if(st>2){g.fillStyle=lg(-6,0,0,0,sh(m.l),sh(m.d));g.beginPath();g.moveTo(-1,-2.2);g.lineTo(-4.4-(st>3?.6:0),-3);g.lineTo(-3.6,-.4);g.lineTo(-4.2-(st>3?.5:0),2.2);g.lineTo(-1,2);g.closePath();g.fill();g.stroke()}
+ g.fillStyle=lg(-3,-3,4,3,sh(m.l),sh(m.m),sh(m.d));g.beginPath();g.moveTo(-2.3,-2.7);g.lineTo(2.2,-3.2);g.lineTo(5.5,-.3);g.lineTo(2.2,3);g.lineTo(-2.3,2.1);g.closePath();g.fill();g.stroke();g.strokeStyle=sh(m.t);g.lineWidth=.8;g.beginPath();g.moveTo(2,-2.1);g.lineTo(4.1,-.3);g.lineTo(2,1.9);g.stroke();
+ g.strokeStyle=OL;if(gem&&st>3){g.lineWidth=.7;g.fillStyle=sh(fr?ARC.legs:mix(ARC.legs,'#4a2a7a',.4));g.beginPath();g.moveTo(.5,-1.6);g.lineTo(1.8,-.2);g.lineTo(.5,1.3);g.lineTo(-.8,-.2);g.closePath();g.fill();g.stroke()}g.lineWidth=1.3}
 /* ---------- feet on the floor (2026-12-24, the bug hunt) ----------
    Until now a boot was part of the shin: with every bent knee its toe dug into the ground, and when he leaned (the lean turns him about his feet) the front
    foot sank up to 6 px. hxFeet takes the angles of one leg and the ground (G: L the lean, y the shift of the body, s and b its height and width factors,
@@ -13024,47 +13055,51 @@ const hxBp=(x,y)=>{const q=HXB*ease(clamp((y-6.4)/4.2,0,1)),c=Math.cos(q),s=Math
 function hxM(x,y){if(!HXB){g.moveTo(x,y);return}const p=hxBp(x,y);g.moveTo(p[0],p[1])}
 function hxL(x,y){if(!HXB){g.lineTo(x,y);return}const p=hxBp(x,y);g.lineTo(p[0],p[1])}
 function hxQ(a,b,x,y){if(!HXB){g.quadraticCurveTo(a,b,x,y);return}const p=hxBp(a,b),q=hxBp(x,y);g.quadraticCurveTo(p[0],p[1],q[0],q[1])}
+/* 2.15.0 (the owner: "make the models fit better", "make it less dramatic"): the boot of the far leg is a plain dark boot of the same metal, as the knight's
+   own far boot is one of dark leather: strap, lame, cap of the toe, spur and seams of light are on the near boot only. When the leg swung back in a run its
+   lames made a striped wedge of it. The spur comes with stage 3 and is smaller; no light on the floor under a boot of stage 4 */
 function axBoot(st,sh,fr){const m=hxMt(st,0,0),q=hxMt(st,0,1);g.lineJoin='round';
- /* the spurs */
- if(st>1){const k=[0,0,1,1.25,1.55][st];g.fillStyle=lg(-10,0,-3,0,'#fff6d0',sh(q.t==='#fff3cf'?'#ffc93e':q.t));g.lineWidth=1;g.beginPath();hxM(-3.4,11.4);hxL(-3.8-4.4*k,9.6-1.1*k);hxL(-3.4,8.4);g.closePath();g.fill();g.stroke();if(st>2){const u=st>3?1:.74;g.beginPath();hxM(-3.4,8);hxL(-3.4-5*u,8-4.2*u);hxL(-3.4,5.2);g.closePath();g.fill();g.stroke()}}
+ /* the spur */
+ if(st>2&&fr){const k=[0,0,0,.7,.9][st];g.fillStyle=lg(-10,0,-3,0,'#fff6d0',sh(q.t==='#fff3cf'?'#ffc93e':q.t));g.lineWidth=1;g.beginPath();hxM(-3.4,11.4);hxL(-3.8-4.4*k,9.6-1.1*k);hxL(-3.4,8.4);g.closePath();g.fill();g.stroke()}
  g.fillStyle=lg(-4.4,0,5,0,sh(mix(m.d,m.m,.35)),sh(m.m),sh(mix(m.m,m.l,.55)),sh(m.m));g.beginPath();hxM(-4,3.4);hxL(3.7,3.4);hxQ(4.4,6,3.8,8);hxQ(7.6,8.7,10.6,12.7);hxL(-4.3,12.7);hxQ(-3.2,10.4,-3.7,8.6);hxQ(-4.9,6,-4,3.4);g.closePath();g.fill();g.lineWidth=1.3;g.stroke();
  /* the plate down its front, bright on one side of the ridge */
- g.fillStyle=lg(-.4,0,4.6,0,sh(q.l),sh(q.m));g.beginPath();hxM(-.2,4);hxL(3.9,4);hxQ(4.6,6,4,8.4);hxL(2,10);hxL(-.4,8.2);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();g.strokeStyle='rgba(255,255,255,'+(fr?.75:.2)+')';g.lineWidth=.8;g.beginPath();hxM(2.2,4.6);hxQ(2.9,6.6,2.1,8.8);g.stroke();
- /* the strap over the ankle */
- g.strokeStyle=OL;g.lineWidth=2.3;g.lineCap='butt';g.beginPath();hxM(-3.7,8.9);hxL(.2,9.9);g.stroke();g.strokeStyle=sh(m.t==='#fff3cf'?'#ffd86a':m.t);g.lineWidth=1.1;g.stroke();g.lineCap='round';
- /* the lames over the foot, the cap of the toe */
- if(st===3){/* one lame of gold between those of silver */g.fillStyle=lg(2,8,6,13,sh(q.l),sh(q.m));g.beginPath();hxM(3.7,8.1);hxQ(3.4,10.6,1.6,12.4);hxL(4.1,12.5);hxQ(5.4,11,5.8,9);g.closePath();g.fill()}
- g.strokeStyle=sh(mix(m.d,OL,.35));g.lineWidth=.8;g.beginPath();hxM(3.7,8.1);hxQ(3.4,10.6,1.6,12.4);hxM(5.8,9);hxQ(5.4,11,4.1,12.5);g.stroke();
- g.fillStyle=lg(6,9,10,13,sh(q.l),sh(q.m));g.beginPath();hxM(7.3,9.9);hxQ(9.4,11,11+(st>2?1:0),12.8);hxL(6.3,12.8);hxQ(7.3,11.6,7.3,9.9);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();
+ g.fillStyle=lg(-.4,0,4.6,0,sh(q.l),sh(q.m));g.beginPath();hxM(-.2,4);hxL(3.9,4);hxQ(4.6,6,4,8.4);hxL(2,10);hxL(-.4,8.2);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.8;g.stroke();
+ if(fr){g.strokeStyle='rgba(255,255,255,.75)';g.lineWidth=.8;g.beginPath();hxM(2.2,4.6);hxQ(2.9,6.6,2.1,8.8);g.stroke();
+  /* the strap over the ankle */
+  g.strokeStyle=OL;g.lineWidth=2.3;g.lineCap='butt';g.beginPath();hxM(-3.7,8.9);hxL(.2,9.9);g.stroke();g.strokeStyle=sh(m.t==='#fff3cf'?'#ffd86a':m.t);g.lineWidth=1.1;g.stroke();g.lineCap='round';
+  /* a lame over the foot, the cap of the toe */
+  if(st===3){/* a lame of gold beside the silver */g.fillStyle=lg(2,8,6,13,sh(q.l),sh(q.m));g.beginPath();hxM(3.7,8.1);hxQ(3.4,10.6,1.6,12.4);hxL(4.1,12.5);hxQ(5.4,11,5.8,9);g.closePath();g.fill()}
+  g.strokeStyle=sh(mix(m.d,OL,.35));g.lineWidth=.8;g.beginPath();hxM(5.8,9);hxQ(5.4,11,4.1,12.5);g.stroke();
+  g.fillStyle=lg(6,9,10,13,sh(q.l),sh(q.m));g.beginPath();hxM(7.3,9.9);hxQ(9.4,11,11+(st>2?1:0),12.8);hxL(6.3,12.8);hxQ(7.3,11.6,7.3,9.9);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke()}
  g.fillStyle='#120c0c';g.beginPath();hxM(-4.5,12.2);hxL(11,12.2);hxL(9.8,14);hxL(-.6,14);hxL(-1.2,13.2);hxL(-4.5,14);g.closePath();g.fill();
- if(st>3){if(fr){const p=hxBp(3,13);halo(p[0],p[1],9,ARC.boots,.55)};axSeam(ARC.boots,()=>{g.beginPath();hxM(-4,12.6);hxL(10.4,12.6)},fr?1:.45,1);axSeam(ARC.boots,()=>{g.beginPath();hxM(-3,5.8);hxL(-1.6,7);hxL(-2.2,8)},fr?.9:.4,.6);axSeam(ARC.boots,()=>{g.beginPath();hxM(4.4,12.2);hxL(4,10.6);hxL(5.6,9.8)},fr?.9:.4,.6)}
+ if(st>3&&fr){axSeam(ARC.boots,()=>{g.beginPath();hxM(-3,5.8);hxL(-1.6,7);hxL(-2.2,8)},.9,.6);axSeam(ARC.boots,()=>{g.beginPath();hxM(4.4,12.2);hxL(4,10.6);hxL(5.6,9.8)},.9,.6)}
  /* the cuff */
- g.fillStyle=lg(-4,0,4,0,sh(q.m),sh(q.l),sh(q.m));g.beginPath();hxM(-4.4,2.6);hxL(4.2,2.6);hxL(4,5);hxL(-4.2,5);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();g.strokeStyle=sh(m.t);g.lineWidth=.7;g.beginPath();hxM(-3.6,3.8);hxL(3.5,3.8);g.stroke();if(RV)rvBoot(st,sh,fr);g.strokeStyle=OL;g.lineWidth=1.3}
+ g.fillStyle=lg(-4,0,4,0,sh(q.m),sh(q.l),sh(q.m));g.beginPath();hxM(-4.4,2.6);hxL(4.2,2.6);hxL(4,5);hxL(-4.2,5);g.closePath();g.fill();g.strokeStyle=OL;g.lineWidth=.9;g.stroke();if(fr){g.strokeStyle=sh(m.t);g.lineWidth=.7;g.beginPath();hxM(-3.6,3.8);hxL(3.5,3.8);g.stroke()}if(RV)rvBoot(st,sh,fr);g.strokeStyle=OL;g.lineWidth=1.3}
 /* a leg in its own frame: hx,hyp the hip, th and kn its angles, L the length of the thigh; aLg, aBt: the stage of the leggings and the boots (0: not worn); fx: how far the foot is turned at the ankle */
-function hxLeg(hx0,hy0,th,kn,L,front,vp,aLg,aBt,fx){const M=hxMt(aLg,vp),B=aBt?hxMt(aBt):vp?{d:'#16080e',m:'#3a1822',l:'#7c3a4c',t:'#d9a05a'}:{d:'#23180f',m:'#5a3a22',l:'#a5764a',t:'#ffd24a'},k=front?0:.34,sh=c=>mix(c,'#0a0a18',k),cl=sh(vp?'#2c0c18':'#1b2850');
+function hxLeg(hx0,hy0,th,kn,L,front,vp,aLg,aBt,fx){const M=hxMt(aLg,vp),B=aBt?hxMt(aBt):vp?{d:'#16080e',m:'#3a1822',l:'#7c3a4c',t:'#d9a05a'}:{d:'#23180f',m:'#5a3a22',l:'#a5764a',t:'#ffd24a'},k=front?0:.34,sh=c=>mix(c,'#0a0a18',k),sa=front?sh:c=>mix(c,'#0a0a18',.5),cl=sh(vp?'#2c0c18':'#1b2850');
  g.save();g.translate(hx0,hy0);g.rotate(th);
  g.fillStyle=lg(-4,0,4,0,mix(cl,'#000000',.3),mix(cl,'#ffffff',.12));g.beginPath();g.moveTo(-4.3,-1.6);g.quadraticCurveTo(-5.1,5,-3.2,11.8);g.lineTo(3.2,11.8);g.quadraticCurveTo(4.9,5,4.2,-1.6);g.quadraticCurveTo(0,-3.6,-4.3,-1.6);g.closePath();g.fill();g.stroke();
  /* the plate over the thigh: a short one, or the lames of the leggings */
- if(aLg)axThigh(aLg,sh,front);else{g.fillStyle=lg(-3,0,4.4,0,sh(M.d),sh(M.m),sh(M.l));g.beginPath();g.moveTo(-1.6,-1.4);g.quadraticCurveTo(3,-2.6,4.4,-.8);g.quadraticCurveTo(5,4,3.4,7.4);g.lineTo(-.4,5.4);g.closePath();g.fill();g.lineWidth=.9;g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
+ if(aLg)axThigh(aLg,sa,front);else{g.fillStyle=lg(-3,0,4.4,0,sh(M.d),sh(M.m),sh(M.l));g.beginPath();g.moveTo(-1.6,-1.4);g.quadraticCurveTo(3,-2.6,4.4,-.8);g.quadraticCurveTo(5,4,3.4,7.4);g.lineTo(-.4,5.4);g.closePath();g.fill();g.lineWidth=.9;g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}
  g.translate(0,L);g.rotate(kn);
  g.fillStyle=cl;g.beginPath();g.moveTo(-3.1,-1);g.quadraticCurveTo(-4.8,3.6,-2.7,9.2);g.lineTo(2.6,9.2);g.quadraticCurveTo(3.4,4,3,-1);g.closePath();g.fill();g.stroke();
  /* the boot: a pointed toe, a heel, and a greave down the shin; it bends at the ankle */
  HXB=fx||0;
  if(!aBt){g.fillStyle=lg(0,3,0,13,sh(B.m),sh(B.d));g.beginPath();hxM(-3.7,3.6);hxL(3.6,3.6);hxL(3.8,8.2);hxQ(7.4,8.8,10,12.7);hxL(-4,12.7);hxL(-3.865,8.6);g.closePath();g.fill();g.stroke();
   g.fillStyle='#120c0c';g.beginPath();hxM(-4.3,12.2);hxL(10.2,12.2);hxL(9.4,14);hxL(-.6,14);hxL(-1.2,13.2);hxL(-4.3,14);g.closePath();g.fill()}
- if(aLg)axGreave(aLg,sh,front);
- if(aBt)axBoot(aBt,sh,front);HXB=0;
+ if(aLg)axGreave(aLg,sa,front);
+ if(aBt)axBoot(aBt,sa,front);HXB=0;
  if(!aLg&&!aBt){g.fillStyle=lg(-1,0,4.6,0,sh(M.d),sh(M.m),sh(M.l));g.beginPath();g.moveTo(-.6,1.4);g.lineTo(4,.6);g.quadraticCurveTo(5.2,5,4.4,9.6);g.lineTo(1.4,8.6);g.closePath();g.fill();g.lineWidth=.9;g.stroke();g.strokeStyle='rgba(255,255,255,'+(front?.55:.2)+')';g.beginPath();g.moveTo(3.4,2);g.quadraticCurveTo(4.2,5,3.6,8.2);g.stroke()}
  if(!aBt){g.strokeStyle=sh(B.t);g.lineWidth=1.3;g.beginPath();g.moveTo(-3.7,5);g.lineTo(-.2,5);g.stroke()}
  /* the knee: a cop with a point */
- g.strokeStyle=OL;if(aLg)axKnee(aLg,sh,front,1);else{const G1=aBt?hxMt(aBt):M;g.lineWidth=1.1;g.fillStyle=lg(-3,-3,3,3,sh(G1.l),sh(G1.d));g.beginPath();g.moveTo(-2.2,-2.6);g.lineTo(2.2,-3);g.lineTo(5.2,-.2);g.lineTo(2.2,2.8);g.lineTo(-2.2,2);g.closePath();g.fill();g.stroke()}
+ g.strokeStyle=OL;if(aLg)axKnee(aLg,sa,front,1);else{const G1=aBt?hxMt(aBt):M;g.lineWidth=1.1;g.fillStyle=lg(-3,-3,3,3,sh(G1.l),sh(G1.d));g.beginPath();g.moveTo(-2.2,-2.6);g.lineTo(2.2,-3);g.lineTo(5.2,-.2);g.lineTo(2.2,2.8);g.lineTo(-2.2,2);g.closePath();g.fill();g.stroke()}
  g.restore();g.lineWidth=1.3}
 /* the guard of the forearm: ex,ey the elbow, hx,hy the hand */
 function hxGaunt(ex,ey,hx,hy,on,vp){const M=hxMt(on,vp,1),a=Math.atan2(hy-ey,hx-ex),l=Math.hypot(hx-ex,hy-ey);g.save();g.translate(ex,ey);g.rotate(a);g.strokeStyle=OL;g.lineWidth=1;g.lineJoin='round';
- if(on>2){g.fillStyle=lg(0,-8,0,-2,'#fff6d0',M.m);g.beginPath();g.moveTo(l*.5,-2.8);g.lineTo(l*.12-(on>3?1.4:0),-7.4-(on>3?1:0));g.lineTo(-.4,-3.4);g.closePath();g.fill();g.stroke()}
+ if(on>2){g.fillStyle=lg(0,-8,0,-2,'#fff6d0',M.m);g.beginPath();g.moveTo(l*.42,-2.9);g.lineTo(l*.1-(on>3?.6:0),-5.4-(on>3?.5:0));g.lineTo(-.4,-3.4);g.closePath();g.fill();g.stroke()}
  g.fillStyle=lg(0,-3.6,0,3.4,M.l,M.m,M.d);g.beginPath();g.moveTo(l-2.2,-2.6);g.lineTo(l*.42,-3.3);g.lineTo(-2.4,-5.4);g.lineTo(-.4,-1.2);g.lineTo(l*.3,2.9);g.lineTo(l-2.2,2.6);g.closePath();g.fill();g.stroke();if(on>3)axSeam(ARC.chest,()=>{g.beginPath();g.moveTo(l*.2,-.6);g.lineTo(l-3.4,-.2)},.9,.8);g.strokeStyle=M.t;g.lineWidth=1.2;g.beginPath();g.moveTo(l-2.7,-2.4);g.lineTo(l-2.7,2.4);g.stroke();g.restore();g.lineCap='round'}
 /* a shoulder: three plates one under the other and a horn, with the chestplate its thorns; dark: the far one */
-function hxPaul(x,y,dark,on,vp){const M=hxMt(on,vp),k=dark?.32:0,c=q=>mix(q,'#080818',k);g.save();g.translate(x,y);g.lineJoin='round';g.lineWidth=1.1;g.strokeStyle=OL;
+function hxPaul(x,y,dark,on,vp){const M=hxMt(on,vp),k=dark?.32:0,c=q=>mix(q,'#080818',k);g.save();g.translate(x,y);if(on)g.scale(AXPS,AXPS);g.lineJoin='round';g.lineWidth=1.1;g.strokeStyle=OL;
  if(on){const T0=(RV?RV.tc:[0,['#e8edf6','#5a6278'],['#ffffff','#79829a'],['#ffeeb0','#a8701c'],['#ffd27a','#8a4c14']])[on];for(const [i,h] of AXTH[on].entries())if(i<AXN)rvThorn(h[0],h[1],h[2],h[3],h[4],h[5],c(T0[0]),c(T0[1]),on>3&&!dark?ARC.chest:'')}
  else{g.fillStyle=lg(-10,-10,0,0,c(M.t),c('#8a5a1e'));g.beginPath();g.moveTo(-5.4,-1.6);g.quadraticCurveTo(-8.4,-5.2,-9.4,-10.4);g.quadraticCurveTo(-5,-8.6,-1.4,-5);g.closePath();g.fill();g.stroke()}
  g.lineWidth=1.1;for(let i=2;i>=0;i--){const w=7-i*.9,o=i*2.3,m=hxMt(on,vp,i);g.fillStyle=lg(-w,-6+o,w,3+o,c(m.l),c(m.m),c(m.d));g.beginPath();g.moveTo(-w,1.8+o);g.quadraticCurveTo(-w-.2,-5.4+o,0,-6.2+o);g.quadraticCurveTo(w+.4,-5.4+o,w,1.8+o);g.quadraticCurveTo(0,-.6+o,-w,1.8+o);g.closePath();g.fill();g.stroke();if(on>3&&i<2&&!dark)axSeam(ARC.chest,()=>{g.beginPath();g.moveTo(-w+1,2.5+o);g.quadraticCurveTo(0,.3+o,w-1,2.5+o)},.9,.5)}
@@ -13087,7 +13122,7 @@ function hxScarf(by,cw,vp){if(vp)return;if(RV&&rvScarf(by,cw))return;g.fillStyle
 function hxHips(by,cw,on,vp){const M=hxMt(on,vp),w=cw*.25;g.fillStyle=lg(0,-23+by,0,-13+by,vp?'#7a1030':'#c8203f',vp?'#2a0612':'#6c0c28');g.beginPath();g.moveTo(-1.2,-23.4+by);g.lineTo(4.6,-23.4+by);g.lineTo(5.4+w,-14.6+by);g.lineTo(2+w,-12.2+by);g.lineTo(-1.4+w,-15+by);g.closePath();g.fill();g.stroke();g.strokeStyle=M.t;g.lineWidth=1;g.beginPath();g.moveTo(5+w,-15.8+by);g.lineTo(2+w,-13.7+by);g.lineTo(-1+w,-16.2+by);g.stroke();g.strokeStyle=OL;g.lineWidth=1.1;
  for(const [a,b,c] of [[-7.6,-1.2,-9],[4.2,7.4,8.8]]){const m=hxMt(on,vp,a<0?1:0);g.fillStyle=lg(a,0,b,0,a<0?m.d:m.m,a<0?m.m:m.l);g.beginPath();g.moveTo(a,-23.6+by);g.lineTo(b,-23.6+by);g.lineTo(a<0?b-1.4:c,-17.6+by);g.lineTo(a<0?-5:c-2.6,-15.8+by);g.lineTo(a<0?c:a+.6,-17.8+by);g.closePath();g.fill();g.stroke();g.strokeStyle=M.t;g.lineWidth=.9;g.beginPath();g.moveTo(a<0?c+.8:a+1,-18.6+by);g.lineTo(a<0?-5:c-2.6,-16.8+by);g.lineTo(a<0?b-1.8:c-.6,-18.4+by);g.stroke();g.strokeStyle=OL;g.lineWidth=1.1}g.lineWidth=1.3}
 /* the reliquary of the leggings: a stone in a frame on the belt, x,y its middle; dim: asleep */
-function axGem(x,y,st,s,dim,c){s=s||1;c=c||ARC.legs;g.save();g.translate(x,y);g.scale(s,s);if(!dim&&st>1)halo(0,0,st>3?10:6,c,st>3?.95:.6);g.lineJoin='round';g.strokeStyle=OL;g.lineWidth=1;g.fillStyle=lg(-3,-4,3,4,ARMT[st].t==='#fff3cf'?'#fff0b8':ARMT[st].t,mix(ARMT[st].t==='#fff3cf'?'#e0a030':ARMT[st].t,'#3a2010',.4));g.beginPath();g.moveTo(0,-4);g.lineTo(3.6,-1.6);g.lineTo(3.2,2.6);g.lineTo(0,4.4);g.lineTo(-3.2,2.6);g.lineTo(-3.6,-1.6);g.closePath();g.fill();g.stroke();
+function axGem(x,y,st,s,dim,c){s=s||1;c=c||ARC.legs;g.save();g.translate(x,y);g.scale(s,s);if(!dim&&st>1)halo(0,0,st>3?6.6:5,c,st>3?.5:.36);g.lineJoin='round';g.strokeStyle=OL;g.lineWidth=1;g.fillStyle=lg(-3,-4,3,4,ARMT[st].t==='#fff3cf'?'#fff0b8':ARMT[st].t,mix(ARMT[st].t==='#fff3cf'?'#e0a030':ARMT[st].t,'#3a2010',.4));g.beginPath();g.moveTo(0,-4);g.lineTo(3.6,-1.6);g.lineTo(3.2,2.6);g.lineTo(0,4.4);g.lineTo(-3.2,2.6);g.lineTo(-3.6,-1.6);g.closePath();g.fill();g.stroke();
  g.lineWidth=.7;g.fillStyle=dim?mix(c,'#1c1230',.55):c;g.beginPath();g.moveTo(0,-2.5);g.lineTo(2.1,-.2);g.lineTo(0,2.7);g.lineTo(-2.1,-.2);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,'+(dim?.35:.9)+')';g.beginPath();g.moveTo(0,-1.9);g.lineTo(0,-.2);g.lineTo(-1.4,-.2);g.closePath();g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
 /* the glowing eye at x,y; hot: a streak of light blows back from it */
 function hxLook(x,y,shut,hot,k){const e=hxEye();if(shut){g.strokeStyle=hexA(e,.7);g.lineWidth=.9;g.beginPath();g.moveTo(x-1.8,y+.5);g.lineTo(x+2,y-.2);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3;return}
@@ -13096,7 +13131,8 @@ function hxLook(x,y,shut,hot,k){const e=hxEye();if(shut){g.strokeStyle=hexA(e,.7
 /* the helmet's own metal by stage: [light, body, dark, ridge, wing light, wing dark, how large the wing] */
 const AXHM=[['#eef4ff','#7d8cb0','#2a3354','#ffd24a','#ffffff','#6c7aa0',1],['#e4e9f3','#7b859b','#2c3346','#c98c50','#e6bd8c','#7a4a22',1.06],['#fbfdff','#97a4c0','#36405e','#ffd24a','#fff2bc','#c08420',1.18],['#fff3c2','#dda233','#75460f','#ffffff','#ffffff','#8d9ab8',1.3],['#fff6cc','#e4a62c','#6e3f0c','#bfeaff','#fff6cc','#c07e1a',1.44]];
 /* the wing at the temple by stage, feather by feather from the top one down: [angle, length, width] */
-const AXWG=[null,[[-2.36,11,3.6],[-2.78,9.6,3.2]],[[-2.2,12.6,3.6],[-2.54,12,3.5],[-2.9,9.8,3.1]],[[-2.02,13.6,3.6],[-2.32,14.4,3.6],[-2.62,13,3.5],[-2.94,10.4,3.1]],[[-1.86,14.4,3.6],[-2.12,16.6,3.7],[-2.38,16.4,3.7],[-2.66,14.2,3.5],[-2.96,11.2,3.1]]];
+/* 2.15.0: one to three feathers swept back, none longer than the knight's own wing (they were two to five, up to 16.6 long, a crown) */
+const AXWG=[null,[[-2.6,8.8,3.4]],[[-2.48,9.8,3.4],[-2.86,8,3]],[[-2.44,10.4,3.5],[-2.84,8.6,3.1]],[[-2.34,11,3.5],[-2.62,10.4,3.4],[-2.92,8.4,3]]];
 /* one feather: a long flat blade from its root x,y at angle a, bent up a little, its edge bright; c: light in its quill */
 function axFeath(x,y,a,L,w,c0,c1,c,so){g.save();g.translate(x,y);g.rotate(a);g.beginPath();g.moveTo(0,-w*.42);g.quadraticCurveTo(L*.5,-w*.72,L,w*.5);g.quadraticCurveTo(L*.52,w*.62,0,w*.5);g.closePath();g.fillStyle=lg(0,0,L,0,c1,mix(c1,c0,.6),c0);g.fill();g.strokeStyle=OL;g.lineWidth=1;g.lineJoin='round';g.stroke();if(c)axSeam(c,()=>{g.beginPath();g.moveTo(L*.22,0);g.quadraticCurveTo(L*.55,-w*.1,L*.86,w*.34)},so,.55);else{g.strokeStyle='rgba(255,255,255,.55)';g.lineWidth=.6;g.beginPath();g.moveTo(L*.2,w*.16);g.quadraticCurveTo(L*.55,w*.14,L*.86,w*.38);g.stroke()}g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
 /* the helmet, its plume and what the race shows of itself under it; st: the stage of the Warded Helm (0: the hero's own); back: only the part behind the head; so: how far the ward stone is awake */
@@ -13110,11 +13146,11 @@ function hxHelm(hy,cs,cw,lift,st,back,so){const H=AXHM[st|0],c0=H[0],c1=H[1],c2=
  if(st){if(AXN>2){/* the band of the brow, the colour of the rims */const t=!RV&&st>2?'#ffd86a':H[3];g.strokeStyle=OL;g.lineWidth=2.8;g.lineCap='butt';const b=()=>{g.beginPath();g.moveTo(-6.6,hy-1.2);g.quadraticCurveTo(0,hy-4.6,9,hy-2.7)};b();g.stroke();g.strokeStyle=st>2?mix(t,'#ffffff',st>3?.5:.25):t;g.lineWidth=1.5;b();g.stroke();g.lineCap='round'}}
  else{g.strokeStyle=hexA(c2,.8);g.lineWidth=.9;g.beginPath();g.moveTo(-6,hy-1.6);g.quadraticCurveTo(0,hy-4.8,8.4,hy-3);g.stroke()}
  /* the ridge over the crown */
- if(AXN>3){const r=st>2?2.2+.9*(st-2):0;g.strokeStyle=OL;g.lineWidth=1;g.fillStyle=H[3];g.beginPath();g.moveTo(7.4,hy-5.2);g.quadraticCurveTo(4.4,hy-11-r*.5,-2.4-r,hy-10-r*.6);g.quadraticCurveTo(2.4,hy-8.6,5.6,hy-5.4);g.closePath();g.fill();g.stroke()}
+ if(AXN>3){const r=st>2?1+.5*(st-2):0;g.strokeStyle=OL;g.lineWidth=1;g.fillStyle=H[3];g.beginPath();g.moveTo(7.4,hy-5.2);g.quadraticCurveTo(4.4,hy-11-r*.5,-2.4-r,hy-10-r*.6);g.quadraticCurveTo(2.4,hy-8.6,5.6,hy-5.4);g.closePath();g.fill();g.stroke()}
  /* the wing at the temple */
  if((!wolf||RV)&&st){for(const [i,f] of AXWG[st].entries())if(i<AXN-4)rvFe(i,.6-i*.2,hy-3.4+i*.55,hy,f,H,st,so);if(RV&&AXN>2)rvHelm(hy,st,H)}
  else if(!wolf){const z=H[6];g.lineWidth=1;g.fillStyle=lg(-11,hy-9,0,hy-1,H[4],H[5]);g.beginPath();g.moveTo(1,hy-2.6);g.lineTo(-8.6*z,hy-8.8*z);g.lineTo(-6.2*z,hy-5.6*z);g.lineTo(-10*z,hy-5.2*z);g.lineTo(-6.4*z,hy-3);g.lineTo(-8.8*z,hy-1.4);g.lineTo(-1.4,hy-.2);g.closePath();g.fill();g.stroke()}
- if(st&&AXN>4+AXWG[st].length){const wx=wolf?.9:1,y=hy-2.6,a=[0,.35,.6,.8,1][st]*so;if(a>.02)halo(wx,y-.4,(st>3?9:7)+1.5*Math.sin(T*4),ARC.helm,a);g.strokeStyle=OL;g.lineWidth=.9;g.fillStyle=st>2?'#fff0b8':H[3];g.beginPath();g.moveTo(wx,y-3.4);g.lineTo(wx+2.9,y);g.lineTo(wx,y+3.4);g.lineTo(wx-2.9,y);g.closePath();g.fill();g.stroke();g.lineWidth=.6;g.fillStyle=mix('#25486a',ARC.helm,clamp(.25+so,0,1));g.beginPath();g.moveTo(wx,y-2.2);g.lineTo(wx+1.8,y);g.lineTo(wx,y+2.2);g.lineTo(wx-1.8,y);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,'+(.35+.55*so).toFixed(2)+')';g.beginPath();g.moveTo(wx,y-1.6);g.lineTo(wx,y);g.lineTo(wx-1.3,y);g.closePath();g.fill()}g.lineWidth=1.3}
+ if(st&&AXN>4+AXWG[st].length){const wx=wolf?.9:1,y=hy-2.6,a=[0,.18,.26,.34,.44][st]*so;if(a>.02)halo(wx,y-.4,(st>3?6.4:5.6)+Math.sin(T*4),ARC.helm,a);g.strokeStyle=OL;g.lineWidth=.9;g.fillStyle=st>2?'#fff0b8':H[3];g.beginPath();g.moveTo(wx,y-3.4);g.lineTo(wx+2.9,y);g.lineTo(wx,y+3.4);g.lineTo(wx-2.9,y);g.closePath();g.fill();g.stroke();g.lineWidth=.6;g.fillStyle=mix('#25486a',ARC.helm,clamp(.25+so,0,1));g.beginPath();g.moveTo(wx,y-2.2);g.lineTo(wx+1.8,y);g.lineTo(wx,y+2.2);g.lineTo(wx-1.8,y);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,'+(.35+.55*so).toFixed(2)+')';g.beginPath();g.moveTo(wx,y-1.6);g.lineTo(wx,y);g.lineTo(wx-1.3,y);g.closePath();g.fill()}g.lineWidth=1.3}
 /* the shadow the beak throws over the eyes, and a human's steel chin */
 function hxShade(hy,chin,st){g.fillStyle='rgba(8,6,20,.92)';g.beginPath();g.moveTo(-3.4,hy-2.6);g.lineTo(7.4,hy-2.6);g.lineTo(7.1,hy+1.9);g.lineTo(3,hy+2.7);g.lineTo(-3,hy+2);g.closePath();g.fill();
  if(chin){const q=st?AXHM[st]:['#aebbd8',0,'#39446a'];g.fillStyle=lg(-3,hy+2,8,hy+6,q[2],mix(q[0],q[1]||q[0],st?.45:0));g.beginPath();g.moveTo(-3.4,hy+1.6);g.lineTo(2.6,hy+2.5);g.lineTo(8.8,hy+1.4);g.lineTo(7,hy+5.2);g.lineTo(3,hy+7.4);g.lineTo(-3,hy+5.4);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(6,6,20,.8)';g.lineWidth=.9;g.beginPath();g.moveTo(5.4,hy+3.2);g.lineTo(4.6,hy+5.4);g.moveTo(3.4,hy+3.6);g.lineTo(2.8,hy+5.6);g.stroke();g.strokeStyle=OL;g.lineWidth=1.3}}
@@ -13134,7 +13170,7 @@ function hxFrontH(st){const H=AXHM[st|0],c0=H[0],c1=H[1],c2=H[2];
  else{g.strokeStyle=hexA(c2,.8);g.lineWidth=.9;g.beginPath();g.moveTo(-7.2,-3.6);g.lineTo(0,-1.4);g.lineTo(7.2,-3.6);g.stroke()}
  g.strokeStyle=OL;g.lineWidth=1;g.fillStyle=H[3];g.beginPath();g.moveTo(-1.5,-10.6);g.quadraticCurveTo(0,-13.4-(st>2?st-1.4:0),1.5,-10.6);g.lineTo(0,-.6);g.closePath();g.fill();g.stroke();g.lineWidth=1.3}
 /* the ward stone at x,y, from the front */
-function axWard(x,y,st,s){s=s||1;halo(x,y,(7+1.5*Math.sin(T*4))*s,ARC.helm,[0,.35,.6,.8,1][st]);g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=OL;g.lineWidth=.9;g.fillStyle=st>2?'#fff0b8':AXHM[st][3];g.beginPath();g.moveTo(0,-3.6);g.lineTo(3,0);g.lineTo(0,3.6);g.lineTo(-3,0);g.closePath();g.fill();g.stroke();g.lineWidth=.6;g.fillStyle=ARC.helm;g.beginPath();g.moveTo(0,-2.3);g.lineTo(1.9,0);g.lineTo(0,2.3);g.lineTo(-1.9,0);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(0,-1.7);g.lineTo(0,0);g.lineTo(-1.4,0);g.closePath();g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
+function axWard(x,y,st,s){s=s||1;halo(x,y,(5.6+Math.sin(T*4))*s,ARC.helm,[0,.18,.26,.34,.44][st]);g.save();g.translate(x,y);g.scale(s,s);g.strokeStyle=OL;g.lineWidth=.9;g.fillStyle=st>2?'#fff0b8':AXHM[st][3];g.beginPath();g.moveTo(0,-3.6);g.lineTo(3,0);g.lineTo(0,3.6);g.lineTo(-3,0);g.closePath();g.fill();g.stroke();g.lineWidth=.6;g.fillStyle=ARC.helm;g.beginPath();g.moveTo(0,-2.3);g.lineTo(1.9,0);g.lineTo(0,2.3);g.lineTo(-1.9,0);g.closePath();g.fill();g.stroke();g.fillStyle='rgba(255,255,255,.9)';g.beginPath();g.moveTo(0,-1.7);g.lineTo(0,0);g.lineTo(-1.4,0);g.closePath();g.fill();g.restore();g.strokeStyle=OL;g.lineWidth=1.3}
 /* ---- the pieces by themselves. Zero: the helmet's middle; the chestplate's, at the hips; the leggings', at the hips; the boots', on the floor. so/dim: their stones awake or asleep */
 function axPiece(k,st,o){o=o||{};const r0=RVK,a0=ARO,n0=AXN;rvUse(o.rc);ARO=1;AXN=o.n===undefined?99:o.n;g.save();g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;try{
  if(k==='helm'){if(AXN>1)hxHelm(0,0,0,0,st,1);g.fillStyle=lg(-4,-4,6,5,'#0c0814','#2a1f34');g.beginPath();g.moveTo(-4.6,-3);g.lineTo(6.6,-3);g.lineTo(6.4,3.4);g.lineTo(2,5.6);g.lineTo(-3.6,4.6);g.closePath();g.fill();g.stroke();hxShade(0,AXN>1?1:0,st);hxHelm(0,0,0,0,st,0,o.so)}
@@ -13484,7 +13520,7 @@ function drawPq(){rvUse();
  {const q=psj('hp',jk,[hipY,(sy-1)*62],jw?3:1.4,.07);hipY=q[0];sy=1+q[1]/62}
  let grd=null;const bs=spin?Math.cos(spin):1,bsx=(bs<0?-1:1)*Math.max(.52,Math.abs(bs));   /* a turning body is never thinner than about half: at .3 he looked cut out of paper */
  const srM0=PSMD?g.getTransform():null;if(PSMD)P.srTp=null;   /* srRodHit: where the spike is drawn (the main draw only) */
- g.save();g.translate(P.x,P.y);g.scale(pz&&pz.f?pz.f:P.f,1);if(pz)scPZ(pz);
+ g.save();g.translate(P.x,P.y);g.scale(pz&&pz.f?pz.f:P.f,1);const stM=g.getTransform?g.getTransform():null;if(pz)scPZ(pz);   /* stM: the canvas at his place on the ground, for what hangs at his belt (stFl) */
  if(P.flip>0&&!pz){g.translate(0,-30);g.rotate(ease(1-P.flip/.42)*TAU);g.translate(0,30)}
  else if(sp&&sp.rl&&!pz){g.translate(0,-30);g.rotate(sp.rl);g.translate(0,30)}   /* Storm's Rage in the air: the body rolls with the swing (s2Pose's rl) */
  {const ln=pz?pz.lean||0:P.ln,x0=pz?(pz.x||0)*(pz.f||P.f):0,y0=pz&&pz.y||0,r0=pz&&pz.rot||0,q=psj('bd',jk,[dx+x0,dy+y0,ln*30],jw?6:2.2,jd),rq=psj('ro',jk,[r0],.1,.1,1)[0]-r0;   /* the body: its way in a move and its lean; out of a pose that turned it, it turns back */
@@ -13492,7 +13528,7 @@ function drawPq(){rvUse();
   if(!air&&!oqpOn()&&!(P.flip>0)&&!(cut&&pz)&&Math.abs(rq)<.05&&!(pz&&(Math.abs(pz.rot||0)>.05||(pz.sx||pz.sy)&&!(SCN&&pz===PZ)||pz.sit))){const r=sp&&sp.rl&&!pz?sp.rl:0;grd={L:q[2]/30+r,y:SCN&&pz===PZ?dy:r?Math.sin(r)*q[0]+Math.cos(r)*(q[1]+30)-30:q[1],s:sy,b:Math.abs(bsx)/sy,st:!mv}}}   /* hxFeet; r: the body rolls with the blow */
  g.save();g.scale(bsx/sy,sy);
  g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;
- const by=bob+hipY,wd=P.gxWd||0,cs=lerp(psj('cs',jk,[oqpCs(P.dash>0?16:(mv?10:(air?6:3)))],1,.18)[0],15+1.8*Math.sin(T*11),wd),wq=air&&!camp&&wtSw(),cw=wq?Math.sin(T*2.2)*5:Math.sin(T*8)*2.5+(mv?Math.sin(ph*2)*1.5:0),lift=lerp(psj('li',jk,[oqpOn()?oqpLift():wq?-6+Math.sin(T*1.6)*3:air?clamp(P.vy*.02,-10,12):0],1.2,.14)[0],17+3.6*Math.sin(T*15+1),wd);   /* wd: the wind of a journey, 0..1 */
+ const by=bob+hipY,byh=by-HXWO,wd=P.gxWd||0,cs=lerp(psj('cs',jk,[oqpCs(P.dash>0?16:(mv?10:(air?6:3)))],1,.18)[0],15+1.8*Math.sin(T*11),wd),wq=air&&!camp&&wtSw(),cw=wq?Math.sin(T*2.2)*5:Math.sin(T*8)*2.5+(mv?Math.sin(ph*2)*1.5:0),lift=lerp(psj('li',jk,[oqpOn()?oqpLift():wq?-6+Math.sin(T*1.6)*3:air?clamp(P.vy*.02,-10,12):0],1.2,.14)[0],17+3.6*Math.sin(T*15+1),wd);   /* wd: the wind of a journey, 0..1 */
  if(wq&&!sp&&!k0){const q=T*5.5;tf=-.3+Math.sin(q)*.45;kf=.45+.35*Math.max(0,Math.cos(q));tb=-.3-Math.sin(q)*.45;kb=.45+.35*Math.max(0,-Math.cos(q))}   /* water: swimming off the ground, the cape drifts and the legs flutter-kick */
  if(oqpOn()){const L=oqpLegs(tf,kf,tb,kb,sp,k0==='whirl'?'':k0);tf=L[0];kf=L[1];tb=L[2];kb=L[3]}   /* the ocean: the swim kick */
  const aBt=arSt('boots'),aLg=arSt('legs'),aCh=arSt('chest'),aHm=arSt('helm'),GD='#ffd24a';
@@ -13527,19 +13563,19 @@ function drawPq(){rvUse();
   if(L&&dw<.5&&wp!==1&&!pdw){const gl=Math.sin(clamp((.5-dw)/.5,0,1)*PI);if(gl>.05){akGlint(wX+ca*L,wY+sa*L,2+5*gl,ang+.9,AKW[w][0]);g.globalAlpha=pz&&pz.a!==undefined?pz.a:1;g.strokeStyle=OL;g.lineWidth=1.3}}};
  /* race traits: sylph wings, wolfkin tail */
  if(P.sylph){const fp=Math.sin(T*(air?22:7))*.35;g.fillStyle='rgba(160,240,255,.55)';g.strokeStyle='rgba(60,140,170,.85)';g.lineWidth=1;for(const k of [0,1]){g.save();g.translate(-5,-39+by);g.rotate(-.5-k*.5+fp);g.beginPath();g.moveTo(0,0);g.quadraticCurveTo(-15,-17,-29,-9);g.quadraticCurveTo(-15,-2,0,3);g.closePath();g.fill();g.stroke();g.strokeStyle='rgba(255,255,255,.5)';g.beginPath();g.moveTo(-2,0);g.quadraticCurveTo(-14,-9,-25,-8);g.stroke();g.strokeStyle='rgba(60,140,170,.85)';g.restore()}g.strokeStyle=OL;g.lineWidth=1.3}
- const wtail=()=>wolfTail(-5.4,-23.4+by,-18-cs*.5,-8.4+by*.6+cw*.8,-28-cs*.62,-23+by*.5+cw*1.3-lift*.5,5.6);
- hxCape(by,cs,cw,lift,vp);
+ const wtail=()=>wolfTail(-5.4,-23.4+byh,-18-cs*.5,-8.4+by*.6+cw*.8,-28-cs*.62,-23+by*.5+cw*1.3-lift*.5,5.6);
+ hxCape(by,cs,cw,lift,vp,pz&&pz.cfl!==undefined&&stM?stCf(stM,pz.cfl):undefined);   /* cfl: a pose that sits him low names the floor for his cape's hem, px under his place */
  if(P.wolf)wtail();if(P.fish)fiBack(by,cs,cw);
  /* what you carry shows on your body: the weapon you are not holding hangs on your back or at your belt (blades in their sheaths), a quiver rides behind a bow, and a shield you cannot use with this weapon is slung over the cape */
  const cwl=FG?[]:hudCw(),ow=pz&&pz.onb!==undefined&&!FG?(pz.onb<0?undefined:pz.onb):cwl.find(q=>q!==P.w),sto=ow===undefined?null:STOW[ow],she2=SAVE.she&&shOwn(SAVE.she)&&!P.shOut?SAVE.she:'',shFront=sk&&!P.blk&&!(sp&&sp.sh)&&!pz;
  /* owOn: the other weapon is on the body; wnS: the one in hand is put away too (a pose, the camp). A sword, a pair of daggers and a rapier leave their empty sheaths behind */
  const owOn=!!sto&&!(ow===6&&trGone())&&!(ow===7&&srOut()),wnS=!FG&&!sx&&(cp>=0||wp===2||!!pz&&(w!==wn||!!(STOW[wn].hip?pz.fcSt:pz.hnSt))),wnM=!FG&&!sx&&!wnS&&!stEmp(pz),
-  stowB=(k,p,mt)=>{if(!p.hip)stowPic(k,by,mt?-1:2,(P.en&&P.en[k])|0,p);else if(k===4)stowFar(by,mt?-1:P.dg)},stowH=(k,p,mt)=>{if(p.hip)stowPic(k,by,mt?-1:k===4?(P.dg>0?1:-1):2,(P.en&&P.en[k])|0,p)};
+  stowB=(k,p,mt)=>{if(!p.hip)stowPic(k,by,mt?-1:2,(P.en&&P.en[k])|0,p);else if(k===4)stowFar(by,mt?-1:P.dg)},stowH=(k,p,mt)=>{if(p.hip)stowPic(k,by,mt?-1:k===4?(P.dg>0?1:-1):2,(P.en&&P.en[k])|0,k||!stM||air&&!(pz&&pz.sfl!==undefined)||oqpOn()||P.flip>0||falK&&falK.sea&&mode==='lose'?p:stFl(p,by,stM,pz&&pz.sfl!==undefined?pz.sfl:pz?(SCN&&pz===PZ?pz.y||0:0)+(pz.gfl||0):0))};
  if(cwl.includes(3))qvPic(-14.2,-44.6+by,-.3,.96);
  if(owOn&&dwB)stowB(ow,sto,0);if(dwB)dwP();if(grB){const sc=lerp(sw0.s,1,ease(BQV.gu/.34));g.save();g.translate(wX,wY);g.scale(sc,sc);weapon2(0,0,ang,3,0,0,(P.en&&P.en[3])|0);g.restore();g.strokeStyle=OL;g.lineWidth=1.3}if(wnM)stowB(wn,STOW[wn],1);if(owOn&&!dwB)stowB(ow,sto,0);
  if(wnS)stowB(wn,pz&&(pz.ckX||w!==wn)&&owOn&&!sto.hip&&!STOW[wn].hip&&Math.abs(sto.a-STOW[wn].a)<.3?CKXS[wn]:STOW[wn],0);   /* sx: Storm's Rage is away, the hands are bare */
  if(she2&&(!sk||pz))drawShield(she2,-8.6,-33+by,.2,.76);
- const leg=(th,kn,c,front)=>{const h=front?1.3:-1.5,n=front?'Ff':'Fb',q=PSMD||JXJ?P.psj||(P.psj={}):null,mo=q&&(q[n]||(q[n]={k:0,on:0,t:-9,b:0,D:[0,0,0]}));if(grd)grd.tp=front&&pz&&pz.tap||0;if(mo&&SCN&&pz&&pz===PZ){const X=pz.x||0;if(Math.abs(X-(mo.x||0))>30)mo.t=-9;mo.x=X}const F=hxSole(th,kn,h,-23+hipY,grd,aBt>2?12.4:aBt?11.4:10.6,mo);hxLeg(h,-23+hipY,F[0],F[1],LT,front,vp,aLg,aBt,F[2])};
+ const leg=(th,kn,c,front)=>{const h=front?1.3:-1.5,n=front?'Ff':'Fb',q=PSMD||JXJ?P.psj||(P.psj={}):null,mo=q&&(q[n]||(q[n]={k:0,on:0,t:-9,b:0,D:[0,0,0]}));if(grd)grd.tp=front&&pz&&pz.tap||0;if(mo&&SCN&&pz&&pz===PZ){const X=pz.x||0;if(Math.abs(X-(mo.x||0))>30)mo.t=-9;mo.x=X}const F=hxSole(th,kn,h,-23+hipY,grd,aBt>2?12.4:aBt?11.4:10.6,mo);g.save();{const g0=pz&&pz.lgO!==undefined?pz.lgO:grd?grd.y:0,gy=g0*clamp((20-Math.abs(g0))/5,0,1),gL=grd?grd.L:0;if(gy){const fx=-Math.sin(gL)*gy/(bsx/sy),fy=-Math.cos(gL)*gy/sy;g.translate(fx,fy);g.scale(HXLK,1+HXWO/23);g.translate(-fx,-fy)}else g.scale(HXLK,1+HXWO/23)}hxLeg(h,-23+hipY,F[0],F[1],LT,front,vp,aLg,aBt,F[2]);g.restore()};   /* 2.15.0, bigger legs: enlarged from the floor under him (fx,fy: that point, when the body is lowered or raised on the ground by up to 15; a pose that lowers him itself, the fall, says by how much: lgO) */
  /* arms: upper arm and forearm bend at an elbow, with a bracer and a hand; the chestplate adds mail sleeves and spiked shoulder plates */
  const arm2=(sx,sy0,hx,hy,cu,cf)=>{const L=8.3,ax=hx-sx,ay=hy-sy0,d=Math.hypot(ax,ay)||.01,l=Math.max(L,d/2+.05),h=Math.sqrt(Math.max(0,l*l-d*d/4)),ex=sx+ax/2-ay/d*h,ey=sy0+ay/2+ax/d*h;
   for(const q of [[sx,sy0,ex,ey,5.3,cu],[ex,ey,hx,hy,4.6,cf]]){g.strokeStyle=OL;g.lineWidth=q[4]+2;g.beginPath();g.moveTo(q[0],q[1]);g.lineTo(q[2],q[3]);g.stroke();g.strokeStyle=q[5];g.lineWidth=q[4];g.stroke()}
@@ -13578,10 +13614,10 @@ function drawPq(){rvUse();
  const torso=()=>{g.beginPath();g.moveTo(-8.1,-40.6+by);g.quadraticCurveTo(0,-43.6+by,7.7,-40.6+by);g.quadraticCurveTo(10.4,-36+by,6.6,-29.4+by);g.lineTo(6.2,-23.2+by);g.lineTo(-6.6,-23.2+by);g.quadraticCurveTo(-7.4,-30+by,-9.1,-36+by);g.closePath()};
  hxTorso(by,torso,aCh,vp);
  /* belt with a buckle and a pouch */
- g.fillStyle='#5a3a1e';rr(-7,-26.4+by,13.6,3.3,1.2);g.fill();g.stroke();g.fillStyle=GD;rr(-.2,-26.9+by,3.6,4.3,.9);g.fill();g.stroke();
- g.fillStyle='#7a5230';rr(-6.6,-24.2+by,3.6,3.6,1.1);g.fill();g.stroke();
+ g.fillStyle='#5a3a1e';rr(-7,-26.4+byh,13.6,3.3,1.2);g.fill();g.stroke();g.fillStyle=GD;rr(-.2,-26.9+byh,3.6,4.3,.9);g.fill();g.stroke();
+ g.fillStyle='#7a5230';rr(-6.6,-24.2+byh,3.6,3.6,1.1);g.fill();g.stroke();
  leg(tf,kf,vp?'#3a0e1c':'#21306a',1);
- hxHips(by,cw,aCh,vp);if(aLg)axGem(1.6,-24.6+by,aLg,.74);hxScarf(by,cw,vp);
+ hxHips(byh,cw,aCh,vp);if(aLg)axGem(1.6,-24.6+byh,aLg,.74);hxScarf(by,cw,vp);
  if(wnM)stowH(wn,STOW[wn],1);if(owOn)stowH(ow,sto,0);if(wnS)stowH(wn,STOW[wn],0);
  /* head */
  const hy=-49.6+by+(air?-vy*.8:0),blink=(T*.31+.2)%1<.04||!!(pz&&pz.shut),angry=!!P.act||!!k0;
@@ -14360,7 +14396,7 @@ FIN[5]=c=>{
  const TG=()=>fcPt(c,bd.tg,q);
  /* the hero's poses */
  const SAL={f,ang:-1.57,hand:[7,-46],legs:fcSTAND,back:[-6,-24],lean:0},EG={f,ang:-.03,hand:fcHd(-.03,-13),back:[-12,-52],legs:fcSTRIDE,sy:.96,lean:-.04};
- const KN={f:-f,ang:2.62,hand:fcHd(2.62,4),lean:.3,legs:fcLOW,back:[-12,-40]},UP={f:-f,ang:2.9,hand:[1.5,-25],lean:0,legs:fcEASY,back:[-5,-27]},HOME={f:-f,nw:1,fcSt:1,hand:null,ang:-.3,lean:0,legs:fcEASY,back:[-5,-27]};
+ const KN={f:-f,ang:2.62,hand:fcHd(2.62,4),lean:.3,legs:fcLOW,back:[-12,-40]},UP={f:-f,ang:2.9,hand:[1.5,-25-HXWO],lean:0,legs:fcEASY,back:[-5,-27]},HOME={f:-f,nw:1,fcSt:1,hand:null,ang:-.3,lean:0,legs:fcEASY,back:[-5,-27]};
  const at=(x,p)=>scHero(x,Yb,p);
  /* the nine passes: when, at which angle (down is plus), how far beside the heart; he comes and goes by turns */
  const PT=[.62,.76,.88,.98,1.07,1.15,1.22,1.29,1.35],PA=[0,-.62,.5,-1.05,.2,.95,-.3,-1.32,.04],PO=[0,7,-8,5,-11,9,12,-4,3];
@@ -14455,7 +14491,7 @@ FIN[5]=c=>{
      x0=lerp(r.x0,h.x,dn),y0=lerp(r.y0,h.y,dn),x1=lerp(lerp(r.x0,r.x1,gr),h.x,dn),y1=lerp(lerp(r.y0,r.y1,gr),h.y,dn),w=(ag<.14?lerp(6.5,1.7+.9*hsh(r.k,3),ag/.14):1.7+.9*hsh(r.k,3))+4*fl+dn*1.4;
     if(Math.hypot(x1-x0,y1-y0)>6){g.lineJoin='round';wfInk(Kq[0],2.4,fl>.3||ag<.07?Kq[4]:r.k%2?Kq[3]:Kq[2],()=>akLens(x0,y0,x1,y1,w))}
     if(t>=tf)akGlint(lerp(r.px,h.x,dn),lerp(r.py,h.y,dn),3+8*fl,r.k,Kq)}
-   if(t>=CL-.05&&t<CL+.16&&PZ){const p=fcW(Object.assign({},PZ,{ang:2.9,hand:[1.5,-25]}),0),u=(t-CL+.05)/.21,s=Math.sin(PI*u);akGlint(p.x,p.y,12*s,.8,Kq)}
+   if(t>=CL-.05&&t<CL+.16&&PZ){const p=fcW(Object.assign({},PZ,{ang:2.9,hand:[1.5,-25-HXWO]}),0),u=(t-CL+.05)/.21,s=Math.sin(PI*u);akGlint(p.x,p.y,12*s,.8,Kq)}
    if(t>=BL-.17&&t<BL){const u=(t-BL+.17)/.17,p=TT||TG();akGlint(p.x,p.y,6+18*u,t*5,Kq)}
    /* the thrust that was hidden in the nine: one long blade out of the hole, across the whole picture; it grows thin */
    if(t>=BL&&t<BL+.5){const u=(t-BL)/.5,p=TG();fyStreak(p.x-f*30,p.y,f>0?0:PI,1100*eOut(Math.min(1,u*6)),15*Math.pow(1-u,1.4),Kq,3.6,Kq[3],Kq[4])}

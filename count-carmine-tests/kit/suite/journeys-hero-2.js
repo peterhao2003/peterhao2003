@@ -1,7 +1,8 @@
 /* The owner, 2026-12-24: "find bugs specially with anuimation or missedplased assersories".
    The hero in the journeys between the isles (this file: ferry, rest, keep, windmill, river, lava, gate), played by the real loop at 60 pictures a second: both weapons he carries are on him in every picture, each once
    (before, the one from his hand was gone for 5 s in the windmill journey and 7 s in the river journey); neither his hands, his feet, his head, his hips nor the point of
-   the weapon jump from one place to another in one picture; no arm is longer than an arm. */
+   the weapon jump from one place to another in one picture; no arm is longer than an arm.
+   2.15.0: the legs are drawn HXLK (1.25) times as wide, so a foot travels that much further in the same step: the limits for a foot (10 px) are taken times HXLK. */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.requestAnimationFrame=()=>0;
@@ -21,7 +22,7 @@ try{window.__noCamp=1;window.__noFast=1;
   const l0=hxLeg;hxLeg=function(x,y,t,k,L,fr){if(Q){Q[fr?'foot':'foot2']=own(x-Math.sin(t)*11-Math.sin(t+k)*13,y+Math.cos(t)*11+Math.cos(t+k)*13);if(fr)Q.hips=own(x,y)}return l0.apply(this,arguments)};
   const s0=hxScarf;hxScarf=function(){if(Q)Q.head=own(0,-50);return s0.apply(this,arguments)};
   const j0=jnHero;jnHero=function(x,y,o){Q={n:{},o:g.getTransform(),t:cut?cut.t:0,f:o&&o.f||1};try{return j0.apply(this,arguments)}finally{LOG.push(Q);Q=null}}}
- const LIM={tip:22,front:10,back:10,foot:10,foot2:10,head:7,hips:6},def=(s,t,gl)=>({s,kind:'normal',goal:gl||'clear',th:t,name:'T',haz:'',chest:false,forge:false}),RS={};window.__noCamp=0;
+ const LIM={tip:22,front:10,back:10,foot:10*HXLK,foot2:10*HXLK,head:7,hips:6},def=(s,t,gl)=>({s,kind:'normal',goal:gl||'clear',th:t,name:'T',haz:'',chest:false,forge:false}),RS={};window.__noCamp=0;
  JL.forEach(([k,o,t,gl,q],i)=>{const [w,w2]=JP[i];fresh(w,w2);setupStage(8,def(8,o));cut=null;enemies=[];gs.ev=null;cam=WW-W;draw();setupStage(9,Object.assign(def(9,t,gl),q||{}));cut=null;enemies=[];scErr='';jnBegin(def(8,o),k);
   const st=!!jnOn()&&cut.jn===k,D=st?cut.dur:0;LOG=[];if(st)frames(D+1,()=>!jnOn());const L=LOG,bad=[],cnt=(r,v)=>r.n[v]||0;cut=null;
   if(!st)bad.push('did not start');if(scErr)bad.push(scErr.slice(0,120));
