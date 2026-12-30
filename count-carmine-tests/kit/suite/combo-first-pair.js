@@ -22,7 +22,8 @@ try{window.requestAnimationFrame=()=>0;window.__noFast=1;window.__noCamp=1;windo
  {const r=[];for(const w of [2,0,4]){for(const at of [.02,.1,.2,.3,.35,.4,.5,.8,1.1]){start([w,w===4?3:4]);P.w=w;stats();foe(590);frames(.3,hold);const on=combo('2',at);if(!on)r.push([w,at]);over()}}rec('2 pressed at any of nine moments after G starts the combo (axe, sword, daggers)',!r.length,r)}
  /* 4. worth it */
  {start([0,2]);const L=[-330,-250,-170,-90,90,170,250,330].map(d=>foe(500+d));cam=clamp(P.x-W/2,0,WW-W);frames(.3,hold);const off=foe(WW-20>cam+W+120?WW-20:cam-120);const h0=L.map(e=>e.hp),o0=off.hp;combo('2',.9);over();frames(.5,hold);const d=L.map((e,i)=>h0[i]-e.hp),want=CBOK*(CBOH[0]+CBOH[2]);out.data.dealt=d.map(Math.round);out.data.want=want;
-  rec('the total is 1.8 times both held skills for the six nearest',CBOK===1.8&&d.slice().sort((a,b)=>b-a).slice(0,6).every(v=>v>want*.8),{d,want});rec('and everybody else on the screen gets the great blow',d.every(v=>v>want*.3),{d,want});rec('nobody beyond the screen',off.hp===o0,{lost:o0-off.hp})}
+  /* 2.12.0: 1.35 times, it was 1.8 (the owner, 2026-12-29: "nerf all duo atks damage overall") */
+      rec('the total is 1.35 times both held skills for the six nearest',CBOK===1.35&&d.slice().sort((a,b)=>b-a).slice(0,6).every(v=>v>want*.8),{d,want});rec('and everybody else on the screen gets the great blow',d.every(v=>v>want*.3),{d,want});rec('nobody beyond the screen',off.hp===o0,{lost:o0-off.hp})}
  rec('no error',!scErr&&!oqErr,{scErr,oqErr});
 }catch(e){rec('test ran without throwing',false,String(e&&e.stack||e))}
 finish()})();

@@ -12,8 +12,9 @@ try{
  /* recorded on the build before this change, quest off */
  /* all recorded anew on 2026-12-23: every text got simpler words; help and title once more: a line about blueprints and armor, and on 2026-12-25 one about weapon combos; the three cards with the look of the travel book;
      help and title on 2026-12-28 (2.9.1): the health of Normal, Hard and God reads 2.5, 6.5 and 12 times (it read 2.4, 6 and 10), nothing else differs from 5697:4289880536;
-     help and title on 2026-12-29 (2.10.0): the line about warnings names gold: "Gold can only be parried: a block does not stop it, and it follows you into the air." */
- const BASE={help:'5795:1980724637',title:'5795:1980724637',chips:'A D W S C E R F Q X G V 1 2 I Tab Enter O',info:'1387:255652399',invCard:'1211:1695884501',invOwn:'1138:1348701313',forgeCard:'1139:3676329091',rows:'371:1866526554',short:'166:2116672493'};
+     help and title on 2026-12-29 (2.10.0): the line about warnings names gold: "Gold can only be parried: a block does not stop it, and it follows you into the air.";
+     help, title and chips on 2026-12-30 (2.12.0): one line more, "In the camp the number keys open its tabs: 1 the first, 2 the second, and so on. On Next island they choose a card." (115 letters, two key chips), nothing else differs from 5795:1980724637 */
+ const BASE={help:'5910:2681927626',title:'5910:2681927626',chips:'A D W S C E R F Q X G V 1 2 I Tab Enter O 1 2',info:'1387:255652399',invCard:'1211:1695884501',invOwn:'1138:1348701313',forgeCard:'1139:3676329091',rows:'371:1866526554',short:'166:2116672493'};
  const fresh=d=>{localStorage.clear();sgLoad();sgApply();readSave(1);cleanSave();readRun(1);SAVE.dsel=d;DIFF=d;cleanSave();save();startPlay();cut=null;for(const k in HDO)delete HDO[k]};
  const help=()=>$('helptx').textContent,chips=r=>[...r.querySelectorAll('kbd')].map(e=>e.textContent).join(' ');
  const title=()=>{const m=mode,v=TS.view;mode='title';TS.view='how';renderTitle();const el=$('title').querySelector('.how'),r={t:el.textContent,c:chips(el),n:el.querySelectorAll('[data-oqh="s"]').length};TS.view=v;mode=m;return r};

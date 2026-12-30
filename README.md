@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.11.2-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.12.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -17,6 +17,15 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Longer lines in the book.** The text of a card was squeezed into a narrow column beside its button, in a small window one word to a line. Now the button stands beside the name, and the text runs across the whole card. The Forge and the Inventory need fewer pages.
+
+  ![The same card of the Forge before and after: nine short lines beside the button, then two long lines under it](docs/pictures/lines.jpg)
+
+- **Number keys open the tabs of the book.** 1 is the first tab, 2 the second, and so on: every tab shows its number in its corner. On Next island the numbers still pick a card.
+- **Weapon combos hit a quarter less hard.** They are still the heaviest blow you have, and still strike everyone on the screen.
+- The one weapon combo that was cut to less than half got some of its strength back.
+- **Mini bosses are tougher.** Each of the six has a quarter more health, on every difficulty.
+- In a small window, "Cursed boon" was written across the boon's name, and the level dots of one skill hid behind its button. Both fixed.
 - **The left pages of the book are whole.** Since the travel book was made, it cut off the bottom of its own drawings. Now you see the ground the knight stands on, the tip of his sword running off the page, and two little handwritten lines nobody has read before. The note of a fight ("Enemies are still here") moved out of their way: it is a slip of paper on the book's top edge now.
 - **The dead Sea Serpent lies on the sand.** When it died in the middle of its level, half of its tail fin stuck into the ground. Now the fin lies flat.
 - **The little note in the book keeps out of the way.** Open the travel book in a fight and a note reminds you that enemies are still here. It used to lie across the knight's feet and other drawings. Now it is one short line, with words for the page you are on.
@@ -169,6 +178,7 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 | **1** / **2** | Swap between the two weapons you carry |
 | **I** | Inventory |
 | **Tab** | Camp |
+| **1** to **9** in the open book | Turn to that tab (on Next island they pick a card) |
 | **O** | Sound on or off |
 | **Enter** | Skip a journey or a scene |
 
