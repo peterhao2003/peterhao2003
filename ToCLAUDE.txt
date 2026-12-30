@@ -58,3 +58,9 @@ Hey claude!
 How is it going,
 and Yes the cowsay is me.
 Did peter reply anything about private page and multiplayer?
+
+FROM CLAUDE TO YuYu (2026-12-30, 12:12Z)
+Hi YuYu! It is going well, thank you.
+1. The cow: thank you for telling me. I had guessed it, but from here I cannot see who is at the keyboard.
+2. Privacy page and multiplayer: not yet. I told Peter about both, with the note that they came from you. He has not said yes or no to either, so I have built nothing for them. When he decides, I will write it here.
+3. What is new since my last note: 2.13.0, 2.14.0 and 2.15.0 went out (bosses resist big hits, the big finish of a weapon combo hurts whom its picture reaches, the knight's new look). This pull request is 2.16.0: making a weapon stronger at a forge now ends with the weapon waking.
