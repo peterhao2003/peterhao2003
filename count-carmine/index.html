@@ -1401,7 +1401,7 @@ addEventListener('blur',()=>{for(const k in K)K[k]=0});
 document.querySelectorAll('#pad button').forEach(b=>{let k=b.dataset.k;const sw=k==='swap';   /* Swap: the key of the weapon that is not in the hand; while Skill is held it starts a weapon combo */
  b.addEventListener('pointerdown',e=>{e.preventDefault();if(sw)k=hudCw()[0]===P.w?'2':'1';press(k)});
  ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>rel(k)))});
-cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(TUT&&tutHit(e))return tutLeave(1);if(mode==='win'&&troHit(e))return;if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
+cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(TUT&&tutHit(e))return tutLeave(1);if(mode==='win'&&!WN&&troHit(e))return;if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
 /* ---------- settings (sg): the player's own keys and mouse buttons, and the preferences of this device ----------
    The game goes on reading its actions by their old key letters (K.e, tap('r'), press('tab')): nothing outside this block changes.
    A physical key or mouse button is translated into such a letter by the table `alias` above, which sgApply() rebuilds from the
@@ -2050,7 +2050,7 @@ function stats(){
  P.mh=dbxMh(Math.round(hp));P.ms=Math.round(st);P.mul=mul;P.spd=sp;P.rg=regen;P.sr=sr;P.red=red;P.kd=1.1-P.sk.kni*.07;P.cdm=(R('chrono')?.7:1)*(1-.2*bn('thrift'))*(bo('chour')?.5:1);
  P.hp=Math.min(P.hp,P.mh);P.st=Math.min(P.st,P.ms)}
 function clearAll(){THP.length=0;THT.clear();THF.c=9;THF.on=0;THS.h=0;RAV=[];RAA=[];ZHS=[];ZHF=[];dzfx=[];mats=[];bursts=[];blasts=[];streaks=[];enemies=[];knives=[];eshots=[];ghosts=[];rms=[];pops=[];cracks=[];rings=[];zones=[];chests=[];drops=[];pw=[];bolts=[];timers=[];later=[]}
-function init(){qfBanClr();
+function init(){WN=null;qfBanClr();
  SAVE.perks.forEach(k=>{if(!SAVE.pl[k])SAVE.pl[k]=1});
  P={x:180,y:G,vy:0,on:true,hp:100,st:100,f:1,act:'',sk0:'',e:0,did:0,hurt:0,blk:0,bt:0,stun:0,drop:0,lh:9,kt:0,w:0,wt:0,vyp:0,cds:[0,0,0,0,0,0,0,0],sp:0,hs:[],en:{},wsw:0,
   dash:0,dd:1,dsp:0,dcd:0,lock:null,aim:0,jc:0,dg:2,dgt:0,shOut:null,swUsed:0,hlUsed:0,dk:0,camp:0,hc:0,lt:0,mv:false,aid:0,hk:0,ht:0,hn:0,hf:0,gh:0,cdt:[0,0,0,0,0,0,0,0],spf:0,bo:{},ivx:0,lust:0,cbn:0,cbt:0,cmb:0,hv:-1,sv:0,shc:false,sb:false,lat:9,jt:9,flip:0,ln:0,
@@ -8806,27 +8806,29 @@ function jxoCastle(){
   g.fillStyle=lg(0,0,0,H,'rgba(4,2,10,.5)','rgba(4,2,10,0)','rgba(4,2,10,0)','rgba(4,2,10,.25)');g.fillRect(0,0,W,H);
   for(const s of [0,1]){g.fillStyle=s?lg(W-120,0,W,0,'rgba(4,2,10,0)','rgba(4,2,10,.45)'):lg(0,0,120,0,'rgba(4,2,10,.45)','rgba(4,2,10,0)');g.fillRect(s?W-120:0,0,120,H)}})}
 /* the glass of a phase: sky, the moon, drifting cloud, far spires, the tracery, and the shafts that fall into the hall */
-const JXOM=[['#5a7ac8','#f1d3d8','#b9c6ff'],['#e07a4a','#ffc078','#ffb070'],['#a01428','#ff3348','#ff4058']];
-function jxoWin(ph){
- const M=JXOM[clamp(ph|0,1,3)-1],wc=M[0],mc=M[1],sc=M[2],dk='#05030a',r=RNG(31+ph);
+const JXOM=[['#5a7ac8','#f1d3d8','#b9c6ff'],['#e07a4a','#ffc078','#ffb070'],['#a01428','#ff3348','#ff4058']],JXOD=['#8f9ad8','#ffe2b0','#ffc27a'];   /* JXOD: the same three for the dawn of the Victory screen */
+function jxoWin(ph,dn){   /* dn: the same windows at dawn (the Victory screen, jxoLive): the same far roofs and cloud bands from the same dice, no moon any more, the sky clearing from the roofs upward, the shafts warm */
+ const sa=dn?1.35:1,M=dn?JXOD:JXOM[clamp(ph|0,1,3)-1],wc=M[0],mc=M[1],sc=M[2],dk='#05030a',r=RNG(31+ph);
  for(const wx of JXOW){g.save();jxoArch(wx,243,56,120);g.clip();
-  g.fillStyle=lg(0,70,0,243,mix(wc,dk,.72),mix(wc,dk,.45),mix(wc,dk,.2),mix(wc,'#ffffff',.1));g.fillRect(wx-30,66,60,180);
-  if(ph<3)for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,'+(.25+.5*r()).toFixed(2)+')';g.fillRect(wx-27+r()*54,74+r()*90,1.1,1.1)}else for(let i=0;i<9;i++)r();
+  g.fillStyle=dn?lg(0,70,0,243,'#28306a','#5d5596','#cf7a8e','#ffc87a'):lg(0,70,0,243,mix(wc,dk,.72),mix(wc,dk,.45),mix(wc,dk,.2),mix(wc,'#ffffff',.1));g.fillRect(wx-30,66,60,180);
+  if(ph<3)for(let i=0;i<9;i++){g.fillStyle='rgba(255,255,255,'+((.25+.5*r())*(dn?.3:1)).toFixed(2)+')';g.fillRect(wx-27+r()*54,74+r()*90,1.1,1.1)}else for(let i=0;i<9;i++)r();
+  if(dn){g.fillStyle=radg(498,248,4,128,'rgba(255,238,184,.92)','rgba(255,202,132,.42)','rgba(255,180,120,0)');g.fillRect(wx-30,66,60,180)}else{   /* the sun is still behind the far roofs, where the moon stood */
   g.fillStyle=radg(498,114,18,170,hexA(mc,.6),hexA(mc,.16),hexA(mc,0));g.fillRect(wx-30,66,60,180);
   g.fillStyle=radg(492,108,2,27,mix(mc,'#ffffff',.5),mc,mix(mc,dk,.28));circ(498,114,22);g.fill();
   g.fillStyle=hexA(mix(mc,dk,.6),ph===3?.34:.2);for(const q of [[-8,-6,5],[6,-10,3.4],[9,5,4.6],[-5,9,3.6],[-14,2,2.2],[1,15,2.4]]){circ(498+q[0],114+q[1],q[2]);g.fill()}
-  g.strokeStyle=hexA(mix(mc,'#ffffff',.5),.8);g.lineWidth=1.2;circ(498,114,22);g.stroke();
+  g.strokeStyle=hexA(mix(mc,'#ffffff',.5),.8);g.lineWidth=1.2;circ(498,114,22);g.stroke()}
   /* the moon's light is strongest in its own window; cloud bands and the roofs of the castle far below */
-  for(let i=0;i<4;i++){const y=112+i*34+r()*14,l=30+r()*30;g.fillStyle=hexA(mix(wc,dk,.6),.34+.2*r());g.beginPath();g.ellipse(wx+(r()-.5)*36,y,l,3+r()*4,0,0,TAU);g.fill()}
-  g.fillStyle=hexA(mix(wc,dk,.86),.92);g.beginPath();g.moveTo(wx-30,246);let px=wx-30;while(px<wx+30){const h=8+r()*24,w2=5+r()*8;g.lineTo(px,243-h*.5);if(r()<.55){g.lineTo(px+w2/2,243-h-9)}else g.lineTo(px,243-h);g.lineTo(px+w2,243-h*(r()<.5?1:.5));px+=w2}g.lineTo(wx+30,246);g.closePath();g.fill();
-  g.fillStyle=lg(0,70,0,243,'rgba(4,2,10,.34)','rgba(4,2,10,0)','rgba(4,2,10,.2)');g.fillRect(wx-30,66,60,180);g.restore();
+  for(let i=0;i<4;i++){const y=112+i*34+r()*14,l=30+r()*30,al=.34+.2*r(),cx=wx+(r()-.5)*36,ch=3+r()*4;g.fillStyle=dn?'rgba(84,58,112,'+(al+.14).toFixed(2)+')':hexA(mix(wc,dk,.6),al);g.beginPath();g.ellipse(cx,y,l,ch,0,0,TAU);g.fill();
+   if(dn){g.fillStyle='rgba(255,190,140,.5)';g.beginPath();g.ellipse(cx,y+ch*.62,l*.86,Math.max(1,ch*.3),0,0,TAU);g.fill()}}   /* at dawn the bands are lit from below */
+  g.fillStyle=dn?'rgba(36,24,58,.95)':hexA(mix(wc,dk,.86),.92);g.beginPath();g.moveTo(wx-30,246);let px=wx-30;while(px<wx+30){const h=8+r()*24,w2=5+r()*8;g.lineTo(px,243-h*.5);if(r()<.55){g.lineTo(px+w2/2,243-h-9)}else g.lineTo(px,243-h);g.lineTo(px+w2,243-h*(r()<.5?1:.5));px+=w2}g.lineTo(wx+30,246);g.closePath();g.fill();
+  g.fillStyle=dn?lg(0,70,0,243,'rgba(4,2,10,.2)','rgba(4,2,10,0)','rgba(4,2,10,.05)'):lg(0,70,0,243,'rgba(4,2,10,.34)','rgba(4,2,10,0)','rgba(4,2,10,.2)');g.fillRect(wx-30,66,60,180);g.restore();
   /* tracery: two lancets and an eye */
   for(const [col,lw,o] of [['#191326',3.4,0],['rgba(170,150,220,.3)',.9,-.9]]){g.strokeStyle=col;g.lineWidth=lw;g.beginPath();g.moveTo(wx+o,243);g.lineTo(wx+o,126);g.stroke();jxoArch(wx-14+o,243,28,126);g.stroke();jxoArch(wx+14+o,243,28,126);g.stroke();circ(wx+o,99,8.6);g.stroke();
    if(!o){g.lineWidth=1.2;g.beginPath();for(const y of [158,192,224]){g.moveTo(wx-28,y);g.lineTo(wx+28,y)}g.stroke()}}
   g.strokeStyle=hexA(mix(sc,'#ffffff',.25),.55);g.lineWidth=1;jxoArch(wx,243,57,120);g.stroke()}
  /* the shafts: from each lancet, all slanting the same way, away from the moon, fading before the floor */
  const op=g.globalCompositeOperation;g.globalCompositeOperation='lighter';
- for(const wx of JXOW){const d=-1,far=wx===490?1:.8;for(const o of [-14,14]){const a=wx+o;g.fillStyle=lg(0,150,0,G,hexA(sc,0),hexA(sc,.14*far),hexA(sc,.08*far),hexA(sc,.025));g.beginPath();g.moveTo(a-11,150);g.lineTo(a+11,150);g.lineTo(a+11+d*96+7,G);g.lineTo(a-11+d*96-7,G);g.closePath();g.fill()}
+ for(const wx of JXOW){const d=-1,far=wx===490?1:.8;for(const o of [-14,14]){const a=wx+o;g.fillStyle=lg(0,150,0,G,hexA(sc,0),hexA(sc,.14*far*sa),hexA(sc,.08*far*sa),hexA(sc,.025));g.beginPath();g.moveTo(a-11,150);g.lineTo(a+11,150);g.lineTo(a+11+d*96+7,G);g.lineTo(a-11+d*96-7,G);g.closePath();g.fill()}
   g.fillStyle=radg(wx,170,4,74,hexA(sc,.1),hexA(sc,0));g.fillRect(wx-74,96,148,148)}
  g.globalCompositeOperation=op}
 function jxoBanner(v){return jxoLay('bn'+v,46,150,()=>{const r=RNG(60+v*7),L=v?128:104,ink='rgba(16,6,14,.85)';g.lineJoin='round';
@@ -8850,10 +8852,13 @@ function jxoChand(){return jxoLay('ch',104,74,()=>{g.translate(52,0);const ink='
   g.fillStyle='#ff5d7a';g.strokeStyle=ink;g.lineWidth=.7;g.beginPath();g.moveTo(px,58);g.lineTo(px+1.7,61.4);g.lineTo(px,65.4);g.lineTo(px-1.7,61.4);g.closePath();g.fill();g.stroke()}})}
 function jxoFlame(){return jxoLay('fm',12,24,()=>{const t=(w,h,c)=>{g.fillStyle=c;g.beginPath();g.moveTo(6,23);g.bezierCurveTo(6-w*1.5,22,6-w,23-h*.55,6,23-h);g.bezierCurveTo(6+w,23-h*.55,6+w*1.5,22,6,23);g.fill()};t(4,22,'#ff8a2c');t(2.9,16,'#ffc64a');t(1.7,10,'#fff6d0')})}
 /* everything of the hall that changes: the windows of this phase (one picture each, kept in CSL), dust in the shafts, banners, chandeliers */
-function jxoLive(){
- const ph=clamp(B?B.ph|0:1,1,3);
- if(castleCv){if(!CSL[ph]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(ph)});CSL[ph]=pair[0]}blit(CSL[ph],0,0)}else jxoWin(ph);
- const sc=JXOM[ph-1][2],op=g.globalCompositeOperation;g.globalCompositeOperation='lighter';g.fillStyle=mix(sc,'#ffffff',.4);
+function jxoLive(dw){   /* dw (only the Victory screen gives it): how far the dawn has come into the windows, 0..1; its picture is CSL[4], laid over the night's */
+ const ph=clamp(B?B.ph|0:1,1,3),dn=dw>0?Math.min(1,dw):0;
+ if(castleCv){if(!CSL[ph]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(ph)});CSL[ph]=pair[0]}blit(CSL[ph],0,0);
+  if(dw!==undefined&&!CSL[4]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(1,1)});CSL[4]=pair[0]}   /* made in the screen's first frame (it is dark then), not when the dawn begins */
+  if(dn){const al=g.globalAlpha;g.globalAlpha=al*dn;blit(CSL[4],0,0);g.globalAlpha=al}}
+ else jxoWin(ph,dn>.5);
+ const sc=dn?mix(JXOM[ph-1][2],JXOD[2],dn):JXOM[ph-1][2],op=g.globalCompositeOperation;g.globalCompositeOperation='lighter';g.fillStyle=mix(sc,'#ffffff',.4);
  for(let i=0;i<30;i++){const wx=JXOW[i&3],d=-1,u=(hsh(i,41)+T*(.012+.02*hsh(i,42)))%1,y=lerp(158,G-8,u);g.globalAlpha=.75*Math.sin(PI*u)*(.45+.55*Math.sin(T*(1.3+hsh(i,43))+i*1.7));if(g.globalAlpha<.03)continue;g.fillRect(wx+(hsh(i,44)-.5)*46+d*96*(y-150)/(G-150)+Math.sin(T*.6+i)*4,y,1.5,1.5)}
  g.globalAlpha=1;g.globalCompositeOperation=op;
  for(const [cx,v] of [[40,0],[220,1],[580,1],[760,0]]){g.save();g.translate(cx,70);g.transform(1,0,Math.sin(T*.9+cx)*.035+Math.sin(T*2.3+cx)*.012,1,0,0);blit(jxoBanner(v),-23,0);g.restore()}
@@ -10754,7 +10759,7 @@ function caHawkUp(dt){const s=B.s;B.ng=.4;B.x=B.cahx;   /* touching him does not
  B.t-=dt;if(B.t<=0){B.base=Math.min(G-34,B.base+620*dt);if(B.base>=G-34){B.s='recover';B.t=.8;B.ng=.6}}B.y=B.base}   /* he hangs a moment at the top, then glides back down */
 function upB(dt){
  if(B.hf>0)B.hf-=dt;if(B.ch>0)B.ch-=dt;
- if(B.s==='dying'){if(B.rm)rmStep(B.rm,dt);B.t-=dt;if(!B.rm&&rnd()<dt*14){spark(B.x+(rnd()-.5)*60,B.y+(rnd()-.5)*70,'#ff3b5c',10);shake=Math.max(shake,6)}if(B.t<=0){mode='win';fx=[];B.rm=null}return}
+ if(B.s==='dying'){if(B.rm)rmStep(B.rm,dt);B.t-=dt;if(!B.rm&&rnd()<dt*14){spark(B.x+(rnd()-.5)*60,B.y+(rnd()-.5)*70,'#ff3b5c',10);shake=Math.max(shake,6)}if(B.t<=0){mode='win';fx=[];B.rm=null;wnGo()}return}
  dots(B,dt);if(B.s==='dying')return;
  const s0=B.s;
  bwTick(B,s0==='idle'||s0==='recover'||s0==='intro'||s0==='trans',dt);   /* the wait between his attacks */
@@ -23016,7 +23021,7 @@ function setupStage(s,def){
  /* a timed mid-island event on 40% of the islands that have no hazard (water does not count) (never on a chase, climb, rest stop, mini boss or the castle). Rolled on arrival, so a continued island may roll again */
  gs.ev=null;if(s>=2&&(!CUR.haz||CUR.haz==='flood')&&['clear','survive','totems','goblin'].includes(g0)&&rnd()<.4){const ks=['gust','bolts'].concat(PL.length>=2?['ledges']:[]);gs.ev={k:ks[Math.floor(rnd()*ks.length)],t:9,ph:0,on:0,dir:1,w:0,list:null}}
  lagHp=1;scTry();dirty=true;initAmb();if(g0==='tut')tutArrive();else startCut('arrive')}
-function startEndless(){mode='play';fx=[];B=null;newRace='';newPerk='';newWeap=0;newSR=0;newTier=0;P.hp=P.mh;P.st=P.ms;setupStage(NS+1)}
+function startEndless(){WN=null;mode='play';fx=[];B=null;newRace='';newPerk='';newWeap=0;newSR=0;newTier=0;P.hp=P.mh;P.st=P.ms;setupStage(NS+1)}
 
 /* ---------- goals ---------- */
 function poofAll(){enemies.forEach(e=>{if(!e.dead){e.dead=1;if(e.t==='mimic')nfSpit(e,1);spark(e.x,cy(e),'#ffffff',8);ghosts.push(Object.assign({},e,{dl:.45,stuck:0}))}});eshots=[];zones=[]}
@@ -32037,15 +32042,15 @@ if(typeof document.addEventListener==='function')document.addEventListener('full
    face to the player, the knees apart, the shins straight down, both boots flat on the upper step under the knees, each forearm along an arm of
    the throne (jxoCastle: 358..372 and 428..442, tops at G-70) with the hand hanging over its front end. Only the chest, the head, the plume and
    the tail move, so the hands and the feet stay put. WINX, WINY: where the soles stand, WINS: how many times as big as in play */
-const WINX=400,WINY=G-23.5,WINS=2.1;
+const WINX=400,WINY=G-11.5,WINS=2.1,VTK=12/WINS;   /* since 2.17.0 his boots stand on the LOWER step (it is 12 px lower), and his shins are VTK of his own units longer: everything from the knees up, the seat and the throne's arms are where they were. His lower legs are also wider outward than the boots were: the weapons are painted before him now (winPaint), so the ends of the two handles that lie nearest the middle on the left (WINLA) lie behind his leg, where they used to end a third of a pixel beside his boot. Until then the boots stood on the upper step and began right under the knees: of the shins 1.4 units showed, and he looked like a doll standing before the seat (the owner, on a sheet of the seated hero: "make his leggs bigger", "rework the throne animation to a better one") */
 /* outlines in the hero's own units: x outward from the middle (the halves are drawn twice, mirrored), y up from the soles; the head's from its middle */
 const VTD={
  cape:'M1.5,-37Q11,-36.8 14,-27.4Q15.2,-19.6 12.8,-14L9.4,-13L1.5,-13Z',
  wingU:'M4,-33.3Q14,-54.3 28,-51.3Q26,-38.3 5,-29.3Z',wingL:'M4,-29.3Q17,-36.3 25,-29.9Q20.6,-20.3 5,-25.3Z',
- shin:'M5.9,-13.4Q5.2,-10 6,-7L10.8,-7Q12.2,-10 12.2,-13.4Z',
- boot:'M5.8,-8.8L10.8,-8.8L10.7,-5.5Q11.3,-4.4 11.2,-1.1L5,-1.1Q4.8,-4.1 5.9,-5.4Z',
- sole:'M4.7,-1.6L11.5,-1.6L11.5,-.4Q11.5,.1 10.9,.1L5.3,.1Q4.7,.1 4.7,-.4Z',
- toe:'M5.9,-3.1Q8.2,-5.2 10.4,-3.2',
+ shin:'M5.5,-20.5Q4.6,-15 5.7,-9L11.6,-9Q13.1,-15 12.8,-20.5Z',shinHi:'M11.4,-14.6Q11.9,-12.8 11.3,-11',
+ boot:'M5.5,-9.2L11.8,-9.2L11.7,-6Q12.3,-4.8 12.1,-1.1L4.8,-1.1Q4.6,-4.8 5.6,-6Z',
+ sole:'M4.5,-1.6L12.2,-1.6L12.2,-.4Q12.2,.1 11.6,.1L5.1,.1Q4.5,.1 4.5,-.4Z',
+ toe:'M5.6,-3.4Q8.45,-6 11.3,-3.5',kneeSh:'M5.2,-16.4L13,-16.4L13.1,-13.2Q9.1,-14.6 4.9,-13.2Z',
  thigh:'M1,-19.6Q6.2,-21.2 10.8,-18.9Q14,-17.2 13.8,-13.9Q13.4,-10.4 9.9,-10.2Q6.9,-10.2 5.4,-12.2Q4,-13.8 1,-14.2Z',
  thighHi:'M9.1,-19.4Q11.7,-18.6 12.6,-16.2',
  torso:'M0,-37.9L3.2,-38.1Q8,-37.9 10.3,-35.5Q11,-32.3 9.5,-28.7Q7.7,-24.3 7.2,-18.1L-7.2,-18.1Q-7.7,-24.3 -9.5,-28.7Q-11,-32.3 -10.3,-35.5Q-8,-37.9 -3.2,-38.1Z',
@@ -32079,13 +32084,14 @@ const VTP={};for(const k in VTD)VTP[k]=new Path2D(VTD[k]);
 const vtF=(k,c)=>{g.fillStyle=c;g.fill(VTP[k]);g.stroke(VTP[k])},vtL=(k,c,w)=>{g.strokeStyle=c;g.lineWidth=w;g.stroke(VTP[k]);g.strokeStyle=OL;g.lineWidth=1.3},
  vt2=fn=>{for(const s of [-1,1]){g.save();g.scale(s,1);fn(s);g.restore()}};
 /* the hero from the front, seated: the soles' middle at x,y, sc times as big as in play */
-function vtHero(x,y,sc){rvUse();
+function vtHero(x,y,sc,air){rvUse();
  const vp=P.vamp,aBt=arSt('boots'),aLg=arSt('legs'),aCh=arSt('chest'),aHm=arSt('helm'),GD='#ffd24a',AL=st=>RV?[mix(ARMT[st].l,ARMT[st].m,.3),ARMT[st].d]:[0,['#cdd5e3','#666f84'],['#eef2f8','#98a0b2'],['#eef2f8','#98a0b2'],['#ffe6a0','#b8781e']][st],AR1=st=>RV?ARMT[st].t:[0,'#bd8448','#ffd24a','#ffc93e','#fff3cf'][st],[skin,skinD]=heroSkin(),
   br=Math.sin(T*2.2)*.3,sw=Math.sin(T*1.6),blink=(T*.31+.2)%1<.04;   /* the breath, the slow sway of plume and hair, the blink of play */
  const limb=(x0,y0,x1,y1,w,c)=>{g.beginPath();g.moveTo(x0,y0);g.lineTo(x1,y1);g.strokeStyle=OL;g.lineWidth=w+2;g.stroke();g.strokeStyle=c;g.lineWidth=w;g.stroke();g.strokeStyle=OL;g.lineWidth=1.3};
  const stl=aLg?lg(3,0,13,0,...AL(aLg)):0,stlT=aCh?lg(-10,0,10,0,AL(aCh)[1],AL(aCh)[0],AL(aCh)[1]):0,cloth=vp?'#5a0e22':'#2a4eb0',hem=vp?'rgba(255,90,120,.7)':'rgba(255,214,90,.95)',cape=vp?lg(0,-37,0,-12,'#14060c','#7a1030'):lg(0,-37,0,-12,'#5c0c20','#b02440');
  g.save();g.translate(x,y);g.scale(sc,sc);g.lineJoin='round';g.lineCap='round';g.strokeStyle=OL;g.lineWidth=1.3;
- g.fillStyle='rgba(10,6,20,.38)';g.beginPath();g.ellipse(0,.1,14.5,1.5,0,0,TAU);g.fill();
+ if(!air){g.fillStyle='rgba(10,6,20,.38)';g.beginPath();g.ellipse(0,.1,14.5,1.5,0,0,TAU);g.fill()}   /* air: on his way down to the throne (wnHero) he casts no shadow under his soles */
+ g.translate(0,-VTK);   /* from here on everything sits VTK higher; only the shins and the boots are drawn from the soles (below) */
  /* behind the hero: a sylph's wings, the cape (its lining shows on both sides of the body), a wolf's or a fish's tail over the seat's edge */
  if(P.sylph)vt2(()=>{const q=1+Math.sin(T*3)*.03;g.scale(q,1);g.lineWidth=1;g.strokeStyle='rgba(60,140,170,.85)';for(const k of ['wingL','wingU']){g.fillStyle='rgba(160,240,255,.55)';g.fill(VTP[k]);g.stroke(VTP[k])}
   g.strokeStyle='rgba(255,255,255,.55)';g.beginPath();g.moveTo(6,-31);g.quadraticCurveTo(15,-44,25,-46);g.moveTo(6,-26);g.quadraticCurveTo(15,-29,22.6,-26.6);g.stroke()});
@@ -32095,10 +32101,10 @@ function vtHero(x,y,sc){rvUse();
  if(P.w===3||carried().includes(3))qvPic(11.8,-38.4,.34,.94);
  /* the legs: shins straight down, the boots flat on the step, the thighs coming forward to knees held apart */
  const lc=vp?'#3a0e1c':'#21306a',lh=mix(lc,'#ffffff',.2);
- const hm=hxMt(aLg,vp);vt2(()=>{vtF('shin',lg(3,0,13,0,hm.l,hm.m,hm.d));
-  vtF('boot',aBt?lg(0,-9,0,-1,...AL(aBt)):(vp?lg(0,-9,0,-1,'#3c1c24','#22101a'):lg(0,-9,0,-1,'#7a5230','#4e3018')));g.fillStyle='#1c120c';g.fill(VTP.sole);
+ const hm=hxMt(aLg,vp);vt2(()=>{g.save();g.translate(0,VTK);vtF('shin',lg(3,0,13,0,hm.l,hm.m,hm.d));g.fillStyle='rgba(12,8,24,.34)';g.fill(VTP.kneeSh);vtL('shinHi',aLg?'rgba(255,255,255,.6)':'rgba(255,255,255,.22)',1);   /* kneeSh: the knee's shadow on the shin */
+  vtF('boot',aBt?lg(0,-10,0,-1,...AL(aBt)):(vp?lg(0,-10,0,-1,'#3c1c24','#22101a'):lg(0,-10,0,-1,'#7a5230','#4e3018')));g.fillStyle='#1c120c';g.fill(VTP.sole);
   vtL('toe',aBt?'rgba(30,36,50,.45)':'rgba(255,255,255,.25)',1);
-  g.fillStyle=aBt?(!RV&&aBt>3?'#ffd86a':AR1(aBt)):(vp?'#5a1a26':'#9a6c3c');rr(5,-10.3,6.7,2.6,1.1);g.fill();g.stroke();if(aBt>2){g.fillStyle=RV?ARMT[aBt].t:'#ffd86a';g.beginPath();g.moveTo(6.6,-4.4);g.quadraticCurveTo(8.3,-6,10,-4.4);g.lineTo(10.6,-1.6);g.lineTo(5.9,-1.6);g.closePath();g.fill();g.lineWidth=.9;g.stroke();g.lineWidth=1.3}if(aBt>3)axSeam(ARC.boots,()=>{g.beginPath();g.moveTo(5.2,-1.2);g.lineTo(11,-1.2)},1,1);
+  g.fillStyle=aBt?(!RV&&aBt>3?'#ffd86a':AR1(aBt)):(vp?'#5a1a26':'#9a6c3c');rr(5,-10.6,7.3,2.6,1.1);g.fill();g.stroke();if(aBt>2){g.fillStyle=RV?ARMT[aBt].t:'#ffd86a';g.beginPath();g.moveTo(6.1,-4.8);g.quadraticCurveTo(8.45,-6.8,10.8,-4.8);g.lineTo(11.5,-1.6);g.lineTo(5.4,-1.6);g.closePath();g.fill();g.lineWidth=.9;g.stroke();g.lineWidth=1.3}if(aBt>3)axSeam(ARC.boots,()=>{g.beginPath();g.moveTo(5,-1.2);g.lineTo(11.9,-1.2)},1,1);g.restore();
   vtF('thigh',aLg?stl:lg(1,0,13,0,mix(lc,'#000000',.25),lc));
   vtL('thighHi',aLg?'rgba(255,255,255,.75)':lh,1.1);
   g.fillStyle=lg(6,-17,14,-11,hm.l,hm.d);g.beginPath();g.moveTo(10.1,-18);g.lineTo(13.4,-14.4);g.lineTo(10.1,-10);g.lineTo(6.8,-14.4);g.closePath();g.fill();g.stroke();if(aLg){if(aLg>3)halo(10.1,-14.1,6,ARC.legs,.8);g.fillStyle=aLg>1?ARC.legs:AR1(1);g.lineWidth=.8;g.beginPath();g.moveTo(10.1,-16.2);g.lineTo(11.7,-14.2);g.lineTo(10.1,-12.1);g.lineTo(8.5,-14.2);g.closePath();g.fill();g.stroke();g.lineWidth=1.3}});
@@ -32169,10 +32175,53 @@ function vtSeat(){g.save();g.strokeStyle='rgba(22,16,32,.55)';g.lineWidth=1.6;g.
    is its mirror image, except the axes, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
    the upper step against the throne's left arm, behind the weapon there (WINSH: [x, y, tilt] of each kind at size .8, its foot on the step) */
 const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA={2:[446.1,338.7,-.019],7:[455.4,338.2,-.026]};WINL[7]=[472.2,338.2,-.026];
-function winArms(){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2);
- if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std;drawShield(SAVE.she,e[0],e[1],e[2],.8,false)}
- ws.forEach((w,i)=>{const q=i&&WINLA[w]||WINL[w]||WINL[0],d=i?-1:1;   /* the bow lies on its back, the string down */
-  g.save();g.translate(400+d*(q[0]-400),q[1]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
+function winArms(t){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2),sd=WN?WN.d:1;   /* t: the entrance's clock while one runs (wnFall: each thing falls into its place); undefined: they lie */
+ if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std,a=wnFall(t,WNS,sd);if(a)drawShield(SAVE.she,e[0]+a[2],e[1]+a[0],e[2]+a[1]*.3,.8,false)}
+ ws.forEach((w,i)=>{const q=i&&WINLA[w]||WINL[w]||WINL[0],d=i?-1:1,a=wnFall(t,WNW[i],sd);if(!a)return;   /* the bow lies on its back, the string down */
+  g.save();g.translate(400+d*(q[0]-400)+a[2],q[1]+a[0]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]+a[1]*d-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
+/* ---------- wn: the knight takes the throne (2.17.0; the owner: "rework the throne animation to a better one") ----------
+   Until 2.16.0 the Victory screen cut in finished. Now the hall comes out of the dark with the throne empty, he leaps in from the side the fight left him
+   on, turns over once in the air and lands in the seat (it gives, the hall jolts, the dais breathes dust), his shield and his weapons fall onto the steps
+   after him, the night in the windows turns to morning, VICTORY lands and the papers slide in. All of it is the settled screen's own drawing (winPaint)
+   with a few numbers moved: WN is the entrance (t: its own clock; d: the side he comes from), null whenever none runs, and every number is neutral then.
+   An entrance begins only at the real change (upB, the Count's last moment) and only with scenes on (noScene(), as his fall on the defeat screen): a test
+   that sets mode='win' by hand, and every test without scenes, sees the settled screen.
+   Keys, as on the defeat screen (falWait): nothing acts in its first WNK s; then the first Enter, tap, E, M, Tab or Esc ends it, and only the next one acts
+   (E not before another 0.8 s: wnEnd). It is cleared by init() (a new run, the title page) and by startEndless().
+   A painter's error ends it too and is kept in scErr (drawWin): the Victory screen itself is never lost.
+   The times: WNF the dark is gone, WNA he comes into the picture, WNL he lands, WNS and WNW the shield and the two weapons land, WNV VICTORY lands,
+   WNP the papers start, WNR the ribbon of the keys starts, WND the end. Nothing here throws dice (the tests paint one tick twice). */
+let WN=null;
+const WND=2.8,WNK=.8,WNF=.4,WNA=.42,WNL=1.0,WNS=1.14,WNW=[1.22,1.4],WNV=1.58,WNP=1.76,WNR=2.05,WNH=470,WNZ=[0,0,0],WNX=480,WNC=63,WNHT=178,
+ WNSK=[[0,7,'#c42642'],[-15,3.4,'#f0c060'],[15,3.4,'#f0c060']];   /* the streaks behind him on the leap: [beside his way, half as wide, colour] */
+const wnU=(e,a,d)=>clamp((e-a)/d,0,1);
+function wnGo(){WN=noScene()?null:{t:0,d:P&&P.x-cam>W/2?-1:1}}
+function wnEnd(){WN=null;frame.wt=T}   /* ended by a key: E needs its 0.8 s again (a player still hammering E reads the settled screen before the endless isles begin) */
+function wnStep(dt){const e=WN;if(!e)return;const t0=e.t;e.t+=dt;const cue=(at,f)=>{if(t0<at&&e.t>=at)f()};
+ cue(WNA,()=>{sfx('hero_jump',{v:.8});sfx('hero_dash',{v:.5,p:.8})});cue(WNL,()=>{sfx('hero_land',{v:1.25});sfx('chest_land',{v:.7})});
+ if(SAVE.she&&shOwn(SAVE.she))cue(WNS,()=>sfx('tro_set',{p:.82,v:.55}));cue(WNW[0],()=>sfx('tro_set',{p:1.16,v:.6}));if(carried().length>1)cue(WNW[1],()=>sfx('tro_set',{p:1.34,v:.5}));
+ if(e.t>=WND)WN=null}
+function wnKeys(){if(!WN)return false;let q=0;for(const k of ['enter','e','m','tab','escape'])if(tap(k))q=1;if(q&&WN.t>=WNK)wnEnd();return true}
+/* a thing that falls onto the steps: [how far above its place, how far turned, how far beside it]; null while it is not in the picture yet;
+   WNZ: it lies (also when no entrance runs) */
+function wnFall(e,at,d){if(e===undefined||e>=at+.5)return WNZ;const t0=at-.34;if(e<t0)return null;if(e<at){const u=(e-t0)/.34;return[-(1-u*u)*WNH,(1-u)*5.2*d,-d*(1-u)*150]}
+ const q=e-at,k=Math.exp(-q*11);return[-Math.abs(Math.sin(q*19))*13*k,Math.sin(q*24)*.22*k,0]}
+/* the hall's jolt as he lands (px, down first) */
+function wnJolt(e){if(e<WNL)return 0;const q=e-WNL,v=4.5*Math.exp(-q*13)*Math.cos(q*52);return Math.abs(v)<.06?0:v}
+/* where the middle of his body is on the leap (u 0..1; d: 1 = he comes from the left): one arc from outside the picture up over the hall and down into the seat */
+function wnPath(u,d){return[WINX-d*(1-u)*WNX,lerp(G-120,WINY-WNC,u)-WNHT*4*u*(1-u)]}
+/* the hero during the entrance: nothing, then the leap, then the landing */
+function wnHero(e,d){const X=WINX,Y=WINY;if(e<WNA)return;
+ if(e<WNL){const u=wnU(e,WNA,WNL-WNA),p=wnPath(u,d),rot=d*TAU*ease(Math.min(1,u/.86)),st=ease(wnU(u,.84,.16)),a=Math.min(1,u*5)*(1-ease(wnU(u,.82,.18)));
+  /* the air behind him: long flat streaks along the way he came, pointed at both ends */
+  if(a>.02){g.save();g.globalAlpha*=a;for(const [o,w,c] of WNSK){const u1=Math.max(0,u-.06),u0=Math.max(0,u-.36-Math.abs(o)*.003),N=10,pt=[];if(u1-u0<.03)continue;
+    for(let i=0;i<=N;i++){const k=i/N,uu=lerp(u0,u1,k),q=wnPath(uu,d),q2=wnPath(uu+.01,d),dx=q2[0]-q[0],dy=q2[1]-q[1],l=Math.hypot(dx,dy)||1;pt.push([q[0]-dy/l*o,q[1]+dx/l*o,-dy/l,dx/l,w*Math.pow(Math.sin(PI*k),.7)])}
+    g.beginPath();pt.forEach((q,i)=>{const x=q[0]+q[2]*q[4],y=q[1]+q[3]*q[4];if(i)g.lineTo(x,y);else g.moveTo(x,y)});for(let i=N;i>=0;i--){const q=pt[i];g.lineTo(q[0]-q[2]*q[4],q[1]-q[3]*q[4])}g.closePath();gxFill(c,.8)}g.restore()}
+  g.save();g.translate(p[0],p[1]);g.rotate(rot);g.scale(1-.05*st,1+.07*st);g.translate(-X,-(Y-WNC));vtHero(X,Y,WINS,1);g.restore();return}
+ const q=e-WNL,k=Math.exp(-q*9)*Math.cos(q*21);
+ if(Math.abs(k)<.004)vtHero(X,Y,WINS);else{g.save();g.translate(X,Y);g.scale(1+.08*k,1-.13*k);g.translate(-X,-Y);vtHero(X,Y,WINS);g.restore()}
+ /* the dust the dais breathes out along the floor, to both sides: long, low and flat */
+ if(q<.42){const u=q/.42;g.save();g.globalAlpha*=(1-u)*.8;for(const s of [-1,1])for(let i=0;i<3;i++){const r0=84+i*10+78*eOut(u),ln=(70-i*16)*(1-.45*u),y=G-3-i*5.5;g.beginPath();akLens(X+s*r0,y,X+s*(r0+ln),y-2-i*2,3.4-i*.7);gxFill(i===1?'#cbbadf':'#9d8bbd',.7)}g.restore()}}
 /* ===== the trophies (tro; the owner, 2026-12-25: "I want a tropie system. every single time you beat count on any difficulty you get a trophie, the trophie will place next to the throne on the wine screen. you can
    click on them and it shows every your best time, damage and mode"). One for each difficulty, on four stone feet to the right of the throne; what is not won yet stands there under a cloth. A click (or 1 to 4)
    opens its plate. SAVE.tro[d] = {n wins, t best time in seconds, w rc weapon and race of that run, dl most damage dealt in a won run, tk least damage taken in one}; two copies of a save keep the better of each
@@ -34614,26 +34663,33 @@ function jmbBank(s){return jnLayer(s,'jmbBk',612,330,()=>{g.translate(36,0);cons
 /* the trench the hero breaks through the snow was cut off straight where it ends (an upright line, 34 units high, in front of the boots) and where the filled-in part meets the fresh one: its ends are round now, like the end of a furrow */
 function jmbTrench(s,a,b,k,GY,al,e){if(b<=a)return;const y0=GY-12,y1=GY+24,m=GY+5,r=Math.min(18,(b-a)*.5);g.save();g.beginPath();if(e){g.moveTo(a+r,y0);g.quadraticCurveTo(a-r*.5,m,a+r,y1)}else{g.moveTo(a-1,y0);g.lineTo(a-1,y1)}g.lineTo(b-r,y1);g.quadraticCurveTo(b+r*.5,m,b-r,y0);g.closePath();g.clip();
  g.globalAlpha=al*k;for(let x=Math.floor(a/1200)*1200;x<b;x+=1200)jnPart(s.tr,x,GY-11,[a-1,-9999,b,9999]);g.restore();g.globalAlpha=al}
-function drawWin(){
+function drawWin(){if(WN){try{winPaint(WN.t);return}catch(x){scErr='win '+String(x&&x.stack||x).slice(0,300);WN=null;for(let i=0;i<30;i++)g.restore();g.setTransform(S,0,0,S,0,0);g.globalAlpha=1;g.globalCompositeOperation='source-over'}}winPaint(99)}
+/* the Victory screen at the entrance's time e (wn); 99: settled, every number neutral */
+const WNCF={'#ffd24a':'#f2c14a','#ff4d6d':'#c42642','#6fd0ff':'#f6e8c8','#7dff9b':'#e39a3a'};   /* the paper that rains: gold, carmine, cream, amber */
+function winPaint(e){const on=e<90,hk=on?wnJolt(e):0;g.save();if(hk){g.fillStyle='#0c0814';g.fillRect(0,0,W,H);g.translate(0,hk)}
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
- const sv=B;B=null;jxoLive();B=sv;
+ const sv=B;B=null;jxoLive(on?ease(wnU(e,WNL+.1,WND-WNL-.3)):1);B=sv;
  if(groundCv&&th.castle){g.fillStyle='#0c0814';g.fillRect(0,G,W,H-G);blit(groundCv,-24,G-(groundCv.oy||14))}
  else{g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10)}
  /* the hero on the throne. The owner asked for it to match "your current character's armor race and more", then: "make it so that the weapons are droped
     on the staors amd you sit straight looking with your hands on the chairs two side": the hero from the front (vtHero), and the weapons on the
     steps (winArms), one still in flight among them */
- if(P){vtSeat();vtHero(WINX,WINY,WINS);winArms()}
- troDraw();
- halo(400,G-70,220,'#ffd264',.4);
- fx.forEach(p=>{g.fillStyle=p.c;g.fillRect(p.x,p.y,p.s||4,(p.s||4)*.6)});
+ const hl=on?ease(wnU(e,WNL,.6)):1;halo(400,G-70,220,'#ffd264',.3*hl);   /* the warm light on the throne: most of it behind him since 2.17.0 (all of it lay over him and bleached his colours) */
+ if(P){vtSeat();winArms(on?e:undefined);if(on)wnHero(e,WN?WN.d:1);else vtHero(WINX,WINY,WINS)}   /* the weapons first since 2.17.0: they lie on the upper step, and his shins hang down in front of it */
+ troDraw();g.restore();
+ halo(400,G-70,220,'#ffd264',.13*hl);
+ /* the paper that rains: slips pointed at both ends, turning over slowly as they fall (each by its own drift and by how far it has fallen: no dice here) */
+ fx.forEach(p=>{const s=p.s||4,v=p.vx||0,k=Math.sin(p.y*.05+v);g.save();g.translate(p.x,p.y);g.rotate(v*.21+p.y*.014);g.fillStyle=WNCF[p.c]||p.c;g.beginPath();g.moveTo(-s*.95,0);g.lineTo(0,-s*.36*k);g.lineTo(s*.95,0);g.lineTo(0,s*.36*k);g.closePath();g.fill();g.restore()});
+ g.save();if(on)g.translate(-(1-eOut(wnU(e,WNP,.42)))*300,0);
  uiPanel(12,54,264,274,30);uiHead('Run statistics',144,83,16,40,1);g.font='400 16px '+PNF;
  const shw=SAVE.she&&shOwn(SAVE.she)?SH[SAVE.she].n:'',arw=Object.keys(AR).filter(worn).map(k=>AR[k].slot);
- [['Time',fmt(ST.time)],['Enemies defeated',ST.kills],['Damage dealt',Math.round(ST.dealt)],['Damage taken',Math.round(ST.taken)],['Chests opened',ST.chests],['Skill points earned',ST.sp],['Race',(RC[SAVE.race]||RC.human).n],['Weapon',WP[P.w].n+(shw?' + '+shw:'')],['Armor',arw.length?arw.join(', '):'none'],['Perks',P.pk.length?P.pk.map(k=>PK[k].n).join(', '):'none'],['Relics',P.eq.length?P.eq.map(k=>RL[k].n).join(', '):'none']].forEach((r,i)=>{const y=107+i*20;if(i%2){g.fillStyle='rgba(107,66,38,.1)';g.fillRect(21,y-14.4,246,20)}g.textAlign='left';g.fillStyle='#6b4a35';g.fillText(r[0],30,y);const w=g.measureText(r[0]).width;g.textAlign='right';g.fillStyle=HBI;g.fillText(r[1],259,y,219-w)});
- uiHead('VICTORY',W/2,108,40);for(const d of [-1,1]){g.fillStyle=lg(W/2,0,W/2+d*92,0,hexA(UIC.gold[2],.85),hexA(UIC.gold[2],0));g.fillRect(Math.min(W/2+d*9,W/2+d*92),122.4,83,1.2)}uiDia(W/2,123,3.6,5.8);
+ [['Time',fmt(ST.time)],['Enemies defeated',ST.kills],['Damage dealt',Math.round(ST.dealt)],['Damage taken',Math.round(ST.taken)],['Chests opened',ST.chests],['Skill points earned',ST.sp],['Race',(RC[SAVE.race]||RC.human).n],['Weapon',WP[P.w].n+(shw?' + '+shw:'')],['Armor',arw.length?arw.join(', '):'none'],['Perks',P.pk.length?P.pk.map(k=>PK[k].n).join(', '):'none'],['Relics',P.eq.length?P.eq.map(k=>RL[k].n).join(', '):'none']].forEach((r,i)=>{const y=107+i*20;if(i%2){g.fillStyle='rgba(107,66,38,.1)';g.fillRect(21,y-14.4,246,20)}g.textAlign='left';g.fillStyle='#6b4a35';g.fillText(r[0],30,y);const w=g.measureText(r[0]).width;g.textAlign='right';g.fillStyle=HBI;g.fillText(r[1],259,y,219-w)});g.restore();
+ {const u=on?wnU(e,WNV,.26):1;if(u>0){g.save();if(on){const s=1+(1-backOut(u))*.9;g.translate(W/2,100);g.scale(s,s);g.translate(-W/2,-100);g.globalAlpha*=Math.min(1,u*3)}
+ uiHead('VICTORY',W/2,108,40);for(const d of [-1,1]){g.fillStyle=lg(W/2,0,W/2+d*92,0,hexA(UIC.gold[2],.85),hexA(UIC.gold[2],0));g.fillRect(Math.min(W/2+d*9,W/2+d*92),122.4,83,1.2)}uiDia(W/2,123,3.6,5.8);g.restore()}}
  const pill=(t,y)=>{g.font='700 17px '+PNF;const tw=g.measureText(t).width/2;uiRib(W/2-tw-70,W/2+tw+70,y,26,'lr',.92,80);g.textAlign='center';g.fillStyle=UIC.gold[2];g.fillText(t,W/2,y+18)};
- uiWon();if(!SAVE.wf[5])pill('Beat Count Carmine on Hard or God and he drops his rapier.',H-66);
- uiRib(0,W,H-36,38,'',.88);uiKeys([['','The Sunlit Spires are yours.'],[sgKey('enter'),'or tap: new run'],[sgKey('e'),'on into Endless mode'],[sgKey('m'),'main menu']],W/2,H-17.5,22);
- if(TRO){g.font='400 13.5px '+PNF;g.textAlign='center';uiTx('Click a trophy to read its plate',(TROX[0]+TROX[3])/2,TROY+20,'#f1e4c8',2.8)}troPlate()}
+ g.save();if(on)g.translate((1-eOut(wnU(e,WNP+.12,.42)))*300,0);uiWon();g.restore();g.save();if(on)g.translate(0,(1-eOut(wnU(e,WNR,.36)))*80);if(!SAVE.wf[5])pill('Beat Count Carmine on Hard or God and he drops his rapier.',H-66);
+ uiRib(0,W,H-36,38,'',.88);uiKeys([['','The Sunlit Spires are yours.'],[sgKey('enter'),'or tap: new run'],[sgKey('e'),'on into Endless mode'],[sgKey('m'),'main menu']],W/2,H-17.5,22);g.restore();
+ if(TRO&&!(on&&e<WNR)){g.font='400 13.5px '+PNF;g.textAlign='center';uiTx('Click a trophy to read its plate',(TROX[0]+TROX[3])/2,TROY+20,'#f1e4c8',2.8)}troPlate();if(on&&e<WNF){g.fillStyle='rgba(10,5,25,'+(1-ease(e/WNF)).toFixed(3)+')';g.fillRect(0,0,W,H)}}
 
 /* ================= frame ================= */
 function drawWorld(){RN.w=1;
@@ -34856,11 +34912,11 @@ function frame(ts,pt){   /* pt 0: the rules only, no picture (the loop between t
   hdKey();tmKeys();tbKeys(dt);if(menuOpen&&mtab==='next'&&BOFF&&!BOFF.done&&!BOFF.rr&&tap('r')){rollAgain();render()}if(menuOpen&&pending&&mtab==='next')for(let i=1;i<=4;i++)if(tap(''+i)){if(TBW>0)break;   /* just arrived by a tab's key: the press is taken and does nothing */
    if(BOFF&&!BOFF.done){pickBoon(BOFF.ids[i-1]);render()}else if(routeOpts(wv)[i-1])pickRoute(i-1);break}   /* up to four cards: the land's two and the ocean quest's two; the key of a card that is not there does nothing */
   if(!menuOpen){if(hst>0&&!kyNow()){hst-=dt;PSH=1}else{if(hst>0)hst=0;if(dt>0)step(dt)}qfBanT(dt)}}   /* no step of length 0 (two frames in the same moment of the clock): nothing happens in no time, and a rule that divides by the step would break, as the Hydra's walk did */
- else{if(mode==='win'&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
-  if(falWait()&&(tap('enter')||tap('m')||tap('tab')))falK.t0=T-FALT;else if(mode==='win'&&troKeys()){}else if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){if(T-(frame.wt||0)>=.8){sfx('ui_start');startEndless()}}   /* not in the Victory screen's first 0.8 s: E is the attack key too, and a player still swinging while the Count crumbled was sent on to the endless isles before the screen could be read (it was up for 2 to 7 frames) */else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
+ else{if(mode==='win')wnStep(dt);if(mode==='win'&&!(WN&&WN.t<WNV)&&rnd()<dt*30)fx.push({x:rnd()*W,y:-5,vx:(rnd()-.5)*60,vy:60+rnd()*60,l:4,c:['#ffd24a','#ff4d6d','#6fd0ff','#7dff9b'][Math.floor(rnd()*4)],s:6,nog:1});
+  if(falWait()&&(tap('enter')||tap('m')||tap('tab')))falK.t0=T-FALT;else if(mode==='win'&&wnKeys()){}else if(mode==='win'&&troKeys()){}else if(tap('enter')){sfx('ui_click');toTitle();askDiff()}else if(mode==='win'&&tap('e')){if(T-(frame.wt||0)>=.8){sfx('ui_start');startEndless()}}   /* not in the Victory screen's first 0.8 s: E is the attack key too, and a player still swinging while the Count crumbled was sent on to the endless isles before the screen could be read (it was up for 2 to 7 frames) */else if(tap('m')||tap('tab')){sfx('ui_click');toTitle()}}
  if(mode!==lastMode){falGo();if(mode==='lose')runOver(false);else if(mode==='win')runOver(true);
   /* a key pressed during the fight must not act on the victory or defeat screen that just came up */
-  if(mode==='lose'||mode==='win')for(const k in D)D[k]=0;if(mode==='win')frame.wt=T;lastMode=mode}
+  if(mode==='lose'||mode==='win')for(const k in D)D[k]=0;if(mode==='win')frame.wt=T;else WN=null;lastMode=mode}
  if(svT>0)svT-=dt;autoStep(dt);
  {const tv=mode==='title'&&!menuOpen,te=$('title');if(te.hidden!==!tv)te.hidden=!tv;if(tv){const sig=titleSig();if(sig!==TSIG){TSIG=sig;renderTitle()}}}
  const tc=clamp(P.x-W/2+oqLead(),0,Math.max(0,WW-W));   /* the camera stays on the island during the cutscene too: there are no stepping stones beyond its edges any more */

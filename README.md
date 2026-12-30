@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.16.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.17.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -16,15 +16,15 @@ A sword action game that runs in your browser. Cross twenty-two sky islands, the
 
 ## New
 
+- **2.17.0** The knight takes the throne: he leaps in and lands in the seat, his weapons clatter onto the steps, and morning comes up in the windows. He sits properly now, with long legs.
+
+  ![Four moments of the Victory screen: the knight leaps over the back of the Count's throne, lands in the seat, his shield and weapons fall onto the steps, and morning comes up in the windows](docs/pictures/entrance.jpg)
+
 - **2.16.0** Making a weapon stronger at a forge has a new high point: the weapon wakes. A light runs up it, and each weapon answers in its own way.
-
-  ![Six weapons at the moment they wake at the forge: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a small rose on the rapier's point, a twister of water round the trident](docs/pictures/wake.jpg)
-
 - **2.15.0** The knight has bigger legs and wears his sword's sheath at his belt. His metal armor is calmer and fits him, and his cape looks like a cape.
 - **2.14.0** The big finish of a weapon combo hurts whom its picture reaches.
 - **2.13.0** Bosses resist big hits.
 - **2.12.0** Longer lines in the book, number keys open its tabs, and mini bosses are tougher.
-- **2.11.0** Twelve more weapon combos with a show of their own, and the floor breaks under them.
 
 Everything older: [docs/news.md](docs/news.md).
 

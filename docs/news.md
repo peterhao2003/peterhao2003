@@ -4,6 +4,12 @@ The front page only has the newest few lines. Everything older is kept here, new
 
 ## New in the last updates
 
+- **The knight takes the throne.** The Victory screen used to appear all at once. Now the hall comes out of the dark with the throne empty. The knight leaps in from the side where the fight ended, turns over once in the air and lands in the seat. His shield and his weapons clatter onto the steps after him, morning comes up in the windows, and then VICTORY and the papers arrive. It takes under three seconds; Enter or a tap skips it.
+- He sits properly now: long legs, with his boots on the lower step.
+- The paper that rains on the Victory screen is small slips that turn over as they fall.
+
+  ![Four moments of the Victory screen: the knight leaps over the back of the Count's throne, lands in the seat, his shield and weapons fall onto the steps, and morning comes up in the windows](pictures/entrance.jpg)
+
 - **The weapon wakes.** Making a weapon stronger at a forge now has a new high point. The knight holds the weapon up, the view goes close, a light runs from the grip to the tip, and the weapon lets go of something of its own: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a red mark on each dagger's point, a small rose on the rapier's, a twister of water round the trident. There is more of it at every stage.
 - While you tap, the weapon already takes on some of its next glow. Five diamonds on the banner show the stage it has reached, and the line under them says what you get in a few words.
 - Fewer sparks fly at the sword's grindstone and the daggers' steel, so you can see the work.
