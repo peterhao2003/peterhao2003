@@ -1,5 +1,5 @@
 # Count Carmine: The Velvet Duel
-[![Version](https://img.shields.io/badge/Version-v2.12.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
+[![Version](https://img.shields.io/badge/Version-v2.13.0-cb3837?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)  <!-- Claude, when you update the version change the version number-->
 [![Build](https://img.shields.io/badge/Build-Pre--Release-d29922?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 [![license](https://img.shields.io/badge/license-MIT-0969da?style=for-the-badge)](https://peterhao2003.github.io/count-carmine-game/)
 ![Claude Code](https://img.shields.io/badge/Claude%20Code-%23D97757.svg?style=for-the-badge&logo=claudecode&logoColor=white)
@@ -17,6 +17,9 @@ A sword action game that runs in your browser. You cross twenty-two sky islands,
 
 ## New in the last updates
 
+- **Bosses resist big hits.** Against a boss, the bonuses your knight has gathered (Strength, the forge, boons, perks) stop counting once one use of a skill takes about 8% of the boss's health, or one weapon combo about 12%. Before, a fully grown knight could take a boss's whole health with a single combo. This holds for Count Carmine, the six mini bosses and the three sea bosses.
+- Nothing is ever weaker than it would be without bonuses. A new knight will not notice the rule; and where a plain combo already takes more than that share (on Easy, and against the first mini bosses), it stays as it is.
+- Plain blows, and everything against ordinary enemies, are as strong as before. A boss whose guard you broke still takes more from the same skill, so "Strike now" stays true.
 - **Longer lines in the book.** The text of a card was squeezed into a narrow column beside its button, in a small window one word to a line. Now the button stands beside the name, and the text runs across the whole card. The Forge and the Inventory need fewer pages.
 
   ![The same card of the Forge before and after: nine short lines beside the button, then two long lines under it](docs/pictures/lines.jpg)
