@@ -18,7 +18,7 @@ A sword action game that runs in your browser. Cross twenty-two sky islands, the
 
 - **2.15.0** The knight has bigger legs and wears his sword's sheath at his belt. His metal armor is calmer and fits him, and his cape looks like a cape.
 
-  ![The knight in golden armor before and after: the feather crown and the spikes are much smaller and the glow is gone, his legs are bigger, his cape is one red cloth with a golden hem, and the sword's sheath hangs at his belt instead of standing on his back](docs/pictures/calm.jpg)
+  ![The knight in golden armor before and after: the feather crown and the spikes are much smaller and the glow is nearly gone, his legs are bigger, his cape is one red cloth with a golden hem, and the sword's sheath hangs at his belt instead of standing on his back](docs/pictures/calm.jpg)
 
 - **2.14.0** The big finish of a weapon combo hurts whom its picture reaches.
 - **2.13.0** Bosses resist big hits.

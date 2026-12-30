@@ -15,6 +15,8 @@
      and when he lies the sheath lies along him instead of standing up into the air;
    - on the sled, where he sits on a pose "in the air" and the sheath would hang straight down through the sled, it lies on the sled behind him
      (the pose names the floor for the sheath: sfl);
+   - in the sling's pouch, where he sits on the ground on a pose "in the air" and leans back, neither the sheath's end nor the cape's hem hangs through the
+     ground: the sheath rests on the pouch's rim and the cape ends on the ground (the pose names the floors: sfl for the sheath, cfl for the cape);
    - a finishing scene is painted to its end without an error, with the sword in his hand and with it put away (for some pictures the knight is drawn
      there without a pose; an earlier form of the sheath's rule fell over there, and tests that do not paint could not see it). */
 /* (the helpers below are the photo kit's, bh/lib.js, copied in so the test stands alone) */
@@ -70,19 +72,23 @@ const errs=()=>(window.__errs||[]).concat(scErr?['scene: '+scErr]:[],oqErr?['sea
 try{
 const PCS=['helm','chest','legs','boots'];
 const Z=4,OX=70,OY=105,CW=110*Z,CH=120*Z,c=document.createElement('canvas');c.width=CW;c.height=CH;const cx=c.getContext('2d',{willReadFrequently:true});
-let SH=null,LEG=null,BODY=null,CAPE=null,GRIP=null,BARE=0,R=null,FLR=null,SLED=null;   /* FLR: the floor, where the test knows it better than P.y (a fall out of the air) */
+let SH=null,LEG=null,BODY=null,CAPE=null,GRIP=null,BARE=0,R=null,FLR=null,SLED=null,FLG=null;   /* FLG: the sling ride: the sheath's end and the cape's hem, px under his place */   /* FLR: the floor, where the test knows it better than P.y (a fall out of the air) */
 const s0=stSheath,l0=hxLeg,h0=hxHips,cape0=hxCape,w0=weapon2,p0=stowPic,d0=drawP;
 const un=(m,x,y)=>[+((m.a*x+m.c*y+m.e)/Z-OX).toFixed(1),+((m.b*x+m.d*y+m.f)/Z-OY).toFixed(1)];
 /* on the test's own canvas: where the sheath, the legs, the hips, the cape and a stowed sword are painted; in play (R): how far the sheath's two ends are from the floor */
-stSheath=function(w){if(w===0){const m=g.getTransform();if(SLED&&SLED.b)SLED.en=(m.b*59.4+m.f-SLED.b.f)/SLED.b.d;if(g===cx)SH={mouth:un(m,4.6,0),end:un(m,59.4,0)};else if(R&&R.b&&(P.on||FLR!==null)){const y=L=>(m.b*L+m.f-R.b.f)/R.b.d-(FLR!==null?FLR:P.y),e=y(59.4),o=y(4.6);R.n++;if(e>R.max){R.max=e;R.at=R.t}R.up=Math.max(R.up,o-e);R.mouth=Math.max(R.mouth,o)}}return s0.apply(this,arguments)};
+stSheath=function(w){if(w===0){const m=g.getTransform();if(SLED&&SLED.b)SLED.en=(m.b*59.4+m.f-SLED.b.f)/SLED.b.d;if(FLG&&FLG.b)FLG.en=(m.b*59.4+m.f-FLG.b.f)/FLG.b.d;if(g===cx)SH={mouth:un(m,4.6,0),end:un(m,59.4,0)};else if(R&&R.b&&(P.on||FLR!==null)){const y=L=>(m.b*L+m.f-R.b.f)/R.b.d-(FLR!==null?FLR:P.y),e=y(59.4),o=y(4.6);R.n++;if(e>R.max){R.max=e;R.at=R.t}R.up=Math.max(R.up,o-e);R.mouth=Math.max(R.mouth,o)}}return s0.apply(this,arguments)};
 hxLeg=function(hx,hy,t,k2,L,fr,vp,al,ab,fx){if(g===cx){const m=g.getTransform();LEG=[Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)]}
  if(SLED&&SLED.b){/* toe and heel of this foot, in px under his place */const m=g.getTransform(),a=t+k2,ax=hx-Math.sin(t)*11-Math.sin(a)*8.6,ay=hy+Math.cos(t)*11+Math.cos(a)*8.6,b=a+(fx||0),q=(x,y)=>{const u=ax+x*Math.cos(b)-y*Math.sin(b),v=ay+x*Math.sin(b)+y*Math.cos(b);return(m.b*u+m.d*v+m.f-SLED.b.f)/SLED.b.d};SLED.so.push(q(10.4,5.4),q(-4.4,5.4))}
  return l0.apply(this,arguments)};
 hxHips=function(){if(g===cx){const m=g.getTransform();BODY=[Math.hypot(m.a,m.b),Math.hypot(m.c,m.d)]}return h0.apply(this,arguments)};
-hxCape=function(){if(g===cx)CAPE={m:g.getTransform(),a:[].slice.call(arguments),ss:g.strokeStyle,lw:g.lineWidth};if(BARE)return;return cape0.apply(this,arguments)};
+hxCape=function(){if(g===cx)CAPE={m:g.getTransform(),a:[].slice.call(arguments),ss:g.strokeStyle,lw:g.lineWidth};if(BARE)return;
+ if(FLG&&FLG.b){/* the lowest point of the cape's outline: its first path, end points and the middle between a control point and its end */const q0=g.quadraticCurveTo,m0=g.moveTo,c0=g.closePath,m=g.getTransform(),B=FLG.b;let on=1,mx=-1e9;const see=(x,y)=>{if(on)mx=Math.max(mx,(m.b*x+m.d*y+m.f-B.f)/B.d)};
+  g.quadraticCurveTo=function(a,b,c,d){see(c,d);see((a+c)/2,(b+d)/2);return q0.apply(this,arguments)};g.moveTo=function(x,y){see(x,y);return m0.apply(this,arguments)};g.closePath=function(){on=0;return c0.apply(this,arguments)};
+  try{return cape0.apply(this,arguments)}finally{g.quadraticCurveTo=q0;g.moveTo=m0;g.closePath=c0;FLG.hem=mx}}
+ return cape0.apply(this,arguments)};
 weapon2=function(){if(BARE&&g===cx)return;return w0.apply(this,arguments)};
 stowPic=function(w,by,n,en,p){if(g===cx){if(w===0&&n>=0&&p)GRIP=un(g.getTransform(),p.x,p.y+by);if(BARE)return}return p0.apply(this,arguments)};
-drawP=function(){if(R)R.b=g.getTransform();if(SLED){SLED.b=g.getTransform();SLED.so=[];SLED.en=null;SLED.sit=PZ&&PZ.air&&PZ.y>=10?1:0}return d0.apply(this,arguments)};
+drawP=function(){if(R)R.b=g.getTransform();if(FLG){FLG.b=g.getTransform();FLG.en=null;FLG.hem=null}if(SLED){SLED.b=g.getTransform();SLED.so=[];SLED.en=null;SLED.sit=PZ&&PZ.air&&PZ.y>=10?1:0}return d0.apply(this,arguments)};
 const clear=()=>{cx.setTransform(1,0,0,1,0,0);cx.clearRect(0,0,CW,CH)};
 const paint=()=>{clear();const S0=S;S=Z;try{cx.setTransform(Z,0,0,Z,0,0);onto(cx,()=>{const x=P.x,y=P.y;P.x=0;P.y=0;try{g.translate(OX,OY);d0()}finally{P.x=x;P.y=y}})}finally{S=S0}return cx.getImageData(0,0,CW,CH).data.slice()};
 const box=d=>{let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;for(let y=0;y<CH;y++)for(let x=0;x<CW;x++)if(d[(y*CW+x)*4+3]>128){if(x<x0)x0=x;if(x>x1)x1=x;if(y<y0)y0=y;if(y>y1)y1=y}return{l:+(x0/Z-OX).toFixed(1),r:+(x1/Z-OX).toFixed(1),t:+(y0/Z-OY).toFixed(1),b:+(y1/Z-OY).toFixed(1)}};
@@ -141,6 +147,14 @@ for(const [label,w,put] of [['on the ground',[0,1],()=>{P.x=420;P.y=G;P.on=true;
  if(ok){SLED={b:null,so:[],en:null,sit:0};frames(s.dur+1,()=>{if(cut!==s)return true;const q=SLED;if(q.en!==null&&q.so.length&&q.sit){n++;mx=Math.max(mx,q.en-Math.max(...q.so))}q.en=null;q.so=[]});SLED=null}
  scenes(0);cut=null;window.__noFast=0;BH.data.sled={theme:th,pictures:n,endUnderLowestSole:+mx.toFixed(1)};
  rec('on the sled the sheath lies on the sled behind him: while he sits its end is at most 3 px lower than his lowest sole',ok&&n>60&&mx<=3,[ok,n,+mx.toFixed(1)])}
+/* ---- 4b. the sling ride: he sits in the pouch on the ground, on a pose "in the air", his place 14 px under the ground line (y 0 of that scene; he is drawn 1.06
+   times as large). What hangs went through the ground there: the sheath, and the cape, which swings down behind him as he leans back ---- */
+{window.__noFast=1;const def=(s,goal,t,o)=>Object.assign({s,kind:'normal',goal,th:t,name:'Test',haz:'',chest:false,forge:false},o||{});
+ fresh({w:[0,1],all:0});scenes(0);setupStage(5,def(5,'clear','meadow'));cut=null;gs.ev=null;const from=CUR,th=Object.keys(TH).find(t=>!/^castle$|^oq/.test(t)&&+JN.jeFling.pick(def(5,'clear','meadow'),def(9,'clear',t))>0)||'sunset';
+ setupStage(9,def(9,'clear',th));cut=null;gs.ev=null;P.w=0;stats();P.hp=P.mh;scenes(1);jnBegin(from,'jeFling');const s=cut,ok=!!s&&s.jn==='jeFling'&&typeof jefWay==='function';let sm=-99,cm=-99,n=0;
+ if(ok){FLG={b:null,en:null,hem:null};frames(JEF.T.rel+.2,()=>{if(cut!==s)return true;const q=FLG,w=jefWay(s.t);if(q.en!==null&&q.hem!==null&&w.how==='sit'&&!(w.k>0)&&s.t>JEF.T.sit+.05){const gr=-w.y/1.06;n++;sm=Math.max(sm,q.en-gr);cm=Math.max(cm,q.hem-gr)}q.en=null;q.hem=null});FLG=null}
+ scenes(0);cut=null;window.__noFast=0;BH.data.sling={theme:th,pictures:n,sheathEndUnderGround:+sm.toFixed(1),capeHemUnderGround:+cm.toFixed(1)};
+ rec('in the sling\'s pouch neither the sheath nor the cape hangs through the ground: while he sits, the sheath\'s end and the cape\'s hem are over it',ok&&n>30&&sm<=0&&cm<=0,[ok,n,+sm.toFixed(1),+cm.toFixed(1)])}
 /* ---- 5. a finishing scene, painted. For some pictures the knight is drawn there without a pose of the scene's own; an earlier form of the sheath's floor rule
    fell over exactly there, and the tests that do not paint could not see it ---- */
 for(const [label,w] of [['the sword in his hand',[0,1]],['the sword put away',[1,0]]]){let err='',n=0,sc=0;
@@ -148,7 +162,7 @@ for(const [label,w] of [['the sword in his hand',[0,1]],['the sword put away',[1
  scenes(0);keysUp();
  rec('a finishing scene, '+label+', is painted to its end without an error',!err&&n>300&&sc>30,[err,n,sc])}
 }finally{stSheath=s0;hxLeg=l0;hxHips=h0;hxCape=cape0;weapon2=w0;stowPic=p0;drawP=d0}
-if(typeof note==='function'){note('fall on the ground',BH.data['fall on the ground']);note('fall out of the air',BH.data['fall out of the air']);note('sled',BH.data.sled)}
+if(typeof note==='function'){note('fall on the ground',BH.data['fall on the ground']);note('fall out of the air',BH.data['fall out of the air']);note('sled',BH.data.sled);note('sling',BH.data.sling)}
 rec('no error',!errs().length,errs());
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 {const out={steps:BH.steps,data:BH.data,errors:errs()};window.__noCamp=1;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
