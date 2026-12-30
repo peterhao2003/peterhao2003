@@ -1,5 +1,5 @@
 /* A player still hammering E sees the Victory screen (found in the bug hunt of 2026-12-22). The first part is the hunt's small toolbox, then the test.
-   Since 2.17.0 the screen begins with the knight's entrance (scenes on, as here): E pressed after its first 0.8 s ends the entrance, and the settled screen
+   Since 2.17.0 the screen begins with the knight's entrance (scenes on, as here): E pressed once he has landed (after its first 1.1 s) ends the entrance, and the settled screen
    then stays up for another 0.8 s before E goes on into the endless isles */
 (function(){
 /* bh/lib.js: stands in front of your test, inside the same function: every name here is yours to use, and none can clash with the game's.
@@ -53,7 +53,7 @@ const errs=()=>(window.__errs||[]).concat(scErr?['scene: '+scErr]:[],oqErr?['sea
 
 try{
 /* C2: the player keeps attacking (E, four times a second) while the Count crumbles. The Victory screen must stay up long enough to be read: first the
-   entrance (E does nothing in its first 0.8 s), then, once an E has ended it, the settled screen for at least another 0.75 s; E pressed on it a second
+   entrance (E does nothing until he has landed, its first 1.1 s), then, once an E has ended it, the settled screen for at least another 0.75 s; E pressed on it a second
    later still starts the endless isles */
 for(const how of ['watched','skipped']){
  hst=0;fresh({d:0,w:[0,2]});scenes(1);castle();P.x=B.x-70;P.f=1;B.hp=1;B.guard=0;B.s='idle';B.t=2;
