@@ -1989,9 +1989,12 @@ function airBurst(z){sw6one('air_burst',{x:z.x,v:clamp(.4+z.r/200,.4,.95),p:clam
    the combo's share), shut by heldEnd and cboEnd. Some of a skill lands after that: for CAPT seconds a blow still belongs to the use if it is of the
    kind 'A' (only skills have it: arrows, crescents, the sword's last cross) or is marked CAPS. Marked are the trident's skill (trHit: shield, bubbles of
    3.2 s, slam, burst, spouts), the ground waves of the axe's slam and of Thunderfall (capWv puts them into CAPW; a set beside them and no field on them, so a wave is
-   the same object it was) and whatever a skill left to after() (Thunderfall's cracks; cq of a timer): both are asked at the moment they are made. Not held back: anybody who is not a boss, plain blows, the Air Smash, a throw, fire and bleeding; and
+   the same object it was) and whatever a skill left to after() (Thunderfall's cracks; cq of a timer): both are asked at the moment they are made.
+   The Storm perk's lightning (zap: every fourth hit, a deferred hit of the kind 'X') belongs to the use if the blow that set it off did (CAPL, handed to zap), and then counts
+   once, without the hero's multipliers (CAPZ): it is his bonus as well, but extra hits and no multiplier. Not held back: anybody who is not a boss, plain blows, the Air Smash, a throw, fire and bleeding; and
    nothing at all while the Debug tab sets the damage (dbxDm). */
-const CAPD=.12,CAPH=.08,CAPT=3.5;let CAPU=null,CAPK=0,CAPS=0;   /* CAPK: a combo's own strike is being dealt (cboHurt); CAPS: a skill's own late hit of another kind than 'A' is being dealt */
+const CAPD=.12,CAPH=.08,CAPT=3.5;let CAPU=null,CAPK=0,CAPS=0,CAPZ=0,CAPL=0;   /* CAPK: a combo's own strike is being dealt (cboHurt); CAPS: a skill's own late hit of another kind than 'A' is being dealt;
+   CAPZ: that hit is the Storm perk's lightning, set off by a blow of the use; CAPL: what capCut said of the last blow, 1 = it belongs to a use */
 const capBoss=o=>o===B?B:o.mini?o:o.t==='oqt'&&o.oq&&o.oq.tg?o.oq:null,capMh=b=>b.tg?b.tg.reduce((s,q)=>s+(q.oqPt?0:q.mh),0):b.mh;
 function capOpen(){CAPU={on:1,duo:0,w:P.w,H:CBOH[P.w],p:CAPH,m:new Map(),M:new Map(),t0:ST.time,t1:0}}
 function capDuo(H){const u=CAPU&&ST.time>=CAPU.t0&&(CAPU.on||ST.time<=CAPU.t1)?CAPU:(CAPU={m:new Map(),t0:ST.time,t1:0});u.on=1;u.duo=1;u.H=H;u.p=CAPD;u.M=new Map()}
@@ -1999,10 +2002,12 @@ function capShut(){const u=CAPU;if(u&&u.on){u.on=0;u.t1=ST.time+CAPT}}
 const CAPW=new WeakSet();function capWv(){if(capLive())for(let i=1;i<=2&&i<=pw.length;i++)CAPW.add(pw[pw.length-i])}   /* the two ground waves just pushed belong to the running skill */
 function capLive(){const u=CAPU;return u&&u.on&&(u.duo?P.sk0==='cbo':P.sk0===SKN[u.w]||P.sk0==='swarm')?1:0}   /* a skill or a combo is running right now */
 /* a: the blow with every bonus but P.mul; f: the same blow before the hero's own bonuses; k: its kind. Gives a back, lowered if the use is over its share */
-function capCut(o,a,f,k){const u=CAPU;if(!u||!(a>0)||!(f>0)||!(P.mul>0))return a;const b=capBoss(o);if(!b||dbxDm()!==1)return a;
+function capCut(o,a,f,k){CAPL=0;const u=CAPU;if(!u||!(a>0)||!(f>0)||!(P.mul>0)||dbxDm()!==1)return a;
  if(u.on&&!CAPK&&!capLive())capShut();   /* the skill was cut short without heldEnd (a scene, a stun) */
  if(!u.on){if(ST.time>u.t1||ST.time<u.t0){CAPU=null;return a}if(k!=='A'&&!CAPS)return a}
+ CAPL=1;const b=capBoss(o);if(!b)return a;
  let M=u.M.get(b);if(M===undefined){M=Math.max(1,(u.p*capMh(b)-(u.duo?u.m.get(b)||0:0))/u.H);u.M.set(b,M)}
+ if(CAPZ)M=1;   /* the perk's lightning is extra hits and no multiplier: inside a use it counts once, or it would add half a use again */
  const f1=f*(P.wolf&&P.hp<P.mh*.5?1.1:1)*(P.airD&&!P.on?1+P.airD:1)*(P.fish&&wtIn(P)?1.2:1);
  if(a*P.mul>f1*M*1.0000001)a=f1*M/P.mul;
  u.m.set(b,(u.m.get(b)||0)+a*P.mul);return a}
@@ -2216,11 +2221,11 @@ function hurtFoe(o,a,k){if(!OQHP)a*=dbxDm();if(o.oq&&o.oq.pz&&!OQHP){const w=a;a
  if(P.lust>0)a*=1+.25*bm('lust');if(bo('combo'))a*=1+bm('combo')*Math.min(.4,.04*(P.cbn||0));if(P.wolf&&P.hp<P.mh*.5)a*=1.1;if(P.airD&&!P.on)a*=1+P.airD;
  if(P.fish&&wtIn(P))a*=1.2;let crit=false;if(k!=='X'&&P.crit&&rnd()<P.crit){a*=2;crit=true}
  if(o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0;sfx('dagger_pull',{x:o.x,p:1.2});pops.push({x:o.x,y:cy(o)-40,t:'Dagger knocked loose!',l:1,c:'#c58bff'})}   /* a thief that is hit lets go of the dagger */
- a=capCut(o,a,cq0,k);dmg(o,a,col,crit);if(k==='A'||k==='Q')o.gxC=WP[P.w].hc;sw2Hit(o,a,k,crit);o.hf=.12;if(SRQ)o.gxlz=T;
+ a=capCut(o,a,cq0,k);const cqz=CAPL;dmg(o,a,col,crit);if(k==='A'||k==='Q')o.gxC=WP[P.w].hc;sw2Hit(o,a,k,crit);o.hf=.12;if(SRQ)o.gxlz=T;
  zhFoe(o,k,a);shake=Math.max(shake,k==='H'||k==='Q'?8:3);
  if(k==='H'||k==='A'||crit){const an=(rnd()-.5)*1.5,c0=Math.cos(an)*38*(o.sc||1),s0=Math.sin(an)*38*(o.sc||1);if(k!=='H'&&!THQ)streak(o.x-c0,cy(o)-s0,o.x+c0,cy(o)+s0,k==='A'?WP[P.w].hc:col,5,.2)}hst=Math.max(hst,k==='H'||k==='Q'?.07:.03);
  if(k!=='X'){P.cbn=(P.cbn||0)+1;P.cbt=2;{const hb=k==='H'||k==='Q'?bm('burn'):0;if(P.ember||hb)o.bn=Math.max(o.bn||0,3*Math.max(1,hb))}/* Hot Iron: 3 s of fire, 4.5 s with 2 copies, 6 s with 3 */if(P.frost&&(k==='H'||k==='Q'))o.ch=3;
-  if(P.stm&&++P.hc>=4){P.hc=0;zap(o)}}
+  if(P.stm&&++P.hc>=4){P.hc=0;zap(o,cqz)}}
  if(o.omk&&!o.dead&&OMH[o.t])OMH[o.t](o,k);
  afterHit(o);return true}
 /* ---------- Storm's Rage's lightning (the owner: "all attacks are blue thunder") ----------
@@ -2623,8 +2628,8 @@ function srBoltFire(a,held){
  SRQ=1;try{for(const e of ends)if(e.o){if(held)P.hs.push(e.o);if(hurtFoe(e.o,held?SRK.hd:SRK.d,'Q'))stun(e.o,held?SRK.hs:SRK.s)}
   for(const e of ends)for(const o of foes(1))if(!sp.includes(o)&&Math.hypot(o.x-e.x,cy(o)-e.y)<er+(o===B?30:0)){sp.push(o);hurtFoe(o,SRK.e,'Q')}}finally{SRQ=0}
  if(wet&&!held)srSea(x0,y0,SRW.sb,sp)}
-function zap(o){sfx('sw2_zap',{x:o.x});const L=P.stm,x=o.x,y=cy(o);bolts.push({x,y,l:.22,sd:rnd()*100});flash=Math.max(flash,.1);
- defer(()=>{foes(1).forEach(t=>{if(Math.abs(t.x-x)<75&&Math.abs(cy(t)-y)<90)hurtFoe(t,14+5*L,'X')})})}
+function zap(o,cz){sfx('sw2_zap',{x:o.x});const L=P.stm,x=o.x,y=cy(o);bolts.push({x,y,l:.22,sd:rnd()*100});flash=Math.max(flash,.1);
+ defer(()=>{const c0=CAPS,z0=CAPZ;CAPS=CAPZ=cz?1:0;try{foes(1).forEach(t=>{if(Math.abs(t.x-x)<75&&Math.abs(cy(t)-y)<90)hurtFoe(t,14+5*L,'X')})}finally{CAPS=c0;CAPZ=z0}})}   /* cz: set off by a blow of a skill or combo (capCut) */
 function clearEnemies(){enemies.forEach(o=>{if(!o.dead&&o.stuck>0){for(let i=0;i<o.stuck;i++)dropDagger(o.x,cy(o));o.stuck=0}if(!o.dead&&o.loot>0){for(let i=0;i<o.loot;i++)dropDagger(o.x,cy(o));o.loot=0}});enemies=[]}
 function check(){
  if(!B||B.s==='dying')return;

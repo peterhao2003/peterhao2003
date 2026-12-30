@@ -1,10 +1,11 @@
-/* Against a boss (the Count, a mini boss, a sea boss) one use of a skill takes 8% of its whole health at most and one weapon combo 12%, however strong
-the hero has become; and never less than the same use without any bonus. The owner, 2026-12-29: "try to balance atks so that you don't kill boses too
+/* Against a boss (the Count, a mini boss, a sea boss) the hero's own bonuses stop counting once one use of a skill takes about 8% of the boss's whole
+health, one weapon combo about 12%; and a use is never weaker than the same use without any bonus. The owner, 2026-12-29: "try to balance atks so that you don't kill boses too
 easily", "make some abilites do a set amount of damage against bosses like a cap". Every skill (tapped and held) and all 56 combos are played with real
 key presses on the Golem (Hard and Easy), the Count and the Hydra, each three times: the hero's bonuses switched off, on, off again. What a hero
 without a bonus does must equal 2.12.0 to the hundredth (the table OLD was measured there with this test). Also checked: what the cap leaves alone
 (somebody who is no boss, a plain heavy blow, a staggered boss's 1.6, the Debug tab's damage), a combo begun late, and hits that land after the skill
-(the trident's bubbles), and a vampire's Bat Swarm. Fails on 2.12.0 (eleven checks). (2.13.0) */
+(the trident's bubbles), a vampire's Bat Swarm, the Storm perk's lightning, and a hero with every skill, boon, perk and relic. Fails on 2.12.0
+(thirteen checks). (2.13.0) */
 /* (the helpers below are the photo kit's, bh/lib.js, copied in so the test stands alone) */
 (function(){
 /* bh/lib.js: stands in front of your test, inside the same function: every name here is yours to use, and none can clash with the game's.
@@ -152,6 +153,31 @@ const Mh=(mh,w)=>Math.max(1,.08*mh/H[w]),Md=(mh,a,b)=>Math.max(1,.12*mh/(1.35*(H
  rec('a combo begun late, after 1.5 s of the held skill: the skill\'s part comes off the combo\'s share, together 12% of the Golem',l[0]>0&&sh>11.5&&sh<12.6,{took:l[0],share:r2(sh)})}
 {stage('sea1',2);const [n,g]=both('T',6),m=most(g);
  rec('the trident\'s tapped skill in the water puts the crab in bubbles that hurt for 3 s after the skill: every one of those hurts is held back too',n[0]>10&&seq(g).length>=5&&seq(g).length===seq(n).length&&m<=Mh(10800,6)*1.002&&m>Mh(10800,6)*.98,{plain:n[0],built:g[0],most:r2(m),M:r2(Mh(10800,6))})}
+/* the Storm perk: every fourth hit sets off lightning, a hit of its own a moment later. Set off by a blow of a use it belongs to the use, also when it lands after the skill
+   (the rapier's crescents are still in the air then), and counts once: 39 at level 5, without the hero's multipliers */
+{stage('golem',2);SAVE.perks=[...new Set(SAVE.perks.concat(['storm']))];SAVE.pl.storm=5;SAVE.pe=['glass','storm'];P.pk=['glass','storm'];stats();P.crit=0;
+ const zp0=zap;let zc=0;zap=function(){zc++;return zp0.apply(this,arguments)};const out=[],bad=[];
+ for(const w of [5,0,4]){PLAIN=1;P.hc=0;const n=use('G',w);PLAIN=0;P.hc=0;zc=0;const g=use('G',w),z=zc;PLAIN=1;P.hc=0;const n2=use('G',w);PLAIN=0;
+  const nm=Math.max(n[0],n2[0]),M=Mh(7200,w),top=M*(nm-39*z)+39*z;out.push([w,nm,g[0],z,r2(top),r2(g[0]/MH*100)]);if(!(z>=1)||g[0]>top*1.002+.02||g[0]<nm||g[0]>.125*MH)bad.push([w,nm,g[0],z,r2(top)])}
+ zap=zp0;note('storm perk: weapon, plain, built, bolts, the most allowed, share %',out);
+ rec('the Storm perk\'s lightning, set off by a blow of a skill, belongs to the skill: the rapier\'s, the sword\'s and the daggers\' held skill take M times their own hits and each bolt once, the bolts of late crescents too',P.stm===5&&!bad.length,{stm:P.stm,bad,out})}
+/* a hero with EVERYTHING a run can give: all six skills at 10, every boon at its highest level, Glass Cannon and one more perk at 5, as many relics as he may wear, every
+   forge visit, Lucky's crits. Every perk beside Glass Cannon and every relic in turn. What is above 8% and 12% here is the fight's or burns on: the axe's own slam breaks the
+   guard (1.6), and fire (the Hot Iron boon after an axe, trident or storm skill, the Ember relic after any hit) burns 4 a second times his bonuses for 3 to 6 s more, like
+   after a plain heavy blow: up to 5.7% of the Golem. WHOEVER ADDS A BOON, PERK OR RELIC THAT HITS: if this fails, a new kind of hit goes past capCut (see the notes). */
+{const RK=Object.keys(RL),PKS=Object.keys(PK).filter(k=>k!=='glass'),CAP=Math.max(1,typeof relCap==='function'?relCap():2),OUT=[];
+ const n=Math.max(PKS.length,Math.ceil(RK.length/CAP));let wG=0,wD=0,lG=1e9,lD=1e9;
+ for(let L=0;L<n;L++){const pk=['glass',PKS[L%PKS.length]],rl=[];for(let j=0;j<CAP;j++)rl.push(RK[(L*CAP+j)%RK.length]);
+  stage('golem',2);for(const s of SK)P.sk[s.k]=10;for(const q in BOONS)P.bo[q]=BOONS[q].max;
+  SAVE.perks=[...new Set(SAVE.perks.concat(pk))];for(const k of pk)SAVE.pl[k]=5;SAVE.pe=pk.slice();P.pk=pk.slice();SAVE.relics=[...new Set(SAVE.relics.concat(rl))];SAVE.eq=rl.slice();P.eq=rl.slice();
+  stats();const cr=P.crit;Object.defineProperty(P,'crit',{get(){return cr},set(v){},configurable:true});   /* prep sets crit to 0: here Lucky keeps its crits */
+  const row={perks:pk.join('+'),relics:P.eq.join('+'),mul:r2(P.mul),crit:r2(cr),G:[],D:[]};
+  for(let w=0;w<8;w++){tg[0].hp=1e9;use('G',w);row.G.push(r2((1e9-tg[0].hp)/MH*100))}
+  for(const [a,b] of [[0,2],[2,0],[4,5],[6,1],[7,0],[3,4],[5,7],[1,6]]){tg[0].hp=1e9;use('D',a,b);row.D.push(r2((1e9-tg[0].hp)/MH*100))}
+  wG=Math.max(wG,...row.G);wD=Math.max(wD,...row.D);lG=Math.min(lG,...row.G);lD=Math.min(lD,...row.D);OUT.push(row)}
+ note('a hero with everything, % of the Hard Golem lost per held skill (8 weapons) and per combo (8 pairs), by loadout',OUT);
+ rec('a hero with every skill, boon, perk and relic (each perk and relic in turn, crits on): no held skill takes more than 18.5% of the Hard Golem and no combo more than 19.5%, fire that burns on included (without the cap: several times its health)',
+  OUT.length>=7&&wG<18.5&&wD<19.5&&lG>5&&lD>11.5,{loadouts:OUT.length,mostHeld:wG,mostCombo:wD,leastHeld:lG,leastCombo:lD})}
 rec('no error',!errs().length,errs());
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 {const out={steps:BH.steps,data:BH.data,errors:errs()};window.__noCamp=1;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
