@@ -18,7 +18,9 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;local
  {const x=GX0-cam,st=[];for(let y=96;y<=150;y+=6){const a=px(x-2.5,y),b=px(x+2.5,y);st.push(Math.abs(a[0]-b[0])+Math.abs(a[1]-b[1])+Math.abs(a[2]-b[2]))}
   rec('the chase: the red glow of the breaking edge has no hard side in the sky',x>20&&x<W-90&&med(st)<16,{x,st})}
  /* 3 */
- go('storm');fr(1.5,calm);P.x=300;fr(.6,calm);zones.push({bolt:1,x:cam+520,r:44,t:.5,m:1.05,d:0});pops.length=0;msg.l=0;draw();
+ /* measured without the rain: its 110 streaks are thrown with the game's own dice, and in about one run of 150 they stood in six of the eleven rows
+    measured (2 of 270 runs; 0 of 200 with the rain taken out). The rain is not what this check is about */
+ go('storm');fr(1.5,calm);P.x=300;fr(.6,calm);zones.push({bolt:1,x:cam+520,r:44,t:.5,m:1.05,d:0});pops.length=0;msg.l=0;amb.length=0;draw();
  {const x=520-44,st=[],k=W/cv.width;for(let y=60;y<=130;y+=7){let m=0,l=px(x-4,y);for(let u=x-4+k;u<=x+9;u+=k){const c=px(u,y);m=Math.max(m,(Math.abs(c[0]-l[0])+Math.abs(c[1]-l[1])+Math.abs(c[2]-l[2]))/k);l=c}st.push(Math.round(m))}zones.length=0;
   rec("the lightning's warning: the shaft of light has no hard side (the steepest step per unit across its edge)",med(st)<26,{st})}
  /* 4 */

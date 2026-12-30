@@ -1,4 +1,6 @@
-/* A player still hammering E sees the Victory screen (found in the bug hunt of 2026-12-22). The first part is the hunt's small toolbox, then the test */
+/* A player still hammering E sees the Victory screen (found in the bug hunt of 2026-12-22). The first part is the hunt's small toolbox, then the test.
+   Since 2.17.0 the screen begins with the knight's entrance (scenes on, as here): E pressed once he has landed (after its first 1.1 s) ends the entrance, and the settled screen
+   then stays up for another 0.8 s before E goes on into the endless isles */
 (function(){
 /* bh/lib.js: stands in front of your test, inside the same function: every name here is yours to use, and none can clash with the game's.
    The page's own loop stands still. Your test moves the game: ticks() = rules only (fast), frames() = the whole loop (input, rules, effects, camera, drawing). */
@@ -50,16 +52,23 @@ const size=(cw,cols)=>{BH.cw=cw;if(cols)BH.cols=cols};
 const errs=()=>(window.__errs||[]).concat(scErr?['scene: '+scErr]:[],oqErr?['sea: '+oqErr]:[]);
 
 try{
-/* C2: the player keeps attacking (E, four times a second) while the Count crumbles. The Victory screen must stay up long enough to be read;
-   E pressed on it a second later still starts the endless isles */
+/* C2: the player keeps attacking (E, four times a second) while the Count crumbles. The Victory screen must stay up long enough to be read: first the
+   entrance (E does nothing until he has landed, its first 1.1 s), then, once an E has ended it, the settled screen for at least another 0.75 s; E pressed on it a second
+   later still starts the endless isles */
 for(const how of ['watched','skipped']){
  hst=0;fresh({d:0,w:[0,2]});scenes(1);castle();P.x=B.x-70;P.f=1;B.hp=1;B.guard=0;B.s='idle';B.t=2;
  hit('e');frames(1.2,()=>{P.hp=P.mh;return B.s==='dying'});rec(how+': the blow fells the Count and his finishing move begins',B.s==='dying'&&!!SCN);
  if(how==='skipped'){frames(.6);hit('Enter')}
  let n=0,seen=0,sec=0;frames(16,()=>{if(!SCN){if(n%15===0)down('e');if(n%15===4)up('e')}n++;if(mode==='win'){seen++;sec+=1/60;if(seen===20)snap(how+': Victory, 1/3 s')}return seen>0&&mode!=='win'||sec>=.75});up('e');
+ const wnNow=()=>typeof WN==='undefined'?undefined:WN;   /* the entrance's state; a build before 2.17.0 has none */
  rec(how+': the Victory screen came',seen>0,{mode});
- rec(how+': it is still up 0.75 s later although E is pressed four times a second',mode==='win'&&sec>=.75,{mode,secondsUp:r2(sec),wv});
+ rec(how+': it is still up 0.75 s later although E is pressed four times a second, and the knight\'s entrance still runs',mode==='win'&&sec>=.75&&!!wnNow(),{mode,secondsUp:r2(sec),wv,WN:wnNow()});
  snap(how+': 0.75 s after the win, mode '+mode);
+ if(mode==='win'){frames(.6);hit('e');frames(.1)}
+ rec(how+': E a moment later ends the entrance: the settled Victory screen, not the endless isles yet',mode==='win'&&wnNow()===null,{mode,WN:wnNow(),wv});
+ n=0;sec=0;frames(2,()=>{if(n%15===0)down('e');if(n%15===4)up('e');n++;sec+=1/60;return mode!=='win'||sec>=.75});up('e');
+ rec(how+': the settled screen is still up 0.75 s later although E is pressed four times a second',mode==='win'&&sec>=.75,{mode,secondsUp:r2(sec),wv});
+ snap(how+': the settled screen, mode '+mode);
  if(mode==='win'){frames(.6);hit('e');frames(.2)}
  rec(how+': E on the Victory screen a moment later starts the endless isles',mode==='play'&&wv===NS+2,{mode,wv});
 }

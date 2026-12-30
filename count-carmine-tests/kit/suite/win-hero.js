@@ -6,7 +6,12 @@
    the boots, a hand on the front end of each arm of the throne, both elbows out, and a face that is its own mirror image with two eyes.
    The weapons are put down on the steps (the owner: "make it so that the weapons are droped on the staors"): nothing in the hand or slung on
    the back; each carried weapon lying where it would come to rest, never sunk into the steps, behind the statistics panel or in the title. The
-   panel names race, shield and armor. On a build with the old side view this test runs through and fails */
+   panel names race, shield and armor. On a build with the old side view this test runs through and fails.
+   2.17.0 (the owner, on a sheet of the seated hero alone: "make his leggs bigger", "also rework the throne animation to a better one"): his boots stand on
+   the lower step now and his shins are VTK units longer; everything from the knees up is VTK higher above the soles than it was, and on the screen where
+   it was. So the heights measured above the knees (knees, elbows, shoulders, the face) are taken VTK higher, the shin is measured where it is bare, the
+   boots' box on the screen is the lower step's, and one measure is new: how much leg there is below the knees (on 2.16.0: 9.5 units, a doll standing
+   before the seat; this test fails there) */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
@@ -76,7 +81,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
     is solid (the shadow and a sylph's wings are not). Distances are in the hero's units (WINS px each) from the middle of the throne (x 400) and up from the
     soles (WINY); a tail or a fin sticks out on the right only, so outer edges are taken on the left; the rims of a sylph's wings are solid and hide
     where the arms end, so the elbows are measured on the other races */
- {const Q=2,U=FR?WINS:2.2,Y0=FR?WINY:G-26,bad={},all={},cw=W*Q,c=document.createElement('canvas');c.width=cw;c.height=H*Q;const x2=c.getContext('2d');
+ {const Q=2,U=FR?WINS:2.2,Y0=FR?WINY:G-26,K=typeof VTK==='number'?VTK:0,bad={},all={},cw=W*Q,c=document.createElement('canvas');c.width=cw;c.height=H*Q;const x2=c.getContext('2d');
   {for(const race of RK)for(const ar of [[],['helm','chest','legs','boots']]){setup({race,w:0,o:1,ar});T=50;x2.setTransform(1,0,0,1,0,0);x2.clearRect(0,0,cw,H*Q);x2.setTransform(Q,0,0,Q,0,0);if(FR)onto(x2,()=>vtHero(WINX,WINY,WINS));
    const a=x2.getImageData(0,0,cw,H*Q).data,at=(d,x,y)=>{const i=(y*cw+x)*4;return[d[i],d[i+1],d[i+2]]},far=(p,q)=>Math.abs(p[0]-q[0])+Math.abs(p[1]-q[1])+Math.abs(p[2]-q[2]);
    const row=u=>Math.round((Y0-u*U)*Q),own=(x,y)=>a[(y*cw+x)*4+3]>=200,mid=400*Q;
@@ -88,24 +93,31 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
    r.gap=+Math.min(...boot.map(q=>q[0][0]+q[1][0])).toFixed(1);r.even=+Math.max(...boot.map(q=>Math.abs(q[0][0]-q[1][0]))).toFixed(1);
    const cB=boot.reduce((s,q)=>s+(q[0][0]+q[0][1])/2,0)/3;r.bootC=+cB.toFixed(1);r.bootW=+Math.max(...boot.map(q=>q[0][1]-q[0][0])).toFixed(1);
    /* the left shin, from its outer edge inward (the tabard hangs between the shins): its middle stays over the boot's */
-   const cS=[6.4,7.4,8.4].map(u=>{const y=row(u),x1=Math.round(outL(u)*U*Q);let x=x1-1;while(x>0&&own(mid-x-1,y))x--;return(x1+x)/2/Q/U});r.shin=+Math.max(...cS.map(v=>Math.abs(v-cB))).toFixed(1);r.knee=+outL(14).toFixed(1);
+   const cS=[11.4,12,12.6].map(u=>{const y=row(u),x1=Math.round(outL(u)*U*Q);let x=x1-1;while(x>0&&own(mid-x-1,y))x--;return(x1+x)/2/Q/U});r.shin=+Math.max(...cS.map(v=>Math.abs(v-cB))).toFixed(1);r.knee=+outL(14+K).toFixed(1);
+   /* the leg below the knee: going up from the soles, the first height at which the left leg is wider than a boot or a shin can be (9.5 units: the thigh, which reaches to the middle) */
+   {let v=99;for(let u=3;u<32;u+=.25){const y=row(u);let x=16*U*Q|0;while(x>0&&!own(mid-x-1,y))x--;const x1=x;while(x>0&&own(mid-x-1,y))x--;if((x1-x)/Q/U>=9.5){v=u;break}}r.leg=v}
    r.flat=[-1,1].map(d=>{let n=0,m=0;for(let x=Math.round(5.6*U*Q);x<10.8*U*Q;x++){m++;if(own(mid+d*x-(d<0?1:0),row(.7)))n++}return+(n/m).toFixed(2)});
-   if(race!=='sylph'){r.shoulder=+outL(35).toFixed(1);r.elbow=+outL(28.4).toFixed(1);r.out=+(r.elbow-r.shoulder).toFixed(1)}
+   if(race!=='sylph'){r.shoulder=+outL(35+K).toFixed(1);r.elbow=+outL(28.4+K).toFixed(1);r.out=+(r.elbow-r.shoulder).toFixed(1)}
    /* the face: its left half against its right half, and light beside dark (an eye and its pupil) where each eye is */
-   let n=0,m=0;for(let y=row(47);y<row(40.2);y++)for(let x=0;x<5.2*U*Q;x++){m++;if(far(at(a,mid+x,y),at(a,mid-1-x,y))>110)n++}r.mirror=+(n/m).toFixed(3);
-   const e=[-1,1].map(d=>{let lo=999,hi=0;for(let y=row(46.2);y<row(43.2);y++)for(let x=Math.round(1.6*U*Q);x<4.3*U*Q;x++){const c=at(a,mid+d*x-(d<0?1:0),y),v=c[0]*.3+c[1]*.6+c[2]*.1;lo=Math.min(lo,v);hi=Math.max(hi,v)}return hi-lo});r.eyes=[Math.round(Math.min(e[0],e[1])),Math.round(Math.abs(e[0]-e[1]))];
+   let n=0,m=0;for(let y=row(47+K);y<row(40.2+K);y++)for(let x=0;x<5.2*U*Q;x++){m++;if(far(at(a,mid+x,y),at(a,mid-1-x,y))>110)n++}r.mirror=+(n/m).toFixed(3);
+   const e=[-1,1].map(d=>{let lo=999,hi=0;for(let y=row(46.2+K);y<row(43.2+K);y++)for(let x=Math.round(1.6*U*Q);x<4.3*U*Q;x++){const c=at(a,mid+d*x-(d<0?1:0),y),v=c[0]*.3+c[1]*.6+c[2]*.1;lo=Math.min(lo,v);hi=Math.max(hi,v)}return hi-lo});r.eyes=[Math.round(Math.min(e[0],e[1])),Math.round(Math.abs(e[0]-e[1]))];
    all[race+(ar.length?'+':'')]=r;const no=[];if(!(r.gap>=8&&r.even<=.6))no.push('boots apart and even');if(!(r.bootC>=8&&r.bootC<=12&&r.bootW>=5&&r.bootW<=10))no.push('a boot on the left');if(!(r.flat[0]>.95&&r.flat[1]>.95))no.push('soles flat on the step');
-   if(!(r.shin<=1.5))no.push('shins straight down');if(!(r.knee>=cB+2&&r.knee<=17.5))no.push('knees over the boots');if(race!=='sylph'&&!(r.out>=2.5))no.push('elbows out');if(!(r.mirror<=.12))no.push('the face looks straight out');if(!(r.eyes[0]>90&&r.eyes[1]<30))no.push('two eyes alike');
+   if(!(r.shin<=1.5))no.push('shins straight down');if(!(r.leg>=14&&r.leg<=19))no.push('long legs below the knees');if(!(r.knee>=cB+2&&r.knee<=17.5))no.push('knees over the boots');if(race!=='sylph'&&!(r.out>=2.5))no.push('elbows out');if(!(r.mirror<=.12))no.push('the face looks straight out');if(!(r.eyes[0]>90&&r.eyes[1]<30))no.push('two eyes alike');
    if(no.length)bad[race+(ar.length?' in armor':'')]=[no,r]}}
-  out.data.pose=all;rec('seen from the front, every race, plain and armored: boots flat and apart, shins straight, knees over the boots, elbows out, the face straight at the player',!Object.keys(bad).length,bad)}
- /* 3g. the weapons lie in front of the hero, and the longest handles end at his feet: none of them covers a boot, each weapon on both sides, plain and armored
-    (pixels at twice the size; the outlines may touch) */
- {const Q=2,cw=W*Q,ch=H*Q,mk=f=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');q.setTransform(Q,0,0,Q,0,0);onto(q,f);return q.getImageData(0,0,cw,ch).data},over={};let worst=0;
+  out.data.pose=all;rec('seen from the front, every race, plain and armored: boots flat and apart, shins straight, long legs below the knees, knees over the boots, elbows out, the face straight at the player',!Object.keys(bad).length,bad)}
+ /* 3g. the weapons lie on the upper step and his shins hang down in front of it: the hero is painted over the weapons, and his legs hide no more than
+    the end of a handle. Only the two weapons that lie nearer the middle on the left (the axe and Storm's Rage, WINLA: their heads must stay clear of the
+    statistics panel) reach behind a leg at all; every other weapon keeps clear of him. Each weapon on both sides, plain and armored; the hero's and the
+    weapons' own pixels at twice the size, from the thighs down to the soles */
+ {const Q=2,cw=W*Q,ch=H*Q,mk=f=>{const c=document.createElement('canvas');c.width=cw;c.height=ch;const q=c.getContext('2d');q.setTransform(Q,0,0,Q,0,0);onto(q,f);return q.getImageData(0,0,cw,ch).data},over={};let worst=0,others=0;
   if(FR)for(const ar of [[],['boots','legs']]){setup({w:0,o:1,ar});T=50;const h=mk(()=>vtHero(WINX,WINY,WINS));for(const w of [0,1,2,3,4,5,6,7]){const o=(w+1)%8;setup({w,o,ar});const d=mk(()=>winArms());let n=0;
-    for(let y=Math.round((WINY-6*WINS)*Q);y<WINY*Q;y++)for(let x=374*Q;x<426*Q;x++){const i=(y*cw+x)*4+3;if(h[i]>=200&&d[i]>=60)n++}if(n)over[w+'/'+o+(ar.length?'+':'')]=n;worst=Math.max(worst,n)}}
-  out.data.boots=over;rec('no weapon on the steps covers a boot',FR&&worst<=12,over)}
+    for(let y=Math.round((WINY-21*WINS)*Q);y<WINY*Q;y++)for(let x=366*Q;x<434*Q;x++){const i=(y*cw+x)*4+3;if(h[i]>=200&&d[i]>=60)n++}if(n){over[w+'/'+o+(ar.length?'+':'')]=n;if(o!==2&&o!==7)others+=n}worst=Math.max(worst,n)}}
+  out.data.boots=over;rec('his legs hide no more than a handle\'s end (at most 240 dots at twice the size), and only of the axe and Storm\'s Rage on the left',FR&&worst>0&&worst<=240&&others===0,{over,others});
+  /* the order of the painting: every weapon before the hero */
+  setup({w:0,o:2});const V0=FR?vtHero:null,W2=weapon2,seq=[];if(FR)vtHero=function(){seq.push('h');return V0.apply(this,arguments)};weapon2=function(){seq.push('w');return W2.apply(this,arguments)};
+  try{draw1()}finally{if(FR)vtHero=V0;weapon2=W2}rec('the weapons are painted first and the hero over them (they lie behind his legs)',seq.join('')==='wwh',seq.join(''))}
  /* 3f. only the chest, the head and what hangs from them move with the breath: the hands and the boots stay where they are */
- {setup({race:'human',w:0,o:1});T=50;draw1();const a=px();T=50.7;draw1();const b=px(),head=diff(a,b,380,420,225,265),hands=diff(a,b,350,380,297,314)+diff(a,b,420,450,297,314),feet=diff(a,b,368,432,316,347);
+ {setup({race:'human',w:0,o:1});T=50;draw1();const a=px();T=50.7;draw1();const b=px(),head=diff(a,b,380,420,225,265),hands=diff(a,b,350,380,297,314)+diff(a,b,420,450,297,314),feet=diff(a,b,368,432,330,362);   /* the boots stand on the lower step since 2.17.0 */
   rec('the hero breathes: the head moves a little, the hands and the boots do not',head>20&&hands===0&&feet===0,{head,hands,feet})}
  /* 3c. nothing of the hero or the weapons (glowing at a high stage) reaches into the title */
  {setup({w:6,o:2,en:{6:30,2:30},race:'vampire',ar:['helm']});const A0=window.winArms;draw1();const a=px();if(A0)winArms=function(){};try{noHero(draw1)}finally{if(A0)winArms=A0}const b=px();
@@ -121,7 +133,7 @@ try{window.__noCamp=1;window.__noFast=1;window.requestAnimationFrame=()=>0;
   const look=o=>{setup(o);draw1();return box(px())};const A=look({w:0,race:'human'}),B1=look({w:0,race:'goblin'}),C=look({w:0,race:'human',ar:['helm','chest','legs','boots']}),E=look({w:0,race:'human',she:'lng'});
   rec('a different race, armor or a shield each change the picture on the throne',A!==B1&&A!==C&&A!==E,{A,B1,C,E})}
  /* 4b. each of the four armor pieces shows on its own, on every race, and the quiver rides behind the shoulder while the bow is one of the two weapons */
- {const same=[];for(const race of RK){setup({race,w:0,o:1});T=50;draw1();const a=px();for(const s of ['helm','chest','legs','boots']){setup({race,w:0,o:1,ar:[s]});T=50;draw1();const n=diff(a,px(),355,445,215,348);if(n<25)same.push([race,s,n])}}
+ {const same=[];for(const race of RK){setup({race,w:0,o:1});T=50;draw1();const a=px();for(const s of ['helm','chest','legs','boots']){setup({race,w:0,o:1,ar:[s]});T=50;draw1();const n=diff(a,px(),355,445,215,362);if(n<25)same.push([race,s,n])}}
   setup({w:0,o:1});T=50;draw1();const a=px();setup({w:0,o:3});T=50;draw1();const q=diff(a,px(),416,434,246,268);
   rec('each armor piece on its own shows on every race, and the bow brings its quiver',!same.length&&q>25,{same,q})}
  /* 5. a trident still in flight when the Count falls lies on the steps all the same, and the flight is left as it was */
