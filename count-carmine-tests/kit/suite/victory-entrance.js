@@ -16,10 +16,15 @@
      fall after he has landed and lie where the settled screen has them; VICTORY and the falling paper come only after that; the trophy's own clock
      stands until the entrance is over; the morning rises steadily from the landing and is complete before the end;
    - the settled screen painted twice in one tick is the same picture, and the entrance's last moment is the settled picture, pixel for pixel;
-   - keys by the defeat screen's rule: nothing acts in the first 0.8 s (WNK); then the first Enter, E, M, Tab, Esc or tap ends the entrance and leaves
-     the Victory screen up; a tap on a trophy during it opens no plate; an E that ended it starts E's own 0.8 s guard again, so a player hammering E
+   - keys by the defeat screen's rule: nothing acts until he has landed (the first 1.1 s, WNK: a player still hammering the attack key sees the leap
+     and the landing); then the first Enter, E, M, Tab, Esc or tap ends the entrance and leaves the Victory screen up; a tap on a trophy during it
+     opens no plate, a trophy's number does nothing then or right after; an E that ended it starts E's own 0.8 s guard again, so a player hammering E
      gets to read the settled screen before the endless isles begin;
-   - a painter's error inside the entrance ends it: the error is kept in scErr and the settled screen is painted in the same frame;
+   - once the ribbon of the keys is fully up (2.41 s, WNQ) a key or a click does what it does on the settled screen: no press is taken without
+     anything to see, and the moment the entrance ends by itself is no border for the keys (a press in its very last frame used to fall through to
+     the settled screen's keys while a press one frame earlier was taken);
+   - a painter's error inside the entrance ends it: the error is kept in scErr and the settled screen is painted in the same frame; the game's B,
+     which the screen takes away while the hall's own painter runs, comes back even when that painter throws;
    - four wins in other states (the blow struck in the air with the trident thrown; with the fists; a vampire in full plate with the dash key pressed
      three frames before; G held and the other weapon's key pressed, a shield on his arm): the entrance runs to its end without an error and the
      hero is left as he was;
@@ -139,10 +144,13 @@ if(NEW){
  {const s1=paint(),s2=paint();WN={t:WND-.002,d:1};const e1=paint();WN={t:WND-.002,d:-1};const e2=paint();WN=null;
   rec('the settled screen painted twice in one tick is the same picture (the painting throws no dice)',differ(s1,s2)===0,{px:differ(s1,s2)});
   rec('the last moment of the entrance is the settled picture, from either side: it ends without a jump',differ(s1,e1)===0&&differ(s1,e2)===0,{left:differ(s1,e1),right:differ(s1,e2)})}
- /* ---- 4. keys: nothing acts in the first 0.8 s; then the first one ends the entrance and only the next one acts ---- */
- {const K5=['Enter','e','m','Tab','Escape'],early=[],late=[];
-  for(const k of K5){WN={t:.3,d:1};keysUp();hit(k);frames(.05);early.push([k,mode,!!WN]);WN={t:1.3,d:1};keysUp();hit(k);frames(.05);late.push([k,mode,!!WN])}
+ /* ---- 4. keys: nothing acts until he has landed (the first 1.1 s, WNK); then the first one ends the entrance and only the next one acts; once the
+         ribbon of the keys is up (2.41 s, WNQ) a key or a click does what it does on the settled screen ---- */
+ const QK=typeof WNQ==='number'?WNQ:2.41;   /* the first build of 2.17.0 had no such moment: the test then runs on and fails by name */
+ {const K5=['Enter','e','m','Tab','Escape'],early=[],early2=[],late=[];
+  for(const k of K5){WN={t:.3,d:1};keysUp();hit(k);frames(.05);early.push([k,mode,!!WN]);WN={t:1,d:1};keysUp();hit(k);frames(.05);early2.push([k,mode,!!WN]);WN={t:1.3,d:1};keysUp();hit(k);frames(.05);late.push([k,mode,!!WN])}
   rec('Enter, E, M, Tab and Esc pressed 0.3 s into it do nothing: it runs on',early.every(q=>q[1]==='win'&&q[2]),early);
+  rec('nor pressed 1.0 s into it, as he lands: a player still hammering the attack key sees the leap and the landing',early2.every(q=>q[1]==='win'&&q[2]),early2);
   rec('each of them pressed 1.3 s into it ends it and leaves the Victory screen up',late.every(q=>q[1]==='win'&&!q[2]),late);
   /* a tap, on a trophy's place too */
   WN={t:.3,d:1};keysUp();mdown(0,TROX[0],TROY-40);frames(.05);mup(0,TROX[0],TROY-40);frames(.05);const c1=[mode,!!WN,TRO.open];
@@ -150,13 +158,31 @@ if(NEW){
   rec('a tap during it, even on a trophy, is a tap: nothing early, later it ends the entrance and opens no plate',c1.join()==='win,true,-1'&&c2.join()==='win,false,-1',{c1,c2});
   mdown(0,TROX[0],TROY-40);frames(.05);mup(0,TROX[0],TROY-40);frames(.3);const c3=TRO.open;mdown(0,TROX[0],TROY-40);frames(.05);mup(0,TROX[0],TROY-40);frames(.3);
   rec('on the settled screen the same tap opens the trophy\'s plate again',c3===0&&mode==='win',{c3,mode});
+  /* a trophy's number pressed during it is taken and does nothing, also right afterwards (the game remembers that key for 0.4 s) */
+  WN={t:1.3,d:1};keysUp();hit('1');frames(.02);const d1=[mode,!!WN,TRO.open];WN=null;frames(.1);const d2=TRO.open;TRO.open=-1;keysUp();
+  rec('a trophy\'s number pressed during it opens no plate, then or right after it, and does not end it',d1.join()==='win,true,-1'&&d2===-1,{d1,d2});
+  /* once the ribbon of the keys is up a click on a trophy is the settled screen's: its plate opens */
+  WN={t:QK+.02,d:1};keysUp();mdown(0,TROX[0],TROY-40);frames(.05);mup(0,TROX[0],TROY-40);frames(.05);const q1=[mode,TRO.open];TRO.open=-1;WN=null;
+  rec('once the ribbon of the keys is up (2.41 s) a click on a trophy opens its plate',q1.join()==='win,0',{q1});
   /* E after an E that ended it: not for another 0.8 s */
   WN={t:1.3,d:1};keysUp();hit('e');frames(.3);hit('e');frames(.05);const g1=mode;frames(.6);hit('e');frames(.2);
   rec('E ends the entrance, a second E 0.3 s later does nothing yet, one 0.9 s later goes on into the endless isles',g1==='win'&&mode==='play'&&wv===NS+2,{g1,mode,wv})}
+ /* the keys once the ribbon is up, in real time from a real win: they do what the ribbon says, and the moment the entrance ends by itself is no border
+    (in the first build of 2.17.0 a press one frame before the end was taken and one in the end's own frame fell through to the settled screen's keys) */
+ {const r=win();frames(4,()=>!WN||WN.t>=QK+.03);const at=WN?r2(WN.t):null;keysUp();hit('e');frames(.1);
+  rec('once the ribbon is up E goes on into the endless isles at once',r.win&&at!==null&&mode==='play'&&wv===NS+2&&WN===null,{at,mode,wv,WN})}
+ {const r=win();frames(4,()=>!WN||WN.t>=QK+.03);const at=WN?r2(WN.t):null;keysUp();hit('m');frames(.1);
+  rec('and M goes to the main menu at once',r.win&&at!==null&&mode==='title'&&WN===null,{at,mode,WN})}
+ {const r=win();frames(4,()=>!WN||WN.t>=WND-1/60-1e-6);const at=WN?r2(WN.t):null;keysUp();hit('m');frames(.1);
+  rec('M pressed in the last frames of the entrance does the same: the end of the entrance is no border for the keys',r.win&&at!==null&&mode==='title'&&WN===null,{at,mode,WN})}
  /* ---- 5. a painter's error ends the entrance and keeps the screen ---- */
  {scenes(1);const r=win();const H0=wnHero;let fr2;wnHero=function(){throw new Error('victory-entrance: wnHero fails on purpose')};
   try{WN={t:WNL+.1,d:1};scErr='';fr2=watch(()=>frames(.2))}finally{wnHero=H0}const er=scErr;scErr='';
   rec('a painter\'s error ends the entrance: kept in scErr, the settled Victory screen is painted in the same frame and stays',r.win&&er.indexOf('fails on purpose')>=0&&WN===null&&mode==='win'&&fr2.length>=12&&fr2[0].e<90&&fr2[1].e>=90&&fr2.slice(1).every(q=>q.e>=90&&q.h),{er:er.slice(0,120),WN,mode,e:fr2.slice(0,3).map(q=>q.e)})}
+ /* the hall's own painter failing inside the entrance (once): the screen borrows the game's B for that call and must give it back */
+ {const r=win();const J0=jxoLive,b0=B;let once=1;jxoLive=function(){if(once){once=0;throw new Error('victory-entrance: jxoLive fails once on purpose')}return J0.apply(this,arguments)};
+  try{WN={t:WNL+.1,d:1};scErr='';frames(.05)}finally{jxoLive=J0}const er=scErr;scErr='';
+  rec('the hall\'s painter failing once inside the entrance: the error is kept, the settled screen stays, and the game still has the Count it lent to that painter',r.win&&er.indexOf('fails once on purpose')>=0&&!!b0&&B===b0&&WN===null&&mode==='win',{er:er.slice(0,120),hadB:!!b0,sameB:B===b0,WN,mode})}
  /* ---- 6. whatever the hero was doing at the blow: the entrance runs to its end without an error, and he is not written to ---- */
  for(const [nm,o,pre,need] of [
    ['in the air, the trident thrown (by the game\'s own throw), left of the middle',{w:[6,0]},()=>{P.x=300;B.x=380;P.y=G-130;P.on=false;P.vy=-120;trLoose()},r=>r.air&&r.thrown],

@@ -1401,7 +1401,7 @@ addEventListener('blur',()=>{for(const k in K)K[k]=0});
 document.querySelectorAll('#pad button').forEach(b=>{let k=b.dataset.k;const sw=k==='swap';   /* Swap: the key of the weapon that is not in the hand; while Skill is held it starts a weapon combo */
  b.addEventListener('pointerdown',e=>{e.preventDefault();if(sw)k=hudCw()[0]===P.w?'2':'1';press(k)});
  ['pointerup','pointerleave','pointercancel'].forEach(v=>b.addEventListener(v,()=>rel(k)))});
-cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(TUT&&tutHit(e))return tutLeave(1);if(mode==='win'&&!WN&&troHit(e))return;if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
+cv.addEventListener('pointerdown',e=>{try{cv.focus({preventScroll:true})}catch(x){}if(TUT&&tutHit(e))return tutLeave(1);if(mode==='win'&&WN&&WN.t<WNQ){if(!sgHot(e)&&WN.t>=WNK)wnEnd();return}if(mode==='win'&&troHit(e))return;if(((mode!=='play'&&mode!=='title')||FG||SCN)&&!sgHot(e))D.enter=.15});
 /* ---------- settings (sg): the player's own keys and mouse buttons, and the preferences of this device ----------
    The game goes on reading its actions by their old key letters (K.e, tap('r'), press('tab')): nothing outside this block changes.
    A physical key or mouse button is translated into such a letter by the table `alias` above, which sgApply() rebuilds from the
@@ -8854,7 +8854,7 @@ function jxoFlame(){return jxoLay('fm',12,24,()=>{const t=(w,h,c)=>{g.fillStyle=
 /* everything of the hall that changes: the windows of this phase (one picture each, kept in CSL), dust in the shafts, banners, chandeliers */
 function jxoLive(dw){   /* dw (only the Victory screen gives it): how far the dawn has come into the windows, 0..1; its picture is CSL[4], laid over the night's */
  const ph=clamp(B?B.ph|0:1,1,3),dn=dw>0?Math.min(1,dw):0;
- if(castleCv){if(!CSL[ph]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(ph)});CSL[ph]=pair[0]}blit(CSL[ph],0,0);
+ if(castleCv){if(dn<1){if(!CSL[ph]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(ph)});CSL[ph]=pair[0]}blit(CSL[ph],0,0)}   /* under the whole dawn nothing of the night shows: not painted then */
   if(dw!==undefined&&!CSL[4]){const pair=mkCv(W,H,1);onto(pair[1],()=>{blit(castleCv,0,0);jxoWin(1,1)});CSL[4]=pair[0]}   /* made in the screen's first frame (it is dark then), not when the dawn begins */
   if(dn){const al=g.globalAlpha;g.globalAlpha=al*dn;blit(CSL[4],0,0);g.globalAlpha=al}}
  else jxoWin(ph,dn>.5);
@@ -32175,7 +32175,8 @@ function vtSeat(){g.save();g.strokeStyle='rgba(22,16,32,.55)';g.lineWidth=1.6;g.
    is its mirror image, except the axes, nearer the middle there (WINLA) so that its head stays clear of the statistics panel. The shield stands on
    the upper step against the throne's left arm, behind the weapon there (WINSH: [x, y, tilt] of each kind at size .8, its foot on the step) */
 const WINSH={std:[346.7,G-43.2,.04],thr:[346.5,G-37,0],lng:[347.1,G-48.6,.03]},WINSW=1.2,WINL={0:[457.1,331.9,.572],1:[458.3,341.7,.133],2:[463.1,338.7,-.019],3:[482.3,346.3,.389],4:[453.8,327.9,.625],5:[457.5,333.8,.459],6:[486.8,343.3,.108]},WINLA={2:[446.1,338.7,-.019],7:[455.4,338.2,-.026]};WINL[7]=[472.2,338.2,-.026];
-function winArms(t){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).slice(0,2),sd=WN?WN.d:1;   /* t: the entrance's clock while one runs (wnFall: each thing falls into its place); undefined: they lie */
+function winWs(){const w0=P.w;return[w0].concat(carried().filter(w=>w!==w0)).slice(0,2)}   /* the weapons on the steps: the one from the hand, then the other */
+function winArms(t){const ws=winWs(),sd=WN?WN.d:1;   /* t: the entrance's clock while one runs (wnFall: each thing falls into its place); undefined: they lie */
  if(SAVE.she&&shOwn(SAVE.she)){const e=WINSH[SAVE.she]||WINSH.std,a=wnFall(t,WNS,sd);if(a)drawShield(SAVE.she,e[0]+a[2],e[1]+a[0],e[2]+a[1]*.3,.8,false)}
  ws.forEach((w,i)=>{const q=i&&WINLA[w]||WINL[w]||WINL[0],d=i?-1:1,a=wnFall(t,WNW[i],sd);if(!a)return;   /* the bow lies on its back, the string down */
   g.save();g.translate(400+d*(q[0]-400)+a[2],q[1]+a[0]);g.scale(d*WINSW,WINSW);weapon2(0,0,q[2]+a[1]*d-(w===3?PI/2:0),w,0,2,(P.en&&P.en[w])|0);g.restore()})}
@@ -32186,22 +32187,27 @@ function winArms(t){const w0=P.w,ws=[w0].concat(carried().filter(w=>w!==w0)).sli
    with a few numbers moved: WN is the entrance (t: its own clock; d: the side he comes from), null whenever none runs, and every number is neutral then.
    An entrance begins only at the real change (upB, the Count's last moment) and only with scenes on (noScene(), as his fall on the defeat screen): a test
    that sets mode='win' by hand, and every test without scenes, sees the settled screen.
-   Keys, as on the defeat screen (falWait): nothing acts in its first WNK s; then the first Enter, tap, E, M, Tab or Esc ends it, and only the next one acts
-   (E not before another 0.8 s: wnEnd). It is cleared by init() (a new run, the title page) and by startEndless().
+   Keys, by the defeat screen's rule (falWait): nothing acts in its first WNK s (until he has landed: a player still hammering the attack key sees the
+   leap and the landing); then the first Enter, tap, E, M, Tab or Esc ends it, and only the next one acts (E not before another 0.8 s: wnEnd). From WNQ
+   on the ribbon of the keys is fully up and only the dawn's last tenth is still coming: a key or a click then does what it does on the settled screen
+   (wnKeys leaves it to the chain; the canvas's pointerdown asks troHit again), so no press is ever taken without anything to see, and the moment the
+   entrance ends by itself (WND) is no border for the keys. It is cleared by init() (a new run, the title page) and by startEndless().
    A painter's error ends it too and is kept in scErr (drawWin): the Victory screen itself is never lost.
    The times: WNF the dark is gone, WNA he comes into the picture, WNL he lands, WNS and WNW the shield and the two weapons land, WNV VICTORY lands,
-   WNP the papers start, WNR the ribbon of the keys starts, WND the end. Nothing here throws dice (the tests paint one tick twice). */
+   WNP the papers start, WNR the ribbon of the keys starts, WNQ it is up, WND the end. Nothing in the painting throws dice (the tests paint one tick twice). */
 let WN=null;
-const WND=2.8,WNK=.8,WNF=.4,WNA=.42,WNL=1.0,WNS=1.14,WNW=[1.22,1.4],WNV=1.58,WNP=1.76,WNR=2.05,WNH=470,WNZ=[0,0,0],WNX=480,WNC=63,WNHT=178,
+const WND=2.8,WNK=1.1,WNQ=2.41,WNF=.4,WNA=.42,WNL=1.0,WNS=1.14,WNW=[1.22,1.4],WNV=1.58,WNP=1.76,WNR=2.05,WNH=470,WNZ=[0,0,0],WNX=480,WNC=63,WNHT=178,
  WNSK=[[0,7,'#c42642'],[-15,3.4,'#f0c060'],[15,3.4,'#f0c060']];   /* the streaks behind him on the leap: [beside his way, half as wide, colour] */
 const wnU=(e,a,d)=>clamp((e-a)/d,0,1);
 function wnGo(){WN=noScene()?null:{t:0,d:P&&P.x-cam>W/2?-1:1}}
 function wnEnd(){WN=null;frame.wt=T}   /* ended by a key: E needs its 0.8 s again (a player still hammering E reads the settled screen before the endless isles begin) */
 function wnStep(dt){const e=WN;if(!e)return;const t0=e.t;e.t+=dt;const cue=(at,f)=>{if(t0<at&&e.t>=at)f()};
  cue(WNA,()=>{sfx('hero_jump',{v:.8});sfx('hero_dash',{v:.5,p:.8})});cue(WNL,()=>{sfx('hero_land',{v:1.25});sfx('chest_land',{v:.7})});
- if(SAVE.she&&shOwn(SAVE.she))cue(WNS,()=>sfx('tro_set',{p:.82,v:.55}));cue(WNW[0],()=>sfx('tro_set',{p:1.16,v:.6}));if(carried().length>1)cue(WNW[1],()=>sfx('tro_set',{p:1.34,v:.5}));
+ if(SAVE.she&&shOwn(SAVE.she))cue(WNS,()=>sfx('tro_set',{p:.82,v:.55}));cue(WNW[0],()=>sfx('tro_set',{p:1.16,v:.6}));if(P&&winWs().length>1)cue(WNW[1],()=>sfx('tro_set',{p:1.34,v:.5}));
  if(e.t>=WND)WN=null}
-function wnKeys(){if(!WN)return false;let q=0;for(const k of ['enter','e','m','tab','escape'])if(tap(k))q=1;if(q&&WN.t>=WNK)wnEnd();return true}
+function wnKeys(){if(!WN)return false;
+ if(WN.t>=WNQ){for(const k of ['enter','e','m','tab','1','2','3','4'])if(D[k]>0){WN=null;return false}return true}   /* the ribbon is up: the key is not taken here, it does what the ribbon says in this same frame */
+ let q=0;for(const k of ['enter','e','m','tab'])if(tap(k))q=1;for(const k of '1234')tap(k);if(q&&WN.t>=WNK)wnEnd();return true}   /* Esc arrives as tab (alias); a trophy's number is taken and does nothing */
 /* a thing that falls onto the steps: [how far above its place, how far turned, how far beside it]; null while it is not in the picture yet;
    WNZ: it lies (also when no entrance runs) */
 function wnFall(e,at,d){if(e===undefined||e>=at+.5)return WNZ;const t0=at-.34;if(e<t0)return null;if(e<at){const u=(e-t0)/.34;return[-(1-u*u)*WNH,(1-u)*5.2*d,-d*(1-u)*150]}
@@ -34668,7 +34674,7 @@ function drawWin(){if(WN){try{winPaint(WN.t);return}catch(x){scErr='win '+String
 const WNCF={'#ffd24a':'#f2c14a','#ff4d6d':'#c42642','#6fd0ff':'#f6e8c8','#7dff9b':'#e39a3a'};   /* the paper that rains: gold, carmine, cream, amber */
 function winPaint(e){const on=e<90,hk=on?wnJolt(e):0;g.save();if(hk){g.fillStyle='#0c0814';g.fillRect(0,0,W,H);g.translate(0,hk)}
  if(castleCv)blit(castleCv,0,0);else{g.fillStyle='#1c1626';g.fillRect(0,0,W,H)}
- const sv=B;B=null;jxoLive(on?ease(wnU(e,WNL+.1,WND-WNL-.3)):1);B=sv;
+ const sv=B;B=null;try{jxoLive(on?ease(wnU(e,WNL+.1,WND-WNL-.3)):1)}finally{B=sv}
  if(groundCv&&th.castle){g.fillStyle='#0c0814';g.fillRect(0,G,W,H-G);blit(groundCv,-24,G-(groundCv.oy||14))}
  else{g.fillStyle=lg(0,G,0,H,'#5a5070','#2a2238');g.fillRect(0,G,W,H-G);g.fillStyle=lg(0,G,0,G+10,'#b01c44','#6a0f28');g.fillRect(140,G,W-280,10)}
  /* the hero on the throne. The owner asked for it to match "your current character's armor race and more", then: "make it so that the weapons are droped
