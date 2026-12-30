@@ -4,6 +4,16 @@ The front page only has the newest few lines. Everything older is kept here, new
 
 ## New in the last updates
 
+- **The weapon wakes.** Making a weapon stronger at a forge now has a new high point. The knight holds the weapon up, the view goes close, a light runs from the grip to the tip, and the weapon lets go of something of its own: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a red mark on each dagger's point, a small rose on the rapier's, a twister of water round the trident. There is more of it at every stage.
+- While you tap, the weapon already takes on some of its next glow. Five diamonds on the banner show the stage it has reached, and the line under them says what you get in a few words.
+- Fewer sparks fly at the sword's grindstone and the daggers' steel, so you can see the work.
+
+  ![Six weapons at the moment they wake at the forge: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a small rose on the rapier's point, a twister of water round the trident](pictures/wake.jpg)
+
+- **The knight's new look.** He has bigger legs and wears his sword's sheath at his belt. His metal armor is calmer and fits him, and his cape looks like a cape.
+
+  ![The knight in golden armor before and after: the feather crown and the spikes are much smaller and the glow is nearly gone, his legs are bigger, his cape is one red cloth with a golden hem, and the sword's sheath hangs at his belt instead of standing on his back](pictures/calm.jpg)
+
 - **A weapon combo hits what its picture reaches.** The big finish of a weapon combo hurt every enemy on the screen, also a bat high in the air with nothing near it. Now it hurts whom its picture reaches. Along the floor that is still the whole screen. Upwards it is as high as the weapon's shape goes: daggers and spear highest, the axe lowest. Where the finish is a volley of arrows, arrows also come down on everybody in the air.
 - The six enemies a combo fights never get less. Whoever of them the big picture does not reach is struck by the weapon itself, and you see that strike on him.
 - Smaller than before, on purpose: other enemies far above or far below a shape get nothing from it, and the Ballista hurts nobody behind it.
