@@ -4,9 +4,9 @@ The front page only has the newest few lines. Everything older is kept here, new
 
 ## New in the last updates
 
-- **The weapon wakes.** Making a weapon stronger at a forge now ends on a new beat. The knight holds the weapon up, the view goes close, a light runs from the grip to the tip, and the weapon lets go of something of its own: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a red mark on each dagger's point, a small rose on the rapier's, a twister of water round the trident. There is more of it at every stage.
+- **The weapon wakes.** Making a weapon stronger at a forge now has a new high point. The knight holds the weapon up, the view goes close, a light runs from the grip to the tip, and the weapon lets go of something of its own: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a red mark on each dagger's point, a small rose on the rapier's, a twister of water round the trident. There is more of it at every stage.
 - While you tap, the weapon already takes on some of its next glow. Five diamonds on the banner show the stage it has reached, and the line under them says what you get in a few words.
-- Fewer sparks fly while you tap, so you can see the work.
+- Fewer sparks fly at the sword's grindstone and the daggers' steel, so you can see the work.
 
   ![Six weapons at the moment they wake at the forge: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a small rose on the rapier's point, a twister of water round the trident](pictures/wake.jpg)
 

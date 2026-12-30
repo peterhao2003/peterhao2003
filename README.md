@@ -16,7 +16,7 @@ A sword action game that runs in your browser. Cross twenty-two sky islands, the
 
 ## New
 
-- **2.16.0** Making a weapon stronger at a forge ends on a new beat: the weapon wakes. A light runs up it, and each weapon answers in its own way.
+- **2.16.0** Making a weapon stronger at a forge has a new high point: the weapon wakes. A light runs up it, and each weapon answers in its own way.
 
   ![Six weapons at the moment they wake at the forge: streaks of ice along the sword's edge, sun rays round the spear's head, a flame behind the axe, leaves round the bow, a small rose on the rapier's point, a twister of water round the trident](docs/pictures/wake.jpg)
 
