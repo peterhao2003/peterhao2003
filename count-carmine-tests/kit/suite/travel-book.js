@@ -1,15 +1,22 @@
 /* the travel book (the owner, 2026-12-24, about the page that showed it: "can you do it for the whole ui?"): the camp is one open book. Nothing of a part may get lost between its pages, pages turn by key,
-   corner and wheel, no drawing lies on a text, the inks can be read on the paper, and none of it touches the dice or the rules */
+   corner and wheel, no drawing lies on a text, the inks can be read on the paper, and none of it touches the dice or the rules.
+   2.18.0: the same again for a hero in the whole leather set and for a mix of plate and leather (one more perk and up to two more relics in the Inventory) */
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.requestAnimationFrame=()=>0;
 try{const NEW=typeof tmInit!=='undefined';rec('the build has the book',NEW);if(!NEW)return finish();
  window.__noCamp=1;window.__noFast=1;$('stage').style.width='1440px';$('stage').style.maxWidth='none';document.body.style.width='1500px';{const s=document.createElement('style');s.textContent='*{animation:none!important;transition:none!important}';document.head.appendChild(s)}
  const keys=()=>{for(const k in D)D[k]=0;for(const k in K)K[k]=0};let ts=1e6;const go=(sec,fn)=>{for(let t=0;t<sec-1e-9;t+=1/60){ts+=1000/60;hst=0;frame(ts);if(fn)fn()}};
- const rich=()=>{localStorage.clear();readSave(1);cleanSave();readRun(1);for(const k of [1,2,3,4,5,6,7])SAVE.wf[k]=1;SAVE.wl=[0,1];SAVE.oq=7;for(const p of Object.keys(PK)){SAVE.perks.push(p)}for(const r of Object.keys(RL))SAVE.relics.push(r);for(const k in AR){SAVE.ar[k]=1;SAVE.aw.push(k)}SAVE.shs={std:3,thr:2,lng:1};SAVE.she='std';SAVE.races=Object.keys(RC).filter(k=>k!=='human');cleanSave();save();startPlay();cut=null;P.sp=30;SAVE.mat.iron=40;SAVE.mat.wood=20;P.bo={};for(const k of Object.keys(BOONS).slice(0,9))P.bo[k]=1;stats();keys()};
+ const rich=(AW)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);for(const k of [1,2,3,4,5,6,7])SAVE.wf[k]=1;SAVE.wl=[0,1];SAVE.oq=7;for(const p of Object.keys(PK)){SAVE.perks.push(p)}for(const r of Object.keys(RL))SAVE.relics.push(r);for(const k of AW||['helm','chest','legs','boots']/* the plate set: one piece per place (2.18.0 has leather too) */){SAVE.ar[k]=1;SAVE.aw.push(k)}if(AW){SAVE.mat.leather=20;for(const k of AW)SAVE.al[k]=AR[k].lth?3:1}SAVE.shs={std:3,thr:2,lng:1};SAVE.she='std';SAVE.races=Object.keys(RC).filter(k=>k!=='human');cleanSave();save();startPlay();cut=null;P.sp=30;SAVE.mat.iron=40;SAVE.mat.wood=20;P.bo={};for(const k of Object.keys(BOONS).slice(0,9))P.bo[k]=1;stats();keys()};
  const isle=(def)=>{setupStage(6,Object.assign({s:6,kind:'normal',goal:'clear',th:'autumn',name:'Emberleaf Grove',haz:'',chest:false,forge:true},def||{}));cut=null;gs.ev=null;fade=0;enemies=[];cleared=true;go(.2)};
  const open=t=>{openMenu(t);showMenu();mtab=t;render();tmFit()};
- rich();isle();
+ /* 2.18.0: three passes: plate (as before, its names unchanged), the whole leather set, and a mix (plate helmet and leggings, leather jerkin and boots) */
+ const rec0=rec,out0=out,LEA=typeof ARL!=='undefined'&&typeof LTH!=='undefined';
+ for(const [tag,AW] of [['',null],['in the leather set: ',['lhelm','lchest','llegs','lboots']],['plate helmet and leggings, leather jerkin and boots: ',['helm','lchest','legs','lboots']]]){
+ if(tag&&!LEA){rec0(tag+'the build has the leather armor',false);continue}
+ const rec=(n,ok,info)=>rec0(tag+n,ok,info),out={data:tag?(out0.data[tag]={}):out0.data};if(menuOpen)closeMenu();pending=false;
+ rich(AW);isle();
+ if(tag)rec('he wears what this pass says, and the jerkin and the leggings give their pockets',JSON.stringify(SAVE.aw)===JSON.stringify(AW)&&pkCap()===3&&relCap()===(AW.includes('legs')?4:3),{aw:SAVE.aw,pk:pkCap(),rl:relCap()});
  const R=e=>e.getBoundingClientRect(),m=$('menu'),U=()=>{const p=$('tab-'+mtab);return p.getBoundingClientRect().width/1244};   /* one unit: a part is 1244 of them wide */
  /* 1. every part: all that can be seen of it lies inside a page, on some double page, and the page numbers say how many there are */
  const parts=['forge','inv','skills','race','run','save','sound'],lost=[],cnt={};
@@ -32,6 +39,7 @@ try{const NEW=typeof tmInit!=='undefined';rec('the build has the book',NEW);if(!
  {isle({forge:false});wv=7;const id=Object.keys(BOONS).filter(k=>!BOONS[k].cu&&!bo(k)).slice(0,2),bad=[];for(const c of Object.keys(BOONS).filter(k=>BOONS[k].cu)){BOFF={ids:id.concat(c),done:null};pending=true;open('next');const p=$('tab-next'),b0=R(p),u=U(),col=e=>Math.floor(((R(e).left-b0.left)/u+4)/678);const L=[...$('bnl').querySelectorAll('.card')].map(col),rl=$('bnl').querySelector('[data-rl]')||p.querySelector('[data-rl]'),h=col($('rth'));if(L.some(v=>v!==0)||!rl||col(rl)!==0||h!==1)bad.push([c,L.join(),rl?col(rl):-1,h])}rec('with any cursed boon as the third card all three and "Roll again" stand on the left page, the way ahead on the right one',!bad.length,bad);pending=false}
  /* 8. narrow: one sheet, everything in reach */
  {$('stage').style.width='420px';closeMenu();open('skills');const wd=m.classList.contains('wd');rec('in a narrow window it is one sheet that scrolls, without drawings',!wd&&m.scrollHeight>m.clientHeight-2&&[...m.querySelectorAll('canvas.fd')].every(c=>!c.offsetParent),[wd,m.scrollHeight,m.clientHeight]);$('stage').style.width='1440px'}
+ }
  rec('no error',!window.__errs.length&&!tmErr,[window.__errs,tmErr]);
 }catch(e){rec('THE TEST THREW',false,String(e&&e.stack||e).slice(0,900))}
 finish()})();

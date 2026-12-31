@@ -13,7 +13,7 @@ const go=(k,l,o)=>{o=o||{};window.__noCamp=1;localStorage.clear();readSave(1);cl
 const fr=n=>{for(let i=0;i<(n||1);i++){ts+=1000/60;frame(ts)}};
 const sc=document.createElement('canvas');sc.width=32;sc.height=18;const sx=sc.getContext('2d',{willReadFrequently:true});
 const print=()=>{const k=cv.width/W;sx.drawImage(cv,0,80*k,W*k,(H-80)*k,0,0,32,18);return Array.from(sx.getImageData(0,0,32,18).data)},diff=(a,b)=>{let d=0;for(let i=0;i<a.length;i+=4)d+=Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]);return d/(a.length/4)};
-const KS=Object.keys(AR),FE={helm:7,chest:15,legs:10,boots:7},JOBS=[];for(const k of KS)JOBS.push([k,-1]);for(const k of KS)for(const l of [0,1,2])JOBS.push([k,l]);
+const KS=(typeof ARP!=="undefined"?ARP:Object.keys(AR)),FE={helm:7,chest:15,legs:10,boots:7},JOBS=[];for(const k of KS)JOBS.push([k,-1]);for(const k of KS)for(const l of [0,1,2])JOBS.push([k,l]);
 const PR=[],title=(k,l)=>(l<0?'make ':'stage '+(l+2)+' of ')+AR[k].n+': ';
 for(const [k,l] of JOBS){const nm=title(k,l),J=FSJ[(l<0?'a':'u')+k];go(k,l);rec(nm+'it has a scene of its own',!!FG&&!!J&&FG.j===J&&fsUp());if(!FG)continue;
  const pr0=l<0?0:armPr(k),i0=SAVE.mat.iron,w0=SAVE.mat.wood,s0=P.sp;let n=0,c=0,mF=0,mB=0,bad=0,stages=new Set(),a=[],say='',end=0,av=[],pay=0;

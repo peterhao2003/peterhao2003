@@ -53,8 +53,10 @@ try{window.__noCamp=1;
  rec('a shield not owned gets a line without level numbers (or its full text)',(()=>{fresh();return hdShort('sh','std').length===0&&hdShort('sh','lng').length===0&&nums(hdShort('sh','thr')[0]).length===0})(),{});
  /* armor: for a human and a vampire, at level 0 and 2 */
  let oka=true;inf=[];for(const r of ['human','vampire'])for(const lv of [0,2])for(const k in AR){fresh(()=>{SAVE.races=[r];SAVE.race=r;SAVE.ar[k]=1;SAVE.aw=[k];SAVE.al={[k]:lv}});stats();const t=hdShort('ar',k)[0],v=nums(t),pr=v[v.length-1];
+   /* 2.18.0: a leather piece stops nothing; the last number of its line is its own rule (LTH): the Grudge's cap, the jerkin's and the boots' health, the leggings' speed */
+   if(AR[k].lth){if(P.apr!==0||!near(pr,{lhelm:LTH.cap,lchest:LTH.chest,llegs:LTH.legs,lboots:LTH.boots}[k]*100)){oka=false;inf.push({r,lv,k,v,apr:P.apr})}continue}
    if(!near(pr,+(P.apr*100).toFixed(1))||!nums(armorDesc(k)).includes(pr)){oka=false;inf.push({r,lv,k,v,apr:P.apr})}}
- rec('armor: the protection shown is what the game takes off, for a vampire too',oka,inf);
+ rec('armor: the protection shown is what the game takes off, for a vampire too (leather since 2.18.0: none, and its own number is the rule\'s)',oka,inf);
  rec('leggings give a third relic slot',(()=>{fresh(()=>{SAVE.ar.legs=1;SAVE.aw=['legs']});return relCap()===3})(),{});
  /* relics */
  fresh(()=>{SAVE.relics=['iron']});const mh0=P.mh;P.eq=['iron'];stats();n=nums(HDS.rl.iron);

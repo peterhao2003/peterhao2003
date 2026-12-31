@@ -6,7 +6,7 @@ window.requestAnimationFrame=()=>0;window.__noCamp=1;
 try{const KS=['helm','chest','legs','boots'],J=JSON.stringify;
 const put=o=>{localStorage.clear();localStorage.setItem(sKey(1),J(Object.assign({perks:[],relics:[],shs:{},she:'',races:[],race:'human',wf:{},wl:[0],mat:{iron:0,wood:0}},o)));readSave(1);cleanSave();stats()};
 const at=(goal,o)=>{o=o||{};mode='play';startPlay();setupStage(5,Object.assign({s:5,kind:goal==='rest'?'rest':'normal',goal,th:goal==='rest'?'dusk':'meadow',name:'Test',haz:'',chest:false,forge:true},o));cut=null;fade=0;gs.ev=null;enemies=[];cleared=true;FG=null};
-rec('the four pieces and what they take',J(Object.keys(AR))===J(KS)&&KS.map(k=>AR[k].fe).join()==='7,15,10,7',KS.map(k=>AR[k].fe));
+rec('the four pieces and what they take',J((typeof ARP!=="undefined"?ARP:Object.keys(AR)))===J(KS)&&J(Object.keys(AR).slice(0,4))===J(KS)&&KS.map(k=>AR[k].fe).join()==='7,15,10,7',KS.map(k=>AR[k].fe));
 rec('three upgrades, for 3, 6 and 9 points',ARUP===3&&[0,1,2].map(arCost).join()==='3,6,9');
 /* the merchant */
 put({});at('rest');P.sp=60;
@@ -27,7 +27,7 @@ rec('old saves keep armour, levels and what is worn',worn('helm')&&worn('chest')
 rec('and its protection: chestplate 35%, helmet 10%',Math.abs(P.apr-.45)<1e-9,{apr:P.apr});rec('its looks follow the levels',arSt('chest')===4&&arSt('helm')===2&&arSt('boots')===0);
 at('rest');{let n=0;for(let i=0;i<200;i++)n+=mkShop(5).filter(q=>q.k==='armor'&&q.id!=='legs').length;rec('no blueprint is sold for armour you own',n===0,{n})}
 /* a run saved at the old merchant, with an armour on his table at the old price */
-{const d=cleanDef({s:5,cur:{goal:'rest',kind:'rest',th:'dusk',name:'Lakeside Rest',forge:true,shop:[{k:'armor',id:'legs',cost:22,sold:0},{k:'armor',id:'crown',cost:3,sold:0}]}});rec('a merchant of an older run sells the blueprint at today\'s price',d.shop.length===1&&d.shop[0].id==='legs'&&d.shop[0].cost===AR.legs.c,d.shop)}
+{const d=cleanDef({s:5,cur:{goal:'rest',kind:'rest',th:'dusk',name:'Lakeside Rest',forge:true,shop:[{k:'armor',id:'legs',cost:22,sold:0},{k:'armor',id:'crown',cost:3,sold:0}]}});rec('a merchant of an older run sells the blueprint at today\'s price',d.shop.filter(q=>q.k==='armor').length===1&&d.shop[0].id==='legs'&&d.shop[0].k==='armor'&&d.shop[0].cost===AR.legs.c&&(typeof ARL==="undefined"?d.shop.length===1:d.shop.length===2&&d.shop[1].k==='leather'&&d.shop[1].cost===10&&d.shop[1].left===15&&!d.shop[1].sold),d.shop)}
 /* what the forge asks for */
 put({bp:{boots:1},ar:{legs:1},aw:['legs'],mat:{iron:7,wood:0}});at('clear');P.sp=3;
 rec('boots: blueprint, seven iron, a forge',canArm('boots')&&!canArm('helm')&&!canArm('legs'));SAVE.mat.iron=6;rec('six iron are not enough',!canArm('boots'));SAVE.mat.iron=7;CUR.forge=false;rec('not without a forge',!canArm('boots')&&!canArUp('legs'));CUR.forge=true;
@@ -39,7 +39,8 @@ put({mat:{iron:9,wood:0}});at('clear');P.sp=5;openMenu('forge');showMenu();
 rec('forge, no blueprint yet: four cards, no buttons, and who sells them',cards('fgal').length===4&&!$('fgal').querySelector('[data-arf],[data-aru]')&&/merchant/.test(tx($('fga')))&&cards('fgal').every(c=>/no blueprint yet/.test(tx(c))),{n:cards('fgal').length,t:tx($('fgal')).slice(0,200)});
 SAVE.bp={helm:1,chest:1};SAVE.ar={legs:1,boots:1};SAVE.aw=['legs','boots'];SAVE.al={legs:1,boots:3};stats();render();
 {const h=btn('fgal','arf','helm'),c=btn('fgal','arf','chest'),l=btn('fgal','aru','legs'),b=btn('fgal','aru','boots');
- rec('helmet: 7 of 9 iron, can be made',!!h&&!h.disabled&&/^Make it: ?7 iron$/.test(tx(h)),{t:tx(h)});rec('chestplate: says how much iron is missing',!!c&&c.disabled&&tx(c)==='You need 6 more iron',{t:tx(c)});
+ rec('helmet: 7 of 9 iron, can be made',!!h&&!h.disabled&&/^Make it: ?7 iron$/.test(tx(h)),{t:tx(h)});{const tg=tx(c&&c.closest('.card').querySelector('.tg')),old=tx(c)==='You need 6 more iron',now=/^Make it: ?15 iron$/.test(tx(c))&&tg==='Chestplate · you have 9 of 15 iron';   /* 2.18.0: the button stays "Make it (15)", greyed, and the small words say how much iron he has; before, the button said "You need 6 more iron" */
+ rec('chestplate: says how much iron is missing',!!c&&c.disabled&&(typeof fgPick==='function'?now:old),{t:tx(c),tg})}
  rec('leggings: stage 2 costs 6 points for the next',!!l&&l.disabled&&/^Upgrade: ?6 SP$/.test(tx(l)),{t:tx(l)});rec('boots: at the top',!!b&&b.disabled&&tx(b)==='Highest stage',{t:tx(b)});
  rec('the cards name the stage',/stage 2 of 4/.test(tx($('fgal')))&&/stage 4 of 4/.test(tx($('fgal'))),{t:tx($('fgal')).slice(0,300)});
  window.__noCamp=0;h.click();rec('the button starts the work and closes the camp',!!FG&&FG.ar==='helm'&&!FG.enh&&!menuOpen);FG=null;window.__noCamp=1}
@@ -47,7 +48,7 @@ P.sp=6;openMenu('forge');showMenu();{window.__noCamp=0;const l=btn('fgal','aru',
 /* the inventory only puts on and takes off */
 openMenu('inv');showMenu();{const el=$('tab-inv');rec('no upgrading in the inventory',!el.querySelector('[data-aru],[data-arf]')&&/At a forge, skill points make it stronger/.test(tx(el)),{t:tx(el).slice(0,200)});
  rec('it shows the stages',/Leggings · stage 2 of 4/.test(tx(el))&&/Boots · stage 4 of 4/.test(tx(el)));const w=el.querySelector('[data-arw="legs"]');w.click();rec('take off',!worn('legs')&&arSt('legs')===0);$('tab-inv').querySelector('[data-arw="legs"]').click();rec('put on',worn('legs')&&arSt('legs')===2);
- const f=tx($('avl'));rec('still to find: what to make, what to buy',/Helmet · make it from 7 iron/.test(f)&&!/Leggings/.test(f),{f:f.slice(-300)});SAVE.bp={};render();rec('and the price of a blueprint',new RegExp('Helmet · blueprint: '+AR.helm.c+' SP').test(tx($('avl'))))}
+ const f=tx($('avl'));rec('still to find: what to make, what to buy',/Helmet · make it from 7 iron/.test(f)&&!/Leggings · (make it from \d+ iron|blueprint)/.test(f)&&!f.includes(AR.legs.n),{f:f.slice(-300)});SAVE.bp={};render();rec('and the price of a blueprint',new RegExp('Helmet · blueprint: '+AR.helm.c+' SP').test(tx($('avl'))))}
 /* the merchant's page */
 put({});at('rest');P.sp=40;CUR.shop=[{k:'armor',id:'boots',cost:AR.boots.c}];openMenu('shop');showMenu();{const el=$('tab-shop');rec('his card is a blueprint',/Blueprint · boots · yours forever/.test(tx(el))&&/7 iron/.test(tx(el)),{t:tx(el).slice(0,300)});const b=el.querySelector('[data-buy="0"]');b.click();rec('bought with a click',SAVE.bp.boots===1&&/Sold/.test(tx($('tab-shop'))))}
 /* the merchant himself: he turns to the hero and holds up the blueprint he sells, and nothing once it is sold */

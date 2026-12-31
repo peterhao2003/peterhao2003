@@ -2,7 +2,8 @@
    beasts at every hour of their clock, every race with every weapon, the longest key names, tutorial, defeat, victory with news and opened plates; Simple and Full detail): no two lines touch, none
    leaves the screen or the ribbon it is written on, and each stands out from what is behind it by 3.2 : 1 or more.
    Found with it on 2026-12-25: two lines ran into each other on the Hydra's ribbon, "New trophy!" lay under the sheet of news, the numbers on a trophy's plate were white on paper (1 : 1), and the
-   clock of the ocean quest turned red on green in its last half minute (1.9 : 1) */
+   clock of the ocean quest turned red on green in its last half minute (1.9 : 1).
+   2.18.0: a second pass with a rich hero in leather (block 7): with the Grudge row the panel has up to eight rows, and the banner must stand under it */
 /* (the helpers below are the photo kit's, bh/lib.js, copied in so the test stands alone) */
 (function(){
 /* bh/lib.js: stands in front of your test, inside the same function: every name here is yours to use, and none can clash with the game's.
@@ -61,7 +62,7 @@ const lin=v=>{v/=255;return v<=.04045?v/12.92:Math.pow((v+.055)/1.055,2.4)},lum=
 const con=(c,a,b,d,e)=>{const m=/^#(..)(..)(..)$/.exec(c.fillStyle)||/^rgba?\((\d+), (\d+), (\d+)/.exec(c.fillStyle);if(!m)return null;const hx=m[0][0]==='#',C=[1,2,3].map(i=>hx?parseInt(m[i],16):+m[i]),w=Math.round(d-a),h=Math.round(e-b);if(w<2||h<2)return null;const D=c.getImageData(Math.round(a),Math.round(b),w,h).data;let n=0,l=0;for(let i=0;i<D.length;i+=4*3)if(D[i+3]>150){n++;l+=lum(D[i],D[i+1],D[i+2])}if(n<D.length/12*.6)return null;l/=n;const L=lum(C[0],C[1],C[2]);return(Math.max(L,l)+.05)/(Math.min(L,l)+.05)};
 CP.fillText=function(t,x,y,mw){if(on&&String(t).trim()){const m=this.measureText(t),q=mw!==undefined&&m.width>mw?mw/m.width:1,T=this.getTransform(),k=this===CT?1:1/S,B=[[-m.actualBoundingBoxLeft*q,-m.actualBoundingBoxAscent],[m.actualBoundingBoxRight*q,m.actualBoundingBoxDescent]],X=[],Y=[];
   for(const i of [0,1])for(const j of [0,1]){const px=x+B[i][0],py=y+B[j][1];X.push((T.a*px+T.c*py+T.e)*k);Y.push((T.b*px+T.d*py+T.f)*k)}
-  if(this.globalAlpha>.15)R.push({t:String(t),q:this.globalAlpha>.6?con(this,Math.min(...X)/k,Math.min(...Y)/k,Math.max(...X)/k,Math.max(...Y)/k):null,f:String(this.fillStyle),a:Math.min(...X),b:Math.max(...X),c:Math.min(...Y),d:Math.max(...Y)})}return ft0.apply(this,arguments)};
+  if(this.globalAlpha>.15)R.push({t:String(t),q:this.globalAlpha>.6?con(this,Math.min(...X)/k,Math.min(...Y)/k,Math.max(...X)/k,Math.max(...Y)/k):null,f:String(this.fillStyle),font:this.font,al:this.textAlign,mw,X:(T.a*x+T.c*y+T.e)*k,Y:(T.b*x+T.d*y+T.f)*k,a:Math.min(...X),b:Math.max(...X),c:Math.min(...Y),d:Math.max(...Y)})}return ft0.apply(this,arguments)};
 const cT=document.createElement('canvas');cT.width=800;cT.height=450;const CT=cT.getContext('2d');
 /* the ribbons, sheets, plates and paper tags the lines are written on */
 const plate=(x0,y0,x1,y1)=>{if(!on)return;const T=g.getTransform(),k=g===CT?1:1/S;Q.push([(T.a*x0+T.e)*k,(T.d*y0+T.f)*k,(T.a*x1+T.e)*k,(T.d*y1+T.f)*k])};
@@ -77,7 +78,7 @@ const look=(nm,L)=>{seen.n++;seen.L+=L.length;for(let i=0;i<L.length;i++){const 
   for(let j=i+1;j<L.length;j++){const q=L[j];if(p.t===q.t&&Math.abs(p.a-q.a)<4&&Math.abs(p.c-q.c)<4)continue;const w=Math.min(p.b,q.b)-Math.max(p.a,q.a),h=Math.min(p.d,q.d)-Math.max(p.c,q.c);if(w>.6&&h>.6){const k=p.t.replace(/\d+/g,'#')+' | '+q.t.replace(/\d+/g,'#');if(!bad[k])bad[k]=[nm,'by '+w.toFixed(1)+' x '+h.toFixed(1)]}}}};
 const pale={};const look0=look,look2=(nm,L)=>{for(const p of L)if(p.q!==null&&p.q<3.2){const k=p.t.replace(/\d+/g,'#')+' '+p.f;if(!pale[k]||pale[k][1]>p.q)pale[k]=[nm,+p.q.toFixed(2)]}return look0(nm,L)};
 const both=(nm,f)=>{for(const d of ['simple','full']){sgSet('hud',d);f(d);look2(nm+' '+d,panes())}};
-const rich=o=>fresh(Object.assign({d:2,w:[0,1],sh:'thr',shl:3,armor:Object.keys(AR),relics:Object.keys(RL).slice(0,3),perks:Object.keys(PK).slice(0,3)},o||{}));
+const rich=o=>fresh(Object.assign({d:2,w:[0,1],sh:'thr',shl:3,armor:['helm','chest','legs','boots']/* the plate set: one piece per place (2.18.0 has leather too) */,relics:Object.keys(RL).slice(0,3),perks:Object.keys(PK).slice(0,3)},o||{}));
 rec('his handwriting has loaded, or every width would be wrong',document.fonts.check('16px '+PNF),PNF);
 /* 1 every island a run can offer, each goal, every difficulty: its name, its goal line */
 for(let d=0;d<4;d++){rich({d});for(let s=0;s<=NS;s++)for(const def of routeOpts(s)){setupStage(s,def);cut=null;fade=0;msg.l=0;both('island '+(s+1)+' '+(def.goal||def.kind)+' '+def.name,()=>{});cleared=true;look2('cleared '+(s+1),panes())}}
@@ -94,6 +95,27 @@ for(const race of Object.keys(RC))for(let a=0;a<8;a++){const b=(a+3)%8;rich({w:[
 sgSet('hud','simple');fresh({d:0,w:[0]});startTut();cut=null;for(let i=0;i<14;i++){TUT&&(TUT.st=i);try{frames(.1)}catch(e){}if(!TUT)break;look2('tutorial step '+i,page())}
 rich();isle(6,{th:'storm',name:'Stormwatch'});frames(.2);enemies=[];pops.length=0;P.hp=0;mode='lose';frames(1.6);look2('defeat',page());newSR=1;look2('defeat with news',page());newSR=0;
 rich({d:3,w:[2,0]});SAVE.tro=troClean({0:{n:3,t:1911,w:0,rc:'human',dl:31200,tk:410},1:{n:2,t:2400,w:3,rc:'sylph',dl:40100,tk:900},2:{n:1,t:3010,w:6,rc:'vampire',dl:90500,tk:1500}});castle();ST.time=3185;ST.dealt=88211;ST.taken=1322;ST.kills=241;ST.chests=11;ST.sp=61;newWeap=0;newPerk='';newRace='';newTier=0;mode='win';frames(3.2);look2('victory',page());for(const d of [0,1,2,3]){TRO.open=d;TRO.ot=T-1;look2('trophy plate '+d,page(1))}SAVE.tro=troClean({0:{n:1,t:1911,w:0,rc:'human',dl:31200,tk:410}});for(const d of [1,2,3]){TRO.open=d;TRO.ot=T-1;look2('plate of a trophy not won '+d,page(1))}TRO.open=-1;newRace='goblin';newPerk='tank';newWeap=5;newTier=2;newSR=0;frames(.2);look2('victory with news',page());newWeap=0;newPerk='';newRace='';newTier=0;
+/* 7 (2.18.0) a second rich hero, in leather: not a human, the whole leather set at stage 4, the three perks with the longest names, two-digit Boons, the throwing shield,
+   the Grudge at 0, 40 and 100%, both screens, on an island and in the Count's fight, each with a banner showing (one line, then two). The plate pass above stays as it was */
+{const k0=new Set(Object.keys(bad)),p0=new Set(Object.keys(pale)),n0=seen.n,LEA=typeof ARL!=='undefined'&&typeof LTH!=='undefined';rec('the build has the leather armor (the leather pass needs it)',LEA);
+ if(LEA){CT.font='400 13px '+PNF;const PK3=Object.keys(PK).map(k=>[k,CT.measureText(PK[k].n).width]).sort((a,b)=>b[1]-a[1]).slice(0,3).map(q=>q[0]),BAN=["Smuggler's Jerkin is stronger. Stage 2 of 4. +3% damage",'Heat the leather first: pump the bellows! Tap Space as fast as you can, and do not stop before the awl is hot'];let okH=1,why=null,rowsSeen={};const lastL={},soft=[];
+  /* two lines whose frames overlap by a hair (a g above, a d below, at different places): do their letters touch? Each line is written alone and the ink compared, dot by dot */
+  const cI=[0,1].map(()=>{const c=document.createElement('canvas');c.width=800;c.height=450;return c.getContext('2d',{willReadFrequently:true})}),nrm=t=>t.replace(/\d+/g,'#'),
+   ink=(p,q)=>{const D=[p,q].map((o,i)=>{const c=cI[i];c.clearRect(0,0,800,450);c.font=o.font;c.textAlign=o.al;c.fillStyle='#000';ft0.apply(c,o.mw===undefined?[o.t,o.X,o.Y]:[o.t,o.X,o.Y,o.mw]);return c.getImageData(0,0,800,450).data});let n=0;for(let i=3;i<D[0].length;i+=4)if(D[0][i]>100&&D[1][i]>100)n++;return n};
+  for(const race of Object.keys(RC).filter(k=>k!=='human'))for(const place of ['island','the Count']){
+   fresh({d:2,w:[0,3],sh:'thr',shl:3,race,armor:ARL.slice(),relics:Object.keys(RL).slice(0,4),perks:PK3,save(){for(const k of ARL)SAVE.al[k]=3;SAVE.mat.leather=9}});
+   if(place==='island')isle(9,{goal:'survive',th:'snow',name:'Winter Shelf'});else castle();P.bo={};Object.keys(BOONS).slice(0,12).forEach(k=>{P.bo[k]=1});
+   for(const hand of [0,3]){P.w=hand;stats();
+    if(!(SAVE.race===race&&JSON.stringify(SAVE.aw)===JSON.stringify(ARL)&&ARL.every(k=>SAVE.al[k]===3)&&JSON.stringify(P.pk)===JSON.stringify(PK3)&&Object.values(P.bo).reduce((a,b)=>a+b,0)===12&&P.ltc)){okH=0;why=why||{race,aw:SAVE.aw,al:SAVE.al,pk:P.pk,PK3,bo:P.bo,ltc:P.ltc}}
+    for(const lt of [0,.4,1])for(const b of [0,1]){P.ltg=lt;P.hp=Math.max(1,P.mh*(1-lt));msg.l=0;say(BAN[b],4);msg.l=4;if(typeof hdRows!=='undefined')rowsSeen[hdRows()]=1;const nm='LEATHER '+RC[race].n+', '+place+', '+(hand?'bow':'sword')+', Grudge '+lt+', banner of '+(b+1);for(const d of ['simple','full']){sgSet('hud',d);const L=panes();lastL[nm+' '+d]=L;look2(nm+' '+d,L)}}}}
+  msg.l=0;rec('the leather hero is what he should be: not a human, the whole set at stage 4, the three perks with the longest names, 12 Boons, the cap on',okH,why);note('leather pass',{states:seen.n-n0,rows:Object.keys(rowsSeen),perks:PK3});
+  let LB=Object.keys(bad).filter(k=>!k0.has(k));const LP=Object.keys(pale).filter(k=>!p0.has(k));
+  LB=LB.filter(k=>{const m=/^by [\d.]+ x ([\d.]+)$/.exec(bad[k][1]||''),L=lastL[bad[k][0]];if(!m||+m[1]>=2.5||!L)return true;
+   for(let i=0;i<L.length;i++)for(let j=i+1;j<L.length;j++)if(nrm(L[i].t)+' | '+nrm(L[j].t)===k){const n=ink(L[i],L[j]);if(n===0){soft.push([k,bad[k][0],bad[k][1],'no ink touches']);delete bad[k];return false}bad[k].push(n+' dots of ink on each other');return true}return true});
+  note('frames that overlap by less than 2.5 while no letter touches another (not counted)',soft);
+  rec('in leather: no two lines of the fight touch, none leaves the screen or its sheet',!LB.length,LB.slice(0,30).map(k=>[k,bad[k]]));
+  rec('in leather: every line stands out from what is behind it (3.2 : 1 or more)',!LP.length,LP.slice(0,30).map(k=>[k,pale[k]]));
+  for(const k of LB)delete bad[k];for(const k of LP)delete pale[k]}}
 CP.fillText=ft0;const K=Object.keys(bad);rec('no two lines of the fight touch, none leaves the screen',!K.length,K.slice(0,30).map(k=>[k,bad[k]]));
 {const K=Object.keys(pale);note('looked at',seen);rec('every line stands out from what is behind it (3.2 : 1 or more)',!K.length,K.slice(0,30).map(k=>[k,pale[k]]))}
 rec('no error',!errs().length,errs());
