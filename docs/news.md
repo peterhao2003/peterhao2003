@@ -4,6 +4,7 @@ The front page only has the newest few lines. Everything older is kept here, new
 
 ## New in the last updates
 
+- **The Count's hair.** On the title page the Count is a shadow with two red eyes, and the top of his head was a smooth dome that looked like a helmet. Now his hair is combed back and to one side, the wind takes one lock of it, and the light of his eyes shows the comb. Inside the fight he looks as he did.
 - **The knight takes the throne.** The Victory screen used to appear all at once. Now the hall comes out of the dark with the throne empty. The knight leaps in from the side where the fight ended, turns over once in the air and lands in the seat. His shield and his weapons clatter onto the steps after him, morning comes up in the windows, and then VICTORY and the papers arrive. It takes under three seconds; Enter or a tap skips it.
 - He sits properly now: long legs, with his boots on the lower step.
 - The paper that rains on the Victory screen is small slips that turn over as they fall.
