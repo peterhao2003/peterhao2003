@@ -3,7 +3,7 @@
 (function(){const out={steps:[],data:{}};const rec=(n,ok,info)=>out.steps.push({name:n,ok:!!ok,info:ok?undefined:info});
 function finish(){out.errors=window.__errs;const p=document.createElement('pre');p.id='__t';p.textContent='B64['+btoa(unescape(encodeURIComponent(JSON.stringify(out))))+']';document.body.appendChild(p)}
 window.requestAnimationFrame=()=>0;
-try{window.__noCamp=1;window.__noFast=1;const NEW=typeof rvUse!=='undefined';rec('the build knows the armor of the races',NEW);const RCS=Object.keys(RC),PCS=Object.keys(AR);
+try{window.__noCamp=1;window.__noFast=1;const NEW=typeof rvUse!=='undefined';rec('the build knows the armor of the races',NEW);const RCS=Object.keys(RC),PCS=(typeof ARP!=="undefined"?ARP:Object.keys(AR));
  const fresh=(race,st)=>{localStorage.clear();readSave(1);cleanSave();readRun(1);if(race!=='human')SAVE.races=[race];SAVE.race=race;SAVE.al={};if(st)for(const k of PCS){SAVE.ar[k]=1;SAVE.aw.push(k);SAVE.al[k]=st-1}SAVE.wl=[0];cleanSave();save();startPlay();cut=null;setupStage(5,{s:5,kind:'normal',goal:'clear',th:'meadow',name:'Test',haz:'',chest:false,forge:false});cut=null;gs.ev=null;fade=0;enemies=[];stats();P.x=400;P.y=G;P.on=true;P.f=1;T=.4;P.wt=0};
  const hash=c=>{const d=c.getContext('2d').getImageData(0,0,c.width,c.height).data;let h=0,n=0;for(let i=0;i<d.length;i++){h=(h*31+d[i])>>>0;if(i%4===3&&d[i]>40)n++}return[h,n]};
  const pic=fn=>{const c=document.createElement('canvas');c.width=c.height=360;const x=c.getContext('2d');x.scale(3,3);onto(x,()=>{g.translate(60,86);fn()});return hash(c)};

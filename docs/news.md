@@ -4,6 +4,18 @@ The front page only has the newest few lines. Everything older is kept here, new
 
 ## New in the last updates
 
+- **Leather armor.** A second set of armor for those who would rather be fast than safe. Every merchant sells leather: 10 skill points a hide, at most 15 from each merchant. A forge makes the pieces from it, and no blueprint is needed.
+  - **Grudge Cap** (6 leather): health you lose becomes damage. Lose a fifth of your health and you hit a fifth harder, up to twice as hard, until the island ends.
+  - **Smuggler's Jerkin** (10): one more relic and one more perk, for 35% of your health.
+  - **Courier's Leggings** (8): you run 30% faster.
+  - **Grasshopper Boots** (7): higher jumps and a slightly longer dash, for 7% of your health.
+  - **All four:** 15% faster again and 10% more damage, for another 25% of your health.
+- Leather stops no damage at all: a knight in the full set has a third of his health. You may mix leather and plate, one piece per place.
+- Leather is worked by hand at a wooden bench: cut, stitch, lace. Each piece has a scene of its own when it is made and another when skill points make it stronger, and each ends with a small moment of its own.
+- The Forge page has one Armor section now, with a switch between plate and leather. On the full screen the Grudge has a bar of its own.
+
+  ![The knight in leather armor, freshly made and at its last stage](pictures/leather.jpg)
+
 - **The Count's hair.** On the title page the Count is a shadow with two red eyes, and the top of his head was a smooth dome that looked like a helmet. Now his hair is combed back and to one side, the wind takes one lock of it, and the light of his eyes shows the comb. Inside the fight he looks as he did.
 - **The knight takes the throne.** The Victory screen used to appear all at once. Now the hall comes out of the dark with the throne empty. The knight leaps in from the side where the fight ended, turns over once in the air and lands in the seat. His shield and his weapons clatter onto the steps after him, morning comes up in the windows, and then VICTORY and the papers arrive. It takes under three seconds; Enter or a tap skips it.
 - He sits properly now: long legs, with his boots on the lower step.
